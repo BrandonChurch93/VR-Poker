@@ -1,0 +1,277 @@
+2026-12-21T12:20:39,813812485+00:00
+B16347 3/3 focused + type 120/240s
+8a13ee8f62e9970b8620bea41d92fd41600edd4f4e2c5c10cba9ae37936ef155  src/sound/jacket.ts
+89a8d5ca682c2d7ccaa3e44d84ab6877902008118750e2424fe4d10996294a12  src/sound/system.ts
+a7720134141d8e1ea6acd26c51e20c1e3485cf8106b8284e9ee369a7906444a8  tests/B16347/red.ts.txt
+60d5806a9607ab316240edff9fd922a1c502b48dd0ded1285615bd30be4d2d31  tests/B16347/palm.test.ts
+9b569edb1cf011c3b4b12d44521ae99dddaa6fc080b6750e2214b081e99df62b  public/audio/opus/sfx/money.jacket.1.ogg
+bc67e7352b973e45abbb67cc371eebb9a483e15933d8f0bb84783531c325537d  public/audio/opus/sfx/money.jacket.2.ogg
+free=12613611520
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B16257[39m
+
+[90mstdout[2m | tests/B16347/palm.test.ts[2m > [22m[2mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[22m[39mTOP {"who":"Donnie","at":18,"old":0,"grab":41,"rows":[{"tick":41,"action":"play","id":"money.jacket","kind":"sound","at":[0.6794646922441346,0.6753760204965014,-0.18388489895622723],"source":"seat:Donnie","gain":0.388242,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"since":20,"until":104,"count":20,"stamp":{"rest":0,"on":"felt","spot":"pile","pile":0,"mvSeat":"Donnie","mvKind":"top_up","mvFirst":19,"mvNth":0,"mvOf":20,"mvFx":0.497,"mvFy":0.94,"mvFz":0,"mvFace":false,"mvFromHand":true,"path":true,"pathT0":20,"pathFly":13,"pathSlide":17,"fromX":0.497,"fromY":0.94,"fromZ":0,"landX":0.3968443411538046,"landZ":0.04395708201177759,"toX":0.33274603337189185,"toZ":0.07208903785375878,"arc":0.041525269034722326,"fromYaw":0,"toYaw":1.590379264583115,"toFaceUp":true,"turns":0,"pathThen":"","mvTx":0.497,"mvTy":0.94,"mvTz":0,"mvAction":"top up","mvVariant":0,"mvSince":20,"mvUntil":104,"mvArgs":"[]","mvKnown":20,"mvCut":null},"handR":[0.7,0.901,0.0804],"nonPosition":"d852efdbe3cbfced78af3ad1d286b57b2e4586aae96360bd12e63cb2aa8f1e16"}
+TOP {"who":"Donnie","grab":41,"look":"table","target":[0.3,0.74,-0.0006],"lookSince":20,"cut":false,"action":"top up","actor":0,"carried":0,"stamps":[[0,19],[1,19],[2,19],[3,19],[4,19],[5,19],[6,19],[7,19],[8,19],[9,19],[10,19],[11,19],[12,19],[13,19],[14,19],[15,19],[16,19],[17,19],[18,19],[19,19]]}
+TOP {"who":"Donnie","at":134,"old":2,"grab":157,"rows":[{"tick":157,"action":"play","id":"money.jacket","kind":"sound","at":[0.6800927435736539,0.6716747228199356,-0.18450043086033668],"source":"seat:Donnie","gain":0.388242,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"since":136,"until":220,"count":20,"stamp":{"rest":0,"on":"felt","spot":"pile","pile":0,"mvSeat":"Donnie","mvKind":"top_up","mvFirst":135,"mvNth":0,"mvOf":20,"mvFx":0.497,"mvFy":0.94,"mvFz":0,"mvFace":false,"mvFromHand":true,"path":true,"pathT0":136,"pathFly":13,"pathSlide":17,"fromX":0.497,"fromY":0.94,"fromZ":0,"landX":0.3968443411538046,"landZ":0.04395708201177759,"toX":0.33274603337189185,"toZ":0.07208903785375878,"arc":0.041525269034722326,"fromYaw":0,"toYaw":1.590379264583115,"toFaceUp":true,"turns":0,"pathThen":"","mvTx":0.497,"mvTy":0.94,"mvTz":0,"mvAction":"top up","mvVariant":0,"mvSince":136,"mvUntil":220,"mvArgs":"[]","mvKnown":136,"mvCut":null},"handR":[0.7,0.901,0.0804],"nonPosition":"985f51b43be01faf66c22b2bc695021f11ddc31746c9e0e61d9d29574d1b53d3"}
+TOP {"who":"Donnie","grab":157,"look":"table","target":[0.3,0.74,-0.0006],"lookSince":136,"cut":false,"action":"top up","actor":0,"carried":0,"stamps":[[0,135],[1,135],[2,135],[3,135],[4,135],[5,135],[6,135],[7,135],[8,135],[9,135],[10,135],[11,135],[12,135],[13,135],[14,135],[15,135],[16,135],[17,135],[18,135],[19,135]]}
+TOP {"who":"Vince","at":18,"old":0,"grab":46,"rows":[{"tick":46,"action":"play","id":"money.jacket","kind":"sound","at":[-0.7084436825206706,0.8869653846279922,-0.10410337562841822],"source":"seat:Vince","gain":0.388242,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"since":20,"until":124,"count":20,"stamp":{"rest":0,"on":"felt","spot":"pile","pile":0,"mvSeat":"Vince","mvKind":"top_up","mvFirst":19,"mvNth":0,"mvOf":20,"mvFx":-0.499,"mvFy":0.94,"mvFz":0,"mvFace":false,"mvFromHand":true,"path":true,"pathT0":20,"pathFly":13,"pathSlide":17,"fromX":-0.499,"fromY":0.94,"fromZ":0,"landX":-0.4469523799768649,"landZ":0.01715342271225527,"toX":-0.41225396662810815,"toZ":0.02858903785375878,"arc":0.030960282224136326,"fromYaw":0,"toYaw":1.590379264583115,"toFaceUp":true,"turns":0,"pathThen":"","mvTx":-0.499,"mvTy":0.94,"mvTz":0,"mvAction":"top up","mvVariant":0,"mvSince":20,"mvUntil":124,"mvArgs":"[]","mvKnown":20,"mvCut":null},"handR":[-0.715,0.9002,-0.0848],"nonPosition":"bac5e64acefb063cf7fc2c4fa78b916c7db9c8f86c33f78619d96e7269647564"}
+TOP {"who":"Vince","grab":46,"look":"table","target":[-0.3,0.74,-0.0006],"lookSince":20,"cut":false,"action":"top up","actor":0,"carried":0,"stamps":[[0,19],[1,19],[2,19],[3,19],[4,19],[5,19],[6,19],[7,19],[8,19],[9,19],[10,19],[11,19],[12,19],[13,19],[14,19],[15,19],[16,19],[17,19],[18,19],[19,19]]}
+TOP {"who":"Vince","at":134,"old":2,"grab":162,"rows":[{"tick":162,"action":"play","id":"money.jacket","kind":"sound","at":[-0.7084436825206706,0.8825128314579771,-0.10410337562841822],"source":"seat:Vince","gain":0.388242,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"since":136,"until":240,"count":20,"stamp":{"rest":0,"on":"felt","spot":"pile","pile":0,"mvSeat":"Vince","mvKind":"top_up","mvFirst":135,"mvNth":0,"mvOf":20,"mvFx":-0.499,"mvFy":0.94,"mvFz":0,"mvFace":false,"mvFromHand":true,"path":true,"pathT0":136,"pathFly":13,"pathSlide":17,"fromX":-0.499,"fromY":0.94,"fromZ":0,"landX":-0.4469523799768649,"landZ":0.01715342271225527,"toX":-0.41225396662810815,"toZ":0.02858903785375878,"arc":0.030960282224136326,"fromYaw":0,"toYaw":1.590379264583115,"toFaceUp":true,"turns":0,"pathThen":"","mvTx":-0.499,"mvTy":0.94,"mvTz":0,"mvAction":"top up","mvVariant":0,"mvSince":136,"mvUntil":240,"mvArgs":"[]","mvKnown":136,"mvCut":null},"handR":[-0.715,0.9002,-0.0848],"nonPosition":"13a660f91d1414d9d4777a68f3cf54e95800c4b8d3514caa928b5f7e808c0db2"}
+TOP {"who":"Vince","grab":162,"look":"table","target":[-0.3,0.74,-0.0006],"lookSince":136,"cut":false,"action":"top up","actor":0,"carried":0,"stamps":[[0,135],[1,135],[2,135],[3,135],[4,135],[5,135],[6,135],[7,135],[8,135],[9,135],[10,135],[11,135],[12,135],[13,135],[14,135],[15,135],[16,135],[17,135],[18,135],[19,135]]}
+TOP {"who":"Sal","at":18,"old":0,"grab":60,"rows":[{"tick":60,"action":"play","id":"money.jacket","kind":"sound","at":[-0.1214269553558244,0.9700298317913074,-0.522787251339907],"source":"seat:Sal","gain":0.388242,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"since":20,"until":180,"count":20,"stamp":{"rest":0,"on":"felt","spot":"pile","pile":0,"mvSeat":"Sal","mvKind":"top_up","mvFirst":19,"mvNth":0,"mvOf":20,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"mvFromHand":true,"path":false,"pathT0":20,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.24973452612133668,"landZ":-0.3692782073203443,"toX":-0.31185396662810816,"toZ":-0.3370109621462412,"arc":0.06216994387434245,"fromYaw":0,"toYaw":0.7526212236258367,"toFaceUp":true,"turns":0,"pathThen":"","mvTx":0,"mvTy":0.94,"mvTz":-0.499,"mvAction":"top up","mvVariant":0,"mvSince":20,"mvUntil":180,"mvArgs":"[]","mvKnown":20,"mvCut":null},"handR":[0.0786,0.885,-0.6749],"nonPosition":"6ab150be97e78ea3bb5d8d13adeba9fb4ca0c5279351e900a5c668a8bde55938"}
+TOP {"who":"Sal","grab":60,"look":"table","target":[-0.0006,0.74,-0.3],"lookSince":20,"cut":false,"action":"top up","actor":0,"carried":0,"stamps":[[0,19],[1,19],[2,19],[3,19],[4,19],[5,19],[6,19],[7,19],[8,19],[9,19],[10,19],[11,19],[12,19],[13,19],[14,19],[15,19],[16,19],[17,19],[18,19],[19,19]]}
+TOP {"who":"Sal","at":134,"old":2,"grab":176,"rows":[{"tick":176,"action":"play","id":"money.jacket","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.388242,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"since":136,"until":296,"count":20,"stamp":{"rest":0,"on":"felt","spot":"pile","pile":0,"mvSeat":"Sal","mvKind":"top_up","mvFirst":135,"mvNth":0,"mvOf":20,"mvFx":0,"mvFy":0.94,"mvFz":-0.499,"mvFace":false,"mvFromHand":true,"path":false,"pathT0":136,"pathFly":13,"pathSlide":17,"fromX":0,"fromY":0.94,"fromZ":-0.499,"landX":-0.24973452612133668,"landZ":-0.3692782073203443,"toX":-0.31185396662810816,"toZ":-0.3370109621462412,"arc":0.06216994387434245,"fromYaw":0,"toYaw":0.7526212236258367,"toFaceUp":true,"turns":0,"pathThen":"","mvTx":0,"mvTy":0.94,"mvTz":-0.499,"mvAction":"top up","mvVariant":0,"mvSince":136,"mvUntil":296,"mvArgs":"[]","mvKnown":136,"mvCut":null},"handR":[0.0786,0.885,-0.6749],"nonPosition":"0de9ea204b9c3c16d2da8303ab7edc1f225139b3d11a1fa6c3d1d36a0a0cd1c2"}
+TOP {"who":"Sal","grab":176,"look":"table","target":[-0.0006,0.74,-0.3],"lookSince":136,"cut":true,"action":"top up","actor":0,"carried":0,"stamps":[[0,135],[1,135],[2,135],[3,135],[4,135],[5,135],[6,135],[7,135],[8,135],[9,135],[10,135],[11,135],[12,135],[13,135],[14,135],[15,135],[16,135],[17,135],[18,135],[19,135]]}
+
+[90mstdout[2m | tests/B16347/palm.test.ts[2m > [22m[2mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[22m[39mTOP {"who":"Donnie","tier":"rough","arm":[-0.20052039913207623,-0.2859374491039831,0.1399045712495267],"half":[0.02858073705017522,-0.022025060215050796,0.028727054688533316],"raw":[0.6698889873526073,0.6216745460960827,-0.18101385091634367]}
+TOP {"who":"Donnie","tier":"rough","t":157,"old":2,"look":0,"step":5,"laid":5,"yaw":-0.004869135361422174,"riseM":-0.004991987163665898,"share":0.25,"hidden":20,"actual":[0.6800952943811738,0.6716745527547285,-0.18450444234499064],"calibrationMm":0.004749632426142162,"cueMm":0.0047568424723757686}
+TOP {"who":"Donnie","tier":"rough","t":157,"look":0,"anchor":[0.6800927435736539,0.6716747228199356,-0.18450043086033668],"fallback":false,"target":[0.6800927435736539,0.6716747228199356,-0.18450043086033668],"cueError":0.0047568424723757686}
+TOP {"who":"Donnie","tier":"rough","t":157,"old":2,"look":-1,"step":5,"laid":5,"yaw":-0.029276142120848836,"riseM":-0.004991987163665898,"share":0.25,"hidden":20,"actual":[0.6832861851705494,0.6716745547246343,-0.18754141229371143],"calibrationMm":0.0046507046609898005,"cueMm":4.409720777914226}
+TOP {"who":"Donnie","tier":"rough","t":157,"look":-1,"anchor":[0.6832837068270847,0.6716747228199356,-0.18753747429405682],"fallback":false,"target":[0.6832837068270847,0.6716747228199356,-0.18753747429405682],"cueError":0.004655994377032959}
+TOP {"who":"Donnie","tier":"rough","t":157,"old":2,"look":1,"step":5,"laid":5,"yaw":0.27287028775454836,"riseM":-0.004991987163665898,"share":0.25,"hidden":20,"actual":[0.6493094478796129,0.6716744929658465,-0.14474316021493583],"calibrationMm":0.005711768084534528,"cueMm":50.28172494069044}
+TOP {"who":"Donnie","tier":"rough","t":157,"look":1,"anchor":[0.6493064925155094,0.6716747228199356,-0.14473825180073566],"fallback":false,"target":[0.6493064925155094,0.6716747228199356,-0.14473825180073566],"cueError":0.005734068350362685}
+TOP {"who":"Donnie","tier":"rough","t":157,"seekMm":0}
+TOP {"who":"Donnie","tier":"rough","t":41,"old":0,"look":0,"step":5,"laid":5,"yaw":0,"riseM":0.004935063568754323,"share":0.25,"hidden":20,"actual":[0.679467216185641,0.6753758501362543,-0.18388888618906868],"calibrationMm":0.004714664030545643,"cueMm":0.004722004772677255}
+TOP {"who":"Donnie","tier":"rough","t":41,"look":0,"anchor":[0.6794646922441346,0.6753760204965014,-0.18388489895622723],"fallback":false,"target":[0.6794646922441346,0.6753760204965014,-0.18388489895622723],"cueError":0.004722004772677255}
+TOP {"who":"Donnie","tier":"rough","t":41,"old":0,"look":-1,"step":5,"laid":5,"yaw":-0.029647320044830894,"riseM":0.004935063568754323,"share":0.25,"hidden":20,"actual":[0.6833355978168222,0.6753758525541214,-0.1875872873062483],"calibrationMm":0.005098629332298486,"cueMm":5.35645306851837}
+TOP {"who":"Donnie","tier":"rough","t":41,"look":-1,"anchor":[0.6833327789773158,0.6753760204965014,-0.18758303336952925],"fallback":false,"target":[0.6833327789773158,0.6753760204965014,-0.18758303336952925],"cueError":0.005105882726356778}
+TOP {"who":"Donnie","tier":"rough","t":41,"old":0,"look":1,"step":5,"laid":5,"yaw":0.270870483903716,"riseM":0.004935063568754323,"share":0.25,"hidden":20,"actual":[0.649491477922475,0.6753757905223653,-0.14506000100145228],"calibrationMm":0.00577911551623361,"cueMm":49.04861137711974}
+TOP {"who":"Donnie","tier":"rough","t":41,"look":1,"anchor":[0.6494884866103988,0.6753760204965014,-0.14505503567389064],"fallback":false,"target":[0.6494884866103988,0.6753760204965014,-0.14505503567389064],"cueError":0.0058013200079436115}
+TOP {"who":"Donnie","tier":"rough","t":41,"seekMm":0}
+TOP {"who":"Vince","tier":"rough","arm":[0.060655476246158524,0.024811721878422843,0.12473158296771858],"half":[0.042631438314744,-0.01313257965994119,0.02789443532202418],"raw":[-0.7009436462996537,0.8768676004678012,-0.10408458014977899]}
+TOP {"who":"Vince","tier":"rough","t":162,"old":2,"look":0,"step":6,"laid":6,"yaw":0,"riseM":-0.0024726359448824183,"share":0.25,"hidden":20,"actual":[-0.708443613302165,0.8825130401246959,-0.10410012738814951],"calibrationMm":0.0032674025778444654,"cueMm":0.0032556716425778593}
+TOP {"who":"Vince","tier":"rough","t":162,"look":0,"anchor":[-0.7084436825206706,0.8825128314579771,-0.10410337562841822],"fallback":false,"target":[-0.7084436825206706,0.8825128314579771,-0.10410337562841822],"cueError":0.0032556716425778593}
+TOP {"who":"Vince","tier":"rough","t":162,"old":2,"look":-1,"step":6,"laid":6,"yaw":0.04967578384258681,"riseM":-0.0024726359448824183,"share":0.25,"hidden":20,"actual":[-0.7124140683464169,0.8825130367849103,-0.1097074772835172],"calibrationMm":0.0026984291836583503,"cueMm":6.868036037189169}
+TOP {"who":"Vince","tier":"rough","t":162,"look":-1,"anchor":[-0.7124136754591635,0.8825128314579771,-0.10971012408871685],"fallback":false,"target":[-0.7124136754591635,0.8825128314579771,-0.10971012408871685],"cueError":0.002683672354870884}
+TOP {"who":"Vince","tier":"rough","t":162,"old":2,"look":1,"step":6,"laid":6,"yaw":-0.2431800596746224,"riseM":-0.0024726359448824183,"share":0.25,"hidden":20,"actual":[-0.6930342164881511,0.8825130561307333,-0.07443830448877649],"calibrationMm":0.0025308301497038495,"cueMm":33.42855200540182}
+TOP {"who":"Vince","tier":"rough","t":162,"look":1,"anchor":[-0.6930340160797036,0.8825128314579771,-0.07444080794961046],"fallback":false,"target":[-0.6930340160797036,0.8825128314579771,-0.07444080794961046],"cueError":0.0025214990661145513}
+TOP {"who":"Vince","tier":"rough","t":162,"seekMm":0}
+TOP {"who":"Vince","tier":"rough","t":46,"old":0,"look":0,"step":6,"laid":6,"yaw":0,"riseM":0.003464101615137754,"share":0.25,"hidden":20,"actual":[-0.708443613341915,0.8869655931645438,-0.10410012711521797],"calibrationMm":0.0032676678751142954,"cueMm":0.0032559347668113165}
+TOP {"who":"Vince","tier":"rough","t":46,"look":0,"anchor":[-0.7084436825206706,0.8869653846279922,-0.10410337562841822],"fallback":false,"target":[-0.7084436825206706,0.8869653846279922,-0.10410337562841822],"cueError":0.0032559347668113165}
+TOP {"who":"Vince","tier":"rough","t":46,"old":0,"look":-1,"step":6,"laid":6,"yaw":0.04967578384258681,"riseM":0.003464101615137754,"share":0.25,"hidden":20,"actual":[-0.7124140683809386,0.8869655898330555,-0.1097074769973619],"calibrationMm":0.0026987093671890765,"cueMm":6.868035823648676}
+TOP {"who":"Vince","tier":"rough","t":46,"look":-1,"anchor":[-0.7124136754591635,0.8869653846279922,-0.10971012408871685],"fallback":false,"target":[-0.7124136754591635,0.8869653846279922,-0.10971012408871685],"cueError":0.00268395031265179}
+TOP {"who":"Vince","tier":"rough","t":46,"old":0,"look":1,"step":6,"laid":6,"yaw":-0.2431800596746224,"riseM":0.003464101615137754,"share":0.25,"hidden":20,"actual":[-0.6930342165388041,0.8869656091150226,-0.07443830427358655],"calibrationMm":0.0025310349995701846,"cueMm":33.428552173014424}
+TOP {"who":"Vince","tier":"rough","t":46,"look":1,"anchor":[-0.6930340160797036,0.8869653846279922,-0.07444080794961046],"fallback":false,"target":[-0.6930340160797036,0.8869653846279922,-0.07444080794961046],"cueError":0.002521700202340798}
+TOP {"who":"Vince","tier":"rough","t":46,"seekMm":0}
+TOP {"who":"Sal","tier":"rough","arm":[-0.16825779844064792,0.07248870143197117,0.31635538502484395],"half":[0.047914634553050284,0.02969475704033797,-0.00044089042846118254],"raw":[-0.12142690572225115,0.9748599289222584,-0.5227809306097325]}
+TOP {"who":"Sal","tier":"rough","t":176,"old":2,"look":0,"step":10,"laid":10,"chain":0,"yaw":0.04524982774461786,"riseM":0.0043382957459692836,"share":0,"hidden":20,"actual":[-0.1069999139541904,0.9791982246715369,-0.5176895423315343],"calibrationMm":0.02482843436844774,"cueMm":287.2552882827838}
+TOP {"who":"Sal","tier":"rough","t":176,"look":0,"anchor":null,"fallback":false,"target":null,"cueError":null}
+TOP {"who":"Sal","tier":"rough","t":176,"old":2,"look":-1,"step":10,"laid":10,"chain":0,"yaw":-0.2929686089908714,"riseM":0.0043382957459692836,"share":0,"hidden":20,"actual":[-0.20763461024280305,0.9791982246715369,-0.5708185560656696],"calibrationMm":0.024202743878186307,"cueMm":359.8706728160216}
+TOP {"who":"Sal","tier":"rough","t":176,"look":-1,"anchor":null,"fallback":true,"target":[0,0.74,-0.39999999999999997],"cueError":null}
+TOP {"who":"Sal","tier":"rough","t":176,"old":2,"look":1,"step":10,"laid":10,"chain":0,"yaw":0.2920717275536049,"riseM":0.0043382957459692836,"share":0,"hidden":20,"actual":[-0.025323044818488592,0.9791982246715372,-0.5017080072755972],"calibrationMm":0.024363756975347962,"cueMm":261.1542954440292}
+TOP {"who":"Sal","tier":"rough","t":176,"look":1,"anchor":null,"fallback":true,"target":[0,0.74,-0.39999999999999997],"cueError":null}
+TOP {"who":"Sal","tier":"rough","t":176,"seekMm":0}
+TOP {"who":"Sal","tier":"rough","t":60,"old":0,"look":0,"step":10,"laid":10,"chain":0,"yaw":0,"riseM":-0.00485366820869262,"share":0,"hidden":20,"actual":[-0.12142690572222983,0.9700062607168751,-0.5227809305995009],"calibrationMm":0.02436515540684631,"cueMm":0.024403888474327468}
+TOP {"who":"Sal","tier":"rough","t":60,"look":0,"anchor":[-0.1214269553558244,0.9700298317913074,-0.522787251339907],"fallback":false,"target":[-0.1214269553558244,0.9700298317913074,-0.522787251339907],"cueError":0.024403888474327468}
+TOP {"who":"Sal","tier":"rough","t":60,"old":0,"look":-1,"step":10,"laid":10,"chain":0,"yaw":-0.2929686089908714,"riseM":-0.00485366820869262,"share":0,"hidden":20,"actual":[-0.19866960279509807,0.9700062607168751,-0.5641666434193034],"calibrationMm":11.165888282893752,"cueMm":87.62808469825127}
+TOP {"who":"Sal","tier":"rough","t":60,"look":-1,"anchor":null,"fallback":true,"target":[0,0.74,-0.39999999999999997],"cueError":null}
+TOP {"who":"Sal","tier":"rough","t":60,"old":0,"look":1,"step":10,"laid":10,"chain":0,"yaw":0.2920717275536049,"riseM":-0.00485366820869262,"share":0,"hidden":20,"actual":[-0.03641918753825549,0.9700062607168751,-0.5026679210725308],"calibrationMm":11.13709678401948,"cueMm":87.35621669537329}
+TOP {"who":"Sal","tier":"rough","t":60,"look":1,"anchor":null,"fallback":true,"target":[0,0.74,-0.39999999999999997],"cueError":null}
+TOP {"who":"Sal","tier":"rough","t":60,"seekMm":0}
+
+[90mstdout[2m | tests/B16347/palm.test.ts[2m > [22m[2mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[22m[39mTOP {"who":"Donnie","tier":"film","arm":[-0.20052039913207623,-0.2859374491039831,0.1399045712495267],"half":[0.02858073705017522,-0.022025060215050796,0.028727054688533316],"raw":[0.6698889873526073,0.6216745460960827,-0.18101385091634367]}
+TOP {"who":"Donnie","tier":"film","t":157,"old":2,"look":0,"step":5,"laid":5,"yaw":-0.004869135361422174,"riseM":-0.004991987163665898,"share":0.25,"hidden":20,"actual":[0.6800952943600405,0.6716745527547283,-0.1845044423243799],"calibrationMm":0.004749603833063285,"cueMm":0.004756813758662245}
+TOP {"who":"Donnie","tier":"film","t":157,"look":0,"anchor":[0.6800927435736539,0.6716747228199356,-0.18450043086033668],"fallback":false,"target":[0.6800927435736539,0.6716747228199356,-0.18450043086033668],"cueError":0.004756813758662245}
+TOP {"who":"Donnie","tier":"film","t":157,"old":2,"look":-1,"step":5,"laid":5,"yaw":-0.029276142120848836,"riseM":-0.004991987163665898,"share":0.25,"hidden":20,"actual":[0.6832861851564609,0.6716745547246341,-0.18754141228062687],"calibrationMm":0.0046506861851130805,"cueMm":4.409720758688351}
+TOP {"who":"Donnie","tier":"film","t":157,"look":-1,"anchor":[0.6832837068270847,0.6716747228199356,-0.18753747429405682],"fallback":false,"target":[0.6832837068270847,0.6716747228199356,-0.18753747429405682],"cueError":0.004655975811050532}
+TOP {"who":"Donnie","tier":"film","t":157,"old":2,"look":1,"step":5,"laid":5,"yaw":0.27287028775454836,"riseM":-0.004991987163665898,"share":0.25,"hidden":20,"actual":[0.6493094479120218,0.6716744929658462,-0.14474316027147782],"calibrationMm":0.005711833205722822,"cueMm":50.281724876141936}
+TOP {"who":"Donnie","tier":"film","t":157,"look":1,"anchor":[0.6493064925155094,0.6716747228199356,-0.14473825180073566],"fallback":false,"target":[0.6493064925155094,0.6716747228199356,-0.14473825180073566],"cueError":0.005734133454551458}
+TOP {"who":"Donnie","tier":"film","t":157,"seekMm":0}
+TOP {"who":"Donnie","tier":"film","t":41,"old":0,"look":0,"step":5,"laid":5,"yaw":0,"riseM":0.004935063568754323,"share":0.25,"hidden":20,"actual":[0.679467216185641,0.6753758501362543,-0.18388888618906868],"calibrationMm":0.004714664030545643,"cueMm":0.004722004772677255}
+TOP {"who":"Donnie","tier":"film","t":41,"look":0,"anchor":[0.6794646922441346,0.6753760204965014,-0.18388489895622723],"fallback":false,"target":[0.6794646922441346,0.6753760204965014,-0.18388489895622723],"cueError":0.004722004772677255}
+TOP {"who":"Donnie","tier":"film","t":41,"old":0,"look":-1,"step":5,"laid":5,"yaw":-0.029647320044830894,"riseM":0.004935063568754323,"share":0.25,"hidden":20,"actual":[0.6833355978522541,0.6753758525541215,-0.18758728733913127],"calibrationMm":0.0050986761013685,"cueMm":5.356453116852407}
+TOP {"who":"Donnie","tier":"film","t":41,"look":-1,"anchor":[0.6833327789773158,0.6753760204965014,-0.18758303336952925],"fallback":false,"target":[0.6833327789773158,0.6753760204965014,-0.18758303336952925],"cueError":0.005105929683745588}
+TOP {"who":"Donnie","tier":"film","t":41,"old":0,"look":1,"step":5,"laid":5,"yaw":0.270870483903716,"riseM":0.004935063568754323,"share":0.25,"hidden":20,"actual":[0.6494914779527323,0.6753757905223652,-0.1450600010539972],"calibrationMm":0.005779176104913616,"cueMm":49.04861131703729}
+TOP {"who":"Donnie","tier":"film","t":41,"look":1,"anchor":[0.6494884866103988,0.6753760204965014,-0.14505503567389064],"fallback":false,"target":[0.6494884866103988,0.6753760204965014,-0.14505503567389064],"cueError":0.005801380582419024}
+TOP {"who":"Donnie","tier":"film","t":41,"seekMm":0}
+TOP {"who":"Vince","tier":"film","arm":[0.060655476246158524,0.024811721878422843,0.12473158296771858],"half":[0.042631438314744,-0.01313257965994119,0.02789443532202418],"raw":[-0.7009436462996537,0.8768676004678012,-0.10408458014977899]}
+TOP {"who":"Vince","tier":"film","t":162,"old":2,"look":0,"step":6,"laid":6,"yaw":0,"riseM":-0.0024726359448824183,"share":0.25,"hidden":20,"actual":[-0.708443613302165,0.8825130401246959,-0.10410012738814951],"calibrationMm":0.0032674025778444654,"cueMm":0.0032556716425778593}
+TOP {"who":"Vince","tier":"film","t":162,"look":0,"anchor":[-0.7084436825206706,0.8825128314579771,-0.10410337562841822],"fallback":false,"target":[-0.7084436825206706,0.8825128314579771,-0.10410337562841822],"cueError":0.0032556716425778593}
+TOP {"who":"Vince","tier":"film","t":162,"old":2,"look":-1,"step":6,"laid":6,"yaw":0.04967578384258681,"riseM":-0.0024726359448824183,"share":0.25,"hidden":20,"actual":[-0.7124140683464169,0.8825130367849103,-0.1097074772835172],"calibrationMm":0.0026984291836583503,"cueMm":6.868036037189169}
+TOP {"who":"Vince","tier":"film","t":162,"look":-1,"anchor":[-0.7124136754591635,0.8825128314579771,-0.10971012408871685],"fallback":false,"target":[-0.7124136754591635,0.8825128314579771,-0.10971012408871685],"cueError":0.002683672354870884}
+TOP {"who":"Vince","tier":"film","t":162,"old":2,"look":1,"step":6,"laid":6,"yaw":-0.2431800596746224,"riseM":-0.0024726359448824183,"share":0.25,"hidden":20,"actual":[-0.6930342164881511,0.8825130561307333,-0.07443830448877649],"calibrationMm":0.0025308301497038495,"cueMm":33.42855200540182}
+TOP {"who":"Vince","tier":"film","t":162,"look":1,"anchor":[-0.6930340160797036,0.8825128314579771,-0.07444080794961046],"fallback":false,"target":[-0.6930340160797036,0.8825128314579771,-0.07444080794961046],"cueError":0.0025214990661145513}
+TOP {"who":"Vince","tier":"film","t":162,"seekMm":0}
+TOP {"who":"Vince","tier":"film","t":46,"old":0,"look":0,"step":6,"laid":6,"yaw":0,"riseM":0.003464101615137754,"share":0.25,"hidden":20,"actual":[-0.708443613341915,0.8869655931645438,-0.10410012711521797],"calibrationMm":0.0032676678751142954,"cueMm":0.0032559347668113165}
+TOP {"who":"Vince","tier":"film","t":46,"look":0,"anchor":[-0.7084436825206706,0.8869653846279922,-0.10410337562841822],"fallback":false,"target":[-0.7084436825206706,0.8869653846279922,-0.10410337562841822],"cueError":0.0032559347668113165}
+TOP {"who":"Vince","tier":"film","t":46,"old":0,"look":-1,"step":6,"laid":6,"yaw":0.04967578384258681,"riseM":0.003464101615137754,"share":0.25,"hidden":20,"actual":[-0.7124140683809386,0.8869655898330555,-0.1097074769973619],"calibrationMm":0.0026987093671890765,"cueMm":6.868035823648676}
+TOP {"who":"Vince","tier":"film","t":46,"look":-1,"anchor":[-0.7124136754591635,0.8869653846279922,-0.10971012408871685],"fallback":false,"target":[-0.7124136754591635,0.8869653846279922,-0.10971012408871685],"cueError":0.00268395031265179}
+TOP {"who":"Vince","tier":"film","t":46,"old":0,"look":1,"step":6,"laid":6,"yaw":-0.2431800596746224,"riseM":0.003464101615137754,"share":0.25,"hidden":20,"actual":[-0.6930342165388041,0.8869656091150226,-0.07443830427358655],"calibrationMm":0.0025310349995701846,"cueMm":33.428552173014424}
+TOP {"who":"Vince","tier":"film","t":46,"look":1,"anchor":[-0.6930340160797036,0.8869653846279922,-0.07444080794961046],"fallback":false,"target":[-0.6930340160797036,0.8869653846279922,-0.07444080794961046],"cueError":0.002521700202340798}
+TOP {"who":"Vince","tier":"film","t":46,"seekMm":0}
+TOP {"who":"Sal","tier":"film","arm":[-0.16825779844064792,0.07248870143197117,0.31635538502484395],"half":[0.047914634553050284,0.02969475704033797,-0.00044089042846118254],"raw":[-0.12142690572225115,0.9748599289222584,-0.5227809306097325]}
+TOP {"who":"Sal","tier":"film","t":176,"old":2,"look":0,"step":10,"laid":10,"chain":0,"yaw":0.04524982774461786,"riseM":0.0043382957459692836,"share":0,"hidden":20,"actual":[-0.1069999139541904,0.9791982246715369,-0.5176895423315343],"calibrationMm":0.02482843436844774,"cueMm":287.2552882827838}
+TOP {"who":"Sal","tier":"film","t":176,"look":0,"anchor":null,"fallback":false,"target":null,"cueError":null}
+TOP {"who":"Sal","tier":"film","t":176,"old":2,"look":-1,"step":10,"laid":10,"chain":0,"yaw":-0.2929686089908714,"riseM":0.0043382957459692836,"share":0,"hidden":20,"actual":[-0.20763461024280305,0.9791982246715369,-0.5708185560656696],"calibrationMm":0.024202743878186307,"cueMm":359.8706728160216}
+TOP {"who":"Sal","tier":"film","t":176,"look":-1,"anchor":null,"fallback":true,"target":[0,0.74,-0.39999999999999997],"cueError":null}
+TOP {"who":"Sal","tier":"film","t":176,"old":2,"look":1,"step":10,"laid":10,"chain":0,"yaw":0.2920717275536049,"riseM":0.0043382957459692836,"share":0,"hidden":20,"actual":[-0.025323044818488592,0.9791982246715372,-0.5017080072755972],"calibrationMm":0.024363756975347962,"cueMm":261.1542954440292}
+TOP {"who":"Sal","tier":"film","t":176,"look":1,"anchor":null,"fallback":true,"target":[0,0.74,-0.39999999999999997],"cueError":null}
+TOP {"who":"Sal","tier":"film","t":176,"seekMm":0}
+TOP {"who":"Sal","tier":"film","t":60,"old":0,"look":0,"step":10,"laid":10,"chain":0,"yaw":0,"riseM":-0.00485366820869262,"share":0,"hidden":20,"actual":[-0.12142690572222983,0.9700062607168751,-0.5227809305995009],"calibrationMm":0.02436515540684631,"cueMm":0.024403888474327468}
+TOP {"who":"Sal","tier":"film","t":60,"look":0,"anchor":[-0.1214269553558244,0.9700298317913074,-0.522787251339907],"fallback":false,"target":[-0.1214269553558244,0.9700298317913074,-0.522787251339907],"cueError":0.024403888474327468}
+TOP {"who":"Sal","tier":"film","t":60,"old":0,"look":-1,"step":10,"laid":10,"chain":0,"yaw":-0.2929686089908714,"riseM":-0.00485366820869262,"share":0,"hidden":20,"actual":[-0.19866960279509807,0.9700062607168751,-0.5641666434193034],"calibrationMm":11.165888282893752,"cueMm":87.62808469825127}
+TOP {"who":"Sal","tier":"film","t":60,"look":-1,"anchor":null,"fallback":true,"target":[0,0.74,-0.39999999999999997],"cueError":null}
+TOP {"who":"Sal","tier":"film","t":60,"old":0,"look":1,"step":10,"laid":10,"chain":0,"yaw":0.2920717275536049,"riseM":-0.00485366820869262,"share":0,"hidden":20,"actual":[-0.03641918753825549,0.9700062607168751,-0.5026679210725308],"calibrationMm":11.13709678401948,"cueMm":87.35621669537329}
+TOP {"who":"Sal","tier":"film","t":60,"look":1,"anchor":null,"fallback":true,"target":[0,0.74,-0.39999999999999997],"cueError":null}
+TOP {"who":"Sal","tier":"film","t":60,"seekMm":0}
+
+[90mstdout[2m | tests/B16347/palm.test.ts[2m > [22m[2mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[22m[39mTOP {"who":"Donnie","grab":41,"live":[0.6794646922441346,0.6753760204965014,-0.18388489895622723],"offline":[0.6794646922441346,0.6753760204965014,-0.18388489895622723],"samples":28785,"err":6.613881258456585e-8,"used":{"sound|money.jacket|0":{"file":"public/audio/opus/sfx/money.jacket.1.ogg","sha256":"9b569edb1cf011c3b4b12d44521ae99dddaa6fc080b6750e2214b081e99df62b","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":1.89,"seconds":1.89}}}
+
+[90mstdout[2m | tests/B16347/palm.test.ts[2m > [22m[2mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[22m[39mTOP {"who":"Donnie","grab":157,"live":[0.6800927435736539,0.6716747228199356,-0.18450043086033668],"offline":[0.6800927435736539,0.6716747228199356,-0.18450043086033668],"samples":28785,"err":5.893694397474606e-8,"used":{"sound|money.jacket|0":{"file":"public/audio/opus/sfx/money.jacket.1.ogg","sha256":"9b569edb1cf011c3b4b12d44521ae99dddaa6fc080b6750e2214b081e99df62b","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":1.89,"seconds":1.89}}}
+
+[90mstdout[2m | tests/B16347/palm.test.ts[2m > [22m[2mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[22m[39mTOP {"who":"Vince","grab":46,"live":[-0.7084436825206706,0.8869653846279922,-0.10410337562841822],"offline":[-0.7084436825206706,0.8869653846279922,-0.10410337562841822],"samples":28785,"err":6.031995780570583e-8,"used":{"sound|money.jacket|0":{"file":"public/audio/opus/sfx/money.jacket.1.ogg","sha256":"9b569edb1cf011c3b4b12d44521ae99dddaa6fc080b6750e2214b081e99df62b","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":1.89,"seconds":1.89}}}
+
+[90mstdout[2m | tests/B16347/palm.test.ts[2m > [22m[2mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[22m[39mTOP {"who":"Vince","grab":162,"live":[-0.7084436825206706,0.8825128314579771,-0.10410337562841822],"offline":[-0.7084436825206706,0.8825128314579771,-0.10410337562841822],"samples":28785,"err":5.7598512631531085e-8,"used":{"sound|money.jacket|0":{"file":"public/audio/opus/sfx/money.jacket.1.ogg","sha256":"9b569edb1cf011c3b4b12d44521ae99dddaa6fc080b6750e2214b081e99df62b","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":1.89,"seconds":1.89}}}
+
+[90mstdout[2m | tests/B16347/palm.test.ts[2m > [22m[2mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[22m[39mTOP {"who":"Sal","grab":60,"live":[-0.1214269553558244,0.9700298317913074,-0.522787251339907],"offline":[-0.1214269553558244,0.9700298317913074,-0.522787251339907],"samples":28788,"err":8.693849445134536e-8,"used":{"sound|money.jacket|0":{"file":"public/audio/opus/sfx/money.jacket.1.ogg","sha256":"9b569edb1cf011c3b4b12d44521ae99dddaa6fc080b6750e2214b081e99df62b","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":1.89,"seconds":1.89}}}
+
+[90mstdout[2m | tests/B16347/palm.test.ts[2m > [22m[2mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[22m[39mTOP {"who":"Sal","grab":176,"live":[0,0.74,-0.39999999999999997],"offline":[0,0.74,-0.39999999999999997],"samples":28788,"err":1.5641909931792323e-16,"used":{"sound|money.jacket|0":{"file":"public/audio/opus/sfx/money.jacket.1.ogg","sha256":"9b569edb1cf011c3b4b12d44521ae99dddaa6fc080b6750e2214b081e99df62b","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":1.89,"seconds":1.89}}}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16347/palm.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 5306[2mms[22m[39m
+[31m   [31m×[31m checks the single grab against both built tiers on fresh, irregular and sequential draws[39m[33m 5305[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16347/palm.test.ts[2m > [22mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[31m[1mAssertionError[22m: expected null to deeply equal [ +0, 0.74, -0.39999999999999997 ][39m
+
+[32m- Expected:[39m
+[
+  0,
+  0.74,
+  -0.39999999999999997,
+]
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m controls tests/B16347/palm.test.ts:[2m89:26[22m[39m
+    [90m 87|[39m   [35mconst[39m {f[33m,[39mrow[33m,[39mwho}[33m=[39mrun[33m,[39mseat[33m=[39m[34mplaceOf[39m(row[33m.[39msource[33m,[39mf[33m,[39mconfig)[33m;[39m
+    [90m 88|[39m   [35mconst[39m direct[33m=[39m(w[33m:[39m[33mWorld[39m)[33m=>[39m[34mjacketGrabAt[39m(w[33m,[39m[32m"seat:"[39m[33m+[39mwho[33m,[39mconfig[33m,[39m[34m4[39m)[33m;[39m
+    [90m 89|[39m   expect[33m.[39m[34msoft[39m([34mdirect[39m(f))[33m.[39m[34mtoEqual[39m(row[33m.[39mat)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m 90|[39m   expect[33m.[39m[34msoft[39m([34mdirect[39m({[33m...[39mf[33m,[39mtick[33m:[39mf[33m.[39mtick[33m-[39m[34m1[39m}))[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 91|[39m   expect[33m.[39m[34msoft[39m([34mdirect[39m({[33m...[39mf[33m,[39mtick[33m:[39mf[33m.[39mtick[33m+[39m[34m1[39m}))[33m.[39m[34mtoBeNull[39m()[33m;[39m
+[90m [2m❯[22m tests/B16347/palm.test.ts:[2m231:24[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16347/palm.test.ts[2m > [22mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16347/palm.test.ts[2m > [22mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[31m[1mAssertionError[22m: expected [ [ 'seat:Sal', [ +0, 0.74, …(1) ] ] ] to deeply equal [ [ 'seat:Sal', null ] ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[2m      "seat:Sal",[22m
+[32m-     null,[39m
+[31m+     [[39m
+[31m+       0,[39m
+[31m+       0.74,[39m
+[31m+       -0.39999999999999997,[39m
+[31m+     ],[39m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m probe tests/B16347/palm.test.ts:[2m209:45[22m[39m
+    [90m207|[39m   [35mconst[39m fallback[33m=[39mwho[33m===[39m[32m"Sal"[39m [33m&&[39m look[33m!==[39m[34m0[39m[33m;[39m
+    [90m208|[39m   [35mconst[39m target[33m=[39mfallback[33m?[39m[34mplaceOf[39m([32m"seat:Sal"[39m[33m,[39mworld[33m,[39mconfig)[33m:[39manchor[33m;[39m
+    [90m209|[39m   expect.soft(rows.map(e=>[e.source,e.at])).toEqual([[row.source,targe…
+    [90m   |[39m                                             [31m^[39m
+    [90m210|[39m   expect[33m.[39m[34msoft[39m(share)[33m.[39m[34mtoBe[39m([33mGRABS[39m[who][33m.[39mshare)[33m;[39m
+    [90m211|[39m   const cueError=anchor?actual.distanceTo(new Vector3(...anchor))*1000…
+[90m [2m❯[22m tests/B16347/palm.test.ts:[2m239:24[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16347/palm.test.ts[2m > [22mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16347/palm.test.ts[2m > [22mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[31m[1mAssertionError[22m: expected Infinity to be less than 5[39m
+[36m [2m❯[22m probe tests/B16347/palm.test.ts:[2m221:37[22m[39m
+    [90m219|[39m   } [35melse[39m {
+    [90m220|[39m     expect[33m.[39m[34msoft[39m(error)[33m.[39m[34mtoBeLessThan[39m([34m5[39m)[33m;[39m
+    [90m221|[39m     expect[33m.[39m[34msoft[39m(cueError[33m??[39m[33mInfinity[39m)[33m.[39m[34mtoBeLessThan[39m([34m5[39m)[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m222|[39m     [35mif[39m(look[33m===[39m[34m0[39m) expect[33m.[39m[34msoft[39m(anchor)[33m.[39m[34mtoEqual[39m(row[33m.[39mat)[33m;[39m
+    [90m223|[39m   }
+[90m [2m❯[22m tests/B16347/palm.test.ts:[2m239:24[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16347/palm.test.ts[2m > [22mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16347/palm.test.ts[2m > [22mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[31m[1mAssertionError[22m: expected null to deeply equal [ +0, 0.74, -0.39999999999999997 ][39m
+
+[32m- Expected:[39m
+[
+  0,
+  0.74,
+  -0.39999999999999997,
+]
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m probe tests/B16347/palm.test.ts:[2m222:38[22m[39m
+    [90m220|[39m     expect[33m.[39m[34msoft[39m(error)[33m.[39m[34mtoBeLessThan[39m([34m5[39m)[33m;[39m
+    [90m221|[39m     expect[33m.[39m[34msoft[39m(cueError[33m??[39m[33mInfinity[39m)[33m.[39m[34mtoBeLessThan[39m([34m5[39m)[33m;[39m
+    [90m222|[39m     [35mif[39m(look[33m===[39m[34m0[39m) expect[33m.[39m[34msoft[39m(anchor)[33m.[39m[34mtoEqual[39m(row[33m.[39mat)[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m223|[39m   }
+    [90m224|[39m   if(look===0) expect.soft(actual.distanceTo(new Vector3(...row.at!))*…
+[90m [2m❯[22m tests/B16347/palm.test.ts:[2m239:24[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16347/palm.test.ts[2m > [22mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16347/palm.test.ts[2m > [22mchecks the single grab against both built tiers on fresh, irregular and sequential draws
+[31m[1mAssertionError[22m: expected 287.2552882827838 to be less than 5[39m
+[36m [2m❯[22m probe tests/B16347/palm.test.ts:[2m224:77[22m[39m
+    [90m222|[39m     [35mif[39m(look[33m===[39m[34m0[39m) expect[33m.[39m[34msoft[39m(anchor)[33m.[39m[34mtoEqual[39m(row[33m.[39mat)[33m;[39m
+    [90m223|[39m   }
+    [90m224|[39m   if(look===0) expect.soft(actual.distanceTo(new Vector3(...row.at!))*…
+    [90m   |[39m                                                                             [31m^[39m
+    [90m225|[39m   [35mreturn[39m actual[33m;[39m
+    [90m226|[39m }
+[90m [2m❯[22m tests/B16347/palm.test.ts:[2m239:24[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 12:20:42
+[2m   Duration [22m 10.07s[2m (transform 3.65s, setup 0ms, import 4.59s, tests 5.31s, environment 0ms)[22m
+
+
+real	0m12.399s
+user	0m16.347s
+sys	0m2.000s
+vitest=1
+free=12613570560
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m8.376s
+user	0m26.948s
+sys	0m3.878s
+typecheck=0
+
+real	0m20.828s
+user	0m43.313s
+sys	0m5.881s
+2026-12-21T12:21:00,652924365+00:00
+exit=1

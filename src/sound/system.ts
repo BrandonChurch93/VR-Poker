@@ -48,6 +48,7 @@ import { HAND_KNOCK, handKnockHeard, KEYS_HAND, keysDownHeard, stepActivities, s
 import { stepBrush } from "./brush";
 import { placeDrawSlide } from "./draw-slide";
 import { railTapAt } from "./rail-tap";
+import { jacketGrabAt } from "./jacket";
 import { stepGestures } from "./gesture";
 import { stepPeanutsOnMen } from "./peanutman";
 import { stepWatch } from "./watch";
@@ -956,7 +957,8 @@ const stepMarks = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
     if (drawn && s.id === GLASS_DOWN && typeof s.source === "string" && s.source.startsWith("seat:") && glassDrawnFor(world, ctx, s.source.slice(5))) continue;
     if (ante && s.id === SAL_ANTE_RAP.id && s.source === "seat:Sal" && world.men.Sal.action === SAL_ANTE_RAP.action) continue;
     const at = s.id === "table.fingertap" && s.source === "seat:Donnie" ? railTapAt(world, ctx.config, stepTicksOf(ctx))
-      : s.id === "keys.handle" && s.source === "seat:Sal" ? keysGrabAt(world, ctx) : null;
+      : s.id === "keys.handle" && s.source === "seat:Sal" ? keysGrabAt(world, ctx)
+      : s.id === "money.jacket" ? jacketGrabAt(world, s.source, ctx.config, stepTicksOf(ctx)) : null;
     sounding(world, ctx, at ? { ...s, at } : s);
   }
   if (drawn) stepGlassDown(world, ctx);
