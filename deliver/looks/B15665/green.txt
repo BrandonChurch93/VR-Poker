@@ -1,0 +1,33 @@
+
+ RUN  v4.1.12 /home/user/workspace/B15665/check
+
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > explicit top denial, still pending 86ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > explicit top denial beats positive 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > desktop denial 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > desktop without API 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > headset without API 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unreadable API 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, rejected 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > allowed narrow headset 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > allowed frame 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, pending 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, supported 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > probe is not live 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > private denied 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > public denied 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > ignores a stale opposite answer after true 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > ignores a stale opposite answer after false 10ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > keeps farewell and focus as current support changes 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > late support never replaces a refusal or starts another session 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > support changes never unlock a loading seat 80ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves failedStart 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves noSound 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves noWebgl 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves phone 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > ignores answers and drops devicechange on permanent exit 3ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  05:43:57
+   Duration  516ms (transform 139ms, setup 0ms, import 96ms, tests 260ms, environment 0ms)
+
