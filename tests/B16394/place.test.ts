@@ -7,7 +7,8 @@ import type {SeatName,GameEvent} from "../../src/game/events";
 import {makeMoney,pushToPot,potTo,potOf} from "../../src/scenes/table/money";
 import {stepPaths} from "../../src/scenes/table/cards";
 import {stampMen,registerHandSteps,forgetSteps,forgetNoSteps} from "../../src/scenes/table/handsteps";
-import {drawnOnMove} from "../../src/scenes/table/onmove";
+import {drawnOnMove,stepsOnMove} from "../../src/scenes/table/onmove";
+import {bindRake,rakePlace,type RakeFrame,type RakeBinding} from "../../src/sound/rake-place";
 import {seatSal,type BuiltSal} from "../../src/scenes/sal/built/man";
 import {joinFromDisk} from "../../src/scenes/sal/built/testing";
 import {registerSalHandSteps} from "../../src/scenes/sal/built/handsteps";
@@ -56,7 +57,19 @@ async function live(){
     return pan?.at??null;
   };
 }
-type Frame={tick:number,active:string[],center:Vec3|null,live:Vec3|null,late:Vec3|null,poses:Record<string,Vec3>};
+// Call site model only. Keep scene imports here, not in the audio reader.
+function snapshot(w:World):RakeFrame {
+  const drawn=new Map<string,{p:Vec3,touch:number}>();
+  const list=w.things.list;
+  for(const t of list){
+    if(t.data.mvKind!=="pot"||t.heldBy!==null||t.where==="away")continue;
+    const step=stepsOnMove(list,t),pose=drawnOnMove(w,t,w.tick);
+    if(!step||step.alone||pose?.hidden)continue;
+    drawn.set(t.id,{p:[...(pose?.p??t.p)],touch:step.steps.touch});
+  }
+  return {tick:w.tick,list:structuredClone(list),drawn};
+}
+type Frame={tick:number,active:string[],center:Vec3|null,live:Vec3|null,late:Vec3|null,poses:Record<string,Vec3>,candidate?:Vec3};
 async function run(name:string,winners:SeatName[],sal:BuiltSal,decoded:Float32Array[]){
   forgetSteps();forgetNoSteps();
   const off=name==="mixed"?registerHandSteps("Vince",()=>null):registerSalHandSteps(sal,config);
@@ -73,6 +86,8 @@ async function run(name:string,winners:SeatName[],sal:BuiltSal,decoded:Float32Ar
     expect(pot.every(t=>!t.data.path)).toBe(true);
     const seen=new Map<string,Vec3>(),frames:Frame[]=[],slices:unknown[]=[];
     let row:SoundEvent|undefined;
+    let key:RakeBinding|undefined,previous:RakeFrame|undefined;
+    let checked=0,lateChecked=0,abstained=0;
     for(let tick=first-1;tick<first+4*hz;tick++){
       w.tick=tick;
       w.game.happenings=tick===first-1?[{kind:"pot_pushed",tick,hand:1,to:winners} as GameEvent]:[];
@@ -89,21 +104,59 @@ async function run(name:string,winners:SeatName[],sal:BuiltSal,decoded:Float32Ar
       if(name==="detached" && row && tick===row.tick+9){
         pot[0].heldBy="left";pot[0].where="hand";pot[0].p=[-0.7,1,0.4];
       }
+      // State published by the engine is T+1; sample drawn poses there, not
+      // at the T used in the original red command (preserved in efa13e95).
+      w.tick=tick+1;
       const poses:Record<string,Vec3>={},active:string[]=[];
       for(const t of pot){
         if(t.heldBy!==null||t.where==="away")continue;
-        const d=drawnOnMove(w,t,tick);
+        const d=drawnOnMove(w,t,w.tick);
         if(d?.hidden)continue;
         const p:Vec3=[...(d?.p??t.p)],prev=seen.get(t.id);
         if(prev && dist(prev,p)>1e-6)active.push(t.id);
         poses[t.id]=p;seen.set(t.id,p);
       }
-      w.tick=tick+1;
+      const state=snapshot(w);
+      if(row && tick===row.tick)key=bindRake(row,first,state);
+      const candidate=previous?rakePlace(key,previous,state):undefined;
+      const before=previous;
+      previous=state;
       const a=now(w),b=!row||tick>=row.tick+12?late(w):null;
       slices.push([tick-first+1,structuredClone(things)]);
       if(!row)continue;
       if(tick===row.tick)console.log(JSON.stringify({name,row,stamps:pot.map(t=>[t.id,t.owner,t.data])}));
-      frames.push({tick,active,center:active.length?mean(active.map(k=>poses[k])):null,live:a,late:b,poses});
+      const center=active.length?mean(active.map(k=>poses[k])):null;
+      const valid=name==="push"||name==="pull"||(name==="detached" && tick<row.tick+9);
+      if(valid && center){
+        expect.soft(key,name+" missing binding").toBeDefined();
+        expect.soft(candidate?dist(candidate,center):Infinity,name+" drawn at "+w.tick).toBeLessThan(1e-9);
+        if(candidate)checked++;
+        if(candidate && tick>=row.tick+12 && b)lateChecked++;
+        if(candidate && checked===1 && before){
+          const changed=structuredClone(state);
+          const part=changed.list.find(t=>t.data.mvKind==="pot")!;
+          const saved=part.data.mvSince;
+          part.data.mvSince=first-1;
+          expect(rakePlace(key,before,changed)).toBeUndefined();
+          part.data.mvSince=saved;
+          changed.list.push(structuredClone(part));
+          expect(rakePlace(key,before,changed)).toBeUndefined();
+          const bad=structuredClone(state);
+          (bad.drawn.get(part.id)!.p as Vec3)[0]=NaN;
+          expect(rakePlace(key,before,bad)).toBeUndefined();
+          expect(rakePlace(key,state,before)).toBeUndefined();
+          expect(bindRake(row,first-1,state)).toBeUndefined();
+          expect(bindRake({...row,id:"other"},first,state)).toBeUndefined();
+          const copy:Vec3=[...candidate];
+          candidate[0]=99;
+          expect(rakePlace(key,before,state)).toEqual(copy);
+          candidate[0]=copy[0];
+        }
+      }else{
+        expect.soft(candidate,name+" should abstain").toBeUndefined();
+        if(!candidate)abstained++;
+      }
+      frames.push({tick,active,center,live:a,late:b,poses,candidate});
       if(tick-row.tick+1>=pieces[row.take].seconds*hz)break;
     }
     expect(w.sound.events).toHaveLength(1);
@@ -113,8 +166,18 @@ async function run(name:string,winners:SeatName[],sal:BuiltSal,decoded:Float32Ar
     const samples=decoded[row.take];
     expect(row.rate).toBe(1);expect(row.offsetTicks).toBe(0);
     expect(samples.length/48000).toBe(pieces[row.take].seconds);
-    let moving=0,red=0,maxM=0,lateRed=0,liveFrames=0;
+    let moving=0,red=0,maxM=0,lateRed=0,liveFrames=0,offlineChecked=0;
+    // Rebuild separately from serialized things, relative ticks and absolute
+    // offset. Same registered giver; a headless reader without it must abstain.
+    const saved=JSON.parse(JSON.stringify(slices)) as [number,World["things"]][];
+    const at=(n:number)=>snapshot({...w,things:saved[n][1],tick:first+saved[n][0]});
+    const original={...voice.row,tick:voice.row.tick+first};
+    const offlineKey=bindRake(original,first,at(original.tick+1-first));
     for(const f of frames){
+      const local=f.tick+1-first;
+      const replay=local>0?rakePlace(offlineKey,at(local-1),at(local)):undefined;
+      expect.soft(replay).toEqual(f.candidate);
+      if(replay)offlineChecked++;
       const offAt=voice.track?.at(f.tick+1-first,voice.endTick)??voice.changes[0].at;
       const db=level(samples,f.tick-row.tick);
       if(f.live)liveFrames++;
@@ -126,14 +189,18 @@ async function run(name:string,winners:SeatName[],sal:BuiltSal,decoded:Float32Ar
         if(both)red++;
         if(both && f.late && dist(f.late,f.center)>.15)lateRed++;
       }
-      console.log(JSON.stringify({name,...f,offAt,db,error}));
+      console.log(JSON.stringify({name,...f,offAt,db,error,replay}));
     }
-    console.log("RESULT",JSON.stringify({name,hz,clipFrames:frames.length,liveFrames,moving,red,lateRed,maxM}));
+    console.log("RESULT",JSON.stringify({name,hz,clipFrames:frames.length,liveFrames,moving,red,lateRed,maxM,checked,lateChecked,offlineChecked,abstained}));
     expect(liveFrames).toBeGreaterThan(0);
     if(name==="empty")expect(moving).toBe(0);
     if(name==="cut")expect(pot.some(t=>t.data.mvCut===first+12)).toBe(true);
     if(name==="alone")expect(pot.some(t=>t.data.mvAlone===true)).toBe(true);
-    if(name==="push"||name==="pull")expect.soft(red,"both players >150 mm away for at least 100 ms of moving, >= -45 dBFS frames").toBeLessThan(Math.ceil(hz*.1));
+    if(name==="push"||name==="pull"){
+      expect.soft(red,"unmodified players still red").toBeGreaterThanOrEqual(Math.ceil(hz*.1));
+      expect.soft(lateChecked).toBeGreaterThan(0);
+      expect.soft(checked).toBeGreaterThanOrEqual(red);
+    }
   }finally{off();}
 }
 it("compares only while the shipped piece plays",async()=>{
