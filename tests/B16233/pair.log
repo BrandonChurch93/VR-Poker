@@ -1,0 +1,23 @@
+B16233 #3 serial pair estimate 90s KILL 180s
+2026-12-21T10:53:23.266901988Z
+  PID  PGID
+ 5274  5273
+15
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9269506048 16858296320  36% /
+fixed free bytes 16858214400
+fixed 6cfa42e37e9c8f15b6df9c1bbd6a1e6347bd6e58d0752a9b5c40f1d0bcce8c14 {"lufs":-25.29168,"truePeakDbTP":-1.01031,"samplePeakDbFS":[-2.29755,-6.60042],"windows":[{"name":"pre","ticks":[1435,1447],"seconds":[0,0.2],"stereoRmsDbFS":null,"rightOverLeftDb":null},{"name":"initial","ticks":[1452,1470],"seconds":[0.28333,0.58333],"stereoRmsDbFS":-48.25772,"rightOverLeftDb":-4.47137},{"name":"approach","ticks":[1490,1510],"seconds":[0.91667,1.25],"stereoRmsDbFS":-48.6033,"rightOverLeftDb":-4.47277},{"name":"center","ticks":[1530,1600],"seconds":[1.58333,2.75],"stereoRmsDbFS":-46.66184,"rightOverLeftDb":-4.53327},{"name":"backLeft","ticks":[1656,1670],"seconds":[3.68333,3.91667],"stereoRmsDbFS":-49.04275,"rightOverLeftDb":-4.49377},{"name":"cross","ticks":[1680,1690],"seconds":[4.08333,4.25],"stereoRmsDbFS":-46.88175,"rightOverLeftDb":-3.82347},{"name":"right","ticks":[1718,1748],"seconds":[4.71667,5.21667],"stereoRmsDbFS":-46.37351,"rightOverLeftDb":-18.87532},{"name":"stopFade","ticks":[1748,1751],"seconds":[5.21667,5.26667],"stereoRmsDbFS":-51.18488,"rightOverLeftDb":-17.61614},{"name":"earlyTail","ticks":[1751,1763],"seconds":[5.26667,5.46667],"stereoRmsDbFS":-76.97993,"rightOverLeftDb":-0.27769},{"name":"lateTail","ticks":[1763,1811],"seconds":[5.46667,6.26667],"stereoRmsDbFS":-101.19617,"rightOverLeftDb":2.50167},{"name":"afterRoom","ticks":[1811,1823],"seconds":[6.26667,6.46667],"stereoRmsDbFS":null,"rightOverLeftDb":null}]}
+moving free bytes 16856977408
+moving 87e9f5f5092d3364303b0bb77ade94ec28eb6dc4d1febbbfac0de5e23e8d4437 {"lufs":-24.55862,"truePeakDbTP":-1.01035,"samplePeakDbFS":[-2.29686,-6.03068],"windows":[{"name":"pre","ticks":[1435,1447],"seconds":[0,0.2],"stereoRmsDbFS":null,"rightOverLeftDb":null},{"name":"initial","ticks":[1452,1470],"seconds":[0.28333,0.58333],"stereoRmsDbFS":-48.09516,"rightOverLeftDb":-4.47241},{"name":"approach","ticks":[1490,1510],"seconds":[0.91667,1.25],"stereoRmsDbFS":-48.45605,"rightOverLeftDb":-1.73832},{"name":"center","ticks":[1530,1600],"seconds":[1.58333,2.75],"stereoRmsDbFS":-46.52972,"rightOverLeftDb":-0.505},{"name":"backLeft","ticks":[1656,1670],"seconds":[3.68333,3.91667],"stereoRmsDbFS":-48.88041,"rightOverLeftDb":-4.4321},{"name":"cross","ticks":[1680,1690],"seconds":[4.08333,4.25],"stereoRmsDbFS":-46.74087,"rightOverLeftDb":-0.09457},{"name":"right","ticks":[1718,1748],"seconds":[4.71667,5.21667],"stereoRmsDbFS":-46.3584,"rightOverLeftDb":6.62951},{"name":"stopFade","ticks":[1748,1751],"seconds":[5.21667,5.26667],"stereoRmsDbFS":-51.22582,"rightOverLeftDb":6.31673},{"name":"earlyTail","ticks":[1751,1763],"seconds":[5.26667,5.46667],"stereoRmsDbFS":-76.8307,"rightOverLeftDb":-0.26527},{"name":"lateTail","ticks":[1763,1811],"seconds":[5.46667,6.26667],"stereoRmsDbFS":-101.02947,"rightOverLeftDb":2.52243},{"name":"afterRoom","ticks":[1811,1823],"seconds":[6.26667,6.46667],"stereoRmsDbFS":null,"rightOverLeftDb":null}]}
+Paired proof verified
+6cfa42e37e9c8f15b6df9c1bbd6a1e6347bd6e58d0752a9b5c40f1d0bcce8c14  out/work/B16233/VR-Poker-Flame-fixed.wav
+87e9f5f5092d3364303b0bb77ade94ec28eb6dc4d1febbbfac0de5e23e8d4437  out/work/B16233/VR-Poker-Flame-moving.wav
+c3d00e12e2d7556237e75571cb363f726ad488ad52892d83e5768aa2ccd6100c  out/work/B16233/receipt.json
+274b80274001d3619f015312c0eb7a8ec63a11eaec53d6841464c38aff5df6c7  out/work/B16233/projection.json
+1f7ec15513eb6dcfb81c864642ef15f8d39ad52012b1536ab52332ed68aeaef9  out/work/B16233/capture.json
+
+real	0m4.206s
+user	0m5.162s
+sys	0m0.862s
+2026-12-21T10:53:27.476539788Z
+exit 0

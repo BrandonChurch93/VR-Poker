@@ -1,0 +1,139 @@
+B16233 #2 capture estimate 180s KILL 360s
+2026-12-21T10:52:38.277734892Z
+  PID  PGID
+ 4920  4919
+15
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9137721344 16990081024  35% /
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{
+  options: {
+    preset: 'night.later',
+    seed: 1987,
+    autoplay: false,
+    byHands: true,
+    captions: true,
+    ticks: 3539
+  },
+  freeBytes: 16978075648,
+  scriptDigest: '5d0c5c363f8f5ff3c840afc866aa20a8ec38498cc5617f4108a81af786f54f5e'
+}
+Take 119638141 5bf2bb1fdbc6eb41198ce1489bfded9f74beceae2bc78c832bb505faf689ebac [
+  {
+    tick: 1447,
+    action: 'play',
+    id: 'lighter.flame',
+    kind: 'sound',
+    at: [ -0.1139462, 0.9854084, 0.5402704 ],
+    source: 'thing:lighter',
+    gain: 1,
+    take: 0,
+    rate: 1,
+    loop: true,
+    key: 'lighter.flame',
+    offsetTicks: 0,
+    fadeTicks: 3
+  },
+  {
+    tick: 1748,
+    action: 'stop',
+    id: 'lighter.flame',
+    kind: 'sound',
+    at: null,
+    source: null,
+    gain: 0,
+    take: 0,
+    rate: 1,
+    loop: false,
+    key: 'lighter.flame',
+    offsetTicks: 0,
+    fadeTicks: 3
+  }
+]
+Reach {
+  arm: 0.56,
+  max: {
+    left: 0.5400000570667007,
+    right: 0.5400000784304944,
+    lean: 0.2652320426804422
+  },
+  allowedLean: 0.35
+} Capture {
+  bytes: 119638141,
+  sha256: '5bf2bb1fdbc6eb41198ce1489bfded9f74beceae2bc78c832bb505faf689ebac',
+  hz: 60,
+  ticks: 3539,
+  startTick: 0,
+  things: 1806,
+  hands: 1928,
+  soundRows: 126,
+  events: [
+    {
+      tick: 1447,
+      action: 'play',
+      id: 'lighter.flame',
+      kind: 'sound',
+      at: [Array],
+      source: 'thing:lighter',
+      gain: 1,
+      take: 0,
+      rate: 1,
+      loop: true,
+      key: 'lighter.flame',
+      offsetTicks: 0,
+      fadeTicks: 3
+    },
+    {
+      tick: 1748,
+      action: 'stop',
+      id: 'lighter.flame',
+      kind: 'sound',
+      at: null,
+      source: null,
+      gain: 0,
+      take: 0,
+      rate: 1,
+      loop: false,
+      key: 'lighter.flame',
+      offsetTicks: 0,
+      fadeTicks: 3
+    }
+  ],
+  fire: [
+    {
+      tick: 1531,
+      action: 'play',
+      id: 'fire.ball',
+      kind: 'sound',
+      at: [Array],
+      source: 'thing:bought.1',
+      gain: 1,
+      take: 0,
+      rate: 1,
+      loop: false,
+      key: null,
+      offsetTicks: 0,
+      fadeTicks: 0
+    }
+  ],
+  minDx: -0.1139462,
+  maxDx: 0.24239940000000001,
+  positions: 126,
+  firstRight: 1685,
+  released: {
+    state: 1749,
+    head: [ 0.1694638, 1.1412494, 0.7077185 ],
+    lighter: [ 0.408, 0.7746999999999999, 0.264 ],
+    dx: 0.23853619999999998,
+    held: null,
+    lit: false
+  },
+  standIns: []
+}
+Capture verified
+
+real	0m19.243s
+user	0m26.245s
+sys	0m1.933s
+2026-12-21T10:52:57.527283306Z
+exit 0

@@ -1,0 +1,132 @@
+{
+  "product": "80e827fab2c4a5e5d71fa7c59907467ee7d76c73",
+  "tree": "0942d302109307624c062ee4135077f997fdbb5b",
+  "observer": "2b0f9050c794584233df87558c1dcb4438aded8c",
+  "observerTree": "6ce55a1a520dc01667a59901dd46831af1caaad6",
+  "sources": [
+    "tests/B16233/capture.mjs"
+  ],
+  "input": {
+    "blob": "168b336594c2e068bd5deb4299d402f4eb086c19",
+    "compressedSha256": "0183669c9f045657d12f76d09c866d5533fa08349cc88451ce239b01035ff2e1",
+    "sha256": "5d0c5c363f8f5ff3c840afc866aa20a8ec38498cc5617f4108a81af786f54f5e",
+    "scriptDigest": "5d0c5c363f8f5ff3c840afc866aa20a8ec38498cc5617f4108a81af786f54f5e"
+  },
+  "options": {
+    "preset": "night.later",
+    "seed": 1987,
+    "autoplay": false,
+    "byHands": true,
+    "captions": true,
+    "ticks": 3539
+  },
+  "node": "v20.20.2",
+  "list": {
+    "timed": "the list read",
+    "items": 772,
+    "lines": 657,
+    "linesTimed": 635,
+    "wordRows": 635,
+    "wordKept": 597,
+    "wordTimes": true,
+    "said": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."
+  },
+  "freeBytes": 16978075648,
+  "reach": {
+    "arm": 0.56,
+    "max": {
+      "left": 0.5400000570667007,
+      "right": 0.5400000784304944,
+      "lean": 0.2652320426804422
+    },
+    "allowedLean": 0.35
+  },
+  "capture": {
+    "bytes": 119638141,
+    "sha256": "5bf2bb1fdbc6eb41198ce1489bfded9f74beceae2bc78c832bb505faf689ebac",
+    "hz": 60,
+    "ticks": 3539,
+    "startTick": 0,
+    "things": 1806,
+    "hands": 1928,
+    "soundRows": 126,
+    "events": [
+      {
+        "tick": 1447,
+        "action": "play",
+        "id": "lighter.flame",
+        "kind": "sound",
+        "at": [
+          -0.1139462,
+          0.9854084,
+          0.5402704
+        ],
+        "source": "thing:lighter",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": true,
+        "key": "lighter.flame",
+        "offsetTicks": 0,
+        "fadeTicks": 3
+      },
+      {
+        "tick": 1748,
+        "action": "stop",
+        "id": "lighter.flame",
+        "kind": "sound",
+        "at": null,
+        "source": null,
+        "gain": 0,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "lighter.flame",
+        "offsetTicks": 0,
+        "fadeTicks": 3
+      }
+    ],
+    "fire": [
+      {
+        "tick": 1531,
+        "action": "play",
+        "id": "fire.ball",
+        "kind": "sound",
+        "at": [
+          0.0406442,
+          1.0236625,
+          0.5597453
+        ],
+        "source": "thing:bought.1",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      }
+    ],
+    "minDx": -0.1139462,
+    "maxDx": 0.24239940000000001,
+    "positions": 126,
+    "firstRight": 1685,
+    "released": {
+      "state": 1749,
+      "head": [
+        0.1694638,
+        1.1412494,
+        0.7077185
+      ],
+      "lighter": [
+        0.408,
+        0.7746999999999999,
+        0.264
+      ],
+      "dx": 0.23853619999999998,
+      "held": null,
+      "lit": false
+    },
+    "standIns": []
+  }
+}

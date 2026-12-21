@@ -1,0 +1,631 @@
+{
+  "purpose": "Isolated flame loop. Both use the same recorded listener facing -Z. Control fixes lighter p at ignition only.",
+  "product": "80e827fab2c4a5e5d71fa7c59907467ee7d76c73",
+  "productTree": "0942d302109307624c062ee4135077f997fdbb5b",
+  "observer": "63623801e44d6df2fe1c84e9f338eb26f6e283cd",
+  "observerTree": "0a8230ccd931ab45bc7d98e0db606b4a39964525",
+  "diff": [
+    "tests/B16233/capture.mjs",
+    "tests/B16233/pair.mjs"
+  ],
+  "node": "v20.20.2",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "takeSha256": "5bf2bb1fdbc6eb41198ce1489bfded9f74beceae2bc78c832bb505faf689ebac",
+  "projectionSha256": "274b80274001d3619f015312c0eb7a8ec63a11eaec53d6841464c38aff5df6c7",
+  "headSha256": "28486762f02c26b4fba61af0afa7252bbebd743856ccf6d49ab92dc7d1a2341e",
+  "src": "public/audio/opus/sfx/lighter.flame.ogg",
+  "blob": "5f2292e8979a9ef8a25151410893676897c3d822",
+  "sourceSha256": "b5b5a3e4c93208c44ab3013041d3b94f456bcbefddbfdcbe639e94de0660a544",
+  "hz": 60,
+  "startTick": 1435,
+  "ticks": 388,
+  "sound": [
+    {
+      "tick": 1447,
+      "action": "play",
+      "id": "lighter.flame",
+      "kind": "sound",
+      "at": [
+        -0.1139462,
+        0.9854084,
+        0.5402704
+      ],
+      "source": "thing:lighter",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": true,
+      "key": "lighter.flame",
+      "offsetTicks": 0,
+      "fadeTicks": 3
+    },
+    {
+      "tick": 1748,
+      "action": "stop",
+      "id": "lighter.flame",
+      "kind": "sound",
+      "at": null,
+      "source": null,
+      "gain": 0,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "lighter.flame",
+      "offsetTicks": 0,
+      "fadeTicks": 3
+    }
+  ],
+  "windows": "Half-open original state ticks; levels from final stored PCM, null dB for silence. Signed R/L energy dB includes room.",
+  "outputs": {
+    "fixed": {
+      "file": "VR-Poker-Flame-fixed.wav",
+      "sha256": "6cfa42e37e9c8f15b6df9c1bbd6a1e6347bd6e58d0752a9b5c40f1d0bcce8c14",
+      "bytes": 1241644,
+      "freeBytes": 16858214400,
+      "used": {
+        "file": "public/audio/opus/sfx/lighter.flame.ogg",
+        "sha256": "b5b5a3e4c93208c44ab3013041d3b94f456bcbefddbfdcbe639e94de0660a544",
+        "by": "the list's shipped file",
+        "road": "shipped",
+        "why": "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 6.5 s, the piece's loop on the list, which the page loops",
+        "cut": {
+          "start": 0.5,
+          "end": 6.5
+        },
+        "gainDb": 0,
+        "sourceSeconds": 7,
+        "seconds": 6
+      },
+      "headSha256": "28486762f02c26b4fba61af0afa7252bbebd743856ccf6d49ab92dc7d1a2341e",
+      "played": [
+        {
+          "tick": 12,
+          "id": "lighter.flame",
+          "kind": "sound",
+          "class": "sound",
+          "take": 0,
+          "key": "lighter.flame",
+          "turnedUnderAVoice": true,
+          "seconds": 5.0667,
+          "fileGainDb": 0,
+          "gain": 1,
+          "distanceM": 0.434,
+          "placedDb": 1.55
+        }
+      ],
+      "stats": {
+        "rate": 48000,
+        "samples": 310400,
+        "seconds": 6.466666666666667,
+        "events": 2,
+        "played": 1,
+        "skipped": 0,
+        "silent": false,
+        "beforeProgram": {
+          "lufs": -29.66,
+          "truePeakDb": -5.38
+        },
+        "programGainDb": 4.37,
+        "heldByPeak": true,
+        "lufs": -25.29,
+        "truePeakDb": -1.01,
+        "highest": {
+          "seconds": 3.9837,
+          "side": "left",
+          "sampleDb": -2.3,
+          "voicesDb": null,
+          "restDb": -2.3,
+          "byAVoice": false,
+          "voices": [],
+          "others": [
+            {
+              "tick": 12,
+              "id": "lighter.flame",
+              "class": "sound"
+            }
+          ],
+          "voicesAloneTruePeakDb": null,
+          "note": "MEASURED on the mix after its one gain: the sample furthest from zero (not the true peak, which is read between samples), the voices' part and everything else's part of that one sample, the rows that sound at it (a row sounds to the end of its file, its last silence included; for a voice, its own highest sample before the room and when it is), and the true peak of the voices mixed alone at the same gain."
+        },
+        "room": {
+          "on": true,
+          "kind": "two ears (M36, kit/addenda/010)",
+          "earSamples": 48000,
+          "feed": "each sound before its place and before its fall with distance; the plain sounds after their turn under a voice",
+          "back": "the two ears added at 1, the same wherever the sound is; no send"
+        },
+        "place": {
+          "placed": {
+            "placedDb": 1.55,
+            "trims": [
+              {
+                "place": "the radio's shelf",
+                "db": -1.07
+              },
+              {
+                "place": "the fan",
+                "db": -4.53
+              },
+              {
+                "place": "the neon",
+                "db": -2.78
+              }
+            ],
+            "words": "a gain on every placed row, both ears alike, after the room is fed; the split between the ears is equal power (M40 (b))"
+          },
+          "noPlace": {
+            "how": "page",
+            "words": "no place in the take: the file's two channels folded to their mean, at 1 a side (the fold M40 (a) allows)",
+            "rows": 0,
+            "foldUnderThePage": {
+              "db": -0.15,
+              "on": "bed.room_tone, the one row of the take review.hand that has no place",
+              "words": "MEASURED on its shipped file (Dec 2, 2026): the two ears together, plain energy, the mean of the two channels at 1 a side less the two channels each at 1 (they correlate 0.93). In loudness (BS.1770, two channels) the fold reads 0.12 dB under. The manager's own rough figure was 0.15 dB (M40 (a))."
+            }
+          }
+        },
+        "voiceOverRestDb": null,
+        "voiceOverPlainDb": null,
+        "voiceBlocks": null,
+        "lines": [],
+        "duck": {
+          "on": true,
+          "depthDb": 10,
+          "rampSeconds": 0.08,
+          "rowsTurned": 1,
+          "lines": 0,
+          "stretches": 0,
+          "secondsDown": 0,
+          "instants": "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)"
+        },
+        "levels": {
+          "sound|lighter.flame|0": {
+            "class": "sound",
+            "fileLufs": null,
+            "measure": null,
+            "targetLufs": null,
+            "gainDb": 0
+          }
+        }
+      },
+      "pcm": {
+        "lufs": -25.29168,
+        "truePeakDbTP": -1.01031,
+        "samplePeakDbFS": [
+          -2.29755,
+          -6.60042
+        ],
+        "windows": [
+          {
+            "name": "pre",
+            "ticks": [
+              1435,
+              1447
+            ],
+            "seconds": [
+              0,
+              0.2
+            ],
+            "stereoRmsDbFS": null,
+            "rightOverLeftDb": null
+          },
+          {
+            "name": "initial",
+            "ticks": [
+              1452,
+              1470
+            ],
+            "seconds": [
+              0.28333,
+              0.58333
+            ],
+            "stereoRmsDbFS": -48.25772,
+            "rightOverLeftDb": -4.47137
+          },
+          {
+            "name": "approach",
+            "ticks": [
+              1490,
+              1510
+            ],
+            "seconds": [
+              0.91667,
+              1.25
+            ],
+            "stereoRmsDbFS": -48.6033,
+            "rightOverLeftDb": -4.47277
+          },
+          {
+            "name": "center",
+            "ticks": [
+              1530,
+              1600
+            ],
+            "seconds": [
+              1.58333,
+              2.75
+            ],
+            "stereoRmsDbFS": -46.66184,
+            "rightOverLeftDb": -4.53327
+          },
+          {
+            "name": "backLeft",
+            "ticks": [
+              1656,
+              1670
+            ],
+            "seconds": [
+              3.68333,
+              3.91667
+            ],
+            "stereoRmsDbFS": -49.04275,
+            "rightOverLeftDb": -4.49377
+          },
+          {
+            "name": "cross",
+            "ticks": [
+              1680,
+              1690
+            ],
+            "seconds": [
+              4.08333,
+              4.25
+            ],
+            "stereoRmsDbFS": -46.88175,
+            "rightOverLeftDb": -3.82347
+          },
+          {
+            "name": "right",
+            "ticks": [
+              1718,
+              1748
+            ],
+            "seconds": [
+              4.71667,
+              5.21667
+            ],
+            "stereoRmsDbFS": -46.37351,
+            "rightOverLeftDb": -18.87532
+          },
+          {
+            "name": "stopFade",
+            "ticks": [
+              1748,
+              1751
+            ],
+            "seconds": [
+              5.21667,
+              5.26667
+            ],
+            "stereoRmsDbFS": -51.18488,
+            "rightOverLeftDb": -17.61614
+          },
+          {
+            "name": "earlyTail",
+            "ticks": [
+              1751,
+              1763
+            ],
+            "seconds": [
+              5.26667,
+              5.46667
+            ],
+            "stereoRmsDbFS": -76.97993,
+            "rightOverLeftDb": -0.27769
+          },
+          {
+            "name": "lateTail",
+            "ticks": [
+              1763,
+              1811
+            ],
+            "seconds": [
+              5.46667,
+              6.26667
+            ],
+            "stereoRmsDbFS": -101.19617,
+            "rightOverLeftDb": 2.50167
+          },
+          {
+            "name": "afterRoom",
+            "ticks": [
+              1811,
+              1823
+            ],
+            "seconds": [
+              6.26667,
+              6.46667
+            ],
+            "stereoRmsDbFS": null,
+            "rightOverLeftDb": null
+          }
+        ]
+      }
+    },
+    "moving": {
+      "file": "VR-Poker-Flame-moving.wav",
+      "sha256": "87e9f5f5092d3364303b0bb77ade94ec28eb6dc4d1febbbfac0de5e23e8d4437",
+      "bytes": 1241644,
+      "freeBytes": 16856977408,
+      "used": {
+        "file": "public/audio/opus/sfx/lighter.flame.ogg",
+        "sha256": "b5b5a3e4c93208c44ab3013041d3b94f456bcbefddbfdcbe639e94de0660a544",
+        "by": "the list's shipped file",
+        "road": "shipped",
+        "why": "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 6.5 s, the piece's loop on the list, which the page loops",
+        "cut": {
+          "start": 0.5,
+          "end": 6.5
+        },
+        "gainDb": 0,
+        "sourceSeconds": 7,
+        "seconds": 6
+      },
+      "headSha256": "28486762f02c26b4fba61af0afa7252bbebd743856ccf6d49ab92dc7d1a2341e",
+      "played": [
+        {
+          "tick": 12,
+          "id": "lighter.flame",
+          "kind": "sound",
+          "class": "sound",
+          "take": 0,
+          "key": "lighter.flame",
+          "turnedUnderAVoice": true,
+          "seconds": 5.0667,
+          "fileGainDb": 0,
+          "gain": 1,
+          "distanceM": 0.434,
+          "placedDb": 1.55
+        }
+      ],
+      "stats": {
+        "rate": 48000,
+        "samples": 310400,
+        "seconds": 6.466666666666667,
+        "events": 2,
+        "played": 1,
+        "skipped": 0,
+        "silent": false,
+        "beforeProgram": {
+          "lufs": -29.09,
+          "truePeakDb": -5.54
+        },
+        "programGainDb": 4.53,
+        "heldByPeak": true,
+        "lufs": -24.56,
+        "truePeakDb": -1.01,
+        "highest": {
+          "seconds": 3.9837,
+          "side": "left",
+          "sampleDb": -2.3,
+          "voicesDb": null,
+          "restDb": -2.3,
+          "byAVoice": false,
+          "voices": [],
+          "others": [
+            {
+              "tick": 12,
+              "id": "lighter.flame",
+              "class": "sound"
+            }
+          ],
+          "voicesAloneTruePeakDb": null,
+          "note": "MEASURED on the mix after its one gain: the sample furthest from zero (not the true peak, which is read between samples), the voices' part and everything else's part of that one sample, the rows that sound at it (a row sounds to the end of its file, its last silence included; for a voice, its own highest sample before the room and when it is), and the true peak of the voices mixed alone at the same gain."
+        },
+        "room": {
+          "on": true,
+          "kind": "two ears (M36, kit/addenda/010)",
+          "earSamples": 48000,
+          "feed": "each sound before its place and before its fall with distance; the plain sounds after their turn under a voice",
+          "back": "the two ears added at 1, the same wherever the sound is; no send"
+        },
+        "place": {
+          "placed": {
+            "placedDb": 1.55,
+            "trims": [
+              {
+                "place": "the radio's shelf",
+                "db": -1.07
+              },
+              {
+                "place": "the fan",
+                "db": -4.53
+              },
+              {
+                "place": "the neon",
+                "db": -2.78
+              }
+            ],
+            "words": "a gain on every placed row, both ears alike, after the room is fed; the split between the ears is equal power (M40 (b))"
+          },
+          "noPlace": {
+            "how": "page",
+            "words": "no place in the take: the file's two channels folded to their mean, at 1 a side (the fold M40 (a) allows)",
+            "rows": 0,
+            "foldUnderThePage": {
+              "db": -0.15,
+              "on": "bed.room_tone, the one row of the take review.hand that has no place",
+              "words": "MEASURED on its shipped file (Dec 2, 2026): the two ears together, plain energy, the mean of the two channels at 1 a side less the two channels each at 1 (they correlate 0.93). In loudness (BS.1770, two channels) the fold reads 0.12 dB under. The manager's own rough figure was 0.15 dB (M40 (a))."
+            }
+          }
+        },
+        "voiceOverRestDb": null,
+        "voiceOverPlainDb": null,
+        "voiceBlocks": null,
+        "lines": [],
+        "duck": {
+          "on": true,
+          "depthDb": 10,
+          "rampSeconds": 0.08,
+          "rowsTurned": 1,
+          "lines": 0,
+          "stretches": 0,
+          "secondsDown": 0,
+          "instants": "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)"
+        },
+        "levels": {
+          "sound|lighter.flame|0": {
+            "class": "sound",
+            "fileLufs": null,
+            "measure": null,
+            "targetLufs": null,
+            "gainDb": 0
+          }
+        }
+      },
+      "pcm": {
+        "lufs": -24.55862,
+        "truePeakDbTP": -1.01035,
+        "samplePeakDbFS": [
+          -2.29686,
+          -6.03068
+        ],
+        "windows": [
+          {
+            "name": "pre",
+            "ticks": [
+              1435,
+              1447
+            ],
+            "seconds": [
+              0,
+              0.2
+            ],
+            "stereoRmsDbFS": null,
+            "rightOverLeftDb": null
+          },
+          {
+            "name": "initial",
+            "ticks": [
+              1452,
+              1470
+            ],
+            "seconds": [
+              0.28333,
+              0.58333
+            ],
+            "stereoRmsDbFS": -48.09516,
+            "rightOverLeftDb": -4.47241
+          },
+          {
+            "name": "approach",
+            "ticks": [
+              1490,
+              1510
+            ],
+            "seconds": [
+              0.91667,
+              1.25
+            ],
+            "stereoRmsDbFS": -48.45605,
+            "rightOverLeftDb": -1.73832
+          },
+          {
+            "name": "center",
+            "ticks": [
+              1530,
+              1600
+            ],
+            "seconds": [
+              1.58333,
+              2.75
+            ],
+            "stereoRmsDbFS": -46.52972,
+            "rightOverLeftDb": -0.505
+          },
+          {
+            "name": "backLeft",
+            "ticks": [
+              1656,
+              1670
+            ],
+            "seconds": [
+              3.68333,
+              3.91667
+            ],
+            "stereoRmsDbFS": -48.88041,
+            "rightOverLeftDb": -4.4321
+          },
+          {
+            "name": "cross",
+            "ticks": [
+              1680,
+              1690
+            ],
+            "seconds": [
+              4.08333,
+              4.25
+            ],
+            "stereoRmsDbFS": -46.74087,
+            "rightOverLeftDb": -0.09457
+          },
+          {
+            "name": "right",
+            "ticks": [
+              1718,
+              1748
+            ],
+            "seconds": [
+              4.71667,
+              5.21667
+            ],
+            "stereoRmsDbFS": -46.3584,
+            "rightOverLeftDb": 6.62951
+          },
+          {
+            "name": "stopFade",
+            "ticks": [
+              1748,
+              1751
+            ],
+            "seconds": [
+              5.21667,
+              5.26667
+            ],
+            "stereoRmsDbFS": -51.22582,
+            "rightOverLeftDb": 6.31673
+          },
+          {
+            "name": "earlyTail",
+            "ticks": [
+              1751,
+              1763
+            ],
+            "seconds": [
+              5.26667,
+              5.46667
+            ],
+            "stereoRmsDbFS": -76.8307,
+            "rightOverLeftDb": -0.26527
+          },
+          {
+            "name": "lateTail",
+            "ticks": [
+              1763,
+              1811
+            ],
+            "seconds": [
+              5.46667,
+              6.26667
+            ],
+            "stereoRmsDbFS": -101.02947,
+            "rightOverLeftDb": 2.52243
+          },
+          {
+            "name": "afterRoom",
+            "ticks": [
+              1811,
+              1823
+            ],
+            "seconds": [
+              6.26667,
+              6.46667
+            ],
+            "stereoRmsDbFS": null,
+            "rightOverLeftDb": null
+          }
+        ]
+      }
+    }
+  }
+}
