@@ -1,0 +1,274 @@
+03c967d65caf2cb58e0fbcdb5fd024735fa1ef86
+b533475dfb11b902c661d8a2cd5c944955d3664d0a5777f5feb90908b2dcddbd  tests/B16392/archive.ts
+8e26387bf05fd060e60de1ac07b22d6b0737125c53fcb5ba4c553dafcbf4377a  tests/B16392/enclosure.test.ts
+cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f  public/assets/men/vince-head.rough.glb
+29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843  public/assets/men/vince-head.film.glb
+63176a19f37633ba783d236740cbbb4638a8280dc1481e60a7603bcf1427adb0  -
+0bcd2f5a90fb7dbee58d2509cc6a41c17b9a58574c4939bacc5f203efc2892cd  -
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Mon Dec 21 12:54:55 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16485257216 9642545152  64% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16392/enclosure.test.ts --maxWorkers=1 --reporter=verbose --no-color
+
+
+ RUN  v4.1.12 /home/user/workspace/B16355
+
+stdout | tests/B16392/enclosure.test.ts > rough: bound every archived pose for every possible roll
+tagged {"tier":"rough","mesh":"head","triangles":2493,"matrix":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0.10773000121116638,1],"morphs":68,"skinned":false}
+bounds {"tier":"rough","all":2493,"mixed":179,"maxMorph":0.005161186860540335,"front":0.0009605777578972812,"radius":0.04230526126322273,"rollRadius":0.031053531206489175,"eps":0.000001}
+pose {"tier":"rough","grip":"-88","tick":1149,"gap":0.1189455705681226,"nearest":"head:4995","plane":0.07664030930489987,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1150,"gap":0.11439777686525873,"nearest":"head:4995","plane":0.072092515602036,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1151,"gap":0.10988208765540211,"nearest":"head:4995","plane":0.06757682639217938,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1152,"gap":0.10540644744151927,"nearest":"head:4995","plane":0.06310118617829653,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1153,"gap":0.10097445091854498,"nearest":"head:4995","plane":0.05866918965532225,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1154,"gap":0.09658930235898663,"nearest":"head:4995","plane":0.05428704090600889,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1155,"gap":0.09223571944859368,"nearest":"head:4995","plane":0.049955433320432854,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1156,"gap":0.08793584151321975,"nearest":"head:4995","plane":0.0456939176010807,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1157,"gap":0.08369029550231588,"nearest":"head:4995","plane":0.041441653624394933,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1158,"gap":0.07950768626830608,"nearest":"head:4995","plane":0.037218399122750975,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1159,"gap":0.07534132478657155,"nearest":"head:5779","plane":0.03303606352334881,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1160,"gap":0.07128834006330509,"nearest":"head:5779","plane":0.028983078800082357,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1161,"gap":0.06734705687571428,"nearest":"head:5779","plane":0.02504179561249155,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1162,"gap":0.0635382024247025,"nearest":"head:5779","plane":0.021232941161479765,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1163,"gap":0.05981438612554008,"nearest":"head:5001","plane":0.01750912486231735,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1164,"gap":0.05634794711554487,"nearest":"head:5779","plane":0.01404372107888957,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1165,"gap":0.052971280817141544,"nearest":"head:5779","plane":0.010796388275955332,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1166,"gap":0.04959290124398152,"nearest":"head:5759","plane":0.007779794250531741,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1167,"gap":0.04626613780885673,"nearest":"head:5759","plane":0.004910114414004553,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1168,"gap":0.0433431745007143,"nearest":"head:5759","plane":0.002205387001004473,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1169,"gap":0.040811829429269315,"nearest":"head:5759","plane":-0.0014934318339534167,"candidates":4,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1170,"gap":0.03874820053579974,"nearest":"head:5759","plane":-0.003556377202722061,"candidates":15,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1171,"gap":0.03693988266774515,"nearest":"head:5759","plane":-0.00520433829038338,"candidates":23,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1172,"gap":0.03549553346075436,"nearest":"head:5765","plane":-0.006809727802468371,"candidates":29,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1173,"gap":0.035277934879512265,"nearest":"head:4981","plane":-0.007027326383710467,"candidates":25,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1174,"gap":0.03645427440643119,"nearest":"head:4981","plane":-0.005850986856791543,"candidates":17,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1175,"gap":0.03756600595805011,"nearest":"head:4981","plane":-0.004739255305172621,"candidates":12,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1176,"gap":0.036284208137625215,"nearest":"head:4981","plane":-0.006021053125597517,"candidates":21,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1177,"gap":0.03511377777066936,"nearest":"head:4981","plane":-0.007191483492553372,"candidates":25,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1178,"gap":0.03539604057431766,"nearest":"head:5765","plane":-0.0069092206889050725,"candidates":29,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1179,"gap":0.036718922327074084,"nearest":"head:5759","plane":-0.0054719753179991795,"candidates":27,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1180,"gap":0.03837554804426029,"nearest":"head:5759","plane":-0.00392971321896244,"candidates":15,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1181,"gap":0.04046689155751678,"nearest":"head:5759","plane":-0.001493848914068817,"candidates":7,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1182,"gap":0.04302733631987973,"nearest":"head:5759","plane":0.0020186657141926453,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1183,"gap":0.045883468742400034,"nearest":"head:5759","plane":0.004359104739745975,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1184,"gap":0.04915389161512293,"nearest":"head:5781","plane":0.007189882161184075,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1185,"gap":0.05253192635032678,"nearest":"head:5782","plane":0.01028824846168689,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1186,"gap":0.05591498232474443,"nearest":"head:5001","plane":0.013609721061521696,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1187,"gap":0.05934805393924868,"nearest":"head:5001","plane":0.017042792676025945,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1188,"gap":0.0630621513561841,"nearest":"head:5001","plane":0.020756890092961375,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1189,"gap":0.06695862488488036,"nearest":"head:5001","plane":0.024653363621657626,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1190,"gap":0.0710044237599187,"nearest":"head:5779","plane":0.028699162496695962,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1191,"gap":0.07512153101848394,"nearest":"head:5779","plane":0.03281626975526121,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1192,"gap":0.0793923471508582,"nearest":"head:5779","plane":0.03708708588763547,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1193,"gap":0.08374388622188557,"nearest":"head:5779","plane":0.04143862495866284,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1194,"gap":0.0881634796414709,"nearest":"head:5779","plane":0.04585821837824816,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1195,"gap":0.09261933312877307,"nearest":"head:4995","plane":0.05032636419965299,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1196,"gap":0.09711035878869848,"nearest":"head:4995","plane":0.054858498032358455,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1197,"gap":0.10164064035322444,"nearest":"head:4995","plane":0.059382801263849844,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1198,"gap":0.10620490290826626,"nearest":"head:4995","plane":0.06392086830739396,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1199,"gap":0.11081882231823365,"nearest":"head:4995","plane":0.06851877525300024,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1200,"gap":0.11543984969430447,"nearest":"head:4995","plane":0.07313473964826853,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-88","tick":1201,"gap":0.1200837602718548,"nearest":"head:4995","plane":0.07777849900863207,"candidates":0,"excluded":360,"definite":0}
+summary {"tier":"rough","grip":"-88","minTip":0.03511377777066936,"minTick":1177,"minPlane":-0.007191483492553372,"missed":[1149,1150,1151,1152,1153,1154,1155,1156,1157,1158,1159,1160,1161,1162,1163,1164,1165,1166,1167,1168,1169,1170,1171,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1182,1183,1184,1185,1186,1187,1188,1189,1190,1191,1192,1193,1194,1195,1196,1197,1198,1199,1200,1201],"uncertain":[],"guaranteed":[],"possible":[]}
+pose {"tier":"rough","grip":"-125","tick":1149,"gap":0.09758910993931472,"nearest":"head:5120","plane":0.09394019480619985,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1150,"gap":0.09312957554316205,"nearest":"head:5120","plane":0.08949069829250349,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1151,"gap":0.08867890112965049,"nearest":"head:5120","plane":0.08506894908398378,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1152,"gap":0.08422052031491134,"nearest":"head:5120","plane":0.08061946434870497,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1153,"gap":0.0797633120133753,"nearest":"head:5120","plane":0.07616999987447283,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1154,"gap":0.07530744378037582,"nearest":"head:5120","plane":0.07172051513919404,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1155,"gap":0.07085857921053501,"nearest":"head:5120","plane":0.06730206743148869,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1156,"gap":0.06640485511670657,"nearest":"head:5120","plane":0.06285260295725649,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1157,"gap":0.06195326412048554,"nearest":"head:5120","plane":0.05840310644356004,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1158,"gap":0.05750434620322849,"nearest":"head:5120","plane":0.0539536419693279,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1159,"gap":0.053058172806393585,"nearest":"head:5120","plane":0.04953804139772262,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1160,"gap":0.04861406723815915,"nearest":"head:5120","plane":0.0450885566624438,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1161,"gap":0.04417503895516769,"nearest":"head:5120","plane":0.0406391894032252,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1162,"gap":0.03974415076239363,"nearest":"head:5019","plane":0.03618970466794639,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1163,"gap":0.035343885354393915,"nearest":"head:5019","plane":0.031776741587221415,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1164,"gap":0.031030392548613533,"nearest":"head:5019","plane":0.027327265334571704,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1165,"gap":0.026828332076610756,"nearest":"head:5019","plane":0.022877780599292834,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1166,"gap":0.02269125675884584,"nearest":"head:5888","plane":0.018428413340074317,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1167,"gap":0.01859156687783936,"nearest":"head:5019","plane":0.01401775700447051,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1168,"gap":0.014519801536758149,"nearest":"head:5019","plane":0.009568272269191668,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1169,"gap":0.010448074386405017,"nearest":"head:5019","plane":0.0051188077949595,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1170,"gap":0.006394876154939999,"nearest":"head:5019","plane":0.0006693230596807416,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1171,"gap":0.004904994683299631,"nearest":"head:5815","plane":-0.0012705171951519394,"candidates":6,"excluded":328,"definite":28,"witness":"209:head:6080","edge":"209:head:6080"}
+pose {"tier":"rough","grip":"-125","tick":1172,"gap":0.005155739606067798,"nearest":"head:5816","plane":-0.0014585209436492512,"candidates":6,"excluded":327,"definite":31,"witness":"206:head:6080","edge":"206:head:6080"}
+pose {"tier":"rough","grip":"-125","tick":1173,"gap":0.005202204275335555,"nearest":"head:5816","plane":-0.0016788708127104717,"candidates":12,"excluded":326,"definite":32,"witness":"203:head:6080","edge":"203:head:6080"}
+pose {"tier":"rough","grip":"-125","tick":1174,"gap":0.005297850252863786,"nearest":"head:5002","plane":-0.001936605230211737,"candidates":12,"excluded":319,"definite":34,"witness":"178:head:6158","edge":"177:head:5061"}
+pose {"tier":"rough","grip":"-125","tick":1175,"gap":0.0049830229029200375,"nearest":"head:5002","plane":-0.00225579607471237,"candidates":20,"excluded":294,"definite":61,"witness":"170:head:6158","edge":"168:head:5120"}
+pose {"tier":"rough","grip":"-125","tick":1176,"gap":0.005169298634657542,"nearest":"head:5002","plane":-0.00195512791001425,"candidates":12,"excluded":316,"definite":36,"witness":"177:head:6158","edge":"177:head:5061"}
+pose {"tier":"rough","grip":"-125","tick":1177,"gap":0.00509673953467477,"nearest":"head:5816","plane":-0.001696790995649085,"candidates":12,"excluded":325,"definite":32,"witness":"202:head:6080","edge":"202:head:6080"}
+pose {"tier":"rough","grip":"-125","tick":1178,"gap":0.00504491067173452,"nearest":"head:5816","plane":-0.001475843816564311,"candidates":6,"excluded":326,"definite":31,"witness":"205:head:6080","edge":"205:head:6080"}
+pose {"tier":"rough","grip":"-125","tick":1179,"gap":0.004794334019853371,"nearest":"head:5815","plane":-0.0013051289547438187,"candidates":6,"excluded":327,"definite":30,"witness":"208:head:6080","edge":"207:head:6080"}
+pose {"tier":"rough","grip":"-125","tick":1180,"gap":0.0064059315486482814,"nearest":"head:5815","plane":0.0007960471853923163,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1181,"gap":0.010415439480857505,"nearest":"head:5019","plane":0.005245531920671074,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1182,"gap":0.014487166631210609,"nearest":"head:5019","plane":0.009694996394903243,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1183,"gap":0.018547503221219983,"nearest":"head:5019","plane":0.014188859946766729,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1184,"gap":0.02261926856230122,"nearest":"head:5019","plane":0.018638344682045515,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1185,"gap":0.02672239152012561,"nearest":"head:5019","plane":0.023087711941264116,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1186,"gap":0.03096489730285064,"nearest":"head:5019","plane":0.027537196676542874,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1187,"gap":0.03531679683584935,"nearest":"head:5019","plane":0.03203145732015689,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1188,"gap":0.039738470962074814,"nearest":"head:5019","plane":0.03648094205543565,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1189,"gap":0.04419495367645503,"nearest":"head:5061","plane":0.040930426790714465,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1190,"gap":0.048652638315920094,"nearest":"head:5061","plane":0.045379794049933066,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1191,"gap":0.05312045324606374,"nearest":"head:5061","plane":0.04987406317617616,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1192,"gap":0.05757811592162118,"nearest":"head:5061","plane":0.054323547911454946,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1193,"gap":0.06203613883918374,"nearest":"head:5061","plane":0.058773012385687114,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1194,"gap":0.066494484907976,"nearest":"head:5061","plane":0.06322250889938348,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1195,"gap":0.07096143239565027,"nearest":"head:5061","plane":0.06771635219020038,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1196,"gap":0.07541952687260171,"nearest":"head:5061","plane":0.07216573971046554,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1197,"gap":0.07987795451485802,"nearest":"head:5061","plane":0.07661522444574435,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1198,"gap":0.08433656155455119,"nearest":"head:5061","plane":0.08106468891997652,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1199,"gap":0.08880289635631261,"nearest":"head:5061","plane":0.08555774499602516,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1200,"gap":0.09326137253997875,"nearest":"head:5061","plane":0.09000720947025732,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"rough","grip":"-125","tick":1201,"gap":0.09772003353133803,"nearest":"head:5061","plane":0.09445670598395371,"candidates":0,"excluded":360,"definite":0}
+summary {"tier":"rough","grip":"-125","minTip":0.004794334019853371,"minTick":1179,"minPlane":-0.00225579607471237,"missed":[1149,1150,1151,1152,1153,1154,1155,1156,1157,1158,1159,1160,1161,1162,1163,1164,1165,1166,1167,1168,1169,1170,1180,1181,1182,1183,1184,1185,1186,1187,1188,1189,1190,1191,1192,1193,1194,1195,1196,1197,1198,1199,1200,1201],"uncertain":[1171,1172,1173,1174,1175,1176,1177,1178,1179],"guaranteed":[],"possible":[1171,1172,1173,1174,1175,1176,1177,1178,1179]}
+
+ ✓ |unit| tests/B16392/enclosure.test.ts > rough: bound every archived pose for every possible roll 288ms
+stdout | tests/B16392/enclosure.test.ts > film: bound every archived pose for every possible roll
+tagged {"tier":"film","mesh":"head","triangles":11062,"matrix":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0.10773000121116638,1],"morphs":68,"skinned":false}
+bounds {"tier":"film","all":11062,"mixed":283,"maxMorph":0.005138678939095565,"front":0.0009605777578972812,"radius":0.04230526126322273,"rollRadius":0.031053531206489175,"eps":0.000001}
+pose {"tier":"film","grip":"-88","tick":1149,"gap":0.11825187626961946,"nearest":"head:21297","plane":0.07763724140162626,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1150,"gap":0.11368145601759182,"nearest":"head:21297","plane":0.07327141913581621,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1151,"gap":0.1091449484759741,"nearest":"head:21297","plane":0.06889895124011386,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1152,"gap":0.10464334656849537,"nearest":"head:21297","plane":0.06455905832202188,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1153,"gap":0.10018340762906354,"nearest":"head:21297","plane":0.06024405499043704,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1154,"gap":0.09577114813863065,"nearest":"head:21297","plane":0.05587510402487576,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1155,"gap":0.09141164416290039,"nearest":"head:21297","plane":0.05147204265418526,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1156,"gap":0.08707954483503834,"nearest":"head:21301","plane":0.047189790886720165,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1157,"gap":0.08277814936809216,"nearest":"head:21301","plane":0.04297927246060651,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1158,"gap":0.07855246693869594,"nearest":"head:21301","plane":0.038851575730840526,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1159,"gap":0.07438397481064023,"nearest":"head:21301","plane":0.034732669186649204,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1160,"gap":0.0703479236471795,"nearest":"head:21301","plane":0.030807069325706968,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1161,"gap":0.06643475434453734,"nearest":"head:21301","plane":0.027011919554636638,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1162,"gap":0.06266742542809793,"nearest":"head:21301","plane":0.023277571795071186,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1163,"gap":0.05902565486377802,"nearest":"head:21301","plane":0.0194146437379508,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1164,"gap":0.05563485035509039,"nearest":"head:21301","plane":0.01546817346246272,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1165,"gap":0.052449967693468484,"nearest":"head:21185","plane":0.01117531444445882,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1166,"gap":0.048922156113803614,"nearest":"head:21185","plane":0.008075540701431627,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1167,"gap":0.04554798750493631,"nearest":"head:21185","plane":0.005138045452152698,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1168,"gap":0.04259749634293601,"nearest":"head:21185","plane":0.0021737670735284195,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1169,"gap":0.040042147562162934,"nearest":"head:21185","plane":-0.0017377191088804493,"candidates":8,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1170,"gap":0.03795212009675562,"nearest":"head:21187","plane":-0.004343479737380002,"candidates":33,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1171,"gap":0.03605949359710724,"nearest":"head:21187","plane":-0.0060226298670201794,"candidates":53,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1172,"gap":0.03425106278349132,"nearest":"head:21194","plane":-0.0077180352308101954,"candidates":67,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1173,"gap":0.033823445759178394,"nearest":"head:21193","plane":-0.00797458709196458,"candidates":64,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1174,"gap":0.034854721704137316,"nearest":"head:21196","plane":-0.006999677287977235,"candidates":49,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1175,"gap":0.035845389410339865,"nearest":"head:21195","plane":-0.006393598041575681,"candidates":36,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1176,"gap":0.03466170310168302,"nearest":"head:21196","plane":-0.007217161204308403,"candidates":51,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1177,"gap":0.033626590664302826,"nearest":"head:21193","plane":-0.008200860458812714,"candidates":67,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1178,"gap":0.03411021078355018,"nearest":"head:21194","plane":-0.007841987897428772,"candidates":67,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1179,"gap":0.035797646407510715,"nearest":"head:21187","plane":-0.006340905277627172,"candidates":55,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1180,"gap":0.03751764556407446,"nearest":"head:21187","plane":-0.004787601845667282,"candidates":37,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1181,"gap":0.03963090602227947,"nearest":"head:21185","plane":-0.001144178821396659,"candidates":10,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1182,"gap":0.042220123513128004,"nearest":"head:21185","plane":0.002102370385149109,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1183,"gap":0.04508848621065779,"nearest":"head:21185","plane":0.004493939095539905,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1184,"gap":0.048403982732650994,"nearest":"head:21185","plane":0.007865797809610591,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1185,"gap":0.05197904722475835,"nearest":"head:21185","plane":0.011570239052554082,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1186,"gap":0.05536085869938964,"nearest":"head:21301","plane":0.01557692862598661,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1187,"gap":0.05873220700868668,"nearest":"head:21301","plane":0.01897012665982143,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1188,"gap":0.062372977157350525,"nearest":"head:21301","plane":0.022509653751864908,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1189,"gap":0.06620690593525044,"nearest":"head:21301","plane":0.026247638856274666,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1190,"gap":0.07019944205483378,"nearest":"head:21301","plane":0.03015032607904572,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1191,"gap":0.07429318647070624,"nearest":"head:21301","plane":0.03458293535793482,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1192,"gap":0.07853063705029514,"nearest":"head:21301","plane":0.038798347865469186,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1193,"gap":0.08285836593560128,"nearest":"head:21301","plane":0.04299725067382392,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1194,"gap":0.08726188111028832,"nearest":"head:21301","plane":0.04717976309351301,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1195,"gap":0.09172637488441927,"nearest":"head:21301","plane":0.05164919341243653,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1196,"gap":0.09625266757928821,"nearest":"head:21301","plane":0.05579855960119207,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1197,"gap":0.10082438737219752,"nearest":"head:21301","plane":0.06021281616706166,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1198,"gap":0.10543532968152165,"nearest":"head:21301","plane":0.06478063522743086,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1199,"gap":0.11010563644079552,"nearest":"head:21297","plane":0.06938078562622195,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1200,"gap":0.11473566408154864,"nearest":"head:21297","plane":0.07401303491482389,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-88","tick":1201,"gap":0.11939194067181019,"nearest":"head:21297","plane":0.07864999252450242,"candidates":0,"excluded":360,"definite":0}
+summary {"tier":"film","grip":"-88","minTip":0.033626590664302826,"minTick":1177,"minPlane":-0.008200860458812714,"missed":[1149,1150,1151,1152,1153,1154,1155,1156,1157,1158,1159,1160,1161,1162,1163,1164,1165,1166,1167,1168,1169,1170,1171,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1182,1183,1184,1185,1186,1187,1188,1189,1190,1191,1192,1193,1194,1195,1196,1197,1198,1199,1200,1201],"uncertain":[],"guaranteed":[],"possible":[]}
+pose {"tier":"film","grip":"-125","tick":1149,"gap":0.09685534484665664,"nearest":"head:22559","plane":0.09284171063456688,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1150,"gap":0.09242600858771424,"nearest":"head:22559","plane":0.08839221412087052,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1151,"gap":0.08800015063258003,"nearest":"head:22559","plane":0.08397046491235081,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1152,"gap":0.08358272263235061,"nearest":"head:22559","plane":0.079520980177072,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1153,"gap":0.0791739305712682,"nearest":"head:22559","plane":0.07507151570283986,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1154,"gap":0.07477525810570852,"nearest":"head:22559","plane":0.07062203096756105,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1155,"gap":0.07037428441970868,"nearest":"head:22559","plane":0.06620358325985572,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1156,"gap":0.06599822133936169,"nearest":"head:22559","plane":0.06175411878562349,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1157,"gap":0.061541077515243243,"nearest":"head:22351","plane":0.05730462227192707,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1158,"gap":0.0570946942732976,"nearest":"head:22351","plane":0.05285515779769493,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1159,"gap":0.0526645036378159,"nearest":"head:22157","plane":0.04843955722608965,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1160,"gap":0.04826084420268461,"nearest":"head:22157","plane":0.043990072490810835,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1161,"gap":0.043909589416194376,"nearest":"head:22157","plane":0.039540705231592206,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1162,"gap":0.0396277229199085,"nearest":"head:22157","plane":0.03509122049631342,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1163,"gap":0.03539241602923905,"nearest":"head:22157","plane":0.030678257415588422,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1164,"gap":0.031168106342433975,"nearest":"head:22157","plane":0.026228781162938707,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1165,"gap":0.02683948300955705,"nearest":"head:21971","plane":0.021779296427659866,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1166,"gap":0.022488355701722165,"nearest":"head:21971","plane":0.01732992916844135,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1167,"gap":0.01818245018479301,"nearest":"head:21793","plane":0.012919272832837541,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1168,"gap":0.013966620409859869,"nearest":"head:21795","plane":0.0084697880975587,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1169,"gap":0.009792159757183169,"nearest":"head:21795","plane":0.004020323623326503,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1170,"gap":0.005630391012172195,"nearest":"head:21796","plane":-0.0004291611119522547,"candidates":10,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1171,"gap":0.003936885433676859,"nearest":"head:21621","plane":-0.002369001366784908,"candidates":59,"excluded":291,"definite":63,"witness":"179:head:22560","edge":"179:head:22560"}
+pose {"tier":"film","grip":"-125","tick":1172,"gap":0.004217117514311552,"nearest":"head:21623","plane":-0.0025570051152822197,"candidates":59,"excluded":292,"definite":65,"witness":"178:head:22560","edge":"178:head:22560"}
+pose {"tier":"film","grip":"-125","tick":1173,"gap":0.004538674216520284,"nearest":"head:21623","plane":-0.00277735498434344,"candidates":56,"excluded":293,"definite":65,"witness":"176:head:22560","edge":"176:head:22560"}
+pose {"tier":"film","grip":"-125","tick":1174,"gap":0.004839087621458499,"nearest":"head:21625","plane":-0.0030350894018447054,"candidates":63,"excluded":294,"definite":64,"witness":"175:head:22560","edge":"175:head:22560"}
+pose {"tier":"film","grip":"-125","tick":1175,"gap":0.005226775599360654,"nearest":"head:21628","plane":-0.003354280246345394,"candidates":74,"excluded":279,"definite":77,"witness":"161:head:22352","edge":"160:head:22349"}
+pose {"tier":"film","grip":"-125","tick":1176,"gap":0.004747927772349411,"nearest":"head:21625","plane":-0.0030536120816472183,"candidates":63,"excluded":292,"definite":66,"witness":"174:head:22560","edge":"174:head:22560"}
+pose {"tier":"film","grip":"-125","tick":1177,"gap":0.0044369600996631555,"nearest":"head:21626","plane":-0.0027952751672820535,"candidates":56,"excluded":291,"definite":66,"witness":"175:head:22560","edge":"175:head:22560"}
+pose {"tier":"film","grip":"-125","tick":1178,"gap":0.004118676030982926,"nearest":"head:21623","plane":-0.0025743279881972796,"candidates":61,"excluded":291,"definite":67,"witness":"177:head:22560","edge":"177:head:22560"}
+pose {"tier":"film","grip":"-125","tick":1179,"gap":0.0038042106383632457,"nearest":"head:21623","plane":-0.002403613126376815,"candidates":65,"excluded":288,"definite":70,"witness":"177:head:22560","edge":"177:head:22560"}
+pose {"tier":"film","grip":"-125","tick":1180,"gap":0.005701787283688766,"nearest":"head:21795","plane":-0.0003024369862406522,"candidates":6,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1181,"gap":0.009893310626042054,"nearest":"head:21795","plane":0.004147047749038106,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1182,"gap":0.014084799255313,"nearest":"head:21795","plane":0.008596512223270274,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1183,"gap":0.018356428837666482,"nearest":"head:21974","plane":0.01309037577513376,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1184,"gap":0.022628118646318904,"nearest":"head:21971","plane":0.017539860510412546,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1185,"gap":0.02692960600282127,"nearest":"head:22160","plane":0.021989227769631147,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1186,"gap":0.031151336330894657,"nearest":"head:22160","plane":0.026438712504909877,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1187,"gap":0.03537614766832614,"nearest":"head:22159","plane":0.0309329731485239,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1188,"gap":0.0396291650258646,"nearest":"head:22157","plane":0.035382457883802655,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1189,"gap":0.04393939156026998,"nearest":"head:22157","plane":0.03983194261908147,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1190,"gap":0.04831387960308651,"nearest":"head:22157","plane":0.0442813098783001,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1191,"gap":0.05270268358851018,"nearest":"head:22355","plane":0.04877557900454319,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1192,"gap":0.057067558294116645,"nearest":"head:22355","plane":0.05322506373982195,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1193,"gap":0.061450254948244805,"nearest":"head:22353","plane":0.057674528214054145,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1194,"gap":0.0658569248956388,"nearest":"head:22559","plane":0.062124024727750506,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1195,"gap":0.07027191271754668,"nearest":"head:22559","plane":0.06661786801856741,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1196,"gap":0.07470265019716554,"nearest":"head:22559","plane":0.07106725553883254,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1197,"gap":0.0791406058334942,"nearest":"head:22559","plane":0.07551674027411139,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1198,"gap":0.08358452822189696,"nearest":"head:22559","plane":0.07996620474834355,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1199,"gap":0.0880452224690179,"nearest":"head:22559","plane":0.08445926082439219,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1200,"gap":0.09250095973488943,"nearest":"head:22559","plane":0.08890872529862436,"candidates":0,"excluded":360,"definite":0}
+pose {"tier":"film","grip":"-125","tick":1201,"gap":0.09696024793739745,"nearest":"head:22559","plane":0.09335822181232074,"candidates":0,"excluded":360,"definite":0}
+summary {"tier":"film","grip":"-125","minTip":0.0038042106383632457,"minTick":1179,"minPlane":-0.003354280246345394,"missed":[1149,1150,1151,1152,1153,1154,1155,1156,1157,1158,1159,1160,1161,1162,1163,1164,1165,1166,1167,1168,1169,1170,1180,1181,1182,1183,1184,1185,1186,1187,1188,1189,1190,1191,1192,1193,1194,1195,1196,1197,1198,1199,1200,1201],"uncertain":[1171,1172,1173,1174,1175,1176,1177,1178,1179],"guaranteed":[],"possible":[1171,1172,1173,1174,1175,1176,1177,1178,1179]}
+
+ ✓ |unit| tests/B16392/enclosure.test.ts > film: bound every archived pose for every possible roll 344ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:54:57
+   Duration  3.56s (transform 2.19s, setup 0ms, import 2.77s, tests 634ms, environment 0ms)
+
+test exit 0
+Mon Dec 21 12:55:01 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16485298176 9642504192  64% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit 0
+Mon Dec 21 12:55:10 UTC 2026
