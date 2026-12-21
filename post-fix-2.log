@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=false
+{
+  cancel: [33mfalse[39m,
+  queued: [33m525[39m,
+  fresh: [33m705[39m,
+  settled: {
+    open: [33mfalse[39m,
+    presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m ],
+    changes: [ [33m504[39m, [33m580[39m ]
+  },
+  changes: [ [33m504[39m, [33m580[39m, [33m756[39m ],
+  presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m, [32m'watch.help'[39m ],
+  open: [33mtrue[39m
+}
+
+ ✓ |unit| tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=false 1447ms
+stdout | tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=true
+{
+  cancel: [33mtrue[39m,
+  queued: [33m525[39m,
+  fresh: [33m705[39m,
+  settled: { open: [33mtrue[39m, presses: [ [32m'watch.help'[39m ], changes: [ [33m504[39m ] },
+  changes: [ [33m504[39m, [33m756[39m ],
+  presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m ],
+  open: [33mfalse[39m
+}
+
+ ✓ |unit| tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=true 130ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  04:31:05
+   Duration  4.66s (transform 2.29s, setup 0ms, import 2.91s, tests 1.58s, environment 0ms)
+
