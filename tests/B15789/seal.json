@@ -1,0 +1,16 @@
+[
+  {
+    "file": "BJ-from-BI.tar.gz",
+    "count": 31,
+    "size": 2261213,
+    "archiveBytes": 780149,
+    "sha256": "d6573cbe0f964b11100441b0c618793d791a1b40d68d22e11bebeec8e1f0eec8"
+  },
+  {
+    "file": "BJ-full.tar.gz",
+    "count": 128,
+    "size": 143874517,
+    "archiveBytes": 119916589,
+    "sha256": "aefb5dbbb64f3a475adb8c82d8de5c0ca003b93c0cbf91474fa61c7770a995d9"
+  }
+]
