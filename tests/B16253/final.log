@@ -1,0 +1,252 @@
+Mon Dec 21 04:04:36 MST 2026
+15
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19295240192 6832562176  74% /
+0ab5edb634a703221710627207f2e5bfb647859a
+[agent/b16253-tape 1eb2bbbb] B16253: follow both speaker rows of the precise purchased deck during replay
+ 1 file changed, 26 insertions(+), 5 deletions(-)
+1eb2bbbbfd56c0e1ed6163d5758264541586bc2b
+2d96556b4517ab020303642988e4dc016f914600
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+3762ccecf85d58ebde9a0013b0083c2f0e3641b73b71d111e3e6af82c48fbe0b  tests/B16253/comparison.test.ts
+d3242d6352dbd6c8c05b5932ca7a8e1c49f561fb3c59442ad6db83ede12a568b  tests/B16253/tape.test.ts
+3dd9840081449d4d327c8933d0373f3c7fa90a9ba804388e09e0df8c31d6e9cd  out/work/b16253/mix.mjs
+2082a7ee9d13e72cf0e662dfadc9f60c232507360d8e9cbc975a9b144fa884c6  tools/mix.mjs
+4d39ad3445c06edc8f38d97ad96822e98682f5bf46d439cbfc48b5a0b5e821b2  tools/lib/mixer.mjs
+33e4924cd0af2a5be571a271cc2ae8079a120c52a10362a627f805d4e3e6bb61  public/audio/opus/music/tape.donnie.ogg
+bf617b91c1016b114a68636392e2a83fc96a123ff66a1088192564665481def6  public/audio/opus/sfx/tape.hiss.ogg
+9322557b721f5bb9df86fa448f672bbcef9b4def04b08258c14bb9121790cc99  public/audio/opus/sfx/tape.buttons.1.ogg
+893ac87f117fc94481b737ac4324a7b5408542aa78d79c8ef19fac8238f671ce  public/audio/opus/sfx/bed.radio_static.ogg
+Mon Dec 21 04:04:37 MST 2026
+15
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19295334400 6832467968  74% /
+
+ RUN  v4.1.12 /home/user/workspace/lean
+
+stdout | tests/tools.mixsilent.test.ts > the night of B8628 made again: E2.05 not ready at its start, live, seed 1987, the list read > the talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one
+MEASURED: E2.05 talk 6592-6828 (236 ticks, silent; its file 315 ticks), row silent:true; next line A6.27 at 6840; before B8637 the mix laid E2.05 to tick 6907, 67 ticks over A6.27; now it lays none of it. The page's 109.87 s to 113.80 s are measures.
+
+ ✓  unit  tests/tools.mixsilent.test.ts (4 tests) 9129ms
+     ✓ lays nothing of it down: the mix is the mix without the row, sample for sample; its file is not asked for; no turn under a voice; skipped with its own reason  688ms
+     ✓ the same row without the mark is played whole and turns the plain sound down: a take whose lines were all ready is fully voiced  421ms
+     ✓ the talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one  8015ms
+ ✓  unit  tests/tools.duck.test.ts (13 tests) 5433ms
+     ✓ lays the same gain over time on a plain sound as mixerDuckOf says, across the start and the end of a line  1094ms
+     ✓ names the mix's highest sample: when, on which side, the voices' part of it and the rows that sound there  824ms
+     ✓ turns nothing but the rows it is told: a bed, the radio and the voice itself keep their level under a line  1223ms
+     ✓ turns the plain sound's share of the room with it, and measures the voices over the rest block by block and line by line  2277ms
+stdout | tests/tools.duckfurther.test.ts > a plain sound that stands further down under a voice, in the mix (renderMix, B8650) > lays it the further dB under the other plain sounds while the line sounds, and at its own level before and after
+Further under a voice, the mixer, MEASURED on made-up files: the release against its own level at 1 s before 0.00 dB, after 0.00 dB; at 3 s before -10.00 dB, after -18.00 dB; at 5 s before 0.00 dB, after 0.00 dB (the line sounds 2 s to 4 s; the rule 8 dB on top of 10).
+
+stdout | tests/tools.duckfurther.test.ts > a plain sound that stands further down under a voice, in the mix (renderMix, B8650) > THE NO-VOICE CASE: with no line in the take the mix is the mix without the rule, sample for sample
+Further under a voice, the no-voice case, MEASURED: 288000 samples a side, 0 differ.
+
+ ✓  unit  tests/tools.duckfurther.test.ts (5 tests) 3766ms
+     ✓ lays it the further dB under the other plain sounds while the line sounds, and at its own level before and after  1118ms
+     ✓ THE NO-VOICE CASE: with no line in the take the mix is the mix without the rule, sample for sample  910ms
+     ✓ moves no other plain sound: a card dealt under the same line is mix.voiceOverRestMinDb down with and without the rule  900ms
+     ✓ is not turned at all when the turn is off, and a number under 0 or a rule that is no function is refused  830ms
+stdout | tests/tools.places.test.ts > a placed row (M40 (b)) > reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none
+The nine places, both ears together, MEASURED (the page's figures are STATED): 1 Sal's mouth: page 1.55, mixer 1.55, page less mixer 0.00 dB; 2 Donnie's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 3 Vince's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 4 the radio's shelf: page 1.37, mixer 1.37, page less mixer 0.00 dB (trimmed); 5 the tape's place: page 0.58, mixer 0.57, page less mixer 0.01 dB (trimmed); 6 the fan: page -2.98, mixer -2.98, page less mixer 0.00 dB (trimmed); 7 the neon: page -1.23, mixer -1.23, page less mixer 0.00 dB (trimmed); 8 the street: page 1.48, mixer 1.55, page less mixer -0.07 dB; 9 the middle of the felt: page 2.43, mixer 1.46, page less mixer 0.97 dB.
+
+ ✓  unit  tests/tools.places.test.ts (15 tests) 3137ms
+     ✓ leaves the room's tail of a click with no place where it was: mix.roomTailBelowDryDb under the click's own samples, either way  460ms
+     ✓ keeps the split between the ears equal power at every place: the gain moves both ears by the same amount  899ms
+     ✓ has a trim only where the place stood more than 1.0 dB from the page with the one gain alone, and each trim is at a place of the page's column  307ms
+     ✓ lays the gain on after the room is fed: the room's tail of a placed click does not move with it  370ms
+ ✓  unit  tests/tools.room.test.ts (8 tests) 2640ms
+     ✓ feeds a plain sound before its place and before its fall with distance: near, far and with no place, the tail is the same  1006ms
+     ✓ says a placed click in numbers by its own fold (mixerRoomOf): the game's tail, the same in both ears wherever the click is  683ms
+     ✓ feeds a voice, and leaves a bed dry  753ms
+stdout | tests/B16253/tape.test.ts > tape.donnie: follows the purchased deck through carry, release and stop, respecting its own distance law
+tape.donnie R-L shares 3,8,13,22,30,35 [
+  -0.6461136465188311,
+  0.6461136421352226,
+  -0.6461136445737953,
+  0.646113644477616,
+  0.646113642796144,
+  0.6461136423974868
+] distance ratio 1 fixed SHA256 39b5842d519127d70711f0cf68e5f88e55a0b5d0a42b9030461086c212a8fe36
+
+stdout | tests/B16253/tape.test.ts > tape.hiss: follows the purchased deck through carry, release and stop, respecting its own distance law
+tape.hiss R-L shares 3,8,13,22,30,35 [
+  -0.646113643832033,
+  0.6461136463807409,
+  -0.646113644776164,
+  0.6461136415707052,
+  0.6461136471546592,
+  0.646113646109136
+] distance ratio 0.5000000001561231 fixed SHA256 3cec5ccc28ab6976868c82bad36f7181ec45afee0c69dc2b0cf09d9551d708fb
+
+stdout | tests/B16253/tape.test.ts > keeps both attacks behind the radio static and uses the position at the deferred start
+deferred sample starts [ 7200, 7200 ] shares 0.6461136470717511 -0.64611364429588
+
+stdout | tests/B16253/tape.test.ts > keeps stationary stereo exactly, ignoring ambiguous, broken, absent and mismatched purchases
+stationary pair SHA256 63af23a44f5ab26d583c5fbc61bf59405f29f5bc5fe0ea150902c59c3c0fd526
+
+ ✓  unit  tests/B16253/tape.test.ts (6 tests) 5625ms
+   ✓ tape.donnie: follows the purchased deck through carry, release and stop, respecting its own distance law  1740ms
+   ✓ keeps both attacks behind the radio static and uses the position at the deferred start  992ms
+   ✓ seeks the current deck in pre-roll, rebinds on replacement only and keeps the clip interior  395ms
+   ✓ keeps stationary stereo exactly, ignoring ambiguous, broken, absent and mismatched purchases  1828ms
+   ✓ never borrows a trajectory for a button, generic source, wrong key or one-shot  406ms
+stdout | tests/B16246/flare.test.ts > tracks the named flare through release and rolling, not another order, away pose or stop fade
+shipped flare {
+  'sound|flare.burn|0': {
+    file: 'public/audio/opus/sfx/flare.burn.ogg',
+    sha256: '139c13a54b24a4f0620b09fa4efee4fc3002a7666a04f8258fa40f9cda0fce40',
+    by: "the list's shipped file",
+    road: 'shipped',
+    why: "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 10.5 s, the piece's loop on the list, which the page loops",
+    cut: { start: 0.5, end: 10.5 },
+    gainDb: 0,
+    sourceSeconds: 11,
+    seconds: 10
+  }
+} R-L shares 2,6,10,14,17,19,21,25 [
+  -0.6461136389486136,
+  0.6461136380321283,
+  -0.6461136403834489,
+  0.6461136376432248,
+  0.6461136397840685,
+  0.6461136350225797,
+  0.6461136382416625,
+  0.6461136379876055
+]
+
+stdout | tests/B16246/flare.test.ts > seeks from pre-roll and follows a new purchase only on a new keyed play
+separate plays R-L shares 2,16,22 [ 0.6461136352700817, 0.6461136344182807, -0.6461136378970255 ]
+
+stdout | tests/B16246/flare.test.ts > leaves stationary, wrong thing, wrong key and anonymous controls byte-identical
+fixed stereo SHA256 50e356f11852a45a490394959ae2a7a5751d22f800d2dc2a80cfb7eb3a648484
+
+ ✓  unit  tests/B16246/flare.test.ts (3 tests) 2034ms
+   ✓ tracks the named flare through release and rolling, not another order, away pose or stop fade  526ms
+   ✓ leaves stationary, wrong thing, wrong key and anonymous controls byte-identical  1381ms
+stdout | tests/tools.mix.test.ts > the list's loudness of beds and loops against the mixer's own measure (M31) > stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was
+M31, MEASURED on the shipped files of the first set: 22 pieces of beds and loops on the list; 15 numbers compared, 8 pieces with no loudness on the list (pour.stream, lighter.flame, tape.hiss, spray.stream, flare.burn, ext.blast, clip.buzz, clip.cut); the widest 0.04 dB apart (bed.room_tone, foldLufs against the fold: the list -40.4, the mixer -40.36); read over both channels: bed.room_tone (the list -37.2, the mixer -37.23).
+
+ ✓  unit  tests/tools.mix.test.ts (3 tests) 1824ms
+     ✓ stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was  1629ms
+stdout | tests/B16231/flame.test.ts > follows only the lit lighter in local time, holds missing positions and freezes the release fade
+shipped {
+  'sound|lighter.flame|0': {
+    file: 'public/audio/opus/sfx/lighter.flame.ogg',
+    sha256: 'b5b5a3e4c93208c44ab3013041d3b94f456bcbefddbfdcbe639e94de0660a544',
+    by: "the list's shipped file",
+    road: 'shipped',
+    why: "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 6.5 s, the piece's loop on the list, which the page loops",
+    cut: { start: 0.5, end: 6.5 },
+    gainDb: 0,
+    sourceSeconds: 7,
+    seconds: 6
+  }
+} R-L energy shares at 3,7,10,12,16 [
+  -0.6008782132172831,
+  0.6008782116853304,
+  0.6008782134766532,
+  0.6008782133809395,
+  0.6008782135176799
+]
+
+stdout | tests/B16231/flame.test.ts > keeps gain-only sets on the active ID, accepts an explicit handoff, and respects a fixed source
+set path R-L energy shares [
+  -0.6008782150015113,
+  0.6008782165147029,
+  -0.600878212583083,
+  0.6008782116853304,
+  -0.6008782133809395
+]
+
+stdout | tests/B16231/flame.test.ts > keeps stationary, unrelated, unkeyed and one-shot paths byte-identical to no trajectory
+stationary stereo Float32 SHA256 7694225a6b469927058de0225e6160d81e1992cb4483692db12eab5eab083131 without slices 7694225a6b469927058de0225e6160d81e1992cb4483692db12eab5eab083131
+
+ ✓  unit  tests/B16231/flame.test.ts (4 tests) 1465ms
+   ✓ follows only the lit lighter in local time, holds missing positions and freezes the release fade  430ms
+   ✓ keeps stationary, unrelated, unkeyed and one-shot paths byte-identical to no trajectory  695ms
+stdout | tests/B16235/ears.test.ts > turns a sustained shipped line at the local ticks and preserves clip timing
+E2.04 R-L shares at 3,8,16 [ 1, -1, 1 ] peak dB -2.9
+
+stdout | tests/B16235/ears.test.ts > combines a held flame's move and a head turn without a snap
+lighter R-L shares at 3,8,12,17 [ 1, -1, 1, -1 ] midpoint L/R 0.9966618832776513
+
+stdout | tests/B16235/ears.test.ts > projects onto local right and forward, keeps world fall and centers the local vertical
+compound pose {
+  left: 0.30901699437494745,
+  right: 0.9510565162951535,
+  distanceM: 13,
+  fall: 0.07692307692307693
+}
+
+stdout | tests/B16235/ears.test.ts > keeps original stereo bytes for absent, invalid or identity poses, legacy tracks and unplaced room tone
+fixed stereo SHA256 868310b9ad4ab0ff5081f963f0dcd4e2039b9ed02f85f2915a7d6149e6b44244 room SHA256 16ea969e449b5b17067dc2e3e65e1b45dd544498b456ce178876e5ba08a182ad
+
+ ✓  unit  tests/B16235/ears.test.ts (4 tests) 1164ms
+   ✓ turns a sustained shipped line at the local ticks and preserves clip timing  421ms
+   ✓ keeps original stereo bytes for absent, invalid or identity poses, legacy tracks and unplaced room tone  637ms
+stdout | tests/B16217/listener.test.ts > moves a sustained Sal line across the ears with constant power and no step at a slice boundary
+Sal L-R before/after, max relative jump, power error, head reads -0.07270479947328568 0.07270479947328568 0.0007404185494881771 1.0037709508026182e-7 17
+
+stdout | tests/B16217/listener.test.ts > tracks distance independently of a keyed loop's gain change and stop fade
+loop relative gains [
+     1, 0.75, 0.5,
+  0.25,  0.5, 0.5,
+  0.25,    0
+]
+
+stdout | tests/B16217/listener.test.ts > keeps a stationary mix byte-identical including same-key replacement, set and stop
+stationary Float32 pair SHA256 c7f22a231a07bcb60a7f9c766ba2d13b8059625617f2eae88574cba2d12dcb5d
+
+ ✓  unit  tests/B16217/listener.test.ts (5 tests) 220ms
+stdout | tests/B16253/comparison.test.ts > tape.donnie staged and candidate stereo over the same held move
+tape.donnie staged [ -0.6461136458185655, -0.6461136455373947 ] candidate [ -0.6461136435961347, 0.6461136443610879 ] input {
+  'music|tape.donnie|0': {
+    file: 'public/audio/opus/music/tape.donnie.ogg',
+    sha256: '33e4924cd0af2a5be571a271cc2ae8079a120c52a10362a627f805d4e3e6bb61',
+    by: "the list's shipped file",
+    road: 'shipped',
+    why: "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole",
+    cut: null,
+    gainDb: 0,
+    sourceSeconds: 192.0522,
+    seconds: 192.0522
+  }
+}
+
+stdout | tests/B16253/comparison.test.ts > tape.hiss staged and candidate stereo over the same held move
+tape.hiss staged [ -0.646113639202314, -0.6461136464979108 ] candidate [ -0.6461136405694721, 0.6461136451890589 ] input {
+  'sound|tape.hiss|0': {
+    file: 'public/audio/opus/sfx/tape.hiss.ogg',
+    sha256: 'bf617b91c1016b114a68636392e2a83fc96a123ff66a1088192564665481def6',
+    by: "the list's shipped file",
+    road: 'shipped',
+    why: "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 6.8 s, the piece's loop on the list, which the page loops",
+    cut: { start: 0.5, end: 6.8 },
+    gainDb: 0,
+    sourceSeconds: 7.3,
+    seconds: 6.3
+  }
+}
+
+stdout | tests/B16253/comparison.test.ts > tape.donnie staged and candidate control match byte for byte
+control tape.donnie staged 045224856cc1037477dba331b8c5eccf6c3f6530d9a59c4d898a33e6a0a35251 candidate 045224856cc1037477dba331b8c5eccf6c3f6530d9a59c4d898a33e6a0a35251
+
+stdout | tests/B16253/comparison.test.ts > tape.hiss staged and candidate control match byte for byte
+control tape.hiss staged b452259a19a46489258253341f74ec5bb9189f79cb345df98930fc0f2151bd8f candidate b452259a19a46489258253341f74ec5bb9189f79cb345df98930fc0f2151bd8f
+
+stdout | tests/B16253/comparison.test.ts > bed.radio_static staged and candidate control match byte for byte
+control bed.radio_static staged 2d8c624fa3bfba4a8e5091bfa5dcf66af390bb70a50e696c66441eeb8b13b704 candidate 2d8c624fa3bfba4a8e5091bfa5dcf66af390bb70a50e696c66441eeb8b13b704
+
+stdout | tests/B16253/comparison.test.ts > tape.buttons staged and candidate control match byte for byte
+control tape.buttons staged f5888bf0856cdee7a04be9e008f43cf0c75c71a5a494e8ddf3ee9c273377fc82 candidate f5888bf0856cdee7a04be9e008f43cf0c75c71a5a494e8ddf3ee9c273377fc82
+
+ ✓  unit  tests/B16253/comparison.test.ts (6 tests) 4297ms
+   ✓ tape.donnie staged and candidate stereo over the same held move  1682ms
+   ✓ tape.donnie staged and candidate control match byte for byte  1536ms
+   ✓ tape.hiss staged and candidate control match byte for byte  322ms
+
+ Test Files  12 passed (12)
+      Tests  76 passed (76)
+   Start at  04:04:39
+   Duration  55.06s (transform 3.56s, setup 0ms, import 12.22s, tests 40.73s, environment 1ms)

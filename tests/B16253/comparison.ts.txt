@@ -1,0 +1,52 @@
+import { createHash } from "node:crypto";
+import { expect, it } from "vitest";
+import { config } from "../../src/core/config";
+import { mixTake as before } from "../../out/work/b16253/mix.mjs";
+import { mixTake as after } from "../../tools/mix.mjs";
+import { RATE } from "../../tools/lib/mixer.mjs";
+
+const l = [-.5, 1, -.5], r = [.5, 1, -.5], uid = "bought.2";
+const slice = (t: number, p: number[]) => [t, { list: [
+  { id: uid, kind: "boombox", where: "hand", heldBy: "left", p, data: { bought: uid } },
+] }];
+const play = { tick: 100, action: "play", at: l, source: "thing:" + uid };
+const music = { ...play, id: "tape.donnie", kind: "music", key: "boombox.tape", loop: false };
+const hiss = { ...play, id: "tape.hiss", kind: "sound", key: "boombox.hiss", loop: true };
+const take = (row: object, move: boolean) => ({
+  format: "vr-poker-world-take", clock: config.clock, ticks: 32, startTick: 340, sound: [row],
+  slices: { things: [slice(0, l), slice(8, move ? r : l)], hands: [[0, { head: { p: [0,1,.5] } }]] },
+});
+const dry = { shipped: true, reverb: false };
+const hash = m => createHash("sha256").update(m.left).update(m.right).digest("hex");
+const stride = RATE / config.clock.tickHz;
+const share = (m, t) => {
+  const sum = a => a.slice(t * stride, (t + 1) * stride).reduce((s, n) => s + n*n, 0);
+  const L = sum(m.left), R = sum(m.right);
+  return (R-L)/(R+L);
+};
+for (const row of [music, hiss]) {
+  it(row.id + " staged and candidate stereo over the same held move", () => {
+    const t = take(row, true);
+    const old = before(t, config, dry), current = after(t, config, dry);
+    const read = m => [share(m, 4), share(m, 20)];
+    console.log(row.id, "staged", read(old), "candidate", read(current), "input", old.used);
+    expect(old.used).toEqual(current.used);
+    expect(old.stats.played).toBe(1);
+    expect(current.played).toEqual(old.played);
+    expect(read(old).map(Math.sign)).toEqual([-1, -1]);
+    expect(read(current).map(Math.sign)).toEqual([-1, 1]);
+    expect(hash(old)).not.toEqual(hash(current));
+  });
+}
+for (const row of [music, hiss, { ...hiss, id: "bed.radio_static", source: "radio", key: "bed.radio_static" },
+  { ...play, kind: "sound", id: "tape.buttons", key: null, loop: false, tick: 340 }]) {
+  it(row.id + " staged and candidate control match byte for byte", () => {
+    const t = take(row, row !== music && row !== hiss);
+    const old = before(t, config, dry), current = after(t, config, dry);
+    console.log("control", row.id, "staged", hash(old), "candidate", hash(current));
+    expect(old.stats.played).toBe(1);
+    expect(current.stats.played).toBe(1);
+    expect(old.used).toEqual(current.used);
+    expect(hash(current)).toBe(hash(old));
+  });
+}

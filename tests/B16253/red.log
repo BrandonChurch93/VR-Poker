@@ -1,0 +1,11 @@
+Mon Dec 21 04:03:56 MST 2026
+20b9a78ac39b85e7b295b789951705738011da41
+422a2d19aad912b0e774423862a4c215fd8e280f
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+d3242d6352dbd6c8c05b5932ca7a8e1c49f561fb3c59442ad6db83ede12a568b  tests/B16253/tape.test.ts
+3dd9840081449d4d327c8933d0373f3c7fa90a9ba804388e09e0df8c31d6e9cd  tools/mix.mjs
+4d39ad3445c06edc8f38d97ad96822e98682f5bf46d439cbfc48b5a0b5e821b2  tools/lib/mixer.mjs
+33e4924cd0af2a5be571a271cc2ae8079a120c52a10362a627f805d4e3e6bb61  public/audio/opus/music/tape.donnie.ogg
+bf617b91c1016b114a68636392e2a83fc96a123ff66a1088192564665481def6  public/audio/opus/sfx/tape.hiss.ogg
+sha256sum: public/audio/opus/sfx/tape.buttons.ogg: No such file or directory
+893ac87f117fc94481b737ac4324a7b5408542aa78d79c8ef19fac8238f671ce  public/audio/opus/sfx/bed.radio_static.ogg
