@@ -671,7 +671,7 @@ export interface WorkMemory {
   /** The place that trails a held tonic by a resting hand's jitter (`trailed`), by thing id: the bottle is on the move on a tick it draws this place after it (B13096). */
   tonicTrail: Map<string, Vec3>;
   /** How far that place has travelled, by thing id: `way` in all, `run` in its unbroken run of ticks on the move (0 on a tick it stands) (B13258). */
-  tonicGone: Map<string, { way: number; run: number }>;
+  tonicGone: Map<string, { way: number; run: number; side: HandSide; grab?: number; tick: number }>;
   /** The man whose coming to an opened tonic waits, by thing id, and `way` as it read when the wait began (B13258). */
   tonicWaited: Map<string, { man: ManName; way: number }>;
   /** Where a held tonic stood when it was last shaken on a man, by thing id and man, until the bottle has gone LEAVE_SEAM_M from there (B13096, B13101). */
@@ -979,6 +979,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     const id = world.hands?.[side]?.holds;
     return typeof id === "string" ? (world.things?.list?.find((t) => t.id === id) ?? null) : null;
   };
+  forgetInterruptedTonic(world, inputs, mem, heldBy);
   // RUNNING CLIPPERS NO HAND HOLDS ARE OFF (the lead's B3517 (5): "a stop row under that key when they are switched
   // off, dropped or cleared"). Dropped, put down, thrown or gone from the room, they stop; taken up again they are
   // off, and the next closing of the index finger switches them on. Without this a pair let go of while running
@@ -1034,7 +1035,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     if (spraying && (thing?.kind !== "extinguisher" || thing.id !== spraying.id || lost || !settled || pinch <= handsTuning.releasePinch)) {
       mem.squeezing[side] = null;
     }
-    if (thing === null || lost) {
+    if (thing === null || lost || (thing.kind === "tonic" && !seatedTonic(world, inputs, side, thing))) {
       mem.armed[side] = null;
       continue;
     }
@@ -1069,8 +1070,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     //      sways away from and back to STAYS his: it has not left him, and is not shaken on him twice.
     // A closing of the finger at him works it at once, as before. Both places are the bottle's own: no man moves
     // them. Distances and no time.
-    let bottleCame = came;
-    let stays = false;
+    let bottleCame = false, stays = false;
     if (thing.kind === "tonic") {
       const was = mem.tonicTrail.get(id);
       const trail = was === undefined ? ([here[0], here[1], here[2]] as Vec3) : trailed(was, here);
@@ -1083,8 +1083,8 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
       const gone = mem.tonicGone.get(id) ?? { way: 0, run: 0 };
       const way = gone.way + stepped;
       const run = stepped > 0 ? gone.run + stepped : 0;
-      mem.tonicGone.set(id, { way, run });
-      const onTheMove = was === undefined || run >= HELD_AT_AXIS.nearAxisM;
+      mem.tonicGone.set(id, { way, run, side, grab: grip?.grabbedAt, tick: world.tick });
+      const onTheMove = run >= HELD_AT_AXIS.nearAxisM;
       const waited = mem.tonicWaited.get(id);
       const whole = waited !== undefined && waited.man === man && way - waited.way >= HELD_AT_AXIS.nearAxisM;
       const shook = mem.tonicShook.get(id);
@@ -2310,4 +2310,29 @@ const glassBlocked = (world: Readonly<World>, glass: Thing, wrist: Pose, tick: n
   if (gap > HAND.grabRadiusM) return false;
   return grabbable(things, point).some(g =>
     g.distance < gap && (g.id === FAN_ID || !isMans(thingById(things, g.id))));
+};
+
+// The free fall before a catch and the bottle sliding into a closing fist
+// are not the player shaking it. The first seated pose is a new origin.
+const seatedTonic = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, side: HandSide, t: Thing): boolean => {
+  const hand = world.hands[side], grip = world.hands.more?.[side];
+  return t.where === "hand" && t.heldBy === side && hand.gripBlend === 1 &&
+    hand.tracked !== false && inputs?.hands?.[side]?.tracked !== false &&
+    !grip?.recovering && !grip?.recoveryStep && !grip?.awaitingOpen;
+};
+
+// Check both old holds before either new hand is read, so a handover is
+// independent of hand order. Keep the lid (on) and last-use seam (at,
+// tonicShook); only motion, a pending approach and trigger arming expire.
+const forgetInterruptedTonic = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined,
+  mem: WorkMemory, heldBy: (side: HandSide) => Thing | null): void => {
+  for (const [id, { side, grab, tick }] of mem.tonicGone) {
+    const t = heldBy(side);
+    if (t?.id === id && t.kind === "tonic" && seatedTonic(world, inputs, side, t) &&
+        grab === world.hands.more?.[side]?.grabbedAt && world.tick >= tick && world.tick <= tick + 1) continue;
+    mem.tonicTrail.delete(id);
+    mem.tonicGone.delete(id);
+    mem.tonicWaited.delete(id);
+    if (mem.armed[side] === id) mem.armed[side] = null;
+  }
 };
