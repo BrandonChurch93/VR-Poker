@@ -9,6 +9,7 @@
 // The pose is a function of world.men.Sal, the seed and the tick alone: it changes only on a puppet step
 // (the face on its own step), so frames may be drawn in any order and twice.
 import { markPainter } from "../../men/marks";
+import { isSalCigarExtinguished } from "../../room/effects";
 import { cigarRootOf, cigarTipOf } from "./measure";
 import { carryCigar } from "./cigarcarry";
 import { deckCut } from "../../table/packet";
@@ -2878,11 +2879,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
     }
     face = sanitizeFace(face);
-    // Flare the cigar's glowing red ember during puff draws; restore rest glow otherwise.
+    // Follow the room's smoke cutoff, without changing Sal's puff or tell.
+    const cigarOut = isSalCigarExtinguished(world as Readonly<World>, safeTick, c);
     const emberPuff = Math.max(0, Math.min(1, Math.max(builtPuffAt(now), Math.min(1, (face.shapes.mouthPucker ?? 0) * 2))));
     for (const e of embers) {
       e.mat.emissive.copy(e.baseColor).lerp(EMBER_HOT, emberPuff);
-      e.mat.emissiveIntensity = e.baseIntensity + 8.0 * emberPuff;
+      e.mat.emissiveIntensity = cigarOut ? 0 : e.baseIntensity + 8.0 * emberPuff;
     }
     order.push("faceAt");
     // The look held still round the cigar's take (LOOK_STILL) and through a sip (B707: eased out over
