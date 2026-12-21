@@ -1,0 +1,135 @@
+Mon Dec 21 05:11:04 UTC 2026
+
+> vr-poker@0.0.0 test
+> vitest run --project unit --maxWorkers=1 --retry=0 tests/B15606/seated-fence.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15606[39m
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?stats=1 seated slow draws, syncLiveFrames=false
+[22m[39m{"query":"?stats=1","sync":false,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?stats=1 seated slow draws, syncLiveFrames=true
+[22m[39m{"query":"?stats=1","sync":true,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?mode=probe seated slow draws, syncLiveFrames=false
+[22m[39m{"query":"?mode=probe","sync":false,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?mode=probe seated slow draws, syncLiveFrames=true
+[22m[39m{"query":"?mode=probe","sync":true,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?mode=probe&stats=1 seated slow draws, syncLiveFrames=false
+[22m[39m{"query":"?mode=probe&stats=1","sync":false,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?mode=probe&stats=1 seated slow draws, syncLiveFrames=true
+[22m[39m{"query":"?mode=probe&stats=1","sync":true,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15606/seated-fence.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[33m 2837[2mms[22m[39m
+[31m   [31m×[31m plain seated slow draws, syncLiveFrames=false[39m[33m 1116[2mms[22m[39m
+[31m   [31m×[31m plain seated slow draws, syncLiveFrames=true[39m[32m 24[2mms[22m[39m
+[31m   [31m×[31m ?stats=1 seated slow draws, syncLiveFrames=false[39m[33m 1269[2mms[22m[39m
+   [32m✓[39m ?stats=1 seated slow draws, syncLiveFrames=true[32m 177[2mms[22m[39m
+[31m   [31m×[31m ?mode=probe seated slow draws, syncLiveFrames=false[39m[32m 91[2mms[22m[39m
+   [32m✓[39m ?mode=probe seated slow draws, syncLiveFrames=true[32m 56[2mms[22m[39m
+[31m   [31m×[31m ?mode=probe&stats=1 seated slow draws, syncLiveFrames=false[39m[32m 47[2mms[22m[39m
+   [32m✓[39m ?mode=probe&stats=1 seated slow draws, syncLiveFrames=true[32m 56[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15606/seated-fence.test.ts[2m > [22mplain seated slow draws, syncLiveFrames=false
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15606/seated-fence.test.ts[2m > [22mplain seated slow draws, syncLiveFrames=true
+[31m[1mAssertionError[22m: expected [ 2, 2, +0 ] to deeply equal [ 1, 2, +0 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   1,[39m
+[31m+   2,[39m
+[2m    2,[22m
+[2m    0,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15606/seated-fence.test.ts:[2m88:75[22m[39m
+    [90m 86|[39m     [34mexpect[39m(api[33m.[39m[34msit[39m())[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m 87|[39m     [34mpump[39m([34m17[39m)[33m;[39m
+    [90m 88|[39m     expect([world().tick, stamps.length, gl.fenceSync.mock.calls.lengt…
+    [90m   |[39m                                                                           [31m^[39m
+    [90m 89|[39m     // First fast submission, then a 180 ms gap: arm the real 8-draw r…
+    [90m 90|[39m     [34mpump[39m([34m180[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15606/seated-fence.test.ts[2m > [22m?stats=1 seated slow draws, syncLiveFrames=false
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15606/seated-fence.test.ts[2m > [22m?mode=probe seated slow draws, syncLiveFrames=false
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15606/seated-fence.test.ts[2m > [22m?mode=probe&stats=1 seated slow draws, syncLiveFrames=false
+[31m[1mAssertionError[22m: expected { trace: { armed: +0, …(7) }, …(2) } to deeply equal { trace: { armed: 1, …(7) }, …(2) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "rearmed": 1,[39m
+[32m-   "resumed": 2,[39m
+[31m+   "rearmed": 0,[39m
+[31m+   "resumed": 3,[39m
+[2m    "trace": {[22m
+[32m-     "armed": 1,[39m
+[32m-     "flushes": 2,[39m
+[32m-     "heldDraws": 0,[39m
+[32m-     "intervals": 2,[39m
+[32m-     "polls": [[39m
+[32m-       13,[39m
+[32m-       13,[39m
+[32m-       12,[39m
+[32m-     ],[39m
+[32m-     "releases": 1,[39m
+[31m+     "armed": 0,[39m
+[31m+     "flushes": 0,[39m
+[31m+     "heldDraws": 2,[39m
+[31m+     "intervals": 4,[39m
+[31m+     "polls": [],[39m
+[31m+     "releases": 0,[39m
+[2m      "seat": [[22m
+[2m        51,[22m
+[2m        231,[22m
+[31m+       248,[39m
+[31m+       265,[39m
+[2m        282,[22m
+[2m      ],[22m
+[32m-     "sound": [[39m
+[32m-       [[39m
+[32m-         6,[39m
+[32m-         1,[39m
+[32m-       ],[39m
+[32m-       [[39m
+[32m-         7,[39m
+[32m-         1,[39m
+[32m-       ],[39m
+[32m-     ],[39m
+[31m+     "sound": [],[39m
+[2m    },[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B15606/seated-fence.test.ts:[2m141:41[22m[39m
+    [90m139|[39m     expect(gl.readPixels.mock.calls.length).toBe(sync ? stamps.length …
+    [90m140|[39m     console.log(JSON.stringify({ query, sync, lobby, trace, rearmed, r…
+    [90m141|[39m     [34mexpect[39m({ trace[33m,[39m rearmed[33m,[39m resumed })[33m.[39m[34mtoEqual[39m(sync [33m?[39m {
+    [90m   |[39m                                         [31m^[39m
+    [90m142|[39m       trace: { armed: 0, heldDraws: 2, polls: [], releases: 0, flushes…
+    [90m143|[39m         seat: [51, 231, 248, 265, 282], intervals: 4 }, rearmed: 0, re…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 05:11:08
+[2m   Duration [22m 11.09s[2m (transform 6.54s, setup 0ms, import 7.80s, tests 2.84s, environment 0ms)[22m
+
+
+real	0m15.418s
+user	0m10.055s
+sys	0m1.595s
+Mon Dec 21 05:11:19 UTC 2026
+exit=1
