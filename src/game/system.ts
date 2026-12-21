@@ -3,6 +3,7 @@
 // moves are the PlayerInputs the move reader put on world.hands.moves this tick. The talk joins as the
 // night's hook, exactly as on paper, so a night in the engine is the night on paper, happening for happening.
 import { ROWS_WHOLE_MEN, type Ctx, type System, type World } from "../core/world";
+import { confirmsOffer } from "../hands/shortcuts";
 import type { Card, ManName, NightHook, NightHookObject, SeatName } from "./events";
 import { DEALER_HANDS_WAIT_MOST_TICKS, dealerHandsHeld, dealerHandsWaitForTest, needsDealerHands, type DealerHandsWaits } from "./dealerhands";
 import { createNight, type Night } from "./night";
@@ -162,7 +163,7 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
       world.game.stepNumber = night.stepNumber;
       seenStep = night.stepNumber;
     },
-    step(world) {
+    step(world, frame) {
       if (!night) return;
       if (!night.over) {
         // On seed 5 after the draw, one stack short, picked up and
@@ -180,7 +181,11 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
         // A shortcut may arrive while a formerly offered stack is back
         // in hand. Keep its credit pending, but do not spend it twice.
         const settled = now - (world.hands.more.reader.unsettledStacks ?? 0);
-        night.game.shortInMotion(Math.max(0, physicalShort - settled));
+        const move = world.hands.moves[0];
+        const confirm = physicalShort > 0 && physicalShort === now && now === settled && added === 0 &&
+          world.hands.moves.length === 1 && move?.do === "push_stacks" && move.stacks === 0 &&
+          confirmsOffer(world, move, frame.presses) ? move : null;
+        night.game.shortInMotion(Math.max(0, physicalShort - settled), confirm);
         // B1379 (1): what the shop wrote that it holds on the tick before is told to the game before its step, so
         // that a night that ends in this step (a leave among the moves, or any other end) gives it back itself.
         const held = Array.isArray(world.shop.held) ? world.shop.held : [];
