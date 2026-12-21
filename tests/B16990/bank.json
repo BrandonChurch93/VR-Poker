@@ -1,0 +1,74 @@
+{
+  "id": "B16990",
+  "private": true,
+  "activated": false,
+  "source": "2c56d7cf1b9333b2ee62686472ea0b5674f501fdb034a0c0adf31490d04b708d",
+  "receipt": "a3ab4db266a6f0aca2ce607d1b51f827fc48202d3b725a0997494b6fb7a05bff",
+  "rate": 48000,
+  "channels": 2,
+  "framesPerTick": 800,
+  "releaseFrames": 96,
+  "commonDb": -4.1,
+  "parts": [
+    {
+      "key": "T1",
+      "on": "release",
+      "masterOffset": 0,
+      "frames": 19680,
+      "gain": 0.651573036605017,
+      "fileOffset": 0,
+      "files": [
+        {
+          "codec": "opus",
+          "name": "T1.ogg",
+          "sha256": "d79e135bdd4e41d7af8f157cb4d74e5aa7248b3c0eaa8be677cadb35e7a31976"
+        },
+        {
+          "codec": "mp3",
+          "name": "T1.mp3",
+          "sha256": "4cd7db5001d25d403bbfd40cc30d7face73daceb2bb6b977333b2ce8d2a7bc7b"
+        }
+      ]
+    },
+    {
+      "key": "T2",
+      "on": "reseat",
+      "masterOffset": 34080,
+      "frames": 17280,
+      "gain": 0.6196548659376586,
+      "fileOffset": 0,
+      "files": [
+        {
+          "codec": "opus",
+          "name": "T2.ogg",
+          "sha256": "8a387a538f14cd7266b7425bd05f95daf6b4d2426638f4d6c4264a1f85f160ee"
+        },
+        {
+          "codec": "mp3",
+          "name": "T2.mp3",
+          "sha256": "5949f23db1c9b5b8a24d91ed0714eed6c85722b261338cab9b910b1d5b0646af"
+        }
+      ]
+    },
+    {
+      "key": "T3",
+      "on": "settled",
+      "masterOffset": 65760,
+      "frames": 15840,
+      "gain": 0.6237348354824193,
+      "fileOffset": 0,
+      "files": [
+        {
+          "codec": "opus",
+          "name": "T3.ogg",
+          "sha256": "9e4c4827d2fc0d8452c8c58ffb17276ed215cc0ec804e5baaba13d77d540ca36"
+        },
+        {
+          "codec": "mp3",
+          "name": "T3.mp3",
+          "sha256": "e3b0257d58739b886a7e1d83e3c3cba686a9220b38355311596f21168daf5d66"
+        }
+      ]
+    }
+  ]
+}
