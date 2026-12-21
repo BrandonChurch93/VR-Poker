@@ -185,3 +185,102 @@ Decision B34 (the lead, Dec 2, 2026, 3:22 AM MT). Every answer of every take is 
 | `glass.tip` (keeps 1) | 1 | `glass.tip.take1.remake.wav` | a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping | breaking glass | 1: Shaking a pill bottle. (FAILS b)<br>2: Ice cubes rattling in a glass, then the glass is set down. (FAILS b)<br>3: Ice clinking in a glass. (FAILS b) | (b) |
 | `glass.tip` (keeps 1) | 2 | `glass.tip.take2.remake.wav` | a tumbler tipping onto felt, its drink spilling, the glass rolling a short arc and stopping | breaking glass | 1: A coin spinning and stopping. (FAILS b)<br>2: A coin spinning. (FAILS b)<br>3: A spinning top. (FAILS b) | (b) |
 | `money.drop` (keeps 4) | 1 | `money.drop.take1.remake.wav` | a banded stack of bills landing on other bills: a dull papery pat | coins, chips clattering | 1: A zipper being zipped. (FAILS b)<br>2: Typing on a computer keyboard. (FAILS b)<br>3: A zipper zipping. (FAILS b) | (b) |
+
+
+## Dec 21, 2026 (MT): B16968, cassette actions
+
+The historical table of 162 stays unchanged. This supplement concerns one additional row, tape.load, not four new orders.
+
+STATED by evaluate_audio on unnamed copies, not a human hearing. Question: “What do you hear?” Three real replies per file; “b” means the answer missed the requested cassette action, not that it named VHS. All four sets cross the two-of-three flag. Under [addendum 009, section 6](https://github.com/BrandonChurch93/VR-Poker/blob/fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3/kit/addenda/009-cuts-by-the-sound-and-the-words-heard.md#6-a-blind-description-is-evidence-not-a-verdict-m25) this calls for listening first, not a rejection or remake. The earlier attempts without audio remain recorded; no unavailable reply counts toward three.
+
+### T1: Door opening
+
+Source WAV SHA256: 698b9206544d8ff70f8a7312830999a2f5edb450a582e168bc4e48685ad3bf19.
+
+Three of three: b. Zero name the forbidden sound. Listen first.
+
+Attempt 1 (b, misses sounds_like):
+
+> Based on the audio, I hear a single, sharp, mechanical **click or snap**. 
+> 
+> It sounds like a heavy toggle switch being flipped (like a light switch), a hard plastic clasp or buckle snapping together, or a spring-loaded mechanism (like a stapler or hole punch) engaging.
+
+Attempt 2 (b, misses sounds_like):
+
+> I can hear the following in the audio: clicking, and a switch clicking.
+
+Attempt 3 (b, misses sounds_like):
+
+> I hear a series of mechanical sounds that strongly resemble a firearm being handled. Specifically, it sounds like a magazine being inserted, followed by the slide being pulled back and released (racking the gun), and ending with a sharp click.
+
+### T2: Tape insertion
+
+Source WAV SHA256: 3f1b546a98905c5da6d765054a07638c4fe53940f3d7b4a64526018c78bf981a.
+
+Three of three: b. Zero name the forbidden sound. Listen first.
+
+Attempt 1 (b, misses sounds_like):
+
+> I hear a single, sharp "clack" or clicking sound, like two hard objects (such as wood or thick plastic) striking together once.
+
+Attempt 2 (unavailable, not counted):
+
+> It looks like you didn't attach or upload an audio file! Please provide the audio clip, and I will be happy to tell you what I hear.
+
+Attempt 3 (b, misses sounds_like):
+
+> Based on the audio, I hear the distinct sounds of someone typing on a manual typewriter.
+> 
+> Here is a breakdown of the specific sounds:
+> 
+> *   **Key Strikes:** There is a rapid, percussive clacking sound as the mechanical keys are pressed and strike the paper.
+> *   **The Bell:** A sharp, clear "ding" occurs, which on a typewriter signals that the typist is nearing the end of the line.
+> *   **Carriage Return:** Immediately after the bell, you can hear the mechanical sliding sound of the carriage being pushed back to the left margin to start a new line.
+
+Attempt 4 (b, misses sounds_like):
+
+> Based on the audio, I hear a very brief, sharp mechanical clicking or snapping sound. It sounds like a small metal mechanism engaging, such as a lighter opening or closing, a heavy switch being flipped, or a latch snapping shut.
+
+### T3: Door closure
+
+Source WAV SHA256: 9eebb94b549a703be12b942a06ad8c258f933e30707d0c8bf8874cc9be6dec47.
+
+Three of three: b. Zero name the forbidden sound. Listen first.
+
+Attempt 1 (unavailable, not counted):
+
+> I cannot hear anything. It looks like you haven't attached or uploaded an audio file for me to listen to. If you provide the audio or describe the sounds, I'd be happy to help!
+
+Attempt 2 (b, misses sounds_like):
+
+> Based on the audio, it sounds like a typewriter.
+
+Attempt 3 (b, misses sounds_like):
+
+> Someone is striking a glass.
+
+Attempt 4 (b, misses sounds_like):
+
+> Based on the audio, I hear the steady, rhythmic sound of a mechanical engine running. It has a distinct, rough "chugging" or churning quality, which sounds very much like a tractor, a diesel engine, or older heavy machinery idling.
+
+### joined: Three parts joined
+
+Source WAV SHA256: 2c56d7cf1b9333b2ee62686472ea0b5674f501fdb034a0c0adf31490d04b708d.
+
+Three of three: b. Zero name the forbidden sound. Listen first.
+
+Attempt 1 (b, misses sounds_like):
+
+> A person is clicking a pen.
+
+Attempt 2 (b, misses sounds_like):
+
+> A stapler being pressed and released.
+
+Attempt 3 (b, misses sounds_like):
+
+> I can hear someone typing on a computer keyboard.
+
+MEASURED: [joined checks](https://github.com/BrandonChurch93/VR-Poker/commit/427d176b242fb04f8c6f4ba9ed1a6be7a55a4f18). PCM and Opus cleared the measured balance rule; the MP3 mono fold gives the closing click a 3.091352 dB lead over the opening (limit 3 dB). With the whole sequence started on the close command it starts 1.120 s after the door finishes. The joined file remains out of playback. No new purchase, shipped sound, ledger change or listening verdict.
+
+[Machine record](tape.load.B16968.json) with exact text, source hashes and excluded attempts. Human assessment: UNKNOWN.

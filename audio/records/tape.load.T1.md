@@ -57,3 +57,32 @@ PASS: one sound, no hole — 2 sounding parts; the longest silence between two i
 checks passed
 
 Blind review pending. Listening UNKNOWN. No approval or release.
+
+
+## Dec 21, 2026 (MT): B16968, cassette actions
+
+STATED by evaluate_audio on unnamed copies, not a human hearing. Question: “What do you hear?” Three real replies per file; “b” means the answer missed the requested cassette action, not that it named VHS. All four sets cross the two-of-three flag. Under [addendum 009, section 6](https://github.com/BrandonChurch93/VR-Poker/blob/fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3/kit/addenda/009-cuts-by-the-sound-and-the-words-heard.md#6-a-blind-description-is-evidence-not-a-verdict-m25) this calls for listening first, not a rejection or remake. The earlier attempts without audio remain recorded; no unavailable reply counts toward three.
+
+### T1: Door opening
+
+Source WAV SHA256: 698b9206544d8ff70f8a7312830999a2f5edb450a582e168bc4e48685ad3bf19.
+
+Three of three: b. Zero name the forbidden sound. Listen first.
+
+Attempt 1 (b, misses sounds_like):
+
+> Based on the audio, I hear a single, sharp, mechanical **click or snap**. 
+> 
+> It sounds like a heavy toggle switch being flipped (like a light switch), a hard plastic clasp or buckle snapping together, or a spring-loaded mechanism (like a stapler or hole punch) engaging.
+
+Attempt 2 (b, misses sounds_like):
+
+> I can hear the following in the audio: clicking, and a switch clicking.
+
+Attempt 3 (b, misses sounds_like):
+
+> I hear a series of mechanical sounds that strongly resemble a firearm being handled. Specifically, it sounds like a magazine being inserted, followed by the slide being pulled back and released (racking the gun), and ending with a sharp click.
+
+MEASURED: [joined checks](https://github.com/BrandonChurch93/VR-Poker/commit/427d176b242fb04f8c6f4ba9ed1a6be7a55a4f18). PCM and Opus cleared the measured balance rule; the MP3 mono fold gives the closing click a 3.091352 dB lead over the opening (limit 3 dB). With the whole sequence started on the close command it starts 1.120 s after the door finishes. The joined file remains out of playback. No new purchase, shipped sound, ledger change or listening verdict.
+
+[Machine record](tape.load.B16968.json) with exact text, source hashes and excluded attempts. Human assessment: UNKNOWN.

@@ -63,3 +63,34 @@ Ledger evidence for audio/LEDGER.csv:
 - Previous buyer commit a4cb864f6ffd730ef845d5c4946593d9669c6273, 858 closed rows, 25,515 credits. Blob e275a6f77e0aed389c116fa58b8f6889c4d86422, SHA256 68f28bf6b80cfdfe2bd46c0ca1dd8aa343a84ba67f59e64da1d0c4a01753d670.
 - Planned ledger SHA256 4dde077c445731f619cb018c77960c8956cb581fd274b6654a8e216055fff647, as recorded by the runner before submission.
 - Original receipt commit a7d1d49db915ff38c9d053d0f90ff39a5f96fa8a, 859 closed rows, 25,526 credits. Closed ledger blob 3680d4708f9336663f9bd495a272dfaaa25ed015, SHA256 7874af3c477b28700b0bcd231bd84796afa88d2283f0607101d8d6cf9def1998.
+
+
+## Dec 21, 2026 (MT): B16968, cassette actions
+
+STATED by evaluate_audio on unnamed copies, not a human hearing. Question: “What do you hear?” Three real replies per file; “b” means the answer missed the requested cassette action, not that it named VHS. All four sets cross the two-of-three flag. Under [addendum 009, section 6](https://github.com/BrandonChurch93/VR-Poker/blob/fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3/kit/addenda/009-cuts-by-the-sound-and-the-words-heard.md#6-a-blind-description-is-evidence-not-a-verdict-m25) this calls for listening first, not a rejection or remake. The earlier attempts without audio remain recorded; no unavailable reply counts toward three.
+
+### T3: Door closure
+
+Source WAV SHA256: 9eebb94b549a703be12b942a06ad8c258f933e30707d0c8bf8874cc9be6dec47.
+
+Three of three: b. Zero name the forbidden sound. Listen first.
+
+Attempt 1 (unavailable, not counted):
+
+> I cannot hear anything. It looks like you haven't attached or uploaded an audio file for me to listen to. If you provide the audio or describe the sounds, I'd be happy to help!
+
+Attempt 2 (b, misses sounds_like):
+
+> Based on the audio, it sounds like a typewriter.
+
+Attempt 3 (b, misses sounds_like):
+
+> Someone is striking a glass.
+
+Attempt 4 (b, misses sounds_like):
+
+> Based on the audio, I hear the steady, rhythmic sound of a mechanical engine running. It has a distinct, rough "chugging" or churning quality, which sounds very much like a tractor, a diesel engine, or older heavy machinery idling.
+
+MEASURED: [joined checks](https://github.com/BrandonChurch93/VR-Poker/commit/427d176b242fb04f8c6f4ba9ed1a6be7a55a4f18). PCM and Opus cleared the measured balance rule; the MP3 mono fold gives the closing click a 3.091352 dB lead over the opening (limit 3 dB). With the whole sequence started on the close command it starts 1.120 s after the door finishes. The joined file remains out of playback. No new purchase, shipped sound, ledger change or listening verdict.
+
+[Machine record](tape.load.B16968.json) with exact text, source hashes and excluded attempts. Human assessment: UNKNOWN.

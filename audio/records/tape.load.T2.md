@@ -55,3 +55,40 @@ PASS: one sound, no hole — 1 sounding parts; the longest silence between two i
 checks passed
 
 Blind review pending. Listening UNKNOWN. No approval or release.
+
+
+## Dec 21, 2026 (MT): B16968, cassette actions
+
+STATED by evaluate_audio on unnamed copies, not a human hearing. Question: “What do you hear?” Three real replies per file; “b” means the answer missed the requested cassette action, not that it named VHS. All four sets cross the two-of-three flag. Under [addendum 009, section 6](https://github.com/BrandonChurch93/VR-Poker/blob/fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3/kit/addenda/009-cuts-by-the-sound-and-the-words-heard.md#6-a-blind-description-is-evidence-not-a-verdict-m25) this calls for listening first, not a rejection or remake. The earlier attempts without audio remain recorded; no unavailable reply counts toward three.
+
+### T2: Tape insertion
+
+Source WAV SHA256: 3f1b546a98905c5da6d765054a07638c4fe53940f3d7b4a64526018c78bf981a.
+
+Three of three: b. Zero name the forbidden sound. Listen first.
+
+Attempt 1 (b, misses sounds_like):
+
+> I hear a single, sharp "clack" or clicking sound, like two hard objects (such as wood or thick plastic) striking together once.
+
+Attempt 2 (unavailable, not counted):
+
+> It looks like you didn't attach or upload an audio file! Please provide the audio clip, and I will be happy to tell you what I hear.
+
+Attempt 3 (b, misses sounds_like):
+
+> Based on the audio, I hear the distinct sounds of someone typing on a manual typewriter.
+> 
+> Here is a breakdown of the specific sounds:
+> 
+> *   **Key Strikes:** There is a rapid, percussive clacking sound as the mechanical keys are pressed and strike the paper.
+> *   **The Bell:** A sharp, clear "ding" occurs, which on a typewriter signals that the typist is nearing the end of the line.
+> *   **Carriage Return:** Immediately after the bell, you can hear the mechanical sliding sound of the carriage being pushed back to the left margin to start a new line.
+
+Attempt 4 (b, misses sounds_like):
+
+> Based on the audio, I hear a very brief, sharp mechanical clicking or snapping sound. It sounds like a small metal mechanism engaging, such as a lighter opening or closing, a heavy switch being flipped, or a latch snapping shut.
+
+MEASURED: [joined checks](https://github.com/BrandonChurch93/VR-Poker/commit/427d176b242fb04f8c6f4ba9ed1a6be7a55a4f18). PCM and Opus cleared the measured balance rule; the MP3 mono fold gives the closing click a 3.091352 dB lead over the opening (limit 3 dB). With the whole sequence started on the close command it starts 1.120 s after the door finishes. The joined file remains out of playback. No new purchase, shipped sound, ledger change or listening verdict.
+
+[Machine record](tape.load.B16968.json) with exact text, source hashes and excluded attempts. Human assessment: UNKNOWN.

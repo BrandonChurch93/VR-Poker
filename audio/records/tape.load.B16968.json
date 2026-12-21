@@ -1,0 +1,205 @@
+{
+  "receipt": "B16968",
+  "instrument": "evaluate_audio",
+  "scope": "description flags only, no human hearing",
+  "status": "HOLD",
+  "eligibleForAutomaticRemake": false,
+  "prior": "fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3",
+  "unavailableExcluded": 2,
+  "distinctScored": 12,
+  "certifiedByHuman": false,
+  "parts": [
+    {
+      "key": "T1",
+      "action": "Door opening",
+      "sha256": "698b9206544d8ff70f8a7312830999a2f5edb450a582e168bc4e48685ad3bf19",
+      "question": "What do you hear?",
+      "responses": [
+        {
+          "classification": "b",
+          "invocationHash": "446b574809ebf1324298a338c5bbf575289a5afcd9085b055120dd3eb8c15bc0",
+          "started": "2026-12-21T19:24:08.757644326Z",
+          "finished": "2026-12-21T19:24:22.272606879Z",
+          "reportSHA256": "f95369e23250abe4ced8e58ca93f2e169fd6ac36550e89a838ae2991c9091b91",
+          "text": "Based on the audio, I hear a single, sharp, mechanical **click or snap**. \n\nIt sounds like a heavy toggle switch being flipped (like a light switch), a hard plastic clasp or buckle snapping together, or a spring-loaded mechanism (like a stapler or hole punch) engaging."
+        },
+        {
+          "classification": "b",
+          "invocationHash": "433363d5852693cfec676c50ccb552b5926d19ec53e0a358abce1bc22e1e9822",
+          "started": "2026-12-21T19:24:51.539544092Z",
+          "finished": "2026-12-21T19:25:02.736194066Z",
+          "reportSHA256": "851b0270035dababfefe1fbee77deffd8dea2614c32e63e587fb2582b3ebf5de",
+          "text": "I can hear the following in the audio: clicking, and a switch clicking."
+        },
+        {
+          "classification": "b",
+          "invocationHash": "da5a0625bb17717ee958729f42c29d00e65622d48fdc767dda1984a564ca6e0c",
+          "started": "2026-12-21T19:25:04.215726757Z",
+          "finished": "2026-12-21T19:25:15.784023005Z",
+          "reportSHA256": "210bcb387a4adde0dbd94f66cb8de3d20e0a69bdbe34783e40ad1f7440a424a8",
+          "text": "I hear a series of mechanical sounds that strongly resemble a firearm being handled. Specifically, it sounds like a magazine being inserted, followed by the slide being pulled back and released (racking the gun), and ending with a sharp click."
+        }
+      ],
+      "descriptionFlag": {
+        "key": "T1",
+        "real": 3,
+        "emptyReplies": 0,
+        "verdict": "failed: two of three",
+        "mustNot": 0,
+        "miss": 3,
+        "listenFirst": true,
+        "review": true,
+        "partExceptionForReview": false,
+        "automaticRemake": false
+      }
+    },
+    {
+      "key": "T2",
+      "action": "Tape insertion",
+      "sha256": "3f1b546a98905c5da6d765054a07638c4fe53940f3d7b4a64526018c78bf981a",
+      "question": "What do you hear?",
+      "responses": [
+        {
+          "classification": "b",
+          "invocationHash": "6c6d747c720ca732738b244324757a7a5ed9b991ea4c0a9108d8ee7eb302b917",
+          "started": "2026-12-21T19:24:08.979604565Z",
+          "finished": "2026-12-21T19:24:18.220339208Z",
+          "reportSHA256": "2850320b1229de8ecb79311fb49c70c4e90acd2b981427a8cbc4791e935030e9",
+          "text": "I hear a single, sharp \"clack\" or clicking sound, like two hard objects (such as wood or thick plastic) striking together once."
+        },
+        {
+          "classification": "unavailable",
+          "invocationHash": "1fc35494915aa5416b9eb06ec474a76a6a0dc4ffc951624bf3517558bbb0b861",
+          "started": "2026-12-21T19:24:51.538277424Z",
+          "finished": "2026-12-21T19:25:02.778679672Z",
+          "reportSHA256": "c9e7bd57cbff4a12659de26dff83872cce55f5be48be708b37c431f75ad70f7f",
+          "text": "It looks like you didn't attach or upload an audio file! Please provide the audio clip, and I will be happy to tell you what I hear."
+        },
+        {
+          "classification": "b",
+          "invocationHash": "eb093f17a257651cb8d1eb367fee3e4e0bf852e3f2973a9e9ad5e2d1894db788",
+          "started": "2026-12-21T19:25:04.202223703Z",
+          "finished": "2026-12-21T19:25:17.421038261Z",
+          "reportSHA256": "e515120821f540d36b5650c0d26b03f744ec092eda9d9eeff0fd4e613ab9dcc0",
+          "text": "Based on the audio, I hear the distinct sounds of someone typing on a manual typewriter.\n\nHere is a breakdown of the specific sounds:\n\n*   **Key Strikes:** There is a rapid, percussive clacking sound as the mechanical keys are pressed and strike the paper.\n*   **The Bell:** A sharp, clear \"ding\" occurs, which on a typewriter signals that the typist is nearing the end of the line.\n*   **Carriage Return:** Immediately after the bell, you can hear the mechanical sliding sound of the carriage being pushed back to the left margin to start a new line."
+        },
+        {
+          "classification": "b",
+          "invocationHash": "274d0e121b44dbd7a92efe51cca8b08d3e02827363678acfc6a4b02377dacaec",
+          "started": "2026-12-21T19:25:34.368335405Z",
+          "finished": "2026-12-21T19:25:43.097744355Z",
+          "reportSHA256": "c9ce8e1b57df9c35b3e2bc72476b8301dca57f02f02b787df69904b0fa9c1a9f",
+          "text": "Based on the audio, I hear a very brief, sharp mechanical clicking or snapping sound. It sounds like a small metal mechanism engaging, such as a lighter opening or closing, a heavy switch being flipped, or a latch snapping shut."
+        }
+      ],
+      "descriptionFlag": {
+        "key": "T2",
+        "real": 3,
+        "emptyReplies": 0,
+        "verdict": "failed: two of three",
+        "mustNot": 0,
+        "miss": 3,
+        "listenFirst": true,
+        "review": true,
+        "partExceptionForReview": false,
+        "automaticRemake": false
+      }
+    },
+    {
+      "key": "T3",
+      "action": "Door closure",
+      "sha256": "9eebb94b549a703be12b942a06ad8c258f933e30707d0c8bf8874cc9be6dec47",
+      "question": "What do you hear?",
+      "responses": [
+        {
+          "classification": "unavailable",
+          "invocationHash": "e32986c7189e54d705c0d077e88c18e03a3a7cf60fe42d4c9021e509caeed878",
+          "started": "2026-12-21T19:24:44.475371760Z",
+          "finished": "2026-12-21T19:24:53.176717254Z",
+          "reportSHA256": "587eec0f2a68fcb082eea775184112ab5d3f46b41233c2470cff3fc0169b3173",
+          "text": "I cannot hear anything. It looks like you haven't attached or uploaded an audio file for me to listen to. If you provide the audio or describe the sounds, I'd be happy to help!"
+        },
+        {
+          "classification": "b",
+          "invocationHash": "e9f8b5f3bfa7549994fadfce6be94a49b99f32e7158c4b0e43dc7cb366485772",
+          "started": "2026-12-21T19:25:34.349612740Z",
+          "finished": "2026-12-21T19:25:51.007860120Z",
+          "reportSHA256": "dca6d9c66b5791cb9d82da9eabc31c4537a5fbe3d50c3b4fe1feba1bbb052919",
+          "text": "Based on the audio, it sounds like a typewriter."
+        },
+        {
+          "classification": "b",
+          "invocationHash": "77d9c799d88fecd530caaef9c69948fa3427b6e49ac879f37fb6e1b2406a8444",
+          "started": "2026-12-21T19:26:13.372692640Z",
+          "finished": "2026-12-21T19:26:23.183690558Z",
+          "reportSHA256": "a83247a8a3a3c0e98439f1179f402814ce9e179dedcc9caed1062cb6031a8094",
+          "text": "Someone is striking a glass."
+        },
+        {
+          "classification": "b",
+          "invocationHash": "73f455bc5f597b35d31f03af8cb34a660c19797ba0cdfcbe12bd1ed0374e8021",
+          "started": "2026-12-21T19:26:13.384398158Z",
+          "finished": "2026-12-21T19:26:24.757086638Z",
+          "reportSHA256": "5bb7faecf87ec789d2087227593c1c3426e63b5d0527de5b1ff9e0bce648c4e5",
+          "text": "Based on the audio, I hear the steady, rhythmic sound of a mechanical engine running. It has a distinct, rough \"chugging\" or churning quality, which sounds very much like a tractor, a diesel engine, or older heavy machinery idling."
+        }
+      ],
+      "descriptionFlag": {
+        "key": "T3",
+        "real": 3,
+        "emptyReplies": 0,
+        "verdict": "failed: two of three",
+        "mustNot": 0,
+        "miss": 3,
+        "listenFirst": true,
+        "review": true,
+        "partExceptionForReview": false,
+        "automaticRemake": false
+      }
+    },
+    {
+      "key": "joined",
+      "action": "Three parts joined",
+      "sha256": "2c56d7cf1b9333b2ee62686472ea0b5674f501fdb034a0c0adf31490d04b708d",
+      "question": "What do you hear?",
+      "responses": [
+        {
+          "classification": "b",
+          "invocationHash": "7ee808790d49a2403ac15fa78ee97215a831bd5c4614ad955febf6cdc460893c",
+          "started": "2026-12-21T19:27:20.142589000Z",
+          "finished": "2026-12-21T19:27:31.165213440Z",
+          "reportSHA256": "6cab551ae9f3fcd71e940707faa3305443b04f216d93bd298bfeda58626579e7",
+          "text": "A person is clicking a pen."
+        },
+        {
+          "classification": "b",
+          "invocationHash": "b8bed821cc690ae290dc68259f670d6527adf863bfc8d7658b5eb7bf00bd3d69",
+          "started": "2026-12-21T19:27:35.231849334Z",
+          "finished": "2026-12-21T19:27:48.634252587Z",
+          "reportSHA256": "4a78462cdcba675ed659a34e045609dd3f6fa2bfb02c395fb59fd28efc807420",
+          "text": "A stapler being pressed and released."
+        },
+        {
+          "classification": "b",
+          "invocationHash": "1b1e18baee851d482e077cbb9e691b9c3cc3cf592a4819af2a96facaade9369c",
+          "started": "2026-12-21T19:27:35.251957479Z",
+          "finished": "2026-12-21T19:27:40.793694809Z",
+          "reportSHA256": "5f5304f4585946c293820666b24e833036256f9c1248e9cba9460750f82460d3",
+          "text": "I can hear someone typing on a computer keyboard."
+        }
+      ],
+      "descriptionFlag": {
+        "key": "joined",
+        "real": 3,
+        "emptyReplies": 0,
+        "verdict": "failed: two of three",
+        "mustNot": 0,
+        "miss": 3,
+        "listenFirst": true,
+        "review": true,
+        "partExceptionForReview": false,
+        "automaticRemake": false
+      }
+    }
+  ]
+}
