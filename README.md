@@ -4,8 +4,8 @@
 
 - Use a mouse and keyboard. Open **How to play** while the room loads, close it and choose **Sit down** when the button is ready. On your turn, carry a $10 stack across the stitched line and release it, or press `A` to ante.
 - If you see only the room and a desktop/headset message, widen the game pane to at least 821 CSS pixels. A touch-only browser with a coarse pointer and no hover also hides the controls.
-- The shared player is **X** (`39a6153`), not necessarily the latest source checkout. It does not save nights across reloads. To start another night on the same page, leave via the watch, wait for the fade and choose **Sit down** again.
-- The shared link opens a desktop game inside a frame. No immersive route through that frame has been verified. See [headset requirements](#in-a-headset) and [what was checked on X](#what-is-measured-and-what-is-unknown).
+- Latest [shared upload](#what-is-measured-and-what-is-unknown): **AD** (`819c604`). Reloading starts a first night. To play another night on the same page, [leave via the watch](#the-watch-on-desktop), wait for the fade and choose **Sit down** again.
+- No immersive route through the shared frame has been verified. See [headset requirements](#in-a-headset).
 - Where the build stands: `kit/PROGRESS.md`. The plan: `AGENTS.md` and `kit/`.
 - For the plan that films it: `FILMING.md`.
 
@@ -47,6 +47,7 @@ Once seated, use the mouse hands or the [poker shortcuts](#poker-shortcuts). The
 ### What comes back for free
 
 - Dropped playing cards, the ranking card, the house card, your car keys and stray cash (stacks, rolls and bills) do not require a purchase. Let the item settle. If a stack is out of reach, look away from both it and your pile. If it returns, retry payment only on your turn.
+- If the house card or ranking card lands on the floor beyond everyone's reach, clear its usual spot on the table. Look away from both the card and that spot so it can return.
 - A card across the line can be a fold or a discard. Money paid into the pot or spent in the shop is not stray cash. If you aim at a man and throw cash with `Shift+T`, he keeps it if it hits him. Loose quarters from a cracked roll are not replacement poker cash.
 - **Buy it again** sells a lighter, whiskey bottle, glass, beer, dice and peanuts. It does not restore a bet or replace a card. To roll a pair, hold `E` and press on one die. Release `E` but keep the mouse button down, aim at clear felt and tap `T` before releasing the button.
 
@@ -54,12 +55,12 @@ Once seated, use the mouse hands or the [poker shortcuts](#poker-shortcuts). The
 
 Point first, then hold `E` to lean toward that spot. To change targets, release `E`, point again and hold it again. For a low target, drag on empty space to look down first. For a tap or grab that needs Shift while reaching, press `E` **before** Shift. With empty hands and the button up, Shift **before** `E` leans back instead. Aim is not contact: use the nearer hand and wait for Sal to lean in if he is too far away.
 
-Use `Tab` or `Q` to switch hands without passing an item. Use `Shift+Tab` to move focus out of the game and `Tab` to return. Letter shortcuts use the letters you type, not US key positions. Use the actual digits `1` through `5` for the draw.
+Lower the watch before using `Tab` or `Q` to switch hands without passing an item. Use `Shift+Tab` to move focus out of the game and `Tab` to return. Letter shortcuts use the letters you type, not US key positions. Use the actual digits `1` through `5` for the draw.
 
 <!-- keys:begin (made by node tools/lib/keys-table.mjs --write from src/hands/mouse-keys.json; do not edit by hand) -->
 | Mouse or key | What it does |
 | --- | --- |
-| Move the mouse | You start with the right hand. The left can pick up stacks or the roll if it is free and closer. Switching browser tabs stops a drag but keeps your grip. Press and hold again to carry the item. |
+| Move the mouse | You start with the right hand. The left can pick up stacks or the roll if it is free and closer. Switching browser tabs stops a drag but keeps your grip on an item already in hand. Press and hold again to carry it. Retry an unfinished pickup or watch hold. Switching tabs does not leave the table. |
 | Press on a thing | The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E). A press on the peanuts in the bowl takes one peanut, F eats it; a press on the bowl's rim takes the bowl. |
 | Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. With the pointer on a man, a firecracker, a dart, a ball, a die, a peanut or a loose quarter is thrown at him when you let go. Aim at Sal and release to throw a glass. For Vince or Donnie, flick the pointer onto him and release immediately, or pause before releasing to set the glass down. Aim at the dartboard or a clear spot on the back wall and release to throw a dart or ball there. Stacks let go past the line are your bet. On your betting turn, even one card left past the line folds your whole hand. |
 | Toss cash to a man | Pick up one of your stacks or a money roll. Keep the mouse button down, aim at a man and press Shift+T. He keeps the whole amount if it hits him. It is not a bet. |
@@ -83,12 +84,12 @@ Use `Tab` or `Q` to switch hands without passing an item. Use `Shift+Tab` to mov
 | F | Turns what you hold. With a newly picked-up fan, press F once to see your cards. Press F again to show them to the men. With the boombox, press F once to see the cassette door. |
 | Up arrow | Lifts what the hand holds, as the wheel does. |
 | Down arrow | Lowers what the hand holds. |
-| Hold T or tap G | For G and Shift+G, see Reach across the table. Hold T to tip a bottle and pour where you point. Turn a glass, bottle or peanut toward you with F, then press T to drink or eat. Aim a spray can or extinguisher and press T to squeeze. The extinguisher's first squeeze pulls its pin; the next sprays. T runs the clippers, camera and flare, and opens the tonic on the first press. Hold the boombox and tap T to play or stop the tape. Shift+T presses Eject with your other hand, which must be empty. The door opens. Tap T to shut it and play the tape. |
+| Hold T or tap G | For G and Shift+G, see Reach across the table. Hold T to tip a bottle and pour where you point. Turn a glass or bottle toward you with F, then press T to drink. For a peanut, F alone brings it to your mouth to eat. Aim a spray can or extinguisher and press T to squeeze. The extinguisher's first squeeze pulls its pin; the next sprays. T runs the clippers, camera and flare, and opens the tonic on the first press. Hold the boombox and tap T to play or stop the tape. Shift+T presses Eject with your other hand, which must be empty. The door opens. Tap T to shut it and play the tape. |
 | Hold E or Shift+E | Point at what you want, then hold E to lean up to 0.45 m toward it. The lean keeps that aim. To change targets, release E, point again and hold E. For low items, drag on empty space to look down first. Let go of E to sit back with what you took. If you set something down beyond reach, your hand puts it on the felt within reach. With E held and the pointer on Vince or Donnie, a bottle in your hand is brought over his head, and T pours it on him. Sal is too far for that: throw a glass at him. To lean back, start with both hands empty and the mouse button up. Hold Shift, then hold E. Release either key to return before reaching again. |
-| W | With both hands empty, press W, then H to open Help, or click the raised watch face instead of pressing H. Press W again to lower the watch. |
-| H | Opens or closes help with the watch up. To see what your hand is called, press W then H with both hands empty. Pick up your five cards with the right hand and press F. Press W to lower the watch. You can now check with Space or K while holding the cards. |
-| Hold R | Set everything down and release the mouse button. With the watch up and Help open, hold R until your finger touches Set my seat again, then keep holding for one second. |
-| Hold L | Set everything down and release the mouse button. With the watch up and Help open, hold L until your finger touches Leave the table, then keep holding for one second. |
+| W | With both hands empty, press W, then H to open Help. You can also click the raised watch face instead of pressing H. If Help is already open, skip the tap. Wait for your finger to pull away, then press W to lower the watch before switching hands with Tab or Q. Lowering the watch does not close Help. |
+| H | With the watch up and your right hand free, H opens or closes Help. Starting with Help closed and the watch down, press W then H with both hands empty. Pick up your five cards with the right hand and press F to see your hand's name. Once the hand settles, press W to lower the watch. You can now check with Space or K while holding the cards. |
+| Hold R | Set everything down and release the mouse button. With the watch up and Help open, hold R until your finger touches Set my seat again, then keep holding for one second of game time. This recenters your view without restarting. |
+| Hold L | Set everything down and release the mouse button. With the watch up and Help open, hold L until your finger touches Leave the table, then keep holding for one second of game time. Wait for the farewell and fade, then choose Sit down for another night on the same page. |
 <!-- keys:end -->
 
 ### Your first hand at a desktop
@@ -102,10 +103,10 @@ Use `Tab` or `Q` to switch hands without passing an item. Use `Shift+Tab` to mov
 
 ### The watch on desktop
 
-1. **Raise the watch.** Start with both hands empty and the mouse button up. Press `W`. Raising the watch does not open Help.
-2. **Open Help.** Press `H` or click the dial once. To read your hand, take the fan in your right hand and press `F` to face the cards toward you. The hand name appears below them. Lower the watch with `W` to free your left hand for a check.
+1. **Raise the watch.** With both hands empty and the mouse button up, press `W`. If Help is already open, skip the tap. Lowering the watch folds Help away without closing it.
+2. **Open Help.** With your right hand free, press `H` or click the dial once. Wait for your finger to pull away. To see your hand's name, pick up the fan with your right hand and press `F`. Once the hand settles, press `W` to lower the watch before switching hands or checking.
 
-To reset your seat or leave, set everything down and release the mouse button. If the watch is down, raise it with `W`. Press `H` only if Help is closed. Hold `R` to reset your seat or `L` to leave. Once your finger touches the label, keep holding for one second. Let go early to cancel. After leaving, wait for the farewell and the light to fade, then choose **Sit down** to play another night.
+To reset your view or leave, set everything down and release the mouse button. With the watch up and Help open, hold `R` to recenter without restarting, or `L` to leave the table. Keep holding for one second of game time after your finger touches the label. Let go early to cancel. After leaving, wait for the farewell and the light to fade, then choose **Sit down** to play another night.
 
 With your right hand free, press `H` or click the raised dial again to close Help. The worn card on your side of the table lists the hands from best to worst.
 
@@ -117,13 +118,13 @@ With your right hand free, press `H` or click the raised dial again to close Hel
 | Check | `Space` or `K` knocks with a free hand when you owe nothing. |
 | Bet or raise | `B` bets or raises. After two raises in a betting round, it calls instead. |
 | Fold | `X` folds on your betting turn, even while you hold your cards. |
-| Draw | `1` through `5` mark cards from left to right. Press again to unmark. Choose at most three. `D` replaces marked cards, or keeps all five if none are marked. |
+| Draw | `1` through `5` mark cards from left to right. If more than three are marked, press the extra numbers again to unmark them. Press `D` with one to three marked to replace them, or with none marked to keep all five. |
 | Show | `S` shows at showdown. If everyone folds to you, showing is optional until Sal collects the cards. |
 | Last hand | `Y` stakes the car keys from your hand or the table during Sal's offer. If they are away, try again when they return, before the 20-second offer ends. |
 
 A physical move takes priority over a simultaneous shortcut. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has focus, belongs to the page rather than the game.
 
-Switching browser tabs is different from pressing the game's `Tab` key. If you return still holding something, press and hold again to move it. Release slowly on your own side of the felt to set it down.
+Switching browser tabs does not leave the table. It interrupts a pickup or watch hold. On return, check your hands. If you still hold something, press and hold again to move it. Release slowly on your side of the felt to set it down. Start an interrupted watch hold again.
 
 ### In a headset
 
@@ -151,7 +152,7 @@ For standalone static hosting, build locally and upload only the contents of `di
 
 For the embedded preview, run `npm run build:embedded`, then `npm run hostcheck -- --skip-build --strict --dist out/work/embedded/site`. Upload only `out/work/embedded/site/`. This build omits the test emulator and browser storage, not native WebXR. Sit down again on the same page to start the next night. Reloading the preview starts a first night. A frame that denies headset tracking cannot start an immersive session.
 
-For the smaller shared player use `npm run build:play`, then `npm run hostcheck -- --skip-build --strict --dist out/work/play/site`. Only upload that site's contents. It uses the default live (rough) models, textures and face viewer, keeps both sound formats, and requests the modules without waiting for a service worker. A request for a recording tier falls back to live. Use the ordinary full build for filming, the emulator, and tests of the browser's persistent memory or cache.
+For the smaller shared player use `npm run build:play`, then `npm run hostcheck -- --skip-build --strict --dist out/work/play/site`. Only upload that site's contents. It uses the default live (rough) models, textures and face viewer, keeps both sound formats, and requests the modules without waiting for a service worker. Capture is a mode, not a graphics tier. In this build, requests for `preview` or `film` fall back to `rough`, even in capture mode. Use the ordinary full build for filming, the emulator, and tests of the browser's persistent memory or cache.
 
 ## Check
 
@@ -246,13 +247,21 @@ For headset tests, `?xr=emulator` loads the emulator in the default standalone b
 
 ## What is MEASURED and what is UNKNOWN
 
-### X on the shared desktop page
+### AD upload, December 20, 2026
+
+The [in-place upload receipt](https://github.com/BrandonChurch93/VR-Poker/blob/f9182fba8b3ff9a781d6cc9c0fa68be3fa554f8b/deliver/looks/B15457/receipt.md) records the same app and address, with a catalog time of 9:07:17 PM MT. All 128 returned filenames matched the [AD build](https://github.com/BrandonChurch93/VR-Poker/blob/377a98e4a5babbe79926878787c145ed61dd367e/deliver/looks/B15422/play.md) (`819c604`, 143,856,419 bytes locally), including `assets/index-BfZUcXty.js`.
+
+A [private desktop visit](https://github.com/BrandonChurch93/VR-Poker/blob/7a6a73fc100466462abca287e66dead14d5c82a4/deliver/looks/B15428/README.md) reached payout and the next ante. Neither that visit nor the upload verifies signed-out access to AD, the hosted file contents, a hosted hand or headset play.
+
+### Earlier shared desktop build X
 
 MEASURED Dec 20, 2026, Mountain Time. The [X build receipt](https://github.com/BrandonChurch93/VR-Poker/blob/a74f3fa52aadb027288d309bc27257f4f9c88c2d/deliver/looks/B15323/README.md) identifies source [39a6153eb82cbdbd89e0dfbcfd0e8b23f7c702eb](https://github.com/BrandonChurch93/VR-Poker/commit/39a6153eb82cbdbd89e0dfbcfd0e8b23f7c702eb), built with `npm run build:play`. TypeScript and all 14 strict local hosting checks passed. The clean player contained 127 files, 143,851,401 bytes, both audio formats and the live graphics tier. Its [site hash](https://github.com/BrandonChurch93/VR-Poker/blob/a74f3fa52aadb027288d309bc27257f4f9c88c2d/deliver/looks/B15323/siteHash.json) was `ad153a10ff267a26ba8763d9c042d303bc8160cabff484cb71ab7f5fcf96a266`.
 
 The [in-place update and browser receipt](https://github.com/BrandonChurch93/VR-Poker/blob/a74f3fa52aadb027288d309bc27257f4f9c88c2d/deliver/looks/B15323/release.md) records 127 files uploaded to the existing app by 8:26 PM. The explicitly signed-out browser stayed on the verification screen and received no player files. A second desktop browser opened **How to play**, closed it and reached [the table](https://github.com/BrandonChurch93/VR-Poker/blob/a74f3fa52aadb027288d309bc27257f4f9c88c2d/deliver/looks/B15323/live.jpg) without a sign-in prompt. Its prior sign-in state is UNKNOWN. All 102 game resource entries returned HTTP 200, including two re-reads: the SHA-256 digests of `assets/index-DOhp9tGU.js` and `packs/manifest.json` matched the local package.
 
 That visit did not verify all 127 hosted files, a complete hand or a headset session. The [local mouse visit](https://github.com/BrandonChurch93/VR-Poker/blob/a74f3fa52aadb027288d309bc27257f4f9c88c2d/deliver/looks/B15323/guest.md) moved a stack into the pot during the opening dialogue. A stack in the pot alone does not prove that the game accepted an ante.
+
+A later [Incognito visit to X](https://github.com/BrandonChurch93/VR-Poker/blob/030ba3a77e0d31df6d7f63959620dd4e413670c4/deliver/looks/B15369/guest.md) opened **How to play** and reached the table signed out. [Watch Help opened during the introduction](https://github.com/BrandonChurch93/VR-Poker/blob/030ba3a77e0d31df6d7f63959620dd4e413670c4/deliver/looks/B15369/play.md). That visit ended before the player's ante.
 
 ### Earlier builds, not the current release
 

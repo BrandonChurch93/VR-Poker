@@ -59,7 +59,7 @@ export const copy = {
       ["Space", "Check with a free hand when you owe nothing."],
       ["B", "Bet or raise. At the raise limit you call instead."],
       ["X", "Fold during betting, even if you are holding your cards."],
-      ["1 to 5, then D", "At the draw, mark up to three cards from left to right. Press a number again to unmark it. D replaces the marked cards, or keeps all five if none are marked."],
+      ["1 to 5, then D", "At the draw, press a number to mark a card, counting from the left. More than three marked? Press the extra numbers again to unmark them. D replaces marked cards, or keeps all five if none are marked."],
       ["S", "Show at showdown. If everyone folds to you, you can show before Sal collects the cards."],
       ["Y", "When Sal offers a last hand, press Y to stake your keys from your hand or the table. If they're away, press Y again when they return, while the offer is still open."],
     ] as const,
@@ -76,7 +76,7 @@ export const copy = {
       ["Shop", "With one free hand, quickly click the house card on the felt, then a category, an item and Buy. Keep the pointer still until each tap lands."],
     ],
     helpTitle: "Help at the table",
-    help: "On desktop, with both hands empty, press W to raise your watch. Press H or click the watch face to open Help. Press H or click again to close it. In a headset, touch the watch on your left wrist. Help shows the moves and the name of your hand. The worn card on your side of the table lists the hands from best to worst.",
+    help: "On desktop, with both hands empty, press W to raise your watch. Keep your right hand free. Press H or click the watch face to open Help. Press H or click again to close it. Wait for your finger to pull away before lowering the watch with W. If you left Help open, skip the tap next time. In a headset, touch the watch on your left wrist. Help shows the moves and the name of your hand. The worn card lists the hands from best to worst. If it or the house card falls out of reach, clear its usual spot and look away from both the card and that spot.",
     headsetTitle: "In a headset",
     headset: "Sit down, then use your hands or controllers. On a controller, pull the trigger to pinch or squeeze the grip to make a fist. Use either button to hold the house card in your left or right hand. Keep your other hand open. Tap a category, then an item tile, then Buy with your index finger. Lift your finger between taps. For the lighter, camera or hairspray, hold the grip with the trigger up. Once the item settles in your hand, keep holding the grip and pull the trigger to use it. With tracked hands, hold it with your last three fingers, then pinch your thumb and index finger. If the browser refuses the session, play on the page with a mouse.",
     /** One of these two is added under it, only where the page sits inside a frame that is not allowed the headset's feature. */
