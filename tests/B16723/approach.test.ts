@@ -6,17 +6,19 @@ import { emptyWorld, stillInputs, type Vec3, type World } from "../../src/core/w
 import { joinHeld } from "../../src/scenes/men/holds.tool";
 import { linePoseAt } from "../../src/scenes/men/lineplay";
 import { reachVince, type BuiltVince } from "../../src/scenes/vince/built/man";
+import { system as vince } from "../../src/scenes/vince";
 import { stepBought } from "../../src/scenes/table/bought";
 import { groundAt, headsOf, letFly, makeThing, stepFreeThings } from "../../src/scenes/table/things";
 import { dartReach, incomingAtPick } from "../../src/shop/dartApproach";
 import { shopSystem } from "../../src/shop/system";
+import { stuckDartsOf } from "../../src/shop/stuck";
 
 const clock = clockNumbers(), k = clock.tickHz / clock.puppetStepHz;
 const grip = 40, launch = grip+1, uid = "bought.7", id = uid+".2";
 // Independent hand receipt and delivered inventory fixture, NOT a buyer
 // or a poker night. The shop, all free flight, table acknowledgment,
 // clock, hold, throw, and sounds below are production code.
-function bench(high = true, paid = true, witnessed = true) {
+function bench(high = true, paid = true, witnessed = true, pair = false) {
   const w = emptyWorld(config,711), shop = shopSystem();
   const ctx = {config, clock, random:createRandom(w.seed)};
   w.tick = grip;
@@ -34,6 +36,15 @@ function bench(high = true, paid = true, witnessed = true) {
   w.hands.left.holds = witnessed ? id : null;
   const more = w.hands.more.left;
   more.grabbedAt = grip;
+  const other = pair && makeThing(w.things,"dart",[-.215,1.036,.51],
+    {id:uid,owner:"You",where:"hand",data:{takenTick:grip,bought:uid}});
+  if(other) {
+    buying.looseItems.push({...buying.looseItems[0],uid});
+    other.heldBy="right";
+    w.hands.right.tracked=true;
+    w.hands.right.holds=other.id;
+    w.hands.more.right.grabbedAt=grip;
+  }
   const shopTick = () => {
     shop.step(w,stillInputs(w.tick,config),w.tick,ctx);
     w.tick++;
@@ -45,15 +56,21 @@ function bench(high = true, paid = true, witnessed = true) {
   more.v = [...v];
   d.heldBy = null;
   letFly(d,v);
+  if(other) {
+    w.hands.right.holds=null;
+    Object.assign(w.hands.more.right,{lastHeld:other.id,letGoAt:launch,v:[...v]});
+    letFly(other,v);
+  }
   // p and v are the first post-release sample. Each subsequent sample
   // comes directly from the table, including its remainder after impact.
-  function step(accept = true) {
+  function step(accept = true, beforeShop?: () => void) {
     w.things.happened = [];
     if(w.tick > launch) {
       if (accept) stepBought(w,w.tick,clock);
       stepFreeThings(w.things,clock,w.tick,headsOf(w.men));
     }
     const veto = incomingAtPick(w,w.tick,clock);
+    beforeShop?.();
     shopTick();
     return veto;
   }
@@ -86,8 +103,32 @@ it("one witnessed paid sibling reaches through impact, not an early catch; a see
   expect(pose(w)).toMatchObject({id:"G3.05",step:5,R:{at:a.at,share:1,along:[.78,.15,-.57]}});
   step();
   expect(dartReach(w.shop)).toBeUndefined();
-  expect(w.shop.stuck).toMatchObject([{id,by:"Vince",fromTick:a.hit+25,tick:a.hit+37}]);
+  expect(stuckDartsOf(w)).toMatchObject([{id,by:"Vince",fromTick:a.hit+25,tick:a.hit+37}]);
   expect(pose(w)).toMatchObject({step:0,R:{at:a.at,share:1,lift:0}});
+});
+
+it("only a live approach vetoes a new cuff pick on the actual puppet step, without drawing another roll",()=>{
+  // A separate test stream chooses a fixture whose first business is
+  // cuffs. The actual world's streams run unmodified in both arms.
+  const seed=Array.from({length:32},(_,i)=>710+i).find(n=>{
+    const r=createRandom(n).stream("vince.business");
+    r.next(); // initial wait
+    return r.next()<3/8;
+  })!;
+  expect(seed).toBeDefined();
+  function pick(witness:boolean) {
+    const {w,step}=bench(true,true,witness);
+    const ctx={config,clock,random:createRandom(seed)};
+    vince.init!(w,ctx);
+    w.men.Vince.nextBusinessAt=48;
+    for(let i=0;i<7;i++) step(true,()=>vince.step(w,stillInputs(w.tick,config),w.tick,ctx));
+    expect(w.tick).toBe(48);
+    return {action:w.men.Vince.action,stream:ctx.random.stream("vince.business").save()};
+  }
+  const free=pick(false),watching=pick(true);
+  expect(free.action).toBe("shoot his cuffs");
+  expect(watching.action).toBe("idle");
+  expect(watching.stream).toEqual(free.stream);
 });
 
 it("no prepose without a receipt, exact order, unoccupied arm and clear first contact",()=>{
@@ -107,10 +148,26 @@ it("no prepose without a receipt, exact order, unoccupied arm and clear first co
     expect(dartReach(b.w.shop)).toBeUndefined();
     expect(b.step()).toBe(false);
   }
-  for(const b of [bench(true,false),bench(true,true,false)]) {
+  for(const b of [bench(true,false),bench(true,true,false),bench(true,true,true,true)]) {
     b.step();
     expect(dartReach(b.w.shop)).toBeUndefined();
   }
+});
+
+it("a stale shop stamp cannot veto an action or replay a reach; regripping invalidates the live cue",()=>{
+  const {w,d,step}=bench();
+  step();
+  expect(pose(w)?.id).toBe("G3.05");
+  const stale=structuredClone(w);
+  stale.tick+=k;
+  expect(pose(stale)).toBeNull();
+  expect(incomingAtPick(stale,stale.tick,clock)).toBe(false);
+  d.heldBy="right";
+  d.where="hand";
+  d.data.takenTick=w.tick;
+  expect(pose(w)).toBeNull();
+  expect(step()).toBe(false);
+  expect(dartReach(w.shop)?.phase).toBe("return");
 });
 
 it("deflection and table refusal release the cuff veto immediately and retire without credit",()=>{
@@ -165,8 +222,9 @@ for(const tier of ["rough","film"] as const) it(tier+" right wrist, held index a
     reachVince(man,config);
     const clearance=handPoints(man);
     const wrist=man.root.getObjectByName("hand_R")!, pad=man.root.getObjectByName("index_3_R")!;
-    for(const high of [true,false]) {
-      const {w,step}=bench(high);
+    for(const height of ["high","low","middle"]) {
+      const {w,d,step}=bench(height==="high");
+      if(height==="middle") d.p[1]+=.075;
       man.drawAt(w,w.tick);
       let prev=wrist.getWorldPosition(new Vector3()),held=0,peak=0,miss=0,low=Infinity;
       const trace:number[][]=[];
@@ -184,9 +242,9 @@ for(const tier of ["rough","film"] as const) it(tier+" right wrist, held index a
         }
         if(travel>1 || held===1) trace.push([n,r?.share??0,travel,low,miss].map(v=>+v.toFixed(3)));
         prev=now;
-        if(w.shop.stuck?.length) break;
+        if(stuckDartsOf(w).length) break;
       }
-      console.info("B16723_MM",{tier,high,held,peak,low,miss},JSON.stringify(trace));
+      console.info("B16723_MM",{tier,height,held,peak,low,miss},JSON.stringify(trace));
       expect.soft(held).toBe(24);
       expect.soft(peak).toBeLessThanOrEqual(60);
       expect.soft(low).toBeGreaterThanOrEqual(0);

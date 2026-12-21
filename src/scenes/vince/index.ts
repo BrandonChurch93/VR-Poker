@@ -28,8 +28,10 @@ const gate = businessGate("Vince", longestSteps, cutByHisOwnLine);
 const puppet = makeManSystem(VINCE, {
   drawer: builtVince(),
   clipSteps,
+  // T names the resulting pose. Physics has just stepped T-1; the shop
+  // still has the receipt from T-2. Never cut an action already started.
   businessMayBegin: (action, s, T, world, ctx) => !vinceHeldStill(world, T, ctx.config.clock.tickHz) &&
-    gate(action, s, T, world, ctx) && !(action === "shoot his cuffs" && incomingAtPick(world, T, ctx.clock)),
+    gate(action, s, T, world, ctx) && !(action === "shoot his cuffs" && incomingAtPick(world, T-1, ctx.clock)),
   own: ownGiver(ownTable as unknown as OwnTable, ownDrawnAt),
 });
 const stillPuppet: typeof puppet = {

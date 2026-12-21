@@ -127,7 +127,7 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
     // grip about the actual centre. The last step and return are unchanged.
     const receiving = (at: Vec3, turn: number): Vec3 => {
       const high = Math.min(1,Math.max(0,(at[1]-TABLE.feltY-.09)/.16));
-      return [.78-(.33+.42*high)*turn,.15+.60*high*turn,-.57];
+      return [.78-.75*high*turn,.15+.60*high*turn,-.57];
     };
     if (ready && !held && a.phase !== "held" && world.men.Vince.action === "idle" &&
         (a.phase === "return" ? tick <= a.hit+4*k : a.tick <= a.hit &&

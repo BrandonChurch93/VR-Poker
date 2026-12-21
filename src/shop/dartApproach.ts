@@ -2,13 +2,15 @@
 // prediction right up to impact. The draw needs only the recorded shop row.
 import type { ClockNumbers } from "../core/tick";
 import type { Thing, Vec3, World } from "../core/world";
+import { cashPoseAt } from "../scenes/men/cashplay";
 import { gestureFree } from "../scenes/men/gesture";
+import { returningGlass } from "../scenes/men/return-hand";
 import { hasKind, kindOf } from "../scenes/table/kinds";
 import { TABLE } from "../scenes/table/layout";
 import { halfOf, headsOf, isFree, radiusOf, stepFreeThings } from "../scenes/table/things";
 import { orderUidOfThing, type LooseShopItem } from "./buying";
 import { dartLaunch, FLIGHT_SECONDS } from "./hears";
-import type { StickMemory } from "./stuck";
+import { stuckDartsOf, type StickMemory } from "./stuck";
 
 export interface DartApproach {
   id: string;
@@ -34,9 +36,10 @@ const available = (w: Readonly<World>, tick: number, k: number) => {
   const s = w.men.Vince;
   return s.action === "idle" && gestureFree(s, tick) && !s.counter && !s.dip && !s.homing &&
     !s.catchMotion && !s.handback && !s.replacingPick && !(s.gesture && !s.gesture.done) &&
-    !s.inbox.some(a => a.action) && !w.things.peanutActs?.some(a => a.man === "Vince") &&
+    !s.inbox.some(a => a.action) && !s.replies?.waiting.length && !returningGlass(w,"Vince") &&
+    !cashPoseAt(w,"Vince",tick,k) && !w.things.peanutActs?.some(a => a.man === "Vince") &&
     !w.shop.ballHeld?.some(b => b.man === "Vince") &&
-    !w.shop.stuck?.some(d => d.by === "Vince" && d.fromTick != null && tick < d.fromTick + 14*k);
+    !stuckDartsOf(w).some(d => d.by === "Vince" && d.fromTick != null && tick < d.fromTick + 14*k);
 };
 
 // One private dart only. Use the actual fixed substeps, posts, drawn
@@ -65,7 +68,8 @@ function forecast(w: Readonly<World>, t: Thing, tick: number, clock: ClockNumber
     // Only the near, right-handed jacket pocket. Don't reach across his
     // cards, down through the rail, behind him or up into his face.
     const [x,y,z] = d.p;
-    if (x < -.75 || x > -.60 || y < TABLE.feltY + .08 || y > 1.10 || z < .04 || z > .22) return;
+    if (x < -.75 || x > -TABLE.radius || y < TABLE.feltY + TABLE.railRise + .03 ||
+        y > 1.10 || z < .04 || z > .22) return;
     return { hit: tick + dt, at: d.p };
   }
 }
@@ -74,15 +78,20 @@ function forecast(w: Readonly<World>, t: Thing, tick: number, clock: ClockNumber
 // a deflection on the very step of a pick must not cost him his cuffs.
 export function incomingAtPick(w: Readonly<World>, tick: number, clock: ClockNumbers) {
   const a = dartReach(w.shop);
-  if (!a || a.tick !== tick-1 || a.phase === "return" ||
-      !available(w,tick,clock.tickHz/clock.puppetStepHz)) return false;
+  const k = clock.tickHz/clock.puppetStepHz;
+  if (!a || a.tick !== tick-1 || a.phase === "return" || !finite(a.at) ||
+      a.since < a.launch || a.hit > a.since+4*k || a.hit <= a.since+2*k ||
+      !available(w,tick,k)) return false;
   const t = w.things.list.find(o => o.id === a.id);
   if (!t || t.kind !== "dart" || t.data.takenTick !== a.taken || t.heldBy !== null ||
-      t.data.bought !== orderUidOfThing(t.id) || t.owner !== "You") return false;
+      t.data.bought !== orderUidOfThing(t.id) || t.owner !== "You" ||
+      !w.shop.bought.some(b => b.uid === t.data.bought && b.item === "darts" && b.tick <= a.taken) ||
+      w.hands.left.holds === t.id || w.hands.right.holds === t.id) return false;
   if (a.phase === "held") return t.where === "away" &&
     !!w.shop.dartHeld?.some(d => d.id === a.id && d.man === "Vince" && d.since === a.hit+1 && tick < (d.throwTick ?? 0));
   if (a.phase === "asked") return tick === a.hit+1 && t.where === "away" && same(t.p,a.at);
-  if (t.where !== "air" || t.asleep || !isFree(t) || !finite(t.v) || !finite(t.p)) return false;
+  if (a.phase !== "incoming" || tick > a.hit || t.where !== "air" ||
+      t.asleep || !isFree(t) || !finite(t.v) || !finite(t.p)) return false;
   const rows = w.things.happened.filter(e => e.id === t.id && (e.what === "hit" || e.what === "landed"));
   if (rows.length) return tick === a.hit && rows.every(e => e.what === "hit" && e.on === "Vince") && same(t.p,a.at);
   const f = forecast(w,t,tick,clock,a.hit-tick);
@@ -92,7 +101,7 @@ export function incomingAtPick(w: Readonly<World>, tick: number, clock: ClockNum
 export function stepDartReach(w: World, tick: number, clock: ClockNumbers, flights: ReadonlyMap<string, number>,
   loose: readonly LooseShopItem[], darts: StickMemory, reserved: boolean) {
   const shop: WithReach = w.shop, old = shop.dartApproach;
-  if (!old && !flights.size) return;
+  if (!old && (!flights.size || !w.things.list.some(t => t.kind === "dart" && t.where === "air"))) return;
   const k = clock.tickHz/clock.puppetStepHz;
   if (old && old.tick !== tick-1) return clearDartReach(shop);
   if (old && (old.phase === "held" || old.phase === "asked")) {
@@ -118,11 +127,13 @@ export function stepDartReach(w: World, tick: number, clock: ClockNumbers, fligh
     if (t && t.where === "air" && isFree(t) && !t.asleep && t.owner === "You" && finite(t.p) && finite(t.v) &&
         typeof taken === "number" && Number.isSafeInteger(taken) && taken >= 0 &&
         launch !== undefined && taken < launch && launch <= tick && tick-launch <= FLIGHT_SECONDS*clock.tickHz &&
+        !darts.refused.has(t.id) &&
         t.data.bought === orderUidOfThing(t.id) && shop.bought.some(b => b.uid === t.data.bought && b.item === "darts" && b.tick <= taken) &&
         loose.some(l => l.uid === t.id && l.itemId === "darts" && !l.confiscatedByVince && !l.broken) &&
         (!old || (old.id === t.id && old.launch === launch && old.taken === taken))) {
       const f = forecast(w,t,tick,clock,4*k);
-      if (f && (old ? f.hit === old.hit && same(f.at,old.at) : f.hit-tick > 2*k)) {
+      if (f && f.hit-launch <= FLIGHT_SECONDS*clock.tickHz &&
+          (old ? f.hit === old.hit && same(f.at,old.at) : f.hit-tick > 2*k)) {
         const since = old?.since ?? tick;
         const steps = Math.ceil((f.hit-since)/k);
         const step = Math.min(steps,1+Math.floor((tick-since)/k));
