@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 645 cut files heard; 611 pass (36 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
+Counts: 646 cut files heard; 612 pass (36 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
 
 ## A fault by both hearings (1)
 
@@ -76,7 +76,7 @@ Counts: 645 cut files heard; 611 pass (36 of them by the second hearing only); 1
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `F1.42` | rest9 | (no words: a cue or a wordless sound) | Ah! | Ah! | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (611)
+## Passed (612)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -590,6 +590,7 @@ Counts: 645 cut files heard; 611 pass (36 of them by the second hearing only); 1
 | `F1.07` | rest9 | (no words: a cue or a wordless sound) | Bye! | BAH! | passed |
 | `F1.08` | rest9 | (no words: a cue or a wordless sound) | Ahh... | not needed | passed |
 | `F1.09` | rest9 | (no words: a cue or a wordless sound) | Ho-ho! | not needed | passed |
+| `F1.10` | rest9 | (no words: a cue or a wordless sound) | ahem | not needed | passed |
 | `F1.11` | rest9 | (no words: a cue or a wordless sound) | ahem | not needed | passed |
 | `F1.12` | rest9 | (no words: a cue or a wordless sound) | Phew | not needed | passed |
 | `F1.14` | rest9 | (no words: a cue or a wordless sound) | Ahh... | not needed | passed |
