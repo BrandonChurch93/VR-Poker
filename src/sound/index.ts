@@ -28,6 +28,7 @@ import { isMenuReply, paidLead, purchaseReader } from "./purchases";
 import { createLoader, MANIFEST_URL, PackedAudioUnavailable, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
 import { lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest } from "./manifest";
 import { checkBands, createPlayer, laterLinesOfRow, type Player } from "./player";
+import { takeDrawnFans } from "./card-fan";
 import { liveGestures, type LiveGestures } from "./wordless";
 import { createSoundSystem } from "./system";
 import { SOUND_IS_SHIPPED } from "./tuning";
@@ -276,7 +277,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       if (resident.length) held.readFarewell(resident);
     }
     if (wanted.length) loader.want(wanted);
-    player.sync(world, gestures, sat && world.mode === "live" ? frame.xrListenerHead : undefined);
+    player.sync(world, gestures, sat && world.mode === "live" ? frame.xrListenerHead : undefined,
+      live ? takeDrawnFans(world, frame) : undefined);
     held.readBlockedPrefix(live && !visibility.isHidden());
   };
 

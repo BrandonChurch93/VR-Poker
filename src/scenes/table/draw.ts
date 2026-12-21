@@ -8,6 +8,7 @@ import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js"
 import { loadGlb } from "../../core/prefetch";
 import { cutterInFlight } from "../../shop/stockcutter";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
+import { drawCardFans } from "../../sound/card-fan";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
 import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, holdPointOf, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, salShowFanHoldAt, showSinceOf, showTurnOf, showTurnShare, spotOf, wayFromOf, wayShareOf } from "./cards";
@@ -2179,6 +2180,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     shapesUp.clear();
     shapesAwake.clear();
     if (oneCaster && glb) casterMembers.push(glb.tableScene);
+    const pickup = drawCardFans(world, frame);
     for (const t of list) {
       if (!t || typeof t !== "object" || !hasKind(t.kind)) continue;
       const cutter = t.where === "away" ? cutterInFlight(world, t) : null;
@@ -2241,6 +2243,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         (m.mesh.userData.rows as string[])[row] = t.id ?? "";
         if (t.kind === "peanut_bowl") putBowl(row, t);
         if (t.kind === "card") {
+          pickup?.(t, pos);
           const rawIdx = Number(t.data?.index ?? 0);
           const cardIdx = Number.isFinite(rawIdx) ? ((Math.trunc(rawIdx) % 52) + 52) % 52 : 0;
           (m.mesh.userData.cardIndices as number[])[row] = cardIdx;

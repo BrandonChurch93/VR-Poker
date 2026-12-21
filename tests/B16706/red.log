@@ -1,0 +1,17 @@
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12580933632 13546868736  49% /
+a872da67105c94e81646d74f153c9dcc210d6d44
+0f8eec131a172d60784144a65aa7901d442289d6
+311fe9aedbe1735f976057892739a223459a5644
+03273e20522cd687745537e9673db1e108904a44
+++ df -B1 --output=avail .
+++ tail -1
++ test 13546856448 -gt 6442450944
++ git sparse-checkout add /public/assets/men/ /tests/B16435/fan.test.ts /tests/B16564/listener.test.ts
++ du -sh public/assets/men
+du: cannot access 'public/assets/men': No such file or directory
+
+real	0m0.208s
+user	0m0.063s
+sys	0m0.065s
+result=1
