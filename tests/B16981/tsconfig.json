@@ -1,0 +1,4 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": ["../../src/**/*.d.ts", "../../src/faces/store.ts", "../B16825/gesture-pulse.test.ts", "./identity.test.ts"]
+}

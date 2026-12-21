@@ -10,6 +10,7 @@ import { getFacesLaterPack, getFacesPack, needsPacks } from "../core/packs";
 import { readManifest, setFolder, type Manifest, type SetName } from "../sound/manifest";
 import { BREATH_EXHALE_ROW_IDS, isBreathSidecar, readLaughSound } from "./laugh-sound";
 import { readPerformance } from "./performance";
+import { impactAlias, impactPcm, inspectPulse, type PulseReview } from "./pulse-review";
 import type { Performance } from "./types";
 
 export interface FaceIndex {
@@ -27,6 +28,8 @@ export interface Performances {
 }
 
 export interface LoadPerformanceOptions {
+  /** Explicit private inspection only. Does not install a pair or authorize sound. */
+  review?: PulseReview;
   /** Shipped sound manifest; defaults to the page sound's loaded manifest or one cached fetch of `<base>/audio/manifest.json`. */
   manifest?: Manifest | null;
   /** Active sound set played by the page (`"first"` or `"second"`); defaults to `sound.started()?.set` then the manifest's first available set. */
@@ -290,6 +293,7 @@ export const loadFaceIndex = async (url: string): Promise<FaceIndex | null> => {
  */
 export const loadPerformance = async (url: string, id: string, options?: LoadPerformanceOptions): Promise<Performance | null> => {
   try {
+    if (options?.review && !pulseId.test(id)) return null;
     const base = baseOf(url);
     const pack = await getFacesPack(base);
     let laterPack: Awaited<ReturnType<typeof getFacesLaterPack>> = null;
@@ -306,6 +310,7 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
       if (!answer.ok) return null;
       raw = await answer.json();
     }
+    if (options?.review) return await inspectPulse(id, raw, options.review, options.manifest, options.set, pack?.sidecars);
     const perf = readPerformance(raw);
     if (!perf || (id.startsWith("F1.") && perf.id !== id)) return null;
     // perform.mjs already baked this exact cut into the mouth curves.
@@ -313,6 +318,8 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
     const pulse = pulseId.exec(id);
     if (pulse) {
       const [, stem, cut] = pulse;
+      // Never accept a raw repin of the levelled row or relabel its PCM as a cut.
+      if (id === impactAlias || cut === impactPcm || (raw as {made?: {pcmSha256?: string}}).made?.pcmSha256 !== undefined) return null;
       const row = raw as { made?: { sound?: string }; timing?: { file?: string }; silent?: boolean };
       if (row.silent !== false || perf.kind !== "sound" || !gestureOwners.has(stem) ||
           gestureOwners.get(stem) !== perf.man || perf.words.length || perf.timing.from !== "pulses" ||
