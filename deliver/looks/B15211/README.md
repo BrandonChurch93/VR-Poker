@@ -29,3 +29,5 @@ The [opening log](opening.log) reports first view at 9 seconds and seating at 21
 The [mouse-hand trace](mouse.log) reports the ante at 3930 (one stack, stack.You.14, across the line), a check by knocking with Space at 5008, then standing pat at 5943 by holding the fan and using Space with the free hand. Ticks are observations, not shutter times. [Ante](ante.jpg) is pictures/p00008.png and [draw](draw.jpg) is pictures/p00014.png, encoded as above. No cards were traded in this draw.
 
 At 7021 the visitor checked with Space after the draw. The first call at 8367 carried four stacks (.12, .13, .10 and .11) past the line. The full-frame prompts are [“Forty to you.”](forty.jpg) from p00019 and [“Twenty to you.”](twenty.jpg) from p00028.
+
+At 9181 two more stacks (.8 and .9) crossed the line. At 9714 the visitor turned the cards with F and laid them on the felt. The [showdown log](showdown.log) and [hand](show.jpg) (p00033), [“Straight.”](straight.jpg) (p00036), [“Vince takes it.”](winner.jpg) (p00038) and [payout motion](payout.jpg) (p00045) record that sequence. The money check uses game balances rather than a count of pictured bills.
