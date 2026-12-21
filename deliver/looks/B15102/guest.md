@@ -13,3 +13,5 @@ MEASURED: Full desktop viewport 1694×766, RAF intervals 3517, 3483, 3533 ms. Na
 MEASURED: Project reference guard at 766e86a10bfe197afbc02588338e113b96a2d42e, approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Fifteen SHA256 checks on isolated Git object copies and all fourteen configured keys passed. First manifest picture R4 F1 blob 9b28dd943615a2b3162da06bc7b0bec37eb8166b, SHA256 bb137d2b8b30864b535bd3002abfbdac223df0c54fc13c3c3a1e4eae45038dbd.
 
 MEASURED: On the first night, W raised the watch and H opened Help at tick 304. The card in watch.jpg showed the $10 ante and Leave the table; opening.jpg shows the second part of Donnie’s greeting before the watch action. The first-night intro was not completed.
+
+MEASURED: A normal L hold on the open Help card registered from tick 382. At 474 the game reported nightOver=true, reason left, with the UI still seated for the lines of farewell. E9.03 followed E1.03; goodbye.jpg shows Sal saying “Tell nobody about this place.” E9.04 and E9.05 followed. This was a deliberate departure before playing, not a completed hand.
