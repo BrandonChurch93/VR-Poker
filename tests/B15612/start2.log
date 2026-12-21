@@ -1,0 +1,31 @@
+Mon Dec 21 05:14:53 UTC 2026
+
+> vr-poker@0.0.0 test
+> vitest run --project unit --maxWorkers=1 --retry=0 tests/B15612/context-gap.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15606[39m
+
+[90mstdout[2m | tests/B15612/context-gap.test.ts[2m > [22m[2mno loss: desktop context and outstanding fence
+[22m[39m{"scenario":"no loss","first":{"tick":9,"fences":2,"polls":[1],"releases":[1]},"fences":[{"id":1,"generation":0},{"id":2,"generation":0},{"id":3,"generation":0},{"id":4,"generation":0},{"id":5,"generation":0}],"polls":[1,2,3,4,4],"releases":[1,2,3,4],"stamps":[17,34,214,334,351,531,565],"finalTick":16}
+
+[90mstdout[2m | tests/B15612/context-gap.test.ts[2m > [22m[2mcallback during loss: desktop context and outstanding fence
+[22m[39m{"scenario":"callback during loss","first":{"tick":5,"fences":1,"polls":[],"releases":[]},"fences":[{"id":1,"generation":0},{"id":2,"generation":1},{"id":3,"generation":1}],"polls":[2,2],"releases":[2],"stamps":[17,34,214,334,351,531,565],"finalTick":12}
+
+[90mstdout[2m | tests/B15612/context-gap.test.ts[2m > [22m[2mbetween callbacks: desktop context and outstanding fence
+[22m[39m{"scenario":"between callbacks","first":{"tick":5,"fences":1,"polls":[],"releases":[]},"fences":[{"id":1,"generation":0},{"id":2,"generation":1},{"id":3,"generation":1}],"polls":[2,2],"releases":[2],"stamps":[17,34,214,334,351,531,565],"finalTick":12}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15612/context-gap.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 3063[2mms[22m[39m
+   [33m[2m✓[22m[39m no loss: desktop context and outstanding fence [33m 2930[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 05:14:56
+[2m   Duration [22m 9.94s[2m (transform 5.67s, setup 0ms, import 6.63s, tests 3.06s, environment 0ms)[22m
+
+
+real	0m13.433s
+user	0m9.531s
+sys	0m1.402s
+Mon Dec 21 05:15:06 UTC 2026
+exit=0
