@@ -46,18 +46,54 @@ try {
     writeFileSync(join(output,file+".png.record.json"),JSON.stringify(data,null,2)+"\n");
     console.log(file,sha256);
   }
+  const follow=process.argv[3]==="held-only";
+  if(!follow) {
   const rows=await load("show.things",120);
   const shown=rows.at("shop",8).shown??[];
   const list=rows.at("things",8).list.filter(t=>t.where!=="away"&&t.id.startsWith("bought."));
   console.log("shown",shown.length,"on table",list.length);
   await shoot("things", rows.take, "shop.things",4,null,{shown,list});
+  }
   // As in pipeline/look/bench/shop_tools/capture.mjs, use the reading lens at eye position.
   // Keep the same hand take for both faces; do not purchase.
   const held=await load("shop.card.held",510,[
     {tick:200,presses:["shop.category:Bad ideas"]},
     {tick:360,presses:["shop.tile:flare"]}
   ]);
-  for(const [name,t] of [["lying",8],["front",330],["big",490]]) {
+  if(follow){
+    assert.equal(held.take.sha256,"9b700684c3115aeee8dbc65e03f39e0ca61c6f989073d4b9eaed50b5fec21e52");
+    for(const [name,t] of [["front",330],["big",490]]) {
+      const thing=held.at("things",t).list.find(t=>t.kind==="house_card");
+      await shoot(name+"-seat",held.take,"eyes",t/2,null,{thing,card:held.at("shop",t).card,captions:held.at("ui",t).captions});
+    }
+    // Apply shop_tools/capture.mjs waitOut's first clear half-second rule.
+    // No caption switch: extend the same preset, preserving the category, then open the tile.
+    const pick=async(detail)=>{
+      const script=held.take.script.slice(0,detail?2:1);
+      const run=await load("shop.card.held",2130,script);
+      let start=-1,end=-1;
+      for(let t=detail?490:330;t<=2130;t++) {
+        if((run.at("ui",t).captions??[]).length) {
+          if(end-start>=30) break;
+          start=-1; end=-1;
+        } else {
+          if(start<0) start=t;
+          end=t;
+        }
+      }
+      assert(start>0 && end-start>=30);
+      const tick=2*Math.floor((start+Math.min((end-start)/2,60))/2);
+      const thing=run.at("things",tick).list.find(t=>t.kind==="house_card");
+      const {card,cardOpen}=run.at("shop",tick);
+      assert(thing.heldBy==="left" && cardOpen && card.category==="Bad ideas");
+      assert(detail ? card.view==="detail"&&card.selected==="flare" : card.view==="grid");
+      const camera={place:eyes,aim:thing.p,fov:26};
+      console.log("quiet",start,end,tick);
+      await shoot(detail?"big-clear":"front-clear",run.take,"eyes",tick/2,camera,{thing,card,cardOpen,start,end,captions:run.at("ui",tick).captions});
+    };
+    await pick(false);
+    await pick(true);
+  } else for(const [name,t] of [["lying",8],["front",330],["big",490]]) {
     const thing=held.at("things",t).list.find(t=>t.kind==="house_card");
     const {card,cardOpen}=held.at("shop",t);
     console.log(name,thing.p,thing.heldBy,card);
@@ -71,5 +107,7 @@ try {
     await shoot(name,held.take,"eyes",t/2,camera,{thing,card,cardOpen});
   }
   const errors=site.consoleLines.filter(l=>/^(error|pageerror)/.test(l));
+  writeFileSync(join(output,"requests.json"),JSON.stringify({missing:site.missing,errors},null,2)+"\n");
+  console.log("missing",site.missing.slice(0,4));
   console.log("errors", errors.length, errors.slice(0,3));
 } finally {await site.close();}
