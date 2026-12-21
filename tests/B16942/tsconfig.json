@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": [
+    "../../src/**/*.d.ts",
+    "../faces.unvoiced.test.ts",
+    "../B16940/store.test.ts",
+    "impact.test.ts"
+  ]
+}

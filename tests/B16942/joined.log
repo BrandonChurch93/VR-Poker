@@ -1,0 +1,79 @@
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed bytes: audio/voice/cuts/F1.42.wav 97ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed bytes: audio/voice/cuts/levelled/F1.42.wav 219ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed bytes: public/audio/opus/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.ogg 486ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed bytes: public/audio/mp3/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.mp3 370ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed bytes: public/audio/opus/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.json 357ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed bytes: public/audio/mp3/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.json 360ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed gain 167ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed both paths 131ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed piece only 110ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed raw repin 112ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed owner 118ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > checks baked cut provenance without asking for a manifest, decoder or sidecar 23ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > explicit offline inspection still reads each matching codec sidecar from the one canonical item 3ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed alias 111ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > B16830: identical voice-cut assets must produce one mouth across four playback modes 160ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > F1.42 starts the pulse on the raw hit, not the following draw's audio attachment 5ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > only baked curves determine the opening, even with a different codec sidecar 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > the positional source and its own Tripo mouth share a cut; gaps and other layers stay intact 7ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > stays silent without hiding the approved face on offer only 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > stays silent without hiding the approved face on cold 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > stays silent without hiding the approved face on unknown 2ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > stays silent without hiding the approved face on no buffer 2ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > stays silent without hiding the approved face on wrong cut 2ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > only a changed act or speech alters the visual pulse on pause 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > only a changed act or speech alters the visual pulse on stop 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > only a changed act or speech alters the visual pulse on blur 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > only a changed act or speech alters the visual pulse on stand 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > only a changed act or speech alters the visual pulse on expiry 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > only a changed act or speech alters the visual pulse on new act 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > only a changed act or speech alters the visual pulse on speech 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > only a changed act or speech alters the visual pulse on capture 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > only a changed act or speech alters the visual pulse on new log 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > only a changed act or speech alters the visual pulse on detach 2ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > B16860 retires a between-draw speech cut without retaining audio on pause 5ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > B16860 retires a between-draw speech cut without retaining audio on stand 2ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > B16860 retires a between-draw speech cut without retaining audio on leave 3ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > B16860 retires a between-draw speech cut without retaining audio on detach 6ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > B16860 retires a between-draw speech cut without retaining audio on expired 2ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > B16860 retires a between-draw speech cut without retaining audio on ended 2ms
+ ✓  unit  tests/B16825/gesture-pulse.test.ts > never borrows a missing, silent, wrong-owner or wrong-cut file; no generic jaw on a pucker 3ms
+ ✓  unit  tests/B16933/private.test.ts > adds a listen-first record privately, no authority 3ms
+ ✓  unit  tests/B16933/private.test.ts > binds raw to exact levelled PCM, not the other way round 172ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed false hold 175ms
+ ✓  unit  tests/B16933/private.test.ts > the historical raw-only predicates fail; inventory proves both identities 351ms
+ ✓  unit  tests/B16933/private.test.ts > an unmarked levelled bake is still refused at the pack reader 1ms
+ ✓  unit  tests/B16933/private.test.ts > offers only the fresh direct hit once under an explicit in-memory selection 3ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses changed timing 415ms
+ ✓  unit  tests/B16830/unapproved.test.ts > a staged but unapproved cut never changes a single field of the silent 73-frame act 31ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses raw stamp 450ms
+ ✓  unit  tests/B16942/impact.test.ts > binds the unmodified stage to both WAVs and the enriched timing bytes 116ms
+ ✓  unit  tests/B16942/impact.test.ts > rejects the old unmarked bake, a raw repin and a changed PCM tail on the actual row 2ms
+ ✓  unit  tests/B16942/impact.test.ts > packed: reads the staged pulse without a grant or audio lookup; inspects either codec explicitly 3ms
+ ✓  unit  tests/B16942/impact.test.ts > loose: reads the staged pulse without a grant or audio lookup; inspects either codec explicitly 21ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses arbitrary 343ms
+ ✓  unit  tests/B16940/store.test.ts > keeps the binding separate from gameplay approval 4ms
+ ✓  unit  tests/B16940/store.test.ts > refuses missing full digest 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses raw repin 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses raw as PCM 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses same prefix, different tail 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses missing timing stamp 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses wrong timing stamp 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses wrong timing file 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses wrong timing type 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses wrong speaker 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses wrong id 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses silent 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses line 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses words 0ms
+ ✓  unit  tests/B16940/store.test.ts > refuses inconsistent frames 0ms
+ ✓  unit  tests/B16940/store.test.ts > does not extend the exception to another alias or promote the levelled WAV to raw 0ms
+ ✓  unit  tests/B16940/store.test.ts > unchanged PCM still requires the exact raw prefix, including on another F1.42 cut 0ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses missing full 352ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses wrong full tail 357ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses wrong side 341ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses linked side lie 356ms
+ ✓  unit  tests/B16938/inventory.test.ts > refuses linked PCM lie 176ms
+ Test Files  6 passed (6)
+      Tests  76 passed (76)
+   Duration  6.43s (transform 5.13s, setup 0ms, import 8.42s, tests 6.60s, environment 1ms)

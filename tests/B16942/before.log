@@ -1,0 +1,8 @@
+ ✓  unit  tests/B16933/private.test.ts > adds a listen-first record privately, no authority 3ms
+ ✓  unit  tests/B16933/private.test.ts > binds raw to exact levelled PCM, not the other way round 364ms
+ ✓  unit  tests/B16933/private.test.ts > B16919 inventory rejects the levelled path 31ms
+ ✓  unit  tests/B16933/private.test.ts > B16919 actual pack reader rejects the levelled bake, independently of metadata 2ms
+ ✓  unit  tests/B16933/private.test.ts > offers only the fresh direct hit once under an explicit in-memory selection 4ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  3.62s (transform 2.32s, setup 0ms, import 3.05s, tests 409ms, environment 0ms)
