@@ -1,0 +1,90 @@
+Mon Dec 21 01:19:59 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.5G   16G  35% /
+6589d9e6a8203a5fa94be9dba962291d183cf7d8
+++ timeout -k 3 177 node_modules/.bin/vitest run tests/B15066 -t '^ante ' --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/B15066/peanut.test.ts > ante paid peanut to Sal
+B15066 {"phase":"ante","man":"Sal","buy":292,"served":1232,"paid":[{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"peanuts","tick":700,"hand":1}],"bowl":"bought.1","take":1353,"made":1408,"grabbed":1409,"id":"peanut.0","release":1506,"held":[0.16,1.05,0.46],"wrist":[0.1782999,1.1119563,0.4619631],"peakSpeed":4.557906058041121,"reach":0.6936685637497588,"fromStage":"ante","trace":[[1506,0.15094121513665212,1.0583937500000002,0.38532164488629134,-0.54348179410175,0.46275,-4.480327883928381],[1507,0.14188544961662572,1.0640625000000006,0.3106681804832217,-0.5433006486004326,0.29925,-4.478834565753958],[1508,0.13283270243355697,1.0670062500000006,0.23603959849457917,-0.543119563475917,0.13575000000000004,-4.477341745310778],[1509,0.12378297258141736,1.0672250000000003,0.1614358906269166,-0.5429385387080796,-0.02774999999999997,-4.475849422432946],[1510,0.11473625905451375,1.0647187500000002,0.08685704858955137,-0.542757574276803,-0.19124999999999998,-4.474357596954619],[1511,0.1056925608474882,1.0594875000000001,0.012303064094564109,-0.5425766701619767,-0.35474999999999995,-4.472866268710012],[1512,0.09665187695531781,1.0515312500000003,-0.062226071143202166,-0.5423958263434969,-0.51825,-4.471375437533394],[1513,0.0876142063733147,1.0408500000000005,-0.13673036540614295,-0.5422150428012665,-0.68175,-4.46988510325909],[1514,0.07857954809712585,1.0274437500000009,-0.21120982697389318,-0.5420343195151951,-0.84525,-4.468395265721479],[1515,0.069547901122733,1.0113125000000005,-0.28566446412332813,-0.5418536564651989,-1.00875,-4.466905924754996],[1516,0.060519264446452524,0.9924562500000003,-0.36009428512856434,-0.541673053631201,-1.17225,-4.465417080194131],[1517,0.051493637064935364,0.9708750000000002,-0.43449929826096034,-0.541492510993131,-1.33575,-4.4639287318734295],[1518,0.04247101797516683,0.9465687500000002,-0.5088795117891182,-0.5413120285309253,-1.49925,-4.462440879627493],[1519,0.033451406174466576,0.9195375000000003,-0.5832349339788837,-0.5411316062245269,-1.66275,-4.460953523290975]],"impact":{"what":"hit","id":"peanut.0","at":[0.02745604598606127,0.8999270833333337,-0.6326591827822226],"speed":4.492156627296461,"on":"Sal","tick":1520,"stage":"ante","handNumber":1},"lead":167,"heard":[{"tick":1520,"by":"throw","what":"throw_peanut.Sal"}],"sent":[{"event":"hands.peanut.sal","man":"Sal","moment":"C6.m02","raisedTick":1520,"dispatchedTick":1520,"givenTick":1521}],"told":[{"kind":"thing_done","name":"hands.peanut.sal","man":"Sal","happenedTick":1520,"tick":1521,"hand":1}],"replies":[],"stages":[[0,"none"],[121,"ante"],[1996,"deal"],[1997,"before_draw"],[3103,"draw"],[3840,"after_draw"],[4753,"showdown"],[5283,"pot"]],"dealPrompt":1756,"presses":[[1521,"shortcut:1060:4:1:5:ante:a"],[2584,"shortcut:1060:4:1:11:turn:a"],[3306,"shortcut:1060:4:1:16:draw:d"],[4091,"shortcut:1060:4:1:21:turn:a"],[4893,"shortcut:1060:4:1:26:show:s"]],"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":5282,"hand":1},"push":{"kind":"pot_pushed","to":["You"],"tick":5888,"hand":1},"end":{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":310,"Vince":160,"Sal":160},"tick":6028,"hand":1},"ledger":true,"cash":true,"ticks":6029}
+
+stdout | tests/B15066/peanut.test.ts > ante paid peanut to Vince
+B15066 {"phase":"ante","man":"Vince","buy":292,"served":1232,"paid":[{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"peanuts","tick":700,"hand":1}],"bowl":"bought.1","take":1353,"made":1408,"grabbed":1409,"id":"peanut.0","release":1506,"held":[0.16,1.05,0.46],"wrist":[0.13158,1.1119563,0.5114793],"peakSpeed":3.725088245789622,"reach":0.6936827350960406,"fromStage":"ante","trace":[[1506,0.10423308444026586,1.0583937500000002,0.43482553317401723,-3.3457360757681,0.46275,-1.5103421267346029],[1507,0.048484756303303955,1.0640625000000006,0.40965945713768565,-3.344620923346624,0.29925,-1.5098387213129727],[1508,-0.007244990606176973,1.0670062500000006,0.3845017690943085,-3.3435061426116452,0.13575000000000004,-1.5093354836791661],[1509,-0.06295616248140326,1.0672250000000003,0.35935246624812117,-3.3423917334392788,-0.02774999999999997,-1.5088324137772589],[1510,-0.11864876551353706,1.0647187500000002,0.33421154580429085,-3.3412776957056805,-0.19124999999999998,-1.5083295115513446],[1511,-0.17432280589167684,1.0594875000000001,0.3090790049689162,-3.340164029287048,-0.35474999999999995,-1.5078267769455362],[1512,-0.22997828980285837,1.0515312500000003,0.2839548409490273,-3.33905073405962,-0.51825,-1.5073242099039648],[1513,-0.28561522343205514,1.0408500000000005,0.2588390509525849,-3.337937809899676,-0.68175,-1.5068218103707804],[1514,-0.34123361296217936,1.0274437500000009,0.23373163218848045,-3.3368252566835377,-0.84525,-1.5063195782901517],[1515,-0.396833464574082,1.0113125000000005,0.20863258186653572,-3.335713074287567,-1.00875,-1.5058175136062655],[1516,-0.45241478444655436,0.9924562500000003,0.18354189719750247,-3.334601262588168,-1.17225,-1.5053156162633277],[1517,-0.5079775787563282,0.9708750000000002,0.15845957539306205,-3.3334898214617845,-1.33575,-1.5048138862055624],[1518,-0.5635218536780763,0.9465687500000002,0.1333856136658253,-3.332378750784904,-1.49925,-1.504312323377213],[1519,-0.6190476153844139,0.9195375000000003,0.10832000922933205,-3.331268050434052,-1.66275,-1.5038109277225407]],"impact":{"what":"hit","id":"peanut.0","at":[-0.6511926969872703,0.8973906250000002,0.09380898045803265],"speed":3.653750195846081,"on":"Vince","tick":1520,"stage":"ante","handNumber":1},"lead":167,"heard":[{"tick":1520,"by":"throw","what":"throw_peanut.Vince"}],"sent":[{"event":"hands.peanut.vince","man":"Vince","moment":"C6.m03","raisedTick":1520,"dispatchedTick":1520,"givenTick":1521}],"told":[{"kind":"thing_done","name":"hands.peanut.vince","man":"Vince","happenedTick":1520,"tick":1521,"hand":1}],"replies":[],"stages":[[0,"none"],[121,"ante"],[1822,"deal"],[1823,"before_draw"],[2929,"draw"],[3666,"after_draw"],[4579,"showdown"],[5109,"pot"]],"dealPrompt":1582,"presses":[[1521,"shortcut:1060:4:1:5:ante:a"],[2410,"shortcut:1060:4:1:11:turn:a"],[3132,"shortcut:1060:4:1:16:draw:d"],[3917,"shortcut:1060:4:1:21:turn:a"],[4719,"shortcut:1060:4:1:26:show:s"]],"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":5108,"hand":1},"push":{"kind":"pot_pushed","to":["You"],"tick":5714,"hand":1},"end":{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":310,"Vince":160,"Sal":160},"tick":5852,"hand":1},"ledger":true,"cash":true,"ticks":5853}
+
+ ×  unit  tests/B15066/peanut.test.ts > ante paid peanut to Sal 16046ms
+   → expected 0.6936685637497588 to be less than 0.6
+stdout | tests/B15066/peanut.test.ts > ante paid peanut to Donnie
+B15066 {"phase":"ante","man":"Donnie","buy":292,"served":1232,"paid":[{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"peanuts","tick":700,"hand":1}],"bowl":"bought.1","take":1353,"made":1408,"grabbed":1409,"id":"peanut.0","release":1506,"held":[0.16,1.05,0.46],"wrist":[0.2226993,1.1119563,0.5133378],"peakSpeed":2.6164935962241818,"reach":0.6936822540279166,"fromStage":"ante","trace":[[1506,0.19532956089206102,1.0583937500000002,0.4366835035910788,2.119596990997325,0.46275,-1.398873192337211],[1507,0.23064734624520136,1.0640625000000006,0.4133747786999468,2.1188905175446866,0.29925,-1.3984069401306876],[1508,0.2659533599842736,1.0670062500000006,0.3900738227363139,2.118184279563575,0.13575000000000004,-1.3979408433286147],[1509,0.3012476060328221,1.0672250000000003,0.36678063311075343,2.117478276975506,-0.02774999999999997,-1.3974749018791954],[1510,0.3365300883130835,1.0647187500000002,0.3434952072347018,2.1167725097020216,-0.19124999999999998,-1.3970091157306497],[1511,0.37180081074598703,1.0594875000000001,0.32021754252045814,2.1160669776646905,-0.35474999999999995,-1.396543484831215],[1512,0.4070597772511553,1.0515312500000003,0.296947636381184,2.1153616807851074,-0.51825,-1.396078009129146],[1513,0.44230699174690424,1.0408500000000005,0.27368548623090333,2.1146566189848928,-0.68175,-1.3956126885727145],[1514,0.4775424581502439,1.0274437500000009,0.25043108948450205,2.1139517921856927,-0.84525,-1.3951475231102095],[1515,0.5127661803768786,1.0113125000000005,0.22718444355772738,2.1132472003091807,-1.00875,-1.3946825126899374],[1516,0.5479781623412079,0.9924562500000003,0.2039455458671881,2.1125428432770557,-1.17225,-1.3942176572602218],[1517,0.5831784079563265,0.9708750000000002,0.1807143938303541,2.1118387210110425,-1.33575,-1.3937529567694034],[1518,0.6183669211340246,0.9465687500000002,0.1574909848655559,2.111134833432892,-1.49925,-1.3932884111658401],[1519,0.6535437057847888,0.9195375000000003,0.1342753163919846,2.1104311804643823,-1.66275,-1.3928240203979074]],"impact":{"what":"hit","id":"peanut.0","at":[0.6667065451378971,0.9050000000000002,0.125588220134871],"speed":2.5281905395048168,"on":"Donnie","tick":1520,"stage":"ante","handNumber":1},"lead":167,"heard":[{"tick":1520,"by":"throw","what":"throw_peanut.Donnie"}],"sent":[{"event":"hands.peanut.donnie","man":"Donnie","moment":"C6.m04","raisedTick":1520,"dispatchedTick":1520,"givenTick":1521}],"told":[{"kind":"thing_done","name":"hands.peanut.donnie","man":"Donnie","happenedTick":1520,"tick":1521,"hand":1}],"replies":[{"man":"Donnie","thing":"peanut.0","tick":1520}],"stages":[[0,"none"],[121,"ante"],[1832,"deal"],[1833,"before_draw"],[2939,"draw"],[3676,"after_draw"],[4589,"showdown"],[5119,"pot"]],"dealPrompt":1582,"presses":[[1521,"shortcut:1060:4:1:5:ante:a"],[2420,"shortcut:1060:4:1:11:turn:a"],[3142,"shortcut:1060:4:1:16:draw:d"],[3927,"shortcut:1060:4:1:21:turn:a"],[4729,"shortcut:1060:4:1:26:show:s"]],"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":5118,"hand":1},"push":{"kind":"pot_pushed","to":["You"],"tick":5724,"hand":1},"end":{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":310,"Vince":160,"Sal":160},"tick":5864,"hand":1},"ledger":true,"cash":true,"ticks":5865}
+
+ ×  unit  tests/B15066/peanut.test.ts > ante paid peanut to Vince 10210ms
+   → expected 0.6936827350960406 to be less than 0.6
+ ×  unit  tests/B15066/peanut.test.ts > ante paid peanut to Donnie 13088ms
+   → expected 0.6936822540279166 to be less than 0.6
+ ↓  unit  tests/B15066/peanut.test.ts > deal paid peanut to Sal
+ ↓  unit  tests/B15066/peanut.test.ts > deal paid peanut to Vince
+ ↓  unit  tests/B15066/peanut.test.ts > deal paid peanut to Donnie
+ ↓  unit  tests/B15066/peanut.test.ts > before_draw paid peanut to Sal
+ ↓  unit  tests/B15066/peanut.test.ts > before_draw paid peanut to Vince
+ ↓  unit  tests/B15066/peanut.test.ts > before_draw paid peanut to Donnie
+ ↓  unit  tests/B15066/peanut.test.ts > draw paid peanut to Sal
+ ↓  unit  tests/B15066/peanut.test.ts > draw paid peanut to Vince
+ ↓  unit  tests/B15066/peanut.test.ts > draw paid peanut to Donnie
+ ↓  unit  tests/B15066/peanut.test.ts > after_draw paid peanut to Sal
+ ↓  unit  tests/B15066/peanut.test.ts > after_draw paid peanut to Vince
+ ↓  unit  tests/B15066/peanut.test.ts > after_draw paid peanut to Donnie
+ ↓  unit  tests/B15066/peanut.test.ts > showdown paid peanut to Sal
+ ↓  unit  tests/B15066/peanut.test.ts > showdown paid peanut to Vince
+ ↓  unit  tests/B15066/peanut.test.ts > showdown paid peanut to Donnie
+ ↓  unit  tests/B15066/peanut.test.ts > pot paid peanut to Sal
+ ↓  unit  tests/B15066/peanut.test.ts > pot paid peanut to Vince
+ ↓  unit  tests/B15066/peanut.test.ts > pot paid peanut to Donnie
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B15066/peanut.test.ts > ante paid peanut to Sal
+AssertionError: expected 0.6936685637497588 to be less than 0.6
+ ❯ tests/B15066/peanut.test.ts:199:17
+    197|   expect(wrist![2]).toBeGreaterThan(.3);
+    198|   expect(peakSpeed).toBeLessThan(HAND.jumpSpeed);
+    199|   expect(reach).toBeLessThan(config.seat.reachM);
+       |                 ^
+    200|   expect(trace.length).toBeGreaterThanOrEqual(6);
+    201|   expect(impact).toMatchObject({what:"hit",on:man,stage:phase,handNumb…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   unit  tests/B15066/peanut.test.ts > ante paid peanut to Vince
+AssertionError: expected 0.6936827350960406 to be less than 0.6
+ ❯ tests/B15066/peanut.test.ts:199:17
+    197|   expect(wrist![2]).toBeGreaterThan(.3);
+    198|   expect(peakSpeed).toBeLessThan(HAND.jumpSpeed);
+    199|   expect(reach).toBeLessThan(config.seat.reachM);
+       |                 ^
+    200|   expect(trace.length).toBeGreaterThanOrEqual(6);
+    201|   expect(impact).toMatchObject({what:"hit",on:man,stage:phase,handNumb…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   unit  tests/B15066/peanut.test.ts > ante paid peanut to Donnie
+AssertionError: expected 0.6936822540279166 to be less than 0.6
+ ❯ tests/B15066/peanut.test.ts:199:17
+    197|   expect(wrist![2]).toBeGreaterThan(.3);
+    198|   expect(peakSpeed).toBeLessThan(HAND.jumpSpeed);
+    199|   expect(reach).toBeLessThan(config.seat.reachM);
+       |                 ^
+    200|   expect(trace.length).toBeGreaterThanOrEqual(6);
+    201|   expect(impact).toMatchObject({what:"hit",on:man,stage:phase,handNumb…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 18 skipped (21)
+   Start at  01:20:02
+   Duration  46.47s (transform 5.65s, setup 0ms, import 6.76s, tests 39.40s, environment 0ms)
+
+++ r=1
+++ date -u
+Mon Dec 21 01:20:49 UTC 2026
+++ exit 1
