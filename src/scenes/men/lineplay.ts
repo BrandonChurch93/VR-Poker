@@ -118,8 +118,16 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
   }
   if (man === "Vince") {
     const held = shop.dartHeld?.find(h => h.man === "Vince" && h.since <= tick);
-    if (held && roomPoint(held.from) && held.throwTick !== undefined && tick < held.throwTick) {
-      const step = Math.floor((tick - held.since) / k);
+    // The image at throwTick still shows the shop's last completed step
+    // (draw3d.ts, syncThings). Keep its final grip, never a seventh step.
+    // Once a throw is present the return below owns the hand instead.
+    const terminal = held && tick === held.throwTick && Number.isSafeInteger(tick) &&
+      Number.isSafeInteger(held.since) && held.since >= 0 && held.since < tick &&
+      held.awayTick === undefined && !!held.id &&
+      !shop.stuck?.some(d => d.id === held.id || (d.by === "Vince" && d.fromTick === tick)) &&
+      world.things?.list.some(t => t.id === held.id && t.kind === "dart" && t.where === "away" && t.heldBy === null);
+    if (held && roomPoint(held.from) && held.throwTick !== undefined && (tick < held.throwTick || terminal)) {
+      const step = Math.floor(((terminal ? tick - 1 : tick) - held.since) / k);
       return { id: "G3.05", step, R: place(held.from, [0.78, 0.15, -0.57],
         stroke((step + 1) * k / (held.throwTick - held.since)), 0.015) };
     }
