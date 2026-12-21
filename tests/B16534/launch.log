@@ -1,0 +1,6 @@
+Estimate 300s, cap 600s; minimum 5 GiB plus 1 GiB growth
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8167198720 17960603648  32% /
+2026-12-21T08:04:46,487556838-07:00
+2026-12-21T08:06:22,294650989-07:00
+exit=0

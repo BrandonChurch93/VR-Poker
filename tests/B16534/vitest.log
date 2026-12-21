@@ -1,0 +1,190 @@
+
+> vr-poker@0.0.0 test
+> vitest run tests/hands.b12367-shop.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/grip[39m
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: lighter in real night, left controller
+[22m[39mSERVED {"item":"lighter","side":"left","id":"bought.1","origin":"table","grip":["lighter"],"grab":958,"release":1101,"held":143,"full":137,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":0.965,"thumb":0,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: whiskey_bottle in real night, left controller
+[22m[39mSERVED {"item":"whiskey_bottle","side":"left","id":"bought.1","origin":"table","grip":["whiskey bottle"],"grab":983,"release":1158,"held":175,"full":169,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.036,"thumb":2.478,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: glass in real night, left controller
+[22m[39mSERVED {"item":"glass","side":"left","id":"bought.1","origin":"table","grip":["whiskey glass"],"grab":977,"release":1147,"held":170,"full":164,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.038,"thumb":3.95,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: beer in real night, left controller
+[22m[39mSERVED {"item":"beer","side":"left","id":"bought.1","origin":"table","grip":["beer bottle"],"grab":981,"release":1153,"held":172,"full":166,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.087,"thumb":1.865,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: dice in real night, left controller
+[22m[39mSERVED {"item":"dice","side":"left","id":"bought.1","origin":"table","grip":["dice"],"grab":959,"release":1105,"held":146,"full":140,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":0.767,"thumb":0,"drop":10.228,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: peanuts in real night, left controller
+[22m[39mSERVED {"item":"peanuts","side":"left","id":"bought.1","origin":"table","grip":["pinch"],"grab":958,"release":1100,"held":142,"full":136,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.073,"thumb":0,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: darts in real night, left controller
+[22m[39mSERVED {"item":"darts","side":"left","id":"bought.1","origin":"table","grip":["pinch"],"grab":957,"release":1100,"held":143,"full":137,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":1.308,"thumb":0,"drop":9.475,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: ball in real night, left controller
+[22m[39mSERVED {"item":"ball","side":"left","id":"bought.1","origin":"table","grip":["fist"],"grab":978,"release":1150,"held":172,"full":166,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.13,"thumb":1.76,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: quarters in real night, left controller
+[22m[39mSERVED {"item":"quarters","side":"left","id":"bought.1","origin":"table","grip":["pinch"],"grab":959,"release":1103,"held":144,"full":138,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.029,"thumb":7.977,"drop":7.672,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: camera in real night, left controller
+[22m[39mSERVED {"item":"camera","side":"left","id":"bought.1","origin":"table","grip":["fist"],"grab":979,"release":1149,"held":170,"full":164,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.019,"thumb":3.26,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: boombox in real night, left controller
+[22m[39mSERVED {"item":"boombox","side":"left","id":"bought.1","origin":"floor","grip":["fist"],"grab":986,"release":1243,"held":257,"full":251,"blend":6,"lost":0,"wrong":0,"rest":0.06,"reach":540,"rawReach":540,"skin":-0.002,"thumb":1.746,"drop":1.606,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: hairspray in real night, left controller
+[22m[39mSERVED {"item":"hairspray","side":"left","id":"bought.1","origin":"table","grip":["fist"],"grab":984,"release":1157,"held":173,"full":167,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.013,"thumb":2.092,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: flare in real night, left controller
+[22m[39mSERVED {"item":"flare","side":"left","id":"bought.1","origin":"table","grip":["pinch"],"grab":958,"release":1102,"held":144,"full":138,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.013,"thumb":1.546,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: firecrackers in real night, left controller
+[22m[39mSERVED {"item":"firecrackers","side":"left","id":"bought.1","origin":"table","grip":["fist"],"grab":975,"release":1144,"held":169,"full":163,"blend":6,"lost":0,"wrong":0,"rest":0.047,"reach":540,"rawReach":540,"skin":-0.005,"thumb":3.184,"drop":1.687,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: bottle_rocket in real night, left controller
+[22m[39mSERVED {"item":"bottle_rocket","side":"left","id":"bought.1","origin":"table","grip":["pinch"],"grab":955,"release":1094,"held":139,"full":133,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.002,"thumb":1.387,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: extinguisher in real night, left controller
+[22m[39mSERVED {"item":"extinguisher","side":"left","id":"bought.1","origin":"table","grip":["fist"],"grab":1015,"release":1221,"held":206,"full":200,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.116,"thumb":1.718,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: clippers in real night, left controller
+[22m[39mSERVED {"item":"clippers","side":"left","id":"bought.1","origin":"table","grip":["fist"],"grab":975,"release":1145,"held":170,"full":164,"blend":6,"lost":0,"wrong":0,"rest":1.09,"reach":540,"rawReach":540,"skin":-0.038,"thumb":1.492,"drop":9.213,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: tonic in real night, left controller
+[22m[39mSERVED {"item":"tonic","side":"left","id":"bought.1","origin":"table","grip":["fist"],"grab":983,"release":1155,"held":172,"full":166,"blend":6,"lost":0,"wrong":0,"rest":0.046,"reach":540,"rawReach":540,"skin":-0.022,"thumb":1.725,"drop":2.305,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: seat:keys in real night, left controller
+[22m[39mSERVED {"item":"seat:keys","side":"left","id":"keys","origin":"table","grip":["car keys"],"grab":928,"release":1069,"held":141,"full":135,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.042,"thumb":0,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: seat:glass.You in real night, left controller
+[22m[39mSERVED {"item":"seat:glass.You","side":"left","id":"glass.You","origin":"table","grip":["whiskey glass"],"grab":945,"release":1105,"held":160,"full":154,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.038,"thumb":3.95,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: seat:whiskey_bottle in real night, left controller
+[22m[39mSERVED {"item":"seat:whiskey_bottle","side":"left","id":"whiskey_bottle","origin":"table","grip":["whiskey bottle"],"grab":962,"release":1142,"held":180,"full":174,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.036,"thumb":2.478,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: seat:lighter in real night, left controller
+[22m[39mSERVED {"item":"seat:lighter","side":"left","id":"lighter","origin":"table","grip":["lighter"],"grab":940,"release":1093,"held":153,"full":147,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":0.965,"thumb":0,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: lighter in real night, right controller
+[22m[39mSERVED {"item":"lighter","side":"right","id":"bought.1","origin":"table","grip":["lighter"],"grab":951,"release":1088,"held":137,"full":131,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":0.965,"thumb":0,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: whiskey_bottle in real night, right controller
+[22m[39mSERVED {"item":"whiskey_bottle","side":"right","id":"bought.1","origin":"table","grip":["whiskey bottle"],"grab":977,"release":1144,"held":167,"full":161,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.036,"thumb":2.478,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: glass in real night, right controller
+[22m[39mSERVED {"item":"glass","side":"right","id":"bought.1","origin":"table","grip":["whiskey glass"],"grab":969,"release":1131,"held":162,"full":156,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.038,"thumb":3.95,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: beer in real night, right controller
+[22m[39mSERVED {"item":"beer","side":"right","id":"bought.1","origin":"table","grip":["beer bottle"],"grab":974,"release":1138,"held":164,"full":158,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.087,"thumb":1.865,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: dice in real night, right controller
+[22m[39mSERVED {"item":"dice","side":"right","id":"bought.1","origin":"table","grip":["dice"],"grab":951,"release":1088,"held":137,"full":131,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":0.767,"thumb":0,"drop":10.228,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: peanuts in real night, right controller
+[22m[39mSERVED {"item":"peanuts","side":"right","id":"bought.1","origin":"table","grip":["pinch"],"grab":951,"release":1086,"held":135,"full":129,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.073,"thumb":0,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: darts in real night, right controller
+[22m[39mSERVED {"item":"darts","side":"right","id":"bought.1","origin":"table","grip":["pinch"],"grab":948,"release":1084,"held":136,"full":130,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":3.083,"thumb":0,"drop":12.02,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: ball in real night, right controller
+[22m[39mSERVED {"item":"ball","side":"right","id":"bought.1","origin":"table","grip":["fist"],"grab":968,"release":1128,"held":160,"full":154,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.13,"thumb":1.76,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: quarters in real night, right controller
+[22m[39mSERVED {"item":"quarters","side":"right","id":"bought.1","origin":"table","grip":["pinch"],"grab":950,"release":1085,"held":135,"full":129,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.029,"thumb":7.977,"drop":7.672,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: camera in real night, right controller
+[22m[39mSERVED {"item":"camera","side":"right","id":"bought.1","origin":"table","grip":["fist"],"grab":970,"release":1128,"held":158,"full":152,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.019,"thumb":3.26,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: boombox in real night, right controller
+[22m[39mSERVED {"item":"boombox","side":"right","id":"bought.1","origin":"floor","grip":["fist"],"grab":975,"release":1222,"held":247,"full":241,"blend":6,"lost":0,"wrong":0,"rest":0.023,"reach":540,"rawReach":540,"skin":-0.001,"thumb":1.472,"drop":1.848,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: hairspray in real night, right controller
+[22m[39mSERVED {"item":"hairspray","side":"right","id":"bought.1","origin":"table","grip":["fist"],"grab":976,"release":1136,"held":160,"full":154,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.013,"thumb":2.092,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: flare in real night, right controller
+[22m[39mSERVED {"item":"flare","side":"right","id":"bought.1","origin":"table","grip":["pinch"],"grab":948,"release":1083,"held":135,"full":129,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.013,"thumb":1.546,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: firecrackers in real night, right controller
+[22m[39mSERVED {"item":"firecrackers","side":"right","id":"bought.1","origin":"table","grip":["fist"],"grab":965,"release":1123,"held":158,"full":152,"blend":6,"lost":0,"wrong":0,"rest":0.013,"reach":540,"rawReach":540,"skin":-0.013,"thumb":2.958,"drop":1.913,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: bottle_rocket in real night, right controller
+[22m[39mSERVED {"item":"bottle_rocket","side":"right","id":"bought.1","origin":"table","grip":["pinch"],"grab":947,"release":1082,"held":135,"full":129,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.002,"thumb":1.387,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: extinguisher in real night, right controller
+[22m[39mSERVED {"item":"extinguisher","side":"right","id":"bought.1","origin":"table","grip":["fist"],"grab":1011,"release":1209,"held":198,"full":192,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":542.182,"rawReach":540,"skin":-0.026,"thumb":0.142,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: clippers in real night, right controller
+[22m[39mSERVED {"item":"clippers","side":"right","id":"bought.1","origin":"table","grip":["fist"],"grab":965,"release":1123,"held":158,"full":152,"blend":6,"lost":0,"wrong":0,"rest":0.056,"reach":540,"rawReach":540,"skin":-0.011,"thumb":1.406,"drop":2.371,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: tonic in real night, right controller
+[22m[39mSERVED {"item":"tonic","side":"right","id":"bought.1","origin":"table","grip":["fist"],"grab":975,"release":1134,"held":159,"full":153,"blend":6,"lost":0,"wrong":0,"rest":0.049,"reach":540,"rawReach":540,"skin":-0.003,"thumb":1.705,"drop":2.325,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: seat:keys in real night, right controller
+[22m[39mSERVED {"item":"seat:keys","side":"right","id":"keys","origin":"table","grip":["car keys"],"grab":943,"release":1101,"held":158,"full":152,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.042,"thumb":0,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: seat:glass.You in real night, right controller
+[22m[39mSERVED {"item":"seat:glass.You","side":"right","id":"glass.You","origin":"table","grip":["whiskey glass"],"grab":936,"release":1092,"held":156,"full":150,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":537.571,"rawReach":537.571,"skin":-0.038,"thumb":3.95,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: seat:whiskey_bottle in real night, right controller
+[22m[39mSERVED {"item":"seat:whiskey_bottle","side":"right","id":"whiskey_bottle","origin":"table","grip":["whiskey bottle"],"grab":954,"release":1124,"held":170,"full":164,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":-0.036,"thumb":2.478,"drop":2,"errors":{}}
+
+[90mstdout[2m | tests/hands.b12367-shop.test.ts[2m > [22m[2mB12367: seat:lighter in real night, right controller
+[22m[39mSERVED {"item":"seat:lighter","side":"right","id":"lighter","origin":"table","grip":["lighter"],"grab":927,"release":1069,"held":142,"full":136,"blend":6,"lost":0,"wrong":0,"rest":0,"reach":540,"rawReach":540,"skin":0.965,"thumb":0,"drop":2,"errors":{}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.b12367-shop.test.ts [2m([22m[2m44 tests[22m[2m)[22m[33m 88921[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: lighter in real night, left controller [33m 2792[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: whiskey_bottle in real night, left controller [33m 2165[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: glass in real night, left controller [33m 1874[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: beer in real night, left controller [33m 1951[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: dice in real night, left controller [33m 1701[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: peanuts in real night, left controller [33m 1587[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: darts in real night, left controller [33m 1729[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: ball in real night, left controller [33m 2852[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: quarters in real night, left controller [33m 1493[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: camera in real night, left controller [33m 2845[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: boombox in real night, left controller [33m 4506[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: hairspray in real night, left controller [33m 2543[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: flare in real night, left controller [33m 1711[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: firecrackers in real night, left controller [33m 2593[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: bottle_rocket in real night, left controller [33m 1393[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: extinguisher in real night, left controller [33m 1873[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: clippers in real night, left controller [33m 2726[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: tonic in real night, left controller [33m 2944[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: seat:keys in real night, left controller [33m 1566[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: seat:glass.You in real night, left controller [33m 2468[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: seat:whiskey_bottle in real night, left controller [33m 1654[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: seat:lighter in real night, left controller [33m 1405[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: lighter in real night, right controller [33m 1790[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: whiskey_bottle in real night, right controller [33m 1898[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: glass in real night, right controller [33m 1853[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: beer in real night, right controller [33m 1713[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: dice in real night, right controller [33m 1532[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: peanuts in real night, right controller [33m 1449[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: darts in real night, right controller [33m 1550[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: ball in real night, right controller [33m 2893[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: quarters in real night, right controller [33m 1360[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: camera in real night, right controller [33m 2422[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: boombox in real night, right controller [33m 2136[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: hairspray in real night, right controller [33m 2013[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: flare in real night, right controller [33m 1507[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: firecrackers in real night, right controller [33m 2386[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: bottle_rocket in real night, right controller [33m 1453[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: extinguisher in real night, right controller [33m 1771[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: clippers in real night, right controller [33m 2670[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: tonic in real night, right controller [33m 2608[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: seat:keys in real night, right controller [33m 1488[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: seat:glass.You in real night, right controller [33m 1338[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: seat:whiskey_bottle in real night, right controller [33m 1444[2mms[22m[39m
+   [33m[2m✓[22m[39m B12367: seat:lighter in real night, right controller [33m 1224[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m44 passed[39m[22m[90m (44)[39m
+[2m   Start at [22m 08:04:48
+[2m   Duration [22m 93.37s[2m (transform 3.41s, setup 0ms, import 4.28s, tests 88.92s, environment 0ms)[22m
+
