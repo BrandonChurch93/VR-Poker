@@ -1,0 +1,26 @@
+checkout s=90 free=8424857600 memKiB=7369632
+2026-12-21T09:06:19,801925087+00:00
+  PID  PGID COMMAND
+ 9521  9520 bash
+Preparing worktree (detached HEAD 3aac0ae8f1)
+HEAD is now at 3aac0ae8f1 Place dart and keys sounds, keep waiting reactions audible and hold XR speech on graphics loss (B16021)
+3aac0ae8f17139aab6d6deba5c8840052cbc8451
+d3a34ff4f60c0de48e1e2493ddf4e00e2af204e2
+9b3d275849ff1fefce3391349e7805eee86095b0
+37113fc867c9c6e7456c2bf6e7f31824e2727ac5 5fefc0fb148b7230a93a8d8a7c5a3d55adf526f5b6e99bb61877432bbcdccfdb  src/main.ts
+b362cd6420bf1b6e976da982ec1f2f9004e629a9 8b7dc4a93574979a2ccaae7e98390e38494cd6711c257639a779d26df04967f8  src/shop/engine.ts
+24ba314240dee630b3003f5a4944dc5657e1b6b7 cb0ebd95e9886e4f6ac36be64bfa3b0c95b7ef92226a932e99310aa93882eb6b  src/shop/hears.ts
+8356cbe766b4c2f608def585656a688f482cd529 8902f31657dc0acb5fa344dbbcfa1e7205812f86f471553713a474c89f4d0e5f  src/shop/system.ts
+ddf359e5ab6f477df8580c777ee700380aa2b2ad b6e40f9fa0d08d4e828e21055d34bbc08f3cfec61a8e2cf39316149edcaef5c3  src/sound/index.ts
+7f4cb6c0db3b02f526eccf53e302c0748255f182 c69181051ebf7bdacd3e29fc512e4debe397b0006c25b08ede74974b8087e8a7  src/sound/system.ts
+8eadae51a4818ce4e36f86c7bad20c8bd72b0e93 14e19613f9e482551fbd8982796d2f311645cf26982cacbcefea96c270296735  src/sound/things.ts
+a6eea4b407bd43ea735e645faeef1ca06571d0ce 03eb0639c216ade5f14940eb3fc6e5cf5707a584eaba7fec3ac73c01c299d1b1  src/sound/wants.ts
+59ba7ef0409f0ccfe727c5699bbbed63a25f9afb 21984f80be01dad2c0f3ba0b364a1ad7efb37ef5a572c6e3a8dbdd4c28094d08  src/ui/page/seat-visibility.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+15
+
+real	0m9.029s
+user	0m2.263s
+sys	0m4.369s
+2026-12-21T09:06:28,834792743+00:00
