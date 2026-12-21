@@ -1,0 +1,110 @@
+
+ RUN  v4.1.12 /home/user/workspace/dc16531
+
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the game's own is 89 rows of the list, and every one of them is in the table once 9ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 3ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) 1288ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) 1316ms
+ × |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 1311ms
+   → expected '# What plays each sound of the game\'…' to be '# What plays each sound of the game\'…' // Object.is equality
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 1ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's 1368ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 1ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault 1297ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > a road that is no longer in the code is a failure of the tool, not a silence 1ms
+ ✓ |unit| tests/room.test.ts > the room: what it is given > is a system of the contract: its name, its slot, a world that is plain data 12ms
+ ✓ |unit| tests/room.test.ts > the room: what it is given > names only sounds that are on the sound list, and only the radio's pieces of the config 2ms
+ ✓ |unit| tests/room.test.ts > the room: what it is given > says where each bed sounds from: the fan above, the neon behind the beads, the street at the outside wall, the radio 1ms
+ ✓ |unit| tests/room.test.ts > the fan > turns at its speed and ticks once a turn, evenly 16ms
+ ✓ |unit| tests/room.test.ts > the lamp > is on, dims and goes out when its chain is pulled, and comes on again, each in its stated ticks 7ms
+ ✓ |unit| tests/room.test.ts > the lamp > is pulled by a hand that pinches the handle and draws it down: one draw, one pull 8ms
+ ✓ |unit| tests/room.test.ts > the lamp > is pulled when the hands system says a hand holds the chain, wherever the wrist is 1ms
+ ✓ |unit| tests/room.test.ts > the lamp > swings when knocked, with the bulb staying on its chain, and comes to rest 58ms
+ ✓ |unit| tests/room.test.ts > the lamp > is knocked by a hand that strikes the shade and by a thing thrown at it, the way each was going 2ms
+ ✓ |unit| tests/room.test.ts > the beads and the neon > sway when something passes, click, and hang still again 20ms
+ ✓ |unit| tests/room.test.ts > the beads and the neon > the neon stutters by the seed, a few times, with its sound at its place; otherwise it is steady 20ms
+ ✓ |unit| tests/room.test.ts > the beads and the neon > the neon does not stutter while the lamp is out: nothing flashes the whole view 12ms
+ ✓ |unit| tests/room.test.ts > the radio > plays the pieces of music.radio in a seeded order, one after another, with a short gap of static between 248ms
+ ✓ |unit| tests/room.test.ts > the radio > holds its piece and its place in the state 12ms
+ ✓ |unit| tests/room.test.ts > the radio > gives the same order for the same seed, and different orders for different seeds 2ms
+ ✓ |unit| tests/room.test.ts > the room is the same for the same seed > at every tick, and in its sound log 184ms
+ ✓ |unit| tests/room.test.ts > the room is the same for the same seed > whether the ticks ran one at a time or in groups 47ms
+ ✓ |unit| tests/room.test.ts > the room is the same for the same seed > and differs for another seed 14ms
+ ✓ |unit| tests/room.test.ts > the room is the same for the same seed > is the same room, tick for tick, whether it writes every sound row or leaves three kinds to the sound system 170ms
+ ✓ |unit| tests/room.test.ts > the room beside the sound system (`system`) > writes no fan tick, no level of the neon's hum and no radio row: one writer each 50ms
+ ✓ |unit| tests/room.test.ts > the room beside the sound system (`system`) > gives a reader of the fan's angle one turn every fanTurnTicks, none missed and none twice 12ms
+ ✓ |unit| tests/room.test.ts > the room beside the sound system (`system`) > gives a reader of the radio's state the pieces the log of the room alone holds, each with its place in the piece 323ms
+stdout | tests/B16531/lamp.test.ts > keeps every non-collision, exactly one draw per accepted pull, and the same capture replay
+lamp.chain seed 1987, original draws / emitted indices 1,1,0,0,2,0,0,1,0,2,0,2,2,1,0,0,2,2,0,1,1,2,0,0 1,2,0,1,2,0,1,2,0,2,0,2,0,1,0,1,2,0,1,2,1,2,0,1
+
+ ✓ |unit| tests/B16531/lamp.test.ts > matches zero-based logged indices to the shipped chain pieces 30ms
+ ✓ |unit| tests/B16531/lamp.test.ts > keeps every non-collision, exactly one draw per accepted pull, and the same capture replay 51ms
+ ✓ |unit| tests/B16531/lamp.test.ts > a held pull uses the restored previous click across unrelated events, including take zero 54ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both
+AssertionError: expected '# What plays each sound of the game\'…' to be '# What plays each sound of the game\'…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -33,19 +33,19 @@
+  | cards.riffle | cards | src/sound/system.ts:241 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:201 | Sal's hands and the deck; Sal shuffles before every deal |  |  |
+  | cards.overhand | cards | src/sound/system.ts:304 (`sounding`) | plays today | src/sound/loader.ts:205 | Sal's hands and the deck; now and then in place of the riffle |  |  |
+  | cards.deal | cards | src/sound/deal.ts:230 (`sounding`) | plays today | src/sound/deal.ts:52; src/sound/loader.ts:206 | Sal's hand, each card as it lands; each card dealt, placed where it lands |  |  |
+  | cards.toss | cards | src/sound/system.ts:248 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:207 | the cards as they land in the middle; a fold, by the player or a man |  |  |
+  | cards.flip | cards | src/sound/system.ts:259 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/system.ts:573 (`sounding`) | plays today | src/sound/loader.ts:208 | the cards turned over; showdown; cards turned face up |  |  |
+- | cards.pickup | cards | src/sound/system.ts:703 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/things.ts:869 (`sounding`) | plays today | src/sound/card-fan.ts:59; src/sound/loader.ts:245; src/sound/player.ts:1615 | the player's or a man's hand; five cards picked up and squared into a fan |  |  |
++ | cards.pickup | cards | src/sound/system.ts:703 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/things.ts:869 (`sounding`) | plays today | src/sound/card-fan.ts:59; src/sound/loader.ts:245; src/sound/player.ts:1636 | the player's or a man's hand; five cards picked up and squared into a fan |  |  |
+  | cards.slide | cards | src/sound/system.ts:257 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/draw-slide.ts:12; src/sound/loader.ts:209 | the card under the player's fingertips; the player slides unwanted cards forward to swap them |  |  |
+  | cards.floor | cards | src/sound/things.ts:101 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/core/activity.ts:46; src/sound/loader.ts:291; src/talk/facts.ts:83; src/talk/list.ts:61; src/talk/triggers.ts:404 | the cards on the floor; cards leave the table |  |  |
+  | money.push | cards | src/sound/system.ts:245 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/system.ts:249 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/system.ts:269 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:210 | the stack as it moves; a banded stack pushed over the line: bet, call or raise |  |  |
+  | money.drop | cards | src/scenes/table/moneydrop.ts:35 (`sounding`) | plays today | src/scenes/table/moneydrop.ts:15; src/sound/loader.ts:212 | the pile in the middle; stacks dropped or tossed onto the pot |  |  |
+  | money.rake | cards | src/sound/system.ts:262 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:211 | the pot as it is pulled in; the winner pulls the pot in |  |  |
+  | money.roll | cards | src/sound/system.ts:707 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:246 | the roll; a roll of bills set down or tossed in |  |  |
+  | money.handle | cards | src/sound/system.ts:667 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:715 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:717 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:924 (`sounding`); src/sound/things.ts:766 (`sounding`); src/sound/things.ts:948 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `money.fine` (src/scenes/table/owed.ts:578)); src/sound/things.ts:949 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `money.price` (src/scenes/table/owed.ts:578)); src/sound/things.ts:956 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `pot.take` (src/scenes/table/acts.ts:42)) | plays today | src/sound/loader.ts:230; src/sound/system.ts:777; src/sound/system.ts:913; src/sound/things.ts:765 | the bills in a hand; a stack picked up, counted or riffled with a thumb |  |  |
+- | money.jacket | cards | src/sound/system.ts:659 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/index.ts:302; src/sound/jacket.ts:154; src/sound/loader.ts:229; src/sound/player.ts:956; src/sound/system.ts:962 | the man's jacket; a man pulls more cash from inside his jacket |  |  |
++ | money.jacket | cards | src/sound/system.ts:659 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/index.ts:304; src/sound/jacket.ts:154; src/sound/loader.ts:229; src/sound/player.ts:956; src/sound/system.ts:962 | the man's jacket; a man pulls more cash from inside his jacket |  |  |
+  | table.knock | cards | src/sound/system.ts:247 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/system.ts:256 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/system.ts:721 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:724 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:900 (`sounding`) | plays today | src/sound/loader.ts:213; src/sound/system.ts:868; src/sound/things.ts:255 | the player's or a man's knuckles; a check: two knuckles on the table |  |  |
+  | table.fingertap | cards | src/sound/system.ts:653 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:224; src/sound/system.ts:960 | Donnie's two fingers on the rail; each knock of Donnie's drumming (the script's row F1.44, "drumming on the table with two fingers"; his business `drum the rail`): one tap on the rail at each of its six knock marks |  |  |
+  | keys.drop | cards | src/sound/system.ts:264 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/things.ts:124 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:214; src/sound/things.ts:593; src/sound/things.ts:605 | the car keys; the car keys dropped on the pile for a last hand |  |  |
+  | keys.handle | cards | src/sound/system.ts:661 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/things.ts:125 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten); src/sound/things.ts:648 (`sounding`); src/sound/things.ts:810 (`sounding`); src/sound/things.ts:957 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `pot.take` (src/scenes/table/acts.ts:42)) | plays today | src/sound/loader.ts:231; src/sound/system.ts:961; src/sound/things.ts:605 | the car keys; keys picked up, shaken or dropped on the floor |  |  |
+  | table.slap | cards | src/sound/system.ts:711 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:252 | a man's palm on the rail; Sal makes a point; a man laughs and hits the table |  |  |
+@@ -96,11 +96,11 @@
+  | chair.scrape | room | src/sound/things.ts:1038 (`sounding`) | plays today | src/sound/loader.ts:321; src/sound/things.ts:936; src/sound/things.ts:936 | the chair legs; a chair is shoved a few inches |  |  |
+  | cloth.leather | room | src/sound/gesture.ts:24 (a row of GESTURE_CLOTH; stepGestures hands it to `sounding` on the first drawn step of a man's hand answering a touch); src/sound/system.ts:686 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:691 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:694 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:727 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:239 | Vince's jacket; Vince moves |  |  |
+  | cloth.wool | room | src/sound/system.ts:685 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:690 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:747 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:748 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:238 | Sal's suit; Sal moves |  |  |
+  | cloth.satin | room | src/sound/gesture.ts:24 (a row of GESTURE_CLOTH; stepGestures hands it to `sounding` on the first drawn step of a man's hand answering a touch); src/sound/system.ts:687 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:692 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:741 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:742 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:240 | Donnie's jacket; Donnie moves |  |  |
+  | beads.click | room | src/scenes/room/room.ts:485 (`addSound`); src/scenes/room/room.ts:494 (`addSound`) | plays today | src/scenes/room/room.ts:26; src/sound/loader.ts:221 | the bead curtain; the bead curtain stirs now and then |  |  |
+- | felt.brush | room | src/sound/brush.ts:82 (`sounding`) | plays today | src/sound/brush.ts:95; src/sound/loader.ts:255; src/sound/player.ts:1609 | the player's sleeve on the felt; a hand or forearm drags on the felt |  |  |
++ | felt.brush | room | src/sound/brush.ts:82 (`sounding`) | plays today | src/sound/brush.ts:95; src/sound/loader.ts:255; src/sound/player.ts:1630 | the player's sleeve on the felt; a hand or forearm drags on the felt |  |  |
+  | drop.felt | room | src/sound/things.ts:129 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:298 | where it lands; a small hard thing is dropped on the felt |  |  |
+  | drop.metal_floor | room | src/sound/things.ts:130 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:299 | where it lands; the lighter, or another small metal thing, hits the floor |  |  |
+  | drop.plastic_floor | room | src/sound/things.ts:131 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:300 | where it lands; a heavy plastic thing hits the floor (camera, tape player) |  |  |
+  | drop.wall | room | src/sound/things.ts:136 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:301 | where it hits; a thrown thing hits the plaster wall |  |  |
+  | hit.slap | hands | src/shop/items.ts:154 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/temper.ts:339 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/shop/returns.ts:34; src/sound/loader.ts:265 | the man's cheek; the player slaps a man |  |  |
+
+ ❯ tests/livesound.played.test.ts:200:27
+    198|     }
+    199|     // The file on disk is what the tool writes with the plan, and no …
+    200|     expect(playedText(t)).toBe(file);
+       |                           ^
+    201|     for (const row of tableRows) if (row[7]) expect(row[3], row[0]).to…
+    202|     for (const row of tableRows) if (row[3] === "plays today") expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 41 passed (42)
+   Start at  15:04:45
+   Duration  8.86s (transform 292ms, setup 0ms, import 397ms, tests 7.97s, environment 0ms)
+
