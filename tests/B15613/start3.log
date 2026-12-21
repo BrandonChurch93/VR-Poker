@@ -1,0 +1,134 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw -1.4
+{
+  yaw: -1.4,
+  masks: [ 2, 6, 7 ],
+  events: [
+    'use.clippers.mullet.donnie',
+    'use.clippers.mullet.donnie',
+    'temper.donnie.2',
+    'use.clippers.mullet.donnie',
+    'temper.donnie.3',
+    'use.clippers.skin.donnie',
+    'temper.donnie.3'
+  ],
+  ids: [ 'G5.03', 'G5.r01', 'G5.04' ],
+  loops: [ 'play', 'stop', 'play', 'stop', 'play', 'stop' ],
+  buzz: [ 'play' ]
+}
+
+stdout | tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw 1.4
+{
+  yaw: 1.4,
+  masks: [ 4, 6, 7 ],
+  events: [
+    'use.clippers.mullet.donnie',
+    'use.clippers.mullet.donnie',
+    'temper.donnie.2',
+    'use.clippers.mullet.donnie',
+    'temper.donnie.3',
+    'use.clippers.skin.donnie',
+    'temper.donnie.3'
+  ],
+  ids: [ 'G5.03', 'G5.r01', 'G5.04' ],
+  loops: [ 'play', 'stop', 'play', 'stop', 'play', 'stop' ],
+  buzz: [ 'play' ]
+}
+
+ ✓ |unit| tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw -1.4 70ms
+ ✓ |unit| tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw 1.4 31ms
+stdout | tests/B15613/mullet.test.ts > same-night save round trip, legacy whole cut, stale and malformed data
+{
+  saved: { salBald: true, donnieMulletMask: 2, donnieMustacheWhole: true },
+  restored: {
+    salBald: true,
+    salSidesCut: false,
+    salNewHairCut: false,
+    donnieMulletCut: true,
+    donnieMustacheWhole: true,
+    vinceHairCut: false,
+    donnieMulletMask: 2
+  }
+}
+
+stdout | tests/B15613/mullet.test.ts > rough: each spatial pass moves only its own original Tripo vertices; exact restore
+{
+  tier: 'rough',
+  points: 6785,
+  results: [
+    { mask: 4, wrote: true, eligible: 284, moved: 284, wrong: 0 },
+    { mask: 5, wrote: true, eligible: 386, moved: 386, wrong: 0 },
+    { mask: 7, wrote: true, eligible: 569, moved: 569, wrong: 0 }
+  ]
+}
+
+ ✓ |unit| tests/B15613/mullet.test.ts > a head moving under a fixed blade cannot cut the opposite flank 16ms
+ ✓ |unit| tests/B15613/mullet.test.ts > physical centre, same-site skin, independent mustache, tonic, new night 33ms
+ ✓ |unit| tests/B15613/mullet.test.ts > same-night save round trip, legacy whole cut, stale and malformed data 10ms
+ ✓ |unit| tests/B15613/mullet.test.ts > rough: each spatial pass moves only its own original Tripo vertices; exact restore 186ms
+stdout | tests/B15613/mullet.test.ts > film: each spatial pass moves only its own original Tripo vertices; exact restore
+{
+  tier: 'film',
+  points: 10542,
+  results: [
+    { mask: 4, wrote: true, eligible: 914, moved: 914, wrong: 0 },
+    { mask: 5, wrote: true, eligible: 1431, moved: 1431, wrong: 0 },
+    { mask: 7, wrote: true, eligible: 2353, moved: 2353, wrong: 0 }
+  ]
+}
+
+ ✓ |unit| tests/B15613/mullet.test.ts > film: each spatial pass moves only its own original Tripo vertices; exact restore 112ms
+ ✓ |unit| tests/faces.hair.test.ts > the six flags, as a man's hair > names nothing for the night's own hair, for no shop at all, and for a flag of another man 3ms
+ ✓ |unit| tests/faces.hair.test.ts > the six flags, as a man's hair > names each flag's change, and Sal's new hair in place of his sides once it has grown 0ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > sal film: made from the head file on the disk, one bit a point of its mesh, the counts it states 11ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > sal rough: made from the head file on the disk, one bit a point of its mesh, the counts it states 4ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > donnie film: made from the head file on the disk, one bit a point of its mesh, the counts it states 8ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > donnie rough: made from the head file on the disk, one bit a point of its mesh, the counts it states 5ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Sal film: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Sal rough: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Vince film: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Vince rough: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Donnie film: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Donnie rough: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > the night's own hair writes nothing and keeps nothing 21ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Vince', 'vince.strip': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 202ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Donnie', 'donnie.mullet': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 45ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Donnie', 'donnie.mustache': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 81ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Donnie', 'donnie.mullet+donnie.mustache': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 82ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Sal', 'sal.sides': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 151ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Sal', 'sal.grown': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 239ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Sal', 'sal.grown+sal.grown.strip': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 212ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > Sal: his new hair cut and grown again is two different shells, and bald again shows none 447ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > the night's own hair writes nothing and keeps nothing 4ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Vince', 'vince.strip': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 42ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Donnie', 'donnie.mullet': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 39ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Donnie', 'donnie.mustache': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 33ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Donnie', 'donnie.mullet+donnie.mustache': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 34ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Sal', 'sal.sides': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 38ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Sal', 'sal.grown': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 40ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Sal', 'sal.grown+sal.grown.strip': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 40ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > Sal: his new hair cut and grown again is two different shells, and bald again shows none 78ms
+ ✓ |unit| tests/faces.hair.test.ts > through a real night, by the shop's own useItem and the engine's steps > the clippers turn world.shop.hair and the head shows it on that draw, keeps it for 3,600 ticks with no further write, and the tonic and the shop's new night take it back 4690ms
+ ✓ |unit| tests/faces.hair.test.ts > each man's own draw lays it > names the call in the three draws' source, after the face is put on 1ms
+ ✓ |unit| tests/faces.hair.test.ts > each man's own draw lays it > Donnie's drawAt: the cut world shows the cut, the night's own world shows the file 111ms
+ ✓ |unit| tests/faces.hair.test.ts > each man's own draw lays it > Vince's drawAt: the cut world shows the strip, the night's own world shows the file 99ms
+ ✓ |unit| tests/faces.hair.test.ts > each man's own draw lays it > Sal's drawAt: the cut world shows his sides cut, the tonic's world his new hair, the night's own world the file 348ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles darts without ever sticking in a man and separates player bullseye 5ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles rubber ball: Donnie/Vince catch with free hand (temper 0), Sal never catches, head bounce is specific 1ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles camera recharge, printsKept cap, and center-man targeting 15ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles boombox play/stop/eject/tape-end and wires music.tape 2ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles hairspray fire ordering, flare, firecrackers, bottle rocket, and extinguisher extinguishing all flames 1ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles clippers and hair tonic across Sal, Donnie, and Vince including new-night reset 4ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > can raise every single one of the 125 events declared in script/shop_events.json (1:1 parity) 40ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > wets a man on drink splash from bottle, glass, or beer and dries off after dryOffSeconds 2ms
+ ✓ |unit| tests/tape-memory/decks.test.ts > remaps an open idle door and the playing deck by receipt tick, silently, through playback expiry 55ms
+ ✓ |unit| tests/tape-memory/decks.test.ts > refuses missing, mismatched and away physical orders even with a spare 7ms
+ ✓ |unit| tests/tape-memory/decks.test.ts > restores a legacy single deck quietly and drops orphan hinge state on a subsequent restore 7ms
+
+ Test Files  4 passed (4)
+      Tests  53 passed (53)
+   Start at  05:20:35
+   Duration  14.48s (transform 3.42s, setup 0ms, import 5.87s, tests 7.99s, environment 0ms)
+

@@ -1,0 +1,17 @@
+B15613 start 3/3 FINAL — 68b4ecf1c2e6b429a7af964130d2c82ffa5bb712, tree fe391e2a3febc896afb2b41c9e7f231b7d87c2dc
+UTC 2026-12-21T05:20:33.703424391Z to 2026-12-21T05:20:50.376681684Z. Exit 0. Clean before and after.
+External copy 15/15 before and after. Free bytes 11704307712 -> 11704295424.
+NO_COLOR=1 timeout --kill-after=4s 85s node_modules/.bin/vitest run tests/B15613/mullet.test.ts tests/shop.items.test.ts tests/tape-memory/decks.test.ts tests/faces.hair.test.ts --maxWorkers=1 --no-file-parallelism --retry=0 --reporter=verbose
+Fixture 30aa03e80c1c672ea354e2933315cf5fe3dc8378; controls in command order:
+cf3f028ff0e620a9bd11d553ed8389e0ac9d9150 aa8d90710747c713f0e655836a163cb3d48282d4 1335ed2b8674530156a5a6631af06a2fe8c5e68f
+Raw stdout+stderr start3.log SHA256 adad03634a82f1c252ac2a85d3670c6f43199af847a05b3259b8b32460a87b6e
+
+Comparison with 0e00f790a3fcd5077085ad29c68915e7a2045b81 (start2.log), same four test blobs.
+Start 1 timed out in existing controls before the fixture. Start 2: 6 failed / 47 passed. Start 3: 53 passed.
+Settled grips, not reach or a live game. Both signs of yaw: first sweep, two fresh passes, then same-site revisit.
+Before: 7/7/7, one cut, three skin, one play/stop. After: 2/6/7 or 4/6/7, three cuts, one skin, three play/stops.
+One motor play. No new cut from head motion. Separate settled talk bench: G5.03 / G5.r01 / G5.04 once, not voice playback.
+Same-night shop snapshot: mask formerly omitted, now 2 survives write and fresh restore. Not a page reload.
+Tripo rough masks 4/5/7: 284/386/569 moved; wrong 285/183/0 -> 0/0/0.
+Tripo film masks 4/5/7: 914/1431/2353 moved; wrong 1439/922/0 -> 0/0/0.
+Vertex positions compared with original and full cut, tonic restores. Not rendered or visual acceptance.
