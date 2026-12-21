@@ -1,0 +1,61 @@
+ RUN  v4.1.12 <checkout>
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a later ball and a banked ball can each hit once on the same tick 7ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a later dart and a banked ball can each hit once on the same tick 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a real table bounce before Sal does not spend the throw 7ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > simultaneous left and right grips, independent replies and exact expiry 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a tracked still drop under gravity is not a throw, even if nudged into a man 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a soft physical release remains a throw even with a still final sample 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a returned ball is not a second player throw, even though the table assigns it back to You 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: missing grip 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: wrong side 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: pickup changed 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: uid changed 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: untracked 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: tracking jump 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: recovery 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: correction 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: sent 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: no release 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: held elsewhere 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: stale release 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: away 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: path 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: rest 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: asleep 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: owner 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: reset 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: expired 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > regripping with the other hand cancels the first launch; only the new release counts 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > does not give ordinary room items a paid flight 1ms
+ ✓  unit  tests/B15105/reader.test.ts > a dry bank shot credits the first man only, without wetting him 6ms
+ ✓  unit  tests/B15105/reader.test.ts > a second grip invalidates the release even with stale lastHeld 2ms
+ ✓  unit  tests/B15105/reader.test.ts > never resurrects an expired flight from lastHeld 1ms
+stdout | tests/B15105/drink.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Sal: full glass 316 hit Sal fast, 316 spill Sal 0.50 -> hands.drink.sal (liquid.thrown); dry glass 467 hit Sal fast -> hands.throw.sal (hit.body)
+ ✓  unit  tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 1632ms
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Vince: full glass 518 hit Vince fast, 518 spill Vince 0.50 -> hands.drink.vince (liquid.thrown); dry glass 668 hit Vince fast -> hands.throw.vince (hit.body)
+ ✓  unit  tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 1177ms
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Donnie: full glass 318 hit Donnie fast, 318 spill Donnie 0.50 -> hands.drink.donnie (liquid.thrown); dry glass 467 hit Donnie fast -> hands.throw.donnie (hit.body)
+ ✓  unit  tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 831ms
+ ✓  unit  tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince at tick 300: one drink, then a floor break; the same shards cannot be picked up 502ms
+ ✓  unit  tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > a glass never filled, thrown at Sal: hands.throw once, no drink, no spill 548ms
+stdout | tests/B15105/drink.test.ts > a second release cannot erase an airborne paid drink
+delivery 921 [ 0.22, 0.7825, 0.13 ] [ 0.2750593523127018, 0.7919999999999999, 0.20545507088927678 ] 0.4789808634045642
+pickup 1007 bought.1 [ 0.22, 0.7825, 0.13 ] 0.5 0.505932013007129
+launch {"launch":1063,"startP":[0.0849406,0.9805,0.5345449],"stroke":[-0.010650858934169281,0.23134570532915363,-0.14351660188087778],"p":[0.07528206298132586,1.1882607700000003,0.40439826446688387],"v":[-0.11978223760339377,2.4391392,-1.6140236075989376],"where":"air","fill":0.5,"arm":0.505932013007129}
+account {"debits":[10],"pending":[5,"ante","You",19],"now":[5,"ante","You",19],"events":["buy.card","buy.glass","hands.drink.sal"]}
+impact {"intervene":false,"launch":1063,"secondAt":1090,"grip2":null,"lastHeld":"bought.1","arm":0.505932013007129,"maxLean":0.26,"before":0,"after":1,"marks":1581,"sounds":[1101],"contacts":[{"what":"landed","id":"bought.1","at":[0.0013832514983131076,0.7945,-0.591362281449873],"speed":3.6921107999999996,"on":"rail","tick":1101},{"what":"hit","id":"bought.1","at":[0.00020625486383258994,0.8007414577499999,-0.6000000821256286],"speed":1.2784714493194693,"on":"Sal","tick":1101},{"what":"spill","id":"bought.1","at":[0.00020625486383258994,0.8007414577499999,-0.6000000821256286],"speed":0.5,"on":"Sal","tick":1101},{"what":"landed","id":"bought.1","at":[-0.009894906723284184,0.7945,-0.5654999493727512],"speed":0.5906833800000001,"on":"rail","tick":1108}]}
+delivery 921 [ 0.22, 0.7825, 0.13 ] [ 0.2750593523127018, 0.7919999999999999, 0.20545507088927678 ] 0.4789808634045642
+pickup 1007 bought.1 [ 0.22, 0.7825, 0.13 ] 0.5 0.505932013007129
+launch {"launch":1063,"startP":[0.0849406,0.9805,0.5345449],"stroke":[-0.010650858934169281,0.23134570532915363,-0.14351660188087778],"p":[0.07528206298132586,1.1882607700000003,0.40439826446688387],"v":[-0.11978223760339377,2.4391392,-1.6140236075989376],"where":"air","fill":0.5,"arm":0.505932013007129}
+account {"debits":[10],"pending":[5,"ante","You",19],"now":[5,"ante","You",19],"events":["buy.card","buy.glass","hands.drink.sal"]}
+impact {"intervene":true,"launch":1063,"secondAt":1090,"grip2":"glass.You","lastHeld":"glass.You","arm":0.505932013007129,"maxLean":0.26,"before":0,"after":1,"marks":1581,"sounds":[1101],"contacts":[{"what":"landed","id":"bought.1","at":[0.0013832514983131076,0.7945,-0.591362281449873],"speed":3.6921107999999996,"on":"rail","tick":1101},{"what":"hit","id":"bought.1","at":[0.00020625486383258994,0.8007414577499999,-0.6000000821256286],"speed":1.2784714493194693,"on":"Sal","tick":1101},{"what":"spill","id":"bought.1","at":[0.00020625486383258994,0.8007414577499999,-0.6000000821256286],"speed":0.5,"on":"Sal","tick":1101},{"what":"landed","id":"bought.1","at":[-0.009894906723284184,0.7945,-0.5654999493727512],"speed":0.5906833800000001,"on":"rail","tick":1108}]}
+ ✓  unit  tests/B15105/drink.test.ts > a second release cannot erase an airborne paid drink 6619ms
+ Test Files  4 passed (4)
+      Tests  37 passed (37)
+   Start at  01:40:49
+   Duration  10.46s (transform 7.11s, setup 0ms, import 10.57s, tests 11.39s, environment 0ms)
