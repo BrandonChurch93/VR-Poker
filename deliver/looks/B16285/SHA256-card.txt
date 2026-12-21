@@ -1,0 +1,8 @@
+d7c0003248f151d833ede29481f04f78e5c841dc75424cf5bbc425d645454cd5  card/capture.film.card-tile.json
+afb9ff321904c8964796b09645a2cb662baa0bce7adb4ab8e80cf40533303ce4  card/card.tab3.bad-ideas.film.png
+4ea72bef866b143440d05c25bf28b5e41820718f8f8e6655e902caef8a1c4f20  card/card.tab3.bad-ideas.film.png.record.json
+1deb77dd71b69f742e7af38e05d92cf3dad992267b2df6a9df06d7c25ea1e8a6  card/card.tile.hairspray.read.film.png
+b9018f6fff3ac78bf116f966816bb9deffba5ea828ec600b513012dc4b2bda7b  card/card.tile.hairspray.read.film.png.record.json
+bc31e63cd195b693c881a6888ddd8ad28ba1de2a86656b8c3edabd92944e5570  card.log
+07501a03d7a05243004e5e781aca1293fecf49dce6c9cdf79f2c4e40b03ef972  small/shop.card.jpg
+c5af60c8910284f9ad847fe8b4471d3ff38779cb5cb109849b0d9bb585be971e  small/shop.big.jpg

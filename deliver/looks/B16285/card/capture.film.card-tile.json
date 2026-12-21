@@ -1,0 +1,67 @@
+{
+  "commit": "a5cafe3f5b4ae578cb8ac774efe3182dc63be3f2",
+  "changes": 0,
+  "tier": "film",
+  "format": {
+    "width": 2720,
+    "height": 1530
+  },
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "shots": [
+    {
+      "name": "card.tab3.bad-ideas.film.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Bad ideas",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.hairspray.read.film.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Bad ideas",
+        "selected": "hairspray",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    }
+  ],
+  "captionsUp": [],
+  "errors": [],
+  "narrowLens": "the look's own lens, its focus not pulled to the card (the free camera's): the card's print stands out of focus in this still; the eyes' own still of the same frame has the focus on the card",
+  "quietStretches": [
+    [
+      597,
+      958
+    ],
+    [
+      1097,
+      1498
+    ],
+    [
+      1635,
+      2130
+    ]
+  ],
+  "waitedTicks": 327,
+  "files": [
+    "card.tab3.bad-ideas.film.png",
+    "card.tile.hairspray.read.film.png"
+  ],
+  "faces": {
+    "typewriter": true,
+    "pen": true,
+    "set": [
+      "\"Shop Typewriter\" bold normal loaded",
+      "\"Shop Pen\" bold italic loaded"
+    ]
+  }
+}

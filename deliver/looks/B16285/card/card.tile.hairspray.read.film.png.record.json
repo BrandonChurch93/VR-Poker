@@ -1,0 +1,82 @@
+{
+  "made": "Dec 21, 2026, 4:39 AM MT",
+  "agent": "house_card_engineer",
+  "commit": "a5cafe3f5b4ae578cb8ac774efe3182dc63be3f2",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "film",
+  "format": {
+    "width": 2720,
+    "height": 1530
+  },
+  "seed": 1987,
+  "what": "the house card with one thing's tile opened, in the left hand, from the place of the player's eyes through a narrow lens, to read the card",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 26
+  },
+  "lens": "the look's own lens, its focus not pulled to the card (the free camera's): the card's print stands out of focus in this still; the eyes' own still of the same frame has the focus on the card",
+  "cardFromTheEyesM": 0.4844,
+  "frame": 328,
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 657,
+    "sha256": "65426ca59709c9f1da79cf257d48166c1e9580c7d0f1342b914c972c43d2f72a",
+    "script": [
+      {
+        "tick": 527,
+        "presses": [
+          "shop.category:Bad ideas"
+        ]
+      },
+      {
+        "tick": 557,
+        "presses": [
+          "shop.tile:hairspray"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "detail",
+      "category": "Bad ideas",
+      "selected": "hairspray",
+      "hovered": null,
+      "focus": null,
+      "dollars": 200
+    }
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "loadSeconds": 10.14,
+  "drawSeconds": 203.03
+}

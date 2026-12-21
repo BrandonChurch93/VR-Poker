@@ -17,3 +17,18 @@ Start 1 stopped after the 15/15 object-copy check because this Git does not acce
 node tools/still.mjs --view shop.things --preset show.things --frame 4 --tier film --format seatStill --seed 1987 --out "$OUT/shop.things.png"
 node pipeline/look/bench/shop_tools/gags.mjs --out "$OUT/hair" --tier film --gags use.tonic.grow.sal --seed 1987
 ```
+
+## Held card and big view
+
+| Kit view | Original | Recorded state |
+| --- | --- | --- |
+| shop.card | [PNG](card/card.tab3.bad-ideas.film.png) · [record](card/card.tab3.bad-ideas.film.png.record.json) · [small](small/shop.card.jpg) | Left hand, eyes, grid on Bad ideas, category press at 527 |
+| shop.big | [PNG](card/card.tile.hairspray.read.film.png) · [record](card/card.tile.hairspray.read.film.png.record.json) · [small](small/shop.big.jpg) | Left hand, Bad ideas, detail on hairspray, category at 527 and tile at 557; the tool saves a 26° free-lens view |
+
+Both use shop.card.held with seed 1987, film 2720×1530, frame 328 of separate 657-tick takes. The [summary](card/capture.film.card-tile.json) reports 327 ticks waited, both font faces loaded, no captions up and zero errors. The tool retains the eyes draw for the grid but only the narrow-lens draw for detail. The latter's own record cautions that focus is not pulled to the card: it is not a measurement of print readability. These are scripted card states, not a live purchase or a shop.clip capture.
+
+Start 3 returned to the same clean integration commit before capture and ran for 579.0 s (1150 estimated, 2300 limit additionally capped at 04:59 MT). The [log](card.log) includes the disk check and a Vite deprecation warning. [Hashes](SHA256-card.txt) cover originals, stock records, summary, log and reduced JPEGs made as above. All three starts spent.
+
+```sh
+node pipeline/look/bench/shop_tools/capture.mjs --out "$OUT/card" --tier film --only card,tile --tabs 3 --things hairspray --eyes-only --png --seed 1987
+```
