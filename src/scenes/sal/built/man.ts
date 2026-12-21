@@ -26,6 +26,7 @@ import { applyHair, shopHairOf } from "../../../faces/hair";
 import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
 import { SAL } from "../character";
+import { safeActionOf } from "../puppet/actions";
 import { aheadOf, faceBodyOf, frameOf, poseOf } from "../puppet/pose";
 import { seatedHead } from "../puppet/rest";
 import cigarSteps from "./cigar.json";
@@ -2988,6 +2989,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         handTarget.multiply(_mlDelta);
       }
       handTarget.decompose(own.node.position, own.node.quaternion, own.node.scale);
+    }
+    // A paid die can hit while the game owns his hands. The answer waits;
+    // the start does not (kit/13 §6). First whole step after contact, then
+    // settle. No added action, chest turn or replay when the answer starts.
+    const impact = s.startledAt;
+    if (impact != null && safeTick > impact && safeTick < impact + 5 * k && !o.play &&
+        safeActionOf(s.action).kind === "game" && payList?.some(t => t?.kind === "die" &&
+          t.data?.bought && t.data.lastHitOn === "Sal" && t.data.lastHitTick === impact)) {
+      const beat = Math.floor(safeTick / k) - Math.floor(impact / k);
+      const recoil = beat === 1 ? 0.72 : beat === 2 ? 1 : beat === 3 ? 0.55 : beat === 4 ? 0.18 : 0;
+      if (recoil) face = { ...face, head: { ...face.head, pitch: face.head.pitch - 0.13 * recoil, roll: face.head.roll + 0.065 * recoil } };
     }
     applyBody(body, face);
     order.push("applyBody");
