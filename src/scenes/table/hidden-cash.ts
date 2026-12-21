@@ -64,7 +64,7 @@ const valid = (a?: number): a is number => typeof a === "number" && a > 1 && a <
 // an intersection, not a bound on either eye. For unknown projections only
 // accept a whole stack safely behind the head. The unturned desktop camera
 // can use the room's default downward look rather than the supplied identity.
-function outside(head: Pose | undefined, p: Vec3, fx?: number, fy?: number): boolean {
+function outside(head: Pose | undefined, p: Vec3, radius: number, fx?: number, fy?: number): boolean {
   if (!head || !Array.isArray(head.p) || head.p.length !== 3 || !head.p.every(Number.isFinite) ||
       !Array.isArray(head.q) || head.q.length !== 4 || !(Math.abs(hyp4(...head.q) - 1) < .01)) return false;
   const q = qUnit(head.q);
@@ -113,7 +113,7 @@ function currentStereo(w: World, input: Inputs, view: StereoView | null): view i
     view.head.q.every((v,i) => v === input.head.q[i] && Math.abs(v-w.hands.head.q[i]) <= 1e-7);
 }
 
-function clearsEye(eye: EyePlanes, p: Vec3): boolean {
+function clearsEye(eye: EyePlanes, p: Vec3, radius: number): boolean {
   if (!Array.isArray(eye) || eye.length !== 4) return false;
   let outside = false;
   for (const plane of eye) {
@@ -128,23 +128,28 @@ function clearsEye(eye: EyePlanes, p: Vec3): boolean {
   return outside;
 }
 
-export function restoreUnseen(w: World, input: Inputs, t: Thing, home: { at: Flat; q: Quat }): boolean {
-  if (input.xrHandoverAt !== undefined || input.tick !== w.tick) return false;
+/** A whole sphere must clear both pictures. Null means there is no reliable exclusion. */
+export function unseenSphere(w: World, input: Inputs, radius: number): ((p: Vec3) => boolean) | null {
+  if (input.xrHandoverAt !== undefined || input.tick !== w.tick) return null;
   const view = input.stereoView;
-  if (view === undefined && input.headsetField) return false;
-  if (view !== undefined && !currentStereo(w, input, view)) return false;
+  if (view === undefined && input.headsetField) return null;
+  if (view !== undefined && !currentStereo(w, input, view)) return null;
   // Undefined is legacy input, not an invalidated live frame. In live
   // desktop play a previous submission is required, even after a resize
   // or a frame which ran several table ticks without submitting a picture.
-  if (input.desktopView !== undefined && !currentDesktop(w, input)) return false;
+  if (input.desktopView !== undefined && !currentDesktop(w, input)) return null;
   const previous = input.desktopView?.previous;
   const {desktopFovXDegrees: x, desktopFovYDegrees: y} = input;
-  const unseen = (p: Vec3) => view === undefined
-    ? outside(input.head, p, x, y) && outside(w.hands.head, p, x, y) &&
-      (!previous || outside(previous.head, p, previous.fovXDegrees, previous.fovYDegrees))
-    : clearsEye(view.left, p) && clearsEye(view.right, p) &&
-      clearsEye(view.previous.left, p) && clearsEye(view.previous.right, p);
-  if (!unseen(t.p)) return false;
+  return (p: Vec3) => view === undefined
+    ? outside(input.head, p, radius, x, y) && outside(w.hands.head, p, radius, x, y) &&
+      (!previous || outside(previous.head, p, radius, previous.fovXDegrees, previous.fovYDegrees))
+    : clearsEye(view.left, p, radius) && clearsEye(view.right, p, radius) &&
+      clearsEye(view.previous.left, p, radius) && clearsEye(view.previous.right, p, radius);
+}
+
+export function restoreUnseen(w: World, input: Inputs, t: Thing, home: { at: Flat; q: Quat }): boolean {
+  const unseen = unseenSphere(w, input, radius);
+  if (!unseen || !unseen(t.p)) return false;
   // Preview the ordinary layout (including rail and supports) on a private
   // piece, never on the real one until there is room and both views miss it.
   const target = { ...t, data: { ...t.data, tip: false } };

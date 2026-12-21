@@ -10,7 +10,7 @@ import { fanPass } from "./fan-pass";
 import { layAt, isLow } from "./things";
 import { indexClearOfWrap } from "../../hands/system";
 import { checkSide, reserveSide, sideFree, sideThrow } from "./side-reach";
-import { beyondSeats, cashClaimed, restoreUnseen } from "./hidden-cash";
+import { beyondSeats, cashClaimed, restoreUnseen, unseenSphere } from "./hidden-cash";
 import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
@@ -1525,10 +1525,17 @@ function farGuide(t: Thing, things: ThingsSlice, view?: GuideView): "ordinary" |
   const { world, inputs } = view;
   const [x, z] = home.at;
   const y = TABLE.feltY + halfOf(t);
-  const fov = inputs.headsetField ? undefined : inputs.desktopFovYDegrees;
-  for (const head of [inputs.head, world.hands.head]) {
-    const seen = sight(head, fov);
-    if (!seen?.outside(...t.p, radius) || !seen.outside(x, y, z, radius)) return "wait";
+  if (inputs.xrViewerGap || inputs.xrHandoverAt !== undefined) return "wait";
+  if (inputs.stereoView !== undefined || inputs.desktopView !== undefined) {
+    // The hands head repeats this tick, not the last submitted picture.
+    const unseen = unseenSphere(world, inputs, radius);
+    if (!unseen || !unseen(t.p) || !unseen([x, y, z])) return "wait";
+  } else {
+    const fov = inputs.headsetField ? undefined : inputs.desktopFovYDegrees;
+    for (const head of [inputs.head, world.hands.head]) {
+      const seen = sight(head, fov);
+      if (!seen?.outside(...t.p, radius) || !seen.outside(x, y, z, radius)) return "wait";
+    }
   }
   for (const side of ["left", "right"] as const) {
     const hand = world.hands[side];
@@ -1540,6 +1547,12 @@ function farGuide(t: Thing, things: ThingsSlice, view?: GuideView): "ordinary" |
     if (g.id === t.id || (g.p[1] + halfOf(g) >= TABLE.feltY && g.p[1] - halfOf(g) <= y + halfOf(t) &&
         gapBetween(outline, footprintOf(g)) < REST_CLEAR_M)) return "wait";
   }
+  // An overhanging stack can clear the nominal slab yet raise layAt's
+  // landing. Preview with the guide in its own slot; never move it to an
+  // unchecked height or a rail-adjusted position.
+  const target = { ...t, data: { ...t.data } };
+  layAt({ ...things, list: things.list.map(g => g === t ? target : g) }, target, x, z, home.q);
+  if (target.where !== "table" || target.p[0] !== x || target.p[1] !== y || target.p[2] !== z) return "wait";
   // No man's came_back cue: nobody touched it. Reuse the original thing.
   layAt(things, t, x, z, home.q);
   return "home";
