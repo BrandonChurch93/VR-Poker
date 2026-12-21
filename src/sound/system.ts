@@ -32,6 +32,7 @@ import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { hasGiver, isRefundAction, moveOf, placeOnMove } from "../scenes/table/handsteps";
 import { drawnOnMove, stepsOnMove } from "../scenes/table/onmove";
 import { handOf, pathAt, pathEnd } from "../scenes/table/cards";
+import { placeOf as tablePlace, TABLE } from "../scenes/table/layout";
 import { KEYS_ACTION, KEYS_TAKE, keysStepsOf } from "../scenes/sal/built/keys";
 import { beatOfFileMark, performanceAt, TELL_ACTION, TELL_PERFORMANCE, VARIANT_PERFORMANCES } from "../scenes/sal/built/played";
 import puffSteps from "../scenes/sal/built/puff.json";
@@ -574,6 +575,19 @@ const stepGame = (world: World, ctx: Ctx, inputs: Inputs) => {
       continue;
     }
     const s = placePayment(world, inputs, e, soundOfHappening(e));
+    // One flutter for the whole opponent hand. The table assigns individual discard paths
+    // next tick; use their common pile on the felt, not a predicted first card or its height.
+    if (s && e.kind === "move" && e.move === "fold" && e.seat !== "You" && e.tick === world.tick &&
+        world.game.view?.handNumber === e.hand && world.game.view?.seats[e.seat]?.folded && world.things?.list) {
+      const cards = handOf(world.things, e.seat);
+      if (cards.length === 5 && cards.every((c, i) => c.data.slot === i && c.owner === e.seat &&
+          c.heldBy === null && !c.data.path && ((c.data.spot === "fan" && c.where === "man") ||
+          (c.data.spot === "row" && c.where === "table")))) {
+        const [x, z] = tablePlace("discards").at;
+        sounding(world, ctx, { ...s, at: [x, TABLE.feltY, z] });
+        continue;
+      }
+    }
     if (s && e.kind === "move" && e.move === "fold" && e.seat === "You" && e.tick === world.tick &&
         waitForFold(world, inputs, s)) continue;
     // The player's knock that the game takes as his move already sounded where his knuckles landed (HAND_KNOCK,
