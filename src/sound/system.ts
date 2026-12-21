@@ -43,6 +43,7 @@ import { SOUND } from "./book";
 import { takeDealt } from "./deal";
 import { HAND_KNOCK, handKnockHeard, KEYS_HAND, keysDownHeard, stepActivities, stepCigarOut, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
 import { stepBrush } from "./brush";
+import { placeDrawSlide } from "./draw-slide";
 import { stepGestures } from "./gesture";
 import { stepPeanutsOnMen } from "./peanutman";
 import { stepWatch } from "./watch";
@@ -522,7 +523,7 @@ const stepGame = (world: World, ctx: Ctx, inputs: Inputs) => {
     if (s && s.id === HAND_KNOCK.id && s.source === "seat:You" && handKnockHeard(world, ctx.clock.tickHz)) continue;
     // The keys the player's own hand laid past the line already sounded where and when they came down (KEYS_HAND).
     if (s && e.kind === "keys_staked" && s.id === KEYS_HAND.down && keysDownHeard(world, ctx.clock.tickHz, "stake")) continue;
-    if (s) sounding(world, ctx, s);
+    if (s) sounding(world, ctx, placeDrawSlide(world, inputs, e, s));
   }
   stepShuffle(world, ctx);
   stepRake(world, ctx);
