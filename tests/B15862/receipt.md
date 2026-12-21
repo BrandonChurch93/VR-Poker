@@ -16,6 +16,13 @@ December 21, 2026, Mountain Standard Time (UTC−07:00). One fresh filtered spar
 | [Inventory](inventory.log) | 10 / 20 | 128 files, 143,879,924 bytes |
 | [Static read](static.log) | Within inventory budget | 65 text files examined, 63 binaries identical to BM |
 | [Seal](seal.log) | 15 / 30 | Full and delta payloads matched after extraction |
+| [Room shaders](shader.log) | 240 / 480 | Two tiers passed in one invocation, Vitest duration 218.81 s |
+
+From first acquisition through final rehash the [full timeline](timing.tsv) spans 314.123381716 seconds against the 390 / 780 second estimate and cutoff. It includes both UTC and Mountain time and free bytes before and after each step. The minimum recorded boundary was 10,367,377,408 bytes. No restart, retry or second build.
+
+The mandatory command was npm test -- tests/room.shaders.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose. Rough compiled 142 shaders and linked 71 programs with wall RGB 117/84/60; film compiled 216 and linked 108 with RGB 116/83/59. Both reported zero shader, console shader and GL errors, six print slots and one fully drawn print. The stock test draws its own frozen site from the clean checkout; it is not a hosted-site check.
+
+The [post-shader rehash](post.json) verified the exact inventory, sorted site digest, entry index, build, stamp, pin and both private archives. Every input hash and clean status also matched. The receiving operator separately reported reconstructing the package from 97 matching BM paths and the 31-path private delta at 00:22:21 MST.
 
 ## What was verified
 
