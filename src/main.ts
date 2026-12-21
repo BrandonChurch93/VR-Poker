@@ -32,6 +32,7 @@ import { useWordlessStarts } from "./faces/laugh-sound";
 import { useWordTimes } from "./talk/captions";
 import { LINE } from "./talk/data";
 import { mouseKeys, mouseTakesKey } from "./hands/sources/mouse";
+import { heldMouseKeys, mouseCode } from "./hands/desktop-letters";
 import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
 import { waitForSeat } from "./ui/page/seat-ready";
 import { watchSeatVisibility } from "./ui/page/seat-visibility";
@@ -199,9 +200,7 @@ const makeStage = (): Api => {
         return !!a && a !== document.body && a !== canvas &&
           ((a as HTMLElement).isContentEditable || /^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(a.tagName));
       };
-      const held = new Set<string>();
-      const leanCodes = mouseKeys.keys.find(k => k.do === "lean")!.codes;
-      let shiftedLean: string | null = null;
+      const held = heldMouseKeys(mouseKeys.keys.find(k => k.do === "lean")!.codes);
       window.addEventListener("keydown", (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey || !api.seated() || !world) return;
         if (e.code === "Backquote" && !e.repeat && !focused()) {
@@ -210,13 +209,11 @@ const makeStage = (): Api => {
           noteBox.hidden = !noteOpen;
           return;
         }
-        if (livePage && !api.headset.state().on && mouseTakesKey(world, e.code, focused())) {
+        const code = mouseCode(e);
+        if (livePage && !api.headset.state().on && mouseTakesKey(world, code, focused())) {
           // A key of the mouse hands: the page's own doing of it (Tab moving the focus, Space scrolling) is stopped.
           e.preventDefault();
-          if (!e.repeat && api.mouse({ type: "key", code: e.code, down: true, shift: e.shiftKey })) {
-            held.add(e.code);
-            if (e.shiftKey && leanCodes.includes(e.code)) shiftedLean = e.code;
-          }
+          if (!e.repeat && api.mouse({ type: "key", code, down: true, shift: e.shiftKey })) held.down(e, code);
           return;
         }
         // Draw digits change the selection before api.press can reject input during context loss.
@@ -227,9 +224,8 @@ const makeStage = (): Api => {
       window.addEventListener("keyup", (e) => {
         // Releasing either half of Shift+E ends the lean. Shift itself is
         // never claimed, and ordinary E does not change if Shift comes later.
-        const code = shiftedLean && e.key === "Shift" && !e.shiftKey ? shiftedLean : e.code;
-        if (code === shiftedLean) shiftedLean = null;
-        if (held.delete(code)) api.mouse({ type: "key", code, down: false });
+        const code = held.up(e);
+        if (code) api.mouse({ type: "key", code, down: false });
       });
       // The page loses the keyboard with a key down (another window, another tab): no keyup comes, so every held key
       // of the mouse hands is let go here (a held lean sits back, a held tip rights itself).
@@ -243,9 +239,7 @@ const makeStage = (): Api => {
         if (pointer !== null) cancelInput();
       };
       const letGoAll = () => {
-        for (const code of held) api.mouse({ type: "key", code, down: false });
-        held.clear();
-        shiftedLean = null;
+        for (const code of held.releaseAll()) api.mouse({ type: "key", code, down: false });
         // A release can still be finishing and W or H can be queued after pointerup.
         // Discard those requests on focus loss, never on normal loss of capture after up.
         cancelInput();
