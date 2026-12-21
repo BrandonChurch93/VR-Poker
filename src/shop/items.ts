@@ -685,7 +685,7 @@ export const applyItemUseAction = (
         // Nothing asks for it again while it runs: a second switch-on of clippers that run writes no second row.
         if (!recovery.room.clippersRunning) {
           recovery.room.clippersRunning = true;
-          sounds.push({ id: "clip.buzz", tick, source: "clippers", key: CLIPPERS_BUZZ_KEY, loop: true });
+          sounds.push({ id: "clip.buzz", tick, source: clipSwitchSource(action, heldItem), key: CLIPPERS_BUZZ_KEY, loop: true });
         }
         return { events: [], sounds, notes };
       }
