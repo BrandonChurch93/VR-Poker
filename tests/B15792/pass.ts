@@ -163,5 +163,54 @@ export async function run(m:Manifest,blob:(p:string)=>ArrayBuffer,free:()=>numbe
       }
     }
     stop();sound.standUp();streetDoor(null);
+    // After the last original case for this codec, exercise both paths into
+    // begin with synthetic duration skew. No claim that either file has padding.
+    if(control){
+      const boundaries:unknown[]=[];
+      Object.assign(results.at(-1)!,{boundaries});
+      for(const skew of [1200,-1200]) for(const waited of [false,true]){
+        const frames=576000+skew, cutoff=Math.ceil(Math.min(576000,frames)/800);
+        for(const ticks of [cutoff-1,cutoff,cutoff+1]){
+          const space=free(), clock=new FakeAudio(), server=fakeSite(files);
+          const selected=m.sets[codec==="opus"?"first":"second"]!;
+          const stem=items[siren]!.pieces[0]!.file;
+          const deliver=waited?server.hold("audio/"+codec+"/"+stem+"."+selected.ext):null;
+          const model=createSound({makeAudio:()=>clock,fetchBytes:server.fetchBytes,async decode(bytes){
+            const p=meta.get(hash(bytes));
+            if(!p || p.codec!==codec) throw Error("unsupported");
+            return new FakeBuffer(p.channels,p.file===stem?frames:Math.round(48000*p.seconds),48000,p.codec);
+          }});
+          const answer=await model.prepare();
+          const {loader:l,player:p}=model.parts();
+          if(!l||!p||!model.sitDown()) throw Error("duration fixture");
+          await settle();
+          const w=emptyWorld(config,seed,"live");
+          const c=ctxOf(seed);
+          initRoom(w,c);
+          streetDoor({sirenDue:()=>false,sirensOf:()=>[{hand,startTick:1000}]});
+          w.tick=1000;
+          stepStreet(w,w.tick,c);
+          if(deliver){
+            w.tick=1017;
+            p.sync(w);
+            check(!l.buffer(siren,0) && p.stats().waitingForFile===1,"file not held");
+            deliver();
+          }
+          await l.idle();
+          const b=l.buffer(siren,0);
+          check(answer.set===route.set && b?.length===frames,"modeled duration");
+          w.tick=1001+ticks;
+          p.sync(w);p.sync(w);
+          const starts=clock.starts.filter(s=>s.buffer===b).map(s=>s.started?.offset);
+          const rejected=p.stats().lateRows;
+          const inFile=ticks<cutoff;
+          check(same(starts,inFile?[ticks/60]:[]) && (inFile || rejected.some(r=>
+            r.id===siren && r.why==="past the file's end" && r.intoSeconds===ticks/60)),
+            "duration boundary "+[frames,waited,ticks].join("/"));
+          boundaries.push({codec,space,frames,waited,ticks,cutoff,starts,rejected});
+          streetDoor(null);model.standUp();
+        }
+      }
+    }
   }
 }
