@@ -1,0 +1,25 @@
+2026-12-21T09:26:58-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8602537984 17525264384  33% /
+a486b65f552e69bb93aa6890684c866f63e383f2
+150c9ecb9be3b24f7d23bf4b87a3f1781204f353
+?? tests/B16731/
+887296ab325731504538a96925467b8b687707c02d7cf6a6e4b16bb70140de3e  tests/B16731/observe.mts
+node_modules/.bin/tsx tests/B16731/observe.mts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+/home/user/workspace/joint/src/scenes/sal/built/index.ts:78
+    const site = options.site ?? import.meta.env.BASE_URL;
+                                                 ^
+
+
+TypeError: Cannot read properties of undefined (reading 'BASE_URL')
+    at <anonymous> (/home/user/workspace/joint/src/scenes/sal/built/index.ts:78:50)
+    at <anonymous> (/home/user/workspace/joint/tests/B16731/observe.mts:68:107)
+
+Node.js v20.20.2
+diagnostic=1
+2026-12-21T09:27:00-07:00
+node_modules/.bin/tsc --noEmit --strict --skipLibCheck --module ESNext --moduleResolution Bundler --target ES2022 --resolveJsonModule --types node,vite/client tests/B16731/observe.mts
+error TS5112: tsconfig.json is present but will not be loaded if files are specified on commandline. Use '--ignoreConfig' to skip this error.
+scopedTsc=1
+2026-12-21T09:27:00-07:00
