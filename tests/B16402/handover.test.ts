@@ -256,17 +256,19 @@ for (const item of ["hairspray", "extinguisher"] as const)
             expect(playing).toBe(false);
             if (tank && s === first) {
               phase = "pin";
-              expected.push([w.tick + 1, "ext.pin", "play"]);
+              // addSound stamps the current input tick, before engine.step
+              // increments the world clock (world.ts:1486, engine.ts:80-84).
+              expected.push([w.tick, "ext.pin", "play"]);
               press(s, true); step(12); press(s, false); step(12);
               expect(playing).toBe(false);
             }
             phase = "activate " + s;
-            const start = w.tick + 1;
+            const start = w.tick;
             expected.push([start, tank ? "ext.start" : "spray.burst", "play"],
               [start + (tank ? 0 : delay), loop, "play"]);
             press(s, true); step(42);
             expect(playing).toBe(true);
-            const stop = w.tick + 1;
+            const stop = w.tick;
             expected.push([stop, loop, "stop"]);
             if (tank) expected.push([stop, "ext.end", "play"]);
             if (s === first && desktop) {

@@ -1,0 +1,574 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8150257664 17977544704  32% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit=0
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8150265856 17977536512  32% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16402/handover.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b16402[39m
+
+[90mstdout[2m | tests/B16402/handover.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/B16402/handover.test.ts[2m > [22m[2mhairspray from left, controller + unilateral loss
+[22m[39mB16402 {"seed":16402,"item":"hairspray","first":"left","desktop":false,"phase":"reopen","tick":1688,"uid":"bought.1","checks":1097,"charges":[[32,20]],"transfers":[[975,"left","take left"],[1134,null,"put left"],[1302,"right","take right"],[1410,null,"loss"]],"openings":[[1134,"left",0,0.3]],"held":{"left":159,"right":108},"full":{"left":153,"right":102},"live":60,"latch":0,"closed":45,"sounds":[[1041,"spray.burst","play","thing:bought.1",0],[1053,"spray.stream","play","thing:bought.1",0],[1083,"spray.stream","stop","thing:bought.1",3],[1367,"spray.burst","play","thing:bought.1",0],[1379,"spray.stream","play","thing:bought.1",0],[1409,"spray.stream","stop","thing:bought.1",3]],"expected":[[1042,"spray.burst","play"],[1054,"spray.stream","play"],[1084,"spray.stream","stop"],[1368,"spray.burst","play"],[1380,"spray.stream","play"],[1410,"spray.stream","stop"]],"mm":{"skin":-0.01286888644703478,"thumb":2.0919004447161,"fingers":[-0.2191484082855258,-0.023926455502254473,-0.01286888644703478,-0.19666096942155648,-0.025659664532707432],"hands":127.65399877515569,"head":227.18870927153097,"felt":-43.383140630434134,"arm":540.0000632515241,"jointError":0.00006583723185572884,"leverDown":0,"leverUp":null,"opposition":null},"bad":{},"last":[0.22,0.8275,0.13],"hands":[null,null]}
+
+[90mstdout[2m | tests/B16402/handover.test.ts[2m > [22m[2mhairspray from left, mouse latch
+[22m[39mB16402 {"seed":16402,"item":"hairspray","first":"left","desktop":true,"phase":"put right","tick":2179,"uid":"bought.1","checks":1588,"charges":[[32,20]],"transfers":[[1072,"left","take left"],[1392,null,"put left"],[1650,"right","take right"],[1933,null,"put right"]],"openings":[[1397,"left",0,0.3117642333333333],[1938,"right",0,0.10000000000000002]],"held":{"left":320,"right":283},"full":{"left":314,"right":277},"live":60,"latch":52,"closed":0,"sounds":[[1187,"spray.burst","play","thing:bought.1",0],[1199,"spray.stream","play","thing:bought.1",0],[1229,"spray.stream","stop","thing:bought.1",3],[1765,"spray.burst","play","thing:bought.1",0],[1777,"spray.stream","play","thing:bought.1",0],[1807,"spray.stream","stop","thing:bought.1",3]],"expected":[[1188,"spray.burst","play"],[1200,"spray.stream","play"],[1230,"spray.stream","stop"],[1766,"spray.burst","play"],[1778,"spray.stream","play"],[1808,"spray.stream","stop"]],"mm":{"skin":-0.0128700571274485,"thumb":2.0919004447161,"fingers":[-0.2191484082855258,-0.023926455502254473,-0.0128700571274485,-0.19666265871867183,-0.025663216556332316],"hands":35.76298146010263,"head":123.04425041371672,"felt":-45.62255402500692,"arm":559.9990578209931,"jointError":0.00007673842904245348,"leverDown":0,"leverUp":null,"opposition":null},"bad":{},"last":[0.1330504,0.8275,0.339887],"hands":[null,null]}
+
+[90mstdout[2m | tests/B16402/handover.test.ts[2m > [22m[2mhairspray from right, controller + unilateral loss
+[22m[39mB16402 {"seed":16402,"item":"hairspray","first":"right","desktop":false,"phase":"reopen","tick":1683,"uid":"bought.1","checks":1092,"charges":[[32,20]],"transfers":[[966,"right","take right"],[1125,null,"put right"],[1290,"left","take left"],[1398,null,"loss"]],"openings":[[1125,"right",0,0.3]],"held":{"left":108,"right":159},"full":{"left":102,"right":153},"live":60,"latch":0,"closed":45,"sounds":[[1032,"spray.burst","play","thing:bought.1",0],[1044,"spray.stream","play","thing:bought.1",0],[1074,"spray.stream","stop","thing:bought.1",3],[1355,"spray.burst","play","thing:bought.1",0],[1367,"spray.stream","play","thing:bought.1",0],[1397,"spray.stream","stop","thing:bought.1",3]],"expected":[[1033,"spray.burst","play"],[1045,"spray.stream","play"],[1075,"spray.stream","stop"],[1356,"spray.burst","play"],[1368,"spray.stream","play"],[1398,"spray.stream","stop"]],"mm":{"skin":-0.01286888644703478,"thumb":2.0919004447161,"fingers":[-0.21915004435082985,-0.023927909450376095,-0.01286888644703478,-0.19666096942155648,-0.02565803495167135],"hands":124.90991379902334,"head":228.76077545616565,"felt":-43.383140630434134,"arm":540.0000404915726,"jointError":0.00006583723185572884,"leverDown":0,"leverUp":null,"opposition":null},"bad":{},"last":[0.22,0.8275,0.13],"hands":[null,null]}
+
+[90mstdout[2m | tests/B16402/handover.test.ts[2m > [22m[2mhairspray from right, mouse latch
+[22m[39mB16402 {"seed":16402,"item":"hairspray","first":"right","desktop":true,"phase":"put left","tick":2167,"uid":"bought.1","checks":1576,"charges":[[32,20]],"transfers":[[1059,"right","take right"],[1406,null,"put right"],[1655,"left","take left"],[1911,null,"put left"]],"openings":[[1411,"right",0,0.10000000000000002],[1916,"left",0,0.3117642333333333]],"held":{"left":256,"right":347},"full":{"left":250,"right":341},"live":60,"latch":52,"closed":0,"sounds":[[1174,"spray.burst","play","thing:bought.1",0],[1186,"spray.stream","play","thing:bought.1",0],[1216,"spray.stream","stop","thing:bought.1",3],[1770,"spray.burst","play","thing:bought.1",0],[1782,"spray.stream","play","thing:bought.1",0],[1812,"spray.stream","stop","thing:bought.1",3]],"expected":[[1175,"spray.burst","play"],[1187,"spray.stream","play"],[1217,"spray.stream","stop"],[1771,"spray.burst","play"],[1783,"spray.stream","play"],[1813,"spray.stream","stop"]],"mm":{"skin":-0.012867788640609154,"thumb":2.0919004447161,"fingers":[-0.21913433355572748,-0.023915509950581115,-0.012867788640609154,-0.1966613595079606,-0.025662455666149858],"hands":38.35255219146487,"head":213.07048043701772,"felt":-45.62255402500692,"arm":559.9990510765265,"jointError":0.0000794245842455597,"leverDown":0,"leverUp":null,"opposition":null},"bad":{},"last":[0.13305050146864378,0.8275,0.33988703722935193],"hands":[null,null]}
+
+[90mstdout[2m | tests/B16402/handover.test.ts[2m > [22m[2mextinguisher from left, controller + unilateral loss
+[22m[39mB16402 {"seed":16402,"item":"extinguisher","first":"left","desktop":false,"phase":"reopen","tick":1844,"uid":"bought.1","checks":1253,"charges":[[32,40]],"transfers":[[1019,"left","take left"],[1220,null,"put left"],[1427,"right","take right"],[1542,null,"loss"]],"openings":[[1220,"left",0,0.4133820666666667]],"held":{"left":201,"right":115},"full":{"left":195,"right":109},"live":84,"latch":0,"closed":45,"sounds":[[1093,"ext.pin","play","thing:bought.1",0],[1117,"ext.start","play","thing:bought.1",0],[1117,"ext.blast","play","thing:bought.1",0],[1159,"ext.blast","stop","thing:bought.1",3],[1159,"ext.end","play","thing:bought.1",0],[1499,"ext.start","play","thing:bought.1",0],[1499,"ext.blast","play","thing:bought.1",0],[1541,"ext.blast","stop","thing:bought.1",3],[1541,"ext.end","play","thing:bought.1",0]],"expected":[[1094,"ext.pin","play"],[1118,"ext.start","play"],[1118,"ext.blast","play"],[1160,"ext.blast","stop"],[1160,"ext.end","play"],[1500,"ext.start","play"],[1500,"ext.blast","play"],[1542,"ext.blast","stop"],[1542,"ext.end","play"]],"mm":{"skin":-0.026260424559977624,"thumb":1.7176859138676102,"fingers":[-0.13781413413047755,-0.11808170397544816,-0.02625883526933409,-5.698790102581787,-25.32091426234138],"hands":143.61078111302058,"head":278.79852992091,"felt":-43.383140630434134,"arm":624.0388126680022,"jointError":0.0000726928482248163,"leverDown":0.18565415548603242,"leverUp":10.568614524849052,"opposition":-0.76387040545338},"bad":{},"last":[0.22,0.9299999999999999,0.13],"hands":[null,null]}
+
+[90mstdout[2m | tests/B16402/handover.test.ts[2m > [22m[2mextinguisher from left, mouse latch
+[22m[39mB16402 {"seed":16402,"item":"extinguisher","first":"left","desktop":true,"phase":"put right","tick":2256,"uid":"bought.1","checks":1665,"charges":[[32,40]],"transfers":[[1089,"left","take left"],[1433,null,"put left"],[1734,"right","take right"],[1990,null,"put right"]],"openings":[[1438,"left",0,0.3117642333333333],[1995,"right",0,0.3117642333333333]],"held":{"left":344,"right":256},"full":{"left":338,"right":250},"live":84,"latch":52,"closed":0,"sounds":[[1204,"ext.pin","play","thing:bought.1",0],[1228,"ext.start","play","thing:bought.1",0],[1228,"ext.blast","play","thing:bought.1",0],[1270,"ext.blast","stop","thing:bought.1",3],[1270,"ext.end","play","thing:bought.1",0],[1849,"ext.start","play","thing:bought.1",0],[1849,"ext.blast","play","thing:bought.1",0],[1891,"ext.blast","stop","thing:bought.1",3],[1891,"ext.end","play","thing:bought.1",0]],"expected":[[1205,"ext.pin","play"],[1229,"ext.start","play"],[1229,"ext.blast","play"],[1271,"ext.blast","stop"],[1271,"ext.end","play"],[1850,"ext.start","play"],[1850,"ext.blast","play"],[1892,"ext.blast","stop"],[1892,"ext.end","play"]],"mm":{"skin":-0.026260424559977624,"thumb":1.7176859138676102,"fingers":[-0.13781413413047755,-0.11808170397544816,-0.02625883526933409,-5.698790102581787,-25.32091426234138],"hands":39.4965526236789,"head":169.3746410751267,"felt":-45.62255402500692,"arm":561.249834043815,"jointError":0.0000796557559400804,"leverDown":0.18565415548603242,"leverUp":10.568614524849052,"opposition":-0.76387040545338},"bad":{},"last":[0.17161499581005976,0.9299999999999999,0.2409268032167238],"hands":[null,null]}
+
+[90mstdout[2m | tests/B16402/handover.test.ts[2m > [22m[2mextinguisher from right, controller + unilateral loss
+[22m[39mB16402 {"seed":16402,"item":"extinguisher","first":"right","desktop":false,"phase":"reopen","tick":1839,"uid":"bought.1","checks":1248,"charges":[[32,40]],"transfers":[[1014,"right","take right"],[1215,null,"put right"],[1419,"left","take left"],[1534,null,"loss"]],"openings":[[1215,"right",0,0.43705166666666667]],"held":{"left":115,"right":201},"full":{"left":109,"right":195},"live":84,"latch":0,"closed":45,"sounds":[[1088,"ext.pin","play","thing:bought.1",0],[1112,"ext.start","play","thing:bought.1",0],[1112,"ext.blast","play","thing:bought.1",0],[1154,"ext.blast","stop","thing:bought.1",3],[1154,"ext.end","play","thing:bought.1",0],[1491,"ext.start","play","thing:bought.1",0],[1491,"ext.blast","play","thing:bought.1",0],[1533,"ext.blast","stop","thing:bought.1",3],[1533,"ext.end","play","thing:bought.1",0]],"expected":[[1089,"ext.pin","play"],[1113,"ext.start","play"],[1113,"ext.blast","play"],[1155,"ext.blast","stop"],[1155,"ext.end","play"],[1492,"ext.start","play"],[1492,"ext.blast","play"],[1534,"ext.blast","stop"],[1534,"ext.end","play"]],"mm":{"skin":-0.026260424559977624,"thumb":1.7176859138676102,"fingers":[-0.13781315189173582,-0.11806857873424871,-0.02625883526933409,-5.698790102581787,-25.32088552157158],"hands":142.13462323564573,"head":209.42462565829896,"felt":-43.383140630434134,"arm":624.0388126680022,"jointError":0.0000726928482248163,"leverDown":0.18565415548603242,"leverUp":10.568597066705541,"opposition":-0.76387040545338},"bad":{},"last":[0.22,0.9299999999999999,0.13],"hands":[null,null]}
+
+[90mstdout[2m | tests/B16402/handover.test.ts[2m > [22m[2mextinguisher from right, mouse latch
+[22m[39mB16402 {"seed":16402,"item":"extinguisher","first":"right","desktop":true,"phase":"put left","tick":2244,"uid":"bought.1","checks":1653,"charges":[[32,40]],"transfers":[[1087,"right","take right"],[1431,null,"put right"],[1717,"left","take left"],[1973,null,"put left"]],"openings":[[1436,"right",0,0.3117642333333333],[1978,"left",0,0.3117642333333333]],"held":{"left":256,"right":344},"full":{"left":250,"right":338},"live":84,"latch":52,"closed":0,"sounds":[[1202,"ext.pin","play","thing:bought.1",0],[1226,"ext.start","play","thing:bought.1",0],[1226,"ext.blast","play","thing:bought.1",0],[1268,"ext.blast","stop","thing:bought.1",3],[1268,"ext.end","play","thing:bought.1",0],[1832,"ext.start","play","thing:bought.1",0],[1832,"ext.blast","play","thing:bought.1",0],[1874,"ext.blast","stop","thing:bought.1",3],[1874,"ext.end","play","thing:bought.1",0]],"expected":[[1203,"ext.pin","play"],[1227,"ext.start","play"],[1227,"ext.blast","play"],[1269,"ext.blast","stop"],[1269,"ext.end","play"],[1833,"ext.start","play"],[1833,"ext.blast","play"],[1875,"ext.blast","stop"],[1875,"ext.end","play"]],"mm":{"skin":-0.026260424559977624,"thumb":1.7176859138676102,"fingers":[-0.13781315189173582,-0.11806857873424871,-0.02625883526933409,-5.698790102581787,-25.32088552157158],"hands":39.03996126061028,"head":190.1800568539072,"felt":-45.62255402500692,"arm":561.2269490577407,"jointError":0.00007917529018411593,"leverDown":0.18565415548603242,"leverUp":10.568597066705541,"opposition":-0.76387040545338},"bad":{},"last":[0.17161501662228143,0.9299999999999999,0.2409268421346967],"hands":[null,null]}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16402/handover.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m8 failed[39m[2m)[22m[33m 55502[2mms[22m[39m
+[31m   [31m×[31m hairspray from left, controller + unilateral loss[39m[33m 6691[2mms[22m[39m
+[31m   [31m×[31m hairspray from left, mouse latch[39m[33m 8326[2mms[22m[39m
+[31m   [31m×[31m hairspray from right, controller + unilateral loss[39m[33m 4452[2mms[22m[39m
+[31m   [31m×[31m hairspray from right, mouse latch[39m[33m 8237[2mms[22m[39m
+[31m   [31m×[31m extinguisher from left, controller + unilateral loss[39m[33m 5335[2mms[22m[39m
+[31m   [31m×[31m extinguisher from left, mouse latch[39m[33m 8814[2mms[22m[39m
+[31m   [31m×[31m extinguisher from right, controller + unilateral loss[39m[33m 5026[2mms[22m[39m
+[31m   [31m×[31m extinguisher from right, mouse latch[39m[33m 8584[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 8 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16402/handover.test.ts[2m > [22mhairspray from left, controller + unilateral loss
+[31m[1mAssertionError[22m: expected [ …(6) ] to deeply equal [ …(6) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     1042,[39m
+[31m+     1041,[39m
+[2m      "spray.burst",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1054,[39m
+[31m+     1053,[39m
+[2m      "spray.stream",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1084,[39m
+[31m+     1083,[39m
+[2m      "spray.stream",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1368,[39m
+[31m+     1367,[39m
+[2m      "spray.burst",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1380,[39m
+[31m+     1379,[39m
+[2m      "spray.stream",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1410,[39m
+[31m+     1409,[39m
+[2m      "spray.stream",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16402/handover.test.ts:[2m311:50[22m[39m
+    [90m309|[39m           expect(transfers.map(r => r[2])).toEqual(["take " + first, "…
+    [90m310|[39m             desktop [33m?[39m [32m"put "[39m [33m+[39m second [33m:[39m [32m"loss"[39m])[33m;[39m
+    [90m311|[39m           [34mexpect[39m(sounds[33m.[39m[34mmap[39m(r [33m=>[39m r[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m3[39m)))[33m.[39m[34mtoEqual[39m(expected)[33m;[39m
+    [90m   |[39m                                                  [31m^[39m
+    [90m312|[39m           [34mexpect[39m(live)[33m.[39m[34mtoBe[39m([34m2[39m [33m*[39m ([34m42[39m [33m-[39m (tank [33m?[39m [34m0[39m [33m:[39m delay)))[33m;[39m
+    [90m313|[39m           [34mexpect[39m(playing)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16402/handover.test.ts[2m > [22mhairspray from left, mouse latch
+[31m[1mAssertionError[22m: expected [ …(6) ] to deeply equal [ …(6) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     1188,[39m
+[31m+     1187,[39m
+[2m      "spray.burst",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1200,[39m
+[31m+     1199,[39m
+[2m      "spray.stream",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1230,[39m
+[31m+     1229,[39m
+[2m      "spray.stream",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1766,[39m
+[31m+     1765,[39m
+[2m      "spray.burst",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1778,[39m
+[31m+     1777,[39m
+[2m      "spray.stream",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1808,[39m
+[31m+     1807,[39m
+[2m      "spray.stream",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16402/handover.test.ts:[2m311:50[22m[39m
+    [90m309|[39m           expect(transfers.map(r => r[2])).toEqual(["take " + first, "…
+    [90m310|[39m             desktop [33m?[39m [32m"put "[39m [33m+[39m second [33m:[39m [32m"loss"[39m])[33m;[39m
+    [90m311|[39m           [34mexpect[39m(sounds[33m.[39m[34mmap[39m(r [33m=>[39m r[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m3[39m)))[33m.[39m[34mtoEqual[39m(expected)[33m;[39m
+    [90m   |[39m                                                  [31m^[39m
+    [90m312|[39m           [34mexpect[39m(live)[33m.[39m[34mtoBe[39m([34m2[39m [33m*[39m ([34m42[39m [33m-[39m (tank [33m?[39m [34m0[39m [33m:[39m delay)))[33m;[39m
+    [90m313|[39m           [34mexpect[39m(playing)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16402/handover.test.ts[2m > [22mhairspray from right, controller + unilateral loss
+[31m[1mAssertionError[22m: expected [ …(6) ] to deeply equal [ …(6) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     1033,[39m
+[31m+     1032,[39m
+[2m      "spray.burst",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1045,[39m
+[31m+     1044,[39m
+[2m      "spray.stream",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1075,[39m
+[31m+     1074,[39m
+[2m      "spray.stream",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1356,[39m
+[31m+     1355,[39m
+[2m      "spray.burst",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1368,[39m
+[31m+     1367,[39m
+[2m      "spray.stream",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1398,[39m
+[31m+     1397,[39m
+[2m      "spray.stream",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16402/handover.test.ts:[2m311:50[22m[39m
+    [90m309|[39m           expect(transfers.map(r => r[2])).toEqual(["take " + first, "…
+    [90m310|[39m             desktop [33m?[39m [32m"put "[39m [33m+[39m second [33m:[39m [32m"loss"[39m])[33m;[39m
+    [90m311|[39m           [34mexpect[39m(sounds[33m.[39m[34mmap[39m(r [33m=>[39m r[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m3[39m)))[33m.[39m[34mtoEqual[39m(expected)[33m;[39m
+    [90m   |[39m                                                  [31m^[39m
+    [90m312|[39m           [34mexpect[39m(live)[33m.[39m[34mtoBe[39m([34m2[39m [33m*[39m ([34m42[39m [33m-[39m (tank [33m?[39m [34m0[39m [33m:[39m delay)))[33m;[39m
+    [90m313|[39m           [34mexpect[39m(playing)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16402/handover.test.ts[2m > [22mhairspray from right, mouse latch
+[31m[1mAssertionError[22m: expected [ …(6) ] to deeply equal [ …(6) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     1175,[39m
+[31m+     1174,[39m
+[2m      "spray.burst",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1187,[39m
+[31m+     1186,[39m
+[2m      "spray.stream",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1217,[39m
+[31m+     1216,[39m
+[2m      "spray.stream",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1771,[39m
+[31m+     1770,[39m
+[2m      "spray.burst",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1783,[39m
+[31m+     1782,[39m
+[2m      "spray.stream",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1813,[39m
+[31m+     1812,[39m
+[2m      "spray.stream",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16402/handover.test.ts:[2m311:50[22m[39m
+    [90m309|[39m           expect(transfers.map(r => r[2])).toEqual(["take " + first, "…
+    [90m310|[39m             desktop [33m?[39m [32m"put "[39m [33m+[39m second [33m:[39m [32m"loss"[39m])[33m;[39m
+    [90m311|[39m           [34mexpect[39m(sounds[33m.[39m[34mmap[39m(r [33m=>[39m r[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m3[39m)))[33m.[39m[34mtoEqual[39m(expected)[33m;[39m
+    [90m   |[39m                                                  [31m^[39m
+    [90m312|[39m           [34mexpect[39m(live)[33m.[39m[34mtoBe[39m([34m2[39m [33m*[39m ([34m42[39m [33m-[39m (tank [33m?[39m [34m0[39m [33m:[39m delay)))[33m;[39m
+    [90m313|[39m           [34mexpect[39m(playing)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16402/handover.test.ts[2m > [22mextinguisher from left, controller + unilateral loss
+[31m[1mAssertionError[22m: expected [ [ 1093, 'ext.pin', 'play' ], …(8) ] to deeply equal [ [ 1094, 'ext.pin', 'play' ], …(8) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     1094,[39m
+[31m+     1093,[39m
+[2m      "ext.pin",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1118,[39m
+[31m+     1117,[39m
+[2m      "ext.start",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1118,[39m
+[31m+     1117,[39m
+[2m      "ext.blast",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1160,[39m
+[31m+     1159,[39m
+[2m      "ext.blast",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1160,[39m
+[31m+     1159,[39m
+[2m      "ext.end",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1500,[39m
+[31m+     1499,[39m
+[2m      "ext.start",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1500,[39m
+[31m+     1499,[39m
+[2m      "ext.blast",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1542,[39m
+[31m+     1541,[39m
+[2m      "ext.blast",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1542,[39m
+[31m+     1541,[39m
+[2m      "ext.end",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16402/handover.test.ts:[2m311:50[22m[39m
+    [90m309|[39m           expect(transfers.map(r => r[2])).toEqual(["take " + first, "…
+    [90m310|[39m             desktop [33m?[39m [32m"put "[39m [33m+[39m second [33m:[39m [32m"loss"[39m])[33m;[39m
+    [90m311|[39m           [34mexpect[39m(sounds[33m.[39m[34mmap[39m(r [33m=>[39m r[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m3[39m)))[33m.[39m[34mtoEqual[39m(expected)[33m;[39m
+    [90m   |[39m                                                  [31m^[39m
+    [90m312|[39m           [34mexpect[39m(live)[33m.[39m[34mtoBe[39m([34m2[39m [33m*[39m ([34m42[39m [33m-[39m (tank [33m?[39m [34m0[39m [33m:[39m delay)))[33m;[39m
+    [90m313|[39m           [34mexpect[39m(playing)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16402/handover.test.ts[2m > [22mextinguisher from left, mouse latch
+[31m[1mAssertionError[22m: expected [ [ 1204, 'ext.pin', 'play' ], …(8) ] to deeply equal [ [ 1205, 'ext.pin', 'play' ], …(8) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     1205,[39m
+[31m+     1204,[39m
+[2m      "ext.pin",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1229,[39m
+[31m+     1228,[39m
+[2m      "ext.start",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1229,[39m
+[31m+     1228,[39m
+[2m      "ext.blast",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1271,[39m
+[31m+     1270,[39m
+[2m      "ext.blast",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1271,[39m
+[31m+     1270,[39m
+[2m      "ext.end",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1850,[39m
+[31m+     1849,[39m
+[2m      "ext.start",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1850,[39m
+[31m+     1849,[39m
+[2m      "ext.blast",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1892,[39m
+[31m+     1891,[39m
+[2m      "ext.blast",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1892,[39m
+[31m+     1891,[39m
+[2m      "ext.end",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16402/handover.test.ts:[2m311:50[22m[39m
+    [90m309|[39m           expect(transfers.map(r => r[2])).toEqual(["take " + first, "…
+    [90m310|[39m             desktop [33m?[39m [32m"put "[39m [33m+[39m second [33m:[39m [32m"loss"[39m])[33m;[39m
+    [90m311|[39m           [34mexpect[39m(sounds[33m.[39m[34mmap[39m(r [33m=>[39m r[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m3[39m)))[33m.[39m[34mtoEqual[39m(expected)[33m;[39m
+    [90m   |[39m                                                  [31m^[39m
+    [90m312|[39m           [34mexpect[39m(live)[33m.[39m[34mtoBe[39m([34m2[39m [33m*[39m ([34m42[39m [33m-[39m (tank [33m?[39m [34m0[39m [33m:[39m delay)))[33m;[39m
+    [90m313|[39m           [34mexpect[39m(playing)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16402/handover.test.ts[2m > [22mextinguisher from right, controller + unilateral loss
+[31m[1mAssertionError[22m: expected [ [ 1088, 'ext.pin', 'play' ], …(8) ] to deeply equal [ [ 1089, 'ext.pin', 'play' ], …(8) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     1089,[39m
+[31m+     1088,[39m
+[2m      "ext.pin",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1113,[39m
+[31m+     1112,[39m
+[2m      "ext.start",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1113,[39m
+[31m+     1112,[39m
+[2m      "ext.blast",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1155,[39m
+[31m+     1154,[39m
+[2m      "ext.blast",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1155,[39m
+[31m+     1154,[39m
+[2m      "ext.end",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1492,[39m
+[31m+     1491,[39m
+[2m      "ext.start",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1492,[39m
+[31m+     1491,[39m
+[2m      "ext.blast",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1534,[39m
+[31m+     1533,[39m
+[2m      "ext.blast",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1534,[39m
+[31m+     1533,[39m
+[2m      "ext.end",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16402/handover.test.ts:[2m311:50[22m[39m
+    [90m309|[39m           expect(transfers.map(r => r[2])).toEqual(["take " + first, "…
+    [90m310|[39m             desktop [33m?[39m [32m"put "[39m [33m+[39m second [33m:[39m [32m"loss"[39m])[33m;[39m
+    [90m311|[39m           [34mexpect[39m(sounds[33m.[39m[34mmap[39m(r [33m=>[39m r[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m3[39m)))[33m.[39m[34mtoEqual[39m(expected)[33m;[39m
+    [90m   |[39m                                                  [31m^[39m
+    [90m312|[39m           [34mexpect[39m(live)[33m.[39m[34mtoBe[39m([34m2[39m [33m*[39m ([34m42[39m [33m-[39m (tank [33m?[39m [34m0[39m [33m:[39m delay)))[33m;[39m
+    [90m313|[39m           [34mexpect[39m(playing)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16402/handover.test.ts[2m > [22mextinguisher from right, mouse latch
+[31m[1mAssertionError[22m: expected [ [ 1202, 'ext.pin', 'play' ], …(8) ] to deeply equal [ [ 1203, 'ext.pin', 'play' ], …(8) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     1203,[39m
+[31m+     1202,[39m
+[2m      "ext.pin",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1227,[39m
+[31m+     1226,[39m
+[2m      "ext.start",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1227,[39m
+[31m+     1226,[39m
+[2m      "ext.blast",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1269,[39m
+[31m+     1268,[39m
+[2m      "ext.blast",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1269,[39m
+[31m+     1268,[39m
+[2m      "ext.end",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1833,[39m
+[31m+     1832,[39m
+[2m      "ext.start",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1833,[39m
+[31m+     1832,[39m
+[2m      "ext.blast",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1875,[39m
+[31m+     1874,[39m
+[2m      "ext.blast",[22m
+[2m      "stop",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     1875,[39m
+[31m+     1874,[39m
+[2m      "ext.end",[22m
+[2m      "play",[22m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16402/handover.test.ts:[2m311:50[22m[39m
+    [90m309|[39m           expect(transfers.map(r => r[2])).toEqual(["take " + first, "…
+    [90m310|[39m             desktop [33m?[39m [32m"put "[39m [33m+[39m second [33m:[39m [32m"loss"[39m])[33m;[39m
+    [90m311|[39m           [34mexpect[39m(sounds[33m.[39m[34mmap[39m(r [33m=>[39m r[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m3[39m)))[33m.[39m[34mtoEqual[39m(expected)[33m;[39m
+    [90m   |[39m                                                  [31m^[39m
+    [90m312|[39m           [34mexpect[39m(live)[33m.[39m[34mtoBe[39m([34m2[39m [33m*[39m ([34m42[39m [33m-[39m (tank [33m?[39m [34m0[39m [33m:[39m delay)))[33m;[39m
+    [90m313|[39m           [34mexpect[39m(playing)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[90m (8)[39m
+[2m   Start at [22m 13:08:46
+[2m   Duration [22m 60.08s[2m (transform 3.27s, setup 0ms, import 4.40s, tests 55.50s, environment 0ms)[22m
+
+vitest exit=1
