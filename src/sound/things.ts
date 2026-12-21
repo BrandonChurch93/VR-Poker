@@ -397,12 +397,31 @@ export const POURING_KINDS: readonly string[] = ["whiskey_bottle", "beer_bottle"
 export const POUR = { holdSeconds: 0.25, fadeSeconds: 0.05 } as const;
 
 /** One stream per log. Keep the active bottle while both pour; release it when its stream closes. */
-const pouredLast = new WeakMap<object, { tick: number; id: string; source: string }>();
+const pouredLast = new WeakMap<object, { tick: number; since: number | undefined; id: string; source: string }>();
 
 /** Is the bottle at the player's mouth on this tick (the table's `data.sipTick`: what leaves it is drunk, not poured)? */
 const drunkNow = (t: Thing, tick: number): boolean => t.data?.sipTick === tick;
 
 const canPour = (t: Thing, tick: number) => POURING_KINDS.includes(t.kind) && held(t) && !drunkNow(t, tick);
+
+/** A missed loader retry may join a live stream, not start one from its
+ * hold tail. Draw sees the completed tick. SET moves the writer's owner
+ * without moving the original play clock. */
+export function activePour(row: SoundEvent, world: Readonly<World>): boolean {
+  if (row.id !== POUR_KEY || row.key !== POUR_KEY || row.kind !== "sound" || row.action !== "play" ||
+      !row.loop || !Number.isSafeInteger(row.tick) || row.tick < 0 || !Number.isSafeInteger(world.tick) ||
+      world.tick <= row.tick || !Array.isArray(row.at) || row.at.length !== 3 || !row.at.every(Number.isFinite)) return false;
+  const last = pouredLast.get(world.sound.events);
+  const list = world.things?.list;
+  if (!last || last.since !== row.tick || last.tick !== world.tick - 1 || !last.id ||
+      row.source !== last.source || !Array.isArray(list)) return false;
+  const matches = list.filter(t => t?.id === last.id);
+  if (matches.length !== 1) return false;
+  const t = matches[0]!;
+  return t.where === "hand" && t.heldBy !== null && canPour(t, last.tick) &&
+    world.hands?.[t.heldBy]?.holds === t.id && t.data?.pourTick === last.tick &&
+    !t.data.sealed && !t.data.broken && Array.isArray(t.p) && t.p.length === 3 && t.p.every(Number.isFinite);
+}
 
 /** A spill marks the initial lean; pourTick marks continued flow even without another spill.
  * Keep the original first-spill then first-flow order unless the current owner is still pouring. */
@@ -440,7 +459,7 @@ export const stepPour = (world: World, ctx: Ctx): void => {
       return;
     }
     const source = `thing:${bottle.id}`;
-    pouredLast.set(log, { tick: world.tick, id: bottle.id, source });
+    pouredLast.set(log, { tick: world.tick, since: open ? last?.since : world.tick, id: bottle.id, source });
     if (!open) sounding(world, ctx, { id: "pour.stream", key: POUR_KEY, source, force: 1, fadeTicks: Math.max(1, Math.round(POUR.fadeSeconds * ctx.clock.tickHz)) });
     else resound(world, ctx, POUR_KEY, { source });
     return;

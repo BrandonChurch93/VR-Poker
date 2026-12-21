@@ -33,6 +33,7 @@ import { LIMITER_NAME, limiterSource, type LimiterOptions } from "./limiter";
 import { placeOf } from "./places";
 import { motorPlace, motorPlay } from "./clipper";
 import { activePressure } from "./pressurized";
+import { activePour } from "./things";
 import { bindFlight } from "./flight";
 import { finiteMouth, speakerOfLine } from "./line-mouth";
 import { emberPlay } from "./ember";
@@ -1519,7 +1520,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
           audio.state === "running" && canResumeBed?.() &&
           (BED_IDS.has(row.id) ||
             (motorPlay(row) && motorPlace(row.tick, world.tick, world.shop, world.things) !== null) ||
-            activePressure(row, world));
+            activePressure(row, world) || activePour(row, world));
         if (!recovered && !canCome(row)) continue;
         givenUp.delete(key);
         if (waiting.has(key) || keyed.has(key)) continue;
