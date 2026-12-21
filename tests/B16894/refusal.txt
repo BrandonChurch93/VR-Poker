@@ -1,0 +1,11 @@
+node:buffer:322
+  throw new ERR_INVALID_ARG_TYPE(
+        ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined
+    at Function.from (node:buffer:322:9)
+    at file:///home/user/workspace/repo/pipeline/sound/gesture-batch.mjs:128:22 {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v20.20.2
