@@ -323,16 +323,23 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       // physical reader, before this step's pot returns, physics and moves.
       if (e.to !== "house") break;
       const events = world.game.happenings;
-      const all = events[events.indexOf(e) + 1];
+      // Night.record can append a spoken line synchronously between the two game events.
+      let next = events.indexOf(e) + 1;
+      while (events[next]?.kind === "line_said" && events[next].tick === e.tick && events[next].hand === e.hand) next++;
+      const all = events[next];
       if (all?.kind !== "player_all_in" || all.by !== "spending" || all.tick !== e.tick || all.hand !== e.hand ||
           events.some(h => h.kind === "move" || h.kind === "ante_paid" || h.kind === "keys_matched")) break;
       const held = world.shop.held;
       const price = held[0];
       if (held.length !== 1 || !price || price.item !== e.what || price.stacks !== e.stacks ||
+          (world.shop as { priceDue?: string }).priceDue !== price.uid ||
           !world.shop.orders.some(o => o.uid === price.uid && o.item === price.item)) break;
       const reader = world.hands.more.reader;
       if (!reader.toldStacks || reader.unsettledStacks || reader.toldStacks > e.stacks) break;
       const offer = pastTheLine(things, "You");
+      // Hands step before things: a new grip can precede the thing's heldBy.
+      if (offer.money.some(id => id === world.hands.left.holds || id === world.hands.right.holds ||
+          things.list.find(t => t.id === id)?.kind !== "stack")) break;
       if (offer.stacks === reader.toldStacks && offer.money.sort().join(",") === reader.seenStacks)
         returnRefusedStacks(things, tick, clock);
       break;
