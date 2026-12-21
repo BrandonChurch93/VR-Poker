@@ -77,7 +77,11 @@ const lineMouth = (row: SoundEvent, world: Readonly<World>): Vec3 | null => {
   return finiteMouth(p) ? p : null;
 };
 
+type DrawnFans = ReadonlyMap<SoundEvent, Vec3>;
 interface Voice {
+  /** Already placed from this pickup's displayed cards. Hold that panner
+   * through a skipped picture or the tail, never lend it to another voice. */
+  sawFan?: boolean;
   row: SoundEvent;
   source: SourceLike;
   gain: GainLike;
@@ -891,7 +895,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
    * caption and every row stay on the night's ticks, and a stop row or the same man's next line ends the voice
    * on the night's tick. A line whose decode lands after the night is past its file's end is not started, as before.
    */
-  const begin = (row: SoundEvent, world: Readonly<World>, lateTicks: number, fromFirstSample = false, notBeforeAudio?: number): boolean => {
+  const begin = (row: SoundEvent, world: Readonly<World>, lateTicks: number, fromFirstSample = false, notBeforeAudio?: number, fans?: DrawnFans): boolean => {
     const found = pieceOf(row);
     if (found === "unknown") {
       counts.unknown++;
@@ -961,7 +965,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       const sleeve = brushPlace(row);
       if (sleeve) place(panner, sleeve);
       else if (row.id === "money.jacket" && audio.state === "running") place(panner, jackets.origin(row, world) ?? row.at);
-      else place(panner, cardFanPlace(row) ?? lineMouth(row, world) ?? row.at);
+      else place(panner, fans?.get(row) ?? cardFanPlace(row) ?? lineMouth(row, world) ?? row.at);
       out.connect(panner);
       out = panner;
       nodes.push(panner);
@@ -1050,7 +1054,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     return state === "waiting" || state === "fetched";
   };
 
-  const play = (row: SoundEvent, world: Readonly<World>) => {
+  const play = (row: SoundEvent, world: Readonly<World>, fans?: DrawnFans) => {
     const worldTick = world.tick;
     if (startedLoose.has(row)) return;
     if (row.key !== null) givenUp.delete(row.key);
@@ -1137,7 +1141,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         }
       }
     }
-    if (begin(row, world, late ? lateTicks : 0)) {
+    if (begin(row, world, late ? lateTicks : 0, false, undefined, fans)) {
       // AN OLDER HELD LINE DOES NOT START OVER THE NEWER ONE (the lead's B12376, Dec 19, 2026). A line still held
       // for its file under this key, while this row has just started a voice under the key, is let go and counted
       // late. The talk writes no stop row for a line that ran to its end on the night (src/sound/system.ts), and
@@ -1223,7 +1227,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     deliveries.delete(row);
   };
 
-  const handle = (row: SoundEvent, world: Readonly<World>, continued: boolean) => {
+  const handle = (row: SoundEvent, world: Readonly<World>, continued: boolean, fans?: DrawnFans) => {
     if (reach.take(row, world)) return;
     if (row.action === "play") {
       if (row.id === "rocket.launch" || row.id === "rocket.skitter") {
@@ -1247,7 +1251,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         if (until > now && (age === 0 || (continued && age > 0 && age < clock.maxCatchUpTicks)))
           cassetteGate.set(row, { until, ticks: age + (until - now) * clock.tickHz });
       }
-      return play(row, world);
+      return play(row, world, fans);
     }
     if (row.key === null) return;
     if (row.action === "stop") {
@@ -1535,7 +1539,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
      * Once for each drawn frame of a live night: plays the rows the log has gained, moves the
      * listener with the player's head and the sources that are carried, and lets go of what has ended.
      */
-    sync(world: Readonly<World>, gestures?: LiveGestures, xrListenerHead?: Readonly<Pose>) {
+    sync(world: Readonly<World>, gestures?: LiveGestures, xrListenerHead?: Readonly<Pose>, fans?: DrawnFans) {
       const gesture = gestures?.read(world, running && clockOpened && audio.state === "running" && canResumeBed?.() === true);
       // Leave new rows unread until first start or recovery of our own pause.
       // A refused wake can leave game ticks advancing on a frozen audio clock.
@@ -1562,7 +1566,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         cursor = 0;
       }
       hear(xrListenerHead ?? world.hands.head);
-      for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world, continued);
+      for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world, continued, fans);
       const under = reach.ready(world);
       if (under) play(under, world);
       askRows(world);
@@ -1635,7 +1639,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         // A held line starts at its own first sample (the trial of B3745 (2)); a held loop or piece of music
         // joins the night at the place it has come to, as before.
         const cutBefore = !isOnDemand && row.kind === "line" ? stopLater.get(key) : undefined;
-        if (begin(row, world, isOnDemand ? 0 : waitedTicks, !isOnDemand && row.kind === "line", cutBefore && keyed.get(key) === cutBefore.v ? cutBefore.at : undefined)) {
+        if (begin(row, world, isOnDemand ? 0 : waitedTicks, !isOnDemand && row.kind === "line", cutBefore && keyed.get(key) === cutBefore.v ? cutBefore.at : undefined, fans)) {
           waiting.delete(key);
           notBefore.delete(key);
         } else if (!canCome(row)) {
@@ -1656,7 +1660,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
           const at = placeOf(v.moves, world, config);
           if (at) place(v.panner, at);
         } else if (v.panner && v.row.id === "cards.pickup") {
-          const at = cardFanPlace(v.row);
+          const shown = fans?.get(v.row);
+          if (shown) v.sawFan = true;
+          const at = shown ?? (v.sawFan ? undefined : cardFanPlace(v.row));
           if (at) place(v.panner, at);
         } else if (v.panner && (v.row.id === "rocket.launch" || v.row.id === "rocket.skitter")) {
           const at = flights.get(v.row)?.(world.tick, world.shop);
