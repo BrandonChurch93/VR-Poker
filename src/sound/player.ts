@@ -1372,6 +1372,27 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       try { source.stop(audio.currentTime); } catch { /* already ended */ }
       drop(v);
     }
+    // A released nozzle must not thaw for another fall on the next press.
+    // The shop stops the old can before playing a new one. Look only up to
+    // that boundary; handle still owns every unread row, including a restart.
+    if (log === events && ownsPause?.refusedWake?.()) {
+      const spray = keyed.get("spray.stream");
+      if (spray && spray.row.id === "spray.stream" && spray.row.kind === "sound" && spray.row.loop &&
+          spray.source.buffer && spray.startedAt < audio.currentTime && /^thing:bought\.[1-9]\d*$/.test(spray.row.source ?? "")) {
+        for (let i = cursor; i < limit; i++) {
+          const next = log[i];
+          if (next.key !== spray.row.key) continue;
+          if (next.action === "play" || next.id !== spray.row.id || next.kind !== "sound") break;
+          if (next.action === "set" && (next.source === null || next.source === spray.row.source)) continue;
+          if (next.action === "stop" && next.source === spray.row.source &&
+              (tick - next.tick - 1) / clock.tickHz >= Math.max(next.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds)) {
+            end(spray, 0);
+            drop(spray);
+          }
+          break;
+        }
+      }
+    }
     // Natural speech ends have no stop row. Retire expired voices while
     // silent, before a trusted press can restart them under the next line.
     if (log === events) for (const [key, v] of keyed) {
