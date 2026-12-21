@@ -1,0 +1,17 @@
+{
+  "commit": "07f220cea07dc2136fb13d8bb90f7c05d52e7718",
+  "tree": "29cef47b8e8cccb4b92c3454cac92ef1de6abac2",
+  "index": "329c13830d98192071425e9b73d7b3de64b4cdf83d51f369aa29d42ecfe58ddf",
+  "hashes": {
+    "commit": "07f220cea",
+    "config": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+    "look": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+  },
+  "bytes": 143852744,
+  "device": "ed2ef785e79ca9104719ae0828cc4ee5a7ba2d03e9d59dc15c75c9879ee22c78",
+  "files": 128,
+  "free": 7996260352,
+  "node": "v20.20.2",
+  "siteHash": "8a6a84b0c664a94fd56f85dcbbcef275e764f06cfa41fad3bf804f7dc40055a7",
+  "manifestSha256": "4be26bad0110468aad92960fb4758e7221880d70c7a180612018c267b1bf439f"
+}
