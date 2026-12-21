@@ -14,7 +14,8 @@ it("releases a wager-short order at the first gap, even with no room for a ninth
   await readTheList();
   const night = startNight({ preset: "night.first", mode: "live", seed: 2, byHands: true, autoplay: false });
   const w = night.engine.world, shop = night.set.shop.engine(), keys = pokerKeys();
-  const presses: string[] = [], prices: string[] = [], bets: number[] = [], answers: number[] = [];
+  const presses: string[] = [], prices: string[] = [], bets: number[] = [];
+  const answers: { event: number; read: number }[] = [];
   night.setSource({ name: "scripted", at(tick) {
     const input = stillInputs(tick, config);
     input.head.p[2] -= .26;
@@ -38,7 +39,7 @@ it("releases a wager-short order at the first gap, even with no room for a ninth
       if (e.kind === "move_refused") throw Error(JSON.stringify(e) + trace());
       if (e.kind === "money_spent") prices.push(e.what + ":" + e.dollars);
       if (e.kind === "move" && e.seat === "You") bets.push(e.dollars);
-      if (e.kind === "thing_done" && e.name === "buy.short") answers.push(e.tick);
+      if (e.kind === "thing_done" && e.name === "buy.short") answers.push({ event: e.tick, read: w.tick });
     }
   };
   const until = (done: () => boolean) => {
@@ -85,7 +86,8 @@ it("releases a wager-short order at the first gap, even with no room for a ninth
   expect(plate()).toBe("NO MONEY");
   step();
   expect(plate()).toBe("BUY");
-  expect(answers).toEqual([dropped + 1]);
+  // The game reads the event in the next step; engine.step increments world.tick after stepping systems.
+  expect(answers).toEqual([{ event: dropped, read: dropped + 1 }]);
   expect(shop.raisedEvents.filter(e => e.event === "buy.short")).toHaveLength(1);
   expect([shop.takeOffLog, shop.fullOrders, shop.givenBack]).toEqual([[], [], []]);
   expect(stock()).toEqual(before);
