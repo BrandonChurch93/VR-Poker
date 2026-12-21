@@ -2056,6 +2056,14 @@ export class ShopEngine {
       const atNoise = one && one.kind === s.source && one.where !== "away" && isFiniteVec3(one.p)
         ? THING_SOURCE + one.id : null;
       const placement = resolveSoundPlacement(atFlare ?? atNoise ?? s.source, world, this.config);
+      // Both tonic one-shots belong on the scalp. The shop steps after the men:
+      // snapshot this tick's drawn centre (not next), keeping the seat on a missing or zero pose.
+      let at = placement.at;
+      if ((s.id === "tonic.splash" || s.id === "tonic.grow") &&
+          (s.source === "Sal" || s.source === "Donnie" || s.source === "Vince")) {
+        const p = world.men?.[s.source]?.headDrawn?.p;
+        if (isFiniteVec3(p) && p[1] > 0) at = clampInRoom(p, at);
+      }
       const namedSource = (s.id === "spray.burst" || s.id === "spray.stream" || s.id === "fire.ball" ||
         s.id.startsWith("ext.") || s.id.startsWith("tape.") || s.key === "boombox.tape") &&
         s.source?.startsWith(THING_SOURCE) ? s.source : null;
@@ -2063,7 +2071,7 @@ export class ShopEngine {
         id: s.id,
         ...playback?.(world, s, this.noiseSpeed.get(s)),
         source: atFlare && s.id === "flare.burn" ? atFlare : namedSource ?? placement.source,
-        ...(placement.at ? { at: placement.at } : {}),
+        ...(at ? { at } : {}),
         ...(s.kind ? { kind: s.kind } : {}),
         ...(s.action ? { action: s.action } : {}),
         ...(s.key ? { key: s.key } : {}),
