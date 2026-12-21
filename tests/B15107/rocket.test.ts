@@ -70,9 +70,11 @@ it("paid rocket "+phase,()=>{
   let min:ReturnType<typeof frame>|undefined,pairMin:ReturnType<typeof frame>|undefined;
   const max={left:[0,0,0],right:[0,0,0]};
   let checked=0,flying=0,prior="",dual=0,rest=0;
+  const openings:{tick:number;view:NonNullable<typeof w.game.view>}[]=[];
   const step=(n=1)=>{
     for(let i=0;i<n;i++){
       const tick=w.tick,stage=w.game.view?.stage??"none";
+      if(stage==="ante"&&!openings.length)openings.push({tick,view:structuredClone(w.game.view!)});
       if(prior!==stage)stages.push([tick,stage]);
       prior=stage;
       engine.step(1);
@@ -140,7 +142,7 @@ it("paid rocket "+phase,()=>{
   expect(delivery()?.asleep).toBe(true);
 
 
-  const opening=w.game.view!,served=w.tick;
+  const opening=openings[0].view,served=w.tick;
   const lighter = w.things.list.find(t => t.kind === "lighter")!, rocket = delivery()!;
   const grab = (s: HandSide, t: Thing) => {
     const g = graspPose(s, config, tablePort.shape(w, t.id)!), shoulder = shoulderOf(s, config);
@@ -174,7 +176,10 @@ it("paid rocket "+phase,()=>{
 
   const ready=w.tick;
   play=true;
-  if(phase==="deal") throw Error("need first pre-flick observed deal onset");
+  // First pre-flick trace: deal_started input 1552, actual deal stage 1553.
+  // Flick takes one tick to make a held flame. Do not predict the stage for
+  // scoring: record it immediately before work and verify the event tick.
+  if(phase==="deal") wait(()=>w.tick===1552);
   else wait(()=>w.game.view?.stage===phase);
   const flick={tick:w.tick,stage:w.game.view?.stage};
   expect(w.shop.lighterLit).toBe(false);
@@ -223,10 +228,12 @@ it("paid rocket "+phase,()=>{
   const sounds=w.sound.events.filter(e=>e.id.startsWith("rocket.")).map(({id,tick,action})=>({id,tick,action}));
   const deals=events.filter(e=>e.kind==="deal_started"||e.kind==="deal_done").map(e=>[e.kind,e.tick]);
   const nextMoney=money();
-  console.log("B15107",JSON.stringify({phase,served,ready,paid,flick,launch,r,heard,sent,told,sounds,flight,
+  const openingBalances=seats.map(s=>[s,opening.seats[s].dollars,opening.seats[s].putInThisHandStacks]);
+  console.log("B15107",JSON.stringify({phase,openingTick:openings[0].tick,openingBalances,served,ready,paid,flick,launch,r,heard,sent,told,sounds,flight,
     flying,rest,lines,stages,max,min,pairMin,dual,interactions,checked,shortcuts,pot,pushed:push.tick,end:end.tick,
     dollars:end.dollarsAfter,paidOut,ledger,beforeDeal,deals,redeal,nextMoney,next:w.tick}));
   expect(launch.stage).toBe(phase);
+  expect(openings[0].tick).toBeLessThan(paid[0].tick);
   expect(paid).toMatchObject([{what:"bottle_rocket",dollars:30,to:"house"}]);
   expect(heard.filter(e=>e.what==="bottle_rocket.launch")).toMatchObject([{tick:T,by:"work"}]);
   expect(sent.map(e=>[e.event,e.dispatchedTick,e.givenTick])).toEqual([
