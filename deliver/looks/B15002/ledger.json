@@ -1,0 +1,1955 @@
+{
+ "faults": [],
+ "summary": [
+  {
+   "hand": 0,
+   "ticks": [
+    1,
+    2001
+   ],
+   "open": {
+    "You": 200,
+    "Sal": 200,
+    "Vince": 200,
+    "Donnie": 200
+   },
+   "carry": 0,
+   "events": 14,
+   "moveCount": 0,
+   "counts": {
+    "night_started": 1,
+    "line_said": 13
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 0,
+    "Sal": 0,
+    "Vince": 0,
+    "Donnie": 0
+   },
+   "player": [],
+   "unmatched": [],
+   "calculated": {
+    "You": 200,
+    "Sal": 200,
+    "Vince": 200,
+    "Donnie": 200
+   },
+   "middle": 0,
+   "total": 800
+  },
+  {
+   "hand": 1,
+   "ticks": [
+    2078,
+    9239
+   ],
+   "open": {
+    "You": 200,
+    "Sal": 200,
+    "Vince": 200,
+    "Donnie": 200
+   },
+   "carry": 0,
+   "events": 85,
+   "moveCount": 8,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 38,
+    "ante_paid": 4,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_started": 2,
+    "turn_started": 8,
+    "move": 8,
+    "betting_round_ended": 2,
+    "draw_started": 1,
+    "draw_turn_started": 3,
+    "cards_swapped": 3,
+    "nudge_due": 1,
+    "showdown_started": 1,
+    "hand_shown": 3,
+    "thing_done": 2,
+    "cards_seen": 1,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "hand_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 20,
+    "Sal": 20,
+    "Vince": 10,
+    "Donnie": 20
+   },
+   "player": [
+    [
+     3887,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     5429,
+     "bet",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     6884,
+     "cards_swapped",
+     3,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
+    ],
+    [
+     7988,
+     "check",
+     0,
+     [
+      {
+       "do": "knock"
+      }
+     ]
+    ],
+    [
+     8528,
+     "hand_shown",
+     null,
+     [
+      {
+       "do": "show"
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": false,
+    "winners": [
+     "Sal"
+    ],
+    "potStacks": 7,
+    "potDollars": 70,
+    "shares": {
+     "Sal": 7
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 2,
+     "You": 2,
+     "Vince": 1,
+     "Sal": 2
+    },
+    "lostAtTheEnd": [
+     "Donnie",
+     "You"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": "You",
+    "lastBetOrRaiseCalled": true,
+    "winnerKind": "pair",
+    "winnerStrength": "pair",
+    "winnerWasBluffing": false,
+    "tick": 8905,
+    "hand": 1
+   },
+   "recorded": {
+    "Donnie": 180,
+    "You": 180,
+    "Vince": 190,
+    "Sal": 250
+   },
+   "calculated": {
+    "You": 180,
+    "Sal": 250,
+    "Vince": 190,
+    "Donnie": 180
+   },
+   "middle": 0,
+   "total": 800
+  },
+  {
+   "hand": 2,
+   "ticks": [
+    9359,
+    15301
+   ],
+   "open": {
+    "You": 180,
+    "Sal": 250,
+    "Vince": 190,
+    "Donnie": 180
+   },
+   "carry": 0,
+   "events": 89,
+   "moveCount": 3,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 27,
+    "ante_paid": 4,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_started": 2,
+    "turn_started": 15,
+    "move": 15,
+    "tell_shows": 3,
+    "betting_round_ended": 2,
+    "draw_started": 1,
+    "draw_turn_started": 3,
+    "cards_swapped": 3,
+    "tell_stops": 3,
+    "showdown_started": 1,
+    "hand_shown": 2,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "hand_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 10,
+    "Sal": 40,
+    "Vince": 100,
+    "Donnie": 100
+   },
+   "player": [
+    [
+     9828,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     11064,
+     "check",
+     0,
+     [
+      {
+       "do": "knock"
+      }
+     ]
+    ],
+    [
+     11960,
+     "fold",
+     0,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": false,
+    "winners": [
+     "Vince"
+    ],
+    "potStacks": 25,
+    "potDollars": 250,
+    "shares": {
+     "Vince": 25
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 10,
+     "You": 1,
+     "Vince": 10,
+     "Sal": 4
+    },
+    "lostAtTheEnd": [
+     "Donnie"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": "Donnie",
+    "lastBetOrRaiseCalled": true,
+    "winnerKind": "two_pair",
+    "winnerStrength": "strong",
+    "winnerWasBluffing": false,
+    "tick": 14751,
+    "hand": 2
+   },
+   "recorded": {
+    "Donnie": 80,
+    "You": 170,
+    "Vince": 340,
+    "Sal": 210
+   },
+   "calculated": {
+    "You": 170,
+    "Sal": 210,
+    "Vince": 340,
+    "Donnie": 80
+   },
+   "middle": 0,
+   "total": 800
+  },
+  {
+   "hand": 3,
+   "ticks": [
+    15421,
+    23261
+   ],
+   "open": {
+    "You": 170,
+    "Sal": 210,
+    "Vince": 340,
+    "Donnie": 80
+   },
+   "carry": 0,
+   "events": 86,
+   "moveCount": 9,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 32,
+    "ante_paid": 4,
+    "nudge_due": 3,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_started": 2,
+    "turn_started": 8,
+    "move": 8,
+    "move_refused": 1,
+    "betting_round_ended": 2,
+    "draw_started": 1,
+    "draw_turn_started": 4,
+    "cards_swapped": 4,
+    "tell_shows": 1,
+    "showdown_started": 1,
+    "hand_shown": 3,
+    "thing_done": 2,
+    "cards_seen": 1,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "tell_stops": 1,
+    "hand_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 40,
+    "Sal": 20,
+    "Vince": 40,
+    "Donnie": 40
+   },
+   "player": [
+    [
+     16425,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     18435,
+     "call",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     20051,
+     "cards_swapped",
+     3,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        1,
+        3
+       ]
+      }
+     ]
+    ],
+    [
+     21350,
+     "call",
+     20,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 2
+      }
+     ]
+    ],
+    [
+     22019,
+     "hand_shown",
+     null,
+     [
+      {
+       "do": "show"
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": false,
+    "winners": [
+     "Donnie"
+    ],
+    "potStacks": 14,
+    "potDollars": 140,
+    "shares": {
+     "Donnie": 14
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 4,
+     "You": 4,
+     "Vince": 4,
+     "Sal": 2
+    },
+    "lostAtTheEnd": [
+     "You",
+     "Vince"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": "Donnie",
+    "lastBetOrRaiseCalled": true,
+    "winnerKind": "two_pair",
+    "winnerStrength": "strong",
+    "winnerWasBluffing": false,
+    "tick": 22228,
+    "hand": 3
+   },
+   "recorded": {
+    "Donnie": 180,
+    "You": 130,
+    "Vince": 300,
+    "Sal": 190
+   },
+   "calculated": {
+    "You": 130,
+    "Sal": 190,
+    "Vince": 300,
+    "Donnie": 180
+   },
+   "middle": 0,
+   "total": 800
+  },
+  {
+   "hand": 4,
+   "ticks": [
+    23381,
+    30013
+   ],
+   "open": {
+    "You": 130,
+    "Sal": 190,
+    "Vince": 300,
+    "Donnie": 180
+   },
+   "carry": 0,
+   "events": 109,
+   "moveCount": 19,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 44,
+    "ante_paid": 4,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_started": 2,
+    "turn_started": 10,
+    "move": 10,
+    "thing_done": 14,
+    "betting_round_ended": 2,
+    "draw_started": 1,
+    "draw_turn_started": 4,
+    "cards_swapped": 4,
+    "nudge_due": 1,
+    "tell_shows": 1,
+    "showdown_started": 1,
+    "hand_shown": 2,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "tell_stops": 1,
+    "hand_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 10,
+    "Sal": 30,
+    "Vince": 30,
+    "Donnie": 10
+   },
+   "player": [
+    [
+     23880,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     25127,
+     "check",
+     0,
+     [
+      {
+       "do": "knock"
+      }
+     ]
+    ],
+    [
+     26848,
+     "cards_swapped",
+     3,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        2,
+        3
+       ]
+      }
+     ]
+    ],
+    [
+     28188,
+     "check",
+     0,
+     [
+      {
+       "do": "knock"
+      }
+     ]
+    ],
+    [
+     28956,
+     "fold",
+     0,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": false,
+    "winners": [
+     "Vince"
+    ],
+    "potStacks": 8,
+    "potDollars": 80,
+    "shares": {
+     "Vince": 8
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 1,
+     "You": 1,
+     "Vince": 3,
+     "Sal": 3
+    },
+    "lostAtTheEnd": [
+     "Sal"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": "Vince",
+    "lastBetOrRaiseCalled": true,
+    "winnerKind": "two_pair",
+    "winnerStrength": "strong",
+    "winnerWasBluffing": false,
+    "tick": 29529,
+    "hand": 4
+   },
+   "recorded": {
+    "Donnie": 170,
+    "You": 120,
+    "Vince": 350,
+    "Sal": 160
+   },
+   "calculated": {
+    "You": 120,
+    "Sal": 160,
+    "Vince": 350,
+    "Donnie": 170
+   },
+   "middle": 0,
+   "total": 800
+  },
+  {
+   "hand": 5,
+   "ticks": [
+    30133,
+    34441
+   ],
+   "open": {
+    "You": 120,
+    "Sal": 160,
+    "Vince": 350,
+    "Donnie": 170
+   },
+   "carry": 0,
+   "events": 69,
+   "moveCount": 2,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 24,
+    "ante_paid": 4,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_started": 2,
+    "turn_started": 9,
+    "move": 9,
+    "betting_round_ended": 2,
+    "draw_started": 1,
+    "draw_turn_started": 3,
+    "cards_swapped": 3,
+    "showdown_started": 1,
+    "hand_shown": 3,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "hand_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 10,
+    "Sal": 60,
+    "Vince": 60,
+    "Donnie": 60
+   },
+   "player": [
+    [
+     30668,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     31817,
+     "fold",
+     0,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": false,
+    "winners": [
+     "Sal"
+    ],
+    "potStacks": 19,
+    "potDollars": 190,
+    "shares": {
+     "Sal": 19
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 6,
+     "You": 1,
+     "Vince": 6,
+     "Sal": 6
+    },
+    "lostAtTheEnd": [
+     "Donnie",
+     "Vince"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": "Sal",
+    "lastBetOrRaiseCalled": true,
+    "winnerKind": "two_pair",
+    "winnerStrength": "strong",
+    "winnerWasBluffing": false,
+    "tick": 33984,
+    "hand": 5
+   },
+   "recorded": {
+    "Donnie": 110,
+    "You": 110,
+    "Vince": 290,
+    "Sal": 290
+   },
+   "calculated": {
+    "You": 110,
+    "Sal": 290,
+    "Vince": 290,
+    "Donnie": 110
+   },
+   "middle": 0,
+   "total": 800
+  },
+  {
+   "hand": 6,
+   "ticks": [
+    34561,
+    44354
+   ],
+   "open": {
+    "You": 110,
+    "Sal": 290,
+    "Vince": 290,
+    "Donnie": 110
+   },
+   "carry": 0,
+   "events": 99,
+   "moveCount": 6,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 35,
+    "ante_paid": 4,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_started": 2,
+    "turn_started": 15,
+    "move": 15,
+    "tell_shows": 2,
+    "nudge_due": 5,
+    "betting_round_ended": 2,
+    "draw_started": 1,
+    "draw_turn_started": 4,
+    "cards_swapped": 4,
+    "tell_stops": 2,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "hand_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 60,
+    "Sal": 40,
+    "Vince": 40,
+    "Donnie": 40
+   },
+   "player": [
+    [
+     34972,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     36102,
+     "check",
+     0,
+     [
+      {
+       "do": "knock"
+      }
+     ]
+    ],
+    [
+     37106,
+     "call",
+     20,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 2
+      }
+     ]
+    ],
+    [
+     39079,
+     "call",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     41208,
+     "cards_swapped",
+     3,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
+    ],
+    [
+     43164,
+     "bet",
+     20,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 2
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "everyone_folded",
+    "keysHand": false,
+    "winners": [
+     "You"
+    ],
+    "potStacks": 18,
+    "potDollars": 180,
+    "shares": {
+     "You": 18
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 4,
+     "You": 6,
+     "Vince": 4,
+     "Sal": 4
+    },
+    "lostAtTheEnd": [],
+    "tie": null,
+    "lastBetOrRaiseBy": "You",
+    "lastBetOrRaiseCalled": false,
+    "winnerKind": "pair",
+    "winnerStrength": "pair",
+    "winnerWasBluffing": false,
+    "tick": 43654,
+    "hand": 6
+   },
+   "recorded": {
+    "Donnie": 70,
+    "You": 230,
+    "Vince": 250,
+    "Sal": 250
+   },
+   "calculated": {
+    "You": 230,
+    "Sal": 250,
+    "Vince": 250,
+    "Donnie": 70
+   },
+   "middle": 0,
+   "total": 800
+  },
+  {
+   "hand": 7,
+   "ticks": [
+    44445,
+    50960
+   ],
+   "open": {
+    "You": 230,
+    "Sal": 250,
+    "Vince": 250,
+    "Donnie": 70
+   },
+   "carry": 0,
+   "events": 79,
+   "moveCount": 3,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 25,
+    "ante_paid": 4,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_started": 2,
+    "turn_started": 12,
+    "move": 12,
+    "tell_shows": 1,
+    "nudge_due": 2,
+    "betting_round_ended": 2,
+    "draw_started": 1,
+    "draw_turn_started": 3,
+    "cards_swapped": 3,
+    "tell_stops": 1,
+    "showdown_started": 1,
+    "hand_shown": 2,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "hand_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 20,
+    "Sal": 50,
+    "Vince": 50,
+    "Donnie": 30
+   },
+   "player": [
+    [
+     44986,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     47294,
+     "call",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     48603,
+     "fold",
+     0,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": false,
+    "winners": [
+     "Sal"
+    ],
+    "potStacks": 15,
+    "potDollars": 150,
+    "shares": {
+     "Sal": 15
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 3,
+     "You": 2,
+     "Vince": 5,
+     "Sal": 5
+    },
+    "lostAtTheEnd": [
+     "Vince"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": "Sal",
+    "lastBetOrRaiseCalled": true,
+    "winnerKind": "two_pair",
+    "winnerStrength": "strong",
+    "winnerWasBluffing": false,
+    "tick": 50583,
+    "hand": 7
+   },
+   "recorded": {
+    "Donnie": 40,
+    "You": 210,
+    "Vince": 200,
+    "Sal": 350
+   },
+   "calculated": {
+    "You": 210,
+    "Sal": 350,
+    "Vince": 200,
+    "Donnie": 40
+   },
+   "middle": 0,
+   "total": 800
+  },
+  {
+   "hand": 8,
+   "ticks": [
+    51080,
+    58377
+   ],
+   "open": {
+    "You": 210,
+    "Sal": 350,
+    "Vince": 200,
+    "Donnie": 40
+   },
+   "carry": 0,
+   "events": 81,
+   "moveCount": 8,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 30,
+    "ante_paid": 4,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_started": 2,
+    "turn_started": 8,
+    "move": 8,
+    "betting_round_ended": 2,
+    "draw_started": 1,
+    "draw_turn_started": 3,
+    "cards_swapped": 3,
+    "tell_shows": 1,
+    "nudge_due": 2,
+    "man_tops_up": 1,
+    "showdown_started": 1,
+    "hand_shown": 3,
+    "thing_done": 2,
+    "cards_seen": 1,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "tell_stops": 1,
+    "hand_ended": 1
+   },
+   "topUps": {
+    "Donnie": 200
+   },
+   "netPaid": {
+    "You": 60,
+    "Sal": 60,
+    "Vince": 10,
+    "Donnie": 60
+   },
+   "player": [
+    [
+     51609,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     53069,
+     "call",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     54461,
+     "cards_swapped",
+     3,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        1,
+        2
+       ]
+      }
+     ]
+    ],
+    [
+     55861,
+     "raise",
+     40,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 4
+      }
+     ]
+    ],
+    [
+     56901,
+     "hand_shown",
+     null,
+     [
+      {
+       "do": "show"
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": false,
+    "winners": [
+     "Donnie"
+    ],
+    "potStacks": 19,
+    "potDollars": 190,
+    "shares": {
+     "Donnie": 19
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 6,
+     "You": 6,
+     "Vince": 1,
+     "Sal": 6
+    },
+    "lostAtTheEnd": [
+     "You",
+     "Sal"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": "You",
+    "lastBetOrRaiseCalled": true,
+    "winnerKind": "two_pair",
+    "winnerStrength": "strong",
+    "winnerWasBluffing": false,
+    "tick": 57110,
+    "hand": 8
+   },
+   "recorded": {
+    "Donnie": 370,
+    "You": 150,
+    "Vince": 190,
+    "Sal": 290
+   },
+   "calculated": {
+    "You": 150,
+    "Sal": 290,
+    "Vince": 190,
+    "Donnie": 370
+   },
+   "middle": 0,
+   "total": 1000
+  },
+  {
+   "hand": 9,
+   "ticks": [
+    58497,
+    62093
+   ],
+   "open": {
+    "You": 150,
+    "Sal": 290,
+    "Vince": 190,
+    "Donnie": 370
+   },
+   "carry": 0,
+   "events": 53,
+   "moveCount": 2,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 17,
+    "ante_paid": 4,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_started": 2,
+    "turn_started": 6,
+    "move": 6,
+    "betting_round_ended": 2,
+    "draw_started": 1,
+    "draw_turn_started": 2,
+    "cards_swapped": 2,
+    "showdown_started": 1,
+    "hand_shown": 2,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "hand_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 10,
+    "Sal": 10,
+    "Vince": 40,
+    "Donnie": 40
+   },
+   "player": [
+    [
+     58918,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     60091,
+     "fold",
+     0,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": false,
+    "winners": [
+     "Vince"
+    ],
+    "potStacks": 10,
+    "potDollars": 100,
+    "shares": {
+     "Vince": 10
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 4,
+     "You": 1,
+     "Vince": 4,
+     "Sal": 1
+    },
+    "lostAtTheEnd": [
+     "Donnie"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": "Donnie",
+    "lastBetOrRaiseCalled": true,
+    "winnerKind": "pair",
+    "winnerStrength": "pair",
+    "winnerWasBluffing": false,
+    "tick": 61758,
+    "hand": 9
+   },
+   "recorded": {
+    "Donnie": 330,
+    "You": 140,
+    "Vince": 250,
+    "Sal": 280
+   },
+   "calculated": {
+    "You": 140,
+    "Sal": 280,
+    "Vince": 250,
+    "Donnie": 330
+   },
+   "middle": 0,
+   "total": 1000
+  },
+  {
+   "hand": 10,
+   "ticks": [
+    62213,
+    69539
+   ],
+   "open": {
+    "You": 140,
+    "Sal": 280,
+    "Vince": 250,
+    "Donnie": 330
+   },
+   "carry": 0,
+   "events": 83,
+   "moveCount": 10,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 29,
+    "ante_paid": 4,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_started": 2,
+    "turn_started": 11,
+    "move": 11,
+    "betting_round_ended": 2,
+    "draw_started": 1,
+    "draw_turn_started": 3,
+    "cards_swapped": 3,
+    "nudge_due": 2,
+    "showdown_started": 1,
+    "hand_shown": 3,
+    "thing_done": 2,
+    "cards_seen": 1,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "hand_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 70,
+    "Sal": 70,
+    "Vince": 10,
+    "Donnie": 70
+   },
+   "player": [
+    [
+     62671,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     64179,
+     "call",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     65198,
+     "call",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     66328,
+     "cards_swapped",
+     3,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        2,
+        4
+       ]
+      }
+     ]
+    ],
+    [
+     67514,
+     "call",
+     20,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 2
+      }
+     ]
+    ],
+    [
+     68404,
+     "call",
+     20,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 2
+      }
+     ]
+    ],
+    [
+     68895,
+     "hand_shown",
+     null,
+     [
+      {
+       "do": "show"
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": false,
+    "winners": [
+     "Sal"
+    ],
+    "potStacks": 22,
+    "potDollars": 220,
+    "shares": {
+     "Sal": 22
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 7,
+     "You": 7,
+     "Vince": 1,
+     "Sal": 7
+    },
+    "lostAtTheEnd": [
+     "Donnie",
+     "You"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": "Sal",
+    "lastBetOrRaiseCalled": true,
+    "winnerKind": "straight_flush",
+    "winnerStrength": "strong",
+    "winnerWasBluffing": false,
+    "tick": 69268,
+    "hand": 10
+   },
+   "recorded": {
+    "Donnie": 260,
+    "You": 70,
+    "Vince": 240,
+    "Sal": 430
+   },
+   "calculated": {
+    "You": 70,
+    "Sal": 430,
+    "Vince": 240,
+    "Donnie": 260
+   },
+   "middle": 0,
+   "total": 1000
+  },
+  {
+   "hand": 11,
+   "ticks": [
+    69659,
+    76933
+   ],
+   "open": {
+    "You": 70,
+    "Sal": 430,
+    "Vince": 240,
+    "Donnie": 260
+   },
+   "carry": 0,
+   "events": 92,
+   "moveCount": 9,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 41,
+    "ante_paid": 4,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_started": 2,
+    "turn_started": 9,
+    "move": 9,
+    "tell_shows": 1,
+    "roll_broken": 1,
+    "betting_round_ended": 2,
+    "draw_started": 1,
+    "draw_turn_started": 2,
+    "cards_swapped": 2,
+    "tell_stops": 1,
+    "nudge_due": 3,
+    "showdown_started": 1,
+    "hand_shown": 2,
+    "thing_done": 2,
+    "cards_seen": 1,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "hand_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 60,
+    "Sal": 10,
+    "Vince": 10,
+    "Donnie": 60
+   },
+   "player": [
+    [
+     70105,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     71458,
+     "bet",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     72873,
+     "raise",
+     20,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 5
+      }
+     ]
+    ],
+    [
+     74340,
+     "cards_swapped",
+     3,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        1,
+        3,
+        4
+       ]
+      }
+     ]
+    ],
+    [
+     76131,
+     "call",
+     20,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 2
+      }
+     ]
+    ],
+    [
+     76518,
+     "hand_shown",
+     null,
+     [
+      {
+       "do": "show_cards_to",
+       "men": [
+        "Donnie",
+        "Sal"
+       ]
+      },
+      {
+       "do": "show"
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": false,
+    "winners": [
+     "Donnie"
+    ],
+    "potStacks": 14,
+    "potDollars": 140,
+    "shares": {
+     "Donnie": 14
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 6,
+     "You": 6,
+     "Vince": 1,
+     "Sal": 1
+    },
+    "lostAtTheEnd": [
+     "You"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": "Donnie",
+    "lastBetOrRaiseCalled": true,
+    "winnerKind": "pair",
+    "winnerStrength": "pair",
+    "winnerWasBluffing": false,
+    "tick": 76607,
+    "hand": 11
+   },
+   "recorded": {
+    "Donnie": 340,
+    "You": 10,
+    "Vince": 230,
+    "Sal": 420
+   },
+   "calculated": {
+    "You": 10,
+    "Sal": 420,
+    "Vince": 230,
+    "Donnie": 340
+   },
+   "middle": 0,
+   "total": 1000
+  },
+  {
+   "hand": 12,
+   "ticks": [
+    77053,
+    81357
+   ],
+   "open": {
+    "You": 10,
+    "Sal": 420,
+    "Vince": 230,
+    "Donnie": 340
+   },
+   "carry": 0,
+   "events": 55,
+   "moveCount": 6,
+   "counts": {
+    "hand_started": 1,
+    "ante_called": 1,
+    "line_said": 20,
+    "ante_paid": 4,
+    "player_all_in": 1,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_skipped": 2,
+    "draw_started": 1,
+    "draw_turn_started": 4,
+    "cards_swapped": 4,
+    "tell_shows": 1,
+    "nudge_due": 1,
+    "showdown_started": 1,
+    "hand_shown": 4,
+    "thing_done": 2,
+    "cards_seen": 1,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "tell_stops": 1,
+    "hand_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 10,
+    "Sal": 10,
+    "Vince": 10,
+    "Donnie": 10
+   },
+   "player": [
+    [
+     77523,
+     "ante_paid",
+     10,
+     [
+      {
+       "do": "push_stacks",
+       "stacks": 1
+      }
+     ]
+    ],
+    [
+     79468,
+     "cards_swapped",
+     3,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        1,
+        2,
+        4
+       ]
+      }
+     ]
+    ],
+    [
+     80533,
+     "hand_shown",
+     null,
+     [
+      {
+       "do": "show"
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": false,
+    "winners": [
+     "Donnie"
+    ],
+    "potStacks": 4,
+    "potDollars": 40,
+    "shares": {
+     "Donnie": 4
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 1,
+     "You": 1,
+     "Vince": 1,
+     "Sal": 1
+    },
+    "lostAtTheEnd": [
+     "You",
+     "Vince",
+     "Sal"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": null,
+    "lastBetOrRaiseCalled": false,
+    "winnerKind": "three_of_a_kind",
+    "winnerStrength": "strong",
+    "winnerWasBluffing": false,
+    "tick": 80862,
+    "hand": 12
+   },
+   "recorded": {
+    "Donnie": 370,
+    "You": 0,
+    "Vince": 220,
+    "Sal": 410
+   },
+   "calculated": {
+    "You": 0,
+    "Sal": 410,
+    "Vince": 220,
+    "Donnie": 370
+   },
+   "middle": 0,
+   "total": 1000
+  },
+  {
+   "hand": 13,
+   "ticks": [
+    81477,
+    86950
+   ],
+   "open": {
+    "You": 0,
+    "Sal": 410,
+    "Vince": 220,
+    "Donnie": 370
+   },
+   "carry": 0,
+   "events": 62,
+   "moveCount": 6,
+   "counts": {
+    "hand_started": 1,
+    "out_of_money": 1,
+    "keys_offered": 1,
+    "line_said": 25,
+    "keys_staked": 1,
+    "keys_matched": 3,
+    "shuffle_started": 1,
+    "deal_started": 1,
+    "deal_done": 1,
+    "betting_round_skipped": 2,
+    "draw_started": 1,
+    "draw_turn_started": 4,
+    "cards_swapped": 4,
+    "nudge_due": 1,
+    "tell_shows": 1,
+    "showdown_started": 1,
+    "hand_shown": 4,
+    "thing_done": 2,
+    "cards_seen": 1,
+    "pot_ended": 1,
+    "pot_pushed": 1,
+    "keys_lost": 1,
+    "tell_stops": 1,
+    "hand_ended": 1,
+    "night_ended": 1
+   },
+   "topUps": {},
+   "netPaid": {
+    "You": 0,
+    "Sal": 50,
+    "Vince": 50,
+    "Donnie": 50
+   },
+   "player": [
+    [
+     81984,
+     "keys_staked",
+     null,
+     [
+      {
+       "do": "stake_keys"
+      }
+     ]
+    ],
+    [
+     84410,
+     "cards_swapped",
+     3,
+     [
+      {
+       "do": "cards_past_line",
+       "cards": [
+        0,
+        1,
+        4
+       ]
+      }
+     ]
+    ],
+    [
+     85478,
+     "hand_shown",
+     null,
+     [
+      {
+       "do": "show"
+      }
+     ]
+    ]
+   ],
+   "unmatched": [],
+   "award": {
+    "kind": "pot_ended",
+    "endedBy": "showdown",
+    "keysHand": true,
+    "winners": [
+     "Vince"
+    ],
+    "potStacks": 15,
+    "potDollars": 150,
+    "shares": {
+     "Vince": 15
+    },
+    "oddStacksLeft": 0,
+    "putInStacks": {
+     "Donnie": 5,
+     "You": 0,
+     "Vince": 5,
+     "Sal": 5
+    },
+    "lostAtTheEnd": [
+     "Donnie",
+     "You",
+     "Sal"
+    ],
+    "tie": null,
+    "lastBetOrRaiseBy": null,
+    "lastBetOrRaiseCalled": false,
+    "winnerKind": "three_of_a_kind",
+    "winnerStrength": "strong",
+    "winnerWasBluffing": false,
+    "tick": 85807,
+    "hand": 13
+   },
+   "recorded": {
+    "Donnie": 320,
+    "You": 0,
+    "Vince": 320,
+    "Sal": 360
+   },
+   "calculated": {
+    "You": 0,
+    "Sal": 360,
+    "Vince": 320,
+    "Donnie": 320
+   },
+   "middle": 0,
+   "total": 1000
+  }
+ ]
+}
