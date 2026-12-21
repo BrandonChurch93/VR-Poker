@@ -22,6 +22,7 @@ import { BODY, BOUND, STROKE_BACK } from "../reach";
 import { HAND, handPoints, jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
 import { SLEEVE, elbowFor, shoulderOf } from "../sleeve";
 import { BOOM_KEYS } from "../../shop/boomkeys";
+import { hingeOf } from "../../shop/decks";
 import { handsTuning as T } from "../tuning";
 import { WATCH_SEAT, watchButton } from "../watch-seat";
 import { helpOnWrist, helpSheetAt } from "../../ui/help";
@@ -230,7 +231,7 @@ interface State {
   rankReach?: { side: HandSide; lean: Vec3 };
   /** The first stationary press after leaning to a bought camera may still name it. */
   leanCamera?: { id: string; side: HandSide };
-  /** A camera trigger edge survives key-up in this sample only, not a change of grip. */
+  /** Camera or open-deck trigger edge: survives key-up in this sample only, not a change of grip. */
   shutter?: { id: string; side: HandSide };
   /** The head a tool is brought to (BROUGHT, broughtOut): its middle as last read, the tick it was last seen to move on, and how far it moved then. */
   headCame?: { man: string; p: Vec3; by: Vec3; tick: number };
@@ -6419,7 +6420,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return shape;
   };
-  const take = (world: Readonly<World>, event: MouseEvent) => {
+  const take = (world: Readonly<World>, event: MouseEvent, eventTick = s.tick) => {
     if (s.shutter && (event.type === "cancel" || event.type === "up" || event.type === "down" ||
         (event.type === "key" && event.down && doOf(event.code) === "switch"))) delete s.shutter;
     // A second W cancels the pending toggle. Key-up is part of the first
@@ -6978,8 +6979,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           // a thing the shop works by the finger (WORKED_KINDS): the finger closes on it and it is not tipped
           if (h.mode === "carry") {
             // A quick T down/up can both precede the next simulation tick.
-            // Preserve the close, not a deferred shot: the shop still decides recharge.
-            if (aimedHeld?.kind === "camera" && !h.squeeze && s.tick === world.tick &&
+            // The same one-sample edge as the shutter, only for a fresh T on
+            // this open deck. Never use a stale tap to start or stop another tape.
+            const reseat = aimedHeld?.kind === "boombox" && aimedHeld.id === h.holds && event.code === "KeyT" &&
+              eventTick === s.tick && hingeOf(world.shop, h.holds).tapeDoorOpen;
+            if ((aimedHeld?.kind === "camera" || reseat) && !h.squeeze && s.tick === world.tick &&
                 s.button && s.buttonHand === side && world.hands[side].holds === h.holds &&
                 world.hands[side].gripBlend === 1) s.shutter = { id: h.holds, side };
             h.squeeze = true;
@@ -7808,8 +7812,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (s.dialLift && (!freeLift(world) || (s.dialLift !== "rising" && !world.ui.watchUp))) dropLift();
       const beforeX = s.x, beforeY = s.y;
       while (queue.length > 0 && queue[0].tick <= s.tick) {
-        const event = queue.shift()!.event;
-        take(world, event);
+        const { event, tick } = queue.shift()!;
+        take(world, event, tick);
         // A down may lend the pointer to the nearer hand. Remember it after that choice.
         if (event.type === "down" && s.button) s.buttonHand = s.active;
         if (event.type === "up" || event.type === "cancel") delete s.buttonHand;
