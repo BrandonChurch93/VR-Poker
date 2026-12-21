@@ -1,0 +1,82 @@
+Mon Dec 21 13:09:18 UTC 2026
+939a2517e680e1c2560dd8d4c326a141e68be936 ed557984270e61e5a8a83ea36b03c23152e9ff3f 7a2c9d26ba35562b5bf55beeacd992bde4b936f2
+100644 blob 32db6a0b515180eb46200ead3eaf40f857f2bd29	audio/FORMAT.json
+100644 blob 311fe9aedbe1735f976057892739a223459a5644	package-lock.json
+100644 blob c6816c8153126ecab13ea1157950b1a9bbeb37aa	public/audio/manifest.json
+100644 blob 6ad6d0c39e94912bf47b7fcbb8c7f1abf0632a7e	tests/B16401/wordless.test.ts
+node_modules/.bin/tsc --noEmit
+Mon Dec 21 13:09:18 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8915648512 17212153856  35% /
+tsc_exit=0
+Mon Dec 21 13:09:28 UTC 2026
+node_modules/.bin/vitest run tests/B16401/wordless.test.ts --reporter=verbose
+Mon Dec 21 13:09:28 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8915623936 17212178432  35% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/voice[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mno production reader or new play from the shipping list, even with test approvals[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.07' 'Sal' — exact clock, immutable input, one opportunity[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.09' 'Sal' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.10' 'Sal' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.11' 'Sal' — exact clock, immutable input, one opportunity[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.12' 'Sal' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.13' 'Sal' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.14' 'Sal' — exact clock, immutable input, one opportunity[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.15' 'Sal' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.17' 'Vince' — exact clock, immutable input, one opportunity[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.21' 'Vince' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.28' 'Vince' — exact clock, immutable input, one opportunity[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.30' 'Vince' — exact clock, immutable input, one opportunity[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.36' 'Donnie' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.37' 'Donnie' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.38' 'Donnie' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.39' 'Donnie' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.40' 'Donnie' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.41' 'Donnie' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.42' 'Donnie' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.43' 'Donnie' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.44' 'Donnie' — exact clock, immutable input, one opportunity[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22m'F1.46' 'Donnie' — exact clock, immutable input, one opportunity[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mrejects other speakers, aliases, replacement stems, failed timing and duplicate acceptance[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 never appears late after absent[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 never appears late after cold[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 never appears late after skip[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 never appears late after hidden[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 never appears late after resume[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 never appears late after page[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 never appears late after seek[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 never appears late after cut[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 never appears late after capture[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 never appears late after no face[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 never appears late after missing mouth[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mreal player sync joins a private metadata-only source once; hide disconnects before a resume[32m 123[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.42 exact final onset across 1 real engine ticks only[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.42 exact final onset across 2 real engine ticks only[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.42 exact final onset across 3 real engine ticks only[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.42 exact final onset across 4 real engine ticks only[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.42 rejects pause within a real four-step batch[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.42 rejects skip within a real four-step batch[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.42 rejects duplicate within a real four-step batch[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.42 rejects cold within a real four-step batch[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 exact final onset across 1 real engine ticks only[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 exact final onset across 2 real engine ticks only[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 exact final onset across 3 real engine ticks only[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 exact final onset across 4 real engine ticks only[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 rejects pause within a real four-step batch[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 rejects skip within a real four-step batch[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 rejects duplicate within a real four-step batch[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.43 rejects cold within a real four-step batch[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16401/wordless.test.ts[2m > [22mF1.42 already seen at the raw clock never gets a second opportunity from a step[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m53 passed[39m[22m[90m (53)[39m
+[2m   Start at [22m 13:09:31
+[2m   Duration [22m 3.54s[2m (transform 2.43s, setup 0ms, import 3.16s, tests 208ms, environment 0ms)[22m
+
+vitest_exit=0
+Mon Dec 21 13:09:34 UTC 2026
+batch_exit=0
+Mon Dec 21 13:09:34 UTC 2026
