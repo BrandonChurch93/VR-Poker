@@ -1,0 +1,49 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/f61[39m
+
+[90mstdout[2m | tests/B15061/spray.test.ts[2m > [22m[2mpaid hairspray on 'Sal' during 'ante' through drying and redeal
+[22m[39mspray {"item":"hairspray","phase":"ante","man":"Sal","uid":"bought.1","side":"right","price":20,"paid":700,"settled":1233,"taken":1380,"trigger":1428,"pot":160,"winners":["You"],"end":5900,"next":7157,"alongM":1.2063849142872858,"degrees":0.025685044293269156,"dispatch":1428,"given":1429,"dried":1908}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Sal' during 'ante' through drying and redeal[33m 19266[2mms[22m[39m
+[90mstdout[2m | tests/B15061/spray.test.ts[2m > [22m[2mpaid hairspray on 'Donnie' during 'ante' through drying and redeal
+[22m[39mspray {"item":"hairspray","phase":"ante","man":"Donnie","uid":"bought.1","side":"right","price":20,"paid":700,"settled":1233,"taken":1380,"trigger":1428,"pot":160,"winners":["You"],"end":5808,"next":7065,"alongM":0.9540883904525546,"degrees":0.05305915521782967,"dispatch":1428,"given":1429,"dried":1908}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Donnie' during 'ante' through drying and redeal[33m 16130[2mms[22m[39m
+[90mstdout[2m | tests/B15061/spray.test.ts[2m > [22m[2mpaid hairspray on 'Vince' during 'ante' through drying and redeal
+[22m[39mspray {"item":"hairspray","phase":"ante","man":"Vince","uid":"bought.1","side":"right","price":20,"paid":700,"settled":1233,"taken":1380,"trigger":1428,"pot":160,"winners":["You"],"end":5808,"next":7065,"alongM":0.8725601834071752,"degrees":0.023214947819144276,"dispatch":1428,"given":1429,"dried":1908}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Vince' during 'ante' through drying and redeal[33m 14944[2mms[22m[39m
+[90mstdout[2m | tests/B15061/spray.test.ts[2m > [22m[2mpaid hairspray on 'Sal' during 'deal' through drying and redeal
+[22m[39mspray {"item":"hairspray","phase":"deal","man":"Sal","uid":"bought.1","side":"right","price":20,"paid":700,"settled":1233,"taken":1380,"trigger":1778,"pot":160,"winners":["You"],"end":5808,"next":7065,"alongM":1.1188507900948887,"degrees":0.10985975005351058,"dispatch":1778,"given":1779,"dried":2258}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Sal' during 'deal' through drying and redeal[33m 14920[2mms[22m[39m
+[90mstdout[2m | tests/B15061/spray.test.ts[2m > [22m[2mpaid hairspray on 'Donnie' during 'deal' through drying and redeal
+[22m[39mspray {"item":"hairspray","phase":"deal","man":"Donnie","uid":"bought.1","side":"right","price":20,"paid":700,"settled":1233,"taken":1380,"trigger":1778,"pot":160,"winners":["You"],"end":5808,"next":7065,"alongM":0.9545299722500593,"degrees":0.031456972469295415,"dispatch":1778,"given":1779,"dried":2258}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Donnie' during 'deal' through drying and redeal[33m 14951[2mms[22m[39m
+[90mstdout[2m | tests/B15061/spray.test.ts[2m > [22m[2mpaid hairspray on 'Vince' during 'deal' through drying and redeal
+[22m[39mspray {"item":"hairspray","phase":"deal","man":"Vince","uid":"bought.1","side":"right","price":20,"paid":700,"settled":1233,"taken":1380,"trigger":1778,"pot":160,"winners":["You"],"end":5808,"next":7065,"alongM":0.9031829306424521,"degrees":0.03626952360460568,"dispatch":1778,"given":1779,"dried":2258}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Vince' during 'deal' through drying and redeal[33m 14944[2mms[22m[39m
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Sal' during 'before_draw' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Donnie' during 'before_draw' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Vince' during 'before_draw' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Sal' during 'draw' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Donnie' during 'draw' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Vince' during 'draw' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Sal' during 'after_draw' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Donnie' during 'after_draw' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Vince' during 'after_draw' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Sal' during 'showdown' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Donnie' during 'showdown' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Vince' during 'showdown' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Sal' during 'pot' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Donnie' during 'pot' through drying and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15061/spray.test.ts[2m > [22mpaid hairspray on 'Vince' during 'pot' through drying and redeal
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[2m | [22m[33m15 skipped[39m[90m (21)[39m
+[2m   Start at [22m 01:16:11
+[2m   Duration [22m 101.58s[2m (transform 4.91s, setup 0ms, import 5.94s, tests 95.24s, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/f61out/A.json
