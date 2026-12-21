@@ -364,7 +364,12 @@ const wrapGrip = (side: HandSide, shape: ThingShape): Grip => {
   // Its wall on the palm's skin. Along the fingers: the place nearest the wrist where the four fingers close round
   // its far side and the thumb, from the wrist's side, comes to rest on it with its pad within a few millimetres.
   let best: { p: Vec3; curls: number[]; cost: number } | null = null;
-  for (let z = -0.05; z >= -0.0901; z -= 0.004) {
+  // The narrow beer body reaches the clay at the base of the thumb before
+  // the skeleton does. At 66 mm the seated film thumb is 5.62 mm inside
+  // the bottle (B15184). Start one station farther along the fingers;
+  // solve the pad contacts there rather than translating a closed fist.
+  const nearest = shape.kind === "beer_bottle" ? -0.07 : -0.05;
+  for (let z = nearest; z >= -0.0901; z -= 0.004) {
     const p: Vec3 = [t * up, PALM_SKIN_Y - r - 0.0005, z];
     // a thumb that is in the thing before it has closed at all cannot hold it here
     if (fingerDepthInRound(side, 0, 0, { p, q }, r, hh, 1) > 0) continue;
