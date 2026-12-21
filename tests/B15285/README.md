@@ -18,3 +18,13 @@ Both action and busy deadlines must be strictly later than the away tick. At equ
 For adjacent misses: the previous array is detached before new contacts. Only a pending row from the immediately preceding tick can issue a use. Only an event raised by that use creates a resolved row, so a debounced second miss cannot borrow an older event. The ordinal counts identical Sal dart stamps including earlier input moves. Only the matching ordinal on hit + 2 bypasses the answer queue. All resolved entries expire that same shop step, even if the event went unheard. This is a code-path review, not another consecutive-hit run.
 
 Static wrapper start 1: estimate 30 s / cap 60 s, exit 1 before compilation. TypeScript 7.0.2's default export is version-only; ts.sys was absent. See static.log.
+
+Static start 2 (native, same estimate and cap, 16 GiB free): exit 0, no diagnostics (native.log is the unmodified empty output). Four product files and the regression, no stock gate:
+
+```sh
+timeout 60s node_modules/.bin/tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --strict --skipLibCheck --resolveJsonModule --isolatedModules --types node,vite/client src/core/world.ts src/shop/system.ts src/shop/stuck.ts src/scenes/sal/puppet/system.ts tests/B15285/lock.test.ts
+```
+
+The same event's 1.5-second throttle (src/shop/temper.ts) is unchanged. With several ids the physical outcome is per dart; an already throttled use does not issue another body receipt. Scripted requests without the shop's timestamp are not candidates for suppression. If an earlier move has the identical name, actor and timestamp, game.shopGives counts that move before inserting the shop batch. An earlier event from within that batch was already counted when the use was resolved. Vince is a different actor with an independent event. No arm is reserved for a future attempt.
+
+For a content-only join, the test commit 4f06fd14c6c819ede27bae92c96ee0a79eacff7e has T as its parent. Take lock.test.ts from there and the four product changes only from c5ed0d5cf27df249df228add1c2a41858f52eb3e relative to its parent c403f6d49fc39af50176ab2e8d28936f23f4dd16. All raw receipts stay on the evaluation branch.
