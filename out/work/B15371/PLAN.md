@@ -1,0 +1,11 @@
+# B15371 — one private PLAYER visit, no repeat
+
+Await static AA identity, helper and independent hashes. No build or submission under this plan alone. Only after separate GO: one T4, two CPU, 8 GiB, one container, no retry. Target five minutes worker, wait cutoff 535 seconds, hard 600 seconds. Require >5 GiB free locally and on worker. No external host. Use the managed submission and prior existing-call retrieval only.
+
+Open the standalone static site on private loopback with seed 2 only. Trust one browser Sit. Start IWER Quest 3 stereo with two tracked hands, not controllers. Check NVIDIA T4, hardware renderer, both eyes, nonblank distinct views, no visual fallback and clean transport on the first seated unit. Retain raw local-floor joints, wrist residuals, pinch and seat observations. Only raw device motion; no writes to game, state, hands, commands, clocks, scheduler or tests.
+
+At the first request pick the stack with the left hand and cross the line; verify $200→190 with $40 in pot. Wait for the five landed cards at the first pre-draw decision. Lift all five with the right hand, check the game’s joint provenance flag on the fan, then release a deliberate fold. No input thereafter. Observe native result and pot push even if uncontested. At hand two check all seats from first-hand contributions and awards plus any odd carry and the other three antes. Stop at the second request without paying or touching the watch.
+
+Commit partial evidence on the private Volume after each observed stereo pair and on error. Return eligible files only with size and digest verification. This tests emulated input in a browser, not hardware tracking or a real headset.
+
+The input file is out/work/B15371/probe/device.js at companion commit 4941c0aeeb63c5a5c104626df9439c922212dec7, SHA-256 ed2ef785e79ca9104719ae0828cc4ee5a7ba2d03e9d59dc15c75c9879ee22c78. It is staged unmodified beside iwer.min.js (2.9.2; SHA-256 954dbf377dd0dd192392cc891e6431b481c637c00cc0f12b7620ad07bfb6e844). The headset route treats each tracked hand as 25 joints, not a controller. Sampled world happenings are one-tick values, so the observer lists event gaps; never infer the missing events. Check persistent state before and after the push. A report too large for managed retrieval remains in the private Volume with a compact summary omitting high-frequency rows and frame intervals.
