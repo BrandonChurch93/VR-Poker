@@ -1,0 +1,117 @@
+Mon Dec 21 12:30:49 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8306913280 17820889088  32% /
+
+ RUN  v4.1.12 /home/user/workspace/voice
+
+ × |unit| tests/B16359/lane.test.ts > one slot: paid > shuffle > chosen moves > gesture, mp3=false 147ms
+   → expected [ 'audio/opus/voice/G3.07.ogg', …(2) ] to deeply equal [ 'audio/opus/voice/G3.07.ogg', …(2) ]
+ × |unit| tests/B16359/lane.test.ts > one slot: paid > shuffle > chosen moves > gesture, mp3=true 8ms
+   → expected [ 'audio/mp3/voice/G3.07.mp3', …(2) ] to deeply equal [ 'audio/mp3/voice/G3.07.mp3', …(2) ]
+ ✓ |unit| tests/B16359/lane.test.ts > does not fetch a missing, deferred, non-local, withdrawn or unrelated line 7ms
+ × |unit| tests/B16359/lane.test.ts > a queued local read stays single in flight; a canceled follower never starts 6ms
+   → expected [] to deeply equal [ 'audio/opus/voice/A6.08.ogg' ]
+ ✓ |unit| tests/B16359/lane.test.ts > a silent cue cannot be replayed when its pack becomes local after the cue 6ms
+stdout | tests/B16359/first-check.test.ts > one local check matches the ready table through Sal's instruction and the player's bet
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+ × |unit| tests/B16359/first-check.test.ts > one local check matches the ready table through Sal's instruction and the player's bet 381ms
+   → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16359/first-check.test.ts > one local check matches the ready table through Sal's instruction and the player's bet
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ hand tests/B16359/first-check.test.ts:114:60
+    112|   else { await warm; await loader.idle(); }
+    113|   expect(loader.fileState(check)).toBe(slow ? "waiting" : "loaded");
+    114|   expect(isPackedAudioReady("audio/opus/voice/A6.08.ogg")).toBe(true);
+       |                                                            ^
+    115|   vi.spyOn(sound, "lineReady").mockImplementation(page.lineReady);
+    116|   page.setLinesSetOff(linesSetOff);
+ ❯ tests/B16359/first-check.test.ts:199:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/B16359/lane.test.ts > one slot: paid > shuffle > chosen moves > gesture, mp3=false
+AssertionError: expected [ 'audio/opus/voice/G3.07.ogg', …(2) ] to deeply equal [ 'audio/opus/voice/G3.07.ogg', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "audio/opus/voice/G3.07.ogg",
+    "audio/opus/voice/A2.01.ogg",
+-   "audio/opus/voice/A6.08.ogg",
++   "audio/opus/voice/F1.23.ogg",
+  ]
+
+ ❯ tests/B16359/lane.test.ts:76:22
+     74|     for (let i = 1; i <= order.length; i++) {
+     75|       await draw();
+     76|       expect(read()).toEqual(order.slice(0, i).map(voice));
+       |                      ^
+     77|     }
+     78|     await draw();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/B16359/lane.test.ts > one slot: paid > shuffle > chosen moves > gesture, mp3=true
+AssertionError: expected [ 'audio/mp3/voice/G3.07.mp3', …(2) ] to deeply equal [ 'audio/mp3/voice/G3.07.mp3', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "audio/mp3/voice/G3.07.mp3",
+    "audio/mp3/voice/A2.01.mp3",
+-   "audio/mp3/voice/A6.08.mp3",
++   "audio/mp3/voice/F1.23.mp3",
+  ]
+
+ ❯ tests/B16359/lane.test.ts:76:22
+     74|     for (let i = 1; i <= order.length; i++) {
+     75|       await draw();
+     76|       expect(read()).toEqual(order.slice(0, i).map(voice));
+       |                      ^
+     77|     }
+     78|     await draw();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/B16359/lane.test.ts > a queued local read stays single in flight; a canceled follower never starts
+AssertionError: expected [] to deeply equal [ 'audio/opus/voice/A6.08.ogg' ]
+
+- Expected
++ Received
+
+- [
+-   "audio/opus/voice/A6.08.ogg",
+- ]
++ []
+
+ ❯ tests/B16359/lane.test.ts:120:20
+    118|     queued.push(fold);
+    119|     for (let n = 0; n < 5; n++) await draw();
+    120|     expect(read()).toEqual([voice(check)]);
+       |                    ^
+    121|     queued.length = 0;
+    122|     w.talk.coming = [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 2 passed (6)
+   Start at  12:30:51
+   Duration  4.32s (transform 4.91s, setup 0ms, import 6.72s, tests 556ms, environment 0ms)
+
+Mon Dec 21 12:30:56 UTC 2026
+exit 1

@@ -1,0 +1,110 @@
+Mon Dec 21 12:31:26 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8307040256 17820762112  32% /
+
+ RUN  v4.1.12 /home/user/workspace/voice
+
+ ✓ |unit| tests/B16359/lane.test.ts > one slot: paid > shuffle > chosen moves > gesture, mp3=false 142ms
+ ✓ |unit| tests/B16359/lane.test.ts > one slot: paid > shuffle > chosen moves > gesture, mp3=true 7ms
+ ✓ |unit| tests/B16359/lane.test.ts > does not fetch a missing, deferred, non-local, withdrawn or unrelated line 4ms
+ ✓ |unit| tests/B16359/lane.test.ts > a queued local read stays single in flight; a canceled follower never starts 5ms
+ ✓ |unit| tests/B16359/lane.test.ts > a silent cue cannot be replayed when its pack becomes local after the cue 4ms
+stdout | tests/B16359/first-check.test.ts > one local check matches the ready table through Sal's instruction and the player's bet
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16359/first-check.test.ts > one local check matches the ready table through Sal's instruction and the player's bet
+{"slow":false,"seen":4350,"loaded":4350,"calls":35,"complete":-1,"requests":["audio/manifest.json","packs/manifest.json","index","packs/room.bin","packs/opening.bin","packs/first.bin","packs/effects.bin","packs/later.bin","packs/music.bin"],"inputLog":[[3569,"shortcut:16356:1:1:5:ante:a"],[4800,"shortcut:16356:1:1:11:turn:b"]],"tick":4810,"lines":[{"lineId":"A6.08","speaker":"Donnie","what":"line","startTick":4358,"setOffTick":4346,"endTick":4398,"cutTick":null,"momentId":"A6.m01"},{"lineId":"E2.02","speaker":"Sal","what":"line","startTick":4448,"setOffTick":4346,"endTick":4749,"cutTick":null,"momentId":"E2.m02"}],"captions":["A6.08:4362:4398","E2.02:4456:4617","E2.02:4617:4749"],"starts":[{"id":"A2.01","at":3650,"when":60.83333333333308,"offset":0},{"id":"A6.08","at":4360,"when":72.66666666666588,"offset":0},{"id":"E2.02","at":4450,"when":74.16666666666579,"offset":0},{"id":"D1.01","at":4750,"when":79.1666666666655,"offset":0}],"hashes":{"game":"1b622880dd9fdb57c0af7b52dfa50d2b4a3fc6995d013ea7b97ca48d93e21637","hands":"7aec42d84e8174a0bb08b34165ed81081d8ff0cf0a43ab79994f4da37fc756bd","talk":"ababfdb9856365a24f900bdbcfd603cb99911ccbb4f7c18431df25c1265f0bed","captions":"7159f337b3b118809482d764577b9317534a16dc44f6d0b48cd1805d2511ccae","inputs":"893ef2a3590809c961640c3c04f44d762e3557a2b20346670c41acc5c8bfa037"},"events":"2f243573179325ee9d668d2c0696e89c585dbf5f61462dbd626e1aec970733bf","sound":"3adc3cff53f5b18340123e32e056fc12bd5104f8ea0e6dcfe62c21c4b9cb10d9","rng":"8e9c50314def92fbf58e89139e6e245df30d989900b4a95c33b4a60bbfee98d7","pot":50,"dollars":180,"streams":48}
+
+stdout | tests/B16359/first-check.test.ts > one local check matches the ready table through Sal's instruction and the player's bet
+{"slow":true,"seen":4350,"loaded":4353,"calls":[["A6.08",4350]],"complete":4352,"requests":["audio/manifest.json","packs/manifest.json","index","packs/room.bin","packs/opening.bin","packs/first.bin","packs/effects.bin","packs/music.bin"],"inputLog":[[3569,"shortcut:16356:1:1:5:ante:a"],[4800,"shortcut:16356:1:1:11:turn:b"]],"tick":4810,"lines":[{"lineId":"A6.08","speaker":"Donnie","what":"line","startTick":4358,"setOffTick":4346,"endTick":4398,"cutTick":null,"momentId":"A6.m01"},{"lineId":"E2.02","speaker":"Sal","what":"line","startTick":4448,"setOffTick":4346,"endTick":4749,"cutTick":null,"momentId":"E2.m02"}],"captions":["A6.08:4362:4398","E2.02:4456:4617","E2.02:4617:4749"],"starts":[{"id":"D4.05","at":3521,"when":58.68333333333311,"offset":0},{"id":"A2.01","at":3650,"when":60.83333333333308,"offset":0},{"id":"A6.08","at":4360,"when":72.66666666666588,"offset":0},{"id":"E2.02","at":4450,"when":74.16666666666579,"offset":0}],"hashes":{"game":"1b622880dd9fdb57c0af7b52dfa50d2b4a3fc6995d013ea7b97ca48d93e21637","hands":"7aec42d84e8174a0bb08b34165ed81081d8ff0cf0a43ab79994f4da37fc756bd","talk":"d7dd5f570c00898f262d0eb4cf84f46c8289d29110c41bdd48670b4f7e3fe115","captions":"041d43117305271c19151e54cf9ee6bbbd9994c01690da1e25893d5906d5b693","inputs":"893ef2a3590809c961640c3c04f44d762e3557a2b20346670c41acc5c8bfa037"},"events":"2f243573179325ee9d668d2c0696e89c585dbf5f61462dbd626e1aec970733bf","sound":"2e5020094db9c27d3dcb408e126f6bf2ac2aa2d8f1d14ddb71adb56a1402bdef","rng":"deb92854179da9dfcb229453253e408e3d77a35367ed8d8adec0a233bc239b9c","pot":50,"dollars":180,"streams":45}
+
+ × |unit| tests/B16359/first-check.test.ts > one local check matches the ready table through Sal's instruction and the player's bet 12287ms
+   → expected { …(12) } to deeply equal { …(12) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16359/first-check.test.ts > one local check matches the ready table through Sal's instruction and the player's bet
+AssertionError: expected { …(12) } to deeply equal { …(12) }
+
+- Expected
++ Received
+
+@@ -5,15 +5,15 @@
+      "E2.02:4617:4749",
+    ],
+    "dollars": 180,
+    "events": "2f243573179325ee9d668d2c0696e89c585dbf5f61462dbd626e1aec970733bf",
+    "hashes": {
+-     "captions": "7159f337b3b118809482d764577b9317534a16dc44f6d0b48cd1805d2511ccae",
++     "captions": "041d43117305271c19151e54cf9ee6bbbd9994c01690da1e25893d5906d5b693",
+      "game": "1b622880dd9fdb57c0af7b52dfa50d2b4a3fc6995d013ea7b97ca48d93e21637",
+      "hands": "7aec42d84e8174a0bb08b34165ed81081d8ff0cf0a43ab79994f4da37fc756bd",
+      "inputs": "893ef2a3590809c961640c3c04f44d762e3557a2b20346670c41acc5c8bfa037",
+-     "talk": "ababfdb9856365a24f900bdbcfd603cb99911ccbb4f7c18431df25c1265f0bed",
++     "talk": "d7dd5f570c00898f262d0eb4cf84f46c8289d29110c41bdd48670b4f7e3fe115",
+    },
+    "inputLog": [
+      [
+        3569,
+        "shortcut:16356:1:1:5:ante:a",
+@@ -44,11 +44,11 @@
+        "startTick": 4448,
+        "what": "line",
+      },
+    ],
+    "pot": 50,
+-   "rng": "8e9c50314def92fbf58e89139e6e245df30d989900b4a95c33b4a60bbfee98d7",
++   "rng": "deb92854179da9dfcb229453253e408e3d77a35367ed8d8adec0a233bc239b9c",
+    "seats": {
+      "Donnie": {
+        "bluffing": false,
+        "cards": [
+          {
+@@ -207,11 +207,11 @@
+        "swapped": null,
+        "tellsShowing": [],
+        "topUpsTonight": 0,
+      },
+    },
+-   "sound": "3adc3cff53f5b18340123e32e056fc12bd5104f8ea0e6dcfe62c21c4b9cb10d9",
++   "sound": "2e5020094db9c27d3dcb408e126f6bf2ac2aa2d8f1d14ddb71adb56a1402bdef",
+    "starts": [
+      {
+        "at": 1,
+        "id": "E1.01",
+        "offset": 0,
+@@ -352,15 +352,9 @@
+      {
+        "at": 4450,
+        "id": "E2.02",
+        "offset": 0,
+        "when": 74.16666666666579,
+-     },
+-     {
+-       "at": 4750,
+-       "id": "D1.01",
+-       "offset": 0,
+-       "when": 79.1666666666655,
+      },
+    ],
+    "tick": 4810,
+  }
+
+ ❯ tests/B16359/first-check.test.ts:215:24
+    213|   expect(local.loaded).toBeLessThan(ready.result.lines[0].startTick);
+    214|   expect(local.loaded).toBeGreaterThanOrEqual(local.complete);
+    215|   expect(local.result).toEqual(ready.result);
+       |                        ^
+    216| }, 120_000);
+    217|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 5 passed (6)
+   Start at  12:31:28
+   Duration  16.17s (transform 4.49s, setup 0ms, import 6.52s, tests 12.45s, environment 0ms)
+
+Mon Dec 21 12:31:44 UTC 2026
+exit 1
