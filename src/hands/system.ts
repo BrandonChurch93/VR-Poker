@@ -289,7 +289,7 @@ const PINCH_INDEX_OUT_M = 0.0417;
 const indexInAtPalm = (side: HandSide, h: Pick<HandInput, "wrist" | "joints">): boolean =>
   h.joints !== null && h.joints.length >= 25 * 7 && dist(jointPlace(h.joints, JOINT["index-finger-tip"]), toRoom(h.wrist, palmPointLocal(side))) <= PINCH_INDEX_OUT_M;
 export const isClosed = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch >= T.grabPinch || fistOf(h.curl) >= T.grabFist;
-const isOpen = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch <= T.releasePinch && fistOf(h.curl) <= T.releaseFist;
+export const isOpen = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch <= T.releasePinch && fistOf(h.curl) <= T.releaseFist;
 
 const same3 = (a: Vec3, b: Vec3) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
 const samePose = (a: Pose, b: Pose) => same3(a.p, b.p) && a.q[0] === b.q[0] && a.q[1] === b.q[1] && a.q[2] === b.q[2] && a.q[3] === b.q[3];
