@@ -1,0 +1,189 @@
+Mon Dec 21 10:41:46 UTC 2026
+e2d883495c900965f25faa0f6b50a43aad9b485e
+d1ba9e6f4637b372157c1968d46ebc2c0539fe43
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11320225792 14807576576  44% /
+++ timeout 520s node_modules/.bin/vitest run --project unit --maxWorkers=1 tests/B16203/visibility.test.ts tests/B16208/visibility.test.ts tests/hands.keys-offer.test.ts tests/hands.mouse-keys-repress.test.ts tests/game.short-offer.test.ts tests/hands.gestures.test.ts tests/paid-flights-b14865/flight.test.ts
+
+ RUN  v4.1.12 <checkout>
+
+ ✓  unit  tests/hands.gestures.test.ts (10 tests) 2097ms
+     ✓ detects glance angle and distance thresholds accurately for watch.up  952ms
+     ✓ produces bit-exact identical world.hands, world.things, moves, and presses across two independent full gesture runs  507ms
+ ✓  unit  tests/game.short-offer.test.ts (8 tests) 49625ms
+   ✓ a real mouse retrieves and re-offers the same stack; only two actual stacks pay  35846ms
+   ✓ a latched short will not fund A from the pile; laying it back restores the top-up  13723ms
+stdout | tests/B16203/visibility.test.ts > controller / deliberate: a visible deliberate opening is needed to stake
+B16203 {"kind":"controller","route":"deliberate","offer":9108,"deadline":10308,"start":9109,"samples":349,"changes":[],"blocked":[],"hold":9191,"released":9257,"intent":9257,"reading":9276,"moves":[[9348,"stake_keys"]],"events":[[9348,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9276,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9348,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > controller / obscured-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"controller","route":"obscured-open","offer":9108,"deadline":10308,"start":9109,"samples":670,"changes":[[9257,"visible-blurred"],[9260,"visible"]],"blocked":[9257,9258,9259,9260],"hold":9191,"released":9257,"intent":9579,"reading":9598,"moves":[[9670,"stake_keys"]],"events":[[9670,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open obscured","visibility":"visible-blurred","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9260,"note":"visible again","visibility":"visible","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.8719920999999999,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9513,"note":"fresh close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014554,0.744,0.0417336],"beyond":true,"stage":"keys_offer"},{"t":9579,"note":"fresh open","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9598,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9670,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > controller / first-visible-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"controller","route":"first-visible-open","offer":9108,"deadline":10308,"start":9109,"samples":667,"changes":[[9257,"hidden"],[9257,"visible"]],"blocked":[9257],"hold":9191,"released":9257,"intent":9576,"reading":9595,"moves":[[9667,"stake_keys"]],"events":[[9667,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9510,"note":"fresh close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014554,0.744,0.0417336],"beyond":true,"stage":"keys_offer"},{"t":9576,"note":"fresh open","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9595,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9667,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > controller / held-then-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"controller","route":"held-then-open","offer":9108,"deadline":10308,"start":9109,"samples":361,"changes":[[9257,"hidden"],[9257,"visible"]],"blocked":[9257],"hold":9191,"released":9269,"intent":9269,"reading":9288,"moves":[[9360,"stake_keys"]],"events":[[9360,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"visible still closed","visibility":"visible","blocked":true,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9269,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9288,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9360,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > controller / open-then-interrupt: a visible deliberate opening is needed to stake
+B16203 {"kind":"controller","route":"open-then-interrupt","offer":9108,"deadline":10308,"start":9109,"samples":349,"changes":[[9258,"hidden"],[9258,"visible"]],"blocked":[9258],"hold":9191,"released":9257,"intent":9257,"reading":9276,"moves":[[9348,"stake_keys"]],"events":[[9348,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9276,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9348,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > tracked / deliberate: a visible deliberate opening is needed to stake
+B16203 {"kind":"tracked","route":"deliberate","offer":9108,"deadline":10308,"start":9109,"samples":349,"changes":[],"blocked":[],"hold":9191,"released":9257,"intent":9257,"reading":9276,"moves":[[9348,"stake_keys"]],"events":[[9348,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086086,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9276,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9348,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > tracked / obscured-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"tracked","route":"obscured-open","offer":9108,"deadline":10308,"start":9109,"samples":670,"changes":[[9257,"visible-blurred"],[9260,"visible"]],"blocked":[9257,9258,9259,9260],"hold":9191,"released":9257,"intent":9579,"reading":9598,"moves":[[9670,"stake_keys"]],"events":[[9670,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086086,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open obscured","visibility":"visible-blurred","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9260,"note":"visible again","visibility":"visible","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.8719920999999999,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9513,"note":"fresh close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014554,0.744,0.0417336],"beyond":true,"stage":"keys_offer"},{"t":9579,"note":"fresh open","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9598,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9670,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > tracked / first-visible-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"tracked","route":"first-visible-open","offer":9108,"deadline":10308,"start":9109,"samples":667,"changes":[[9257,"hidden"],[9257,"visible"]],"blocked":[9257],"hold":9191,"released":9257,"intent":9576,"reading":9595,"moves":[[9667,"stake_keys"]],"events":[[9667,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086086,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9510,"note":"fresh close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014554,0.744,0.0417336],"beyond":true,"stage":"keys_offer"},{"t":9576,"note":"fresh open","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9595,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9667,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > tracked / held-then-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"tracked","route":"held-then-open","offer":9108,"deadline":10308,"start":9109,"samples":361,"changes":[[9257,"hidden"],[9257,"visible"]],"blocked":[9257],"hold":9191,"released":9269,"intent":9269,"reading":9288,"moves":[[9360,"stake_keys"]],"events":[[9360,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086086,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"visible still closed","visibility":"visible","blocked":true,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9269,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9288,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9360,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > tracked / open-then-interrupt: a visible deliberate opening is needed to stake
+B16203 {"kind":"tracked","route":"open-then-interrupt","offer":9108,"deadline":10308,"start":9109,"samples":349,"changes":[[9258,"hidden"],[9258,"visible"]],"blocked":[9258],"hold":9191,"released":9257,"intent":9257,"reading":9276,"moves":[[9348,"stake_keys"]],"events":[[9348,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086086,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9276,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9348,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+ ✓  unit  tests/B16203/visibility.test.ts (10 tests) 83827ms
+   ✓ controller / deliberate: a visible deliberate opening is needed to stake  9463ms
+   ✓ controller / obscured-open: a visible deliberate opening is needed to stake  9407ms
+   ✓ controller / first-visible-open: a visible deliberate opening is needed to stake  8902ms
+   ✓ controller / held-then-open: a visible deliberate opening is needed to stake  8008ms
+   ✓ controller / open-then-interrupt: a visible deliberate opening is needed to stake  7848ms
+   ✓ tracked / deliberate: a visible deliberate opening is needed to stake  6978ms
+   ✓ tracked / obscured-open: a visible deliberate opening is needed to stake  8606ms
+   ✓ tracked / first-visible-open: a visible deliberate opening is needed to stake  8446ms
+   ✓ tracked / held-then-open: a visible deliberate opening is needed to stake  7962ms
+   ✓ tracked / open-then-interrupt: a visible deliberate opening is needed to stake  8136ms
+stdout | tests/B16208/visibility.test.ts > blocked ten: the release sample alone decides
+short preserved [ 'stack.You.12', 'stack.You.13' ] {
+  scenario: 'blocked ten',
+  marks: { turn: 2772, short: 2955, over: 3073, safe: 3170 },
+  tick: 3170,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'controller'
+}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  scenario: 'blocked ten',
+  marks: { turn: 2772, short: 2955, over: 3073, safe: 3170 },
+  tick: 3353,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'controller'
+}
+
+stdout | tests/B16208/visibility.test.ts > viewer gap ten: the release sample alone decides
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  scenario: 'viewer gap ten',
+  marks: { turn: 2772, short: 2955, over: 3073 },
+  tick: 3165,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'controller'
+}
+
+stdout | tests/B16208/visibility.test.ts > blocked discard: the release sample alone decides
+blocked discard [ 'card.22' ] {
+  scenario: 'blocked discard',
+  marks: {},
+  tick: 2480,
+  pushes: [],
+  calls: [],
+  due: 0,
+  past: 0,
+  cash: 190,
+  pot: 40,
+  grip: null,
+  reader: 'tracked'
+}
+
+stdout | tests/B16208/visibility.test.ts > blocked fan: the release sample alone decides
+blocked fan [ 'card.3', 'card.6', 'card.10', 'card.14', 'card.22' ] {
+  scenario: 'blocked fan',
+  marks: {},
+  tick: 2318,
+  pushes: [],
+  calls: [],
+  due: 0,
+  past: 0,
+  cash: 190,
+  pot: 40,
+  grip: null,
+  reader: 'controller'
+}
+
+ ✓  unit  tests/B16208/visibility.test.ts (4 tests) 25644ms
+   ✓ blocked ten: the release sample alone decides  9952ms
+   ✓ viewer gap ten: the release sample alone decides  6902ms
+   ✓ blocked discard: the release sample alone decides  4889ms
+   ✓ blocked fan: the release sample alone decides  3858ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts (28 tests) 30ms
+stdout | tests/hands.mouse-keys-repress.test.ts > cancel 4 ticks after the keys catch, press again and lay on the same arm
+{
+  dwell: 4,
+  reach: 0.5599990591953883,
+  drawn: 0.5599990591953883,
+  speed: 2.199987091921224,
+  clearance: 0.0606377784444918,
+  stepM: 0.03333332741776615
+}
+
+stdout | tests/hands.mouse-keys-repress.test.ts > cancel 20 ticks after the keys catch, press again and lay on the same arm
+{
+  dwell: 20,
+  reach: 0.5599990580981633,
+  drawn: 0.5599990580981633,
+  speed: 2.1999878060343874,
+  clearance: 0.05525401965421522,
+  stepM: 0.03333336011625593
+}
+
+stdout | tests/hands.mouse-keys-repress.test.ts > cancel 120 ticks after the keys catch, press again and lay on the same arm
+{
+  dwell: 120,
+  reach: 0.5599990580981633,
+  drawn: 0.5599990580981633,
+  speed: 2.1999878060343874,
+  clearance: 0.05525401965421522,
+  stepM: 0.03333336011625593
+}
+
+ ✓  unit  tests/hands.mouse-keys-repress.test.ts (3 tests) 27516ms
+   ✓ cancel 4 ticks after the keys catch, press again and lay on the same arm  9854ms
+   ✓ cancel 20 ticks after the keys catch, press again and lay on the same arm  9293ms
+   ✓ cancel 120 ticks after the keys catch, press again and lay on the same arm  8367ms
+ ✓  unit  tests/hands.keys-offer.test.ts (6 tests) 3174ms
+     ✓ a cancelled pointer or one frame of tracking loss does not consent to a stake  433ms
+     ✓ counts the release only inside the offer and still needs the entire settle window  464ms
+     ✓ a cancelled pointer or one frame of tracking loss does not consent to a stake  1338ms
+     ✓ counts the release only inside the offer and still needs the entire settle window  349ms
+     ✓ counts the release only inside the offer and still needs the entire settle window  318ms
+
+ Test Files  7 passed (7)
+      Tests  69 passed (69)
+   Start at  10:41:49
+   Duration  200.84s (transform 3.35s, setup 0ms, import 7.69s, tests 191.91s, environment 1ms)
+
+
+real	3m23.069s
+user	4m9.587s
+sys	0m6.337s
+++ r=0
+++ set +x
+status=0
+Mon Dec 21 10:45:10 UTC 2026
