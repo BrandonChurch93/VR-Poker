@@ -1,6 +1,6 @@
 # Sustained spray: direction and centre balance
 
-Baseline only. No product edit. Base 3621e09e0629250c6bf2147fc239e8b9a985725f, measurement code f639b56a943e873443dfb58b02220c1d8665798e, player blob 51f1d18a757075665009ce9c3083be99fb3ff041. The unchanged public/audio tree is 52c2ca7e1468807d1468c8da4fbdc947368fc2a3. File hashes and complete measurements in baseline.log (SHA-256 217a6c67df5769b16c4313a22b7047bf4ed8738967b056d9f1a1c762624a8614).
+No product edit. Base 3621e09e0629250c6bf2147fc239e8b9a985725f, baseline measurement code f639b56a943e873443dfb58b02220c1d8665798e, player blob 51f1d18a757075665009ce9c3083be99fb3ff041. The unchanged public/audio tree is 52c2ca7e1468807d1468c8da4fbdc947368fc2a3. File hashes and complete measurements in baseline.log (SHA-256 217a6c67df5769b16c4313a22b7047bf4ed8738967b056d9f1a1c762624a8614).
 
 The **centre guard failed** for both codecs. No left/right inversion observed. These are digital energy measurements, not a listening test, a claim that the recording should be perfectly centred, or headset output.
 
@@ -28,3 +28,22 @@ Worst centre windows by dry share: Opus block 337 source and room send +.2709, d
 FFmpeg decode in memory, arithmetic mean duplicated to two channels, no level adjustment. Whole-file integrated changes −2.993 LU Opus and −3.303 LU MP3; loop −2.989 and −3.310 LU. Full-file L/R correlations .0136 and −.0524. True peaks decreased from −9.33 to −12.34 dBTP and −9.37 to −11.47 dBTP. These raw fold figures are not changes measured after HRTF. They caution against assuming a level-neutral fix.
 
 From the repository root run `node tests/B16750/fold.mjs` then `node tests/B16750/serve.mjs`, open the printed loopback address and press Run spray once. The server exits 1 on guard failure. Baseline exit 1, four centre failures only. Setup 1.317 s (60 s estimate, 120 s hard bound, 128 MiB growth allowance); native + fold 52.106 s (120/240 s, 512 MiB allowance); over 15 GiB free before each.
+
+## Test-only counterfactual: do not ship the fold
+
+Third and final start at decea75f8399bc62bc9dcd2240e9f0e293919f35, serve.mjs alone as above. Estimated 150 s, hard cutoff 300 s, 512 MiB growth allowance, 16,189,612,032 bytes free beforehand; 91.618 s elapsed. comparison.log SHA-256 b304127dc14e92208badafd777e00f9f6f978b4289bd2959654e3111f49a54dc. Same diagnostic and direction guards. Stereo control followed by a test-only mono panner input (1/explicit/speakers) for each position and codec. No upstream change, no gain correction. This is not a product A/B deployment.
+
+**Red overall, exit 1.** Twelve trials returned. Four stereo centre diagnostic failures as before. The mono Opus left trial also failed full-loop coverage and first-window coverage; its opening and complete-loop levels are not accepted. No retries. No wrong sign observed on any covered directional window. No guard failure for release, restart, panner setup, row identity, frozen fades, limiter or dry tail. All six pairs matched event arrays. Source and pre-convolver room-send shares differed at most .00702 across windows. Scheduling is not guaranteed sample-identical.
+
+Mono removed dry centre drift (all zero; absolute master share at most .01094) but lowered actual levels substantially. Dry and master columns are median paired RMS changes in dB across windows 1–38 (zero-based) of the first cycle, excluding the opening for every pair. Peaks in dBTP are four-times interpolated estimates on the observed trial including switch and release, using the mixer sinc coefficients with all phases evaluated, not post-limiter or hardware output. Opus left mono peaks cover observed samples only.
+
+| Codec | X (m) | Dry Δ | Master Δ | Dry peak stereo → mono | Master peak stereo → mono |
+|---|---:|---:|---:|---:|---:|
+| Opus | +.57 | −3.74 | −3.72 | −10.48 → −15.01 | −11.69 → −14.81 |
+| Opus | −.57 | −2.13 | −2.13 | −11.58 → −15.16 | −11.78 → −15.28 |
+| Opus | 0 | −3.10 | −3.06 | −13.24 → −17.13 | −13.40 → −16.93 |
+| MP3 | +.57 | −3.86 | −3.86 | −11.91 → −14.57 | −11.80 → −14.36 |
+| MP3 | −.57 | −2.29 | −2.24 | −12.18 → −14.79 | −12.19 → −14.76 |
+| MP3 | 0 | −3.26 | −3.20 | −13.21 → −15.86 | −12.99 → −15.70 |
+
+The direction test provides no evidence of a left/right reversal like the pour. Centre balance alone does not justify this change in level. The separate failed coverage checks further limit conclusions.
