@@ -1,0 +1,252 @@
+018f45df27350889af3234c23d4f6600512f52eb
+7149b70845f278166301e8c17dfe4a2623ce17da
+bb8d190d1fb9e75cdea02b4c8dfb7ad86001c1fd
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17869643776 8258158592  69% /
+Mon Dec 21 11:13:37 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace/fifo
+
+stdout | tests/B16265/fifo.test.ts > seven physical menu orders through one pending ante, service eligibility and showdown
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+game 232 {"kind":"ante_paid","seat":"Donnie","stacks":1,"dollars":10,"allIn":false,"tick":231,"hand":1}
+game 262 {"kind":"ante_paid","seat":"Vince","stacks":1,"dollars":10,"allIn":false,"tick":261,"hand":1}
+game 292 {"kind":"ante_paid","seat":"Sal","stacks":1,"dollars":10,"allIn":false,"tick":291,"hand":1}
+locked 292 {"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,200],"buys":0,"queue":0,"card":200},"pending":{"actor":"You","what":"ante"}}
+contact 343 {"t":342,"p":"shop.card.pick"}
+game 344 {"kind":"thing_done","name":"buy.card","man":null,"happenedTick":342,"tick":343,"hand":1}
+contact 369 {"t":368,"p":"shop.tile:lighter"}
+enqueued 395 {"orderId":"order_1","uid":"bought.1","itemId":"lighter","orderedAtTick":394,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"taking_payment","phaseSinceTick":395,"behindTicks":0,"clockTick":395}
+phase 395 {"o":{"orderId":"order_1","uid":"bought.1","itemId":"lighter","orderedAtTick":394,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"taking_payment","phaseSinceTick":395,"behindTicks":0,"clockTick":395},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,200],"buys":0,"queue":1,"card":190}}
+request 395 {"sp":{"stacks":1,"to":"house","what":"lighter"},"uid":"bought.1"}
+front 395 {"uid":"bought.1","why":"entry","action":"idle","since":344,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 0
+contact 395 {"t":394,"p":"shop.buy"}
+front 396 {"uid":"bought.1","why":"transition","action":"idle","since":344,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1
+game 396 {"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"lighter","tick":395,"hand":1}
+front 397 {"uid":"bought.1","why":"price owed","action":"idle","since":344,"owed":true,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2
+front 400 {"uid":"bought.1","why":"price owed","action":"take the money","since":400,"owed":true,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 5
+contact 421 {"t":420,"p":"shop.back"}
+contact 447 {"t":446,"p":"shop.tile:whiskey_bottle"}
+enqueued 473 {"orderId":"order_2","uid":"bought.2","itemId":"whiskey_bottle","orderedAtTick":472,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":472,"behindTicks":1,"clockTick":473}
+phase 473 {"o":{"orderId":"order_2","uid":"bought.2","itemId":"whiskey_bottle","orderedAtTick":472,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":472,"behindTicks":1,"clockTick":473},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,190],"buys":0,"queue":2,"card":170}}
+contact 473 {"t":472,"p":"shop.buy"}
+contact 499 {"t":498,"p":"shop.back"}
+front 521 {"uid":"bought.1","why":"body busy","action":"take the money","since":400,"owed":false,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 126
+contact 525 {"t":524,"p":"shop.tile:glass"}
+enqueued 551 {"orderId":"order_3","uid":"bought.3","itemId":"glass","orderedAtTick":550,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"queued","phaseSinceTick":550,"behindTicks":1,"clockTick":551}
+phase 551 {"o":{"orderId":"order_3","uid":"bought.3","itemId":"glass","orderedAtTick":550,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"queued","phaseSinceTick":550,"behindTicks":1,"clockTick":551},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,190],"buys":0,"queue":3,"card":160}}
+contact 551 {"t":550,"p":"shop.buy"}
+contact 577 {"t":576,"p":"shop.back"}
+contact 603 {"t":602,"p":"shop.tile:beer"}
+enqueued 629 {"orderId":"order_4","uid":"bought.4","itemId":"beer","orderedAtTick":628,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"queued","phaseSinceTick":628,"behindTicks":1,"clockTick":629}
+phase 629 {"o":{"orderId":"order_4","uid":"bought.4","itemId":"beer","orderedAtTick":628,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"queued","phaseSinceTick":628,"behindTicks":1,"clockTick":629},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,190],"buys":0,"queue":4,"card":150}}
+contact 629 {"t":628,"p":"shop.buy"}
+contact 655 {"t":654,"p":"shop.back"}
+contact 681 {"t":680,"p":"shop.tile:dice"}
+phase 700 {"o":{"orderId":"order_1","uid":"bought.1","itemId":"lighter","orderedAtTick":394,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"reaching_under","phaseSinceTick":700,"behindTicks":304,"clockTick":699,"priceDueSince":396},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,190],"buys":0,"queue":4,"card":150}}
+front 700 {"uid":"bought.1","why":"transition","action":"idle","since":700,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 304
+front 701 {"uid":"bought.1","why":"reach","action":"idle","since":700,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 304
+front 704 {"uid":"bought.1","why":"reach","action":"serve","since":704,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.1","takeOff":false} guardCounter 304
+enqueued 707 {"orderId":"order_5","uid":"bought.5","itemId":"dice","orderedAtTick":706,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"queued","phaseSinceTick":706,"behindTicks":1,"clockTick":707}
+phase 707 {"o":{"orderId":"order_5","uid":"bought.5","itemId":"dice","orderedAtTick":706,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"queued","phaseSinceTick":706,"behindTicks":1,"clockTick":707},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,190],"buys":0,"queue":5,"card":140}}
+contact 707 {"t":706,"p":"shop.buy"}
+front 732 {"uid":"bought.1","why":"reach","action":"serve","since":704,"owed":false,"busy":false,"hold":true,"talk":true,"deal":false,"table":false,"returning":"bought.1","takeOff":false} guardCounter 304
+contact 733 {"t":732,"p":"shop.back"}
+contact 759 {"t":758,"p":"shop.tile:peanuts"}
+enqueued 785 {"orderId":"order_6","uid":"bought.6","itemId":"peanuts","orderedAtTick":784,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"queued","phaseSinceTick":784,"behindTicks":1,"clockTick":785}
+phase 785 {"o":{"orderId":"order_6","uid":"bought.6","itemId":"peanuts","orderedAtTick":784,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"queued","phaseSinceTick":784,"behindTicks":1,"clockTick":785},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,190],"buys":0,"queue":6,"card":130}}
+contact 785 {"t":784,"p":"shop.buy"}
+contact 811 {"t":810,"p":"shop.back"}
+contact 837 {"t":836,"p":"shop.category:Fun and games"}
+phase 849 {"o":{"orderId":"order_1","uid":"bought.1","itemId":"lighter","orderedAtTick":394,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"sliding","phaseSinceTick":849,"behindTicks":304,"clockTick":699,"priceDueSince":396},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,190],"buys":0,"queue":6,"card":130}}
+front 849 {"uid":"bought.1","why":"transition","action":"serve","since":704,"owed":false,"busy":false,"hold":true,"talk":true,"deal":false,"table":false,"returning":"bought.1","takeOff":false} guardCounter 304
+front 850 {"uid":"bought.1","why":"slide","action":"serve","since":704,"owed":false,"busy":false,"hold":true,"talk":true,"deal":false,"table":false,"returning":"bought.1","takeOff":false} guardCounter 304
+contact 863 {"t":862,"p":"shop.tile:ball"}
+front 872 {"uid":"bought.1","why":"slide","action":"serve","since":704,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.1","takeOff":false} guardCounter 304
+enqueued 889 {"orderId":"order_7","uid":"bought.7","itemId":"ball","orderedAtTick":888,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"queued","phaseSinceTick":888,"behindTicks":1,"clockTick":889}
+phase 889 {"o":{"orderId":"order_7","uid":"bought.7","itemId":"ball","orderedAtTick":888,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"queued","phaseSinceTick":888,"behindTicks":1,"clockTick":889},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,190],"buys":0,"queue":7,"card":120}}
+contact 889 {"t":888,"p":"shop.buy"}
+contact 915 {"t":914,"p":"shop.back"}
+delivery 928 {"d":{"orderId":"order_1","itemId":"lighter","spawnedUids":["bought.1"],"evictedUids":[]},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,190],"buys":1,"queue":6,"card":120}}
+front 928 {"uid":"bought.1","why":"delivery","action":"serve","since":704,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.1","takeOff":false} guardCounter undefined
+front 929 {"uid":"bought.2","why":"serve return","action":"serve","since":704,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.1","takeOff":false} guardCounter 457
+game 929 {"kind":"thing_done","name":"buy.lighter","man":null,"happenedTick":927,"tick":928,"hand":1}
+orders 963 {"contacts":["shop.card.pick","shop.tile:lighter","shop.buy","shop.back","shop.tile:whiskey_bottle","shop.buy","shop.back","shop.tile:glass","shop.buy","shop.back","shop.tile:beer","shop.buy","shop.back","shop.tile:dice","shop.buy","shop.back","shop.tile:peanuts","shop.buy","shop.back","shop.category:Fun and games","shop.tile:ball","shop.buy","shop.back"],"intended":["shop.card.pick","shop.tile:lighter","shop.buy","shop.back","shop.tile:whiskey_bottle","shop.buy","shop.back","shop.tile:glass","shop.buy","shop.back","shop.tile:beer","shop.buy","shop.back","shop.tile:dice","shop.buy","shop.back","shop.tile:peanuts","shop.buy","shop.back","shop.category:Fun and games","shop.tile:ball","shop.buy","shop.back"],"refused":[],"maxDepth":7}
+phase 988 {"o":{"orderId":"order_2","uid":"bought.2","itemId":"whiskey_bottle","orderedAtTick":472,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"taking_payment","phaseSinceTick":988,"behindTicks":515,"clockTick":988},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,190],"buys":1,"queue":6,"card":120}}
+request 988 {"sp":{"stacks":2,"to":"house","what":"whiskey_bottle"},"uid":"bought.2"}
+front 988 {"uid":"bought.2","why":"transition","action":"idle","since":988,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 515
+game 989 {"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"whiskey_bottle","tick":988,"hand":1}
+front 990 {"uid":"bought.2","why":"price owed","action":"idle","since":988,"owed":true,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 517
+front 992 {"uid":"bought.2","why":"price owed","action":"take the money","since":992,"owed":true,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 519
+front 1113 {"uid":"bought.2","why":"body busy","action":"take the money","since":992,"owed":false,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 640
+front 1237 {"uid":"bought.2","why":"talk","action":"take the money","since":992,"owed":false,"busy":true,"collecting":true,"hold":true,"talk":true,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 764
+front 1292 {"uid":"bought.2","why":"talk","action":"idle","since":1292,"owed":false,"busy":false,"talk":true,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 819
+phase 1375 {"o":{"orderId":"order_2","uid":"bought.2","itemId":"whiskey_bottle","orderedAtTick":472,"paidDollars":20,"paidStacks":2,"paid":true,"phase":"reaching_under","phaseSinceTick":1375,"behindTicks":901,"clockTick":1374,"priceDueSince":989},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,170],"buys":1,"queue":6,"card":120}}
+front 1375 {"uid":"bought.2","why":"transition","action":"idle","since":1292,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 901
+front 1376 {"uid":"bought.2","why":"reach","action":"serve","since":1376,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.2","takeOff":false} guardCounter 901
+phase 1524 {"o":{"orderId":"order_2","uid":"bought.2","itemId":"whiskey_bottle","orderedAtTick":472,"paidDollars":20,"paidStacks":2,"paid":true,"phase":"sliding","phaseSinceTick":1524,"behindTicks":901,"clockTick":1374,"priceDueSince":989},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,170],"buys":1,"queue":6,"card":120}}
+front 1524 {"uid":"bought.2","why":"transition","action":"serve","since":1376,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.2","takeOff":false} guardCounter 901
+front 1525 {"uid":"bought.2","why":"slide","action":"serve","since":1376,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.2","takeOff":false} guardCounter 901
+delivery 1603 {"d":{"orderId":"order_2","itemId":"whiskey_bottle","spawnedUids":["bought.2"],"evictedUids":[]},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,170],"buys":2,"queue":5,"card":120}}
+front 1603 {"uid":"bought.2","why":"delivery","action":"serve","since":1376,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.2","takeOff":false} guardCounter undefined
+phase 1604 {"o":{"orderId":"order_3","uid":"bought.3","itemId":"glass","orderedAtTick":550,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"taking_payment","phaseSinceTick":1604,"behindTicks":1053,"clockTick":1604},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,170],"buys":2,"queue":5,"card":120}}
+request 1604 {"sp":{"stacks":1,"to":"house","what":"glass"},"uid":"bought.3"}
+front 1604 {"uid":"bought.3","why":"transition","action":"puff his cigar","since":1604,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1053
+game 1604 {"kind":"thing_done","name":"buy.whiskey_bottle","man":null,"happenedTick":1602,"tick":1603,"hand":1}
+front 1605 {"uid":"bought.3","why":"transition","action":"puff his cigar","since":1604,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1054
+game 1605 {"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"glass","tick":1604,"hand":1}
+front 1606 {"uid":"bought.3","why":"price owed","action":"puff his cigar","since":1604,"owed":true,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1055
+front 1820 {"uid":"bought.3","why":"price owed","action":"take the money","since":1820,"owed":true,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1269
+front 1941 {"uid":"bought.3","why":"body busy","action":"take the money","since":1820,"owed":false,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1390
+phase 2120 {"o":{"orderId":"order_3","uid":"bought.3","itemId":"glass","orderedAtTick":550,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"reaching_under","phaseSinceTick":2120,"behindTicks":1568,"clockTick":2119,"priceDueSince":1605},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,160],"buys":2,"queue":5,"card":120}}
+front 2120 {"uid":"bought.3","why":"transition","action":"idle","since":2120,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1568
+front 2121 {"uid":"bought.3","why":"reach","action":"idle","since":2120,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1568
+front 2124 {"uid":"bought.3","why":"reach","action":"serve","since":2124,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.3","takeOff":false} guardCounter 1568
+phase 2269 {"o":{"orderId":"order_3","uid":"bought.3","itemId":"glass","orderedAtTick":550,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"sliding","phaseSinceTick":2269,"behindTicks":1568,"clockTick":2119,"priceDueSince":1605},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,160],"buys":2,"queue":5,"card":120}}
+front 2269 {"uid":"bought.3","why":"transition","action":"serve","since":2124,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.3","takeOff":false} guardCounter 1568
+front 2270 {"uid":"bought.3","why":"slide","action":"serve","since":2124,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.3","takeOff":false} guardCounter 1568
+delivery 2348 {"d":{"orderId":"order_3","itemId":"glass","spawnedUids":["bought.3"],"evictedUids":[]},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,160],"buys":3,"queue":4,"card":120}}
+front 2348 {"uid":"bought.3","why":"delivery","action":"serve","since":2124,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.3","takeOff":false} guardCounter undefined
+front 2349 {"uid":"bought.4","why":"serve return","action":"serve","since":2124,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.3","takeOff":false} guardCounter 1721
+game 2349 {"kind":"thing_done","name":"buy.glass","man":null,"happenedTick":2347,"tick":2348,"hand":1}
+phase 2408 {"o":{"orderId":"order_4","uid":"bought.4","itemId":"beer","orderedAtTick":628,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"taking_payment","phaseSinceTick":2408,"behindTicks":1779,"clockTick":2408},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,160],"buys":3,"queue":4,"card":120}}
+request 2408 {"sp":{"stacks":1,"to":"house","what":"beer"},"uid":"bought.4"}
+front 2408 {"uid":"bought.4","why":"transition","action":"idle","since":2408,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1779
+game 2409 {"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"beer","tick":2408,"hand":1}
+front 2410 {"uid":"bought.4","why":"price owed","action":"idle","since":2408,"owed":true,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1781
+front 2412 {"uid":"bought.4","why":"price owed","action":"take the money","since":2412,"owed":true,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1783
+front 2533 {"uid":"bought.4","why":"body busy","action":"take the money","since":2412,"owed":false,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 1904
+phase 2712 {"o":{"orderId":"order_4","uid":"bought.4","itemId":"beer","orderedAtTick":628,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"reaching_under","phaseSinceTick":2712,"behindTicks":2082,"clockTick":2711,"priceDueSince":2409},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,150],"buys":3,"queue":4,"card":120}}
+front 2712 {"uid":"bought.4","why":"transition","action":"idle","since":2712,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2082
+front 2713 {"uid":"bought.4","why":"reach","action":"idle","since":2712,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2082
+front 2716 {"uid":"bought.4","why":"reach","action":"serve","since":2716,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.4","takeOff":false} guardCounter 2082
+phase 2861 {"o":{"orderId":"order_4","uid":"bought.4","itemId":"beer","orderedAtTick":628,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"sliding","phaseSinceTick":2861,"behindTicks":2082,"clockTick":2711,"priceDueSince":2409},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,150],"buys":3,"queue":4,"card":120}}
+front 2861 {"uid":"bought.4","why":"transition","action":"serve","since":2716,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.4","takeOff":false} guardCounter 2082
+front 2862 {"uid":"bought.4","why":"slide","action":"serve","since":2716,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.4","takeOff":false} guardCounter 2082
+delivery 2940 {"d":{"orderId":"order_4","itemId":"beer","spawnedUids":["bought.4"],"evictedUids":[]},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,150],"buys":4,"queue":3,"card":120}}
+front 2940 {"uid":"bought.4","why":"delivery","action":"serve","since":2716,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.4","takeOff":false} guardCounter undefined
+front 2941 {"uid":"bought.5","why":"serve return","action":"serve","since":2716,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.4","takeOff":false} guardCounter 2235
+game 2941 {"kind":"thing_done","name":"buy.beer","man":null,"happenedTick":2939,"tick":2940,"hand":1}
+phase 3000 {"o":{"orderId":"order_5","uid":"bought.5","itemId":"dice","orderedAtTick":706,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"taking_payment","phaseSinceTick":3000,"behindTicks":2293,"clockTick":3000},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,150],"buys":4,"queue":3,"card":120}}
+request 3000 {"sp":{"stacks":1,"to":"house","what":"dice"},"uid":"bought.5"}
+front 3000 {"uid":"bought.5","why":"transition","action":"sip","since":3000,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2293
+front 3001 {"uid":"bought.5","why":"transition","action":"sip","since":3000,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2294
+game 3001 {"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"dice","tick":3000,"hand":1}
+front 3002 {"uid":"bought.5","why":"price owed","action":"sip","since":3000,"owed":true,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2295
+front 3164 {"uid":"bought.5","why":"price owed","action":"idle","since":3164,"owed":true,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2457
+front 3168 {"uid":"bought.5","why":"price owed","action":"take the money","since":3168,"owed":true,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2461
+front 3289 {"uid":"bought.5","why":"body busy","action":"take the money","since":3168,"owed":false,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2582
+phase 3468 {"o":{"orderId":"order_5","uid":"bought.5","itemId":"dice","orderedAtTick":706,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"reaching_under","phaseSinceTick":3468,"behindTicks":2760,"clockTick":3467,"priceDueSince":3001},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,140],"buys":4,"queue":3,"card":120}}
+front 3468 {"uid":"bought.5","why":"transition","action":"idle","since":3468,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2760
+front 3469 {"uid":"bought.5","why":"reach","action":"idle","since":3468,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2760
+front 3472 {"uid":"bought.5","why":"reach","action":"serve","since":3472,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.5","takeOff":false} guardCounter 2760
+phase 3617 {"o":{"orderId":"order_5","uid":"bought.5","itemId":"dice","orderedAtTick":706,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"sliding","phaseSinceTick":3617,"behindTicks":2760,"clockTick":3467,"priceDueSince":3001},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,140],"buys":4,"queue":3,"card":120}}
+front 3617 {"uid":"bought.5","why":"transition","action":"serve","since":3472,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.5","takeOff":false} guardCounter 2760
+front 3618 {"uid":"bought.5","why":"slide","action":"serve","since":3472,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.5","takeOff":false} guardCounter 2760
+delivery 3696 {"d":{"orderId":"order_5","itemId":"dice","spawnedUids":["bought.5"],"evictedUids":[]},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,140],"buys":5,"queue":2,"card":120}}
+front 3696 {"uid":"bought.5","why":"delivery","action":"serve","since":3472,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.5","takeOff":false} guardCounter undefined
+front 3697 {"uid":"bought.6","why":"serve return","action":"serve","since":3472,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.5","takeOff":false} guardCounter 2913
+game 3697 {"kind":"thing_done","name":"buy.dice","man":null,"happenedTick":3695,"tick":3696,"hand":1}
+phase 3756 {"o":{"orderId":"order_6","uid":"bought.6","itemId":"peanuts","orderedAtTick":784,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"taking_payment","phaseSinceTick":3756,"behindTicks":2971,"clockTick":3756},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,140],"buys":5,"queue":2,"card":120}}
+request 3756 {"sp":{"stacks":1,"to":"house","what":"peanuts"},"uid":"bought.6"}
+front 3756 {"uid":"bought.6","why":"transition","action":"idle","since":3756,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2971
+game 3757 {"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"peanuts","tick":3756,"hand":1}
+front 3758 {"uid":"bought.6","why":"price owed","action":"idle","since":3756,"owed":true,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2973
+front 3760 {"uid":"bought.6","why":"price owed","action":"take the money","since":3760,"owed":true,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 2975
+front 3881 {"uid":"bought.6","why":"body busy","action":"take the money","since":3760,"owed":false,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 3096
+phase 4060 {"o":{"orderId":"order_6","uid":"bought.6","itemId":"peanuts","orderedAtTick":784,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"reaching_under","phaseSinceTick":4060,"behindTicks":3274,"clockTick":4059,"priceDueSince":3757},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,130],"buys":5,"queue":2,"card":120}}
+front 4060 {"uid":"bought.6","why":"transition","action":"idle","since":4060,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 3274
+front 4061 {"uid":"bought.6","why":"reach","action":"idle","since":4060,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 3274
+front 4064 {"uid":"bought.6","why":"reach","action":"serve","since":4064,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.6","takeOff":false} guardCounter 3274
+phase 4209 {"o":{"orderId":"order_6","uid":"bought.6","itemId":"peanuts","orderedAtTick":784,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"sliding","phaseSinceTick":4209,"behindTicks":3274,"clockTick":4059,"priceDueSince":3757},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,130],"buys":5,"queue":2,"card":120}}
+front 4209 {"uid":"bought.6","why":"transition","action":"serve","since":4064,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.6","takeOff":false} guardCounter 3274
+front 4210 {"uid":"bought.6","why":"slide","action":"serve","since":4064,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.6","takeOff":false} guardCounter 3274
+delivery 4288 {"d":{"orderId":"order_6","itemId":"peanuts","spawnedUids":["bought.6"],"evictedUids":[]},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,130],"buys":6,"queue":1,"card":120}}
+front 4288 {"uid":"bought.6","why":"delivery","action":"serve","since":4064,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.6","takeOff":false} guardCounter undefined
+front 4289 {"uid":"bought.7","why":"serve return","action":"serve","since":4064,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.6","takeOff":false} guardCounter 3401
+game 4289 {"kind":"thing_done","name":"buy.peanuts","man":null,"happenedTick":4287,"tick":4288,"hand":1}
+phase 4292 {"o":{"orderId":"order_7","uid":"bought.7","itemId":"ball","orderedAtTick":888,"paidDollars":10,"paidStacks":1,"paid":false,"phase":"taking_payment","phaseSinceTick":4292,"behindTicks":3403,"clockTick":4292},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,130],"buys":6,"queue":1,"card":120}}
+request 4292 {"sp":{"stacks":1,"to":"house","what":"ball"},"uid":"bought.7"}
+front 4292 {"uid":"bought.7","why":"transition","action":"puff his cigar","since":4292,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 3403
+front 4293 {"uid":"bought.7","why":"transition","action":"puff his cigar","since":4292,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 3404
+game 4293 {"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"ball","tick":4292,"hand":1}
+front 4294 {"uid":"bought.7","why":"price owed","action":"puff his cigar","since":4292,"owed":true,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 3405
+front 4476 {"uid":"bought.7","why":"price owed","action":"take the money","since":4476,"owed":true,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 3587
+front 4597 {"uid":"bought.7","why":"body busy","action":"take the money","since":4476,"owed":false,"busy":true,"collecting":true,"hold":true,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 3708
+phase 4776 {"o":{"orderId":"order_7","uid":"bought.7","itemId":"ball","orderedAtTick":888,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"reaching_under","phaseSinceTick":4776,"behindTicks":3886,"clockTick":4775,"priceDueSince":4293},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,120],"buys":6,"queue":1,"card":120}}
+front 4776 {"uid":"bought.7","why":"transition","action":"idle","since":4776,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 3886
+front 4777 {"uid":"bought.7","why":"reach","action":"idle","since":4776,"owed":false,"busy":false,"talk":false,"deal":false,"table":false,"returning":null,"takeOff":false} guardCounter 3886
+front 4780 {"uid":"bought.7","why":"reach","action":"serve","since":4780,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.7","takeOff":false} guardCounter 3886
+phase 4925 {"o":{"orderId":"order_7","uid":"bought.7","itemId":"ball","orderedAtTick":888,"paidDollars":10,"paidStacks":1,"paid":true,"phase":"sliding","phaseSinceTick":4925,"behindTicks":3886,"clockTick":4775,"priceDueSince":4293},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,120],"buys":6,"queue":1,"card":120}}
+front 4925 {"uid":"bought.7","why":"transition","action":"serve","since":4780,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.7","takeOff":false} guardCounter 3886
+front 4926 {"uid":"bought.7","why":"slide","action":"serve","since":4780,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.7","takeOff":false} guardCounter 3886
+delivery 5004 {"d":{"orderId":"order_7","itemId":"ball","spawnedUids":["bought.7"],"evictedUids":[]},"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,120],"buys":7,"queue":0,"card":120}}
+front 5004 {"uid":"bought.7","why":"delivery","action":"serve","since":4780,"owed":false,"busy":false,"hold":true,"talk":false,"deal":false,"table":false,"returning":"bought.7","takeOff":false} guardCounter undefined
+game 5005 {"kind":"thing_done","name":"buy.ball","man":null,"happenedTick":5003,"tick":5004,"hand":1}
+physical 5064 {"uid":"bought.1","things":[["bought.1","lighter","table",true,"lighter"]]}
+physical 5064 {"uid":"bought.2","things":[["bought.2","whiskey_bottle","floor",true,"whiskey_bottle"]]}
+physical 5064 {"uid":"bought.3","things":[["bought.3","glass","table",true,"glass"]]}
+physical 5064 {"uid":"bought.4","things":[["bought.4","beer_bottle","table",true,"beer"]]}
+physical 5064 {"uid":"bought.5","things":[["bought.5","die","table",true,"dice"],["bought.5.2","die","table",true,"dice"]]}
+physical 5064 {"uid":"bought.6","things":[["bought.6","peanut_bowl","floor",true,"peanuts"]]}
+physical 5064 {"uid":"bought.7","things":[["bought.7","ball","table",true,"ball"]]}
+before ante 5064 {"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,120],"buys":7,"queue":0,"card":120},"pending":{"actor":"You","what":"ante"}}
+poker 5064 {"p":{"actor":"You","what":"ante"},"paths":[{"do":"take","hand":"left","thing":"stack.You.13"},{"do":"put","hand":"left","at":[0,0.04]},{"do":"rest","hand":"left"}]}
+game 5262 {"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":5261,"hand":1}
+game 5563 {"kind":"deal_done","seatsDealt":["Donnie","You","Vince","Sal"],"tick":5562,"hand":1}
+game 6150 {"kind":"move","seat":"Donnie","round":"before_draw","move":"bet","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"bluff_bets","words":"he holds less than a pair and bets anyway: his bluff came up"},"tick":6149,"hand":1}
+poker 6185 {"p":{"actor":"You","what":"turn"},"paths":[{"do":"take","hand":"right","thing":"fan.You"},{"do":"look","hand":"right"},{"do":"take","hand":"left","thing":"stack.You.11"},{"do":"put","hand":"left","at":[0,0.0400001],"on":"stack.You.13"},{"do":"rest","hand":"left"}]}
+game 6465 {"kind":"move","seat":"You","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":6464,"hand":1}
+game 6643 {"kind":"move","seat":"Vince","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_calls","words":"he holds one pair and calls"},"tick":6642,"hand":1}
+game 6832 {"kind":"move","seat":"Sal","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"weak_calls","words":"he holds less than a pair and stays in: this is one of his loose hands"},"tick":6831,"hand":1}
+poker 7160 {"p":{"actor":"You","what":"draw"},"paths":[{"do":"knock","hand":"left"},{"do":"rest","hand":"left"}]}
+game 7820 {"kind":"move","seat":"Donnie","round":"after_draw","move":"bet","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_bets","words":"he holds one pair and bets it: this is one of his loose hands"},"tick":7819,"hand":1}
+poker 7855 {"p":{"actor":"You","what":"turn"},"paths":[{"do":"take","hand":"left","thing":"stack.You.9"},{"do":"put","hand":"left","at":[0,0.0400001],"on":"stack.You.13"},{"do":"take","hand":"left","thing":"stack.You.7"},{"do":"put","hand":"left","at":[0,0.0400001],"on":"stack.You.9"},{"do":"rest","hand":"left"}]}
+game 8173 {"kind":"move","seat":"You","round":"after_draw","move":"call","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":8172,"hand":1}
+game 8266 {"kind":"move","seat":"Vince","round":"after_draw","move":"call","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_calls","words":"he holds one pair and calls"},"tick":8265,"hand":1}
+game 8464 {"kind":"move","seat":"Sal","round":"after_draw","move":"call","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_calls","words":"he holds one pair and calls"},"tick":8463,"hand":1}
+game 8700 {"kind":"showdown_started","seats":["Donnie","You","Vince","Sal"],"tick":8699,"hand":1}
+poker 8875 {"p":{"actor":"You","what":"show"},"paths":[{"do":"show","hand":"right","seconds":1.7999999999999998},{"do":"look","hand":"right"}]}
+game 8883 {"kind":"thing_done","name":"stare.start","man":"Sal","happenedTick":8882,"tick":8882,"hand":1}
+game 9026 {"kind":"thing_done","name":"stare.end","man":"Sal","happenedTick":9025,"tick":9025,"hand":1}
+game 9387 {"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":9386,"hand":1}
+game 9993 {"kind":"pot_pushed","to":["You"],"tick":9992,"hand":1}
+game 10133 {"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":240,"Vince":160,"Sal":160},"tick":10132,"hand":1}
+receipt 10133 {"uid":"bought.1","id":"order_1","item":"lighter","price":10,"tap":394,"request":[395],"debit":[395],"reach":[700],"slide":[849],"delivery":[928],"behind":304,"counts":{"entry":1,"transition":3,"price owed":124,"body busy":179,"reach":148,"slide":78,"delivery":1},"actual":["bought.1"]}
+receipt 10133 {"uid":"bought.2","id":"order_2","item":"whiskey_bottle","price":20,"tap":472,"request":[988],"debit":[988],"reach":[1375],"slide":[1524],"delivery":[1603],"behind":901,"counts":{"fifo":455,"serve return":59,"transition":4,"price owed":123,"body busy":124,"talk":138,"reach":148,"slide":78,"delivery":1},"actual":["bought.2"]}
+receipt 10133 {"uid":"bought.3","id":"order_3","item":"glass","price":10,"tap":550,"request":[1604],"debit":[1604],"reach":[2120],"slide":[2269],"delivery":[2348],"behind":1568,"counts":{"fifo":1052,"transition":4,"price owed":335,"body busy":179,"reach":148,"slide":78,"delivery":1},"actual":["bought.3"]}
+receipt 10133 {"uid":"bought.4","id":"order_4","item":"beer","price":10,"tap":628,"request":[2408],"debit":[2408],"reach":[2712],"slide":[2861],"delivery":[2940],"behind":2082,"counts":{"fifo":1719,"serve return":59,"transition":4,"price owed":123,"body busy":179,"reach":148,"slide":78,"delivery":1},"actual":["bought.4"]}
+receipt 10133 {"uid":"bought.5","id":"order_5","item":"dice","price":10,"tap":706,"request":[3000],"debit":[3000],"reach":[3468],"slide":[3617],"delivery":[3696],"behind":2760,"counts":{"fifo":2233,"serve return":59,"transition":4,"price owed":287,"body busy":179,"reach":148,"slide":78,"delivery":1},"actual":["bought.5","bought.5.2"]}
+receipt 10133 {"uid":"bought.6","id":"order_6","item":"peanuts","price":10,"tap":784,"request":[3756],"debit":[3756],"reach":[4060],"slide":[4209],"delivery":[4288],"behind":3274,"counts":{"fifo":2911,"serve return":59,"transition":4,"price owed":123,"body busy":179,"reach":148,"slide":78,"delivery":1},"actual":["bought.6"]}
+receipt 10133 {"uid":"bought.7","id":"order_7","item":"ball","price":10,"tap":888,"request":[4292],"debit":[4292],"reach":[4776],"slide":[4925],"delivery":[5004],"behind":3886,"counts":{"fifo":3399,"serve return":3,"transition":4,"price owed":303,"body busy":179,"reach":148,"slide":78,"delivery":1},"actual":["bought.7"]}
+stop 10133 {"ledger":{"hand":1,"step":32,"stage":"none","pending":"start_hand","pot":0,"cash":[160,160,160,240],"buys":7,"queue":0,"card":240},"seen":4610,"unused":0,"maxDepth":7,"held":[],"short":[],"full":[],"refund":[],"queue":[],"history":[{"itemId":"lighter","tick":928,"priceDollars":10,"uid":"bought.1"},{"itemId":"whiskey_bottle","tick":1603,"priceDollars":20,"uid":"bought.2"},{"itemId":"glass","tick":2348,"priceDollars":10,"uid":"bought.3"},{"itemId":"beer","tick":2940,"priceDollars":10,"uid":"bought.4"},{"itemId":"dice","tick":3696,"priceDollars":10,"uid":"bought.5"},{"itemId":"peanuts","tick":4288,"priceDollars":10,"uid":"bought.6"},{"itemId":"ball","tick":5004,"priceDollars":10,"uid":"bought.7"}],"skipped":[],"contacts":["shop.card.pick","shop.tile:lighter","shop.buy","shop.back","shop.tile:whiskey_bottle","shop.buy","shop.back","shop.tile:glass","shop.buy","shop.back","shop.tile:beer","shop.buy","shop.back","shop.tile:dice","shop.buy","shop.back","shop.tile:peanuts","shop.buy","shop.back","shop.category:Fun and games","shop.tile:ball","shop.buy","shop.back"],"faults":[]}
+
+ ✓ |unit| tests/B16265/fifo.test.ts > seven physical menu orders through one pending ante, service eligibility and showdown 25213ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:13:39
+   Duration  29.94s (transform 3.64s, setup 0ms, import 4.55s, tests 25.21s, environment 0ms)
+
+
+real	0m32.367s
+user	0m43.038s
+sys	0m1.747s
+Mon Dec 21 11:14:09 UTC 2026
+## agent/b16265-fifo
+exit=0
