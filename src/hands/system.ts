@@ -1327,6 +1327,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const onRail = layout.feltRadius !== undefined && layout.railRise !== undefined && Math.hypot(lowestAt[0], lowestAt[2]) > layout.feltRadius;
       const surfaceY = layout.feltY + (onRail ? (layout.railRise ?? 0) : 0);
       m.strike = { tick, fist, surfaceY: tidy(surfaceY), on, move: waits ? "waits" : "on a thing", liftTick: -1, cards: watched.map((c) => ({ id: c.id, x: c.p[0], z: c.p[2] })) };
+      if (waits && input.keyboardKnockStep !== undefined) m.strike.keyboardKnockStep = input.keyboardKnockStep;
       m.tapAt = waits ? tick : -1;
       // An open hand that lands on one of his own lying cards sends no move (B399, point 3). If it comes up again
       // as a tap does, world.hands.cardsTapped says so for one tick, so the words can tell him to knock on the felt.

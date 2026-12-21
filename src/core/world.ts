@@ -62,6 +62,8 @@ export interface HandInput {
   holds?: string | null;
   /** A pressed mouse pickup still on its way to contact. This is not a grip or a move. */
   pendingPickup?: string;
+  /** The live game step at Space/K down, not the later step at felt contact. */
+  keyboardKnockStep?: number;
   /** Shift on a loose quarter: only this named mouse pickup asks for a handful. */
   quarterFist?: string;
   /** Only the mouse's direct tabletop pickup: close on this stack as it lies before lifting it. */
