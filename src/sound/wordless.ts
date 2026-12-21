@@ -4,7 +4,6 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { SoundEvent, World } from "../core/world";
 import { gesturesAt, type Gesture } from "../faces/gesture-cue";
-import { attachPulse } from "../faces/gesture-pulse";
 import { allowedGestures, matches, type Acceptance } from "./gesture-approval";
 export type { Acceptance } from "./gesture-approval";
 import { sirenStartTick } from "../talk/system";
@@ -20,13 +19,12 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
   const seen = new WeakMap<SoundEvent[], number>();
   let previous: SoundEvent[] | undefined;
   let frontier = -1, publishedHit: number | null | undefined, hit = -1;
-  let offered: { act: Gesture; row: SoundEvent; world: Readonly<World>; alias: string } | undefined;
-  let live: { act: Gesture; cancel: () => void; clear?: () => void } | undefined;
+  let offered: { act: Gesture; row: SoundEvent; alias: string } | undefined;
+  let live: { act: Gesture; cancel: () => void } | undefined;
   const stop = () => {
     offered = undefined;
     const old = live;
     live = undefined;
-    old?.clear?.();
     old?.cancel();
   };
   const pause = () => { previous = undefined; frontier = hit = -1; stop(); };
@@ -86,26 +84,21 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
       const row: SoundEvent = { id: a.id, action: "play", kind: "line", loop: false, tick: t - 1, take: 0, gain: 1,
         rate: 1, fadeTicks: 0, offsetTicks: 0, key: "gesture:" + a.man, source: a.man + ".mouth",
         at: [...mouth] };
-      offered = { act, row, world: w, alias: a.id + "." + a.cut };
+      offered = { act, row, alias: a.id + "." + a.cut };
       return row;
     }
   }
   const matchesFile = (row: SoundEvent, file?: string) =>
     offered?.row === row && file === "voice/" + offered.alias;
-  return { read, step, pause, stop, matchesFile, attach(row: SoundEvent, cancel: () => void, audible?: () => boolean) {
+  return { read, step, pause, stop, matchesFile, attach(row: SoundEvent, cancel: () => void) {
     if (offered?.row !== row) return;
-    const { act, world, alias } = offered;
+    const { act } = offered;
     offered = undefined;
-    const log = world.sound.events;
-    const clear = audible && attachPulse({ world, act, alias, onset: world.tick,
-      audible: () => world.sound.events === log && !world.game.happenings.some(e => e.kind === "player_left") &&
-        sirenStartTick(world) === null && audible() });
-    const owner = { act, cancel, clear };
+    const owner = { act, cancel };
     live = owner;
     // Natural expiry releases this voice without recursively cancelling
     // the player, or clearing a replacement attached to the same seat.
     return () => {
-      clear?.();
       if (live === owner) live = undefined;
     };
   } };

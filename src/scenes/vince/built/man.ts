@@ -695,7 +695,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       }
       // The breath act's dip of the head, on top of the face's own pitch (not on a face a bench or test gave); the neck takes its share in `applyBody`.
       if (breathAct > 0 && !o.face) face = { ...face, head: { ...face.head, pitch: face.head.pitch + BREATH_ACT_DIP_RAD * breathAct } };
-      if (!o.face && !o.play) face = gestureMouth(world, tick, face, c, options.lines);
+      if (!o.face && !o.play) face = gestureMouth(world, tick, face, c, options.lines, man.stepped);
       order.push("faceAt");
       // Restore the mouth frame before the lip ride, even on a seek or cut.
       if (head.own) head.own.node.position.fromArray(head.own.rest);

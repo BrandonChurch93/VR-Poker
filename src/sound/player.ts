@@ -1835,8 +1835,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
           if (v?.row === gesture && v.panner && v.source.buffer) {
             const release = gestures.attach(gesture, () => {
               if (keyed.get(key) === v) { end(v, 0); drop(v); }
-            }, () => keyed.get(key) === v && running && clockOpened && audio.state === "running" &&
-              canResumeBed?.() === true && v.startedAt <= audio.currentTime && audio.currentTime < v.endsAt);
+            });
             v.gesture = { reader: gestures, row: gesture, release };
           }
         }

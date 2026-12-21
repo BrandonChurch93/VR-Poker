@@ -607,7 +607,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     if (!o.face && !o.play && now.as === "PLAYS" && riseInsideEase(world, "Donnie", s, now.step, sips.get(now.name), c)) {
       face = { ...face, head: faceOf(s.actionSince, offs, pace).head };
     }
-    if (!o.face && !o.play) face = gestureMouth(world, tick, face, c, options.lines);
+    if (!o.face && !o.play) face = gestureMouth(world, tick, face, c, options.lines, man.stepped);
     order.push("faceAt");
 
     // 3. Apply face (when Phase 5 finished head is mounted) and body look (`neck` + `head`).

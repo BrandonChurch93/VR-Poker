@@ -1,52 +1,42 @@
 import type { ShowcaseConfig } from "../core/config";
-import type { World } from "../core/world";
-import { gesturesAt, type Gesture } from "./gesture-cue";
-import { laughSoundAt } from "./laugh-sound";
+import { gestureAliases } from "../sound/gesture-approval";
+import { gesturesAtTick } from "./gesture-cue";
 import { isMouthShape } from "./names";
 import { valuesAt } from "./performance";
+import { shownFrame } from "./step";
 import type { Face, FaceWorld, Performance } from "./types";
 
-// Private playback only: nothing enters World, faceAt, a pose lookup or a capture.
-interface Pulse {
-  world: Readonly<World>;
-  act: Gesture;
-  alias: string;
-  onset: number;
-  audible: () => boolean;
-}
-const attached = new WeakMap<Readonly<FaceWorld>, Pulse>();
+const aliases = gestureAliases();
 
-export function attachPulse(pulse: Pulse) {
-  const { world } = pulse;
-  attached.set(world, pulse);
-  return () => {
-    if (attached.get(world) === pulse) attached.delete(world);
-  };
-}
-
-/** Final live draw only. The private voice starts on the draw that attached
- * it, not necessarily the act's first tick (notably a raw F1.42 impact). */
+/** Read only the cut's baked mouth curves on the original act clock.
+ * The same draw works without a player, on a seek, or in a capture. */
 export function gestureMouth(world: Readonly<FaceWorld>, tick: number, face: Face, c: ShowcaseConfig,
-  lines?: { get(id: string): Performance | null }): Face {
-  const pulse = attached.get(world);
-  if (!pulse || pulse.act.man !== face.man || !lines || face.layers.mouth !== "live") return face;
-  const { world: w, act, alias, onset } = pulse;
-  const s = w.men[act.man];
-  if (tick !== w.tick || tick < onset || w.mode !== "live" || w.ui.screen !== "seated" ||
-      !w.game.started || w.game.over || w.game.view?.nightOver || s.lineId || s.faceLineId ||
-      w.talk.speaking.length || w.talk.started.length || !pulse.audible() ||
-      !gesturesAt(w, act.man, c).some(g => g.id === act.id && g.since === act.since)) return face;
-  const file = lines.get(alias);
-  const t = (tick - onset) / c.clock.tickHz;
-  if (!file?.sound || file.id !== alias || file.man !== act.man || file.silent ||
-      file.timing.from !== "pulses" || file.words.length || !(t < file.seconds && t < file.sound.seconds)) return face;
-  const weight = laughSoundAt(file.sound, t).jaw;
-  if (!(weight > 0)) return face;
-  // Scale only the cut's own mouth channels. A whistle need not have
-  // jawOpen, and a quiet gap must not become a generic talking pose.
-  const shapes = { ...face.shapes };
-  for (const [name, value] of Object.entries(valuesAt(file, t * file.hz))) {
-    if (isMouthShape(name, act.man, c)) shapes[name] = Math.max(shapes[name] ?? 0, value * weight);
+  lines?: { get(id: string): Performance | null }, stepped = true): Face {
+  if (!aliases.size || !lines || face.layers.mouth !== "live") return face;
+  const man = face.man, s = world.men[man];
+  if (s.lineId || s.faceLineId) return face;
+  // Use the same priority as the visible act; a neutral frame can still
+  // have a clock. On repeated impacts the older act is reported first.
+  const acts = gesturesAtTick(world, man, c, tick);
+  const act = face.act ? acts.find(a => a.id === face.act!.id) : acts[0];
+  if (!act) return face;
+  const alias = aliases.get(act.id);
+  if (!alias) return face;
+  const silent = lines.get(act.id), file = lines.get(alias);
+  if (!silent?.silent || silent.id !== act.id || silent.man !== man ||
+      !file || file.id !== alias || file.man !== man || file.silent || file.kind !== "sound" ||
+      file.timing.from !== "pulses" || file.words.length) return face;
+  const elapsed = (tick - act.since) / c.clock.tickHz;
+  if (!(elapsed >= 0 && elapsed < file.seconds)) return face;
+  const frame = stepped ? shownFrame(file, 0, Math.floor(elapsed * c.faces.stepHz), c.faces.stepHz)
+    : elapsed * file.hz;
+  if (!Number.isFinite(frame)) return face;
+  let shapes: Face["shapes"] | undefined;
+  for (const [name, value] of Object.entries(valuesAt(file, frame))) {
+    if (isMouthShape(name, man, c) && value > (face.shapes[name] ?? 0)) {
+      shapes ??= { ...face.shapes };
+      shapes[name] = value;
+    }
   }
-  return { ...face, shapes };
+  return shapes ? { ...face, shapes } : face;
 }

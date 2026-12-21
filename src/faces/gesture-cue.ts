@@ -3,6 +3,7 @@ import type { World } from "../core/world";
 import type { ManName } from "../game/events";
 import { ACT_SECONDS, ALL_ACTS, actFileOf, faceActsAt, firstRowSince, hitsKnown } from "./acts";
 import { bodyActClock } from "./body-act";
+import type { FaceWorld } from "./types";
 
 export interface Gesture { id: string; man: ManName; since: number }
 
@@ -16,7 +17,11 @@ export const gestureOwners: ReadonlyMap<string, ManName> =
 // stream, cue window or animation sampling. Witness and physical files
 // can have a neutral first frame: use their actual clocks, not frame values.
 export function gesturesAt(w: Readonly<World>, man: ManName, c: ShowcaseConfig): Gesture[] {
-  const t = w.tick, s = w.men[man], a = s.witness;
+  return gesturesAtTick(w, man, c, w.tick);
+}
+
+export function gesturesAtTick(w: Readonly<FaceWorld>, man: ManName, c: ShowcaseConfig, t: number): Gesture[] {
+  const s = w.men[man], a = s.witness;
   const out: Gesture[] = [];
   const add = (id: string, since: number) => {
     if (gestureOwners.get(id) === man && actFileOf(id)?.man === man &&

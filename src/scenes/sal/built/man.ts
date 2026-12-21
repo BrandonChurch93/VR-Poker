@@ -2892,7 +2892,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       e.mat.emissive.copy(e.baseColor).lerp(EMBER_HOT, emberPuff);
       e.mat.emissiveIntensity = cigarOut ? 0 : e.baseIntensity + 8.0 * emberPuff;
     }
-    if (!o.face && !o.play) face = gestureMouth(world, tick, face, c, options.lines);
+    if (!o.face && !o.play) face = gestureMouth(world, tick, face, c, options.lines, man.stepped);
     order.push("faceAt");
     // The look held still round the cigar's take (LOOK_STILL) and through a sip (B707: eased out over
     // grab-6..grab, nil on grab..back, eased back in over back..back+6), eased across blendChain on cuts
