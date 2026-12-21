@@ -522,7 +522,7 @@ const ballOwnsR = (world: Readonly<World>, balls: Readonly<BallMemory>, caught: 
 export const vinceDartReserved = (world: Readonly<World>, caught: number, hz: number, darts?: Readonly<StickMemory>, balls?: Readonly<BallMemory>): boolean =>
   (darts !== undefined && dartOwnsR(darts, caught)) ||
   (balls !== undefined && ballOwnsR(world, balls, caught, hz)) ||
-  pushingThroughThrow(world, caught, hz) || waitingThroughThrow(world, caught, hz) || cuffsThroughThrow(world, caught, hz);
+  pushingThroughThrow(world, caught, hz) || waitingThroughThrow(world, caught, hz) || cuffsAtCatch(world, caught);
 
 /**
  * Give the engine the held item. `named` identifies a physical rocket, lighter or horn; a press names nothing.
@@ -1593,11 +1593,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   };
 };
 
-// A cuff adjustment already in progress before impact owns the hand until
-// actionUntil (a puppet step). On throwTick the dart is no longer held, so
-// even an adjustment ending exactly then leaves no step for the catch.
-const cuffsThroughThrow = (world: Readonly<World>, caught: number, hz: number): boolean => {
+// Men have written image H+1 before the shop reads hit H. A cuff active
+// on that image owns R now, even if it ends before the return throw.
+// A later free pose cannot supply the missing palm at the catch.
+const cuffsAtCatch = (world: Readonly<World>, caught: number): boolean => {
   const v = world.men.Vince;
-  return v.action === "shoot his cuffs" && v.actionSince < caught - 1 &&
-    v.actionUntil >= caught + Math.max(1, Math.round(CATCH.holdSeconds * hz));
+  return v.action === "shoot his cuffs" && v.actionSince <= caught && caught < v.actionUntil;
 };

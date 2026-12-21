@@ -31,11 +31,18 @@ const ball:Flight={id:"bought.2",t:2903,side:"left",p:[-.26996204001961865,1.012
 const first:Flight={id:"bought.1.3",t:2917,side:"right",p:[-.030102685324604653,1.0664392500000004,.4315596413637],v:[-3.0590721543025587,.6765,-1.5926847723226614]};
 const last:Flight={id:"bought.1.2",t:3209,side:"left",p:[-.21494940533284249,1.0364392500000004,.43019051394892255],v:[-2.8679232865244306,.6765,-1.9156155018292835]};
 
-// No table, purchases, deal or previous talk are replayed into this scheduler.
+// No table, purchases or deal are replayed into this scheduler. Supply the
+// real night-start envelope, otherwise talk ignores every thing_done.
 // The only removed identity (comparison arm) is the first dart's miss.
 function speech(rows:ThingDone[],until:number,old=false) {
-  const talk=talkForANight({seed,config,lineSeconds:sound.lineSeconds});
-  const view=new Game({seed}).view();
+  const talk=talkForANight({seed,config,lineSeconds:sound.lineSeconds,
+    memory:{nightsPlayed:3,lastNightBust:false,heard:[]}});
+  const game=new Game({seed,nightNumber:4});
+  game.startNight();
+  const view=game.view();
+  talk.tell(game.events[0],view);
+  talk.step(2899,view);
+  talk.takeSaid();
   for(let t=2900;t<=until;t++) {
     for(const e of rows) if(e.tick===t) talk.tell(old&&e.name===dart?{...e}:e,view);
     talk.step(t,view);
@@ -131,8 +138,19 @@ function trial(label:Case,man:BuiltVince) {
   const marker=rows.filter(e=>e.name===dart).map(isVinceMiss);
   const stream=ctx.random.stream("vince.business").save();
   log(label,{due,starts,hits,pre,held,poses,asked,peak,miss,cues,board,rows,marker,talk,legacy,stream,frames});
-  return {hits,pre,held,poses,asked,peak,miss,cues,board,marker,talk,legacy,reserved,ballR,stream,starts};
+  return {hits,pre,held,poses,asked,peak,miss,cues,board,marker,talk,legacy,reserved,ballR,stream,starts,rows};
 }
+
+it("reserves the puppet image at shop entry, never an expired or future cuff",()=>{
+  const w=emptyWorld(config,seed),s=w.men.Vince;
+  const at=(hit:number)=>vinceDartReserved(w,hit+1,hz);
+  s.action=cuffs; s.actionSince=3216; s.actionUntil=3252;
+  const values=[3214,3215,3216,3217,3219,3228,3250,3251,3252].map(hit=>[hit,at(hit)]);
+  log("H to reservation",values);
+  expect(values.map(r=>r[1])).toEqual([false,true,true,true,true,true,true,false,false]);
+  s.action="idle";
+  expect(at(3219)).toBe(false);
+});
 
 it("separate R occupancy, new cuff, live cuff, expiration and no-dart controls",async()=>{
   console.log((await readTheList()).said);
@@ -140,10 +158,14 @@ it("separate R occupancy, new cuff, live cuff, expiration and no-dart controls",
   try {
     reachVince(man,config);
     const [pair,free,pick,prior,expired,none]=(["pair","free","pick","prior","expired","no throw"] as const).map(name=>trial(name,man));
+    log("scheduler only",{live:speech([...pair.rows,...free.rows],3500),
+      firstIdentityLost:speech([...pair.rows,...free.rows],3500,true)});
     expect.soft(pair.hits).toEqual([2912,2930]);
     expect.soft(pair.ballR).toBe(true);
     expect.soft(pair.cues).toEqual([["catch.palm",2913],["darts.bounce",2931]]);
     expect.soft(prior.reserved).toBe(true);
+    expect.soft(prior.starts).toContainEqual({T:3204,action:cuffs,since:3204,until:3240});
+    expect.soft(expired.starts).toContainEqual({T:3156,action:cuffs,since:3156,until:3192});
     expect.soft(prior.cues).toEqual([["darts.bounce",3220]]);
     for(const r of [pair,prior]){
       expect.soft(r.marker).toEqual([true]);
