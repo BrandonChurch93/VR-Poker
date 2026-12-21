@@ -1,0 +1,53 @@
+Mon Dec 21 01:48:53 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.9G   16G  37% /
+838a3ca04d0202fe9c2c33f2beed99a8b69bc0de
+## agent/single-b15110
+?? node_modules
+?? tests/B15110/
+684ca867358aa4d8bc859e5bcf3001ac60ea1780
+++ timeout -k 3 117 npm test -- --maxWorkers=1 --reporter=verbose tests/B15110/single.test.ts -t 'ante single (Vince|Donnie)'
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 --reporter=verbose tests/B15110/single.test.ts -t ante single (Vince|Donnie)
+
+
+ RUN  v4.1.12 /home/user/workspace/single
+
+stdout | tests/B15110/single.test.ts > ante single Vince
+B15110 {"phase":"ante","man":"Vince","buy":292,"served":1007,"paid":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"firecrackers","tick":421,"hand":1}],"pack":"bought.1","pullTick":1137,"made":["made.1"],"grabbed":1147,"id":"made.1","heldTicks":127,"swingStart":1213,"release":1274,"held":[-0.16,1.05,0.46],"releasePose":[-0.2588857,1.1117655,0.4862333],"peakSpeed":2.6229798020526194,"fixed":0.7174009452466311,"bent":0.4999999755806173,"swingReach":0.26933426818271744,"maxLean":0.26,"fromStage":"ante","trace":[[1274,-0.19541775306113485,1.0583937500000002,0.4366921797927142,-2.124179370752847,0.46275,-1.397886274040972],[1275,-0.23077650112949627,1.0640625000000006,0.41342318976645415,-2.120640546926155,0.29925,-1.395557434338594],[1276,-0.2660763425057633,1.0670062500000006,0.390192965231217,-2.1171076186816573,0.13575000000000004,-1.39323247441847],[1277,-0.30131737532684855,1.0672250000000003,0.3670014416047716,-2.113580576197479,-0.02774999999999997,-1.390911387816991],[1278,-0.3364996975661715,1.0647187500000002,0.3438485544124789,-2.1100594096681053,-0.19124999999999998,-1.3885941680813152],[1279,-0.3716234070339304,1.0594875000000001,0.3207342392871128,-2.1065441093043593,-0.35474999999999995,-1.386280808769352],[1280,-0.4066886013773747,1.0515312500000003,0.2976584319686813,-2.1030346653333725,-0.51825,-1.3839713034497423],[1281,-0.44169537808107595,1.0408500000000005,0.27462106830424765,-2.099531067998557,-0.68175,-1.3816656457018424],[1282,-0.47664383446719927,1.0274437500000009,0.2516220842477522,-2.096033307559579,-0.84525,-1.3793638291157042],[1283,-0.5115340676957738,1.0113125000000005,0.22866141585983413,-2.092541374292332,-1.00875,-1.3770658472920594],[1284,-0.5463661747649629,0.9924562500000003,0.205738999307654,-2.08905525848891,-1.17225,-1.3747716938423],[1285,-0.5811402525113329,0.9708750000000002,0.18285477086471597,-2.08557495045758,-1.33575,-1.3724813623884613],[1286,-0.6158563976101241,0.9465687500000002,0.16000866691069088,-2.082100440522755,-1.49925,-1.3701948465632043],[1287,-0.6505147065755181,0.9195375000000003,0.13720062393123922,-2.0786317190249672,-1.66275,-1.3679121400097978]],"impact":{"what":"hit","id":"made.1","at":[-0.6718827488451642,0.8973906250000002,0.12313867922086093],"speed":2.4842060273915263,"on":"Vince","tick":1288,"stage":"ante","handNumber":1},"lead":75,"heard":[{"tick":1288,"by":"throw","what":"firecrackers.throw_single"}],"sent":[{"event":"use.firecrackers.single.vince","man":"Vince","moment":null,"raisedTick":1288,"dispatchedTick":1288,"givenTick":1289}],"told":[{"kind":"thing_done","name":"use.firecrackers.single.vince","man":"Vince","happenedTick":1288,"tick":1289,"hand":1}],"action":{"event":"use.firecrackers.single.vince","name":"lean back","since":1292},"gone":["made.1"],"bangs":[{"tick":1288,"action":"play","id":"crackers.single","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"Vince","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"stages":[[0,"none"],[121,"ante"],[1655,"deal"],[1656,"before_draw"],[2762,"draw"],[3499,"after_draw"],[4412,"showdown"],[4942,"pot"]],"dealPrompt":1415,"presses":[[1289,"shortcut:1060:4:1:5:ante:a"],[2243,"shortcut:1060:4:1:11:turn:a"],[2965,"shortcut:1060:4:1:16:draw:d"],[3750,"shortcut:1060:4:1:21:turn:a"],[4552,"shortcut:1060:4:1:26:show:s"]],"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":4941,"hand":1},"push":{"kind":"pot_pushed","to":["You"],"tick":5547,"hand":1},"end":{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":300,"Vince":160,"Sal":160},"tick":5684,"hand":1},"ledger":true,"cash":true,"ticks":5685}
+
+ ↓  unit  tests/B15110/single.test.ts > ante single Sal
+ ✓  unit  tests/B15110/single.test.ts > ante single Vince 21220ms
+stdout | tests/B15110/single.test.ts > ante single Donnie
+B15110 {"phase":"ante","man":"Donnie","buy":292,"served":1007,"paid":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"firecrackers","tick":421,"hand":1}],"pack":"bought.1","pullTick":1137,"made":["made.1"],"grabbed":1147,"id":"made.1","heldTicks":127,"swingStart":1213,"release":1274,"held":[-0.16,1.05,0.46],"releasePose":[-0.167772,1.1117655,0.4843985],"peakSpeed":3.7179001351004586,"fixed":0.7174009452466311,"bent":0.4999999755806173,"swingReach":0.28057250686348434,"maxLean":0.26,"fromStage":"ante","trace":[[1274,-0.10441797180987036,1.0583937500000002,0.4348596526806238,3.333531561482222,0.46275,-1.5077920684918056],[1275,-0.04892854173476027,1.0640625000000006,0.4097611884815388,3.327977990498891,0.29925,-1.5052801287888113],[1276,0.006468444491217733,1.0670062500000006,0.38470453762662987,3.3224336716105527,0.13575000000000004,-1.502772373907586],[1277,0.061773140876948435,1.0672250000000003,0.35968963045602703,3.3168985894034733,-0.02774999999999997,-1.5002687968763329],[1278,0.11698570117474208,1.0647187500000002,0.334716397425912,3.3113727284895993,-0.19124999999999998,-1.49776939073487],[1279,0.17210627888076183,1.0594875000000001,0.30978476910832425,3.305856073506511,-0.35474999999999995,-1.4952741485346108],[1280,0.22713502723545045,1.0515312500000003,0.28489467619096837,3.3003486091173846,-0.51825,-1.492783063338545],[1281,0.2820720992239566,1.0408500000000005,0.2600460494770213,3.294850320010945,-0.68175,-1.490296128221219],[1282,0.3369176475765596,1.0274437500000009,0.23523881988494003,3.2893611909014266,-0.84525,-1.4878133362687171],[1283,0.39714585141141706,1.0113125000000005,0.214068987297649,3.283881206528529,-1.00875,-1.4853346805786416],[1284,0.45180880966569864,0.9924562500000003,0.18934434516483023,3.278410351657375,-1.17225,-1.482860154260094],[1285,0.5063807009499441,0.9708750000000002,0.1646608935990091,3.272948611078468,-1.33575,-1.4803897504336565],[1286,0.5608616769791961,0.9465687500000002,0.14001856397784518,3.2674959696076504,-1.49925,-1.4779234622313715],[1287,0.6152518892157437,0.9195375000000003,0.115417287793321,3.262052412086061,-1.66275,-1.4754612827967235]],"impact":{"what":"hit","id":"made.1","at":[0.6552573635600292,0.8973906250000002,0.09734427893949275],"speed":3.574254991135807,"on":"Donnie","tick":1288,"stage":"ante","handNumber":1},"lead":75,"heard":[{"tick":1288,"by":"throw","what":"firecrackers.throw_single"}],"sent":[{"event":"use.firecrackers.single.donnie","man":"Donnie","moment":null,"raisedTick":1288,"dispatchedTick":1288,"givenTick":1289}],"told":[{"kind":"thing_done","name":"use.firecrackers.single.donnie","man":"Donnie","happenedTick":1288,"tick":1289,"hand":1}],"action":{"event":"use.firecrackers.single.donnie","name":"lean back","since":1292},"gone":["made.1"],"bangs":[{"tick":1288,"action":"play","id":"crackers.single","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"stages":[[0,"none"],[121,"ante"],[1655,"deal"],[1656,"before_draw"],[2762,"draw"],[3499,"after_draw"],[4412,"showdown"],[4942,"pot"]],"dealPrompt":1415,"presses":[[1289,"shortcut:1060:4:1:5:ante:a"],[2243,"shortcut:1060:4:1:11:turn:a"],[2965,"shortcut:1060:4:1:16:draw:d"],[3750,"shortcut:1060:4:1:21:turn:a"],[4552,"shortcut:1060:4:1:26:show:s"]],"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":4941,"hand":1},"push":{"kind":"pot_pushed","to":["You"],"tick":5547,"hand":1},"end":{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":300,"Vince":160,"Sal":160},"tick":5684,"hand":1},"ledger":true,"cash":true,"ticks":5685}
+
+ ✓  unit  tests/B15110/single.test.ts > ante single Donnie 16586ms
+ ↓  unit  tests/B15110/single.test.ts > deal single Sal
+ ↓  unit  tests/B15110/single.test.ts > deal single Vince
+ ↓  unit  tests/B15110/single.test.ts > deal single Donnie
+ ↓  unit  tests/B15110/single.test.ts > before_draw single Sal
+ ↓  unit  tests/B15110/single.test.ts > before_draw single Vince
+ ↓  unit  tests/B15110/single.test.ts > before_draw single Donnie
+ ↓  unit  tests/B15110/single.test.ts > draw single Sal
+ ↓  unit  tests/B15110/single.test.ts > draw single Vince
+ ↓  unit  tests/B15110/single.test.ts > draw single Donnie
+ ↓  unit  tests/B15110/single.test.ts > after_draw single Sal
+ ↓  unit  tests/B15110/single.test.ts > after_draw single Vince
+ ↓  unit  tests/B15110/single.test.ts > after_draw single Donnie
+ ↓  unit  tests/B15110/single.test.ts > showdown single Sal
+ ↓  unit  tests/B15110/single.test.ts > showdown single Vince
+ ↓  unit  tests/B15110/single.test.ts > showdown single Donnie
+ ↓  unit  tests/B15110/single.test.ts > pot single Sal
+ ↓  unit  tests/B15110/single.test.ts > pot single Vince
+ ↓  unit  tests/B15110/single.test.ts > pot single Donnie
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 19 skipped (21)
+   Start at  01:48:55
+   Duration  41.83s (transform 3.04s, setup 0ms, import 3.80s, tests 37.85s, environment 0ms)
+
+++ r=0
+++ date -u
+Mon Dec 21 01:49:37 UTC 2026
+++ exit 0

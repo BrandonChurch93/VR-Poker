@@ -1,0 +1,22 @@
+phase	man	paid	release	contact	actor	start	end
+ante	Vince	20	1274	1288	lean back	1292	5684
+ante	Donnie	20	1274	1288	lean back	1292	5684
+deal	Sal	20	1503	1517	answer	1900	5548
+deal	Vince	20	1503	1517	lean back	1520	5548
+deal	Donnie	20	1503	1517	lean back	1520	5548
+before_draw	Sal	20	1579	1593	answer	1900	5548
+before_draw	Vince	20	1579	1593	lean back	1596	5548
+before_draw	Donnie	20	1579	1593	lean back	1596	5548
+draw	Sal	20	2685	2699	answer	2704	5548
+draw	Vince	20	2685	2699	lean back	2704	5548
+draw	Donnie	20	2685	2699	lean back	2704	5548
+after_draw	Sal	20	3422	3436	answer	3444	5548
+after_draw	Vince	20	3422	3436	lean back	3440	5548
+after_draw	Donnie	20	3422	3436	lean back	3440	5548
+showdown	Sal	20	4335	4349	answer	4352	5548
+showdown	Vince	20	4335	4349	lean back	4352	5548
+showdown	Donnie	20	4335	4349	lean back	4352	5548
+pot	Sal	20	4865	4879	answer	4884	5548
+pot	Vince	20	4865	4879	lean back	4884	5548
+pot	Donnie	20	4865	4879	lean back	4884	5548
+ante	Sal	20	1274	1288	answer	1292	5684
