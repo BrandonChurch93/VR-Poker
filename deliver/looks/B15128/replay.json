@@ -1,0 +1,42 @@
+[
+  [
+    {
+      "stride": 1,
+      "n": 91,
+      "bad": 0,
+      "mismatches": 0,
+      "historyInWorld": false,
+      "allTicks": "658ab4b386aa3a0f829d1aebf2584ec7fc784db890113f5f9e74643ca5ab2dda",
+      "world": "90a51ab44d44a07071602d9ccf6a65d8beeae8dc342693b3480ad9bbcc6ef862"
+    },
+    {
+      "stride": 7,
+      "n": 91,
+      "bad": 0,
+      "mismatches": 0,
+      "historyInWorld": false,
+      "allTicks": null,
+      "world": "90a51ab44d44a07071602d9ccf6a65d8beeae8dc342693b3480ad9bbcc6ef862"
+    }
+  ],
+  [
+    {
+      "stride": 1,
+      "n": 263,
+      "bad": 0,
+      "mismatches": 0,
+      "historyInWorld": false,
+      "allTicks": "0da6b21ab429cb1fce8bd5b704ec4842d62ed67aaddaf64c6f90febdce95f6bf",
+      "world": "30ca5cb8beb8d0840d8c3f1af9c8992c9e9b9f31a0f0b54487d883fbfb3ca3ee"
+    },
+    {
+      "stride": 7,
+      "n": 263,
+      "bad": 0,
+      "mismatches": 0,
+      "historyInWorld": false,
+      "allTicks": null,
+      "world": "30ca5cb8beb8d0840d8c3f1af9c8992c9e9b9f31a0f0b54487d883fbfb3ca3ee"
+    }
+  ]
+]

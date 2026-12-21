@@ -1,0 +1,16 @@
+Sun Dec 20 18:52:54 MST 2026
+27f2f9ad51031c00c8007acedce25792fe940ce0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   13G   12G  52% /
+
+ RUN  v4.1.12 /home/user/workspace/guest128
+
+ ✓ |unit| tests/submitted-view-b15128/receipt.test.ts (3 tests) 2195ms
+   ✓ replays identical recorded input facts independent of step grouping; no history in the world  2184ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:52:58
+   Duration  10.74s (transform 7.07s, setup 0ms, import 8.28s, tests 2.20s, environment 0ms)
+
+Sun Dec 20 18:53:08 MST 2026
