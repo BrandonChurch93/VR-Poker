@@ -1,0 +1,43 @@
+{
+  "label": "04-lobby",
+  "before": {
+    "instant": "2026-12-21T12:57:10.318Z",
+    "visibility": "visible",
+    "mode": "live",
+    "seed": 4205437847,
+    "seated": false,
+    "screen": "over",
+    "autoplay": false,
+    "tick": 1902,
+    "up": false,
+    "help": false,
+    "watch": 1030,
+    "over": true,
+    "ended": "left",
+    "lines": [],
+    "sit": true,
+    "body": "first"
+  },
+  "after": {
+    "instant": "2026-12-21T12:57:18.090Z",
+    "visibility": "visible",
+    "mode": "live",
+    "seed": 4205437847,
+    "seated": false,
+    "screen": "over",
+    "autoplay": false,
+    "tick": 1902,
+    "up": false,
+    "help": false,
+    "watch": 1030,
+    "over": true,
+    "ended": "left",
+    "lines": [],
+    "sit": true,
+    "body": "first"
+  },
+  "sha256": "a4c7b7937de9d3675d63993b0616f715dae67ee3937e482b3339514540a65481",
+  "bytes": 329238,
+  "width": 1120,
+  "height": 630
+}

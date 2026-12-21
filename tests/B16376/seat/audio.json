@@ -1,0 +1,982 @@
+[
+  {
+    "instant": "2026-12-21T12:44:15.490Z",
+    "visible": "visible",
+    "seq": 1,
+    "when": "2026-12-21T12:44:11.190Z",
+    "clock": 0.20266666666666666,
+    "state": "running",
+    "args": [
+      0.20266666666666666,
+      0.5
+    ],
+    "duration": 31,
+    "loop": true,
+    "sha256": "c47a6c606a6b3698599795c2c3638d64b1a7a3b14b9fe5e499b82926ff46cf07",
+    "files": [
+      "audio/opus/sfx/bed.room_tone.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:15.491Z",
+    "visible": "visible",
+    "seq": 2,
+    "when": "2026-12-21T12:44:11.190Z",
+    "clock": 0.20266666666666666,
+    "state": "running",
+    "args": [
+      0.20266666666666666,
+      0.5
+    ],
+    "duration": 21,
+    "loop": true,
+    "sha256": "d1650b620e8f9bad9f65a0f1edd2f6663f7135beea1cb23ed6e5970e2fc54e4c",
+    "files": [
+      "audio/opus/sfx/bed.fan_motor.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:15.491Z",
+    "visible": "visible",
+    "seq": 3,
+    "when": "2026-12-21T12:44:11.191Z",
+    "clock": 0.20266666666666666,
+    "state": "running",
+    "args": [
+      0.20266666666666666,
+      0.5
+    ],
+    "duration": 16,
+    "loop": true,
+    "sha256": "a0915bd0b8c0f1beeb8bd4161928a27b9e715c9bc0a847d399cfa5c4564c5292",
+    "files": [
+      "audio/opus/sfx/bed.neon.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:15.491Z",
+    "visible": "visible",
+    "seq": 4,
+    "when": "2026-12-21T12:44:11.191Z",
+    "clock": 0.20266666666666666,
+    "state": "running",
+    "args": [
+      0.20266666666666666,
+      0.5
+    ],
+    "duration": 31,
+    "loop": true,
+    "sha256": "03e0cff4263e2d8721a7349d24527ca71807d8e002a0947471c6e3fab0ae6886",
+    "files": [
+      "audio/opus/sfx/bed.street.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:15.491Z",
+    "visible": "visible",
+    "seq": 5,
+    "when": "2026-12-21T12:44:11.191Z",
+    "clock": 0.20266666666666666,
+    "state": "running",
+    "args": [
+      0.20266666666666666,
+      66.3
+    ],
+    "duration": 186.17470833333334,
+    "loop": false,
+    "sha256": "3b59adf44e12c018e68d5a7962aca48c096da67a3f61b9a723060356990de9e9",
+    "files": [
+      "audio/opus/music/radio.last_kiss_goodnight.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:15.491Z",
+    "visible": "visible",
+    "seq": 6,
+    "when": "2026-12-21T12:44:11.194Z",
+    "clock": 0.20266666666666666,
+    "state": "running",
+    "args": [
+      0.20266666666666666,
+      0
+    ],
+    "duration": 3.99,
+    "loop": false,
+    "sha256": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c",
+    "files": [
+      "audio/opus/voice/E1.01.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:51.035Z",
+    "visible": "visible",
+    "seq": 7,
+    "when": "2026-12-21T12:44:51.034Z",
+    "clock": 39.965333333333334,
+    "state": "running",
+    "args": [
+      39.965333333333334,
+      0
+    ],
+    "duration": 0.19,
+    "loop": false,
+    "sha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "files": [
+      "audio/opus/decode-test.ogg",
+      "audio/opus/sfx/fan.tick.1.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:51.784Z",
+    "visible": "visible",
+    "seq": 8,
+    "when": "2026-12-21T12:44:51.784Z",
+    "clock": 40.714666666666666,
+    "state": "running",
+    "args": [
+      40.714666666666666,
+      0
+    ],
+    "duration": 1.15,
+    "loop": false,
+    "sha256": "eccad7b0ff3cdb6f9c10275e065b5ab8e88ef390cd75825a5e72a06772d9c79d",
+    "files": [
+      "audio/opus/sfx/cigar.draw.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:52.367Z",
+    "visible": "visible",
+    "seq": 9,
+    "when": "2026-12-21T12:44:52.367Z",
+    "clock": 41.296,
+    "state": "running",
+    "args": [
+      41.296,
+      0
+    ],
+    "duration": 0.63,
+    "loop": false,
+    "sha256": "cfdfd95762777d0de423cc76e43cd237f362dd3d8efe2dd6c123eceab3072365",
+    "files": [
+      "audio/opus/sfx/fan.tick.3.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:53.700Z",
+    "visible": "visible",
+    "seq": 10,
+    "when": "2026-12-21T12:44:53.700Z",
+    "clock": 42.629333333333335,
+    "state": "running",
+    "args": [
+      42.629333333333335,
+      0
+    ],
+    "duration": 0.18,
+    "loop": false,
+    "sha256": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "files": [
+      "audio/opus/sfx/fan.tick.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:53.901Z",
+    "visible": "visible",
+    "seq": 11,
+    "when": "2026-12-21T12:44:53.901Z",
+    "clock": 42.82933333333333,
+    "state": "running",
+    "args": [
+      42.82933333333333,
+      0
+    ],
+    "duration": 1.07,
+    "loop": false,
+    "sha256": "9cb9e01171e6a2638bf67d0d4dffc5188980932555a486c50970295e65def5d2",
+    "files": [
+      "audio/opus/voice/E1.02.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:55.033Z",
+    "visible": "visible",
+    "seq": 12,
+    "when": "2026-12-21T12:44:55.033Z",
+    "clock": 43.962666666666664,
+    "state": "running",
+    "args": [
+      43.962666666666664,
+      0
+    ],
+    "duration": 0.63,
+    "loop": false,
+    "sha256": "cfdfd95762777d0de423cc76e43cd237f362dd3d8efe2dd6c123eceab3072365",
+    "files": [
+      "audio/opus/sfx/fan.tick.3.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:55.717Z",
+    "visible": "visible",
+    "seq": 13,
+    "when": "2026-12-21T12:44:55.717Z",
+    "clock": 44.64533333333333,
+    "state": "running",
+    "args": [
+      44.64533333333333,
+      0
+    ],
+    "duration": 2.89,
+    "loop": false,
+    "sha256": "a0e471e69fde870b28fef2296d28e7343c5bd2069cd922f6a49eb7143f02c6af",
+    "files": [
+      "audio/opus/voice/E1.03.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:56.366Z",
+    "visible": "visible",
+    "seq": 14,
+    "when": "2026-12-21T12:44:56.366Z",
+    "clock": 45.296,
+    "state": "running",
+    "args": [
+      45.296,
+      0
+    ],
+    "duration": 0.18,
+    "loop": false,
+    "sha256": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "files": [
+      "audio/opus/sfx/fan.tick.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:57.700Z",
+    "visible": "visible",
+    "seq": 15,
+    "when": "2026-12-21T12:44:57.699Z",
+    "clock": 46.629333333333335,
+    "state": "running",
+    "args": [
+      46.629333333333335,
+      0
+    ],
+    "duration": 0.19,
+    "loop": false,
+    "sha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "files": [
+      "audio/opus/decode-test.ogg",
+      "audio/opus/sfx/fan.tick.1.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:58.817Z",
+    "visible": "visible",
+    "seq": 16,
+    "when": "2026-12-21T12:44:58.817Z",
+    "clock": 47.74133333333333,
+    "state": "running",
+    "args": [
+      47.74133333333333,
+      0
+    ],
+    "duration": 5.83,
+    "loop": false,
+    "sha256": "67c1e39f79fbd05566f2f148a120b2ecceada444fb684f35bcd56f863f697b28",
+    "files": [
+      "audio/opus/voice/E1.04.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:44:59.049Z",
+    "visible": "visible",
+    "seq": 17,
+    "when": "2026-12-21T12:44:59.049Z",
+    "clock": 47.98133333333333,
+    "state": "running",
+    "args": [
+      47.98133333333333,
+      0
+    ],
+    "duration": 0.18,
+    "loop": false,
+    "sha256": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "files": [
+      "audio/opus/sfx/fan.tick.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:45:00.384Z",
+    "visible": "visible",
+    "seq": 18,
+    "when": "2026-12-21T12:45:00.383Z",
+    "clock": 49.31466666666667,
+    "state": "running",
+    "args": [
+      49.31466666666667,
+      0
+    ],
+    "duration": 0.63,
+    "loop": false,
+    "sha256": "cfdfd95762777d0de423cc76e43cd237f362dd3d8efe2dd6c123eceab3072365",
+    "files": [
+      "audio/opus/sfx/fan.tick.3.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:45:01.733Z",
+    "visible": "visible",
+    "seq": 19,
+    "when": "2026-12-21T12:45:01.733Z",
+    "clock": 50.666666666666664,
+    "state": "running",
+    "args": [
+      50.666666666666664,
+      0
+    ],
+    "duration": 0.18,
+    "loop": false,
+    "sha256": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "files": [
+      "audio/opus/sfx/fan.tick.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:45:07.836Z",
+    "visible": "visible",
+    "seq": 20,
+    "when": "2026-12-21T12:45:07.836Z",
+    "clock": 56.77066666666666,
+    "state": "running",
+    "args": [
+      56.77066666666666,
+      0
+    ],
+    "duration": 0.19,
+    "loop": false,
+    "sha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "files": [
+      "audio/opus/decode-test.ogg",
+      "audio/opus/sfx/fan.tick.1.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:45:28.168Z",
+    "visible": "visible",
+    "seq": 21,
+    "when": "2026-12-21T12:45:28.168Z",
+    "clock": 77.09066666666666,
+    "state": "running",
+    "args": [
+      77.09066666666666,
+      0
+    ],
+    "duration": 0.18,
+    "loop": false,
+    "sha256": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "files": [
+      "audio/opus/sfx/fan.tick.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:45:38.310Z",
+    "visible": "visible",
+    "seq": 22,
+    "when": "2026-12-21T12:45:38.307Z",
+    "clock": 87.18133333333333,
+    "state": "running",
+    "args": [
+      87.18133333333333,
+      0
+    ],
+    "duration": 0.93,
+    "loop": false,
+    "sha256": "7df94a59267525e3ae0f2920d27f420135ae830f1a121936ef520747b23e081e",
+    "files": [
+      "audio/opus/voice/E1.05.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:46:13.444Z",
+    "visible": "visible",
+    "seq": 23,
+    "when": "2026-12-21T12:46:13.421Z",
+    "clock": 122.27466666666666,
+    "state": "running",
+    "args": [
+      122.27466666666666,
+      0
+    ],
+    "duration": 0.19,
+    "loop": false,
+    "sha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "files": [
+      "audio/opus/decode-test.ogg",
+      "audio/opus/sfx/fan.tick.1.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:46:56.230Z",
+    "visible": "visible",
+    "seq": 24,
+    "when": "2026-12-21T12:46:56.230Z",
+    "clock": 165.064,
+    "state": "running",
+    "args": [
+      165.064,
+      0
+    ],
+    "duration": 0.79,
+    "loop": false,
+    "sha256": "809c56dc7a5544932e6e47eac7c2f995ca4d361333de216940d3f4cf4966347a",
+    "files": [
+      "audio/opus/voice/E1.06.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:47:18.270Z",
+    "visible": "visible",
+    "seq": 25,
+    "when": "2026-12-21T12:47:18.270Z",
+    "clock": 187.10933333333332,
+    "state": "running",
+    "args": [
+      187.10933333333332,
+      0
+    ],
+    "duration": 0.068,
+    "loop": false,
+    "sha256": "ad23a9068d91f902ca1a0de2d345ff1163c9aeb2464d83f488f395afaa2ca17b",
+    "files": [
+      "audio/opus/sfx/watch.button.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:47:25.151Z",
+    "visible": "visible",
+    "seq": 26,
+    "when": "2026-12-21T12:47:25.151Z",
+    "clock": 193.944,
+    "state": "running",
+    "args": [
+      193.944,
+      0
+    ],
+    "duration": 0.18,
+    "loop": false,
+    "sha256": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "files": [
+      "audio/opus/sfx/fan.tick.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:47:25.174Z",
+    "visible": "visible",
+    "seq": 27,
+    "when": "2026-12-21T12:47:25.174Z",
+    "clock": 193.96533333333332,
+    "state": "running",
+    "args": [
+      193.96533333333332,
+      0
+    ],
+    "duration": 1.48,
+    "loop": false,
+    "sha256": "e7717adf3ed76931465a3a60efca031997a8bcb60b63b5ab65be53db5e08f57a",
+    "files": [
+      "audio/opus/sfx/cigar.draw.3.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:47:53.395Z",
+    "visible": "visible",
+    "seq": 28,
+    "when": "2026-12-21T12:47:53.383Z",
+    "clock": 222.16266666666667,
+    "state": "running",
+    "args": [
+      222.16266666666667,
+      0
+    ],
+    "duration": 2.48,
+    "loop": false,
+    "sha256": "cd1c48c4179770ee3bbb425006737e2e5163411ae661e7279dbaa0d2f8d28d8e",
+    "files": [
+      "audio/opus/voice/E1.07.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:48:42.700Z",
+    "visible": "visible",
+    "seq": 29,
+    "when": "2026-12-21T12:48:42.700Z",
+    "clock": 271.416,
+    "state": "running",
+    "args": [
+      271.416,
+      0
+    ],
+    "duration": 0.63,
+    "loop": false,
+    "sha256": "cfdfd95762777d0de423cc76e43cd237f362dd3d8efe2dd6c123eceab3072365",
+    "files": [
+      "audio/opus/sfx/fan.tick.3.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:49:28.598Z",
+    "visible": "visible",
+    "seq": 30,
+    "when": "2026-12-21T12:49:28.465Z",
+    "clock": 317.17066666666665,
+    "state": "running",
+    "args": [
+      317.17066666666665,
+      0
+    ],
+    "duration": 0.18,
+    "loop": false,
+    "sha256": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "files": [
+      "audio/opus/sfx/fan.tick.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:49:36.235Z",
+    "visible": "visible",
+    "seq": 31,
+    "when": "2026-12-21T12:49:36.231Z",
+    "clock": 324.936,
+    "state": "running",
+    "args": [
+      324.936,
+      0
+    ],
+    "duration": 0.75,
+    "loop": false,
+    "sha256": "7ca59a1427171ecae124510d1d462dce8f2541b7cad10c596b7961c1c8a6e917",
+    "files": [
+      "audio/opus/sfx/chair.scrape.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:50:08.965Z",
+    "visible": "visible",
+    "seq": 32,
+    "when": "2026-12-21T12:50:08.961Z",
+    "clock": 357.67466666666667,
+    "state": "running",
+    "args": [
+      357.67466666666667,
+      0
+    ],
+    "duration": 3.81,
+    "loop": false,
+    "sha256": "7e4879d8debc34f3140637e30f2a05677dca33097aa88d821d4d483c206597de",
+    "files": [
+      "audio/opus/voice/E9.03.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:50:16.439Z",
+    "visible": "visible",
+    "seq": 33,
+    "when": "2026-12-21T12:50:16.434Z",
+    "clock": 365.1413333333333,
+    "state": "running",
+    "args": [
+      365.1413333333333,
+      0
+    ],
+    "duration": 0.19,
+    "loop": false,
+    "sha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "files": [
+      "audio/opus/decode-test.ogg",
+      "audio/opus/sfx/fan.tick.1.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:51:07.453Z",
+    "visible": "visible",
+    "seq": 34,
+    "when": "2026-12-21T12:51:07.450Z",
+    "clock": 416.12533333333334,
+    "state": "running",
+    "args": [
+      416.12533333333334,
+      0
+    ],
+    "duration": 0.18,
+    "loop": false,
+    "sha256": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "files": [
+      "audio/opus/sfx/fan.tick.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:51:44.101Z",
+    "visible": "visible",
+    "seq": 35,
+    "when": "2026-12-21T12:51:44.100Z",
+    "clock": 452.752,
+    "state": "running",
+    "args": [
+      452.752,
+      0
+    ],
+    "duration": 0.48,
+    "loop": false,
+    "sha256": "facb17a3500d2f16072e9e1345d98af7604c3ab9e65500871ed7301c4394ff86",
+    "files": [
+      "audio/opus/sfx/table.fingertap.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:51:51.528Z",
+    "visible": "visible",
+    "seq": 36,
+    "when": "2026-12-21T12:51:51.524Z",
+    "clock": 460.1786666666667,
+    "state": "running",
+    "args": [
+      460.1786666666667,
+      0
+    ],
+    "duration": 0.48,
+    "loop": false,
+    "sha256": "facb17a3500d2f16072e9e1345d98af7604c3ab9e65500871ed7301c4394ff86",
+    "files": [
+      "audio/opus/sfx/table.fingertap.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:51:58.823Z",
+    "visible": "visible",
+    "seq": 37,
+    "when": "2026-12-21T12:51:58.808Z",
+    "clock": 467.4533333333333,
+    "state": "running",
+    "args": [
+      467.4533333333333,
+      0
+    ],
+    "duration": 0.48,
+    "loop": false,
+    "sha256": "facb17a3500d2f16072e9e1345d98af7604c3ab9e65500871ed7301c4394ff86",
+    "files": [
+      "audio/opus/sfx/table.fingertap.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:51:58.823Z",
+    "visible": "visible",
+    "seq": 38,
+    "when": "2026-12-21T12:51:58.808Z",
+    "clock": 467.4533333333333,
+    "state": "running",
+    "args": [
+      467.4533333333333,
+      0
+    ],
+    "duration": 0.19,
+    "loop": false,
+    "sha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "files": [
+      "audio/opus/decode-test.ogg",
+      "audio/opus/sfx/fan.tick.1.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:52:06.270Z",
+    "visible": "visible",
+    "seq": 39,
+    "when": "2026-12-21T12:52:06.266Z",
+    "clock": 474.92,
+    "state": "running",
+    "args": [
+      474.92,
+      0
+    ],
+    "duration": 0.48,
+    "loop": false,
+    "sha256": "facb17a3500d2f16072e9e1345d98af7604c3ab9e65500871ed7301c4394ff86",
+    "files": [
+      "audio/opus/sfx/table.fingertap.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:52:10.053Z",
+    "visible": "visible",
+    "seq": 40,
+    "when": "2026-12-21T12:52:10.053Z",
+    "clock": 478.70666666666665,
+    "state": "running",
+    "args": [
+      478.70666666666665,
+      0
+    ],
+    "duration": 0.48,
+    "loop": false,
+    "sha256": "facb17a3500d2f16072e9e1345d98af7604c3ab9e65500871ed7301c4394ff86",
+    "files": [
+      "audio/opus/sfx/table.fingertap.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:52:17.351Z",
+    "visible": "visible",
+    "seq": 41,
+    "when": "2026-12-21T12:52:17.346Z",
+    "clock": 485.992,
+    "state": "running",
+    "args": [
+      485.992,
+      0
+    ],
+    "duration": 0.48,
+    "loop": false,
+    "sha256": "facb17a3500d2f16072e9e1345d98af7604c3ab9e65500871ed7301c4394ff86",
+    "files": [
+      "audio/opus/sfx/table.fingertap.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:52:43.082Z",
+    "visible": "visible",
+    "seq": 42,
+    "when": "2026-12-21T12:52:43.081Z",
+    "clock": 511.7253333333333,
+    "state": "running",
+    "args": [
+      511.7253333333333,
+      0
+    ],
+    "duration": 3.95,
+    "loop": false,
+    "sha256": "141a793395b3f59ed7ffef682db074eada3c6a4e39a5f8463d794d77ca51fce9",
+    "files": [
+      "audio/opus/voice/E9.04.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:52:54.155Z",
+    "visible": "visible",
+    "seq": 43,
+    "when": "2026-12-21T12:52:54.151Z",
+    "clock": 522.7893333333334,
+    "state": "running",
+    "args": [
+      522.7893333333334,
+      0
+    ],
+    "duration": 0.18,
+    "loop": false,
+    "sha256": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "files": [
+      "audio/opus/sfx/fan.tick.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:53:48.721Z",
+    "visible": "visible",
+    "seq": 44,
+    "when": "2026-12-21T12:53:48.717Z",
+    "clock": 577.3013333333333,
+    "state": "running",
+    "args": [
+      577.3013333333333,
+      0
+    ],
+    "duration": 0.19,
+    "loop": false,
+    "sha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "files": [
+      "audio/opus/decode-test.ogg",
+      "audio/opus/sfx/fan.tick.1.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:54:43.500Z",
+    "visible": "visible",
+    "seq": 45,
+    "when": "2026-12-21T12:54:43.485Z",
+    "clock": 632.024,
+    "state": "running",
+    "args": [
+      632.024,
+      0
+    ],
+    "duration": 0.63,
+    "loop": false,
+    "sha256": "cfdfd95762777d0de423cc76e43cd237f362dd3d8efe2dd6c123eceab3072365",
+    "files": [
+      "audio/opus/sfx/fan.tick.3.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:55:27.275Z",
+    "visible": "visible",
+    "seq": 46,
+    "when": "2026-12-21T12:55:27.275Z",
+    "clock": 675.7866666666666,
+    "state": "running",
+    "args": [
+      675.7866666666666,
+      0
+    ],
+    "duration": 1.15,
+    "loop": false,
+    "sha256": "eccad7b0ff3cdb6f9c10275e065b5ab8e88ef390cd75825a5e72a06772d9c79d",
+    "files": [
+      "audio/opus/sfx/cigar.draw.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:55:34.567Z",
+    "visible": "visible",
+    "seq": 47,
+    "when": "2026-12-21T12:55:34.563Z",
+    "clock": 683.072,
+    "state": "running",
+    "args": [
+      683.072,
+      0
+    ],
+    "duration": 0.18,
+    "loop": false,
+    "sha256": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "files": [
+      "audio/opus/sfx/fan.tick.2.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:55:38.194Z",
+    "visible": "visible",
+    "seq": 48,
+    "when": "2026-12-21T12:55:38.189Z",
+    "clock": 686.6986666666667,
+    "state": "running",
+    "args": [
+      686.6986666666667,
+      0
+    ],
+    "duration": 0.92,
+    "loop": false,
+    "sha256": "30287b92edf8ce0776b0cb954cdddd2bf19031692aa05dd9377371c971aef3dc",
+    "files": [
+      "audio/opus/sfx/cloth.satin.1.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:55:52.873Z",
+    "visible": "visible",
+    "seq": 49,
+    "when": "2026-12-21T12:55:52.869Z",
+    "clock": 701.3786666666666,
+    "state": "running",
+    "args": [
+      701.3786666666666,
+      0
+    ],
+    "duration": 1.32,
+    "loop": false,
+    "sha256": "63c1304c176bc367d67f97acadcc4f3f5487168b871ab19e659906c03a5aebc3",
+    "files": [
+      "audio/opus/voice/E9.05.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:56:25.588Z",
+    "visible": "visible",
+    "seq": 50,
+    "when": "2026-12-21T12:56:25.584Z",
+    "clock": 734.0986666666666,
+    "state": "running",
+    "args": [
+      734.0986666666666,
+      0
+    ],
+    "duration": 0.19,
+    "loop": false,
+    "sha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "files": [
+      "audio/opus/decode-test.ogg",
+      "audio/opus/sfx/fan.tick.1.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:56:47.418Z",
+    "visible": "visible",
+    "seq": 51,
+    "when": "2026-12-21T12:56:47.414Z",
+    "clock": 755.9226666666667,
+    "state": "running",
+    "args": [
+      755.9226666666667,
+      0
+    ],
+    "duration": 0.87,
+    "loop": false,
+    "sha256": "78a623240a1d372bc4121329a1e87a03ccb01232c93cbae98665b048cd9b57a2",
+    "files": [
+      "audio/opus/sfx/cloth.leather.4.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:56:47.418Z",
+    "visible": "visible",
+    "seq": 52,
+    "when": "2026-12-21T12:56:47.414Z",
+    "clock": 755.9226666666667,
+    "state": "running",
+    "args": [
+      755.9226666666667,
+      0
+    ],
+    "duration": 0.89,
+    "loop": false,
+    "sha256": "45aad0418a123746528753a0231f8bd36d0fc36875422a2145a632d28e7327c7",
+    "files": [
+      "audio/opus/sfx/cloth.satin.3.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:56:47.441Z",
+    "visible": "visible",
+    "seq": 53,
+    "when": "2026-12-21T12:56:47.441Z",
+    "clock": 755.952,
+    "state": "running",
+    "args": [
+      755.952,
+      0
+    ],
+    "duration": 0.93,
+    "loop": false,
+    "sha256": "307f8fe1a7be3fdbfc154ef7711e5d62b1c0af07ba9663265cef0ae64a527bc6",
+    "files": [
+      "audio/opus/sfx/chair.creak.3.ogg"
+    ]
+  },
+  {
+    "instant": "2026-12-21T12:56:51.038Z",
+    "visible": "visible",
+    "seq": 54,
+    "when": "2026-12-21T12:56:51.034Z",
+    "clock": 759.5413333333333,
+    "state": "running",
+    "args": [
+      759.5413333333333,
+      0
+    ],
+    "duration": 0.79,
+    "loop": false,
+    "sha256": "f3ef6ac02503447fcd8a67897c344d1302261bc5ce18d6257f9508ccc37183c1",
+    "files": [
+      "audio/opus/sfx/chair.creak.1.ogg"
+    ]
+  }
+]
