@@ -1,0 +1,34 @@
+--- a/tests/B15009/donnie.test.ts
++++ b/tests/B15009/donnie.test.ts
+@@ -129,3 +129,31 @@
+     expect(p.empty).toEqual([]);
+   });
+ }
++
++// The adapter opens a hand at the ante call. No cards yet at its ten-second
++// deadline: the real engine records the attempt, but must not invent an answer.
++for(const crossing of [true,false]) it(crossing?"held into the next hand":"watching before the first ante call",()=>{
++  const p=table(crossing?1987:3);
++  if(crossing) {
++    p.until("ante",30); p.stake(); p.until("turn",520);
++    p.h.add([{do:"take",hand:"right",thing:"fan.You"},{do:"look",hand:"right"},
++      {do:"put",hand:"right",at:[0,.06]},{do:"rest",hand:"right"}]);
++    while(!p.h.idle() && p.w.tick<4500) p.step();
++    expect(p.h.skipped).toEqual([]);
++    while(!p.w.game.view!.seats.You.folded && p.w.tick<4500) p.step();
++  }
++  p.look("fingers",130);
++  while(p.w.tick<9000 && ((p.w.game.view?.handNumber??0) < (crossing?2:1) || p.call()<0 || p.w.tick<=p.call()+long+hz)) p.step();
++  p.report();
++  expect(p.w.game.view!.handNumber).toBe(crossing?2:1);
++  // Donnie moves at showdown. Use only the last unbroken stare across
++  // the new ante call, not the earlier look that earned C11.10.
++  const start=p.starts.at(-1)!;
++  expect(start).toBeLessThan(p.call());
++  expect(p.ends.filter(t=>t>=start)).toEqual([]);
++  expect(start+long<p.call()).toBe(crossing);
++  expect(p.w.game.view!.seats.Donnie.inHand).toBe(true);
++  expect(p.w.game.view!.seats.Donnie.cards).toHaveLength(0);
++  expect(p.answers.map(([id,set])=>[id,set])).toEqual([["C11.10",p.starts[0]+ordinary]]);
++  expect(p.empty.filter(t=>t>=p.call())).toEqual([p.call()+long]);
++});

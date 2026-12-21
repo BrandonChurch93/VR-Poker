@@ -1,0 +1,75 @@
+
+ RUN  v4.1.12 /home/user/workspace/gaze15009
+
+stdout | tests/B15009/donnie.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B15009/donnie.test.ts > held into the next hand
+{"seed":1987,"timeline":["120 ante_called","189 Donnie ante_paid","219 Vince ante_paid","249 Sal ante_paid","449 You ante_paid","750 deal_done","1323 Donnie check","2063 You fold","2088 stare.start","2345 Vince check","2688 set off, and nothing is said: no line is left for this time tonight, or the chance fell the other way","2726 Sal check","3900 Donnie bet","4029 Vince call","4211 Sal call","4787 stare.end","4797 stare.start","5416 ante_called","5498 Donnie ante_paid","5528 Vince ante_paid","5558 Sal ante_paid"],"selectedStarted":[["C11.10",2388,2726]],"nonSilentPlay":[["C11.10",2726]],"empty":[2688],"playerMovesDuringGaze":0}
+
+ ↓ |unit| tests/B15009/donnie.test.ts > mouse / strong
+ ↓ |unit| tests/B15009/donnie.test.ts > mouse / bluff
+ ↓ |unit| tests/B15009/donnie.test.ts > mouse / fold
+ ↓ |unit| tests/B15009/donnie.test.ts > mouse / break
+ ↓ |unit| tests/B15009/donnie.test.ts > fingers / strong
+ ↓ |unit| tests/B15009/donnie.test.ts > fingers / bluff
+ ↓ |unit| tests/B15009/donnie.test.ts > fingers / fold
+ ↓ |unit| tests/B15009/donnie.test.ts > fingers / break
+stdout | tests/B15009/donnie.test.ts > watching before the first ante call
+{"seed":3,"timeline":["24 stare.start","120 ante_called","189 Donnie ante_paid","219 Vince ante_paid","249 Sal ante_paid","624 set off, and nothing is said: no line is left for this time tonight, or the chance fell the other way"],"selectedStarted":[["C11.10",324,347]],"nonSilentPlay":[["C11.10",347]],"empty":[624],"playerMovesDuringGaze":0}
+
+ × |unit| tests/B15009/donnie.test.ts > held into the next hand 9068ms
+   → expected [] to deeply equal [ 6016 ]
+ × |unit| tests/B15009/donnie.test.ts > watching before the first ante call 975ms
+   → expected [ 624 ] to deeply equal [ 720 ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15009/donnie.test.ts > held into the next hand
+AssertionError: expected [] to deeply equal [ 6016 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   6016,[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ tests/B15009/donnie.test.ts:158:42
+    156|   expect(p.w.game.view!.seats.Donnie.cards).toHaveLength(0);
+    157|   expect(p.answers.map(([id,set])=>[id,set])).toEqual([["C11.10",p.sta…
+    158|   expect(p.empty.filter(t=>t>=p.call())).toEqual([p.call()+long]);
+       |                                          ^
+    159| });
+    160|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/B15009/donnie.test.ts > watching before the first ante call
+AssertionError: expected [ 624 ] to deeply equal [ 720 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   720,[39m
+[31m+   624,[39m
+[2m  ][22m
+
+ ❯ tests/B15009/donnie.test.ts:158:42
+    156|   expect(p.w.game.view!.seats.Donnie.cards).toHaveLength(0);
+    157|   expect(p.answers.map(([id,set])=>[id,set])).toEqual([["C11.10",p.sta…
+    158|   expect(p.empty.filter(t=>t>=p.call())).toEqual([p.call()+long]);
+       |                                          ^
+    159| });
+    160|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 skipped (10)
+   Start at  00:36:34
+   Duration  14.35s (transform 3.22s, setup 0ms, import 4.07s, tests 10.09s, environment 0ms)
+

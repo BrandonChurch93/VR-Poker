@@ -1,0 +1,195 @@
+
+ RUN  v4.1.12 /home/user/workspace/gaze15009
+
+stdout | tests/hands.qa5-gaze.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B15009/donnie.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.qa5-scripted-gaze.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.qa5-scripted-gaze.test.ts > turn and sit back: Vince answers only the last sustained look
+{
+  do: [32m'gaze'[39m,
+  yawDegrees: [33m-33[39m,
+  pitchDegrees: [33m30[39m,
+  backM: [33m0.45[39m,
+  seconds: [33m7[39m
+} {
+  events: [
+    [32m'323 stare.start Vince'[39m,
+    [32m'335 stare.end Vince'[39m,
+    [32m'336 stare.start Vince'[39m,
+    [32m'347 stare.end Vince'[39m,
+    [32m'348 stare.start Vince'[39m,
+    [32m'359 stare.end Vince'[39m,
+    [32m'360 stare.start Vince'[39m,
+    [32m'375 lean.back'[39m,
+    [32m'775 stare.end Vince'[39m
+  ],
+  answers: [ [32m'375 387 Sal C12.m01 C12.01'[39m, [32m'660 749 Vince C11.m02 C11.06'[39m ],
+  back: [33m0.45000000000000007[39m,
+  speed: [33m0.6934080000000087[39m,
+  turn: [33m64.89793761636378[39m,
+  arm: [33m0.4407096549884063[39m
+}
+
+ ✓ |unit| tests/hands.qa5-scripted-gaze.test.ts > turn and sit back: Vince answers only the last sustained look 4235ms
+stdout | tests/hands.qa5-gaze.test.ts > Vince: only the uninterrupted five seconds count; his answer waits for the ante reminder
+Vince [
+  [32m'296 stare.start Vince'[39m,
+  [32m'315 stare.end Vince'[39m,
+  [32m'316 stare.start Vince'[39m,
+  [32m'319 stare.end Vince'[39m,
+  [32m'320 stare.start Vince'[39m,
+  [32m'323 stare.end Vince'[39m,
+  [32m'324 stare.start Vince'[39m,
+  [32m'370 lean.back'[39m
+] trigger / start / speaker / moment / line [ [32m'370 382 Sal C12.m01 C12.01'[39m, [32m'624 749 Vince C11.m02 C11.06'[39m ]
+
+ ✓ |unit| tests/hands.qa5-gaze.test.ts > Vince: only the uninterrupted five seconds count; his answer waits for the ante reminder 5907ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > turn up to Sal and return
+{ do: [32m'gaze'[39m, yawDegrees: [33m0[39m, pitchDegrees: [33m30[39m, backM: [33m0[39m, seconds: [33m6[39m } {
+  events: [ [32m'278 stare.start Sal'[39m, [32m'650 stare.end Sal'[39m ],
+  answers: [ [32m'578 578 Sal C11.m01 C11.01'[39m ],
+  back: [33m0[39m,
+  speed: [33m0[39m,
+  turn: [33m175.2433577775154[39m,
+  arm: [33m0.44070965498840614[39m
+}
+
+ ✓ |unit| tests/hands.qa5-scripted-gaze.test.ts > turn up to Sal and return 1803ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > turn right to Donnie and return
+{ do: [32m'gaze'[39m, yawDegrees: [33m44[39m, pitchDegrees: [33m30[39m, backM: [33m0[39m, seconds: [33m6[39m } {
+  events: [ [32m'291 stare.start Donnie'[39m, [32m'667 stare.end Donnie'[39m ],
+  answers: [ [32m'591 591 Donnie C11.m03 C11.10'[39m ],
+  back: [33m0[39m,
+  speed: [33m0[39m,
+  turn: [33m178.98215132305106[39m,
+  arm: [33m0.44070965498840614[39m
+}
+
+ ✓ |unit| tests/hands.qa5-scripted-gaze.test.ts > turn right to Donnie and return 1683ms
+stdout | tests/hands.qa5-gaze.test.ts > Sal: five seconds after turning up from the table
+Sal [ [32m'271 stare.start Sal'[39m ] trigger / start / speaker / moment / line [ [32m'571 571 Sal C11.m01 C11.01'[39m ]
+
+ ✓ |unit| tests/hands.qa5-gaze.test.ts > Sal: five seconds after turning up from the table 2785ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > recline without a turn: Sal answers once
+{ do: [32m'recline'[39m, seconds: [33m2[39m } {
+  events: [ [32m'375 lean.back'[39m ],
+  answers: [ [32m'375 387 Sal C12.m01 C12.01'[39m ],
+  back: [33m0.45000000000000007[39m,
+  speed: [33m0.6934080000000087[39m,
+  turn: [33m0[39m,
+  arm: [33m0.4407096549884063[39m
+}
+
+ ✓ |unit| tests/hands.qa5-scripted-gaze.test.ts > recline without a turn: Sal answers once 1001ms
+stdout | tests/B15009/donnie.test.ts > mouse / strong
+{"seed":3,"timeline":["120 ante_called","189 Donnie ante_paid","219 Vince ante_paid","249 Sal ante_paid","481 You ante_paid","806 deal_done","1265 Donnie bet","1330 stare.start"],"selectedStarted":[["C11.10",1630,1630],["C11.14",1930,1930],["C11.15",1930,2152]],"nonSilentPlay":[["C11.10",1630],["C11.14",1930],["C11.15",2152]],"empty":[],"playerMovesDuringGaze":0}
+
+ ✓ |unit| tests/B15009/donnie.test.ts > mouse / strong 9010ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > stay on the pink light for both men
+{ do: [32m'gaze'[39m, yawDegrees: [33m19[39m, pitchDegrees: [33m30[39m, backM: [33m0[39m, seconds: [33m5[39m } {
+  events: [ [32m'403 look.pink_light'[39m, [32m'622 look.pink_light.end'[39m ],
+  answers: [ [32m'403 415 Sal C12.m02 C12.04'[39m, [32m'403 538 Donnie C12.m02 C12.05'[39m ],
+  back: [33m0[39m,
+  speed: [33m0[39m,
+  turn: [33m174.07112797210343[39m,
+  arm: [33m0.44070965498840614[39m
+}
+
+ ✓ |unit| tests/hands.qa5-scripted-gaze.test.ts > stay on the pink light for both men 1054ms
+stdout | tests/hands.qa5-gaze.test.ts > Donnie: a sustained turn to the right
+Donnie [ [32m'278 stare.start Donnie'[39m ] trigger / start / speaker / moment / line [ [32m'578 578 Donnie C11.m03 C11.10'[39m ]
+
+ ✓ |unit| tests/hands.qa5-gaze.test.ts > Donnie: a sustained turn to the right 1964ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > leave the light before Donnie: only Sal speaks
+{ do: [32m'gaze'[39m, yawDegrees: [33m19[39m, pitchDegrees: [33m30[39m, backM: [33m0[39m, seconds: [33m3[39m } {
+  events: [ [32m'403 look.pink_light'[39m, [32m'502 look.pink_light.end'[39m ],
+  answers: [ [32m'403 415 Sal C12.m02 C12.04'[39m ],
+  back: [33m0[39m,
+  speed: [33m0[39m,
+  turn: [33m174.07112797210343[39m,
+  arm: [33m0.44070965498840614[39m
+}
+
+ ✓ |unit| tests/hands.qa5-scripted-gaze.test.ts > leave the light before Donnie: only Sal speaks 916ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > glance at Sal: no delayed reply
+{ do: [32m'gaze'[39m, yawDegrees: [33m0[39m, pitchDegrees: [33m30[39m, backM: [33m0[39m, seconds: [33m0.3[39m } {
+  events: [ [32m'278 stare.start Sal'[39m, [32m'309 stare.end Sal'[39m ],
+  answers: [],
+  back: [33m0[39m,
+  speed: [33m0[39m,
+  turn: [33m175.2433577775154[39m,
+  arm: [33m0.44070965498840614[39m
+}
+
+ ✓ |unit| tests/hands.qa5-scripted-gaze.test.ts > glance at Sal: no delayed reply 756ms
+stdout | tests/hands.qa5-gaze.test.ts > Shift+E alone: Sal answers the physical lean once
+back [ [32m'360 lean.back'[39m ] trigger / start / speaker / moment / line [ [32m'360 372 Sal C12.m01 C12.01'[39m ]
+
+ ✓ |unit| tests/hands.qa5-gaze.test.ts > Shift+E alone: Sal answers the physical lean once 1489ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > waiting alone never starts either action
+{ do: [32m'wait'[39m, seconds: [33m6[39m } {
+  events: [],
+  answers: [],
+  back: [33m0[39m,
+  speed: [33m0[39m,
+  turn: [33m0[39m,
+  arm: [33m0.44070965498840614[39m
+}
+
+ ✓ |unit| tests/hands.qa5-scripted-gaze.test.ts > waiting alone never starts either action 681ms
+ ✓ |unit| tests/hands.qa5-scripted-gaze.test.ts > mouse bounds, same-tick reads and JSON restores across travel, hold and return 212ms
+stdout | tests/hands.qa5-gaze.test.ts > pink light: passing Sal does not earn C11; Sal and Donnie answer the same look
+pink [ [32m'270 stare.start Sal'[39m, [32m'274 stare.end Sal'[39m, [32m'395 look.pink_light'[39m ] trigger / start / speaker / moment / line [ [32m'395 407 Sal C12.m02 C12.04'[39m, [32m'395 530 Donnie C12.m02 C12.05'[39m ]
+
+ ✓ |unit| tests/hands.qa5-gaze.test.ts > pink light: passing Sal does not earn C11; Sal and Donnie answer the same look 1427ms
+stdout | tests/B15009/donnie.test.ts > mouse / bluff
+{"seed":19,"timeline":["209 ante_called","403 Donnie ante_paid","433 Vince ante_paid","463 Sal ante_paid","697 You ante_paid","1608 deal_done","2071 Donnie bet","2136 stare.start"],"selectedStarted":[["C11.10",2436,2436],["C11.13",2736,2736],["C11.15",2736,2945]],"nonSilentPlay":[["C11.10",2436],["C11.13",2736],["C11.15",2945]],"empty":[],"playerMovesDuringGaze":0}
+
+ ✓ |unit| tests/B15009/donnie.test.ts > mouse / bluff 5507ms
+ ✓ |unit| tests/talk.next.test.ts > room for a reaction before the next scheduled word or poker move > reads a cancellable timer without choosing a line, even when another man could answer 7ms
+ ✓ |unit| tests/talk.next.test.ts > room for a reaction before the next scheduled word or poker move > reads the actual pace draw, not an average or the previous actor's due tick 12ms
+ ✓ |unit| tests/talk.next.test.ts > room for a reaction before the next scheduled word or poker move > is world-local, has no effect on moves or speech, and does not appear on a replay copy 1708ms
+stdout | tests/hands.qa5-gaze.test.ts > a brief glance at Sal ends without a delayed answer
+glance [ [32m'271 stare.start Sal'[39m, [32m'310 stare.end Sal'[39m ] trigger / start / speaker / moment / line []
+
+ ✓ |unit| tests/hands.qa5-gaze.test.ts > a brief glance at Sal ends without a delayed answer 1891ms
+stdout | tests/hands.qa5-gaze.test.ts > scriptedHands: waiting at the ante is not a stare or a lean
+wait [] trigger / start / speaker / moment / line []
+
+ ✓ |unit| tests/hands.qa5-gaze.test.ts > scriptedHands: waiting at the ante is not a stare or a lean 546ms
+stdout | tests/B15009/donnie.test.ts > mouse / fold
+{"seed":17,"timeline":["120 ante_called","254 Donnie ante_paid","284 Vince ante_paid","314 Sal ante_paid","533 You ante_paid","1444 deal_done","1945 Donnie check","2177 You bet","2358 Vince call","2520 Sal call","2756 Donnie fold","2974 stare.start"],"selectedStarted":[["C11.10",3274,3274]],"nonSilentPlay":[["C11.10",3274]],"empty":[],"playerMovesDuringGaze":0}
+
+ ✓ |unit| tests/B15009/donnie.test.ts > mouse / fold 5194ms
+stdout | tests/B15009/donnie.test.ts > mouse / break
+{"seed":3,"timeline":["120 ante_called","189 Donnie ante_paid","219 Vince ante_paid","249 Sal ante_paid","481 You ante_paid","806 deal_done","1265 Donnie bet","1330 stare.start","1851 stare.end"],"selectedStarted":[["C11.10",1630,1630]],"nonSilentPlay":[["C11.10",1630]],"empty":[],"playerMovesDuringGaze":0}
+
+ ✓ |unit| tests/B15009/donnie.test.ts > mouse / break 3485ms
+stdout | tests/B15009/donnie.test.ts > fingers / strong
+{"seed":3,"timeline":["120 ante_called","189 Donnie ante_paid","219 Vince ante_paid","249 Sal ante_paid","481 You ante_paid","806 deal_done","1265 Donnie bet","1335 stare.start","2190 stare.end"],"selectedStarted":[["C11.10",1635,1635],["C11.14",1935,1935],["C11.15",1935,2157]],"nonSilentPlay":[["C11.10",1635],["C11.14",1935],["C11.15",2157]],"empty":[],"playerMovesDuringGaze":0}
+
+ ✓ |unit| tests/B15009/donnie.test.ts > fingers / strong 2147ms
+stdout | tests/B15009/donnie.test.ts > fingers / bluff
+{"seed":19,"timeline":["209 ante_called","403 Donnie ante_paid","433 Vince ante_paid","463 Sal ante_paid","697 You ante_paid","1608 deal_done","2071 Donnie bet","2141 stare.start","2997 stare.end"],"selectedStarted":[["C11.10",2441,2441],["C11.13",2741,2741],["C11.15",2741,2950]],"nonSilentPlay":[["C11.10",2441],["C11.13",2741],["C11.15",2950]],"empty":[],"playerMovesDuringGaze":0}
+
+ ✓ |unit| tests/B15009/donnie.test.ts > fingers / bluff 2625ms
+stdout | tests/B15009/donnie.test.ts > fingers / fold
+{"seed":17,"timeline":["120 ante_called","254 Donnie ante_paid","284 Vince ante_paid","314 Sal ante_paid","533 You ante_paid","1444 deal_done","1945 Donnie check","2177 You bet","2358 Vince call","2520 Sal call","2756 Donnie fold","2979 stare.start","3835 stare.end"],"selectedStarted":[["C11.10",3279,3279]],"nonSilentPlay":[["C11.10",3279]],"empty":[],"playerMovesDuringGaze":0}
+
+ ✓ |unit| tests/B15009/donnie.test.ts > fingers / fold 3622ms
+stdout | tests/B15009/donnie.test.ts > fingers / break
+{"seed":3,"timeline":["120 ante_called","189 Donnie ante_paid","219 Vince ante_paid","249 Sal ante_paid","481 You ante_paid","806 deal_done","1265 Donnie bet","1335 stare.start","1890 stare.end"],"selectedStarted":[["C11.10",1635,1635]],"nonSilentPlay":[["C11.10",1635]],"empty":[],"playerMovesDuringGaze":0}
+
+ ✓ |unit| tests/B15009/donnie.test.ts > fingers / break 2020ms
+
+ Test Files  4 passed (4)
+      Tests  27 passed (27)
+   Start at  00:37:14
+   Duration  38.02s (transform 9.20s, setup 0ms, import 13.28s, tests 63.86s, environment 1ms)
+
