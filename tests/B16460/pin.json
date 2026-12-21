@@ -1,0 +1,24 @@
+{
+  "commit": "b05ea3a0a651027557329e3254484068d68bddc0",
+  "tree": "018d36113aa03717be992810f018bb3d658f8ad5",
+  "siteHash": "4f3c1a218076f38a1d71bb6910117759cf129058e52bff1b442bb0e67219668a",
+  "files": 132,
+  "bytes": 143954654,
+  "chunks": {
+    "assets/index-BkFxGI0t.js": {
+      "base": "8b2ac5ead25238ae492262a81875b17449187e2e78bb3bf1c19eac78afb53e9e",
+      "observed": "18e0631e04f7358c2f835f7699ff53a65e27ace2dd19c7a1c1bd891fe773c088",
+      "anchors": 7
+    },
+    "assets/head-BScVOpMB.js": {
+      "base": "f41c0f0a7fc6d93ce4cc6cb95788d62502fbc3942d7e4b37d5f1b3d2a75fd8e4",
+      "observed": "ef42334d19240f9072a2cf8de3db1da56712a20190865104e8750054c21d1b30",
+      "anchors": 1
+    },
+    "assets/words3d-CP0AePHE.js": {
+      "base": "07c3fa016425434db457db44f8a8cca28651974a33221a09b5806e606f53fa43",
+      "observed": "b711a2cf3a16eba62588b8702cdce96f76f58c57797f6cff98825a8514c49199",
+      "anchors": 1
+    }
+  }
+}
