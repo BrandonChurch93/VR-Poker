@@ -1,0 +1,2 @@
+{"starts":8,"blocked":19,"interruption":5,"vetoes":25,"cuts":18,"reservations":6}
+{"take":"F1.46.take1","origin":1920,"end":70080,"rawFrames":72960,"cutFrames":68160,"differences":431,"burstDifferences":0,"burst":[7200,20160,51840],"rawBurst":[9120,22080,53760],"intact":44640,"budget":42400,"shortAtOriginalOffset":9440,"shortWithoutLead":2240}
