@@ -1,0 +1,44 @@
+[
+  {
+    "line": 628,
+    "label": "the loose-things test: nothing passes through the table, a wall, a man or the floor, and nothing rests in the air, on any tick",
+    "pattern": "lets nothing pass through the table, a wall, a man or the floor, and nothing rest in the air, on any tick",
+    "status": "fail",
+    "detail": "1 of 1 failed: 10,000 ticks of scripted knocking, throwing and dropping lets nothing pass through the table, a wall, a man or the floor, and nothing rest in the air, on any tick",
+    "matches": [
+      {
+        "file": "tests/table.sim.test.ts",
+        "name": "10,000 ticks of scripted knocking, throwing and dropping lets nothing pass through the table, a wall, a man or the floor, and nothing rest in the air, on any tick",
+        "status": "failed"
+      }
+    ]
+  },
+  {
+    "line": 629,
+    "label": "the loose-things test: the same seed gives the same end state",
+    "pattern": "gives the same end state from the same seed twice",
+    "status": "pass",
+    "detail": "1 of 1 passed: 10,000 ticks of scripted knocking, throwing and dropping gives the same end state from the same seed twice, and another from another seed",
+    "matches": [
+      {
+        "file": "tests/table.sim.test.ts",
+        "name": "10,000 ticks of scripted knocking, throwing and dropping gives the same end state from the same seed twice, and another from another seed",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "line": 630,
+    "label": "the loose-things test: exactly 52 cards",
+    "pattern": "still holds exactly 52 cards, each one once",
+    "status": "pass",
+    "detail": "1 of 1 passed: 10,000 ticks of scripted knocking, throwing and dropping still holds exactly 52 cards, each one once",
+    "matches": [
+      {
+        "file": "tests/table.sim.test.ts",
+        "name": "10,000 ticks of scripted knocking, throwing and dropping still holds exactly 52 cards, each one once",
+        "status": "passed"
+      }
+    ]
+  }
+]

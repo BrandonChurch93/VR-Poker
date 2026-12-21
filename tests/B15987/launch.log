@@ -1,0 +1,17 @@
+099d9cb764aa6362d695fb55b127674687781539
+3ab7d8f6e4fad7a44c0e6c12a6622334b716ad6f
+pre-clean
+v20.20.2
+10.8.2
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19909902336 6217900032  77% /
+Single authorized K start, estimate 60 s, timeout -s KILL 120s npx vitest run tests/table.sim.test.ts --reporter=json --outputFile=../out/B15987/loose.vitest.json
+2026-12-21T01:44:50,459302205-07:00
+JSON report written to /home/user/workspace/out/B15987/loose.vitest.json
+2026-12-21T01:45:35,296741758-07:00
+exit=1 elapsed_ms=44828
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19909918720 6217883648  77% /
+post-clean
+45962c2c898a6833aa5712854d720da6828003842eeabd5b100149a57dff0ed3  loose.vitest.json
+ddc623bfaafa988e47f0f9885e1f1d6a30d65e9cf5c7528ac4ac648a5536d3a3  console.log

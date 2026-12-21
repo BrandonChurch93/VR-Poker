@@ -1,0 +1,17 @@
+099d9cb764aa6362d695fb55b127674687781539
+3ab7d8f6e4fad7a44c0e6c12a6622334b716ad6f
+pre-clean
+v20.20.2
+10.8.2
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19909931008 6217871360  77% /
+Single authorized K start, estimate 75 s, timeout -s KILL 150s npx vitest run tests/hands.fan-hold.test.ts tests/hands.wrap.test.ts tests/hands.grips.test.ts --reporter=json --outputFile=../out/B15989/fan.vitest.json
+2026-12-21T01:45:38,895608465-07:00
+JSON report written to /home/user/workspace/out/B15989/fan.vitest.json
+2026-12-21T01:45:50,352346252-07:00
+exit=0 elapsed_ms=11448
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19909947392 6217854976  77% /
+post-clean
+a90f1acb0fa8711836e93dcbf2db644dcc46dddf25f854a02e782242ec397a25  fan.vitest.json
+379a240772dd91345a2f71801bba2c8e0359817759de7c9f34839347ac1e6742  console.log

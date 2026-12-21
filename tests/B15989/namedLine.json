@@ -1,0 +1,21 @@
+[
+  {
+    "line": 626,
+    "label": "the fan of five in the hand: no finger deeper than the skin gives, no card through the palm",
+    "pattern": "the thumb's pad is 0 to 0\\.5 mm in the face of the top card",
+    "status": "pass",
+    "detail": "2 of 2 passed: the card fan held up, the rows for 0.2 rad from one card to the next: the clay rests on the cards (B417, 2c) the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in th…",
+    "matches": [
+      {
+        "file": "tests/hands.fan-hold.test.ts",
+        "name": "the card fan held up, the rows for 0.2 rad from one card to the next: the clay rests on the cards (B417, 2c) the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in the backs, for one to five cards, both hands, both tiers; no finger is deeper, and no card passes through the palm or the thumb's root",
+        "status": "passed"
+      },
+      {
+        "file": "tests/hands.fan-hold.test.ts",
+        "name": "the card fan held up, the rows for 0.33 rad from one card to the next: the clay rests on the cards (B417, 2c) the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in the backs, for one to five cards, both hands, both tiers; no finger is deeper, and no card passes through the palm or the thumb's root",
+        "status": "passed"
+      }
+    ]
+  }
+]
