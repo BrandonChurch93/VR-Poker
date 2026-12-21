@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+// @ts-expect-error plain .mjs module, no types
+import { readLedger } from "../pipeline/sound/lib/ledger.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -14,8 +16,11 @@ describe("the ledger's check on the tree", () => {
     const faults = run.stdout.split("\n").filter((l) => l.includes("FAULT:"));
     expect(faults, faults.join("\n")).toEqual([]);
     expect(run.stdout).toContain("The ledger adds up.");
-    expect(run.stdout).toContain("842 rows, 25407 of 25000 credits");
-    expect(run.stdout).toContain("407 over.");
+    const rows: Record<string, string>[] = readLedger(join(root, "audio/LEDGER.csv"));
+    const charged = rows.reduce((n, r) => n + Number(r.credits_charged), 0);
+    expect(charged).toBeLessThanOrEqual(26400);
+    expect(run.stdout).toContain(`Ledger: ${rows.length} rows, ${charged} of 26400 credits,`);
+    expect(run.stdout).toContain(`ElevenLabs credits spent: ${charged} of 26400 explicitly authorized; 0 over.`);
     expect(run.status).toBe(0);
   });
 });

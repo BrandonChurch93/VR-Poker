@@ -287,6 +287,136 @@
    }
   },
   {
+   "id": "F1.43",
+   "man": "Donnie",
+   "script": "\"pff\"",
+   "sentAs": "[dismissive] Pfft.",
+   "spelled": "Pfft",
+   "again": "[scornful] Pfft.",
+   "sound": "one",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.36",
+   "man": "Donnie",
+   "script": "a long \"ohhh\", watching a big pot go",
+   "sentAs": "[awed] Ohhh.",
+   "spelled": "Ohhh",
+   "again": "[hushed] Ohhh.",
+   "sound": "one",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.37",
+   "man": "Donnie",
+   "script": "\"ooh\", wincing",
+   "sentAs": "[wincing] Ooh.",
+   "spelled": "Ooh",
+   "again": "[pained] Ooh.",
+   "sound": "one",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.38",
+   "man": "Donnie",
+   "script": "a low whistle, impressed",
+   "sentAs": "[impressed] Whew.",
+   "spelled": "Whew",
+   "again": "[awed] Whew.",
+   "sound": "one",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.41",
+   "man": "Donnie",
+   "script": "a groan with his head on the table",
+   "sentAs": "[muffled] Ugh.",
+   "spelled": "Ugh",
+   "again": "[defeated] Ugh.",
+   "sound": "one",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.42",
+   "man": "Donnie",
+   "script": "a gasp",
+   "sentAs": "[startled] Ah.",
+   "spelled": "Ah",
+   "again": "[shocked] Hah.",
+   "sound": "one",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.07",
+   "man": "Sal",
+   "script": "a loud \"bah\"",
+   "sentAs": "[loud] Bah.",
+   "spelled": "Bah",
+   "again": "[disgusted] Bah.",
+   "sound": "one",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.09",
+   "man": "Sal",
+   "script": "\"ohh\", watching someone else lose",
+   "sentAs": "[amused] Ohh.",
+   "spelled": "Ohh",
+   "again": "[gloating] Ohh.",
+   "sound": "one",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.11",
+   "man": "Sal",
+   "script": "a short smoker's cough",
+   "sentAs": "[hoarse] Ahem.",
+   "spelled": "Ahem",
+   "again": "[wheezy] Ahem.",
+   "sound": "a run",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.12",
+   "man": "Sal",
+   "script": "one slow puff and a long breath out",
+   "sentAs": "[slow] Phew.",
+   "spelled": "Phew",
+   "again": "[heavy] Phew.",
+   "sound": "one",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.14",
+   "man": "Sal",
+   "script": "a happy \"ahh\" after a drink",
+   "sentAs": "[satisfied] Ahh.",
+   "spelled": "Ahh",
+   "again": "[pleased] Ahh.",
+   "sound": "one",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.10",
+   "man": "Sal",
+   "script": "clearing his throat before a big statement",
+   "sentAs": "[gruff] Ahem.",
+   "spelled": "Ahem",
+   "again": "[solemn] Ahem.",
+   "sound": "a run",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
+   "id": "F1.46",
+   "man": "Donnie",
+   "script": "a yawn he tries to hide",
+   "sentAs": "[sleepy] Ahh.",
+   "spelled": "Ahh",
+   "again": "[drowsy] Ahh.",
+   "sound": "one",
+   "ordered": "B16826, Dec 21, 2026: one V4 take in list order. Only after all first takes, one alternate for a measured miss. No take enters the game on the strength of its prompt."
+  },
+  {
    "id": "F1.15",
    "man": "Sal",
    "script": "humming a few notes, badly, while he shuffles",
@@ -370,6 +500,19 @@
    "F1.01",
    "F1.02",
    "F1.17",
+   "F1.43",
+   "F1.36",
+   "F1.37",
+   "F1.38",
+   "F1.41",
+   "F1.42",
+   "F1.07",
+   "F1.09",
+   "F1.11",
+   "F1.12",
+   "F1.14",
+   "F1.10",
+   "F1.46",
    "F1.15",
    "F1.40"
   ],

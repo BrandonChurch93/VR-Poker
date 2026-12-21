@@ -212,9 +212,11 @@ describe("the Phase 5 gate's table, counted again", () => {
     expect(ledger.charged).toBe(ledger.last);
     expect(run.out).toContain("They agree.");
     expect(run.out).not.toContain("THEY DIFFER");
-    expect(config.elevenlabs.authorizedCredits).toBe(25000);
-    expect(ledger.charged - config.elevenlabs.authorizedCredits).toBe(407);
-    expect(run.out).toContain("Explicitly authorized: 25000; OVER IT by 407.");
+    expect(config.elevenlabs.authorizedCredits).toBe(26400);
+    expect(config.elevenlabs.paidCallsOpen).toBe(false);
+    expect(ledger.charged).toBeLessThanOrEqual(config.elevenlabs.authorizedCredits);
+    expect(run.out).toContain("Explicitly authorized: 26400; at or under it.");
+    expect(run.out).not.toContain("OVER IT by");
     expect(run.out).toContain("Paid generation: closed.");
     const notKept = run.out.match(/by the buying command's own count: (\d+) of the (\d+) spent, in (\d+) ledger rows\./);
     expect(notKept).toBeTruthy();

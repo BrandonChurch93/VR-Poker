@@ -2,6 +2,8 @@
 // the pipeline's (pipeline/faces/FORMAT.md). A row with no file, or with a file this player cannot
 // read, is kept as null: it then plays with a resting mouth (CONTRACT, section 5).
 import { giveActFile } from "./acts";
+import { gestureOwners } from "./gesture-cue";
+import { installGesturePairs } from "./gesture-pulse";
 import { sound } from "../sound";
 import { loadRank } from "../sound/loader";
 import { getFacesLaterPack, getFacesPack, needsPacks } from "../core/packs";
@@ -32,6 +34,7 @@ export interface LoadPerformanceOptions {
 }
 
 const join = (url: string, file: string) => `${url.replace(/\/$/, "")}/${file}`;
+const pulseId = /^(F1\.\d{2})\.([0-9a-f]{64})$/;
 
 const baseOf = (facesUrl: string): string => {
   const base = facesUrl.replace(/\/?faces\/?$/, "");
@@ -110,6 +113,7 @@ let deferredNightRetryFn: (() => Promise<void>) | null = null;
 let deferredNightRetryInFlight: Promise<void> | null = null;
 
 export const deferFaces = (on: boolean): void => {
+  installGesturePairs();
   facesDeferred = on;
   deferredUrl = null;
   deferredIndex = null;
@@ -226,12 +230,15 @@ export const beginDeferredFaces = (): Promise<void> => {
     // Match pack-assets: sight gags and tells can start on the first deal.
     // They have no voice to wait for, even when their script block is late.
     const entries = Object.entries(index.rows).map(([id, row]) => ({
-      id, order: row?.silent === true ? { stage: "button", rank: 1 } : loadRank(id, "line"),
+      id, order: row?.silent === true || pulseId.test(id) ? { stage: "button", rank: 1 } : loadRank(id, "line"),
     }));
     entries.sort((a, b) => a.order.rank - b.order.rank);
     const buttonIds = entries.filter((e) => e.order.stage === "button").map((e) => e.id);
     const nightIds = entries.filter((e) => e.order.stage !== "button").map((e) => e.id);
-    if (required && (!buttonIds.length || buttonIds.some((id) => !pack?.rows[id]))) {
+    // A missing optional cut leaves its canonical act alone. Never let a
+    // later-night retry introduce a pulse after the game has started.
+    const mandatory = buttonIds.filter(id => !pulseId.test(id));
+    if (required && (!mandatory.length || mandatory.some((id) => !pack?.rows[id]))) {
       failButton();
       return;
     }
@@ -248,10 +255,11 @@ export const beginDeferredFaces = (): Promise<void> => {
     deferredNightRetryFn = loadNightBatch;
     await fetchBatch(buttonIds);
     if (held !== deferredHeld) return;
-    if (required && buttonIds.some((id) => !held.has(id))) {
+    if (required && mandatory.some((id) => !held.has(id))) {
       failButton();
       return;
     }
+    installGesturePairs(held);
     finishButton();
     await loadNightOnce(loadNightBatch);
   })();
@@ -288,7 +296,7 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
     let raw: unknown = null;
     if (pack) {
       raw = pack.rows[id] ?? null;
-      if (raw === null) {
+      if (raw === null && !pulseId.test(id)) {
         laterPack = await getFacesLaterPack(base);
         raw = laterPack?.rows[id] ?? null;
       }
@@ -299,14 +307,30 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
       raw = await answer.json();
     }
     const perf = readPerformance(raw);
-    if (!perf) return null;
+    if (!perf || (id.startsWith("F1.") && perf.id !== id)) return null;
+    // perform.mjs already baked this exact cut into the mouth curves.
+    // Ordinary scene loads never consult a decoder, sidecar or sound list.
+    const pulse = pulseId.exec(id);
+    if (pulse) {
+      const [, stem, cut] = pulse;
+      const row = raw as { made?: { sound?: string }; timing?: { file?: string }; silent?: boolean };
+      if (row.silent !== false || perf.kind !== "sound" || !gestureOwners.has(stem) ||
+          gestureOwners.get(stem) !== perf.man || perf.words.length || perf.timing.from !== "pulses" ||
+          row.made?.sound !== cut.slice(0, 16) || row.timing?.file !== "public/audio/opus/voice/" + id + ".json" ||
+          !Number.isFinite(perf.seconds) || !(perf.seconds > 0) || !Number.isFinite(perf.hz) ||
+          perf.frames !== Math.round(perf.seconds * perf.hz) + 1) return null;
+      // B16823's offline checker supplies both explicitly to inspect the
+      // corresponding sidecar. It is never part of drawing this row.
+      if (!options?.manifest || !options.set) return perf;
+    }
     giveActFile(perf);
     if (perf.silent) return perf;
     if (perf.words.length === 0 || id.startsWith("F1.") || id.includes(".r") || id === "C6.21") {
       const { manifest, setName, manifestUrl } = await resolveManifestAndSet(url, options);
-      const item = manifest?.items[id];
+      const item = manifest?.items[pulse?.[1] ?? id];
       const set = setName && manifest ? manifest.sets[setName] : undefined;
       const file = item?.pieces[0]?.file;
+      if (pulse && file !== "voice/" + id) return null;
       if (item && set && file) {
         try {
           const sidecarUrl = `${setFolder(set, manifestUrl)}/${file}.json`;
@@ -319,7 +343,7 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
             const sa = await fetch(sidecarUrl);
             if (sa.ok) rawSidecar = await sa.json();
           }
-          if (rawSidecar && !BREATH_EXHALE_ROW_IDS.has(id) && !isBreathSidecar(rawSidecar)) {
+          if (rawSidecar && (pulse || (!BREATH_EXHALE_ROW_IDS.has(id) && !isBreathSidecar(rawSidecar)))) {
             const ls = readLaughSound(rawSidecar);
             if (ls) perf.sound = ls;
           }
@@ -356,6 +380,7 @@ export const loadPerformances = async (options: {
   if ("manifest" in options) perfOpts.manifest = options.manifest;
   if ("set" in options) perfOpts.set = options.set;
   await Promise.all([...new Set(options.ids)].map(async (id) => held.set(id, await loadPerformance(options.url, id, perfOpts))));
+  installGesturePairs(held);
   return {
     get: (id) => (id ? (held.get(id) ?? null) : null),
     missing: [...held.entries()].filter(([, p]) => p === null).map(([id]) => id),

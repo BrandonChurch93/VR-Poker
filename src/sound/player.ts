@@ -80,7 +80,7 @@ const lineMouth = (row: SoundEvent, world: Readonly<World>, privateGesture = fal
 type DrawnFans = ReadonlyMap<SoundEvent, Vec3>;
 interface Voice {
   // A set replaces row, so a detached position cannot regain the private mouth.
-  gesture?: { reader: NonNullable<LiveGestures>; row: SoundEvent };
+  gesture?: { reader: NonNullable<LiveGestures>; row: SoundEvent; release?: () => void };
   /** Already placed from this pickup's displayed cards. Hold that panner
    * through a skipped picture or the tail, never lend it to another voice. */
   sawFan?: boolean;
@@ -827,6 +827,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   const deferredTape = new WeakSet<Voice>();
   let cassetteGate = new WeakMap<SoundEvent, { until: number; ticks: number }>();
   const end = (v: Voice, fadeSeconds: number) => {
+    v.gesture?.release?.();
     const now = audio.currentTime;
     // A voice whose start is still to come on the audio clock (`begin`, a start put off to a held word's end) has
     // sounded nothing: it is taken back whole, with no fade, and never sounds.
@@ -900,6 +901,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     loose.add(v);
   };
   const drop = (v: Voice) => {
+    v.gesture?.release?.();
     rememberLoose(v, audio.currentTime);
     loose.delete(v);
     if (v.row.key !== null && keyed.get(v.row.key) === v) keyed.delete(v.row.key);
@@ -1438,6 +1440,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     if (!panDuringRise) ramp(v.gain.gain, row.gain * v.level, seconds);
     ramp(v.source.playbackRate, row.rate, seconds);
     if (row.at && v.panner) place(v.panner, row.at);
+    v.gesture?.release?.();
     v.row = changedRow(v.row, row);
     v.moves = movingSource(v.row.source);
   };
@@ -1558,6 +1561,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   /** Ends everything that sounds, `after` seconds from now. */
   const silence = (after = 0) => {
     for (const v of [...keyed.values(), ...loose]) {
+      v.gesture?.release?.();
       const now = audio.currentTime;
       rememberLoose(v, now);
       // A still-frozen shot remains eligible on return. Don't leave an
@@ -1778,7 +1782,10 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       const now = audio.currentTime;
       for (const v of [...keyed.values(), ...loose]) {
         if (v.endsAt <= now) drop(v);
-        else if (v.panner && v.row.id === "felt.brush") {
+        else if (v.gesture && v.gesture.reader !== gestures) {
+          end(v, 0);
+          drop(v);
+        } else if (v.panner && v.row.id === "felt.brush") {
           const at = brushPlace(v.row);
           if (at) place(v.panner, at);
         } else if (v.moves && v.panner) {
@@ -1822,13 +1829,14 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         const busy = [...keyed.values(), ...loose].some(v => v.bus === "voice" && !v.row.key?.startsWith("gesture:")) ||
           [...waiting.values()].some(r => r.kind === "line");
         if (busy) gestures.stop();
-        else if (gesture?.key && !keyed.has(gesture.key) && begin(gesture, world, 0)) {
+        else if (gesture?.key && !keyed.has(gesture.key) &&
+            gestures.matchesFile(gesture, loader.pieces(gesture.id)[0]?.file) && begin(gesture, world, 0)) {
           const key = gesture.key, v = keyed.get(key);
-          if (v?.row === gesture) {
-            v.gesture = { reader: gestures, row: gesture };
-            gestures.attach(gesture, () => {
+          if (v?.row === gesture && v.panner && v.source.buffer) {
+            const release = gestures.attach(gesture, () => {
               if (keyed.get(key) === v) { end(v, 0); drop(v); }
             });
+            v.gesture = { reader: gestures, row: gesture, release };
           }
         }
       }

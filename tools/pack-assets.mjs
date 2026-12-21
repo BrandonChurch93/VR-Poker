@@ -213,9 +213,12 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
       const id = base.replace(/\.json$/, "");
       const raw = JSON.parse(readFileSync(file, "utf8"));
       // On the embedded page the pack is the only copy. Keep every field.
-      const row = compact ? raw : trimRow(raw);
+      // An approved gesture's pulse can be visible on the first deal, even
+      // offline. Keep its source-cut and timing-path binding in both builds.
+      const pulse = /^F1\.\d{2}\.[0-9a-f]{64}$/.test(id);
+      const row = compact || pulse ? raw : trimRow(raw);
       // A silent act can be triggered by the first deal, independently of the voice schedule.
-      if (isOpeningVoiceId(id) || isFirstNightId(id) || index.rows[id]?.silent === true) firstRows[id] = row;
+      if (pulse || isOpeningVoiceId(id) || isFirstNightId(id) || index.rows[id]?.silent === true) firstRows[id] = row;
       else laterRows[id] = row;
       packedFaceCount++;
     }

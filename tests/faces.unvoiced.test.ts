@@ -1,8 +1,8 @@
-// THE 22 ROWS OF F1 WITH NO RECORDING, ONE BY ONE (the lead's B8293, B8481 and B8512, Dec 16, 2026).
-// F1.07, F1.09 to F1.15, F1.17, F1.21, F1.28, F1.30, F1.36 to F1.44 and F1.46 have no voice file. This file is
+// THE 22 ORIGINALLY SILENT ROWS OF F1 (the lead's B8293, B8481 and B8512, Dec 16, 2026).
+// F1.07, F1.09 to F1.15, F1.17, F1.21, F1.28, F1.30, F1.36 to F1.44 and F1.46 retain silent acts. This file is
 // their whole account, by ticks, on two real nights (night.first, seeds 2 and 1987, capture, the made-up player,
 // the list read from the disk, the engine alone) and on the men's own step:
-//   1. PER ID, NO RECORDING: no item of the shipped list, no mp3 and no ogg on the disk; a face file of the right
+//   1. PER ID: only exact approved digest aliases can have a recording; a face file of the right
 //      man that says `silent`, 1.2 s long; what that file moves above the mouth is the class the table says.
 //   2. PER ID, NO SOUND FABRICATED: on the whole night no sound row, no line of the talk and no row of any man's
 //      body or face carries the id.
@@ -35,6 +35,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
+import { stems } from "./B16829/inventory";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
@@ -367,7 +368,7 @@ beforeAll(async () => {
   night = nights[2]!;
 }, 900_000);
 
-describe("the 22 rows of F1 with no recording, one by one", () => {
+describe("the 22 originally silent rows of F1, one by one", () => {
   it("are 22, and the seven face-only acts are rows of them, in the order of their ids", () => {
     expect(ROWS.length).toBe(22);
     expect(IDS.size).toBe(22);
@@ -384,12 +385,15 @@ describe("the 22 rows of F1 with no recording, one by one", () => {
     expect(EASE).toBe(12);
   });
 
-  it.each(ROWS)("$id ($man, $cls): no recording on the disk or in the list; a silent face file of his, and what it moves", (r) => {
+  it.each(ROWS)("$id ($man, $cls): no unapproved recording; a silent face file of his, and what it moves", (r) => {
+    const stem = stems.get(r.id);
     const manifest = json("public/audio/manifest.json") as { items: Record<string, unknown> };
-    expect(Object.keys(manifest.items).filter((k) => k === r.id || k.startsWith(`${r.id}.`)), "items of the list").toEqual([]);
+    expect(Object.keys(manifest.items).filter((k) => k === r.id || k.startsWith(`${r.id}.`)), "items of the list").toEqual(stem ? [r.id] : []);
     for (const dir of ["public/audio/mp3/voice", "public/audio/opus/voice"]) {
       expect(existsSync(resolve(root, dir)), dir).toBe(true);
-      expect(readdirSync(resolve(root, dir)).filter((f) => f.startsWith(`${r.id}.`) || f.startsWith(`${r.id}_`)), dir).toEqual([]);
+      const ext = dir.includes("/mp3/") ? ".mp3" : ".ogg";
+      expect(readdirSync(resolve(root, dir)).filter((f) => f.startsWith(`${r.id}.`) || f.startsWith(`${r.id}_`)).sort(), dir)
+        .toEqual(stem ? [stem + ".json", stem + ext].sort() : []);
     }
     const file = fileOf(r.id);
     expect(file, "the face file").not.toBeNull();

@@ -23,6 +23,7 @@ import { clockNumbers, config as theConfig } from "../core/config";
 import type { AudioPackNotice } from "../core/packs";
 import { canFetchLooseAudio, fetchPackedAudio, getWatchedAudioTransfers, getWatchedListTransfers, hasPackedOpening, hasSeparateAudioPack, isPackedAudioReady, isPurchaseAudioReady, onPageBroughtBack, packListStills, packListStoodStill, packsGeneration, pageShutDown, probeStandsForNoPacks, watchAudioPackStalls, watchListStalls, watchPageShutdown } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
+import { gesturePairReady } from "../faces/gesture-pulse";
 import type { AudioLike } from "./audio-types";
 import { isMenuReply, paidLead, purchaseReader } from "./purchases";
 import { createLoader, MANIFEST_URL, PackedAudioUnavailable, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
@@ -215,7 +216,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         // The check at load (M39): a row through a band with a loudness and no lufsAfterBand stops the
         // start here, with the error that names it, and not a night in the middle.
         const listed = loader.manifest();
-        gestures = liveGestures(listed, c, id => loader?.isLineLoaded(id) === true);
+        // Private F1 only. This onset-only read cannot request a file or delay a line.
+        gestures = liveGestures(listed, c, id => gesturePairReady(id) && loader?.isLineLoaded(id) === true);
         if (listed) {
           try {
             checkBands(listed, c.mix);

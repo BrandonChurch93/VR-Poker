@@ -660,6 +660,9 @@ export interface ManState {
     since: number;
     cut?: number;
   };
+  /** Visual only. A private witness sound may be dismissed before the
+   * expression, or finish after it. Never extends the actual witness. */
+  witnessRelease?: { id: NonNullable<ManState["witness"]>["id"]; since: number; until: number };
   /** One idle musical aside per hand, not one on every retry of the talk clock. */
   lastLullHand?: number;
   /** The variant used last for each action, so that none comes twice running. */

@@ -5,6 +5,7 @@ import type { ManState, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { ACT_SECONDS, BAD_BEAT_KINDS, firstRowSince, gestureSample, hitsKnown } from "./acts";
 import { liveOf } from "./live";
+import { gestureSeconds } from "./gesture-pulse";
 import type { FaceWorld } from "./types";
 
 type Direction = NonNullable<ManState["witness"]>["id"];
@@ -66,8 +67,13 @@ export function stepWitness(world: World, man: ManName, tick: number, c: Showcas
   if (man === "Vince") return;
   const s = world.men[man], a = s.witness, g = world.game;
   const span = Math.round(ACT_SECONDS * c.clock.tickHz);
-  if (!a && toFiller !== span && !g.happenings.length) return;
-  const id = a?.id ?? cue(world, man, tick, c, toFiller === span);
+  const release = s.witnessRelease;
+  if (release && (a ? a.id !== release.id || a.since !== release.since : tick >= release.until))
+    delete s.witnessRelease;
+  const tail = !a ? s.witnessRelease : undefined;
+  if (!a && !tail && toFiller !== span && !g.happenings.length) return;
+  const next = a?.id ?? cue(world, man, tick, c, toFiller === span);
+  const id = next ?? tail?.id;
   if (!id) return;
   const lull = id === "F1.39" || id === "F1.40" || id === "F1.46";
   const bet = id === "F1.07" || id === "F1.43";
@@ -90,12 +96,26 @@ export function stepWitness(world: World, man: ManName, tick: number, c: Showcas
     s.replies?.waiting.length || s.carried.length || (!bet && s.cards === "held") || s.queue.length || s.awaits.length ||
     s.lineId || s.faceLineId || world.talk.speaking.some(l => (lull || l.speaker === man) && l.cutTick === null && l.endTick > tick) ||
     (s.startledAt != null && tick - s.startledAt < span);
+  // Never hold the act open, consume another cue or read the player.
+  // A superseding speaker can end the private release without changing
+  // the original expression. Keep that decision even after speech ends.
+  const interrupted = busy || world.talk.speaking.length || world.talk.started.length ||
+    g.happenings.some(e => e.kind === "player_left");
+  if (tail && interrupted) delete s.witnessRelease;
+  if (!next) return;
   if (a) {
     if (busy && a.cut == null) a.cut = tick;
+    const seconds = gestureSeconds(id);
+    if (seconds && a.cut == null && !s.witnessRelease && (interrupted || tick >= a.since + span)) {
+      const until = interrupted ? tick : a.since + Math.ceil(seconds * c.clock.tickHz);
+      if (until > tick || tick < a.since + span) s.witnessRelease = { id, since: a.since, until };
+    }
     if (tick >= a.since + span || (a.cut != null && tick >= a.cut + Math.round(liveOf(c).lineEaseSeconds * c.clock.tickHz))) delete s.witness;
+    if (!s.witness && s.witnessRelease && (a.cut != null || tick >= s.witnessRelease.until)) delete s.witnessRelease;
     return;
   }
   if (!busy) {
+    delete s.witnessRelease;
     s.witness = { id, since: tick };
     if (lull && g.view) s.lastLullHand = g.view.handNumber;
   }
