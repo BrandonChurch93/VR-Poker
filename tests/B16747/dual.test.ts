@@ -1,7 +1,9 @@
 import { expect, it } from "vitest";
 import { Vector3 } from "three";
 import { config, clockNumbers } from "../../src/core/config";
-import { emptyWorld, type World, type Vec3 } from "../../src/core/world";
+import { emptyWorld, stillInputs, type World, type Vec3 } from "../../src/core/world";
+import { createRandom } from "../../src/core/random";
+import { system as vince } from "../../src/scenes/vince";
 import { stepCatch } from "../../src/scenes/men/catch";
 import { joinHeld } from "../../src/scenes/men/holds.tool";
 import { linePoseAt } from "../../src/scenes/men/lineplay";
@@ -16,6 +18,28 @@ import { vinceBallBlockedByDart, vinceDartReserved } from "../../src/shop/system
 const clock = clockNumbers(), hz = clock.tickHz, k = hz / clock.puppetStepHz;
 const L: Vec3 = [-.50,.865,0], R: Vec3 = [-.55,.79,.169];
 const pose = (w: World) => linePoseAt(w,"Vince",w.tick,k);
+// The clean regression never requires any archive. An optional paired receipt
+// reads the parent module from a separate, preverified production tree.
+async function differential(rows: World[], label: string) {
+  const path=process.env.B16747_PARENT;
+  if(!path) return;
+  const original: typeof linePoseAt=(await import(/* @vite-ignore */ path)).linePoseAt;
+  let paired=0, missing=0, fixed=0, held=0, other=0;
+  for(const w of rows) {
+    const old=original(w,"Vince",w.tick,k), now=pose(w);
+    const r=original(dartOnly(w),"Vince",w.tick,k);
+    if(old?.L && r?.id==="G3.05") {
+      paired++;
+      if(w.shop.dartHeld?.length) held++;
+      if(!old.R.share) missing++;
+      if(JSON.stringify(now?.R)===JSON.stringify(r.R)) fixed++;
+      expect(now?.L).toEqual(old.L);
+    } else if(JSON.stringify(old)!==JSON.stringify(now)) other++;
+  }
+  console.log("B16747 parent",JSON.stringify({label,paired,held,missing,fixed,other}));
+  expect(paired).toBeGreaterThan(0);
+  expect([missing,fixed,other]).toEqual([paired,paired,0]);
+}
 const copy = (w: World): World => JSON.parse(JSON.stringify(w));
 const ballOnly = (w: World) => {
   const b = copy(w);
@@ -94,9 +118,10 @@ it("a request, a stale object, an occupied wrist and a cuff are not spare-hand p
   expect(pose(busy)).toBeNull();
 });
 
-for(const ask of [120,156]) it("two independent channels through hold, throw and roll recovery at "+ask,()=>{
+for(const ask of [120,156]) it("two independent channels through hold, throw and roll recovery at "+ask,async()=>{
   let held=0, paired=0, missing=0;
-  for(const w of frames(ask)) {
+  const rows=frames(ask);
+  for(const w of rows) {
     const left=pose(ballOnly(w)), right=pose(dartOnly(w)), both=pose(w);
     expect(pose(copy(w))).toEqual(both);
     if(w.shop.dartHeld?.length) held++;
@@ -111,9 +136,68 @@ for(const ask of [120,156]) it("two independent channels through hold, throw and
     if(JSON.stringify(both?.R)!==JSON.stringify(right.R)) missing++;
   }
   console.log("B16747 channels",JSON.stringify({ask,held,paired,missing}));
+  await differential(rows,String(ask));
   expect(held).toBe(24);
   expect(paired).toBeGreaterThan(24);
   expect(missing).toBe(0);
+});
+
+it("the puppet carries a cut glass on R, the ball goes left, a completed check frees R",async()=>{
+  const w=emptyWorld(config,16747), s=w.men.Vince;
+  const ctx={config,clock,random:createRandom(w.seed)};
+  vince.init!(w,ctx);
+  // Supplied mid-sip pose and speaking cue. No carried, action-until or
+  // catchMotion edits after the first step. The queued action is supplied,
+  // not the result of running a poker hand.
+  Object.assign(s,{action:"sip",variant:0,actionSince:4,actionUntil:136,nextBusinessAt:999});
+  w.talk.speaking.push({speaker:"Vince",lineId:"G4.23",what:"line",
+    startTick:62,endTick:122,cutTick:null,momentId:null});
+  const balls=newBallMemory(), darts=newStickMemory(), rows:World[]=[];
+  const trace=(tag:string)=>console.log("B16747 puppet",JSON.stringify({tag,t:w.tick,action:s.action,
+    since:s.actionSince,until:s.actionUntil,carried:s.carried,side:s.catchMotion?.side,
+    release:s.catchMotion?.release?.tick,ball:w.shop.ballHeld?.[0]?.carry?.side,dart:w.shop.dartHeld?.[0]?.since}));
+  for(let t=63;t<=467;t++) {
+    w.tick=t;
+    if(t===122) w.talk.speaking=[];
+    if(t===355) s.queue.push({action:"knock",args:[],ticks:36});
+    stepBought(w,t,clock);
+    vince.step(w,stillInputs(t,config),t,ctx);
+    if(t===63 || t===352 || t===355 || t===401 || t===441) trace("before shop");
+    if(t===63 || t===352) {
+      expect(s.action).toBe("idle");
+      expect(s.carried).toMatchObject([{hand:"R",what:"glass"}]);
+    }
+    if(t===352) {
+      const hand=ballCatchHand(w,"Vince",s.handL)!;
+      expect(hand).toEqual(s.handL);
+      expect(vinceBallBlockedByDart(w,hand,t+1,darts)).toBe(false);
+      const b=makeThing(w.things,"ball",hand,{id:"bought.1",where:"air",owner:"You",data:{bought:"bought.1"}});
+      askBallCatch(balls,b.id,"Vince",hand);
+    }
+    if(t===355) expect(s.action).toBe("knock");
+    if(t===441) {
+      expect(s.action).toBe("idle");
+      expect(s.carried).toEqual([]);
+      expect(s.catchMotion?.side).toBe("L");
+      expect(vinceDartReserved(w,t+1,hz,darts,balls)).toBe(false);
+      const d=makeThing(w.things,"dart",[-.59,.94,.153],{id:"bought.2",where:"air",owner:"You",data:{bought:"bought.2"}});
+      askCatch(darts,d.id,"Vince");
+    }
+    const ball=ballStep(w,t,hz,balls,TABLE.feltY,TABLE.feltRadius);
+    const dart=sticksStep(w,t,hz,darts);
+    Object.assign(w.shop,{usedUp:[...ball.ask,...dart.ask],back:ball.back,ballHeld:balls.held,dartHeld:darts.held});
+    if(dart.stuck.length) Object.assign(w.shop,{stuck:dart.stuck});
+    w.tick=t+1;
+    if(t===354 || t===401 || t===442) trace("after shop");
+    if(t>=441) rows.push(copy(w));
+  }
+  await differential(rows,"puppet");
+  const both=rows.filter(w=>w.shop.dartHeld?.length && pose(ballOnly(w))?.L);
+  expect(both.length).toBeGreaterThan(0);
+  for(const w of both) {
+    expect(pose(w)?.R).toEqual(pose(dartOnly(w))?.R);
+    expect(pose(w)?.L).toEqual(pose(ballOnly(w))?.L);
+  }
 });
 
 for(const tier of ["rough","film"] as const) it(tier+" built arms match isolated solves on identical ticks",async()=>{

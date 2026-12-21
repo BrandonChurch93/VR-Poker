@@ -82,7 +82,7 @@ function caughtAtPot(world: Readonly<BodyWorld>, tick: number, k: number): LineP
 
 // A reply's tick is a tick of the table. A row of talk may arrive before,
 // after, or never. Never play a second catch to make up for an absent row.
-function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number): LinePose | null {
+function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number, confirmedOnly = false): LinePose | null {
   const acts = world.things?.peanutActs;
   if (acts && man !== "Sal") {
     const a = acts.find(row => row.man === man && !row.released && row.since <= tick)
@@ -129,7 +129,7 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
       const high = Math.min(1,Math.max(0,(at[1]-TABLE.feltY-.09)/.16));
       return [.78-.75*high*turn,.15+.60*high*turn,-.57];
     };
-    if (ready && !held && a.phase !== "held" && world.men.Vince.action === "idle" &&
+    if (!confirmedOnly && ready && !held && a.phase !== "held" && world.men.Vince.action === "idle" &&
         (a.phase === "return" ? tick <= a.hit+4*k : a.tick <= a.hit &&
           world.things?.list.some(t => t.id === a.id && t.kind === "dart" && t.where === "air" &&
             t.owner === "You" && t.heldBy === null && t.data.takenTick === a.taken))) {
@@ -144,6 +144,7 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
       !shop.stuck?.some(d => d.id === held.id || (d.by === "Vince" && d.fromTick === tick)) &&
       world.things?.list.some(t => t.id === held.id && t.kind === "dart" && t.where === "away" && t.heldBy === null);
     if (held && roomPoint(held.from) && held.throwTick !== undefined && (tick < held.throwTick || terminal)) {
+      if (confirmedOnly && (held.since >= tick || !acknowledged(world, held.id))) return null;
       const step = Math.floor(((terminal ? tick - 1 : tick) - held.since) / k);
       if (ready && a.phase === "held" && a.id === held.id && a.hit+1 === held.since &&
           held.from.every((v,i) => Math.abs(v-a.at[i]) < 1e-6)) {
@@ -160,6 +161,7 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
       if (d.by !== man || d.fromTick === undefined || !roomPoint(d.from)) continue;
       const step = Math.floor((tick - d.fromTick) / k);
       if (step < 0 || step >= 14) continue;
+      if (confirmedOnly && !acknowledged(world, d.id)) return null;
       const follow = stroke(step / 5);
       const p: Vec3 = [d.from[0] + 0.06 * follow, d.from[1] + 0.06 * follow, d.from[2] - 0.14 * follow];
       return { id: "G3.05", step, R: place(p, [0.78 - 0.35 * follow, 0.15 + 0.12 * follow, -0.57 - 0.51 * follow], 1 - stroke((step - 5) / 9)) };
@@ -282,6 +284,9 @@ function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: numbe
   }
 }
 
+const acknowledged = (world: Readonly<BodyWorld>, id: string) =>
+  world.things?.list.some(t => t.id === id && t.kind === "dart" && t.where === "away" && t.heldBy === null);
+
 export function linePoseAt(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number, answering = false): LinePose | null {
   const s = world.men[man];
   // This is a physical catch, not a license for a spoken line to take a
@@ -295,6 +300,16 @@ export function linePoseAt(world: Readonly<BodyWorld>, man: ManName, tick: numbe
   if (!ownCatch && !gestureFree(s, tick)) return null;
   if (!answering || s.args?.[0] === "use.ball.catch." + man.toLowerCase()) {
     const caught = catchPoseAt(world, man, tick, k);
+    // An acknowledged left-hand roll (including its return) has no claim
+    // on R. Keep the two independent solves; never add a speculative reach
+    // or replace a right-hand roll, poker action or spoken response.
+    if (man === "Vince" && !answering && caught?.L && caught.R.share === 0 &&
+        s.action === "idle" && !s.homing && !s.handback && !s.replacingPick &&
+        (!s.gesture || s.gesture.done) && !cashPoseAt(world, man, tick, k) &&
+        !world.things?.peanutActs?.some(a => a.man === man)) {
+      const dart = following(world, man, tick, k, true);
+      if (dart?.id === "G3.05") return { ...caught, R: dart.R };
+    }
     if (caught || ownCatch) return caught;
   }
   // A held object is the target for this very same answer (not a second
