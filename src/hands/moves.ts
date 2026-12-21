@@ -312,6 +312,7 @@ export const movesSystem = (port: TablePort): System => {
     // stamped key, revalidate it each tick and spend it once. Any intervening action wins.
     const waiting = r.afterChange;
     if (waiting) delete r.afterChange;
+    if (r.blockedPayment) delete r.blockedPayment;
     const resume = waiting && !inputs.presses.length ? waiting : null;
     if ((inputs.presses.length || resume) && !reading.length && !out.length && !inputs.headsetField &&
         world.ui.hold?.item !== "leave" && !inputs.presses.includes("watch.leave")) {
@@ -329,8 +330,15 @@ export const movesSystem = (port: TablePort): System => {
           // was still away at keydown, even if that piece just landed.
           if (port.keyPaymentAway?.(world, move.stacks)) break;
           if (moneyBusy) {
-            if (!physical && port.onlyDealerChangeMoving?.(world) && inputs.presses.every(p => p === press))
+            if (!physical && port.onlyDealerChangeMoving?.(world) && inputs.presses.every(p => p === press)) {
               r.afterChange = resume ?? { press, stacks: move.stacks, call, bank };
+            } else if (!resume && press.endsWith(":a") && inputs.presses.every(p => p === press)) {
+              // A parked hand can still own the cash. Never manufacture a
+              // move_refused: that would also cue the men and the table.
+              const held = world.things.list.some(t => t.owner === "You" &&
+                (t.kind === "stack" || t.kind === "roll") && (t.heldBy === "left" || t.heldBy === "right"));
+              r.blockedPayment = held ? "held" : "moving";
+            }
             break;
           }
           if (resume) r.shortcutPaymentTick = tick;

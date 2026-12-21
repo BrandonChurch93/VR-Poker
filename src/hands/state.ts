@@ -185,6 +185,8 @@ export interface ReaderMore {
   shortcutFoldTick?: number;
   /** Only a payment waiting on the dealer's incoming change, for this one priced prompt. */
   afterChange?: { press: string; stacks: number; call: number; bank: number };
+  /** UI only, this tick: a priced A blocked by cash, never a move or queued key. */
+  blockedPayment?: "held" | "moving";
   /** The tick the reader actually issued a delayed payment. The original keydown is not repeated. */
   shortcutPaymentTick?: number;
   /** The last tick a hand of his held a card of his; -1 when none has. */
