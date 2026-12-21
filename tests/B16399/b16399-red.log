@@ -1,0 +1,76 @@
+Mon Dec 21 13:00:55 UTC 2026
+67c6c7b74d37a242041ce26ea4dc29c723828dd3
+cbc0c6455798a71a141bb4c4db6dcbecee0cb9ab
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8710103040 17417699328  34% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/voice[39m
+
+[90mstdout[2m | tests/B16399/motor-wake.test.ts[2m > [22m[2missued release, refused: check the original source before a returning draw
+[22m[39m{"mode":"refused","since":950,"up":1051,"hide":{"at":7.533333333333312,"tick":1052,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"stop":1078,"age":7,"before":{"at":7.533333333333312,"tick":1086,"state":"suspended","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"retry":{"at":7.533333333333312,"tick":1086,"state":"suspended","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"entry":{"at":7.533333333333312,"tick":1086,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"beforeDraw":{"at":7.5533333333333115,"tick":1086,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"handled":{"at":7.5533333333333115,"tick":1086,"state":"running","active":false,"route":true,"connected":true,"gain":0,"master":1,"stopped":7.603333333333311}}
+
+[90mstdout[2m | tests/B16399/motor-wake.test.ts[2m > [22m[2missued release, pending then refused: check the original source before a returning draw
+[22m[39m{"mode":"pending then refused","since":950,"up":1051,"hide":{"at":7.533333333333312,"tick":1052,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"stop":1078,"age":7,"before":{"at":7.533333333333312,"tick":1086,"state":"suspended","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"retry":{"at":7.533333333333312,"tick":1086,"state":"suspended","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"entry":{"at":7.533333333333312,"tick":1086,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"beforeDraw":{"at":7.5533333333333115,"tick":1086,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"handled":{"at":7.5533333333333115,"tick":1086,"state":"running","active":false,"route":true,"connected":true,"gain":0,"master":1,"stopped":7.603333333333311}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16399/motor-wake.test.ts[2m > [22missued release, refused: check the original source before a returning draw[33m 721[2mms[22m[39m
+[31m   → expected [ true, true, true, false ] to deeply equal [ false, false, false, false ][39m
+[90mstdout[2m | tests/B16399/motor-wake.test.ts[2m > [22m[2missued release, within fade: check the original source before a returning draw
+[22m[39m{"mode":"within fade","since":950,"up":1051,"hide":{"at":7.533333333333312,"tick":1052,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"stop":1078,"age":2,"before":{"at":7.533333333333312,"tick":1081,"state":"suspended","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"retry":{"at":7.533333333333312,"tick":1081,"state":"suspended","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"entry":{"at":7.533333333333312,"tick":1081,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"beforeDraw":{"at":7.5533333333333115,"tick":1081,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"handled":{"at":7.5533333333333115,"tick":1081,"state":"running","active":false,"route":true,"connected":true,"gain":0,"master":1,"stopped":7.603333333333311}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16399/motor-wake.test.ts[2m > [22missued release, pending then refused: check the original source before a returning draw[33m 348[2mms[22m[39m
+[31m   → expected [ true, true, true, false ] to deeply equal [ false, false, false, false ][39m
+[90mstdout[2m | tests/B16399/motor-wake.test.ts[2m > [22m[2missued release, pending until success: check the original source before a returning draw
+[22m[39m{"mode":"pending until success","since":950,"up":1051,"hide":{"at":7.533333333333312,"tick":1052,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"stop":1078,"age":7,"before":{"at":7.533333333333312,"tick":1086,"state":"suspended","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"entry":{"at":7.533333333333312,"tick":1086,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"beforeDraw":{"at":7.5533333333333115,"tick":1086,"state":"running","active":true,"route":true,"connected":true,"gain":1,"master":1,"stopped":null},"handled":{"at":7.5533333333333115,"tick":1086,"state":"running","active":false,"route":true,"connected":true,"gain":0,"master":1,"stopped":7.603333333333311}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16399/motor-wake.test.ts[2m > [22missued release, within fade: check the original source before a returning draw[33m 311[2mms[22m[39m
+[90mstdout[2m | tests/B16399/motor-wake.test.ts[2m > [22m[2mwarm: keep ordinary stop fade and clock ownership
+[22m[39m{"mode":"warm","since":950,"up":1051,"stop":1078,"handled":{"at":7.98333333333331,"tick":1079,"state":"running","active":false,"route":true,"connected":true,"gain":0,"master":1,"stopped":8.03333333333331}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16399/motor-wake.test.ts[2m > [22missued release, pending until success: check the original source before a returning draw[32m 295[2mms[22m[39m
+[90mstdout[2m | tests/B16399/motor-wake.test.ts[2m > [22m[2mnormal resume: keep ordinary stop fade and clock ownership
+[22m[39m{"mode":"normal resume","since":950,"up":1051,"stop":1078,"handled":{"at":7.98333333333331,"tick":1079,"state":"running","active":false,"route":true,"connected":true,"gain":0,"master":1,"stopped":8.03333333333331}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16399/motor-wake.test.ts[2m > [22mwarm: keep ordinary stop fade and clock ownership[32m 271[2mms[22m[39m
+[90mstdout[2m | tests/B16399/motor-wake.test.ts[2m > [22m[2mexternal: keep ordinary stop fade and clock ownership
+[22m[39m{"mode":"external","since":950,"up":1051,"stop":1078,"handled":{"at":7.533333333333312,"tick":1079,"state":"suspended","active":false,"route":true,"connected":true,"gain":0,"master":1,"stopped":7.583333333333312}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16399/motor-wake.test.ts[2m > [22mnormal resume: keep ordinary stop fade and clock ownership[32m 286[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16399/motor-wake.test.ts[2m > [22mexternal: keep ordinary stop fade and clock ownership[32m 270[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16399/motor-wake.test.ts[2m > [22missued release, refused: check the original source before a returning draw
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16399/motor-wake.test.ts[2m > [22missued release, pending then refused: check the original source before a returning draw
+[31m[1mAssertionError[22m: expected [ true, true, true, false ] to deeply equal [ false, false, false, false ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   false,[39m
+[32m-   false,[39m
+[32m-   false,[39m
+[31m+   true,[39m
+[31m+   true,[39m
+[31m+   true,[39m
+[2m    false,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16399/motor-wake.test.ts:[2m233:80[22m[39m
+    [90m231|[39m       expect(handled.stopped).toBeCloseTo(handled.at + TUNING.stopFade…
+    [90m232|[39m     } [35melse[39m {
+    [90m233|[39m       expect([retry?.active, entry.active, beforeDraw.active, handled.…
+    [90m   |[39m                                                                                [31m^[39m
+    [90m234|[39m     }
+    [90m235|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 13:00:57
+[2m   Duration [22m 6.05s[2m (transform 2.71s, setup 0ms, import 3.39s, tests 2.50s, environment 0ms)[22m
+
+Mon Dec 21 13:01:03 UTC 2026
+exit=1
