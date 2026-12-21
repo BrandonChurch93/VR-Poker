@@ -89,6 +89,9 @@ export const toHappenings = (e: GameEvent, view: GameView | null, cfg: { stackVa
       return [{ kind: "round.start", round: e.round, playerIn: view ? view.seats.You.inHand : true }];
     case "turn_started":
       return [{ kind: "turn.start", who: e.seat, toCall: e.toCallDollars, firstFacingBet: e.playersFirstTurnFacingABet }];
+    case "player_all_in":
+      // Bets, calls and raises already set off B5.m03 with the dealer's call, on the move's cause.
+      return e.firstTonight && (e.by === "ante" || e.by === "spending") ? [{ kind: "player.all_in" }] : [];
     case "move":
       return [
         {

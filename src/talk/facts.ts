@@ -36,6 +36,7 @@ export const TABLE_KINDS = [
   "turn.start", // who; toCall in dollars (0: no bet yet); firstFacingBet for the player
   "turn.nudge", // waitingFor, count: the game is still waiting on the player's bet, draw or show
   "move", // who, move, and the flags below
+  "player.all_in", // first all-in tonight by ante or spending; wagers are covered by move
   "move.out_of_turn", // the player moved before his turn
   "draw.start",
   "draw.turn", // who

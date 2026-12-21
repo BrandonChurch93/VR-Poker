@@ -15,6 +15,7 @@ const KIND_WORDS: Record<string, string> = {
   "round.start": "a betting round starts",
   "turn.start": "a turn starts",
   move: "a seat moves: check, bet, call, raise or fold",
+  "player.all_in": "the player's first all-in tonight comes from the ante or spending in the hand",
   "move.out_of_turn": "the player moves before his turn",
   "draw.start": "the draw starts",
   "draw.turn": "the draw comes round to a seat",
