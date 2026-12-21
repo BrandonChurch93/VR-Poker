@@ -10,6 +10,7 @@
 // hook. The shop tells the talk nothing itself and calls no code of the game: one event, one happening, one moment.
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import { isVinceMiss, markVinceMiss } from "../core/dart-miss";
+import { carryPat } from "../core/pat-contact";
 import { CLEARING, dealsCards } from "../core/dealerwork";
 import type { Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
 import type { ManName, TableView } from "../game/events";
@@ -918,6 +919,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         givenTick: null,
       };
       if (isVinceMiss(ev)) markVinceMiss(record);
+      if (ev.event === "hands.pat.vince") carryPat(ev, record);
       dispatched.push(record);
       options.onEventDispatched?.(record);
     }
@@ -955,6 +957,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         const move = { do: "thing" as const, name: e.event, man: e.man, happenedTick: e.dispatchedTick,
           ...(e.answerTo ? { answerTo: e.answerTo } : {}) };
         if (isVinceMiss(e)) markVinceMiss(move);
+        if (e.event === "hands.pat.vince") carryPat(e, move);
         moves.splice(at++, 0, move);
         e.givenTick = tick;
       }
@@ -1061,6 +1064,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           delete world.shop.heldImpact;
           delete world.shop.propFrost;
           delete world.shop.blastSources;
+          workMemory.slowAt.left = workMemory.slowAt.right = null;
           workMemory.squeezing.left = workMemory.squeezing.right = null;
           delete world.shop.sprayStream;
           workMemory.mist.left = workMemory.mist.right = null;

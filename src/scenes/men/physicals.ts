@@ -1,6 +1,7 @@
 // A shop direction belongs to the thing, even if the talk is occupied.
 // An old take or a pure performance with no shop stamp keeps its line cue.
 import type { ManState, ShopSlice } from "../../core/world";
+import { patContact } from "../../core/pat-contact";
 import type { ManName, ThingDone } from "../../game/events";
 import { contactIds } from "./contactbeats";
 
@@ -107,6 +108,13 @@ export function notePhysical(s: ManState, man: ManName, e: ThingDone, tick: numb
   }
   const cue = e.happenedTick, id = directionFor(e.name);
   if (cue == null || !id || !(e.name.endsWith("." + man.toLowerCase()) || e.name === "temper." + man.toLowerCase() + ".2")) return;
+  const pat = id === "H1.08" ? patContact(e) : undefined;
+  // A scripted sibling with the same stamp can have queued the one
+  // direction first. Complete its receipt without starting a second look.
+  if (pat && s.replies?.seen[id] === cue) {
+    const same = s.replies.waiting.find(row => row.id === id && row.cue === cue);
+    if (same && !same.pat) same.pat = pat;
+  }
   const r = remember(s, id, cue);
   if (!r || returning) return;
   // Repeated passes of the same tool during one stroke extend neither
@@ -116,8 +124,12 @@ export function notePhysical(s: ManState, man: ManName, e: ThingDone, tick: numb
     return;
   }
   const already = r.waiting.find(row => row.event === e.name);
-  if (already) { already.cue = cue; already.until = tick + 96 * k; }
-  else r.waiting.push({ id, event: e.name, cue, until: tick + 96 * k });
+  if (already) {
+    already.cue = cue;
+    already.until = tick + 96 * k;
+    if (pat) already.pat = pat;
+    else if (already.pat) delete already.pat;
+  } else r.waiting.push({ id, event: e.name, cue, until: tick + 96 * k, ...(pat ? { pat } : {}) });
   if (man === "Vince" && e.hand > 0 && (id === "G3.15" || id === "G5.17")) {
     r.late = { event: e.name, id, cue, hand: e.hand, expired: false };
   }

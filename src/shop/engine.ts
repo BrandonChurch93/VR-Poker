@@ -2,6 +2,7 @@
 // Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
+import { carryPat, patContact } from "../core/pat-contact";
 import type { Decks, DeckShop } from "./decks";
 import type { HandSide, Quat, ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, SpokenLine, Thing, Vec3, World } from "../core/world";
 import { addSound, HAND_SIDES, type ShopBurningString } from "../core/world";
@@ -828,6 +829,7 @@ export class ShopEngine {
       }
     }
     const effect = applyHandOnManAction(this.recovery, action, tick, this.config);
+    if (action.kind === "pat" && effect.events[0]) carryPat(action, effect.events[0]);
     // Only the physical reader supplies a world. An anonymous press cannot
     // authorise taking a stock prop that happens to be held at the time.
     if (action.kind === CUTTER && action.man === "Vince" && this.deferAnswer && world && heldCutter(world) && effect.events[0]) {
@@ -835,6 +837,8 @@ export class ShopEngine {
     }
     const resolutions = this.resolveEffectEvents(effect);
     for (const s of effect.sounds) {
+      // Only this incoming hook, never Donnie's separate shoulder reply.
+      if (s.id === "hit.pat" && s.source === action.man) carryPat(action, s);
       this.sounds.push(s);
     }
     return { effect, resolutions };
@@ -2056,9 +2060,11 @@ export class ShopEngine {
       const atNoise = one && one.kind === s.source && one.where !== "away" && isFiniteVec3(one.p)
         ? THING_SOURCE + one.id : null;
       const placement = resolveSoundPlacement(atFlare ?? atNoise ?? s.source, world, this.config);
+      let at = placement.at;
+      const pat = s.id === "hit.pat" && patContact(s);
+      if (pat) at = clampInRoom(pat.at, at);
       // Both tonic one-shots belong on the scalp. The shop steps after the men:
       // snapshot this tick's drawn centre (not next), keeping the seat on a missing or zero pose.
-      let at = placement.at;
       if ((s.id === "tonic.splash" || s.id === "tonic.grow") &&
           (s.source === "Sal" || s.source === "Donnie" || s.source === "Vince")) {
         const p = world.men?.[s.source]?.headDrawn?.p;
@@ -2221,7 +2227,10 @@ export class ShopEngine {
         // Donnie gives a bare hand back (src/shop/returns.ts): a row from this tick, the sound when it lands.
         const how = this.performAnswer(res.answerBack);
         for (const s of res.sounds) if (how === null || s.id !== RETURN_SOUND[how].id || s.source !== RETURN_SOUND[how].source) this.sounds.push(s);
-        for (const ev of res.raisedEvents) this.recordShopEvent(ev);
+        for (const ev of res.raisedEvents) {
+          const row = this.recordShopEvent(ev);
+          if (row && ev === "hands.pat.vince") carryPat(item, row);
+        }
         if (res.spend) this.pendingSpends.push(res.spend);
       }
     }

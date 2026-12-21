@@ -121,6 +121,12 @@ export function linePointOf(target: string, me: ManName, world: Readonly<World>,
       return nearest;
     }
     case "your-hand": {
+      const g = world.men[me].gesture;
+      if (g?.id === "H1.08" && g.event === "hands.pat.vince" && g.pat) {
+        const hand = world.hands[g.pat.side];
+        return hand?.tracked && present(hand.wrist.p) ? hand.wrist.p : g.pat.at;
+      }
+      // Spoken-only takes and older poses don't identify a patting hand.
       const { left, right } = world.hands;
       const wrists = [left, right].filter(h => present(h.wrist.p));
       const tracked = wrists.filter(h => h.tracked);
