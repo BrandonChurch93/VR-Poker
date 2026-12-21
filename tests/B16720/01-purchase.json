@@ -1,0 +1,433 @@
+{
+  "before": 565,
+  "after": {
+    "tick": 565,
+    "say": "",
+    "drawn": {
+      "built": [
+        "sal",
+        "vince",
+        "donnie"
+      ],
+      "fellBack": [],
+      "flagged": 0,
+      "standIns": 23,
+      "registerKnown": true,
+      "continuing": true
+    }
+  },
+  "state": {
+    "tick": 565,
+    "seed": 41,
+    "view": {
+      "tick": 220,
+      "seed": 41,
+      "nightNumber": 4,
+      "nightOver": false,
+      "nightEndReason": null,
+      "handNumber": 1,
+      "phase": "early",
+      "stage": "ante",
+      "round": null,
+      "keysHand": false,
+      "potStacks": 2,
+      "potDollars": 20,
+      "turn": null,
+      "turnStartedTick": null,
+      "toCallStacks": 0,
+      "toCallDollars": 0,
+      "betStacks": 0,
+      "raisesMadeThisRound": 0,
+      "raisesLeftThisRound": 0,
+      "lastBetOrRaiseBy": null,
+      "betOnPlayerFirstTime": false,
+      "lastMove": null,
+      "showdown": null,
+      "seats": {
+        "Donnie": {
+          "name": "Donnie",
+          "isMan": true,
+          "dollars": 190,
+          "stacks": 19,
+          "inHand": true,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 1,
+          "cards": [],
+          "handKind": null,
+          "handName": null,
+          "strength": null,
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "You": {
+          "name": "You",
+          "isMan": false,
+          "dollars": 200,
+          "stacks": 20,
+          "inHand": false,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 0,
+          "cards": [],
+          "handKind": null,
+          "handName": null,
+          "strength": null,
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "Vince": {
+          "name": "Vince",
+          "isMan": true,
+          "dollars": 190,
+          "stacks": 19,
+          "inHand": true,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 1,
+          "cards": [],
+          "handKind": null,
+          "handName": null,
+          "strength": null,
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "Sal": {
+          "name": "Sal",
+          "isMan": true,
+          "dollars": 200,
+          "stacks": 20,
+          "inHand": false,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 0,
+          "cards": [],
+          "handKind": null,
+          "handName": null,
+          "strength": null,
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        }
+      },
+      "order": [
+        "Donnie",
+        "You",
+        "Vince",
+        "Sal"
+      ],
+      "stillIn": [
+        "Donnie",
+        "Vince"
+      ],
+      "player": {
+        "rolls": 1,
+        "looseStacks": 15,
+        "allIn": false,
+        "stacksPastTheLine": 0,
+        "hasKeys": true,
+        "showedAfterWin": false,
+        "cardsSeenBy": [],
+        "winsInARow": 0,
+        "lossesInARow": 0,
+        "foldsInARow": 0,
+        "potsWonTonight": 0
+      },
+      "totalDollars": 800
+    },
+    "pending": {
+      "actor": "Sal",
+      "what": "ante"
+    },
+    "card": {
+      "view": "detail",
+      "category": "Fun and games",
+      "selected": "darts",
+      "hovered": null,
+      "focus": null,
+      "dollars": 180
+    },
+    "bought": [],
+    "holds": [
+      null,
+      "house_card"
+    ],
+    "things": [
+      {
+        "id": "house_card",
+        "p": [
+          0.0945758,
+          1.0421574,
+          0.4649501
+        ],
+        "kind": "house_card",
+        "where": "hand",
+        "owner": "You",
+        "xy": [
+          747,
+          449
+        ],
+        "asleep": false
+      },
+      {
+        "id": "stack.You.0",
+        "p": [
+          -0.3301593000729897,
+          0.743,
+          0.28531046780252733
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          392,
+          617
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.1",
+        "p": [
+          -0.2693659281763248,
+          0.743,
+          0.34620203520031645
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          419,
+          650
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.2",
+        "p": [
+          -0.32658618533491046,
+          0.749,
+          0.2830764951169071
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          395,
+          612
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.3",
+        "p": [
+          -0.27051485931198826,
+          0.749,
+          0.34695548978831914
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          417,
+          646
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.4",
+        "p": [
+          -0.32746451452877373,
+          0.755,
+          0.2842526427000761
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          394,
+          608
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.5",
+        "p": [
+          -0.2721596486444543,
+          0.755,
+          0.34608228665954205
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          416,
+          641
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.6",
+        "p": [
+          -0.32762812941095854,
+          0.761,
+          0.2857531384483623
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          393,
+          605
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.7",
+        "p": [
+          -0.2702152066207251,
+          0.761,
+          0.3447870411204948
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          417,
+          636
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.8",
+        "p": [
+          -0.32775269394312057,
+          0.767,
+          0.28519939391138033
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          393,
+          600
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.9",
+        "p": [
+          -0.26908489990814194,
+          0.767,
+          0.34410270415927946
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          418,
+          631
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.10",
+        "p": [
+          -0.3289203580318928,
+          0.773,
+          0.2850106782349148
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          391,
+          596
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.11",
+        "p": [
+          -0.27024763531610374,
+          0.773,
+          0.3455637749228626
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          416,
+          628
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.12",
+        "p": [
+          -0.3297368872706194,
+          0.779,
+          0.2837943616662245
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          391,
+          591
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.13",
+        "p": [
+          -0.2701057992400602,
+          0.779,
+          0.34565834179660304
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          416,
+          623
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.14",
+        "p": [
+          -0.3302847503129393,
+          0.785,
+          0.28601299159331245
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          389,
+          588
+        ],
+        "asleep": true
+      }
+    ],
+    "vince": [
+      131,
+      188
+    ],
+    "held": [],
+    "stuck": [],
+    "say": "",
+    "events": []
+  }
+}

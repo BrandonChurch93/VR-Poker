@@ -1,0 +1,30 @@
+B16720 #1 immutable setup 60/120s reserve5+0.4GiB
+Mon Dec 21 16:17:48 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17462071296 8665731072  67% /
+{
+  "lobbyStill": true,
+  "made": "Dec 21, 2026, 9:09 AM MT",
+  "commit": "a872da67105c94e81646d74f153c9dcc210d6d44",
+  "changes": "",
+  "index": "ae61de4edd1983317981882fc8166bf842a8f03d7d06be11d4c9eaeb4535c932",
+  "embedded": false
+}
+ae61de4edd1983317981882fc8166bf842a8f03d7d06be11d4c9eaeb4535c932  dist/index.html
+2a49ac3b43c06898a90ed1991a9e4e429263ebd7b50d0d196438b59d3a602394  dist/lobby-still.png
+4ada521a0bdadc8204fae7ce950253806fd25af3e149bf18355cc70c128c8f32  dist/packs/manifest.json
+ccd4239402a828df395e3018348cb70dd924a109f328c8acf17acabba5cb808a  dist/packs/audio-index.ccd42394.json
+f3a2114514d587e06cf9294394dfc71a5f724c21c6c2e662ff4cf15d9d80c1ca  dist/packs/audio-3.f3a21145.bin
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  dist/audio/manifest.json
+1006308b9b97fe54bc02cece5922388be97578c5b9e9c552f66bccc802a24387  tools/lib/browser.mjs
+1fddae1e3743eea6e8d51c59c2c052615ebad6818bc6e9a84d036ffbb7409886  tools/lib/frozen.mjs
+0
+e7f5277b38d1deec63b41eadf1b211ed887dcfb53c071b21ef4a988da1081a36  -
+15/15
+Preparing worktree (detached HEAD a872da671)
+HEAD is now at a872da671 Retarget scripted tape keys only when the old deck is no longer available
+a872da67105c94e81646d74f153c9dcc210d6d44
+0f8eec131a172d60784144a65aa7901d442289d6
+Mon Dec 21 16:17:51 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17464971264 8662831104  67% /

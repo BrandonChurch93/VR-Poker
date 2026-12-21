@@ -1,0 +1,116 @@
+[
+  {
+    "path": "audio/opus/sfx/catch.palm.1.ogg",
+    "id": "catch.palm",
+    "take": 0,
+    "piece": "catch.palm.1",
+    "pack": "packs/audio-3.f3a21145.bin",
+    "offset": 1127664,
+    "length": 4169,
+    "sha256": "d5ea10adfa6a3ccb5133c33d6d08d5a19491841481f16d024bbea91affd7f158"
+  },
+  {
+    "path": "audio/mp3/sfx/catch.palm.1.mp3",
+    "id": "catch.palm",
+    "take": 0,
+    "piece": "catch.palm.1",
+    "pack": null,
+    "length": 5780,
+    "sha256": "3d0bf8fd214d1984cad79d777cc56596c0c553530d7d97123b2e2e4462e50e02"
+  },
+  {
+    "path": "audio/opus/sfx/catch.palm.2.ogg",
+    "id": "catch.palm",
+    "take": 1,
+    "piece": "catch.palm.2",
+    "pack": "packs/audio-3.f3a21145.bin",
+    "offset": 1131833,
+    "length": 3541,
+    "sha256": "f66f200a414a41d2cdb08654533928e1810c3745f7a2cd45342fce49361d674f"
+  },
+  {
+    "path": "audio/mp3/sfx/catch.palm.2.mp3",
+    "id": "catch.palm",
+    "take": 1,
+    "piece": "catch.palm.2",
+    "pack": null,
+    "length": 5780,
+    "sha256": "e3f41b4cdbc4df18e95adca48712d6ae820fac33551616866c4170d6fbc0b59a"
+  },
+  {
+    "path": "audio/opus/sfx/darts.board.1.ogg",
+    "id": "darts.board",
+    "take": 0,
+    "piece": "darts.board.1",
+    "pack": "packs/audio-3.f3a21145.bin",
+    "offset": 2198901,
+    "length": 5522,
+    "sha256": "f7727d6cd515d5648dd647f0c1cc9eb3238e35827f079801b61d881b76b01fb1"
+  },
+  {
+    "path": "audio/mp3/sfx/darts.board.1.mp3",
+    "id": "darts.board",
+    "take": 0,
+    "piece": "darts.board.1",
+    "pack": null,
+    "length": 8660,
+    "sha256": "06e66653c0808d1d75beee80764001f04c9f293574052dbd7d724488b5ec17c0"
+  },
+  {
+    "path": "audio/opus/sfx/darts.board.2.ogg",
+    "id": "darts.board",
+    "take": 1,
+    "piece": "darts.board.2",
+    "pack": "packs/audio-3.f3a21145.bin",
+    "offset": 2204423,
+    "length": 4491,
+    "sha256": "510e55756e43a21e03f6740a819366c196ab3b68fc3f61b788cb52676f3a6255"
+  },
+  {
+    "path": "audio/mp3/sfx/darts.board.2.mp3",
+    "id": "darts.board",
+    "take": 1,
+    "piece": "darts.board.2",
+    "pack": null,
+    "length": 9236,
+    "sha256": "086bbacd671b5f562dcb739e2d6aaba34a3c7ab079d791d454346518459f7f0e"
+  },
+  {
+    "path": "audio/opus/sfx/darts.board.3.ogg",
+    "id": "darts.board",
+    "take": 2,
+    "piece": "darts.board.3",
+    "pack": "packs/audio-3.f3a21145.bin",
+    "offset": 2208914,
+    "length": 5140,
+    "sha256": "d2113dc3bcf051971bdec9f5f5617cb09dfbf04b5e0bba74e74882dba1861f63"
+  },
+  {
+    "path": "audio/mp3/sfx/darts.board.3.mp3",
+    "id": "darts.board",
+    "take": 2,
+    "piece": "darts.board.3",
+    "pack": null,
+    "length": 7508,
+    "sha256": "4c2b7efd950c3f85071961e393767038805bbde943c157d5a85ad85eb608b26d"
+  },
+  {
+    "path": "audio/opus/sfx/darts.board.4.ogg",
+    "id": "darts.board",
+    "take": 3,
+    "piece": "darts.board.4",
+    "pack": "packs/audio-3.f3a21145.bin",
+    "offset": 2214054,
+    "length": 5149,
+    "sha256": "cc967307b82074bbe0be739e6d35040189bd9a2c67864ad8f1b4264576dedd05"
+  },
+  {
+    "path": "audio/mp3/sfx/darts.board.4.mp3",
+    "id": "darts.board",
+    "take": 3,
+    "piece": "darts.board.4",
+    "pack": null,
+    "length": 8084,
+    "sha256": "f73be9d25fd6518a8661907ad9dbc0faa03cf522a974272262b87785c79e4ab3"
+  }
+]
