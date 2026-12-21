@@ -1,0 +1,54 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/lighter15222[39m
+
+[90mstdout[2m | tests/B15306/slide.test.ts[2m > [22m[2ma waiting squeeze on Sal's slide cannot own the order before delivery while reading the card
+[22m[39mCONTACT [33m1328[39m shop.card.pick lying [90mundefined[39m [90mundefined[39m
+CONTACT [33m1474[39m shop.category:Fun and games held right [33m0.00019995882190202222[39m
+CONTACT [33m1528[39m shop.tile:camera held right [33m0.00020000580706402114[39m
+CONTACT [33m1582[39m shop.buy held right [33m0.0002000329111118502[39m
+EDGE [33m2105[39m [33m2106[39m hand right [33mfalse[39m [33m2105[39m [33m-1[39m
+EDGE [33m2106[39m [33m2107[39m hand right [33mfalse[39m [33m2105[39m [33m-1[39m
+EDGE [33m2107[39m [33m2108[39m hand right [33mfalse[39m [33m2105[39m [33m-1[39m
+EDGE [33m2108[39m [33m2109[39m hand right [33mfalse[39m [33m2105[39m [33m-1[39m
+EDGE [33m2109[39m [33m2110[39m hand right [33mfalse[39m [33m2105[39m [33m-1[39m
+EDGE [33m2110[39m [33m2111[39m hand right [33mfalse[39m [33m2105[39m [33m-1[39m
+EDGE [33m2111[39m [33m2112[39m hand right [33mfalse[39m [33m2105[39m [33m2112[39m
+EDGE [33m2112[39m [33m2113[39m hand right [33mfalse[39m [33m2105[39m [33m2112[39m
+EDGE [33m2113[39m [33m2114[39m hand right [33mfalse[39m [33m2105[39m [33m2112[39m
+SLIDE { close: [33m2105[39m, restTick: [33m2112[39m, booked: [33m2112[39m } {"tick":2141,"pending":{"actor":"You","what":"turn"},"reach":0.54,"travel":0.31073543435627643,"debits":[40],"held":2106,"delivered":2112,"firstGrip":2105,"closes":30,"left":"house_card","right":"bought.1","card":{"view":"detail","category":"Fun and games","selected":"camera","hovered":null,"focus":null,"dollars":150},"camera":[0.21,0.7875,0.13],"stage":"before_draw"}
+
+ [31m❯[39m tests/B15306/slide.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 5991[2mms[22m[39m
+[31m   [31m×[31m a waiting squeeze on Sal's slide cannot own the order before delivery while reading the card[39m[33m 5990[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/B15306/slide.test.ts[2m > [22ma waiting squeeze on Sal's slide cannot own the order before delivery while reading the card
+[31m[1mAssertionError[22m: no ownership before the bought row: expected 2106 to be greater than or equal to 2112[39m
+[36m [2m❯[22m tests/B15306/slide.test.ts:[2m155:59[22m[39m
+    [90m153|[39m   [34mexpect[39m(closes)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m154|[39m   [34mexpect[39m(delivered)[33m.[39m[34mtoBe[39m(way[33m.[39mrestTick)[33m;[39m
+    [90m155|[39m   expect.soft(held, "no ownership before the bought row").toBeGreaterT…
+    [90m   |[39m                                                           [31m^[39m
+    [90m156|[39m   expect.soft(firstGrip, "controller grip has the order receipt requir…
+    [90m157|[39m   [34mmove[39m([32m"right"[39m[33m,[39m { [33m...[39mg[33m,[39m p[33m:[39m [34madd[39m(g[33m.[39mp[33m,[39m [[34m0[39m[33m,[39m[34m.10[39m[33m,[39m[34m0[39m]) }[33m,[39m [34m15[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15306/slide.test.ts[2m > [22ma waiting squeeze on Sal's slide cannot own the order before delivery while reading the card
+[31m[1mAssertionError[22m: controller grip has the order receipt required for a paid throw: expected 2105 to be greater than or equal to 2112[39m
+[36m [2m❯[22m tests/B15306/slide.test.ts:[2m156:93[22m[39m
+    [90m154|[39m   [34mexpect[39m(delivered)[33m.[39m[34mtoBe[39m(way[33m.[39mrestTick)[33m;[39m
+    [90m155|[39m   expect.soft(held, "no ownership before the bought row").toBeGreaterT…
+    [90m156|[39m   expect.soft(firstGrip, "controller grip has the order receipt requir…
+    [90m   |[39m                                                                                             [31m^[39m
+    [90m157|[39m   [34mmove[39m([32m"right"[39m[33m,[39m { [33m...[39mg[33m,[39m p[33m:[39m [34madd[39m(g[33m.[39mp[33m,[39m [[34m0[39m[33m,[39m[34m.10[39m[33m,[39m[34m0[39m]) }[33m,[39m [34m15[39m)[33m;[39m
+    [90m158|[39m   [34mexpect[39m(t[33m.[39mheldBy)[33m.[39m[34mtoBe[39m([32m"right"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 03:09:15
+[2m   Duration [22m 9.88s[2m (transform 2.99s, setup 0ms, import 3.72s, tests 5.99s, environment 0ms)[22m
+

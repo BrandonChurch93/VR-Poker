@@ -1,0 +1,27 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/lighter15222[39m
+
+[90mstdout[2m | tests/B15306/slide.test.ts[2m > [22m[2ma waiting squeeze on Sal's slide cannot own the order before delivery while reading the card
+[22m[39mCONTACT [33m1328[39m shop.card.pick lying [90mundefined[39m [90mundefined[39m
+CONTACT [33m1474[39m shop.category:Fun and games held right [33m0.00019995882190202222[39m
+CONTACT [33m1528[39m shop.tile:camera held right [33m0.00020000580706402114[39m
+CONTACT [33m1582[39m shop.buy held right [33m0.0002000329111118502[39m
+EDGE [33m2105[39m [33m2106[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2106[39m [33m2107[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2107[39m [33m2108[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2108[39m [33m2109[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2109[39m [33m2110[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2110[39m [33m2111[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2111[39m [33m2112[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m2112[39m
+EDGE [33m2112[39m [33m2113[39m hand right [33mfalse[39m [33m2112[39m [33m2112[39m
+EDGE [33m2113[39m [33m2114[39m hand right [33mfalse[39m [33m2112[39m [33m2112[39m
+SLIDE { close: [33m2105[39m, restTick: [33m2112[39m, booked: [33m2112[39m } {"tick":2141,"pending":{"actor":"You","what":"turn"},"reach":0.54,"travel":0.31073543435627643,"debits":[40],"held":2113,"delivered":2112,"firstGrip":2112,"closes":23,"left":"house_card","right":"bought.1","card":{"view":"detail","category":"Fun and games","selected":"camera","hovered":null,"focus":null,"dollars":150},"camera":[0.21,0.7875,0.13],"stage":"before_draw"}
+
+ [32m✓[39m tests/B15306/slide.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 5918[2mms[22m[39m
+   [33m[2m✓[22m[39m a waiting squeeze on Sal's slide cannot own the order before delivery while reading the card [33m 5917[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 03:10:17
+[2m   Duration [22m 10.18s[2m (transform 3.30s, setup 0ms, import 4.05s, tests 5.92s, environment 0ms)[22m
+
