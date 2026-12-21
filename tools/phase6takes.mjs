@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node tools/phase6takes.mjs [--shot NAME|all] [--seed N] [--out DIR] [--check-sound] [--no-lean]
+// node tools/phase6takes.mjs [--shot NAME|all] [--seed N] [--out DIR] [--check-sound | --silent-lengths] [--no-lean]
 //
 // Phase 6 real player-hand take generator (B8236).
 // Generates standard `vr-poker-world-take` files for the Phase 6 shot list (kit/08-BUILD-ORDER.md, Phase 6;
@@ -16,9 +16,10 @@ import { workDir } from "./lib/paths.mjs";
 import { fromSrc } from "./lib/src.mjs";
 import { HANDWORK, handwork } from "./lib/handwork.mjs";
 import { mixTake, roadsOf } from "./mix.mjs";
+import { lineTimingOf, lineTimingFaultsOf } from "./phase7take.mjs";
 
 export const USAGE =
-  "Usage: node tools/phase6takes.mjs [--shot menu-in-hand|quarters-bought|extinguisher-sal|hairspray-vince|flare-strike|all] [--seed N] [--out DIR] [--check-sound] [--no-lean]";
+  "Usage: node tools/phase6takes.mjs [--shot menu-in-hand|quarters-bought|extinguisher-sal|hairspray-vince|flare-strike|all] [--seed N] [--out DIR] [--check-sound | --silent-lengths] [--no-lean]";
 
 export const PHASE6_SHOTS = {
   "menu-in-hand": {
@@ -145,8 +146,57 @@ export const REACH = {
 };
 
 
-/** Builds one Phase 6 real player-hand take and returns { take, text, measures }. */
-export const buildPhase6Take = async (shotName, { seed = null, checkSound = false, lean = true } = {}) => {
+const checkClock = (list, checkSound) => {
+  if (!list && checkSound) throw new UsageError("--silent-lengths cannot be combined with --check-sound");
+};
+
+// Use the page's clock even when no mix was requested. As in Phase 7,
+// silentLengths() refuses a process whose shared loader is already warm.
+export const preparePhase6Timing = async ({ list = true, checkSound = false } = {}) => {
+  checkClock(list, checkSound);
+  const { readTheList, silentLengths } = await fromSrc("sound/testing", "listread.ts");
+  const { sound } = await fromSrc("sound", "index.ts");
+  const { LINE } = await fromSrc("talk", "data.ts");
+  const read = list ? await readTheList() : silentLengths();
+  const secondsOf = (id) => list ? sound.lineSeconds(id) : undefined;
+  // Catalog coverage is not a count of lines started in this take. In
+  // particular unshipped wordless cues may never reach world.talk.started.
+  const unavailable = list ? [...LINE.values()].filter(r => secondsOf(r.id) === undefined)
+    .map(({ id, kind }) => ({ id, kind })) : null;
+  return { read, secondsOf, unavailable };
+};
+
+// Measure the original start/end pair, not how long the line remained in
+// speaking. A file-sized booking alone does not ensure it fits in the take.
+export const phase6TimingOf = (take, { read, secondsOf, unavailable }) => {
+  const hz = take.clock.tickHz;
+  const rows = take.slices.talk.flatMap(([, talk]) => talk.started.map(s => ({
+    id: s.lineId, what: s.what, tick: s.startTick - take.startTick, worldTicks: s.endTick - s.startTick,
+  })));
+  const length = id => {
+    const seconds = secondsOf(id);
+    return Number.isFinite(seconds) && seconds > 0 ? seconds : undefined;
+  };
+  const timing = lineTimingOf(rows, length, hz, read);
+  const faults = lineTimingFaultsOf(timing);
+  if (!rows.length) faults.push("No started lines to verify");
+  const beyondTake = [];
+  for (const row of rows) {
+    const seconds = length(row.id);
+    if (seconds === undefined) {
+      if (unavailable !== null && row.what === "line") faults.push(`${row.id}: missing file duration for spoken line`);
+      continue;
+    }
+    const fileEnd = row.tick + seconds * hz;
+    if (fileEnd > take.ticks) beyondTake.push({ id: row.id, fileEnd, takeEnd: take.ticks });
+  }
+  return { lineTiming: { ...timing, unavailable, beyondTake }, faults };
+};
+
+/** Builds one Phase 6 real player-hand take and returns { take, text, measures }.
+ * list:false is the explicit silent-length diagnostic, never a shipped check. */
+export const buildPhase6Take = async (shotName, { seed = null, checkSound = false, lean = true, list = true } = {}) => {
+  checkClock(list, checkSound);
   const spec = PHASE6_SHOTS[shotName];
   if (!spec) throw new UsageError(`Unknown shot ${shotName}. Valid shots: ${Object.keys(PHASE6_SHOTS).join(", ")}.`);
 
@@ -156,6 +206,7 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
   const { scriptedHands } = await fromSrc("hands/sources", "scripted.ts");
   const { tablePort } = await fromSrc("hands", "table-port.ts");
   const { HEAD_REACH_M } = await fromSrc("shop", "hears.ts");
+  const timing = await preparePhase6Timing({ list, checkSound });
   // THE LEAN, THE REACH OF BOTH ARMS, THE AIM (tools/lib/handwork.mjs). The lean is the game's own rule and numbers
   // (src/hands/reach.ts: "a player reaches that far by leaning"; the lead's B8393: the normal way a take is
   // recorded): the body goes after the hand that is farther out, REACH.leanMostM at the most, the head following by
@@ -368,6 +419,7 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
     standIns: [...set.standIns],
   };
 
+  const { lineTiming, faults } = phase6TimingOf(take, timing);
   let soundCheck = null;
   if (checkSound) {
     const m = mixTake(take, config, { fromTick: 0, ticks: t, shipped: true });
@@ -381,7 +433,6 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
   }
 
   const text = JSON.stringify(take) + "\n";
-  const faults = [];
   if (boughtTick === null) faults.push(`item ${spec.item} was not bought by fingertip tap`);
   if (boughtThingId === null) faults.push(`item ${spec.item} was not served onto the felt`);
   if (slices.hands.length < 100) faults.push(`only ${slices.hands.length} hand slice changes; expected real player-hand motion`);
@@ -438,6 +489,7 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
     handSliceChanges: slices.hands.length,
     thingsSliceChanges: slices.things.length,
     linesSaid: world.talk.said - saidBefore,
+    lineTiming,
     events,
     soundEvents: world.sound.events.length,
     cardSkipped: [...cardSrc.skipped],
@@ -450,7 +502,8 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
 };
 
 export const run = async (argv) => {
-  const o = parse(argv, { valued: ["shot", "seed", "out"], switches: ["check-sound", "no-lean"] });
+  const o = parse(argv, { valued: ["shot", "seed", "out"], switches: ["check-sound", "no-lean", "silent-lengths"] });
+  checkClock(!o["silent-lengths"], !!o["check-sound"]);
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
   const { config } = await fromSrc("core", "config.ts");
   const seed = o.seed === undefined ? config.seed : whole(o.seed, "seed");
@@ -463,17 +516,19 @@ export const run = async (argv) => {
   let failed = 0;
 
   for (const s of shots) {
-    const { text, measures } = await buildPhase6Take(s, { seed, checkSound: !!o["check-sound"], lean: !o["no-lean"] });
+    const { text, measures } = await buildPhase6Take(s, { seed, checkSound: !!o["check-sound"], lean: !o["no-lean"], list: !o["silent-lengths"] });
     const file = join(outDir, `phase6.${s}.s${seed}.take.json`);
     writeFileSync(file, text);
     const takeSha256 = sha256(text);
     writeJson(`${file}.record.json`, await recordOf(import.meta.url, { what: measures.what, takeSha256, bytes: text.length, ...measures }));
-    const status = measures.faults.length === 0 ? "PASS" : "FAIL";
-    if (measures.faults.length > 0) failed += 1;
+    const lt = measures.lineTiming;
+    const status = measures.faults.length ? "FAIL" : lt.beyondTake.length ? "INCOMPLETE" : "PASS";
+    if (status !== "PASS") failed += 1;
     console.log(
       `${status} phase6.${s}: ${measures.seconds}s (${measures.ticks} ticks), handMoves=${measures.handSliceChanges}, ` +
       `boughtTick=${measures.boughtTick}, servedTick=${measures.servedTick}, heldTicks=${measures.heldTicks}, ` +
       `useTick=${measures.useTriggeredTick}, goneByTick=${measures.recoveredTick}, lines=${measures.linesSaid}, events=[${measures.events.join(", ")}]` +
+      `, ${lt.timed}: ${lt.fromFiles}/${lt.rows} file lengths, ${lt.noFile.length} untimed starts, ${lt.beyondTake.length} files extend past take` +
       `, reach of the arm ${measures.reach.armM} m: led wrist ${measures.reach.ledMostM} m; left ${measures.reach.left.mostM} m (tick ${measures.reach.left.tick}, ${measures.reach.left.ticksPastArm} ticks past the arm), ` +
       `right ${measures.reach.right.mostM} m (tick ${measures.reach.right.tick}, ${measures.reach.right.ticksPastArm} ticks past); eyes moved ${measures.reach.eyesMovedM} m` +
       (measures.soundCheck ? `, shippedSound=${measures.soundCheck.used}/${measures.soundCheck.used + measures.soundCheck.missing} (${measures.soundCheck.lufs} LUFS)` : "") +
