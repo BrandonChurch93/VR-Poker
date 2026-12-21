@@ -1,0 +1,267 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15004[39m
+
+[90mstdout[2m | tests/B15037/return-clock.test.ts[2m > [22m[2m'row': measure toss and settled home from first exit, not merely assignment
+[22m[39mB15037 bang {"label":"row","tick":1848,"p":[-0.1315765966003717,0.74715,0.37155859660037166],"reachM":0.25,"mps":1.2,"limit":180,"radius":0.6}
+B15037 piece {"label":"row","id":"card.3","origin":[0,0.74015,0.418],"peak":0.6794652474556738,"maxRadiusBeforePickup":0.43817233395893457,"jolt":1849,"moved":1849,"air":1849,"pickup":1865,"man":"Donnie","pickupAt":[0.04927658337534265,0.74015,0.4353927107541799],"scheduled":2008,"toss":2010,"latest":{"tick":2045,"p":[0,0.74015,0.418],"owner":"You","spot":"row","where":"table"},"rest":{"tick":2045,"p":[0,0.74015,0.418],"owner":"You","spot":"row","where":"table","horizontalMm":0,"verticalMm":0},"home":2045,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":161,"airToHome":196,"movedToToss":161,"movedToHome":196,"movedToRest":196,"exitToRest":null,"bangToHome":197,"pickupToHome":180}
+B15037 piece {"label":"row","id":"card.6","origin":[0.074,0.74015,0.418],"peak":0.6273699247652855,"maxRadiusBeforePickup":0.42693209539603044,"jolt":1849,"moved":1849,"pickup":1858,"man":"Donnie","pickupAt":[0.08003439745479714,0.74015,0.41936321882503336],"scheduled":2003,"toss":2005,"latest":{"tick":2038,"p":[0.074,0.74015,0.418],"owner":"You","spot":"row","where":"table"},"rest":{"tick":2038,"p":[0.074,0.74015,0.418],"owner":"You","spot":"row","where":"table","horizontalMm":0,"verticalMm":0},"home":2038,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":null,"airToHome":null,"movedToToss":156,"movedToHome":189,"movedToRest":189,"exitToRest":null,"bangToHome":190,"pickupToHome":180}
+B15037 piece {"label":"row","id":"card.10","origin":[-0.074,0.74015,0.418],"peak":0.7353264734116405,"maxRadiusBeforePickup":0.4864713572827472,"jolt":1849,"moved":1849,"air":1849,"pickup":1868,"man":"Donnie","pickupAt":[0.01074160009412865,0.74015,0.48635275210893597],"scheduled":2009,"toss":2011,"latest":{"tick":2048,"p":[-0.074,0.74015,0.418],"owner":"You","spot":"row","where":"table"},"rest":{"tick":2048,"p":[-0.074,0.74015,0.418],"owner":"You","spot":"row","where":"table","horizontalMm":0,"verticalMm":0},"home":2048,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":162,"airToHome":199,"movedToToss":162,"movedToHome":199,"movedToRest":199,"exitToRest":null,"bangToHome":200,"pickupToHome":180}
+B15037 piece {"label":"row","id":"card.22","origin":[-0.148,0.74015,0.418],"peak":0.5812615783793041,"maxRadiusBeforePickup":0.5169999000000001,"jolt":1849,"moved":1849,"air":1849,"pickup":1861,"man":"Vince","pickupAt":[-0.17219595250157776,0.74015,0.48643329806183233],"scheduled":2007,"toss":2009,"latest":{"tick":2041,"p":[-0.148,0.74015,0.418],"owner":"You","spot":"row","where":"table"},"rest":{"tick":2041,"p":[-0.148,0.74015,0.418],"owner":"You","spot":"row","where":"table","horizontalMm":0,"verticalMm":0},"home":2041,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":160,"airToHome":192,"movedToToss":160,"movedToHome":192,"movedToRest":192,"exitToRest":null,"bangToHome":193,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.0","origin":[-0.3301593000729897,0.743,0.28531046780252733],"peak":0.38564004588416345,"maxRadiusBeforePickup":0.4372946213432976,"jolt":1849,"moved":1849,"pickup":1856,"man":"Vince","pickupAt":[-0.3321344447363005,0.743,0.2844526260653738],"scheduled":2005,"toss":2007,"latest":{"tick":2036,"p":[-0.3276,0.743,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2036,"p":[-0.3276,0.743,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":2.626321586451682,"verticalMm":0},"home":2036,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":null,"airToHome":null,"movedToToss":158,"movedToHome":187,"movedToRest":187,"exitToRest":null,"bangToHome":188,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.1","origin":[-0.2693659281763248,0.743,0.34620203520031645],"peak":0.4597789209165226,"maxRadiusBeforePickup":0.4575364229241252,"jolt":1849,"moved":1849,"air":1849,"pickup":1861,"man":"Vince","pickupAt":[-0.3069633266276355,0.743,0.339283206787338],"scheduled":2010,"toss":2012,"latest":{"tick":2041,"p":[-0.27,0.743,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2041,"p":[-0.27,0.743,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":2.2915073862005366,"verticalMm":0},"home":2041,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":163,"airToHome":192,"movedToToss":163,"movedToHome":192,"movedToRest":192,"exitToRest":null,"bangToHome":193,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.2","origin":[-0.32658618533491046,0.749,0.2830764951169071],"peak":0.3825438871228243,"maxRadiusBeforePickup":0.4338063703403896,"jolt":1849,"moved":1849,"air":1856,"pickup":1863,"man":"Vince","pickupAt":[-0.33007466948244746,0.743,0.28149365803505466],"scheduled":2012,"toss":2014,"latest":{"tick":2043,"p":[-0.3276,0.749,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2043,"p":[-0.3276,0.749,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":3.00000000000002,"verticalMm":0},"home":2043,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":158,"airToHome":187,"movedToToss":165,"movedToHome":194,"movedToRest":194,"exitToRest":null,"bangToHome":195,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.3","origin":[-0.27051485931198826,0.749,0.34695548978831914],"peak":0.45723579410351606,"maxRadiusBeforePickup":0.45883798723737695,"jolt":1849,"moved":1849,"air":1849,"pickup":1861,"man":"Vince","pickupAt":[-0.30770151502001175,0.749,0.34037049840789196],"scheduled":2010,"toss":2012,"latest":{"tick":2041,"p":[-0.27,0.749,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2041,"p":[-0.27,0.749,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":2.9999999999999796,"verticalMm":0},"home":2041,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":163,"airToHome":192,"movedToToss":163,"movedToHome":192,"movedToRest":192,"exitToRest":null,"bangToHome":193,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.4","origin":[-0.32746451452877373,0.755,0.2842526427000761],"peak":0.3800644519786432,"maxRadiusBeforePickup":0.43523947502244625,"jolt":1849,"moved":1849,"air":1856,"pickup":1870,"man":"Vince","pickupAt":[-0.3309174748680394,0.743,0.2827136810357346],"scheduled":2019,"toss":2021,"latest":{"tick":2050,"p":[-0.3276,0.755,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2050,"p":[-0.3276,0.755,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":1.6529193526987032,"verticalMm":0},"home":2050,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":165,"airToHome":194,"movedToToss":172,"movedToHome":201,"movedToRest":201,"exitToRest":null,"bangToHome":202,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.5","origin":[-0.2721596486444543,0.755,0.34608228665954205],"peak":0.4532708838460781,"maxRadiusBeforePickup":0.4587312841256945,"jolt":1849,"moved":1849,"air":1849,"pickup":1861,"man":"Vince","pickupAt":[-0.30850832712875037,0.755,0.33949521812218303],"scheduled":2010,"toss":2012,"latest":{"tick":2041,"p":[-0.27,0.755,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2041,"p":[-0.27,0.755,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":3.0000000000000195,"verticalMm":0},"home":2041,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":163,"airToHome":192,"movedToToss":163,"movedToHome":192,"movedToRest":192,"exitToRest":null,"bangToHome":193,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.6","origin":[-0.32762812941095854,0.761,0.2857531384483623],"peak":0.37823825052772764,"maxRadiusBeforePickup":0.4363940039805189,"jolt":1849,"moved":1849,"air":1849,"pickup":1877,"man":"Vince","pickupAt":[-0.33115749019886387,0.743,0.2842084506050771],"scheduled":2026,"toss":2028,"latest":{"tick":2057,"p":[-0.3276,0.761,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2057,"p":[-0.3276,0.761,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":0.14953119778260465,"verticalMm":0},"home":2057,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":179,"airToHome":208,"movedToToss":179,"movedToHome":208,"movedToRest":208,"exitToRest":null,"bangToHome":209,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.7","origin":[-0.2702152066207251,0.761,0.3447870411204948],"peak":0.45084541187221067,"maxRadiusBeforePickup":0.4565086708619898,"jolt":1849,"moved":1849,"air":1849,"pickup":1861,"man":"Vince","pickupAt":[-0.30724973110605136,0.761,0.337635556935936],"scheduled":2010,"toss":2012,"latest":{"tick":2041,"p":[-0.27,0.761,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2041,"p":[-0.27,0.761,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":0.8159335848913614,"verticalMm":0},"home":2041,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":163,"airToHome":192,"movedToToss":163,"movedToHome":192,"movedToRest":192,"exitToRest":null,"bangToHome":193,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.8","origin":[-0.32775269394312057,0.767,0.28519939391138033],"peak":0.37495777644843853,"maxRadiusBeforePickup":0.4372953479824929,"jolt":1849,"moved":1849,"air":1849,"pickup":1884,"man":"Vince","pickupAt":[-0.33374617572497395,0.743,0.2825609873214708],"scheduled":2033,"toss":2035,"latest":{"tick":2064,"p":[-0.3276,0.767,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2064,"p":[-0.3276,0.767,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":0.7170525306256469,"verticalMm":0},"home":2064,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":186,"airToHome":215,"movedToToss":186,"movedToHome":215,"movedToRest":215,"exitToRest":null,"bangToHome":216,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.9","origin":[-0.26908489990814194,0.767,0.34410270415927946],"peak":0.4485494669041283,"maxRadiusBeforePickup":0.45701840264397386,"jolt":1849,"moved":1849,"air":1849,"pickup":1861,"man":"Vince","pickupAt":[-0.30982423522227115,0.773,0.3359683967640174],"scheduled":2010,"toss":2012,"latest":{"tick":2041,"p":[-0.27,0.767,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2041,"p":[-0.27,0.767,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":0.9208454389592047,"verticalMm":0},"home":2041,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":163,"airToHome":192,"movedToToss":163,"movedToHome":192,"movedToRest":192,"exitToRest":null,"bangToHome":193,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.10","origin":[-0.3289203580318928,0.773,0.2850106782349148],"peak":0.3715469974578259,"maxRadiusBeforePickup":0.4379548409548225,"jolt":1849,"moved":1849,"air":1849,"pickup":1891,"man":"Vince","pickupAt":[-0.33467082402877263,0.743,0.282488729438302],"scheduled":2040,"toss":2042,"latest":{"tick":2071,"p":[-0.3276,0.773,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2071,"p":[-0.3276,0.773,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":1.5919291863138827,"verticalMm":0},"home":2071,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":193,"airToHome":222,"movedToToss":193,"movedToHome":222,"movedToRest":222,"exitToRest":null,"bangToHome":223,"pickupToHome":180}
+B15037 piece {"label":"row","id":"stack.You.11","origin":[-0.27024763531610374,0.773,0.3455637749228626],"peak":0.4468008134363825,"maxRadiusBeforePickup":0.4615269423471591,"jolt":1849,"moved":1849,"air":1849,"pickup":1871,"man":"Vince","pickupAt":[-0.31518932519044934,0.743,0.3371391519807616],"scheduled":2020,"toss":2022,"latest":{"tick":2051,"p":[-0.27,0.773,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2051,"p":[-0.27,0.773,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":1.5832609573774747,"verticalMm":0},"home":2051,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":173,"airToHome":202,"movedToToss":173,"movedToHome":202,"movedToRest":202,"exitToRest":null,"bangToHome":203,"pickupToHome":180}
+B15037 piece {"label":"row","id":"roll.You.0","origin":[-0.165,0.767,0.292],"peak":0.47618168801414434,"maxRadiusBeforePickup":0.36976616222890496,"jolt":1849,"moved":1849,"air":1849,"pickup":1892,"man":"Vince","pickupAt":[-0.3204790934677175,0.773,0.18250407846443656],"scheduled":2041,"toss":2043,"latest":{"tick":2072,"p":[-0.165,0.767,0.292],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2072,"p":[-0.165,0.767,0.292],"owner":"You","spot":"pile","where":"table","horizontalMm":0,"verticalMm":0},"home":2072,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":194,"airToHome":223,"movedToToss":194,"movedToHome":223,"movedToRest":223,"exitToRest":null,"bangToHome":224,"pickupToHome":180}
+B15037 result {"label":"row","count":17,"exits":0,"lateToss":[],"lateHome":[],"watched":[],"unreachable":[],"hidden":[],"assignments":["stack.You.0","card.6","card.22","stack.You.1","stack.You.3","stack.You.5","stack.You.7","stack.You.9","stack.You.2","card.3","card.10","stack.You.4","stack.You.11","stack.You.6","stack.You.8","stack.You.10","roll.You.0"]}
+
+[90mstdout[2m | tests/B15037/return-clock.test.ts[2m > [22m[2m'outer pile': measure toss and settled home from first exit, not merely assignment
+[22m[39mB15037 bang {"label":"outer pile","tick":1848,"p":[-0.2900079,0.78315,0.2549896],"reachM":0.25,"mps":1.2,"limit":180,"radius":0.6}
+B15037 piece {"label":"outer pile","id":"card.22","origin":[-0.148,0.74015,0.418],"peak":0.5812615783793041,"maxRadiusBeforePickup":0.44522232025347847,"jolt":1849,"moved":1849,"pickup":1857,"man":"Vince","pickupAt":[-0.1456165626001677,0.74015,0.4207359399295506],"scheduled":2003,"toss":2005,"latest":{"tick":2037,"p":[-0.148,0.74015,0.418],"owner":"You","spot":"row","where":"table"},"rest":{"tick":2037,"p":[-0.148,0.74015,0.418],"owner":"You","spot":"row","where":"table","horizontalMm":0,"verticalMm":0},"home":2037,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":null,"airToHome":null,"movedToToss":156,"movedToHome":188,"movedToRest":188,"exitToRest":null,"bangToHome":189,"pickupToHome":180}
+B15037 piece {"label":"outer pile","id":"stack.You.0","origin":[-0.3301593000729897,0.743,0.28531046780252733],"peak":0.38564004588416345,"maxRadiusBeforePickup":0.516943814226579,"jolt":1849,"moved":1849,"air":1849,"pickup":1860,"man":"Vince","pickupAt":[-0.39473854290151866,0.743,0.3337849454590631],"scheduled":2009,"toss":2011,"latest":{"tick":2040,"p":[-0.3276,0.743,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2040,"p":[-0.3276,0.743,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":2.626321586451682,"verticalMm":0},"home":2040,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":162,"airToHome":191,"movedToToss":162,"movedToHome":191,"movedToRest":191,"exitToRest":null,"bangToHome":192,"pickupToHome":180}
+B15037 piece {"label":"outer pile","id":"stack.You.1","origin":[-0.2693659281763248,0.743,0.34620203520031645],"peak":0.4597789209165226,"maxRadiusBeforePickup":0.49323813537717964,"jolt":1849,"moved":1849,"air":1849,"pickup":1864,"man":"Vince","pickupAt":[-0.2517212442632332,0.743,0.4241700995790801],"scheduled":2013,"toss":2015,"latest":{"tick":2044,"p":[-0.27,0.743,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2044,"p":[-0.27,0.743,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":2.2915073862005366,"verticalMm":0},"home":2044,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":166,"airToHome":195,"movedToToss":166,"movedToHome":195,"movedToRest":195,"exitToRest":null,"bangToHome":196,"pickupToHome":180}
+B15037 piece {"label":"outer pile","id":"stack.You.2","origin":[-0.32658618533491046,0.749,0.2830764951169071],"peak":0.3825438871228243,"maxRadiusBeforePickup":0.5162483278475574,"jolt":1849,"moved":1849,"air":1849,"pickup":1867,"man":"Vince","pickupAt":[-0.39356912990340476,0.743,0.3337768929919429],"scheduled":2016,"toss":2018,"latest":{"tick":2267,"p":[-0.3276,0.755,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2047,"p":[-0.3276,0.755,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":3.00000000000002,"verticalMm":6.000000000000005},"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":169,"airToHome":null,"movedToToss":169,"movedToHome":null,"movedToRest":198,"exitToRest":null,"bangToHome":null,"pickupToHome":null}
+B15037 piece {"label":"outer pile","id":"stack.You.3","origin":[-0.27051485931198826,0.749,0.34695548978831914],"peak":0.45723579410351606,"maxRadiusBeforePickup":0.4990089033399224,"jolt":1849,"moved":1849,"air":1849,"pickup":1864,"man":"Vince","pickupAt":[-0.2528719713259654,0.749,0.43019257516864723],"scheduled":2013,"toss":2015,"latest":{"tick":2044,"p":[-0.27,0.749,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2044,"p":[-0.27,0.749,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":2.9999999999999796,"verticalMm":0},"home":2044,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":166,"airToHome":195,"movedToToss":166,"movedToHome":195,"movedToRest":195,"exitToRest":null,"bangToHome":196,"pickupToHome":180}
+B15037 piece {"label":"outer pile","id":"stack.You.4","origin":[-0.32746451452877373,0.755,0.2842526427000761],"peak":0.3800644519786432,"maxRadiusBeforePickup":0.5456922810643993,"jolt":1849,"moved":1849,"air":1849,"pickup":1865,"man":"Vince","pickupAt":[-0.415868183225993,0.755,0.35331815661465693],"scheduled":2014,"toss":2016,"latest":{"tick":2267,"p":[-0.3276,0.749,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2045,"p":[-0.3276,0.749,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":1.6529193526987032,"verticalMm":-6.000000000000005},"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":167,"airToHome":null,"movedToToss":167,"movedToHome":null,"movedToRest":196,"exitToRest":null,"bangToHome":null,"pickupToHome":null}
+B15037 piece {"label":"outer pile","id":"stack.You.5","origin":[-0.2721596486444543,0.755,0.34608228665954205],"peak":0.4532708838460781,"maxRadiusBeforePickup":0.5006105432739119,"jolt":1849,"moved":1849,"air":1849,"pickup":1864,"man":"Vince","pickupAt":[-0.25563485087196774,0.755,0.43042042128210867],"scheduled":2013,"toss":2015,"latest":{"tick":2044,"p":[-0.27,0.755,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2044,"p":[-0.27,0.755,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":3.0000000000000195,"verticalMm":0},"home":2044,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":166,"airToHome":195,"movedToToss":166,"movedToHome":195,"movedToRest":195,"exitToRest":null,"bangToHome":196,"pickupToHome":180}
+B15037 piece {"label":"outer pile","id":"stack.You.6","origin":[-0.32762812941095854,0.761,0.2857531384483623],"peak":0.37823825052772764,"maxRadiusBeforePickup":0.5686619971819972,"jolt":1849,"moved":1849,"air":1849,"pickup":1872,"man":"Vince","pickupAt":[-0.43134393152667655,0.755,0.3705656214142478],"scheduled":2021,"toss":2023,"latest":{"tick":2052,"p":[-0.3276,0.761,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2052,"p":[-0.3276,0.761,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":0.14953119778260465,"verticalMm":0},"home":2052,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":174,"airToHome":203,"movedToToss":174,"movedToHome":203,"movedToRest":203,"exitToRest":null,"bangToHome":204,"pickupToHome":180}
+B15037 piece {"label":"outer pile","id":"stack.You.7","origin":[-0.2702152066207251,0.761,0.3447870411204948],"peak":0.45084541187221067,"maxRadiusBeforePickup":0.4946630632342679,"jolt":1849,"moved":1849,"air":1849,"pickup":1864,"man":"Vince","pickupAt":[-0.25244782082818196,0.773,0.42539586726649264],"scheduled":2013,"toss":2015,"latest":{"tick":2044,"p":[-0.27,0.761,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2044,"p":[-0.27,0.761,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":0.8159335848913614,"verticalMm":0},"home":2044,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":166,"airToHome":195,"movedToToss":166,"movedToHome":195,"movedToRest":195,"exitToRest":null,"bangToHome":196,"pickupToHome":180}
+B15037 piece {"label":"outer pile","id":"stack.You.8","origin":[-0.32775269394312057,0.767,0.28519939391138033],"peak":0.37495777644843853,"maxRadiusBeforePickup":0.5685841643031289,"jolt":1849,"moved":1849,"air":1849,"pickup":1879,"man":"Vince","pickupAt":[-0.43253032742115605,0.755,0.36906024949489613],"scheduled":2028,"toss":2030,"latest":{"tick":2059,"p":[-0.3276,0.767,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2059,"p":[-0.3276,0.767,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":0.7170525306256469,"verticalMm":0},"home":2059,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":181,"airToHome":210,"movedToToss":181,"movedToHome":210,"movedToRest":210,"exitToRest":null,"bangToHome":211,"pickupToHome":180}
+B15037 piece {"label":"outer pile","id":"stack.You.9","origin":[-0.26908489990814194,0.767,0.34410270415927946],"peak":0.4485494669041283,"maxRadiusBeforePickup":0.4969975762063228,"jolt":1849,"moved":1849,"air":1849,"pickup":1864,"man":"Vince","pickupAt":[-0.24887052887739533,0.767,0.430197687826475],"scheduled":2013,"toss":2015,"latest":{"tick":2044,"p":[-0.27,0.767,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2044,"p":[-0.27,0.767,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":0.9208454389592047,"verticalMm":0},"home":2044,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":166,"airToHome":195,"movedToToss":166,"movedToHome":195,"movedToRest":195,"exitToRest":null,"bangToHome":196,"pickupToHome":180}
+B15037 piece {"label":"outer pile","id":"stack.You.10","origin":[-0.3289203580318928,0.773,0.2850106782349148],"peak":0.3715469974578259,"maxRadiusBeforePickup":0.5602010208976133,"jolt":1849,"moved":1849,"air":1849,"pickup":1886,"man":"Vince","pickupAt":[-0.427996050514576,0.755,0.3614478725330289],"scheduled":2035,"toss":2037,"latest":{"tick":2066,"p":[-0.3276,0.773,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2066,"p":[-0.3276,0.773,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":1.5919291863138827,"verticalMm":0},"home":2066,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":188,"airToHome":217,"movedToToss":188,"movedToHome":217,"movedToRest":217,"exitToRest":null,"bangToHome":218,"pickupToHome":180}
+B15037 piece {"label":"outer pile","id":"stack.You.11","origin":[-0.27024763531610374,0.773,0.3455637749228626],"peak":0.4468008134363825,"maxRadiusBeforePickup":0.5061255990052725,"jolt":1849,"moved":1849,"air":1849,"pickup":1873,"man":"Vince","pickupAt":[-0.24957675485329728,0.743,0.4403118955982715],"scheduled":2022,"toss":2024,"latest":{"tick":2053,"p":[-0.27,0.773,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2053,"p":[-0.27,0.773,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":1.5832609573774747,"verticalMm":0},"home":2053,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":175,"airToHome":204,"movedToToss":175,"movedToHome":204,"movedToRest":204,"exitToRest":null,"bangToHome":205,"pickupToHome":180}
+B15037 piece {"label":"outer pile","id":"roll.You.0","origin":[-0.165,0.767,0.292],"peak":0.47618168801414434,"maxRadiusBeforePickup":0.33539379839227795,"jolt":1849,"moved":1849,"air":1849,"pickup":1862,"man":"Vince","pickupAt":[-0.12864694534305754,0.767,0.3027628485405746],"scheduled":2011,"toss":2013,"latest":{"tick":2042,"p":[-0.165,0.767,0.292],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2042,"p":[-0.165,0.767,0.292],"owner":"You","spot":"pile","where":"table","horizontalMm":0,"verticalMm":0},"home":2042,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":164,"airToHome":193,"movedToToss":164,"movedToHome":193,"movedToRest":193,"exitToRest":null,"bangToHome":194,"pickupToHome":180}
+B15037 result {"label":"outer pile","count":14,"exits":0,"lateToss":[],"lateHome":[],"watched":[],"unreachable":[],"hidden":[],"assignments":["card.22","stack.You.0","roll.You.0","stack.You.1","stack.You.3","stack.You.5","stack.You.7","stack.You.9","stack.You.4","stack.You.2","stack.You.6","stack.You.11","stack.You.8","stack.You.10"]}
+
+[90mstdout[2m | tests/B15037/return-clock.test.ts[2m > [22m[2m'near radial': measure toss and settled home from first exit, not merely assignment
+[22m[39mB15037 bang {"label":"near radial","tick":1848,"p":[-0.3120082,0.78315,0.2699899],"reachM":0.25,"mps":1.2,"limit":180,"radius":0.6}
+B15037 piece {"label":"near radial","id":"card.22","origin":[-0.148,0.74015,0.418],"peak":0.5812615783793041,"maxRadiusBeforePickup":0.4444967529511762,"jolt":1849,"moved":1849,"pickup":1857,"man":"Vince","pickupAt":[-0.14594590030423962,0.74015,0.41985373354124644],"scheduled":2003,"toss":2005,"latest":{"tick":2037,"p":[-0.148,0.74015,0.418],"owner":"You","spot":"row","where":"table"},"rest":{"tick":2037,"p":[-0.148,0.74015,0.418],"owner":"You","spot":"row","where":"table","horizontalMm":0,"verticalMm":0},"home":2037,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":null,"airToHome":null,"movedToToss":156,"movedToHome":188,"movedToRest":188,"exitToRest":null,"bangToHome":189,"pickupToHome":180}
+B15037 piece {"label":"near radial","id":"stack.You.0","origin":[-0.3301593000729897,0.743,0.28531046780252733],"peak":0.38564004588416345,"maxRadiusBeforePickup":0.5169999000000001,"jolt":1849,"moved":1849,"air":1849,"pickup":1861,"man":"Vince","pickupAt":[-0.3900524032108133,0.743,0.33542323972086024],"scheduled":2010,"toss":2012,"latest":{"tick":2041,"p":[-0.3276,0.743,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2041,"p":[-0.3276,0.743,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":2.626321586451682,"verticalMm":0},"home":2041,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":163,"airToHome":192,"movedToToss":163,"movedToHome":192,"movedToRest":192,"exitToRest":null,"bangToHome":193,"pickupToHome":180}
+B15037 piece {"label":"near radial","id":"stack.You.1","origin":[-0.2693659281763248,0.743,0.34620203520031645],"peak":0.4597789209165226,"maxRadiusBeforePickup":0.47773229007528467,"jolt":1849,"moved":1849,"air":1849,"pickup":1864,"man":"Vince","pickupAt":[-0.2282561770785373,0.743,0.4196751822613143],"scheduled":2013,"toss":2015,"latest":{"tick":2044,"p":[-0.27,0.743,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2044,"p":[-0.27,0.743,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":2.2915073862005366,"verticalMm":0},"home":2044,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":166,"airToHome":195,"movedToToss":166,"movedToHome":195,"movedToRest":195,"exitToRest":null,"bangToHome":196,"pickupToHome":180}
+B15037 piece {"label":"near radial","id":"stack.You.2","origin":[-0.32658618533491046,0.749,0.2830764951169071],"peak":0.3825438871228243,"maxRadiusBeforePickup":0.5851093653446666,"jolt":1849,"moved":1849,"air":1849,"pickup":1867,"man":"Vince","pickupAt":[-0.44039097757138523,0.755,0.3852385706127544],"scheduled":2016,"toss":2018,"latest":{"tick":2267,"p":[-0.3276,0.755,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2047,"p":[-0.3276,0.755,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":3.00000000000002,"verticalMm":6.000000000000005},"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":169,"airToHome":null,"movedToToss":169,"movedToHome":null,"movedToRest":198,"exitToRest":null,"bangToHome":null,"pickupToHome":null}
+B15037 piece {"label":"near radial","id":"stack.You.3","origin":[-0.27051485931198826,0.749,0.34695548978831914],"peak":0.45723579410351606,"maxRadiusBeforePickup":0.48314841610407044,"jolt":1849,"moved":1849,"air":1849,"pickup":1864,"man":"Vince","pickupAt":[-0.2278850513628364,0.749,0.4260291015285569],"scheduled":2013,"toss":2015,"latest":{"tick":2044,"p":[-0.27,0.749,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2044,"p":[-0.27,0.749,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":2.9999999999999796,"verticalMm":0},"home":2044,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":166,"airToHome":195,"movedToToss":166,"movedToHome":195,"movedToRest":195,"exitToRest":null,"bangToHome":196,"pickupToHome":180}
+B15037 piece {"label":"near radial","id":"stack.You.4","origin":[-0.32746451452877373,0.755,0.2842526427000761],"peak":0.3800644519786432,"maxRadiusBeforePickup":0.5929160569192494,"jolt":1849,"moved":1849,"air":1849,"pickup":1867,"man":"Vince","pickupAt":[-0.4445674742157629,0.761,0.3923126449938716],"scheduled":2016,"toss":2018,"latest":{"tick":2267,"p":[-0.3276,0.761,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2047,"p":[-0.3276,0.761,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":1.6529193526987032,"verticalMm":6.000000000000005},"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":169,"airToHome":null,"movedToToss":169,"movedToHome":null,"movedToRest":198,"exitToRest":null,"bangToHome":null,"pickupToHome":null}
+B15037 piece {"label":"near radial","id":"stack.You.5","origin":[-0.2721596486444543,0.755,0.34608228665954205],"peak":0.4532708838460781,"maxRadiusBeforePickup":0.4846854016299034,"jolt":1849,"moved":1849,"air":1849,"pickup":1864,"man":"Vince","pickupAt":[-0.22996341269821394,0.755,0.4266576700041049],"scheduled":2013,"toss":2015,"latest":{"tick":2044,"p":[-0.27,0.755,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2044,"p":[-0.27,0.755,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":3.0000000000000195,"verticalMm":0},"home":2044,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":166,"airToHome":195,"movedToToss":166,"movedToHome":195,"movedToRest":195,"exitToRest":null,"bangToHome":196,"pickupToHome":180}
+B15037 piece {"label":"near radial","id":"stack.You.6","origin":[-0.32762812941095854,0.761,0.2857531384483623],"peak":0.37823825052772764,"maxRadiusBeforePickup":0.5926815018532269,"jolt":1849,"moved":1849,"air":1849,"pickup":1867,"man":"Vince","pickupAt":[-0.4390175266108552,0.767,0.3981645061623193],"scheduled":2016,"toss":2018,"latest":{"tick":2267,"p":[-0.3276,0.767,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2047,"p":[-0.3276,0.767,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":0.14953119778260465,"verticalMm":6.000000000000005},"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":169,"airToHome":null,"movedToToss":169,"movedToHome":null,"movedToRest":198,"exitToRest":null,"bangToHome":null,"pickupToHome":null}
+B15037 piece {"label":"near radial","id":"stack.You.7","origin":[-0.2702152066207251,0.761,0.3447870411204948],"peak":0.45084541187221067,"maxRadiusBeforePickup":0.4781693025453068,"jolt":1849,"moved":1849,"air":1849,"pickup":1864,"man":"Vince","pickupAt":[-0.22802258708627413,0.773,0.42029939528287175],"scheduled":2013,"toss":2015,"latest":{"tick":2044,"p":[-0.27,0.761,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2044,"p":[-0.27,0.761,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":0.8159335848913614,"verticalMm":0},"home":2044,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":166,"airToHome":195,"movedToToss":166,"movedToHome":195,"movedToRest":195,"exitToRest":null,"bangToHome":196,"pickupToHome":180}
+B15037 piece {"label":"near radial","id":"stack.You.8","origin":[-0.32775269394312057,0.767,0.28519939391138033],"peak":0.37495777644843853,"maxRadiusBeforePickup":0.5928435623913396,"jolt":1849,"moved":1849,"air":1849,"pickup":1867,"man":"Vince","pickupAt":[-0.441774347493501,0.773,0.3953465762663762],"scheduled":2016,"toss":2018,"latest":{"tick":2267,"p":[-0.3276,0.773,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2047,"p":[-0.3276,0.773,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":0.7170525306256469,"verticalMm":6.000000000000005},"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":169,"airToHome":null,"movedToToss":169,"movedToHome":null,"movedToRest":198,"exitToRest":null,"bangToHome":null,"pickupToHome":null}
+B15037 piece {"label":"near radial","id":"stack.You.9","origin":[-0.26908489990814194,0.767,0.34410270415927946],"peak":0.4485494669041283,"maxRadiusBeforePickup":0.478996277872889,"jolt":1849,"moved":1849,"air":1849,"pickup":1864,"man":"Vince","pickupAt":[-0.22279525039425976,0.767,0.4240279597123767],"scheduled":2013,"toss":2015,"latest":{"tick":2044,"p":[-0.27,0.767,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2044,"p":[-0.27,0.767,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":0.9208454389592047,"verticalMm":0},"home":2044,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":166,"airToHome":195,"movedToToss":166,"movedToHome":195,"movedToRest":195,"exitToRest":null,"bangToHome":196,"pickupToHome":180}
+B15037 piece {"label":"near radial","id":"stack.You.10","origin":[-0.3289203580318928,0.773,0.2850106782349148],"peak":0.3715469974578259,"maxRadiusBeforePickup":0.5810600996973186,"jolt":1849,"moved":1849,"air":1849,"pickup":1866,"man":"Vince","pickupAt":[-0.4379651558380079,0.779,0.3818603956055765],"scheduled":2015,"toss":2017,"latest":{"tick":2267,"p":[-0.3276,0.749,0.2859],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2046,"p":[-0.3276,0.749,0.2859],"owner":"You","spot":"pile","where":"table","horizontalMm":1.5919291863138827,"verticalMm":-24.00000000000002},"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":168,"airToHome":null,"movedToToss":168,"movedToHome":null,"movedToRest":197,"exitToRest":null,"bangToHome":null,"pickupToHome":null}
+B15037 piece {"label":"near radial","id":"stack.You.11","origin":[-0.27024763531610374,0.773,0.3455637749228626],"peak":0.4468008134363825,"maxRadiusBeforePickup":0.48774702695704647,"jolt":1849,"moved":1849,"air":1849,"pickup":1873,"man":"Vince","pickupAt":[-0.22090862611033707,0.743,0.434852321156828],"scheduled":2022,"toss":2024,"latest":{"tick":2053,"p":[-0.27,0.773,0.344],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2053,"p":[-0.27,0.773,0.344],"owner":"You","spot":"pile","where":"table","horizontalMm":1.5832609573774747,"verticalMm":0},"home":2053,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":175,"airToHome":204,"movedToToss":175,"movedToHome":204,"movedToRest":204,"exitToRest":null,"bangToHome":205,"pickupToHome":180}
+B15037 piece {"label":"near radial","id":"roll.You.0","origin":[-0.165,0.767,0.292],"peak":0.47618168801414434,"maxRadiusBeforePickup":0.33539379839227795,"jolt":1849,"moved":1849,"air":1849,"pickup":1861,"man":"Vince","pickupAt":[-0.12989226921697494,0.767,0.29725633716559663],"scheduled":2010,"toss":2012,"latest":{"tick":2041,"p":[-0.165,0.767,0.292],"owner":"You","spot":"pile","where":"table"},"rest":{"tick":2041,"p":[-0.165,0.767,0.292],"owner":"You","spot":"pile","where":"table","horizontalMm":0,"verticalMm":0},"home":2041,"exit":null,"exitToPickup":null,"exitToToss":null,"exitToHome":null,"airToToss":163,"airToHome":192,"movedToToss":163,"movedToHome":192,"movedToRest":192,"exitToRest":null,"bangToHome":193,"pickupToHome":180}
+B15037 result {"label":"near radial","count":14,"exits":0,"lateToss":[],"lateHome":[],"watched":[],"unreachable":[],"hidden":[],"assignments":["card.22","stack.You.0","roll.You.0","stack.You.1","stack.You.3","stack.You.5","stack.You.7","stack.You.9","stack.You.10","stack.You.2","stack.You.4","stack.You.6","stack.You.8","stack.You.11"]}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 9031[2mms[22m[39m
+   [33m[2m✓[22m[39m 'row': measure toss and settled home from first exit, not merely assignment [33m 4328[2mms[22m[39m
+[31m   [31m×[31m 'outer pile': measure toss and settled home from first exit, not merely assignment[39m[33m 2544[2mms[22m[39m
+[31m   [31m×[31m 'near radial': measure toss and settled home from first exit, not merely assignment[39m[33m 2158[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'outer pile': measure toss and settled home from first exit, not merely assignment
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'near radial': measure toss and settled home from first exit, not merely assignment
+[31m[1mAssertionError[22m: stack.You.2 home within 5 mm after toss: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15037/return-clock.test.ts:[2m139:98[22m[39m
+    [90m137|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mrest[33m?.[39mowner[33m,[39m r[33m.[39mid)[33m.[39m[34mtoBe[39m([32m"You"[39m)[33m;[39m
+    [90m138|[39m     expect.soft(r.rest?.spot, r.id).toBe(r.id.startsWith("card.") ? "r…
+    [90m139|[39m     expect.soft(r.home !== undefined && r.home > r.toss!, r.id + " hom…
+    [90m   |[39m                                                                                                  [31m^[39m
+    [90m140|[39m     expect.soft(r.pickupToHome !== null && r.pickupToHome <= limit, r.…
+    [90m141|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'outer pile': measure toss and settled home from first exit, not merely assignment
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'near radial': measure toss and settled home from first exit, not merely assignment
+[31m[1mAssertionError[22m: stack.You.2 home within pickup budget: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15037/return-clock.test.ts:[2m140:106[22m[39m
+    [90m138|[39m     expect.soft(r.rest?.spot, r.id).toBe(r.id.startsWith("card.") ? "r…
+    [90m139|[39m     expect.soft(r.home !== undefined && r.home > r.toss!, r.id + " hom…
+    [90m140|[39m     expect.soft(r.pickupToHome !== null && r.pickupToHome <= limit, r.…
+    [90m   |[39m                                                                                                          [31m^[39m
+    [90m141|[39m   }
+    [90m142|[39m   expect.soft(lateToss.map(r => r.id), "first exit to actual toss").to…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'outer pile': measure toss and settled home from first exit, not merely assignment
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'near radial': measure toss and settled home from first exit, not merely assignment
+[31m[1mAssertionError[22m: stack.You.4 home within 5 mm after toss: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15037/return-clock.test.ts:[2m139:98[22m[39m
+    [90m137|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mrest[33m?.[39mowner[33m,[39m r[33m.[39mid)[33m.[39m[34mtoBe[39m([32m"You"[39m)[33m;[39m
+    [90m138|[39m     expect.soft(r.rest?.spot, r.id).toBe(r.id.startsWith("card.") ? "r…
+    [90m139|[39m     expect.soft(r.home !== undefined && r.home > r.toss!, r.id + " hom…
+    [90m   |[39m                                                                                                  [31m^[39m
+    [90m140|[39m     expect.soft(r.pickupToHome !== null && r.pickupToHome <= limit, r.…
+    [90m141|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'outer pile': measure toss and settled home from first exit, not merely assignment
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'near radial': measure toss and settled home from first exit, not merely assignment
+[31m[1mAssertionError[22m: stack.You.4 home within pickup budget: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15037/return-clock.test.ts:[2m140:106[22m[39m
+    [90m138|[39m     expect.soft(r.rest?.spot, r.id).toBe(r.id.startsWith("card.") ? "r…
+    [90m139|[39m     expect.soft(r.home !== undefined && r.home > r.toss!, r.id + " hom…
+    [90m140|[39m     expect.soft(r.pickupToHome !== null && r.pickupToHome <= limit, r.…
+    [90m   |[39m                                                                                                          [31m^[39m
+    [90m141|[39m   }
+    [90m142|[39m   expect.soft(lateToss.map(r => r.id), "first exit to actual toss").to…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'near radial': measure toss and settled home from first exit, not merely assignment
+[31m[1mAssertionError[22m: stack.You.6 home within 5 mm after toss: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15037/return-clock.test.ts:[2m139:98[22m[39m
+    [90m137|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mrest[33m?.[39mowner[33m,[39m r[33m.[39mid)[33m.[39m[34mtoBe[39m([32m"You"[39m)[33m;[39m
+    [90m138|[39m     expect.soft(r.rest?.spot, r.id).toBe(r.id.startsWith("card.") ? "r…
+    [90m139|[39m     expect.soft(r.home !== undefined && r.home > r.toss!, r.id + " hom…
+    [90m   |[39m                                                                                                  [31m^[39m
+    [90m140|[39m     expect.soft(r.pickupToHome !== null && r.pickupToHome <= limit, r.…
+    [90m141|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'near radial': measure toss and settled home from first exit, not merely assignment
+[31m[1mAssertionError[22m: stack.You.6 home within pickup budget: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15037/return-clock.test.ts:[2m140:106[22m[39m
+    [90m138|[39m     expect.soft(r.rest?.spot, r.id).toBe(r.id.startsWith("card.") ? "r…
+    [90m139|[39m     expect.soft(r.home !== undefined && r.home > r.toss!, r.id + " hom…
+    [90m140|[39m     expect.soft(r.pickupToHome !== null && r.pickupToHome <= limit, r.…
+    [90m   |[39m                                                                                                          [31m^[39m
+    [90m141|[39m   }
+    [90m142|[39m   expect.soft(lateToss.map(r => r.id), "first exit to actual toss").to…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'near radial': measure toss and settled home from first exit, not merely assignment
+[31m[1mAssertionError[22m: stack.You.8 home within 5 mm after toss: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15037/return-clock.test.ts:[2m139:98[22m[39m
+    [90m137|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mrest[33m?.[39mowner[33m,[39m r[33m.[39mid)[33m.[39m[34mtoBe[39m([32m"You"[39m)[33m;[39m
+    [90m138|[39m     expect.soft(r.rest?.spot, r.id).toBe(r.id.startsWith("card.") ? "r…
+    [90m139|[39m     expect.soft(r.home !== undefined && r.home > r.toss!, r.id + " hom…
+    [90m   |[39m                                                                                                  [31m^[39m
+    [90m140|[39m     expect.soft(r.pickupToHome !== null && r.pickupToHome <= limit, r.…
+    [90m141|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'near radial': measure toss and settled home from first exit, not merely assignment
+[31m[1mAssertionError[22m: stack.You.8 home within pickup budget: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15037/return-clock.test.ts:[2m140:106[22m[39m
+    [90m138|[39m     expect.soft(r.rest?.spot, r.id).toBe(r.id.startsWith("card.") ? "r…
+    [90m139|[39m     expect.soft(r.home !== undefined && r.home > r.toss!, r.id + " hom…
+    [90m140|[39m     expect.soft(r.pickupToHome !== null && r.pickupToHome <= limit, r.…
+    [90m   |[39m                                                                                                          [31m^[39m
+    [90m141|[39m   }
+    [90m142|[39m   expect.soft(lateToss.map(r => r.id), "first exit to actual toss").to…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'near radial': measure toss and settled home from first exit, not merely assignment
+[31m[1mAssertionError[22m: stack.You.10 home within 5 mm after toss: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15037/return-clock.test.ts:[2m139:98[22m[39m
+    [90m137|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mrest[33m?.[39mowner[33m,[39m r[33m.[39mid)[33m.[39m[34mtoBe[39m([32m"You"[39m)[33m;[39m
+    [90m138|[39m     expect.soft(r.rest?.spot, r.id).toBe(r.id.startsWith("card.") ? "r…
+    [90m139|[39m     expect.soft(r.home !== undefined && r.home > r.toss!, r.id + " hom…
+    [90m   |[39m                                                                                                  [31m^[39m
+    [90m140|[39m     expect.soft(r.pickupToHome !== null && r.pickupToHome <= limit, r.…
+    [90m141|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15037/return-clock.test.ts[2m > [22m'near radial': measure toss and settled home from first exit, not merely assignment
+[31m[1mAssertionError[22m: stack.You.10 home within pickup budget: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15037/return-clock.test.ts:[2m140:106[22m[39m
+    [90m138|[39m     expect.soft(r.rest?.spot, r.id).toBe(r.id.startsWith("card.") ? "r…
+    [90m139|[39m     expect.soft(r.home !== undefined && r.home > r.toss!, r.id + " hom…
+    [90m140|[39m     expect.soft(r.pickupToHome !== null && r.pickupToHome <= limit, r.…
+    [90m   |[39m                                                                                                          [31m^[39m
+    [90m141|[39m   }
+    [90m142|[39m   expect.soft(lateToss.map(r => r.id), "first exit to actual toss").to…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 00:54:56
+[2m   Duration [22m 15.15s[2m (transform 4.79s, setup 0ms, import 5.78s, tests 9.03s, environment 0ms)[22m
+
