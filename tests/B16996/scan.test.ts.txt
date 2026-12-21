@@ -1,0 +1,117 @@
+// Explicit evidence pass only; never scan nights in the regular suite.
+import { it, expect } from "vitest";
+import { startNight } from "../../src/capture/worldtake";
+import { clockNumbers, config } from "../../src/core/config";
+import * as THREE from "three";
+import { createRandom } from "../../src/core/random";
+import type { Stage, FrameInfo, World } from "../../src/core/world";
+import { builtSal, builtState } from "../../src/scenes/sal/built";
+import { joinFromDisk } from "../../src/scenes/sal/built/testing";
+import { SAL } from "../../src/scenes/sal/character";
+import { system as table } from "../../src/scenes/table";
+import { salHoldNodeAt } from "../../src/scenes/table/fanhold";
+import { readTheList } from "../../src/sound/testing/listread";
+import { headPlanAt } from "../../src/scenes/sal/built/headdrawn";
+import { fineAskOf } from "../../src/scenes/sal/built/fine";
+import { ROLL_BREAK_ACTION, rollBreakIn } from "../../src/scenes/sal/built/rollbreak";
+import { spotOf } from "../../src/scenes/table/cards";
+
+async function drawn(seed:number, a:number, b:number, carry:boolean) {
+  const root = new THREE.Group();
+  const stage = {root, scene:new THREE.Scene(), camera:new THREE.PerspectiveCamera(50,1,0.05,30),
+    tier:"rough", standIn:()=>{throw Error("stand-in");}} as unknown as Stage;
+  const ctx = {config, random:createRandom(config.seed), clock:clockNumbers()};
+  stage.scene.add(root);
+  const sal = await builtSal({standIn:()=>{throw Error("stand-in");}, load:()=>joinFromDisk("rough")})(SAL,stage,ctx) as unknown as {
+    draw(w: World, f: FrameInfo):void; dispose?():void;
+  };
+  expect(builtState().drawn).toBe("built");
+  await table.build!(stage,ctx);
+  const {engine} = startNight({preset:"night.first",seed,mode:"capture",autoplay:true});
+  const w = engine.world;
+  let n=0, carried=0, above=0, distance=0, breaks=0;
+  while (w.tick <= b && !w.game.over) {
+    engine.step(1);
+    const tick=w.tick, s=w.men.Sal;
+    for (const e of w.game.happenings) if(e.kind==="roll_broken") breaks++;
+    if (tick<a-1) continue;
+    const p=headPlanAt(s,tick,config);
+    if (tick===a-1 || tick===b+1) { expect(p.glassClear).toBeFalsy(); continue; }
+    const f:FrameInfo={tick,shutter:0,next:null,frame:0,seed,tier:"rough",diagnostic:"none",captions:false};
+    sal.draw(w,f);
+    table.draw!(w,f);
+    root.updateMatrixWorld(true);
+    const at=root.getObjectByName("sal_hold_L")!.getWorldPosition(new THREE.Vector3());
+    expect(s.action).toBe(ROLL_BREAK_ACTION);
+    expect(fineAskOf(s.args)?.kind).toBe("roll");
+    expect(rollBreakIn(w.things.list,tick)).toBeNull();
+    expect(p.glassClear).toBeTruthy();
+    if(p.carryingCutSip) carried++;
+    const port=salHoldNodeAt(s,tick,w)!;
+    above=Math.max(above,port.p[1]-at.y);
+    distance=Math.max(distance,Math.hypot(port.p[0]-at.x,port.p[1]-at.y,port.p[2]-at.z));
+    n++;
+  }
+  sal.dispose?.();
+  console.log("DRAWN",JSON.stringify({seed,a,b,n,breaks,carried,above,distance}));
+  expect(n).toBe(b-a+1);
+  expect(n).toBeGreaterThanOrEqual(40);
+  expect(breaks).toBe(1);
+  expect(carried>0).toBe(carry);
+  expect(above).toBeLessThanOrEqual(.028);
+}
+
+it.runIf(process.env.B16996_SCAN === "1")("reports real break ownership and complete glass-clear intervals", async () => {
+  console.log((await readTheList()).said);
+  const started = Date.now();
+  let positive: number | undefined;
+  for (const seed of [5, 26, ...Array.from({length: 180}, (_, i) => i + 61)]) {
+    const { engine } = startNight({preset:"night.first", seed, mode:"capture", autoplay:true});
+    const w = engine.world;
+    const control = seed === 5 || seed === 26;
+    const events: unknown[] = [];
+    const spans: {a:number; b:number; standing:number; seated:number; carry:number; fan:number}[] = [];
+    let until = 30000, prev = "", lastRollEnd = 0;
+    while (!w.game.over && w.tick < until) {
+      engine.step(1);
+      const s = w.men.Sal, t = w.tick;
+      const roll = s.action === ROLL_BREAK_ACTION;
+      const standing = roll && fineAskOf(s.args)?.kind === "roll";
+      for (const e of w.game.happenings) if (e.kind === "roll_broken") events.push([t, e, s.action, s.actionSince, s.actionUntil]);
+      if (roll) {
+        lastRollEnd = s.actionUntil;
+        if (!control) until = Math.min(30000, lastRollEnd + 100);
+      }
+      const p = headPlanAt(s,t,config);
+      if (control) {
+        const key = [s.action, s.actionSince, Number(standing), Number(!!p.glassClear), Number(!!p.carryingCutSip)].join("/");
+        if (key !== prev && (roll || s.action === "sip" || p.glassClear || p.carryingCutSip || (seed === 5 && t >= 22200 && t < 23600)))
+          events.push([t,key,s.actionUntil,s.variant,p.now.name,p.now.step,s.before?.action,s.before?.since]);
+        prev = key;
+      }
+      if (!p.glassClear) continue;
+      let r = spans.at(-1);
+      if (!r || r.b + 1 !== t) {
+        r = {a:t,b:t,standing:0,seated:0,carry:0,fan:0};
+        spans.push(r);
+      }
+      r.b = t;
+      if (standing) r.standing++;
+      if (rollBreakIn(w.things.list,t)) r.seated++;
+      if (p.carryingCutSip) r.carry++;
+      if (w.things.list.some(x => x.kind === "card" && x.data.seat === "Sal" && spotOf(x) === "fan")) r.fan++;
+    }
+    const hit = spans.find(r => r.b < w.tick && r.standing === r.b-r.a+1 && r.standing >= 40 && r.seated === 0 && r.carry === 0);
+    console.log(JSON.stringify({seed, tick:w.tick, over:w.game.over, lastRollEnd, events, spans, hit, seconds:(Date.now()-started)/1000}));
+    if (seed === 26) {
+      const yes=spans.find(r=>r.carry>0 && r.standing===r.b-r.a+1)!;
+      await drawn(seed,yes.a,yes.b,true);
+    }
+    if (hit && !positive) {
+      positive = seed;
+      await drawn(seed,hit.a,hit.b,false);
+    }
+    if (seed !== 5 && (positive || Date.now()-started > 2220000)) break;
+  }
+  expect(positive).toBeDefined();
+}, 2370000);

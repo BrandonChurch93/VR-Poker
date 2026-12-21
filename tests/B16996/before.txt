@@ -1,0 +1,70 @@
+0e86e8c17a4c5ebd8f35701ef03ed5b5e4a8e523 : npm test B16889
+ANSI stripped, no final Vitest diffs available.
+stdout | tests/table.fancarry.test.ts > Sal's arm file: his left hold from the turns of his bones > 1. on every step of every performance the arm's file lays the hold, its turn and his wrist where the place and turn tables have them
+MEASURED the arm's file against the place and turn tables on 5190 steps of 143 performances: the hold 0.118 mm off at the most, his wrist 0.106 mm, the hold's turn 0.0096 degrees
+
+stdout | tests/table.fancarry.test.ts > Sal's arm file: his left hold from the turns of his bones > 2. the arm's file stays small: every distinct row of turns once, 16 bits a number
+MEASURED fanhold.salarm.json: 104942 bytes; 1092 distinct rows of 7 turns for 5190 steps
+
+stdout | tests/table.fancarry.test.ts > Sal's fan in a night as drawn: the port is where his hand carries it > 3. night.first, seed 2, 890 ticks from his own exchange: on every tick his left hold has gone over 5 mm, every card of his upright fan is within 28 mm of the port's place of it
+MEASURED the window, found in the night: a card he gives up stands in his upright fan first on tick 6295; read from 6289 to 7296; he turns to a man with his fan up on 259 ticks of it, the first turn begun on 6408
+MEASURED his upright fan, the port against the card as drawn: 4299 card ticks in all, the most 3.4 mm (tick 6289 card.10, he: idle 0 +53); on the 44 ticks his hold has gone over 5 mm: 103 card ticks, the most 1.5 mm (tick 6296 card.10, he: dealer draws 2 +0)
+
+stdout | tests/table.fancarry.test.ts > Sal's fan in a night as drawn: the port is where his hand carries it > 4. the first handoff: a card he gives up in his own exchange is at the port where his hand still holds it, from the first tick
+MEASURED the cards he gives up, waiting in his hand: 9 card ticks, the most 1.5 mm (tick 6296 card.10, he: dealer draws 2 +0)
+
+stdout | tests/table.fancarry.test.ts > Sal's fan on a cut sip's way home, as drawn: the port goes over his glass with his hand > 5. the real card: on every tick of the windows every card of his upright fan as drawn is within 28 mm of the port's place of it
+MEASURED seed 57, a cut sip's way home, the port against the card as drawn: 820 card ticks, the most 10.4 mm (seed 57 tick 23829, he: idle 0 +13 card.3)
+MEASURED seed 57, the ways home found in the night (runs of the clearing named, a cut sip carried and a fan of his there): 4684 to 4751, 31 ticks with a fan; 6216 to 6283, 31 ticks with a fan; 19636 to 19703, 31 ticks with a fan; 23800 to 23867, 51 ticks with a fan
+MEASURED seed 42, a cut sip's way home, the port against the card as drawn: 380 card ticks, the most 10.5 mm (seed 42 tick 28700, he: idle 0 +36 card.4)
+MEASURED seed 42, the ways home found in the night (runs of the clearing named, a cut sip carried and a fan of his there): 28672 to 28739, 68 ticks with a fan
+MEASURED seed 2, a cut sip's way home, the port against the card as drawn: 180 card ticks, the most 5.1 mm (seed 2 tick 5115, he: idle 0 +91 card.10)
+MEASURED seed 2, the ways home found in the night (runs of the clearing named, a cut sip carried and a fan of his there): 5068 to 5135, 31 ticks with a fan
+MEASURED seed 5, a cut sip's way home, the port against the card as drawn: 180 card ticks, the most 5.1 mm (seed 5 tick 13991, he: idle 0 +55 card.4)
+MEASURED seed 5, the ways home found in the night (runs of the clearing named, a cut sip carried and a fan of his there): 13944 to 14011, 31 ticks with a fan
+MEASURED seed 26, a cut sip's way home, the port against the card as drawn: 340 card ticks, the most 8.6 mm (seed 26 tick 21559, he: idle 0 +123 card.27)
+MEASURED seed 26, the ways home found in the night (runs of the clearing named, a cut sip carried and a fan of his there): 21512 to 21579, 31 ticks with a fan; 22052 to 22119, 31 ticks with a fan
+
+stdout | tests/table.fancarry.test.ts > Sal's fan on a cut sip's way home, as drawn: the port goes over his glass with his hand > 6. his hold itself: on every tick his drawer clears his hand over the glass with a fan of his there, the port's node is within 28 mm of sal_hold_L as drawn and turned as it is, and the drawn hold does go over the glass
+MEASURED seed 57, the port's node against sal_hold_L on the ticks of the clearing: 144 ticks, the most 10.4 mm (seed 57 tick 23828, he: idle 0 +12); its turn the most 0.8 degrees (seed 57 tick 23828, he: idle 0 +12); the drawn hold's top in each window 942.5, 942.5, 942.6, 942.5 mm (his drawer's height over the glass 920.0); first seed 57 tick 4721, he: idle 0 +49: 7.8 mm; after the last, seed 57 tick 4752, he: idle 0 +80; first seed 57 tick 6253, he: idle 0 +37: 8.2 mm; after the last, seed 57 tick 6284, he: idle 0 +68; first seed 57 tick 19673, he: idle 0 +113: 7.8 mm; after the last, seed 57 tick 19704, he: idle 0 +144; first seed 57 tick 23817, he: idle 0 +1: 6.5 mm; after the last, seed 57 tick 23868, he: idle 0 +52
+MEASURED seed 42, the port's node against sal_hold_L on the ticks of the clearing: 68 ticks, the most 10.5 mm (seed 42 tick 28700, he: idle 0 +36); its turn the most 0.8 degrees (seed 42 tick 28700, he: idle 0 +36); the drawn hold's top in each window 942.6 mm (his drawer's height over the glass 920.0); first seed 42 tick 28672, he: idle 0 +8: 0.0 mm; after the last, seed 42 tick 28740, he: idle 0 +76
+MEASURED seed 2, the port's node against sal_hold_L on the ticks of the clearing: 31 ticks, the most 7.8 mm (seed 2 tick 5105, he: idle 0 +81); its turn the most 0.6 degrees (seed 2 tick 5105, he: idle 0 +81); the drawn hold's top in each window 942.6 mm (his drawer's height over the glass 920.0); first seed 2 tick 5105, he: idle 0 +81: 7.8 mm; after the last, seed 2 tick 5136, he: idle 0 +112
+MEASURED seed 5, the port's node against sal_hold_L on the ticks of the clearing: 31 ticks, the most 7.8 mm (seed 5 tick 13981, he: idle 0 +45); its turn the most 0.6 degrees (seed 5 tick 13981, he: idle 0 +45); the drawn hold's top in each window 942.5 mm (his drawer's height over the glass 920.0); first seed 5 tick 13981, he: idle 0 +45: 7.8 mm; after the last, seed 5 tick 14012, he: idle 0 +76
+MEASURED seed 26, the port's node against sal_hold_L on the ticks of the clearing: 62 ticks, the most 11.7 mm (seed 26 tick 21549, he: idle 0 +113); its turn the most 1.9 degrees (seed 26 tick 21549, he: idle 0 +113); the drawn hold's top in each window 942.0, 937.7 mm (his drawer's height over the glass 920.0); first seed 26 tick 21549, he: idle 0 +113: 11.7 mm; after the last, seed 26 tick 21580, he: slide stacks back 1 +0; first seed 26 tick 22089, he: read a hand 0 +41: 7.8 mm; after the last, seed 26 tick 22120, he: idle 0 +20
+
+stdout | tests/table.fancarry.test.ts > Sal's fan on a cut sip's way home, as drawn: the port goes over his glass with his hand > 7. a roll he breaks over a cut sip: his drawer clears nothing under its plan, and the port lifts his hold nowhere over where it is drawn
+MEASURED seed 5, the roll break over a cut sip: 0 ticks his plan names a clearing, the port's node over the drawn one by 0.0 mm at most ()
+MEASURED seed 5, which break it is: the clearing is named from undefined to undefined (); he stands for it on 0 ticks, the things carry a seated plan on 0, his plan carries a cut sip on 0; the port's node from sal_hold_L as drawn, any way, 0.0 mm at most (), 0 ticks over 28 mm; over it 0 ticks over 28 mm
+MEASURED seed 26, the roll break over a cut sip: 68 ticks his plan names a clearing, the port's node over the drawn one by 15.6 mm at most (seed 26 tick 17596, he: break a roll 0 +100)
+MEASURED seed 26, which break it is: the clearing is named from 17568 to 17635 (break a roll since 17496 to 17896); he stands for it on 68 ticks, the things carry a seated plan on 0, his plan carries a cut sip on 4; the port's node from sal_hold_L as drawn, any way, 18.2 mm at most (seed 26 tick 17596, he: break a roll 0 +100), 0 ticks over 28 mm; over it 0 ticks over 28 mm
+
+stdout | tests/table.fancarry.test.ts > Sal's fan through a deal of the draw begun inside a cut sip's ease, as drawn > 8. the real card: in every real deal of the draw begun inside a cut sip's ease, every card of his that is at his hand or leaving it is, as drawn, within 28 mm of the port's place of it
+MEASURED seed 30, the deal at 16440 (deal the draw since 16440 to 16520, inside a cut sip's ease): 7 ticks with a card of his at his hand or leaving it, the last +6; 35 card ticks, the port against the card as drawn the most 8.3 mm (seed 30 tick 16440 (+0), he: deal the draw 6 +0 card.10, 0.67 up)
+MEASURED seed 47, the deal at 13332 (deal the draw since 13332 to 13412, inside a cut sip's ease): 11 ticks with a card of his at his hand or leaving it, the last +10; 55 card ticks, the port against the card as drawn the most 10.3 mm (seed 47 tick 13340 (+8), he: deal the draw 6 +8 card.43, 0.33 up)
+MEASURED seed 1, the deal at 27396 (deal the draw since 27396 to 27476, inside a cut sip's ease): 7 ticks with a card of his at his hand or leaving it, the last +6; 35 card ticks, the port against the card as drawn the most 6.1 mm (seed 1 tick 27396 (+0), he: deal the draw 7 +0 card.47, 0.67 up)
+MEASURED seed 34, the deal at 17356 (deal the draw since 17356 to 17436, inside a cut sip's ease): 7 ticks with a card of his at his hand or leaving it, the last +6; 35 card ticks, the port against the card as drawn the most 10.7 mm (seed 34 tick 17360 (+4), he: deal the draw 7 +4 card.2, 0.33 up)
+MEASURED seed 41, the deal at 6116 (deal the draw since 6116 to 6196, inside a cut sip's ease): 0 ticks with a card of his at his hand or leaving it, the last +-1; 0 card ticks, the port against the card as drawn the most 0.0 mm ()
+
+stdout | tests/table.fancarry.test.ts > Sal's fan through a deal of the draw begun inside a cut sip's ease, as drawn > 9. no fan is carried through such a deal: he lays his cards down on every tick of it, the way never goes back up, and past the way down no card of his is at his hand
+MEASURED seed 30, the deal at 16440: 80 ticks read, 73 with no card of his at his hand; on those the port's node is 220.6 mm at most off sal_hold_L as drawn (seed 30 tick 16504 (+64), he: deal the draw 6 +64), 72 ticks over 28 mm: no card is drawn or picked there
+MEASURED seed 47, the deal at 13332: 80 ticks read, 69 with no card of his at his hand; on those the port's node is 220.6 mm at most off sal_hold_L as drawn (seed 47 tick 13380 (+48), he: deal the draw 6 +48), 65 ticks over 28 mm: no card is drawn or picked there
+MEASURED seed 1, the deal at 27396: 80 ticks read, 73 with no card of his at his hand; on those the port's node is 232.4 mm at most off sal_hold_L as drawn (seed 1 tick 27444 (+48), he: deal the draw 7 +48), 72 ticks over 28 mm: no card is drawn or picked there
+MEASURED seed 34, the deal at 17356: 80 ticks read, 73 with no card of his at his hand; on those the port's node is 232.4 mm at most off sal_hold_L as drawn (seed 34 tick 17404 (+48), he: deal the draw 7 +48), 73 ticks over 28 mm: no card is drawn or picked there
+MEASURED seed 41, the deal at 6116: 80 ticks read, 80 with no card of his at his hand; on those the port's node is 220.6 mm at most off sal_hold_L as drawn (seed 41 tick 6180 (+64), he: deal the draw 6 +64), 56 ticks over 28 mm: no card is drawn or picked there
+
+stdout | tests/table.fancarry.test.ts > SYNTHETIC: a seated break of a roll stamped on a cut sip's real way home, as drawn > 10. SYNTHETIC, the seated break's own path: with the pieces of a seated break in the things his drawer clears nothing, the port lays no clearing, and stands nowhere over his hold as drawn
+MEASURED SYNTHETIC seed 57, a seated break stamped on a cut sip's real ways home 4684 to 4751, 6216 to 6283: 136 ticks read; the clearing named on 136, a cut sip carried on 8, a fan of his there on 62; a seated plan in the night's own things on 0, with the stamps on 136; he stands for a roll on 0
+MEASURED SYNTHETIC seed 57, the port with the stamps against the port without: lower on 128 ticks, by 119.6 mm at most (seed 57 tick 4696, he: idle 0 +24); the port with the stamps over sal_hold_L as drawn with them: 9.7 mm at most (seed 57 tick 6272, he: idle 0 +56); any way 100.7 mm at most (seed 57 tick 4695, he: idle 0 +23)
+
+ ❯  unit  tests/table.fancarry.test.ts (10 tests | 1 failed) 208987ms
+     ✓ 1. on every step of every performance the arm's file lays the hold, its turn and his wrist where the place and turn tables have them 115ms
+     ✓ 2. the arm's file stays small: every distinct row of turns once, 16 bits a number 2ms
+     ✓ 3. night.first, seed 2, 890 ticks from his own exchange: on every tick his left hold has gone over 5 mm, every card of his upright fan is within 28 mm of the port's place of it 1ms
+     ✓ 4. the first handoff: a card he gives up in his own exchange is at the port where his hand still holds it, from the first tick 0ms
+     ✓ 5. the real card: on every tick of the windows every card of his upright fan as drawn is within 28 mm of the port's place of it 2ms
+     ✓ 6. his hold itself: on every tick his drawer clears his hand over the glass with a fan of his there, the port's node is within 28 mm of sal_hold_L as drawn and turned as it is, and the drawn hold does go over the glass 1ms
+     × 7. a roll he breaks over a cut sip: his drawer clears nothing under its plan, and the port lifts his hold nowhere over where it is drawn 8ms
+     ✓ 8. the real card: in every real deal of the draw begun inside a cut sip's ease, every card of his that is at his hand or leaving it is, as drawn, within 28 mm of the port's place of it 2ms
+     ✓ 9. no fan is carried through such a deal: he lays his cards down on every tick of it, the way never goes back up, and past the way down no card of his is at his hand 1ms
+     ✓ 10. SYNTHETIC, the seated break's own path: with the pieces of a seated break in the things his drawer clears nothing, the port lays no clearing, and stands nowhere over his hold as drawn 1ms
+

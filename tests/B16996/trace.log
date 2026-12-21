@@ -1,0 +1,26 @@
+
+ RUN  v4.1.12 /dev/shm/B16996
+
+ ❯ |unit| tests/B16996/scan.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16996/scan.test.ts [ tests/B16996/scan.test.ts ]
+Error: Cannot find module '../../../sound/sounds.json' imported from /dev/shm/B16996/src/scenes/room/room.ts
+ ❯ src/scenes/room/room.ts:6:1
+      4| // No drawing and no three.js here: this file runs in Node, in the tes…
+      5| // Nothing plays a sound: a sound is a row in the log (addSound), with…
+      6| import soundList from "../../../sound/sounds.json";
+       | ^
+      7| import { valueAt } from "../../core/random";
+      8| import { addSound, HAND_SIDES, type Ctx, type HandSide, type Inputs, t…
+ ❯ src/scenes/room/views.ts:6:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  19:47:44
+   Duration  769ms (transform 474ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
