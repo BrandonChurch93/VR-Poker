@@ -1,0 +1,245 @@
+=== X (UTC unless marked MT) ===
+2026-12-21T16:35:59Z free=18635169792 projected=5 GiB
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            b95e17eb6c27c5aad5ef266e36aea3328a3a64bd -> FETCH_HEAD
+tree 35f373b02d44c23b06462f0658eafa27a4b99d9d
+parent 1e13b0787101ec33dc11444b34d49754814b5f53
+2026-12-21T16:35:59Z free=18634280960 projected=1 GiB
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+2026-12-21T16:36:10Z free=18478051328 projected=4 GiB
+HEAD is now at b95e17e B15908: refresh both sound ledgers with the seven passive shop routes on W
+clean b95e17eb6c27c5aad5ef266e36aea3328a3a64bd
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f  ../X.tsv
+89594cd36a1312db60b4aa44e61772892e4d4016
+2026-12-21T16:36:34Z free=17726267392 projected=2 GiB
+
+added 123 packages in 6s
+clean b95e17eb6c27c5aad5ef266e36aea3328a3a64bd
+2026-12-21T16:36:40Z free=17265971200 projected=2 GiB
+
+> vr-poker@0.0.0 build:play
+> node tools/build.mjs --play
+
+Config: valid with what is on disk.
+Player sound: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+Embedded: 3820 checked members. Kept the face index and both direct decoder probes.
+Packs: 657 faces + 76 sidecars -> packs/faces.caf5b18c.json; 946 Opus, 946 MP3 and 1270 timing files -> 21 packs; sw cache vr-poker-b95e17e.
+Player: retained the live tier and both sound sets; omitted 35 recording-only files.
+Lobby still: out/work/play/site/lobby-still.png (1604.5 KB, commit b95e17e).
+Site: out/work/play/site/, 128 files, 143.89 MB of 400 MB.
+Largest file: packs/audio-12.59ccbcad.bin, 8.28 MB of 10 MB.
+The page and the code it asks for at once: 7.47 MB of 25 MB (what the game then loads is measured by hostcheck).
+Stamp: dist.stamp.json, commit b95e17eb6c27, nothing uncommitted.
+Build done in 23.1 s.
+clean b95e17eb6c27c5aad5ef266e36aea3328a3a64bd
+{
+  "lobbyStill": true,
+  "made": "Dec 21, 2026, 9:37 AM MT",
+  "commit": "b95e17eb6c27c5aad5ef266e36aea3328a3a64bd",
+  "changes": "",
+  "index": "4c3fe2a823b797ed58596c0b7a30f8cf1e8c346d327d047deaebbd8cd7bd5400",
+  "embedded": true
+}
+2026-12-21T16:37:05Z free=17113718784 projected=1 GiB
+{
+  s: 'X',
+  count: 128,
+  bytes: 143885373,
+  inventory: '5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f',
+  sum: '0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d'
+}
+2026-12-21T16:37:05Z
+=== AI (UTC unless marked MT) ===
+2026-12-21T16:37:09Z free=17113735168 projected=5 GiB
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            04558ed03a54a82bb3687d14c869b74be0e0c641 -> FETCH_HEAD
+tree 102dab14859aff35d4e47778cfc1f4b4ae4134a2
+parent 59926ae2a318e45a92638681183ca147d4c756c3
+2026-12-21T16:37:10Z free=17112850432 projected=1 GiB
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+2026-12-21T16:37:22Z free=16956620800 projected=4 GiB
+HEAD is now at 04558ed Refresh sound indexes for rocket placement references (B16192)
+clean 04558ed03a54a82bb3687d14c869b74be0e0c641
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+8eca32acfb633d758a59eaa427054325de28dd13735730dc4d67b8932a7f542f  ../AI.tsv
+836cba09e381ef862ad1a6cf28e9c6fd228e2a92
+2026-12-21T16:37:45Z free=16204283904 projected=2 GiB
+
+added 123 packages in 4s
+clean 04558ed03a54a82bb3687d14c869b74be0e0c641
+2026-12-21T16:37:50Z free=15837843456 projected=2 GiB
+
+> vr-poker@0.0.0 build:play
+> node tools/build.mjs --play
+
+Config: valid with what is on disk.
+Player sound: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+Embedded: 3820 checked members. Kept the face index and both direct decoder probes.
+Packs: 657 faces + 76 sidecars -> packs/faces.caf5b18c.json; 946 Opus, 946 MP3 and 1270 timing files -> 21 packs; sw cache vr-poker-04558ed.
+Player: retained the live tier and both sound sets; omitted 35 recording-only files.
+Lobby still: out/work/play/site/lobby-still.png (1604.5 KB, commit 04558ed).
+Site: out/work/play/site/, 128 files, 143.91 MB of 400 MB.
+Largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of 10 MB.
+The page and the code it asks for at once: 7.49 MB of 25 MB (what the game then loads is measured by hostcheck).
+Stamp: dist.stamp.json, commit 04558ed03a54, nothing uncommitted.
+Build done in 22.3 s.
+clean 04558ed03a54a82bb3687d14c869b74be0e0c641
+{
+  "lobbyStill": true,
+  "made": "Dec 21, 2026, 9:38 AM MT",
+  "commit": "04558ed03a54a82bb3687d14c869b74be0e0c641",
+  "changes": "",
+  "index": "96892964398a023c387f110bb3a0e48109491d4213d9cbd5a22ed4c3edb291b8",
+  "embedded": true
+}
+2026-12-21T16:38:13Z free=15685574656 projected=1 GiB
+{
+  s: 'AI',
+  count: 128,
+  bytes: 143906960,
+  inventory: '8eca32acfb633d758a59eaa427054325de28dd13735730dc4d67b8932a7f542f',
+  sum: '1fc072ab87d1a3775339a684d74f10ff2d76f7ccf6111372a9e55201d11e9746'
+}
+2026-12-21T16:38:14Z
+=== cece (UTC unless marked MT) ===
+2026-12-21T16:38:17Z free=15685591040 projected=5 GiB
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            cece056a0cf90915b5db718778a6035ee3182cf6 -> FETCH_HEAD
+tree 7ae22a67a48c0a6f40cfacb523113a6811a54023
+parent 52cfee69ec9ae9fd7a29951c972dccd6995f1fd0
+2026-12-21T16:38:18Z free=15684702208 projected=1 GiB
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+2026-12-21T16:38:28Z free=15528472576 projected=4 GiB
+HEAD is now at cece056 B16417: Keep an accepted ten visible from palm to release
+clean cece056a0cf90915b5db718778a6035ee3182cf6
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+2b3e8c928399ac44b42a8dbf650f50cf0735e6eaa35908b8e4d3eda15f351ab6  ../cece.tsv
+5670472aa82b0164f8d1f980d3e5b81239004128
+205d6cdde0a19b139d482e618c723c7e87f9822d38623e449dde380aafa650c1  ../union.tsv
+31157f9a08ac482a3a4f93f1e9178a4355e59119
+fcc4042ce8d439b1eeebc0ee73af211639fa325290e3015744b7025a3c271490  ../retained.tsv
+da06f37d811de0803542762802089b51d94c50c0
+2026-12-21T16:38:53Z free=14775042048 projected=2 GiB
+
+added 123 packages in 5s
+clean cece056a0cf90915b5db718778a6035ee3182cf6
+2026-12-21T16:38:58Z free=14408601600 projected=2 GiB
+
+> vr-poker@0.0.0 build:play
+> node tools/build.mjs --play
+
+Config: valid with what is on disk.
+Player sound: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+Embedded: 3820 checked members. Kept the face index and both direct decoder probes.
+Packs: 657 faces + 76 sidecars -> packs/faces.caf5b18c.json; 946 Opus, 946 MP3 and 1270 timing files -> 21 packs; sw cache vr-poker-cece056.
+Player: retained the live tier and both sound sets; omitted 35 recording-only files.
+Lobby still: out/work/play/site/lobby-still.png (1604.5 KB, commit cece056).
+Site: out/work/play/site/, 131 files, 143.94 MB of 400 MB.
+Largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of 10 MB.
+The page and the code it asks for at once: 7.52 MB of 25 MB (what the game then loads is measured by hostcheck).
+Stamp: dist.stamp.json, commit cece056a0cf9, nothing uncommitted.
+Build done in 21.6 s.
+clean cece056a0cf90915b5db718778a6035ee3182cf6
+{
+  "lobbyStill": true,
+  "made": "Dec 21, 2026, 9:39 AM MT",
+  "commit": "cece056a0cf90915b5db718778a6035ee3182cf6",
+  "changes": "",
+  "index": "6082a140d4bb98b4c9a3108a5ac857ea9dc1b5deb965a57784c117f4e34d0615",
+  "embedded": true
+}
+2026-12-21T16:39:20Z free=14256283648 projected=1 GiB
+{
+  s: 'cece',
+  count: 131,
+  bytes: 143944557,
+  inventory: '2b3e8c928399ac44b42a8dbf650f50cf0735e6eaa35908b8e4d3eda15f351ab6',
+  sum: 'c8a7aa10527ef9e29a5030b0f65b725f16256920c3fb4df1c6de81f2ad884fc9'
+}
+{
+  s: 'AI',
+  count: 128,
+  bytes: 143906960,
+  inventory: '8eca32acfb633d758a59eaa427054325de28dd13735730dc4d67b8932a7f542f',
+  sum: '1fc072ab87d1a3775339a684d74f10ff2d76f7ccf6111372a9e55201d11e9746'
+}
+{
+  s: 'X',
+  count: 128,
+  bytes: 143885373,
+  inventory: '5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f',
+  sum: '0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d'
+}
+{
+  s: 'union',
+  count: 212,
+  bytes: 167095191,
+  inventory: '205d6cdde0a19b139d482e618c723c7e87f9822d38623e449dde380aafa650c1',
+  sum: '7599d27db9aa7f9973d9e600701377ac9c2a0497b4995767d79245c67b98aab8'
+}
+137838386 90b1135e1561acd194cda8bcc81b1b2b04ea406f828cb624b487bb3b49e346f2
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '90b1135e1561acd194cda8bcc81b1b2b04ea406f828cb624b487bb3b49e346f2'
+- 'e6da6e849a470c59f6c44b9406b679be3b62db49a63f04a551cbc6afb455bb16'
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '90b1135e1561acd194cda8bcc81b1b2b04ea406f828cb624b487bb3b49e346f2',
+  expected: 'e6da6e849a470c59f6c44b9406b679be3b62db49a63f04a551cbc6afb455bb16',
+  operator: 'strictEqual'
+}
