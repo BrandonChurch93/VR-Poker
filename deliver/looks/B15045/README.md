@@ -16,6 +16,8 @@ The build is on the left, the corresponding R4 picture on the right. Inspect the
 
 Seated images use the same take as the studies but with frame 33, format seatStill (2720×1530), 70° vertical field. The room cameras double as actor seat cameras in `src/capture/views.ts:125–128`; V1 uses yaw 0°, pitch −10.1° (`src/scenes/room/fit.ts`, FITTED). Take SHA-256 `8bb66381c4aaa9df914f4ded7247dbefeb589355a4a981ee80bbc783283a9beb`.
 
+[Donnie to the right, V2](room.v2-V2.png) uses yaw +60°, pitch −19.5°. [Vince to the left, V3](room.v3-V3.png) uses yaw −68.9°, pitch −27.6°. Both are stock `room.v2` and `room.v3` captures at frame 33; all other flags match the seated settings above. All three seated pairs are 5508×1690 (smaller copies 1920×589); the seven studio pairs are 4868×1952 (smaller copies 1920×770). V1 originals are also at B15038 commit `cd09926e99fceae7b3041a81f69b2e09ea210adb`.
+
 ## Capture
 
 Clean D `df7cd43343ac660a526380394ec247e0c1c9a1b0` throughout. See the original adjacent still and compare records for the short commit, timings, source paths, hashes, pixel sizes, frame, browser and tier. Config SHA-256 `3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591`; look SHA-256 `e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50`. External reference copy bound to `out/work/keys-b15045`, exported from tree `4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798`. No production changes.

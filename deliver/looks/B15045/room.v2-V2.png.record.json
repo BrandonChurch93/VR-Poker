@@ -1,0 +1,159 @@
+{
+  "made": "Dec 20, 2026, 6:08 PM MT",
+  "agent": "seated_lean_engineer",
+  "commit": "df7cd43",
+  "code": {
+    "tools/compare.mjs": "d93ee0963114b1b65e48a391dcbdac7e7df2157193d21950aa8c917eb7c0f5f8",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "compare",
+  "view": "room.v2 / V2",
+  "key": null,
+  "frame": {
+    "path": "/home/user/workspace/comparison-b15045/out/work/B15045/room.v2.png",
+    "sha256": "fc50964dd77ed03aa8c6b42f3f1d84d7969d8adcaeb5bac8daf686e2117d7d1b",
+    "codec": "png",
+    "width": 2720,
+    "height": 1530,
+    "pixFmt": "rgba",
+    "fps": 25,
+    "frames": 1
+  },
+  "picture": {
+    "path": "/home/user/workspace/comparison-b15045/out/work/keys-b15045/VR Poker - R4 V2 - 2720x1530.png",
+    "readFrom": "/home/user/workspace/comparison-b15045/out/work/keys-b15045/VR Poker - R4 V2 - 2720x1530.png",
+    "sha256": "dea9f6d683c0b72750361a240d7eaaf6f1258456d6ac839fc8f92c10dcbf4a4b",
+    "width": 2720,
+    "height": 1530,
+    "fitted": false
+  },
+  "sameSizeOnTheSheet": true,
+  "title": "room.v2 / V2 beside its picture",
+  "labels": [
+    "the build, room.v2 / V2, 2720x1530, commit df7cd43",
+    "approved, 2720x1530"
+  ],
+  "output": {
+    "path": "/home/user/workspace/comparison-b15045/out/work/B15045/room.v2-V2.png",
+    "width": 5508,
+    "height": 1690,
+    "bytes": 14852722,
+    "sha256": "d70386023bf4a1d4a40951cdb6a857c27ddc2a4a999ba94fae0254c56b416d9f"
+  },
+  "sheet": {
+    "tool": "sheet",
+    "time": "Dec 20, 2026, 6:08 PM MT",
+    "commit": "df7cd43",
+    "machine": {
+      "host": "space-sandbox",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "cores": 4,
+      "memoryGb": 7.8,
+      "platform": "linux 6.1.155",
+      "node": "v20.20.2"
+    },
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "code": {
+      "tools/sheet.mjs": "e38eb1e442883f61914a8c950ce87855f650cd6e04d34d922f6f2b28eea71971"
+    },
+    "options": {
+      "title": "room.v2 / V2 beside its picture",
+      "cols": 2,
+      "max": {
+        "width": 5600,
+        "height": 2000
+      },
+      "labels": [
+        "the build, room.v2 / V2, 2720x1530, commit df7cd43",
+        "approved, 2720x1530"
+      ],
+      "bg": "141110",
+      "upscale": false,
+      "labelPx": 26,
+      "titlePx": 44,
+      "font": "\"DejaVu Sans\", Arial, sans-serif"
+    },
+    "inputs": [
+      {
+        "path": "/home/user/workspace/comparison-b15045/out/work/B15045/room.v2.png",
+        "bytes": 5935278,
+        "sha256": "fc50964dd77ed03aa8c6b42f3f1d84d7969d8adcaeb5bac8daf686e2117d7d1b",
+        "width": 2720,
+        "height": 1530,
+        "label": "the build, room.v2 / V2, 2720x1530, commit df7cd43",
+        "labelDrawn": "the build, room.v2 / V2, 2720x1530, commit df7cd43",
+        "drawn": {
+          "x": 24,
+          "y": 96,
+          "width": 2720,
+          "height": 1530,
+          "scale": 1
+        },
+        "labelBox": {
+          "x": 24,
+          "y": 1632,
+          "width": 2720,
+          "height": 34
+        }
+      },
+      {
+        "path": "/home/user/workspace/comparison-b15045/out/work/keys-b15045/VR Poker - R4 V2 - 2720x1530.png",
+        "bytes": 6097478,
+        "sha256": "dea9f6d683c0b72750361a240d7eaaf6f1258456d6ac839fc8f92c10dcbf4a4b",
+        "width": 2720,
+        "height": 1530,
+        "label": "approved, 2720x1530",
+        "labelDrawn": "approved, 2720x1530",
+        "drawn": {
+          "x": 2764,
+          "y": 96,
+          "width": 2720,
+          "height": 1530,
+          "scale": 1
+        },
+        "labelBox": {
+          "x": 2764,
+          "y": 1632,
+          "width": 2720,
+          "height": 34
+        }
+      }
+    ],
+    "layout": {
+      "columns": 2,
+      "rows": 1,
+      "cell": {
+        "width": 2720,
+        "height": 1530
+      },
+      "rowHeights": [
+        1530
+      ],
+      "titleDrawn": "room.v2 / V2 beside its picture",
+      "titleBox": {
+        "x": 24,
+        "y": 24,
+        "width": 5460,
+        "height": 56
+      }
+    },
+    "output": {
+      "path": "/home/user/workspace/comparison-b15045/out/work/B15045/room.v2-V2.png",
+      "width": 5508,
+      "height": 1690,
+      "bytes": 14852722,
+      "sha256": "d70386023bf4a1d4a40951cdb6a857c27ddc2a4a999ba94fae0254c56b416d9f"
+    }
+  }
+}
