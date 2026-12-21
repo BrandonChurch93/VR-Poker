@@ -1,0 +1,145 @@
+
+ RUN  v4.1.12 /home/user/workspace/lighter15222
+
+stdout | pipeline/b15246/serve.test.ts > paid sliding serve with the open hand kept short
+SERVE {"active":false,"target":{"tick":977,"p":[0.0057865571738032265,1.112485000626324,-0.4606375771206974],"gap":0.9286479387916283},"nearest":0.9208583774972613,"takeGap":0.756260814784849,"history":[[1,"-","idle"],[724,"reaching_under","lean in"],[928,"sliding","serve"],[1007,"-","serve"]],"way":{"id":"bought.1","uid":"bought.1","item":"flare","count":1,"index":0,"byFloor":false,"from":[0.19101825004738598,0.859,-0.5248183287089299],"fromTick":928,"down":[0.24399330648032894,0.759,0.09025819307645706],"downTick":990,"rest":[0.25,0.759,0.16],"restTick":1007,"arc":0.09408243363498418,"q":[0,0.7071067811865475,0,0.7071067811865477],"side":1,"palm":[0.019000000000000045,0.019000000000000017,-0.1]},"checkpoint":1007,"served":[["bought.1","flare","You","table",[0.25,0.759,0.16]]],"paid":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"flare","tick":421,"hand":1}],"actions":[[0,"idle",16],[124,"call the ante",148,1],[148,"puff his cigar",324],[176,"idle",192],[292,"ante",344],[344,"lean in",404,"stare.start"],[404,"idle",420],[424,"take the money",724,"purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499],[724,"lean in",784,"stare.end"],[784,"serve",1024,"bought.1","reaching_under"],[1068,"square the deck",1244],[1124,"lean in",1184,"stare.end"],[1184,"shuffle",1412],[1412,"idle",1428],[1424,"deal",1712,"Donnie","You","Vince","Sal"],[1712,"sip",1944],[1724,"look at his cards",1804],[1804,"idle",1820],[1816,"turn to a man",1960,"Donnie",1,"before_draw"],[1804,"idle",1820],[2012,"turn to the player",2156,"You",1,"before_draw"],[1804,"idle",1820],[2440,"call",2492],[2492,"idle",2508],[2736,"deal the draw",2776,"Donnie",1],[2776,"deal the draw",2816,"You",0],[2816,"idle",2832],[3136,"deal the draw",3216,"Vince",3],[3216,"idle",3232],[3268,"dealer draws",3348,3],[3348,"idle",3364],[3380,"turn to a man",3524,"Donnie",1,"after_draw"],[3348,"idle",3364],[3628,"puff his cigar",3844],[3844,"idle",3860],[3944,"call",3996],[3996,"idle",4012],[4180,"call for the cards",4232],[4232,"idle",4248],[4320,"read a hand",4372,"Donnie"],[4324,"read a hand",4376,"You"],[4376,"idle",4392],[4412,"sip",4712],[4424,"idle",4440],[4500,"read a hand",4552,"Vince"],[4552,"idle",4568],[4620,"show his cards",4692],[4692,"idle",4708],[4712,"lean back",4800],[4800,"idle",4816],[5316,"push the pot",5452,"You"],[5452,"idle",5468],[5456,"gather the cards",5564,"Donnie","You","Vince","Sal"],[5564,"idle",5580],[5576,"call the ante",5600,2],[5600,"idle",5616],[5856,"ante",5908],[5908,"idle",5924],[5916,"shuffle",6144],[6144,"sip",6376],[6156,"deal",6444,"Donnie","You","Vince","Sal"],[6444,"idle",6460],[6456,"look at his cards",6536],[6536,"idle",6552],[6548,"turn to a man",6692,"Donnie",2,"before_draw"],[6536,"idle",6552]],"blocks":[],"heard":[],"sent":[{"event":"buy.flare","man":null,"moment":null,"raisedTick":1007,"dispatchedTick":1006,"givenTick":1007}],"lines":[["A1.01",120,172],["G1.01",342,354],["A1.10",651,730],["C11.01",943,943],["A2.03",1182,1182],["B1.09",2011,2112],["A6.29",2439,2451],["A5.01",2529,2541],["A5.05",2732,2834],["A5.31",2733,2924],["A5.22",3266,3278],["A5.33",3377,3422],["B1.07",3518,3673],["A6.33",3943,3955],["A7.05",4179,4191],["A8.05",4320,4421],["A9.07",4619,4634],["A7.10",4709,4754],["A13.01",4709,4831],["B2.01",4709,5155],["A1.06",5572,5599],["A2.07",5914,5914]],"sounds":[],"presses":[[1122,"shortcut:1060:4:1:5:ante:a"],[2011,"shortcut:1060:4:1:11:turn:a"],[2733,"shortcut:1060:4:1:16:draw:d"],[3518,"shortcut:1060:4:1:21:turn:a"],[4320,"shortcut:1060:4:1:26:show:s"],[5854,"shortcut:1060:4:2:36:ante:a"]],"book":[[5453,0,[["You",300,30],["Sal",160,16],["Vince",160,16],["Donnie",160,16]]],[6710,5,[["You",290,29],["Sal",150,15],["Vince",150,15],["Donnie",140,14]]]],"outcome":[{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":4709,"hand":1},{"kind":"pot_pushed","to":["You"],"tick":5315,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":300,"Vince":160,"Sal":160},"tick":5452,"hand":1}],"end":5452,"next":6709,"maxLean":0.44940627498956875,"headSpeed":0.5200020000000016,"speed":0.45732790923805766,"arm":0.44833687944200207,"drawn":0.4483368251845146,"faults":[],"samples":284}
+
+stdout | pipeline/b15246/serve.test.ts > extends only the open left hand during the same carry
+SERVE {"active":true,"target":{"tick":977,"p":[0.0057865571738032265,1.112485000626324,-0.4606375771206974],"gap":0.9286479387916283},"nearest":0.9208583774972613,"takeGap":0.756260814784849,"history":[[1,"-","idle"],[724,"reaching_under","lean in"],[928,"sliding","serve"],[1007,"-","serve"]],"way":{"id":"bought.1","uid":"bought.1","item":"flare","count":1,"index":0,"byFloor":false,"from":[0.19101825004738598,0.859,-0.5248183287089299],"fromTick":928,"down":[0.24399330648032894,0.759,0.09025819307645706],"downTick":990,"rest":[0.25,0.759,0.16],"restTick":1007,"arc":0.09408243363498418,"q":[0,0.7071067811865475,0,0.7071067811865477],"side":1,"palm":[0.019000000000000045,0.019000000000000017,-0.1]},"checkpoint":1007,"served":[["bought.1","flare","You","table",[0.25,0.759,0.16]]],"paid":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"flare","tick":421,"hand":1}],"actions":[[0,"idle",16],[124,"call the ante",148,1],[148,"puff his cigar",324],[176,"idle",192],[292,"ante",344],[344,"lean in",404,"stare.start"],[404,"idle",420],[424,"take the money",724,"purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499],[724,"lean in",784,"stare.end"],[784,"serve",1024,"bought.1","reaching_under"],[1068,"square the deck",1244],[1124,"lean in",1184,"stare.end"],[1184,"shuffle",1412],[1412,"idle",1428],[1424,"deal",1712,"Donnie","You","Vince","Sal"],[1712,"sip",1944],[1724,"look at his cards",1804],[1804,"idle",1820],[1816,"turn to a man",1960,"Donnie",1,"before_draw"],[1804,"idle",1820],[2012,"turn to the player",2156,"You",1,"before_draw"],[1804,"idle",1820],[2440,"call",2492],[2492,"idle",2508],[2736,"deal the draw",2776,"Donnie",1],[2776,"deal the draw",2816,"You",0],[2816,"idle",2832],[3136,"deal the draw",3216,"Vince",3],[3216,"idle",3232],[3268,"dealer draws",3348,3],[3348,"idle",3364],[3380,"turn to a man",3524,"Donnie",1,"after_draw"],[3348,"idle",3364],[3628,"puff his cigar",3844],[3844,"idle",3860],[3944,"call",3996],[3996,"idle",4012],[4180,"call for the cards",4232],[4232,"idle",4248],[4320,"read a hand",4372,"Donnie"],[4324,"read a hand",4376,"You"],[4376,"idle",4392],[4412,"sip",4712],[4424,"idle",4440],[4500,"read a hand",4552,"Vince"],[4552,"idle",4568],[4620,"show his cards",4692],[4692,"idle",4708],[4712,"lean back",4800],[4800,"idle",4816],[5316,"push the pot",5452,"You"],[5452,"idle",5468],[5456,"gather the cards",5564,"Donnie","You","Vince","Sal"],[5564,"idle",5580],[5576,"call the ante",5600,2],[5600,"idle",5616],[5856,"ante",5908],[5908,"idle",5924],[5916,"shuffle",6144],[6144,"sip",6376],[6156,"deal",6444,"Donnie","You","Vince","Sal"],[6444,"idle",6460],[6456,"look at his cards",6536],[6536,"idle",6552],[6548,"turn to a man",6692,"Donnie",2,"before_draw"],[6536,"idle",6552]],"blocks":[],"heard":[],"sent":[{"event":"buy.flare","man":null,"moment":null,"raisedTick":1007,"dispatchedTick":1006,"givenTick":1007}],"lines":[["A1.01",120,172],["G1.01",342,354],["A1.10",651,730],["C11.01",943,943],["A2.03",1182,1182],["B1.09",2011,2112],["A6.29",2439,2451],["A5.01",2529,2541],["A5.05",2732,2834],["A5.31",2733,2924],["A5.22",3266,3278],["A5.33",3377,3422],["B1.07",3518,3673],["A6.33",3943,3955],["A7.05",4179,4191],["A8.05",4320,4421],["A9.07",4619,4634],["A7.10",4709,4754],["A13.01",4709,4831],["B2.01",4709,5155],["A1.06",5572,5599],["A2.07",5914,5914]],"sounds":[],"presses":[[1122,"shortcut:1060:4:1:5:ante:a"],[2011,"shortcut:1060:4:1:11:turn:a"],[2733,"shortcut:1060:4:1:16:draw:d"],[3518,"shortcut:1060:4:1:21:turn:a"],[4320,"shortcut:1060:4:1:26:show:s"],[5854,"shortcut:1060:4:2:36:ante:a"]],"book":[[5453,0,[["You",300,30],["Sal",160,16],["Vince",160,16],["Donnie",160,16]]],[6710,5,[["You",290,29],["Sal",150,15],["Vince",150,15],["Donnie",140,14]]]],"outcome":[{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":4709,"hand":1},{"kind":"pot_pushed","to":["You"],"tick":5315,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":300,"Vince":160,"Sal":160},"tick":5452,"hand":1}],"end":5452,"next":6709,"maxLean":0.44940627498956875,"headSpeed":0.5200020000000016,"speed":2.887058673933956,"arm":0.5550000000000002,"drawn":0.5549999718761616,"faults":[],"samples":284}
+
+stdout | pipeline/b15246/serve.test.ts > extends only the open left hand during the same carry
+POSE [{"t":973,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0,0],"shortBlink":[0,0],"temper":0,"startled":null,"prop":true,"cash":true},{"t":974,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0,0],"shortBlink":[0,0],"temper":0,"startled":null,"prop":true,"cash":true},{"t":975,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0,0],"shortBlink":[0,0],"temper":0,"startled":null,"prop":true,"cash":true},{"t":976,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0,0],"shortBlink":[0,0],"temper":0,"startled":null,"prop":true,"cash":true},{"t":977,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.023233240149791567,0.024523975713668877],"shortBlink":[0.023233240149791567,0.024523975713668877],"temper":0,"startled":null,"prop":true,"cash":true},{"t":978,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.05671558015534493,0.059866445719530766],"shortBlink":[0.05671558015534493,0.059866445719530766],"temper":0,"startled":null,"prop":true,"cash":true},{"t":979,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.0791332561707988,0.08352954818028763],"shortBlink":[0.0791332561707988,0.08352954818028763],"temper":0,"startled":null,"prop":true,"cash":true},{"t":980,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.081,0.08550000000000002],"shortBlink":[0.081,0.08550000000000002],"temper":0,"startled":null,"prop":true,"cash":true},{"t":981,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":2.9802322387695312e-8,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.081,0.08550000000000002],"shortBlink":[0.081,0.08550000000000002],"temper":0,"startled":null,"prop":true,"cash":true},{"t":982,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.081,0.08550000000000002],"shortBlink":[0.081,0.08550000000000002],"temper":0,"startled":null,"prop":true,"cash":true},{"t":983,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.081,0.08550000000000002],"shortBlink":[0.081,0.08550000000000002],"temper":0,"startled":null,"prop":true,"cash":true},{"t":984,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.081,0.08550000000000002],"shortBlink":[0.081,0.08550000000000002],"temper":0,"startled":null,"prop":true,"cash":true},{"t":985,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":2.9802322387695312e-8,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.081,0.08550000000000002],"shortBlink":[0.081,0.08550000000000002],"temper":0,"startled":null,"prop":true,"cash":true},{"t":986,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.081,0.08550000000000002],"shortBlink":[0.081,0.08550000000000002],"temper":0,"startled":null,"prop":true,"cash":true},{"t":987,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.081,0.08550000000000002],"shortBlink":[0.081,0.08550000000000002],"temper":0,"startled":null,"prop":true,"cash":true},{"t":988,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.081,0.08550000000000002],"shortBlink":[0.081,0.08550000000000002],"temper":0,"startled":null,"prop":true,"cash":true},{"t":989,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":2.9802322387695312e-8,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.081,0.08550000000000002],"shortBlink":[0.081,0.08550000000000002],"temper":0,"startled":null,"prop":true,"cash":true},{"t":990,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.32666666666666666,0.3528],"shortBlink":[0.32666666666666666,0.3528],"temper":0,"startled":null,"prop":true,"cash":true},{"t":991,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":2.9802322387695312e-8,"sum":0,"turn":2.9802322387695312e-8,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"serve_thing","eyes":true,"blink":[0.6599999999999999,0.6863999999999999],"shortBlink":[0.6599999999999999,0.6863999999999999],"temper":0,"startled":null,"prop":true,"cash":true},{"t":992,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"You","eyes":true,"blink":[0.06356065630396376,0.06709180387640619],"shortBlink":[0.06356065630396376,0.06709180387640619],"temper":0,"startled":null,"prop":true,"cash":true},{"t":993,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"You","eyes":true,"blink":[0.06300989674834956,0.06651044656770232],"shortBlink":[0.06300989674834956,0.06651044656770232],"temper":0,"startled":null,"prop":true,"cash":true},{"t":994,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"You","eyes":true,"blink":[0.06140254923770352,0.0648138019731315],"shortBlink":[0.06140254923770352,0.0648138019731315],"temper":0,"startled":null,"prop":true,"cash":true},{"t":995,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"You","eyes":true,"blink":[0.058943185995313695,0.06221780743949779],"shortBlink":[0.058943185995313695,0.06221780743949779],"temper":0,"startled":null,"prop":true,"cash":true},{"t":996,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"You","eyes":true,"blink":[0.05619783504115852,0.05931993698788955],"shortBlink":[0.05619783504115852,0.05931993698788955],"temper":0,"startled":null,"prop":true,"cash":true},{"t":997,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"You","eyes":true,"blink":[0.05275453170002832,0.05568533901669657],"shortBlink":[0.05275453170002832,0.05568533901669657],"temper":0,"startled":null,"prop":true,"cash":true},{"t":998,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"You","eyes":true,"blink":[0.0486564060507517,0.05135953972023791],"shortBlink":[0.0486564060507517,0.05135953972023791],"temper":0,"startled":null,"prop":true,"cash":true},{"t":999,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":2.9802322387695312e-8,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"You","eyes":true,"blink":[0.04392775724227854,0.04636818820018291],"shortBlink":[0.04392775724227854,0.04636818820018291],"temper":0,"startled":null,"prop":true,"cash":true},{"t":1000,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"You","eyes":true,"blink":[0.03861842015230162,0.0407638879385406],"shortBlink":[0.03861842015230162,0.0407638879385406],"temper":0,"startled":null,"prop":true,"cash":true},{"t":1001,"action":"serve","clip":"sal.action.idle-at-the-table.1","since":784,"until":1024,"sameAction":true,"L":0,"R":0,"head":0,"angle":0,"sum":0,"turn":0,"mouth":0,"cigar":"head","teeth":true,"tip":0,"holds":true,"look":"You","eyes":true,"blink":[0.03282989637339594,0.034653779505251274],"shortBlink":[0.03282989637339594,0.034653779505251274],"temper":0,"startled":null,"prop":true,"cash":true}]
+
+ ❯ pipeline/b15246/serve.test.ts (2 tests | 1 failed) 21643ms
+   ✓ paid sliding serve with the open hand kept short  12124ms
+   × extends only the open left hand during the same carry 9479ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  pipeline/b15246/serve.test.ts > extends only the open left hand during the same carry
+AssertionError: expected [] to match object [ { by: 'touch', what: 'slap.Sal' } ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   {[39m
+[32m-     "by": "touch",[39m
+[32m-     "what": "slap.Sal",[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ pipeline/b15246/serve.test.ts:215:24
+    213|   }
+    214|   for(const k of ["paid","served","checkpoint","history","presses","ou…
+    215|   expect.soft(h.heard).toMatchObject([{by:"touch",what:"slap.Sal"}]);
+       |                        ^
+    216|   expect.soft(h.sent.filter(e=>e.event.startsWith("hands."))).toMatchO…
+    217|   expect.soft(h.landing).toMatchObject({action:"serve",phaseNow:"slidi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  pipeline/b15246/serve.test.ts > extends only the open left hand during the same carry
+AssertionError: expected [] to match object [ { event: 'hands.slap.sal', …(1) } ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   {[39m
+[32m-     "event": "hands.slap.sal",[39m
+[32m-     "raisedTick": 977,[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ pipeline/b15246/serve.test.ts:216:63
+    214|   for(const k of ["paid","served","checkpoint","history","presses","ou…
+    215|   expect.soft(h.heard).toMatchObject([{by:"touch",what:"slap.Sal"}]);
+    216|   expect.soft(h.sent.filter(e=>e.event.startsWith("hands."))).toMatchO…
+       |                                                               ^
+    217|   expect.soft(h.landing).toMatchObject({action:"serve",phaseNow:"slidi…
+    218|   expect.soft(tick).toBeLessThan(h.way!.downTick);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  pipeline/b15246/serve.test.ts > extends only the open left hand during the same carry
+AssertionError: expected undefined to match object { action: 'serve', …(2) }
+
+[32m- Expected:[39m
+{
+  "action": "serve",
+  "held": null,
+  "phaseNow": "sliding",
+}
+
+[31m+ Received:[39m
+undefined
+
+ ❯ pipeline/b15246/serve.test.ts:217:26
+    215|   expect.soft(h.heard).toMatchObject([{by:"touch",what:"slap.Sal"}]);
+    216|   expect.soft(h.sent.filter(e=>e.event.startsWith("hands."))).toMatchO…
+    217|   expect.soft(h.landing).toMatchObject({action:"serve",phaseNow:"slidi…
+       |                          ^
+    218|   expect.soft(tick).toBeLessThan(h.way!.downTick);
+    219|   expect.soft(Number(h.landing?.speed)).toBeGreaterThanOrEqual(FAST_HA…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  pipeline/b15246/serve.test.ts > extends only the open left hand during the same carry
+AssertionError: expected NaN to be greater than or equal to 2
+ ❯ pipeline/b15246/serve.test.ts:219:41
+    217|   expect.soft(h.landing).toMatchObject({action:"serve",phaseNow:"slidi…
+    218|   expect.soft(tick).toBeLessThan(h.way!.downTick);
+    219|   expect.soft(Number(h.landing?.speed)).toBeGreaterThanOrEqual(FAST_HA…
+       |                                         ^
+    220|   expect.soft(h.blocks.some(b=>Array.isArray(b)&&b[1]==="Sal"&&b[2]===…
+    221|   const early=deltas.filter(r=>r.t>tick && r.t<=tick+12);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  pipeline/b15246/serve.test.ts > extends only the open left hand during the same carry
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ pipeline/b15246/serve.test.ts:220:95
+    218|   expect.soft(tick).toBeLessThan(h.way!.downTick);
+    219|   expect.soft(Number(h.landing?.speed)).toBeGreaterThanOrEqual(FAST_HA…
+    220|   expect.soft(h.blocks.some(b=>Array.isArray(b)&&b[1]==="Sal"&&b[2]===…
+       |                                                                                               ^
+    221|   const early=deltas.filter(r=>r.t>tick && r.t<=tick+12);
+    222|   expect.soft(early).toHaveLength(12);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  pipeline/b15246/serve.test.ts > extends only the open left hand during the same carry
+AssertionError: immediate head flinch absent: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ pipeline/b15246/serve.test.ts:224:88
+    222|   expect.soft(early).toHaveLength(12);
+    223|   expect.soft(early.every(r=>r.sameAction && r.holds && r.prop && r.ca…
+    224|   expect.soft(early.some(r=>r.angle>.01 && r.turn>.01),"immediate head…
+       |                                                                                        ^
+    225| },60000);
+    226|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  02:43:18
+   Duration  25.70s (transform 3.10s, setup 0ms, import 3.88s, tests 21.64s, environment 0ms)
+
