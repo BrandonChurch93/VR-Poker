@@ -1,0 +1,124 @@
+2026-12-21T09:03:23.788090+00:00 npm test -- tests/B16015/xr-graphics-hold.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose disk 5700235264 available memory 7522672640 load (2.38720703125, 2.3154296875, 1.876953125)
+2026-12-21T09:03:23.789198+00:00 PGID 1675
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16015/xr-graphics-hold.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+ RUN  v4.1.12 <repo>
+
+ × |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: holds ongoing speech once and restores only its own clock 152ms
+   → expected [ [ 'running', +0, 1 ], …(1) ] to deeply equal [ [ 'suspended', 1, 1 ], …(1) ]
+ ✓ |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: hiding the flat document alone is not graphics loss 11ms
+ × |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: earlier graphics hold applies on attachment, independently of document visibility 12ms
+   → expected [ [ 'running', +0, 1 ], …(2) ] to deeply equal [ [ 'suspended', 1, 1 ], …(2) ]
+ ✓ |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: never claims an external suspension 9ms
+ × |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: loss through timeout and disposal cannot wake on a late restore 13ms
+   → expected [ 'running', +0, 1 ] to deeply equal [ 'suspended', 1, 1 ]
+ ✓ |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > desktop: a simultaneous tab hold survives graphics restore 8ms
+ ✓ |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > unseated: a graphics cycle never starts the audio clock 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: holds ongoing speech once and restores only its own clock
+AssertionError: expected [ [ 'running', +0, 1 ], …(1) ] to deeply equal [ [ 'suspended', 1, 1 ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "suspended",
+-     1,
++     "running",
++     0,
+      1,
+    ],
+    [
+      "running",
++     0,
+      1,
+-     2,
+    ],
+  ]
+
+ ❯ tests/B16015/xr-graphics-hold.test.ts:86:29
+     84|     const after = v.read();
+     85|     v.leave();
+     86|     expect([during, after]).toEqual([["suspended", 1, 1], ["running", …
+       |                             ^
+     87|   });
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: earlier graphics hold applies on attachment, independently of document visibility
+AssertionError: expected [ [ 'running', +0, 1 ], …(2) ] to deeply equal [ [ 'suspended', 1, 1 ], …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "suspended",
+-     1,
++     "running",
++     0,
+      1,
+    ],
+    [
+-     "suspended",
+-     1,
++     "running",
++     0,
+      1,
+    ],
+    [
+      "running",
++     0,
+      1,
+-     2,
+    ],
+  ]
+
+ ❯ tests/B16015/xr-graphics-hold.test.ts:106:40
+    104|     const restored = v.read();
+    105|     v.leave();
+    106|     expect([before, hidden, restored]).toEqual([["suspended", 1, 1], […
+       |                                        ^
+    107|   });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: loss through timeout and disposal cannot wake on a late restore
+AssertionError: expected [ 'running', +0, 1 ] to deeply equal [ 'suspended', 1, 1 ]
+
+- Expected
++ Received
+
+  [
+-   "suspended",
+-   1,
++   "running",
++   0,
+    1,
+  ]
+
+ ❯ tests/B16015/xr-graphics-hold.test.ts:125:22
+    123|     await v.graphics(false);
+    124|     await v.hide(false);
+    125|     expect(v.read()).toEqual(["suspended", 1, 1]);
+       |                      ^
+    126|   });
+    127|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  09:03:26
+   Duration  2.81s (transform 1.92s, setup 0ms, import 2.43s, tests 216ms, environment 0ms)
+
+2026-12-21T09:03:29.032247+00:00 rc 1 elapsed 5.243829281999751 disk 5700235264 group gone
