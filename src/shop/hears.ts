@@ -29,6 +29,7 @@ import { DONNIE_PATCH, SAL_PATCH, VINCE_PATCH, type ClippersZone, type HandOnMan
 import { orderUidOfThing, type LooseShopItem } from "./buying";
 import { lensOf, manInLens } from "./printpicture";
 import { printsOutOf } from "./printout";
+import { USES_LOOK } from "./uses";
 import { HELD_AT_AXIS, insideASolid, thingById } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
 import { flightStaysOverTheTop, launchPartAvailable, rocketBusy, ROCKET_FLIGHT } from "./rocket";
@@ -940,6 +941,29 @@ function reachesFlare(world: Readonly<World>, horn: Pick<Thing, "p" | "q">): boo
   return true;
 }
 
+// A held string can also present its exposed +Z fuse (the same point used on
+// the felt). Keep the hands' reach from BOTH the lighter body and wick. Only
+// the outward half of the flame straddling that end plane counts: passing by
+// the bundle or pointing the lighter well past the end is not presenting it.
+const presentedFuse = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, side: HandSide,
+  string: Thing, flame: Thing | null, mem: WorkMemory): boolean => {
+  if (!flame || flame.id !== mem.litHeld || flame.id !== world.shop.lighterThing ||
+      flame.heldBy !== other(side) || string.heldBy !== side || world.game.over) return false;
+  for (const s of SIDES) {
+    const t = s === side ? string : flame;
+    const hand = world.hands[s], grip = world.hands.more?.[s], input = inputs?.hands?.[s];
+    if (t.where !== "hand" || t.data?.broken || !hand.tracked || !(hand.gripBlend >= 1) ||
+        !input?.tracked || !(input.pinch <= handsTuning.releasePinch) || !grip?.thing ||
+        grip.awaitingOpen || grip.recoveryStep || grip.recovering ||
+        !isPlace(grip.v) || len(grip.v) > REST_HAND_MPS) return false;
+  }
+  const tip = pointOfThing(string, [0, 0.17, 1]);
+  const wick = workingEnd(flame)!.at;
+  const past = dot(sub(wick, tip), workingEnd(string)!.toward);
+  return past >= 0 && past <= USES_LOOK.flameWideM / 2 &&
+    dist(tip, flame.p) <= FLAME_REACH_M && dist(tip, wick) <= FLAME_REACH_M;
+};
+
 /** A wick at one settled motor. The table, not the shop, owns the fit in the neck. */
 const motorAtWick = (world: Readonly<World>, flame: Thing, wick: Vec3, mem: WorkMemory): Thing | null => {
   const side = flame.heldBy;
@@ -1219,7 +1243,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         if (worked && !world.shop?.flare) out.push({ item: "flare", kind: "strike" });
         break;
       case "firecrackers":
-        if (inFlame && !mem.on.has(id)) {
+        if (!mem.on.has(id) && (inFlame || presentedFuse(world, inputs, side, thing, flame, mem))) {
           mem.on.add(id);
           out.push({ item: "firecrackers", kind: "light_string" });
         } else if (worked && !inFlame && !mem.on.has(id)) {
