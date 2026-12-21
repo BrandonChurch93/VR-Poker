@@ -1,0 +1,681 @@
+2026-12-21T09:09:37-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8586125312 17541677056  33% /
+a872da67105c94e81646d74f153c9dcc210d6d44
+0f8eec131a172d60784144a65aa7901d442289d6
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+v20.20.2
+10.8.2
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+2026-12-21T09:09:37-07:00
+node_modules/.bin/tsc --noEmit
+exit=0
+2026-12-21T09:09:47-07:00
+2026-12-21T09:09:47-07:00
+node_modules/.bin/vitest run --project unit --maxWorkers=1 --retry=0 --no-color --reporter=verbose tests/B16680/stream.test.ts tests/B16681/flow-stop.test.ts tests/B16688/spray-tail.test.ts tests/B16690/deck.test.ts tests/B16691/contacts.test.ts tests/B16641/palm.test.ts tests/B16644/dart-draw.test.ts tests/B16674/clock.test.ts tests/B16145/guide-lift.test.ts tests/B16270/flow.test.ts tests/B16518/settled.test.ts tests/twin-spray/contact.test.ts tests/moving-loop/tanks.test.ts tests/tape-memory/decks.test.ts tests/deck-controls/pair.test.ts tests/deck-controls/third.test.ts tests/shop.held-spray.test.ts tests/shop.stream.test.ts tests/livesound.fadestart.test.ts tests/livesound.looprows.test.ts tests/table.hand-arrives.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/joint
+
+ ✓ |unit| tests/table.hand-arrives.test.ts > a hand that arrives inside a loose thing > states its numbers: the ease is slower than a tip, the push cap is far under a throw 2ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > a hand that arrives inside a loose thing > eases each kind of thing out over several ticks, whatever the length of the hand's one-tick step, and tips nothing 5873ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > a hand that arrives inside a loose thing > nothing a hand meets leaves faster than HAND.pushMostSpeed: a hand that chases the thing, and a hand that sweeps on 523ms
+stdout | tests/table.hand-arrives.test.ts > the house card and the hands' two one-tick steps > step 2 of the hands' test: 0.96 m onto the far rail card, not a 17.84 m/s launch; it settles on the felt before coming back
+Far rail contact and return {
+  mostFlat: [33m0.31453418442888004[39m,
+  most: [33m0.4337751438574826[39m,
+  back: [33m1[39m,
+  arrival: [33m47[39m,
+  longest: [33m54.39369657905532[39m
+}
+
+ ✓ |unit| tests/table.hand-arrives.test.ts > a hand that arrives inside a loose thing > a hand already at a thing still pushes it at the hand's own speed, under the cap 23ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > the house card and the hands' two one-tick steps > step 1 of the hands' test: a hand at rest above the table is on the card 0.085 m away a tick later, which gave 5.07 m/s; now it is eased and stays near its place 22ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > the house card and the hands' two one-tick steps > step 2 of the hands' test: 0.96 m onto the far rail card, not a 17.84 m/s launch; it settles on the felt before coming back 93ms
+stdout | tests/table.hand-arrives.test.ts > where the house card rests > let go anywhere over the rail, it slides onto the felt at SIM.railSlipSpeed and rests lying flat, the whole of it on the felt
+MEASURED the house card let go over the rail by the player's hand, 180 let-goes: 10 slid onto the felt at the slip speed, 170 went a computed way (B1295, 3)
+MEASURED the house card let go over the rail, 360 let-goes: the longest slide of a run that met nothing 0.190 m; 170 runs came to lie over a thing and slipped off it: the longest 0.404 m, at rest within 57 ticks of coming to lie over it (105 ticks from the let-go at the most, the fall and the rail's slide in them), the least gap to a thing at rest 3.00 mm
+
+ ✓ |unit| tests/table.hand-arrives.test.ts > where the house card rests > lies at the start on the felt on the player's side, where the layout puts it (kit/13-SHOP.md, line 29) 2ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > where the house card rests > let go anywhere over the rail, it slides onto the felt at SIM.railSlipSpeed and rests lying flat, the whole of it on the felt 4807ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > where the house card rests > thrown at the rail it still ends lying on the felt, and a playing card, narrower than the rail, may lie on the rail as before 54ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > laid by rule, the house card is laid on the felt (ruling B356) > layAt asked for the rail, or for the felt's edge, lays the whole of it on the felt, asleep; every sleeper of that kind is off the rail 36ms
+ × |unit| tests/table.hand-arrives.test.ts > laid by rule, the house card is laid on the felt (ruling B356) > thrown to the floor it comes back to its own spot on the felt, and at no tick of the way does it sleep on the rail 346ms
+   → expected -1 to be greater than 0
+ ✓ |unit| tests/table.hand-arrives.test.ts > what a hand lets go (ruling B356): the hand's last few ticks, and a jump is no throw > states its numbers 0ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > what a hand lets go (ruling B356): the hand's last few ticks, and a jump is no throw > a steady sweep of four ticks or more leaves with the hand's own speed 25ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > what a hand lets go (ruling B356): the hand's last few ticks, and a jump is no throw > one fast tick after a still hand is a quarter of a throw, not a whole one (it was the whole: 15 m/s) 4ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > what a hand lets go (ruling B356): the hand's last few ticks, and a jump is no throw > a hand that jumps as it lets go gives no speed: 0.31 m, 0.96 m and 2.5 m in the tick (they gave 18 m/s) 13ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > what a hand lets go (ruling B356): the hand's last few ticks, and a jump is no throw > a jump forgets what came before it, and the ticks after it count from standing still 7ms
+ ✓ |unit| tests/table.hand-arrives.test.ts > what a hand lets go (ruling B356): the hand's last few ticks, and a jump is no throw > the hands unit's own word of the real hand's speed (world.hands.more) is read the same way 9ms
+stdout | tests/shop.stream.test.ts > the stream's rule alone, against the heads as a real night draws them (src/shop/stream.ts; B8380) > 1. from a seated arm's reach, aimed at each man: he is in it and no other; the same nozzle aimed away, beside him, or turned a quarter round names nobody; the old rule named nobody at that place (the miss before)
+MEASURED, night.later seed 1987, tick 30, every man at rest:
+  hairspray at Sal: nozzle -0.140 1.095 0.407, 1129 mm from the middle of his head (range 1.6 m); the thing's middle 1153 mm from it: the old rule (0.4 m) named nobody, the stream names Sal; turned beside him it leaves his head at 14.42 degrees (the cone's half 6, his head 12.14 at the widest)
+  hairspray at Vince: nozzle -0.479 1.170 0.506, 608 mm from the middle of his head (range 1.6 m); the thing's middle 634 mm from it: the old rule (0.4 m) named nobody, the stream names Vince; turned beside him it leaves his head at 19.64 degrees (the cone's half 6, his head 17.39 at the widest)
+  hairspray at Donnie: nozzle 0.491 1.139 0.506, 646 mm from the middle of his head (range 1.6 m); the thing's middle 672 mm from it: the old rule (0.4 m) named nobody, the stream names Donnie; turned beside him it leaves his head at 18.10 degrees (the cone's half 6, his head 17.06 at the widest)
+  extinguisher at Sal: nozzle -0.140 1.095 0.407, 1129 mm from the middle of his head (range 2 m); the thing's middle 1155 mm from it: the old rule (0.4 m) named nobody, the stream names Sal; turned beside him it leaves his head at 16.41 degrees (the cone's half 8, his head 12.14 at the widest)
+  extinguisher at Vince: nozzle -0.479 1.170 0.506, 608 mm from the middle of his head (range 2 m); the thing's middle 634 mm from it: the old rule (0.4 m) named nobody, the stream names Vince; turned beside him it leaves his head at 21.67 degrees (the cone's half 8, his head 17.39 at the widest)
+  extinguisher at Donnie: nozzle 0.491 1.139 0.506, 646 mm from the middle of his head (range 2 m); the thing's middle 673 mm from it: the old rule (0.4 m) named nobody, the stream names Donnie; turned beside him it leaves his head at 20.14 degrees (the cone's half 8, his head 17.06 at the widest)
+
+ ✓ |unit| tests/shop.stream.test.ts > the stream's rule alone, against the heads as a real night draws them (src/shop/stream.ts; B8380) > 1. from a seated arm's reach, aimed at each man: he is in it and no other; the same nozzle aimed away, beside him, or turned a quarter round names nobody; the old rule named nobody at that place (the miss before) 552ms
+stdout | tests/shop.stream.test.ts > the stream's rule alone, against the heads as a real night draws them (src/shop/stream.ts; B8380) > 2. out of range, the wrong side, and the first of two: past the range nobody, just inside it he; a nozzle beside his head and turned from it names nobody though the old rule named him; of two men on one line the nearer alone
+MEASURED, night.later seed 1987:
+  hairspray at Sal: past the range at 2.031 m nobody, at 1.744 m he; the nozzle 250 mm before his head and turned away: the old rule named Sal, the stream nobody
+  hairspray at Vince: past the range at 1.978 m nobody, at 1.717 m he; the nozzle 250 mm before his head and turned away: the old rule named Vince, the stream nobody
+  hairspray at Donnie: past the range at 1.987 m nobody, at 1.708 m he; the nozzle 250 mm before his head and turned away: the old rule named Donnie, the stream nobody
+  hairspray, Vince's and Donnie's heads 1688 mm apart: from beyond Vince in it Vince, named Vince; from beyond Donnie in it Donnie, named Donnie
+  extinguisher at Sal: past the range at 2.544 m nobody, at 2.144 m he; the nozzle 250 mm before his head and turned away: the old rule named Sal, the stream nobody
+  extinguisher at Vince: past the range at 2.491 m nobody, at 2.117 m he; the nozzle 250 mm before his head and turned away: the old rule named Vince, the stream nobody
+  extinguisher at Donnie: past the range at 2.499 m nobody, at 2.108 m he; the nozzle 250 mm before his head and turned away: the old rule named Donnie, the stream nobody
+  extinguisher, Vince's and Donnie's heads 1688 mm apart: from beyond Vince in it Vince and Donnie, named Vince; from beyond Donnie in it Vince and Donnie, named Donnie
+
+ ✓ |unit| tests/shop.stream.test.ts > the stream's rule alone, against the heads as a real night draws them (src/shop/stream.ts; B8380) > 2. out of range, the wrong side, and the first of two: past the range nobody, just inside it he; a nozzle beside his head and turned from it names nobody though the old rule named him; of two men on one line the nearer alone 51ms
+ ✓ |unit| tests/shop.stream.test.ts > the stream's rule alone, against the heads as a real night draws them (src/shop/stream.ts; B8380) > 3. no other kind has a stream; a second night stepped to the same tick answers the same to the last digit; a man who writes no head as drawn has a ball about his eyes of the layout 72ms
+stdout | tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 4. the hairspray aimed at Sal from the seat: use.hairspray.spray.<man> on the first closing, none on the re-press inside one act's time, one on the re-press after it and none between; he is wet; spray.burst once for each closing; the old rule named nobody there
+MEASURED the hairspray at Sal, the nozzle's axis in the wrist's own axes -0.000 -0.149 -0.989: closings: tick 1148: stream Sal (Sal in 1026 mm 0.4 deg, Vince out 790 mm 71.9 deg, Donnie out 1060 mm 65.1 deg), old rule nobody, wrist 500 mm from its shoulder, turned 23 deg from the take's; tick 1208: stream Sal (Sal in 1076 mm 1.9 deg, Vince out 779 mm 73.9 deg, Donnie out 1064 mm 65.4 deg), old rule nobody, wrist 500 mm from its shoulder, turned 23 deg from the take's; tick 1388: stream Sal (Sal in 1017 mm 0.4 deg, Vince out 783 mm 74.5 deg, Donnie out 1059 mm 65.1 deg), old rule nobody, wrist 500 mm from its shoulder, turned 23 deg from the take's; events: use.hairspray.spray.sal@1148, use.hairspray.spray.sal@1388, temper.sal.2@1388; sounds: spray.burst@1148, spray.stream@1160, spray.stream:stop@1178, spray.burst@1208, spray.stream@1220, spray.stream:stop@1238, spray.burst@1388, spray.stream@1400, spray.stream:stop@1418; marks {"frostUntil":null,"sootUntil":null,"wetUntil":1868}
+
+ ✓ |unit| tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 4. the hairspray aimed at Sal from the seat: use.hairspray.spray.<man> on the first closing, none on the re-press inside one act's time, one on the re-press after it and none between; he is wet; spray.burst once for each closing; the old rule named nobody there 2860ms
+stdout | tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 4. the hairspray aimed at Vince from the seat: use.hairspray.spray.<man> on the first closing, none on the re-press inside one act's time, one on the re-press after it and none between; he is wet; spray.burst once for each closing; the old rule named nobody there
+MEASURED the hairspray at Vince, the nozzle's axis in the wrist's own axes -0.000 -0.149 -0.989: closings: tick 1148: stream Vince (Sal out 1239 mm 60.2 deg, Vince in 527 mm 0.2 deg, Donnie out 1463 mm 105.8 deg), old rule nobody, wrist 500 mm from its shoulder, turned 64 deg from the take's; tick 1208: stream Vince (Sal out 1177 mm 62.2 deg, Vince in 558 mm 4.7 deg, Donnie out 1468 mm 106.0 deg), old rule nobody, wrist 500 mm from its shoulder, turned 64 deg from the take's; tick 1388: stream Vince (Sal out 1239 mm 60.2 deg, Vince in 503 mm 3.2 deg, Donnie out 1463 mm 105.7 deg), old rule nobody, wrist 500 mm from its shoulder, turned 64 deg from the take's; events: use.hairspray.spray.vince@1148, use.hairspray.spray.vince@1388, temper.vince.2@1388; sounds: spray.burst@1148, spray.stream@1160, spray.stream:stop@1178, spray.burst@1208, spray.stream@1220, spray.stream:stop@1238, spray.burst@1388, spray.stream@1400, spray.stream:stop@1418; marks {"frostUntil":null,"sootUntil":null,"wetUntil":1868}
+
+ ✓ |unit| tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 4. the hairspray aimed at Vince from the seat: use.hairspray.spray.<man> on the first closing, none on the re-press inside one act's time, one on the re-press after it and none between; he is wet; spray.burst once for each closing; the old rule named nobody there 2430ms
+stdout | tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 4. the hairspray aimed at Donnie from the seat: use.hairspray.spray.<man> on the first closing, none on the re-press inside one act's time, one on the re-press after it and none between; he is wet; spray.burst once for each closing; the old rule named nobody there
+MEASURED the hairspray at Donnie, the nozzle's axis in the wrist's own axes -0.000 -0.149 -0.989: closings: tick 1148: stream Donnie (Sal out 1249 mm 61.6 deg, Vince out 1205 mm 111.5 deg, Donnie in 814 mm 0.4 deg), old rule nobody, wrist 500 mm from its shoulder, turned 24 deg from the take's; tick 1208: stream Donnie (Sal out 1179 mm 62.6 deg, Vince out 1194 mm 112.8 deg, Donnie in 822 mm 1.1 deg), old rule nobody, wrist 500 mm from its shoulder, turned 24 deg from the take's; tick 1388: stream Donnie (Sal out 1250 mm 59.4 deg, Vince out 1197 mm 113.1 deg, Donnie in 815 mm 0.4 deg), old rule nobody, wrist 500 mm from its shoulder, turned 24 deg from the take's; events: use.hairspray.spray.donnie@1148, use.hairspray.spray.donnie@1388; sounds: spray.burst@1148, spray.stream@1160, spray.stream:stop@1178, spray.burst@1208, spray.stream@1220, spray.stream:stop@1238, spray.burst@1388, spray.stream@1400, spray.stream:stop@1418; marks {"frostUntil":null,"sootUntil":null,"wetUntil":1868}
+
+ ✓ |unit| tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 4. the hairspray aimed at Donnie from the seat: use.hairspray.spray.<man> on the first closing, none on the re-press inside one act's time, one on the re-press after it and none between; he is wet; spray.burst once for each closing; the old rule named nobody there 1963ms
+stdout | tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 5. the extinguisher aimed at Sal from the seat: the pin, then use.extinguisher.blast.<man> on the squeeze, none while it is held, none on the re-press inside one act's time, one on the re-press after it; he is frosted; the loop starts and stops with the finger each time
+MEASURED the extinguisher at Sal, the nozzle's axis in the wrist's own axes 0.414 -0.069 -0.907: closings: tick 1148: stream Sal (Sal in 1001 mm 0.4 deg, Vince out 911 mm 68.8 deg, Donnie out 1002 mm 68.5 deg), old rule nobody, wrist 500 mm from its shoulder, turned 53 deg from the take's; tick 1188: stream Sal (Sal in 1003 mm 0.7 deg, Vince out 905 mm 68.8 deg, Donnie out 1000 mm 68.2 deg), old rule nobody, wrist 500 mm from its shoulder, turned 53 deg from the take's; tick 1258: stream Sal (Sal in 1081 mm 1.2 deg, Vince out 904 mm 71.2 deg, Donnie out 994 mm 68.5 deg), old rule nobody, wrist 500 mm from its shoulder, turned 53 deg from the take's; tick 1438: stream Sal (Sal in 1073 mm 0.5 deg, Vince out 907 mm 71.1 deg, Donnie out 1000 mm 68.2 deg), old rule nobody, wrist 500 mm from its shoulder, turned 53 deg from the take's; events: use.extinguisher.blast.sal@1188, use.extinguisher.blast.sal@1438, temper.sal.2@1438; sounds: ext.pin@1148, ext.start@1188, ext.blast@1188, ext.blast:stop@1228, ext.end@1228, ext.start@1258, ext.blast@1258, ext.blast:stop@1288, ext.end@1288, ext.start@1438, ext.blast@1438, ext.blast:stop@1468, ext.end@1468; marks {"frostUntil":1738,"sootUntil":null,"wetUntil":null}
+
+ ✓ |unit| tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 5. the extinguisher aimed at Sal from the seat: the pin, then use.extinguisher.blast.<man> on the squeeze, none while it is held, none on the re-press inside one act's time, one on the re-press after it; he is frosted; the loop starts and stops with the finger each time 2120ms
+stdout | tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 5. the extinguisher aimed at Vince from the seat: the pin, then use.extinguisher.blast.<man> on the squeeze, none while it is held, none on the re-press inside one act's time, one on the re-press after it; he is frosted; the loop starts and stops with the finger each time
+MEASURED the extinguisher at Vince, the nozzle's axis in the wrist's own axes 0.414 -0.069 -0.907: closings: tick 1148: stream Vince (Sal out 1063 mm 79.2 deg, Vince in 474 mm 0.2 deg, Donnie out 1385 mm 122.4 deg), old rule nobody, wrist 500 mm from its shoulder, turned 105 deg from the take's; tick 1188: stream Vince (Sal out 1064 mm 79.0 deg, Vince in 468 mm 0.4 deg, Donnie out 1383 mm 122.4 deg), old rule nobody, wrist 500 mm from its shoulder, turned 105 deg from the take's; tick 1258: stream Vince (Sal out 998 mm 81.9 deg, Vince in 458 mm 4.3 deg, Donnie out 1376 mm 122.4 deg), old rule nobody, wrist 500 mm from its shoulder, turned 105 deg from the take's; tick 1438: stream Vince (Sal out 1059 mm 76.9 deg, Vince in 461 mm 4.3 deg, Donnie out 1383 mm 122.4 deg), old rule nobody, wrist 500 mm from its shoulder, turned 105 deg from the take's; events: use.extinguisher.blast.vince@1188, use.extinguisher.blast.vince@1438, temper.vince.2@1438; sounds: ext.pin@1148, ext.start@1188, ext.blast@1188, ext.blast:stop@1228, ext.end@1228, ext.start@1258, ext.blast@1258, ext.blast:stop@1288, ext.end@1288, ext.start@1438, ext.blast@1438, ext.blast:stop@1468, ext.end@1468; marks {"frostUntil":1738,"sootUntil":null,"wetUntil":null}
+
+ ✓ |unit| tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 5. the extinguisher aimed at Vince from the seat: the pin, then use.extinguisher.blast.<man> on the squeeze, none while it is held, none on the re-press inside one act's time, one on the re-press after it; he is frosted; the loop starts and stops with the finger each time 2042ms
+stdout | tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 5. the extinguisher aimed at Donnie from the seat: the pin, then use.extinguisher.blast.<man> on the squeeze, none while it is held, none on the re-press inside one act's time, one on the re-press after it; he is frosted; the loop starts and stops with the finger each time
+MEASURED the extinguisher at Donnie, the nozzle's axis in the wrist's own axes 0.414 -0.069 -0.907: closings: tick 1148: stream Donnie (Sal out 1289 mm 60.3 deg, Vince out 1343 mm 102.3 deg, Donnie in 778 mm 0.4 deg), old rule nobody, wrist 500 mm from its shoulder, turned 26 deg from the take's; tick 1188: stream Donnie (Sal out 1290 mm 60.2 deg, Vince out 1338 mm 102.3 deg, Donnie in 778 mm 0.9 deg), old rule nobody, wrist 500 mm from its shoulder, turned 26 deg from the take's; tick 1258: stream Donnie (Sal out 1215 mm 61.8 deg, Vince out 1335 mm 103.7 deg, Donnie in 810 mm 1.3 deg), old rule nobody, wrist 500 mm from its shoulder, turned 26 deg from the take's; tick 1438: stream Donnie (Sal out 1316 mm 61.7 deg, Vince out 1336 mm 103.6 deg, Donnie in 778 mm 0.9 deg), old rule nobody, wrist 500 mm from its shoulder, turned 26 deg from the take's; events: use.extinguisher.blast.donnie@1188, use.extinguisher.blast.donnie@1438, temper.donnie.2@1438; sounds: ext.pin@1148, ext.start@1188, ext.blast@1188, ext.blast:stop@1228, ext.end@1228, ext.start@1258, ext.blast@1258, ext.blast:stop@1288, ext.end@1288, ext.start@1438, ext.blast@1438, ext.blast:stop@1468, ext.end@1468; marks {"frostUntil":1738,"sootUntil":null,"wetUntil":null}
+
+ ✓ |unit| tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 5. the extinguisher aimed at Donnie from the seat: the pin, then use.extinguisher.blast.<man> on the squeeze, none while it is held, none on the re-press inside one act's time, one on the re-press after it; he is frosted; the loop starts and stops with the finger each time 2178ms
+stdout | tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 6. the hairspray by real hands at Sal, not on him: aimed straight away, and beside him past the cone, the trigger works (its sound) and names nobody, nobody is marked; aimed at him with the finger never closed, nothing at all
+MEASURED the hairspray at Sal, not on him:
+  straight away, the nozzle's axis in the wrist's own axes -0.000 -0.149 -0.989: closings: tick 1148: stream nobody (Sal out 1234 mm 179.7 deg, Vince out 872 mm 121.1 deg, Donnie out 1168 mm 124.3 deg), old rule nobody, wrist 500 mm from its shoulder, turned 158 deg from the take's; tick 1208: stream nobody (Sal out 1161 mm 178.6 deg, Vince out 855 mm 119.5 deg, Donnie out 1171 mm 124.0 deg), old rule nobody, wrist 500 mm from its shoulder, turned 158 deg from the take's; tick 1388: stream nobody (Sal out 1234 mm 179.5 deg, Vince out 857 mm 118.9 deg, Donnie out 1168 mm 124.4 deg), old rule nobody, wrist 500 mm from its shoulder, turned 158 deg from the take's; events: none; sounds: spray.burst@1148, spray.stream@1160, spray.stream:stop@1178, spray.burst@1208, spray.stream@1220, spray.stream:stop@1238, spray.burst@1388, spray.stream@1400, spray.stream:stop@1418
+  25 degrees beside him, the nozzle's axis in the wrist's own axes -0.000 -0.149 -0.989: closings: tick 1148: stream nobody (Sal out 1035 mm 24.8 deg, Vince out 756 mm 48.8 deg, Donnie out 1099 mm 87.9 deg), old rule nobody, wrist 500 mm from its shoulder, turned 45 deg from the take's; tick 1208: stream nobody (Sal out 963 mm 25.6 deg, Vince out 744 mm 50.9 deg, Donnie out 1104 mm 88.3 deg), old rule nobody, wrist 500 mm from its shoulder, turned 45 deg from the take's; tick 1388: stream nobody (Sal out 1036 mm 24.8 deg, Vince out 748 mm 51.5 deg, Donnie out 1099 mm 87.8 deg), old rule nobody, wrist 500 mm from its shoulder, turned 45 deg from the take's; events: none; sounds: spray.burst@1148, spray.stream@1160, spray.stream:stop@1178, spray.burst@1208, spray.stream@1220, spray.stream:stop@1238, spray.burst@1388, spray.stream@1400, spray.stream:stop@1418
+  -25 degrees beside him, the nozzle's axis in the wrist's own axes -0.000 -0.149 -0.989: closings: tick 1148: stream nobody (Sal out 1033 mm 24.8 deg, Vince out 829 mm 93.9 deg, Donnie out 1026 mm 41.5 deg), old rule nobody, wrist 500 mm from its shoulder, turned 7 deg from the take's; tick 1208: stream nobody (Sal out 960 mm 24.5 deg, Vince out 818 mm 95.9 deg, Donnie out 1030 mm 41.8 deg), old rule nobody, wrist 500 mm from its shoulder, turned 7 deg from the take's; tick 1388: stream nobody (Sal out 1034 mm 24.8 deg, Vince out 822 mm 96.3 deg, Donnie out 1026 mm 41.3 deg), old rule nobody, wrist 500 mm from its shoulder, turned 7 deg from the take's; events: none; sounds: spray.burst@1148, spray.stream@1160, spray.stream:stop@1178, spray.burst@1208, spray.stream@1220, spray.stream:stop@1238, spray.burst@1388, spray.stream@1400, spray.stream:stop@1418
+  aimed at him, the finger open: closings: none; events: none; sounds: none
+
+ ✓ |unit| tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 6. the hairspray by real hands at Sal, not on him: aimed straight away, and beside him past the cone, the trigger works (its sound) and names nobody, nobody is marked; aimed at him with the finger never closed, nothing at all 6724ms
+stdout | tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 6. the extinguisher by real hands at Sal, not on him: aimed straight away, and beside him past the cone, the trigger works (its sound) and names nobody, nobody is marked; aimed at him with the finger never closed, nothing at all
+MEASURED the extinguisher at Sal, not on him:
+  straight away, the nozzle's axis in the wrist's own axes 0.414 -0.069 -0.907: closings: tick 1148: stream nobody (Sal out 1205 mm 179.7 deg, Vince out 729 mm 117.5 deg, Donnie out 1331 mm 127.6 deg), old rule nobody, wrist 500 mm from its shoulder, turned 143 deg from the take's; tick 1188: stream nobody (Sal out 1207 mm 179.4 deg, Vince out 724 mm 117.8 deg, Donnie out 1329 mm 127.8 deg), old rule nobody, wrist 500 mm from its shoulder, turned 143 deg from the take's; tick 1258: stream nobody (Sal out 1131 mm 178.3 deg, Vince out 710 mm 115.0 deg, Donnie out 1323 mm 127.5 deg), old rule nobody, wrist 500 mm from its shoulder, turned 143 deg from the take's; tick 1438: stream nobody (Sal out 1209 mm 177.8 deg, Vince out 713 mm 115.0 deg, Donnie out 1329 mm 127.8 deg), old rule nobody, wrist 500 mm from its shoulder, turned 143 deg from the take's; events: none; sounds: ext.pin@1148, ext.start@1188, ext.blast@1188, ext.blast:stop@1228, ext.end@1228, ext.start@1258, ext.blast@1258, ext.blast:stop@1288, ext.end@1288, ext.start@1438, ext.blast@1438, ext.blast:stop@1468, ext.end@1468
+  25 degrees beside him, the nozzle's axis in the wrist's own axes 0.414 -0.069 -0.907: closings: tick 1148: stream nobody (Sal out 973 mm 23.9 deg, Vince out 856 mm 50.2 deg, Donnie out 1039 mm 91.0 deg), old rule nobody, wrist 500 mm from its shoulder, turned 73 deg from the take's; tick 1188: stream nobody (Sal out 975 mm 23.9 deg, Vince out 850 mm 50.1 deg, Donnie out 1036 mm 90.8 deg), old rule nobody, wrist 500 mm from its shoulder, turned 73 deg from the take's; tick 1258: stream nobody (Sal out 894 mm 24.5 deg, Vince out 850 mm 52.6 deg, Donnie out 1031 mm 91.0 deg), old rule nobody, wrist 500 mm from its shoulder, turned 73 deg from the take's; tick 1438: stream nobody (Sal out 986 mm 21.5 deg, Vince out 852 mm 52.6 deg, Donnie out 1036 mm 90.8 deg), old rule nobody, wrist 500 mm from its shoulder, turned 73 deg from the take's; events: none; sounds: ext.pin@1148, ext.start@1188, ext.blast@1188, ext.blast:stop@1228, ext.end@1228, ext.start@1258, ext.blast@1258, ext.blast:stop@1288, ext.end@1288, ext.start@1438, ext.blast@1438, ext.blast:stop@1468, ext.end@1468
+  -25 degrees beside him, the nozzle's axis in the wrist's own axes 0.414 -0.069 -0.907: closings: tick 1148: stream nobody (Sal out 1045 mm 24.0 deg, Vince out 962 mm 87.3 deg, Donnie out 980 mm 44.3 deg), old rule nobody, wrist 500 mm from its shoulder, turned 32 deg from the take's; tick 1188: stream nobody (Sal out 1047 mm 24.0 deg, Vince out 956 mm 87.2 deg, Donnie out 978 mm 43.9 deg), old rule nobody, wrist 500 mm from its shoulder, turned 32 deg from the take's; tick 1258: stream nobody (Sal out 966 mm 24.1 deg, Vince out 954 mm 89.5 deg, Donnie out 972 mm 44.3 deg), old rule nobody, wrist 500 mm from its shoulder, turned 32 deg from the take's; tick 1438: stream nobody (Sal out 1062 mm 26.2 deg, Vince out 957 mm 89.4 deg, Donnie out 978 mm 43.9 deg), old rule nobody, wrist 500 mm from its shoulder, turned 32 deg from the take's; events: none; sounds: ext.pin@1148, ext.start@1188, ext.blast@1188, ext.blast:stop@1228, ext.end@1228, ext.start@1258, ext.blast@1258, ext.blast:stop@1288, ext.end@1288, ext.start@1438, ext.blast@1438, ext.blast:stop@1468, ext.end@1468
+  aimed at him, the finger open: closings: none; events: none; sounds: none
+
+ ✓ |unit| tests/shop.stream.test.ts > the stream by real hands, every system (B8380, B8388): bought, served, taken with closed fingers, aimed from a seated arm's reach > 6. the extinguisher by real hands at Sal, not on him: aimed straight away, and beside him past the cone, the trigger works (its sound) and names nobody, nobody is marked; aimed at him with the finger never closed, nothing at all 7047ms
+stdout | tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"startTick":2280,"costs":[20,20],"taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:hairspray","shop.buy","shop.back","shop.tile:hairspray","shop.buy","shop.back"],"handoff":2346,"loss":2413,"stop":2456,"sound":[{"tick":2292,"action":"play","id":"spray.stream","kind":"sound","at":[-0.2526642,1.0227546,0.465286],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":2346,"action":"stop","id":"spray.stream","kind":"sound","at":[0.1273358,1.0127546,0.345286],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":2346,"action":"play","id":"spray.stream","kind":"sound","at":[0.28987,1.1027545,0.4864768],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":2413,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.10013,1.0807107500000002,0.3764768],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":2446,"action":"play","id":"spray.stream","kind":"sound","at":[-0.2726642,1.0027546,0.465286],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":2456,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.2726642,1.0027546,0.465286],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3}]}
+
+stdout | tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze
+{"id":"bought.1","play":12,"end":66,"at":[-0.2526642,1.0227546,0.465286],"last":[0.1273358,1.0127546,0.345286],"travel":0.398622628559895,"error":0}
+{"id":"bought.2","play":66,"end":133,"at":[0.28987,1.1027545,0.4864768],"last":[-0.10013,1.0827545,0.3764768],"travel":0.40570925550201586,"error":0}
+{"id":"bought.1","play":166,"end":176,"at":[-0.2726642,1.0027546,0.465286],"last":[-0.2726642,1.0027546,0.465286],"travel":0,"error":0}
+{"pcm":"0d3af79ee130ce040cb325a7daad31f514d312b592f8d054ec929724d429798f","fixed":"cf7784725f042d0c1836452a5939bd73f144e3acaed7d171ef71ad569c45105a","stationary":"cf7784725f042d0c1836452a5939bd73f144e3acaed7d171ef71ad569c45105a","voices":3,"moving":[-0.7098855892735422,0.3442493648465592,0.7843423351430527,-0.2908207748930063,-0.7410615602852323],"still":[-0.709885588090955,-0.7098855870687664,0.7843423364784412,0.7843423368191155,-0.7410615596809371]}
+
+ ✓ |unit| tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze 6121ms
+stdout | tests/B16690/deck.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16690/deck.test.ts > paid deck / script
+DECK {"route":"script","phase":"observed","cost":[50,50,20,20,20],"inputs":[[30,"shop.buy:boombox"],[40,"shop.buy:boombox"],[2816,"shop.buy:darts"],[2826,"shop.buy:darts"],[2836,"shop.buy:darts"],[4712,"shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}"],[4772,"shop.use:{\"item\":\"boombox\",\"kind\":\"stop\"}"],[4832,"shop.use:{\"item\":\"boombox\",\"kind\":\"eject\"}"]],"gone":4591,"caps":[[4591,["bought.1","bought.3"],[{"uid":"bought.1","n":1,"things":1,"byFloor":true,"mayGo":true},{"uid":"bought.2","n":2,"things":1,"byFloor":false,"mayGo":false},{"uid":"bought.3","n":3,"things":3,"byFloor":false,"mayGo":true},{"uid":"bought.4","n":4,"things":3,"byFloor":false,"mayGo":true}]]],"states":[{"label":"served","t":2113,"held":null,"a":"floor","b":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.in_your_arms"},{"label":"took B","t":2533,"held":"bought.2","a":"floor","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.in_your_arms"},{"label":"finger A","t":2745,"focus":"bought.1","held":"bought.2","a":"floor","b":"hand","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"eviction","t":4591,"focus":"bought.1","held":"bought.2","a":"floor","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":null},{"label":"before replay","t":4711,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"play","t":4712,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":true,"A":false,"B":true,"openA":false,"openB":false,"duck":true,"radio":"radio.last_kiss_goodnight"},{"label":"play +1","t":4713,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":true,"A":false,"B":true,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"play +59","t":4771,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":true,"A":false,"B":true,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"stop","t":4772,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":null},{"label":"stop +1","t":4773,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"},{"label":"stop +59","t":4831,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"},{"label":"eject","t":4832,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":true,"duck":false,"radio":"radio.niles_blues"},{"label":"eject +1","t":4833,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":true,"duck":false,"radio":"radio.niles_blues"},{"label":"eject +59","t":4891,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":true,"duck":false,"radio":"radio.niles_blues"}],"history":[["bought.1","boombox",1125],["bought.2","boombox",2053],["bought.3","darts",3348],["bought.4","darts",4128]],"refused":[],"heard":[[2666,"boombox.play"]],"dispatch":[["use.boombox.play",2666],["use.boombox.play",4712],["use.boombox.stop",4772]],"audio":[[0,"radio.in_your_arms","play","radio","radio"],[2666,"tape.buttons","play",null,"thing:bought.1"],[2666,"tape.hiss","play","boombox.hiss","thing:bought.1"],[2666,"tape.donnie","play","boombox.tape","thing:bought.1"],[2666,"radio.in_your_arms","stop","radio",null],[4591,"tape.donnie","stop","boombox.tape","thing:bought.1"],[4591,"tape.hiss","stop","boombox.hiss","thing:bought.1"],[4592,"radio.last_kiss_goodnight","play","radio","radio"],[4712,"tape.buttons","play",null,"thing:bought.2"],[4712,"tape.hiss","play","boombox.hiss","thing:bought.2"],[4712,"tape.donnie","play","boombox.tape","thing:bought.2"],[4712,"radio.last_kiss_goodnight","stop","radio",null],[4772,"tape.buttons","play",null,"thing:bought.2"],[4772,"tape.donnie","stop","boombox.tape","thing:bought.2"],[4772,"tape.hiss","stop","boombox.hiss","thing:bought.2"],[4773,"radio.niles_blues","play","radio","radio"],[4832,"tape.buttons","play",null,"thing:bought.2"]],"tick":4892,"stage":"ante","cash":40}
+
+ ✓ |unit| tests/B16690/deck.test.ts > paid deck / script 27165ms
+stdout | tests/B16690/deck.test.ts > paid deck / physical
+DECK {"route":"physical","phase":"observed","cost":[50,50,20,20,20],"inputs":[[30,"shop.buy:boombox"],[40,"shop.buy:boombox"],[2816,"shop.buy:darts"],[2826,"shop.buy:darts"],[2836,"shop.buy:darts"]],"gone":4591,"caps":[[4591,["bought.1","bought.3"],[{"uid":"bought.1","n":1,"things":1,"byFloor":true,"mayGo":true},{"uid":"bought.2","n":2,"things":1,"byFloor":false,"mayGo":false},{"uid":"bought.3","n":3,"things":3,"byFloor":false,"mayGo":true},{"uid":"bought.4","n":4,"things":3,"byFloor":false,"mayGo":true}]]],"states":[{"label":"served","t":2113,"held":null,"a":"floor","b":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.in_your_arms"},{"label":"took B","t":2533,"held":"bought.2","a":"floor","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.in_your_arms"},{"label":"finger A","t":2745,"focus":"bought.1","held":"bought.2","a":"floor","b":"hand","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"eviction","t":4591,"focus":"bought.1","held":"bought.2","a":"floor","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":null},{"label":"before replay","t":4711,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"held T play","t":4791,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":true,"A":false,"B":true,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"held T stop","t":4871,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"}],"history":[["bought.1","boombox",1125],["bought.2","boombox",2053],["bought.3","darts",3348],["bought.4","darts",4128]],"refused":[],"heard":[[2666,"boombox.play"],[4712,"boombox.play"],[4792,"boombox.stop"]],"dispatch":[["use.boombox.play",2666],["use.boombox.play",4712],["use.boombox.stop",4792]],"audio":[[0,"radio.in_your_arms","play","radio","radio"],[2666,"tape.buttons","play",null,"thing:bought.1"],[2666,"tape.hiss","play","boombox.hiss","thing:bought.1"],[2666,"tape.donnie","play","boombox.tape","thing:bought.1"],[2666,"radio.in_your_arms","stop","radio",null],[4591,"tape.donnie","stop","boombox.tape","thing:bought.1"],[4591,"tape.hiss","stop","boombox.hiss","thing:bought.1"],[4592,"radio.last_kiss_goodnight","play","radio","radio"],[4712,"tape.buttons","play",null,"thing:bought.2"],[4712,"tape.hiss","play","boombox.hiss","thing:bought.2"],[4712,"tape.donnie","play","boombox.tape","thing:bought.2"],[4712,"radio.last_kiss_goodnight","stop","radio",null],[4792,"tape.buttons","play",null,"thing:bought.2"],[4792,"tape.donnie","stop","boombox.tape","thing:bought.2"],[4792,"tape.hiss","stop","boombox.hiss","thing:bought.2"],[4793,"radio.niles_blues","play","radio","radio"]],"tick":4872,"stage":"ante","cash":40}
+
+ ✓ |unit| tests/B16690/deck.test.ts > paid deck / physical 24565ms
+stdout | tests/B16690/deck.test.ts > paid deck / single
+DECK {"route":"single","phase":"observed","cost":[50,20,20,20],"inputs":[[30,"shop.buy:boombox"],[1186,"shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}"],[1246,"shop.use:{\"item\":\"boombox\",\"kind\":\"stop\"}"],[1306,"shop.use:{\"item\":\"boombox\",\"kind\":\"eject\"}"],[1366,"shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}"],[1496,"shop.buy:darts"],[1506,"shop.buy:darts"],[1516,"shop.buy:darts"],[3220,"shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}"]],"gone":3099,"caps":[[3099,["bought.1","bought.2"],[{"uid":"bought.1","n":1,"things":1,"byFloor":true,"mayGo":true},{"uid":"bought.2","n":2,"things":3,"byFloor":false,"mayGo":true},{"uid":"bought.3","n":3,"things":3,"byFloor":false,"mayGo":true}]]],"states":[{"label":"served","t":1185,"held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.in_your_arms"},{"label":"play","t":1186,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":"radio.in_your_arms"},{"label":"play +1","t":1187,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"play +59","t":1245,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"stop","t":1246,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":null},{"label":"stop +1","t":1247,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"stop +59","t":1305,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"eject","t":1306,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":true,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"eject +1","t":1307,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":true,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"eject +59","t":1365,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":true,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"play","t":1366,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":"radio.last_kiss_goodnight"},{"label":"play +1","t":1367,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"play +59","t":1425,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"eviction","t":3099,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":null},{"label":"before replay","t":3219,"focus":"bought.1","held":null,"a":"away","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"},{"label":"play","t":3220,"focus":"bought.1","held":null,"a":"away","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"},{"label":"play +1","t":3221,"focus":"bought.1","held":null,"a":"away","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"},{"label":"play +59","t":3279,"focus":"bought.1","held":null,"a":"away","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"}],"history":[["bought.1","boombox",1125],["bought.2","darts",2069],["bought.3","darts",3024]],"refused":[{"press":"shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}","tick":3220,"why":"not served tonight"}],"heard":[],"dispatch":[["use.boombox.play",1186],["use.boombox.stop",1246],["use.boombox.play",1366]],"audio":[[0,"radio.in_your_arms","play","radio","radio"],[1186,"tape.buttons","play",null,"thing:bought.1"],[1186,"tape.hiss","play","boombox.hiss","thing:bought.1"],[1186,"tape.donnie","play","boombox.tape","thing:bought.1"],[1186,"radio.in_your_arms","stop","radio",null],[1246,"tape.buttons","play",null,"thing:bought.1"],[1246,"tape.donnie","stop","boombox.tape","thing:bought.1"],[1246,"tape.hiss","stop","boombox.hiss","thing:bought.1"],[1247,"radio.last_kiss_goodnight","play","radio","radio"],[1306,"tape.buttons","play",null,"thing:bought.1"],[1366,"tape.buttons","play",null,"thing:bought.1"],[1366,"tape.load","play",null,"thing:bought.1"],[1366,"tape.hiss","play","boombox.hiss","thing:bought.1"],[1366,"tape.donnie","play","boombox.tape","thing:bought.1"],[1366,"radio.last_kiss_goodnight","stop","radio",null],[3099,"tape.donnie","stop","boombox.tape","thing:bought.1"],[3099,"tape.hiss","stop","boombox.hiss","thing:bought.1"],[3100,"radio.niles_blues","play","radio","radio"]],"tick":3280,"stage":"ante","cash":90}
+
+ ✓ |unit| tests/B16690/deck.test.ts > paid deck / single 5784ms
+stdout | tests/deck-controls/pair.test.ts
+T2 [33m2245[39m {"playing":true,"controls":[[0,""],[0,"play"]],"tape":[["play","boombox.tape"]],"hiss":[["play","boombox.hiss"]],"clicks":1}
+stop1 [33m2487[39m {"playing":true,"controls":[[0,""],[0,"play"]],"down":[[0,"stop"],[0,"play"]],"tape":[],"hiss":[],"clicks":1}
+eject1 [33m2729[39m {"playing":true,"controls":[[1,""],[0,"play"]],"down":[[0.25925925925925924,"eject"],[0,"play"]],"tape":[],"hiss":[],"clicks":1}
+play1 [33m2971[39m {"playing":true,"controls":[[0,"play"],[0,""]],"down":[[0.6479999999999999,"play"],[0,""]],"tape":[["stop","boombox.tape"],["play","boombox.tape"]],"hiss":[["stop","boombox.hiss"],["play","boombox.hiss"]],"clicks":1}
+T2 takeover [33m3051[39m {"playing":true,"controls":[[0,""],[0,"play"]],"tape":[["stop","boombox.tape"],["play","boombox.tape"]],"hiss":[["stop","boombox.hiss"],["play","boombox.hiss"]],"clicks":1}
+T2 stop [33m3131[39m {"playing":false,"controls":[[0,""],[0,""]],"tape":[["stop","boombox.tape"]],"hiss":[["stop","boombox.hiss"]],"clicks":1}
+play1 again [33m3373[39m {"playing":true,"controls":[[0,"play"],[0,""]],"down":[[0,"play"],[0,""]],"tape":[["play","boombox.tape"]],"hiss":[["play","boombox.hiss"]],"clicks":1}
+after removal [33m5062[39m {"playing":false,"controls":[[null,null],[0,""]],"tape":[["stop","boombox.tape"]],"hiss":[["stop","boombox.hiss"]],"clicks":0}
+gone [33m5032[39m away hand bought.2
+
+ ✓ |unit| tests/deck-controls/pair.test.ts > T starts exactly one keyed tape on held bought.2 1ms
+ ✓ |unit| tests/deck-controls/pair.test.ts > inactive Stop and Eject click only their own keys without interrupting the sibling 1ms
+ ✓ |unit| tests/deck-controls/pair.test.ts > physical Play seats #1 and moves playback; T on #2 takes it back before stopping it 1ms
+ ✓ |unit| tests/deck-controls/pair.test.ts > control: a fresh physical Play starts one tape before the floor retires its exact order 0ms
+ ✓ |unit| tests/deck-controls/pair.test.ts > the floor retiring the playing unit leaves no ghost tape or latched sibling 0ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > 'Sal' at 48 rows, 44 singles: from hand to release without losing siblings 131ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > 'Vince' at 48 rows, 44 singles: from hand to release without losing siblings 67ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > 'Vince' at 47 rows, 42 singles: from hand to release without losing siblings 60ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > 'Sal' at 47 rows, 41 singles: from hand to release without losing siblings 83ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > 'Vince' at 9 rows, 4 singles: from hand to release without losing siblings 31ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > refuses missing or invalid sources, duplicates and a full list of equal or higher priorities 14ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > drawing does not extend the shop's independent nine-dart history 1ms
+ ✓ |unit| tests/shop.held-spray.test.ts > a physical hairspray squeeze > keeps a short tap a single burst and does not put it on the spare 23ms
+ ✓ |unit| tests/shop.held-spray.test.ts > a physical hairspray squeeze > has no hole between puff and hold, follows the moving can even after the lookback, then goes quiet 43ms
+ ✓ |unit| tests/shop.held-spray.test.ts > a physical hairspray squeeze > reaches each man once per squeeze, including while sweeping during the opening puff 19ms
+ ✓ |unit| tests/shop.held-spray.test.ts > a physical hairspray squeeze > stops on tracking loss and needs a fresh opening 7ms
+ ✓ |unit| tests/shop.held-spray.test.ts > a physical hairspray squeeze > stops on pinch loss and needs a fresh opening 7ms
+ ✓ |unit| tests/shop.held-spray.test.ts > a physical hairspray squeeze > stops on pose loss and needs a fresh opening 6ms
+ ✓ |unit| tests/shop.held-spray.test.ts > a physical hairspray squeeze > stops on settling loss and needs a fresh opening 6ms
+ ✓ |unit| tests/shop.held-spray.test.ts > a physical hairspray squeeze > stops on recovery loss and needs a fresh opening 6ms
+ ✓ |unit| tests/shop.held-spray.test.ts > a physical hairspray squeeze > does not steal a running voice and stops the old owner before changing hands 10ms
+ ✓ |unit| tests/shop.held-spray.test.ts > a physical hairspray squeeze > refuses a stale physical order even when another can is available, but allows a scripted gag 3ms
+ ✓ |unit| tests/shop.held-spray.test.ts > a physical hairspray squeeze > resumes only the held loop after a gag and clears its owner at night end 6ms
+ ✓ |unit| tests/B16518/settled.test.ts > keeps house and bought dice in aim order with exact fields and live pose references 87ms
+ ✓ |unit| tests/B16518/settled.test.ts > retains the original existential settlement check even for duplicate IDs 1ms
+ ✓ |unit| tests/B16518/settled.test.ts > matches hand state on each step; copied ports use their own reserved shapes and rest rules 97ms
+stdout | tests/B16518/settled.test.ts > avoids reading the pose of non-dice to construct discarded shapes
+{
+  things: [33m137[39m,
+  aimShapes: [33m137[39m,
+  settledShapes: [33m2[39m,
+  nonDiePositionReads: { before: [33m135[39m, after: [33m0[39m }
+}
+
+ ✓ |unit| tests/B16518/settled.test.ts > falls through on either replaced query and never asks for dice without settlement 31ms
+ ✓ |unit| tests/B16518/settled.test.ts > avoids reading the pose of non-dice to construct discarded shapes 7ms
+stdout | tests/deck-controls/third.test.ts
+bought.3 stage/finger arrivals/swing/open/share/playing [
+  [ [32m'eject'[39m, [33m1[39m, [33mtrue[39m, [33mtrue[39m, [33m1[39m, [33mfalse[39m ],
+  [ [32m'play'[39m, [33m0[39m, [33mtrue[39m, [33mfalse[39m, [33m0[39m, [33mtrue[39m ],
+  [ [32m'stop'[39m, [33m0[39m, [33mfalse[39m, [33mfalse[39m, [33m0[39m, [33mfalse[39m ],
+  [ [32m'again'[39m, [33m1[39m, [33mtrue[39m, [33mtrue[39m, [33m1[39m, [33mfalse[39m ]
+]
+
+ ✓ |unit| tests/deck-controls/third.test.ts > controls: two actual Eject contacts around T play and T stop on the third serve 1ms
+ ✓ |unit| tests/deck-controls/third.test.ts > draws every served unit once, including bought.3, with its own moving door and keys 0ms
+ ✓ |unit| tests/deck-controls/third.test.ts > never opens bought.1 or bought.2 or latches their Play keys 0ms
+ × |unit| tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade 287ms
+   → Cannot read properties of undefined (reading 'road')
+ ✓ |unit| tests/B16270/flow.test.ts > pour: exact identity, no future position, bad slices hold, no other loop follows 3ms
+ × |unit| tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade 182ms
+   → Cannot read properties of undefined (reading 'road')
+ ✓ |unit| tests/B16270/flow.test.ts > blast: exact identity, no future position, bad slices hold, no other loop follows 18ms
+stdout | tests/moving-loop/tanks.test.ts > keeps a single blast on the second tank across the handoff frame and later motion
+{
+  start: [ [33m-0.28[39m, [33m1.02[39m, [33m0.31[39m ],
+  set: [ [33m0.24[39m, [33m1.02[39m, [33m0.31[39m ],
+  here: [ [33m0.24[39m, [33m1.02[39m, [33m0.31[39m ],
+  moved: [ [33m0.33[39m, [33m1.25[39m, [33m0.15[39m ],
+  expected: [ [33m0.33[39m, [33m1.25[39m, [33m0.15[39m ],
+  offline: [
+    { tick: [33m0[39m, gain: [33m0.318954[39m, at: [36m[Array][39m },
+    { tick: [33m1[39m, gain: [33m0.318954[39m, at: [36m[Array][39m }
+  ],
+  starts: [33m1[39m
+}
+
+ ✓ |unit| tests/moving-loop/tanks.test.ts > keeps a single blast on the second tank across the handoff frame and later motion 134ms
+ ✓ |unit| tests/moving-loop/tanks.test.ts > keeps tracking on a level-only set, follows a hand, and lets an explicit fixed source end movement 4ms
+ ✓ |unit| tests/moving-loop/tanks.test.ts > a waiting blast takes its latest source without a second ask; stop before arrival: false 3ms
+ ✓ |unit| tests/moving-loop/tanks.test.ts > a waiting blast takes its latest source without a second ask; stop before arrival: true 2ms
+stdout | tests/B16145/guide-lift.test.ts > house_card goes around either side of Sal and leaves his hand once
+{
+  kind: [32m'house_card'[39m,
+  seat: [32m'Sal'[39m,
+  side: [33m-1[39m,
+  leave: [33m57[39m,
+  end: [33m98[39m,
+  gap: [33m0.006451126371609037[39m,
+  step: [33m0.05443072127522976[39m
+}
+{
+  kind: [32m'house_card'[39m,
+  seat: [32m'Sal'[39m,
+  side: [33m1[39m,
+  leave: [33m57[39m,
+  end: [33m98[39m,
+  gap: [33m0.006451126371609037[39m,
+  step: [33m0.05443072127522976[39m
+}
+
+stdout | tests/B16145/guide-lift.test.ts > house_card goes around either side of Vince and leaves his hand once
+{
+  kind: [32m'house_card'[39m,
+  seat: [32m'Vince'[39m,
+  side: [33m-1[39m,
+  leave: [33m57[39m,
+  end: [33m91[39m,
+  gap: [33m0.006451126371609092[39m,
+  step: [33m0.05443072127522992[39m
+}
+{
+  kind: [32m'house_card'[39m,
+  seat: [32m'Vince'[39m,
+  side: [33m1[39m,
+  leave: [33m57[39m,
+  end: [33m91[39m,
+  gap: [33m0.006451126371609092[39m,
+  step: [33m0.05443072127522992[39m
+}
+
+stdout | tests/B16145/guide-lift.test.ts > house_card goes around either side of Donnie and leaves his hand once
+{
+  kind: [32m'house_card'[39m,
+  seat: [32m'Donnie'[39m,
+  side: [33m-1[39m,
+  leave: [33m57[39m,
+  end: [33m90[39m,
+  gap: [33m0.006451126371608981[39m,
+  step: [33m0.054430721275229785[39m
+}
+{
+  kind: [32m'house_card'[39m,
+  seat: [32m'Donnie'[39m,
+  side: [33m1[39m,
+  leave: [33m57[39m,
+  end: [33m90[39m,
+  gap: [33m0.006451126371608981[39m,
+  step: [33m0.054430721275229785[39m
+}
+
+stdout | tests/B16145/guide-lift.test.ts > ranking_card goes around either side of Sal and leaves his hand once
+{
+  kind: [32m'ranking_card'[39m,
+  seat: [32m'Sal'[39m,
+  side: [33m-1[39m,
+  leave: [33m57[39m,
+  end: [33m93[39m,
+  gap: [33m0.006525326862360403[39m,
+  step: [33m0.05415455964631568[39m
+}
+{
+  kind: [32m'ranking_card'[39m,
+  seat: [32m'Sal'[39m,
+  side: [33m1[39m,
+  leave: [33m57[39m,
+  end: [33m93[39m,
+  gap: [33m0.006525326862360348[39m,
+  step: [33m0.05415455964631568[39m
+}
+
+stdout | tests/B16145/guide-lift.test.ts > ranking_card goes around either side of Vince and leaves his hand once
+{
+  kind: [32m'ranking_card'[39m,
+  seat: [32m'Vince'[39m,
+  side: [33m-1[39m,
+  leave: [33m57[39m,
+  end: [33m89[39m,
+  gap: [33m0.006525326862360348[39m,
+  step: [33m0.05415455964631568[39m
+}
+{
+  kind: [32m'ranking_card'[39m,
+  seat: [32m'Vince'[39m,
+  side: [33m1[39m,
+  leave: [33m57[39m,
+  end: [33m89[39m,
+  gap: [33m0.006525326862360348[39m,
+  step: [33m0.05415455964631568[39m
+}
+
+stdout | tests/B16145/guide-lift.test.ts > ranking_card goes around either side of Donnie and leaves his hand once
+{
+  kind: [32m'ranking_card'[39m,
+  seat: [32m'Donnie'[39m,
+  side: [33m-1[39m,
+  leave: [33m57[39m,
+  end: [33m89[39m,
+  gap: [33m0.006525326862360348[39m,
+  step: [33m0.05415455964631573[39m
+}
+{
+  kind: [32m'ranking_card'[39m,
+  seat: [32m'Donnie'[39m,
+  side: [33m1[39m,
+  leave: [33m57[39m,
+  end: [33m89[39m,
+  gap: [33m0.006525326862360348[39m,
+  step: [33m0.05415455964631573[39m
+}
+
+ ✓ |unit| tests/B16145/guide-lift.test.ts > house_card can start closer than its corner radius without jumping or cutting through the post 12ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > house_card goes around either side of Sal and leaves his hand once 22ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > house_card keeps the exact clear lift in front of Sal 1ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > house_card goes around either side of Vince and leaves his hand once 10ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > house_card keeps the exact clear lift in front of Vince 1ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > house_card goes around either side of Donnie and leaves his hand once 9ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > house_card keeps the exact clear lift in front of Donnie 1ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > ranking_card can start closer than its corner radius without jumping or cutting through the post 4ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > ranking_card goes around either side of Sal and leaves his hand once 10ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > ranking_card keeps the exact clear lift in front of Sal 1ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > ranking_card goes around either side of Vince and leaves his hand once 8ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > ranking_card keeps the exact clear lift in front of Vince 0ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > ranking_card goes around either side of Donnie and leaves his hand once 8ms
+ ✓ |unit| tests/B16145/guide-lift.test.ts > ranking_card keeps the exact clear lift in front of Donnie 0ms
+stdout | tests/B16691/contacts.test.ts > moves a resting wrist out of Sal's rising head even when a distant die offsets the old key
+{
+  skip: [33mfalse[39m,
+  skipped: [33mfalse[39m,
+  gap: [33m0.19030000000000014[39m,
+  oldKey: [33m246.29900555008888[39m,
+  dx: [33m-0.01774740434692189[39m
+}
+{
+  skip: [33mtrue[39m,
+  skipped: [33mfalse[39m,
+  gap: [33m0.19030000000000014[39m,
+  oldKey: [33m246.29900555008888[39m,
+  dx: [33m-0.01774740434692189[39m
+}
+
+ ✓ |unit| tests/B16691/contacts.test.ts > moves a resting wrist out of Sal's rising head even when a distant die offsets the old key 61ms
+ ✓ |unit| tests/B16691/contacts.test.ts > separates unchanged dice from moving solids and unchanged solids from moved, waking or settling dice 10ms
+ ✓ |unit| tests/B16691/contacts.test.ts > restores from JSON without a side cache; missing legacy die data costs one full step 6ms
+ ✓ |unit| tests/twin-spray/contact.test.ts > aiming the right can > hits Vince once at crossing, twin=true after 65 ticks 46ms
+ ✓ |unit| tests/twin-spray/contact.test.ts > aiming the right can > hits Vince once at crossing, twin=true after 2 ticks 20ms
+ ✓ |unit| tests/twin-spray/contact.test.ts > aiming the right can > hits Vince once at crossing, twin=false after 65 ticks 11ms
+ ✓ |unit| tests/twin-spray/contact.test.ts > aiming the right can > hits Vince once at crossing, twin=false after 2 ticks 6ms
+ ✓ |unit| tests/twin-spray/contact.test.ts > aiming the left can > hits Vince once at crossing, twin=true after 65 ticks 16ms
+ ✓ |unit| tests/twin-spray/contact.test.ts > aiming the left can > hits Vince once at crossing, twin=true after 2 ticks 12ms
+ ✓ |unit| tests/twin-spray/contact.test.ts > aiming the left can > hits Vince once at crossing, twin=false after 65 ticks 8ms
+ ✓ |unit| tests/twin-spray/contact.test.ts > aiming the left can > hits Vince once at crossing, twin=false after 2 ticks 5ms
+stdout | tests/B16681/flow-stop.test.ts > blast: only the live flow follows the moving source after STOP
+{"id":"ext.blast","start":1205,"rows":[[0,"play","thing:bought.1"],[12,"set","thing:bought.2"],[36,"stop","thing:bought.2"],[37,"play","thing:bought.2"]],"last":[0.05399999999999984,0.98,0.24],"tail":[{"i":36,"tankOrBottle":[0.04799999999999984,0.98,0.24],"old":[0.05399999999999984,0.98,0.24]},{"i":37,"tankOrBottle":[0.04199999999999984,0.98,0.24],"old":[0.05399999999999984,0.98,0.24]},{"i":38,"tankOrBottle":[0.035999999999999845,0.98,0.24],"old":[0.05399999999999984,0.98,0.24]}],"starts":2,"stopAt":0.666666666666667}
+
+ ✓ |unit| tests/B16681/flow-stop.test.ts > blast: only the live flow follows the moving source after STOP 185ms
+stdout | tests/B16681/flow-stop.test.ts > stream: only the live flow follows the moving source after STOP
+{"id":"pour.stream","start":300,"rows":[[0,"play","thing:whiskey_bottle.0"],[12,"set","thing:beer_bottle.0"],[36,"stop",null]],"last":[0.10399999999999981,1.15,0.35],"tail":[{"i":36,"tankOrBottle":[0.09799999999999981,1.15,0.35],"old":[0.10399999999999981,1.15,0.35]},{"i":37,"tankOrBottle":[0.0919999999999998,1.15,0.35],"old":[0.10399999999999981,1.15,0.35]},{"i":38,"tankOrBottle":[0.0859999999999998,1.15,0.35],"old":[0.10399999999999981,1.15,0.35]}],"starts":1,"stopAt":0.666666666666667}
+
+ ✓ |unit| tests/B16681/flow-stop.test.ts > stream: only the live flow follows the moving source after STOP 13ms
+stdout | tests/B16688/spray-tail.test.ts > left first: only the live can follows after a same-key swap
+{"first":"left","loseTracking":false,"rows":[[12,"play","thing:bought.1"],[34,"stop","thing:bought.1"],[34,"play","thing:bought.2"],[43,"stop","thing:bought.2"]],"last":[-0.1299999999999999,0.04999999999999984],"tails":[[-0.1299999999999999,-0.1299999999999999,-0.1299999999999999],[0.04999999999999984,0.04999999999999984,0.04999999999999984]],"starts":2}
+
+ ✓ |unit| tests/B16688/spray-tail.test.ts > left first: only the live can follows after a same-key swap 187ms
+stdout | tests/B16688/spray-tail.test.ts > right first: only the live can follows after a same-key swap
+{"first":"right","loseTracking":true,"rows":[[12,"play","thing:bought.2"],[34,"stop","thing:bought.2"],[34,"play","thing:bought.1"],[43,"stop","thing:bought.1"]],"last":[0.41000000000000014,-0.4900000000000002],"tails":[[0.41000000000000014,0.41000000000000014,0.41000000000000014],[-0.4900000000000002,-0.4900000000000002,-0.4900000000000002]],"starts":2}
+
+ ✓ |unit| tests/B16688/spray-tail.test.ts > right first: only the live can follows after a same-key swap 29ms
+ ✓ |unit| tests/livesound.fadestart.test.ts > a fade's line starts when the fade begins, from the level standing then (call 193) > the road with cancelAndHoldAtTime: the stand-up after 160 s starts its line at the stand-up, from the master's own level 120ms
+ ✓ |unit| tests/livesound.fadestart.test.ts > a fade's line starts when the fade begins, from the level standing then (call 193) > the road with cancelAndHoldAtTime: a stand-up while the master still opens starts from the level standing then, not from the opening's end 1ms
+ ✓ |unit| tests/livesound.fadestart.test.ts > a fade's line starts when the fade begins, from the level standing then (call 193) > the road without cancelAndHoldAtTime: the stand-up after 160 s starts its line at the stand-up, from the master's own level 1ms
+ ✓ |unit| tests/livesound.fadestart.test.ts > a fade's line starts when the fade begins, from the level standing then (call 193) > the road without cancelAndHoldAtTime: a stand-up while the master still opens starts from the level standing then, not from the opening's end 1ms
+stdout | tests/B16674/clock.test.ts > house_card schedules and samples the same return after an independent longer request
+{ kind: [32m'house_card'[39m, leave: [33m57[39m, end: [33m98[39m }
+
+stdout | tests/B16674/clock.test.ts > ranking_card schedules and samples the same return after an independent longer request
+{ kind: [32m'ranking_card'[39m, leave: [33m57[39m, end: [33m93[39m }
+
+ ✓ |unit| tests/B16674/clock.test.ts > house_card honors each minimum in order 80/131/80 10ms
+ ✓ |unit| tests/B16674/clock.test.ts > house_card honors each minimum in order 131/80/131 6ms
+ ✓ |unit| tests/B16674/clock.test.ts > house_card isolates returned arrays and recomputes changed geometry and the speed floor 2ms
+ ✓ |unit| tests/B16674/clock.test.ts > house_card schedules and samples the same return after an independent longer request 17ms
+ ✓ |unit| tests/B16674/clock.test.ts > ranking_card honors each minimum in order 80/131/80 4ms
+ ✓ |unit| tests/B16674/clock.test.ts > ranking_card honors each minimum in order 131/80/131 5ms
+ ✓ |unit| tests/B16674/clock.test.ts > ranking_card isolates returned arrays and recomputes changed geometry and the speed floor 1ms
+ ✓ |unit| tests/B16674/clock.test.ts > ranking_card schedules and samples the same return after an independent longer request 5ms
+ ✓ |unit| tests/tape-memory/decks.test.ts > remaps an open idle door and the playing deck by receipt tick, silently, through playback expiry 79ms
+ ✓ |unit| tests/tape-memory/decks.test.ts > refuses missing, mismatched and away physical orders even with a spare 7ms
+ ✓ |unit| tests/tape-memory/decks.test.ts > restores a legacy single deck quietly and drops orphan hinge state on a subsequent restore 8ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > the list names loops, and the shop's gags are there to be read 2ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.card: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1192ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.short: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 3168ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.again: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1351ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.lighter: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 801ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.whiskey_bottle: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 744ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.glass: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 767ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.beer: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 750ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.dice: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 774ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.peanuts: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 738ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.darts: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 750ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.ball: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 678ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.quarters: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 681ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.camera: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 672ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.boombox: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 729ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.hairspray: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 674ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.flare: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 675ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.firecrackers: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 727ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.bottle_rocket: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 749ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.extinguisher: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 706ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.clippers: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 804ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > buy.tonic: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 740ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.lighter.flame.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 785ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.lighter.flame.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 788ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.lighter.flame.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 775ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.darts.bull: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 809ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.darts.hit.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 753ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.darts.hit.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 763ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.darts.hit.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 755ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.ball.catch.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 758ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.ball.catch.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 684ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.ball.head.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 693ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.ball.hit.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 686ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.ball.hit.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 669ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.ball.hit.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 730ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.quarters.hit.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 867ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.quarters.hit.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 931ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.quarters.hit.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 942ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.camera.shot.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 864ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.camera.shot.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 897ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.camera.shot.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 896ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.boombox.play: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1017ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.boombox.stop: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1200ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.hairspray.spray.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 782ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.hairspray.spray.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 711ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.hairspray.spray.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 700ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.hairspray.fire: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 973ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.hairspray.fire.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1008ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.hairspray.fire.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 960ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.hairspray.fire.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1168ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.flare.strike: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1327ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.firecrackers.string: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 974ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.firecrackers.single.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 934ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.firecrackers.single.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 760ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.firecrackers.single.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 740ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.bottle_rocket.launch: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 959ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.bottle_rocket.spent: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1049ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.extinguisher.blast.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 807ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.extinguisher.blast.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 798ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.extinguisher.blast.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 871ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.clippers.mullet.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1016ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.clippers.mustache.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 878ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.clippers.hair.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 864ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.clippers.sides.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 811ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.clippers.bald.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 783ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.clippers.newhair.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1362ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.clippers.skin.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 835ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.clippers.skin.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 838ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.clippers.skin.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 854ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.tonic.grow.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 767ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.tonic.grow.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1379ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.tonic.grow.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1449ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.tonic.nothing.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1123ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.tonic.nothing.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 788ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.tonic.nothing.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 728ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > use.tonic.shuffle: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 6767ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.slap.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 367ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.slap.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 350ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.slap.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 398ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.fist.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 337ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.fist.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 377ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.fist.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 345ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.pat.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 342ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.pat.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 361ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.pat.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 353ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.drink.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 836ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.drink.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 694ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.drink.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 708ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.hair.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 324ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.hair.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 333ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.hair.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1006ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.head.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 391ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.jacket.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 340ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.peanut.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 776ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.peanut.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 773ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.peanut.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 909ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.cards.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 357ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.cards.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 345ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.cards.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 341ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.cash.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 333ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.cash.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 341ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.cash.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 336ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.throw.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 803ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.throw.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 752ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.throw.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 756ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.cutter.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 324ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.cutter.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 332ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.cutter.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 437ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.cigar.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 333ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.toothpick.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 336ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.chain.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 335ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.glass.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 338ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.glass.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 348ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.glass.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 352ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.cards.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 350ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.cards.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 344ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.cards.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 399ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.money.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 329ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.money.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 311ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > hands.grab.money.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 315ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > temper.sal.2: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 428ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > temper.vince.2: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 434ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > temper.donnie.2: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 450ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > temper.sal.3: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 672ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > temper.vince.3: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 1088ms
+ ✓ |unit| tests/livesound.looprows.test.ts > a loop's rows in a night's log > temper.donnie.3: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends 626ms
+stdout | tests/B16641/palm.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16641/palm.test.ts > Vince catches a purchased dart once at the held dart, not the seat
+{"man":"Vince","id":"bought.1","hits":[1126],"catches":[{"id":"bought.1","man":"Vince","from":[-0.6615370031776489,0.860240675,0.11451650344008206],"q":[-0.38867160211531215,0.5134956027946562,-0.3593342019556458,0.6753781036756878],"since":1127,"throwTick":1151}],"seat":[-0.39999999999999997,0.74,0],"palms":[{"tick":1127,"action":"play","id":"catch.palm","kind":"sound","at":[-0.6615370031776489,0.860240675,0.11451650344008206],"source":"Vince","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"boards":[{"tick":1163,"action":"play","id":"darts.board","kind":"sound","at":[-0.46963379919145304,1.730583272563528,-1.913240514705097],"source":"dart","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16641/palm.test.ts > Vince catches a purchased dart once at the held dart, not the seat 2732ms
+stdout | tests/B16641/palm.test.ts > Sal catches a purchased dart once at the held dart, not the seat
+{"man":"Sal","id":"bought.1","hits":[1123],"catches":[{"id":"bought.1","man":"Sal","from":[0.012928051105375886,0.888526325,-0.6310969191754383],"q":[-0.2311814144855239,0.2323815145607206,-0.47617412983644575,0.8159731511278063],"since":1124,"awayTick":1184}],"seat":[0,0.74,-0.39999999999999997],"palms":[{"tick":1124,"action":"play","id":"catch.palm","kind":"sound","at":[0.012928051105375886,0.888526325,-0.6310969191754383],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"boards":[]}
+
+ ✓ |unit| tests/B16641/palm.test.ts > Sal catches a purchased dart once at the held dart, not the seat 1841ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.hand-arrives.test.ts > laid by rule, the house card is laid on the felt (ruling B356) > thrown to the floor it comes back to its own spot on the felt, and at no tick of the way does it sleep on the rail
+AssertionError: expected -1 to be greater than 0
+ ❯ tests/table.hand-arrives.test.ts:474:18
+    472|     }
+    473|     expect(left).toBe(true);
+    474|     expect(back).toBeGreaterThan(0);
+       |                  ^
+    475|     expect(far(t.p, [home.at[0], 0, home.at[1]])).toBeLessThan(1e-6);
+    476|     expect(Math.hypot(t.p[0], t.p[2]) + reachToRail(t)).toBeLessThanOr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade
+ FAIL  |unit| tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade
+TypeError: Cannot read properties of undefined (reading 'road')
+ ❯ tests/B16270/flow.test.ts:82:49
+     80|     expect(hash(steady)).toBe(hash(mix({...still,slices:{...still.slic…
+     81|     const m = mix(t), row = t.sound[0];
+     82|     expect(m.used["sound|"+row.id+"|"+row.take].road).toBe("shipped");
+       |                                                 ^
+     83|     expect(m.played).toHaveLength(1);
+     84|     expect(t).toEqual(original);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  2 failed | 19 passed (21)
+      Tests  3 failed | 240 passed (243)
+   Start at  09:09:50
+   Duration  267.09s (transform 3.82s, setup 0ms, import 15.63s, tests 247.94s, environment 2ms)
+
+exit=1
+2026-12-21T09:14:17-07:00
+2026-12-21T09:14:17-07:00
+node_modules/.bin/vitest run --project unit --maxWorkers=1 --retry=0 --no-color --reporter=verbose tests/hands.skip.test.ts tests/table.audio-and-events.test.ts -t hands at rest:|1,000-tick rapid physics
+
+ RUN  v4.1.12 /home/user/workspace/joint
+
+ ↓ |unit| tests/table.audio-and-events.test.ts > Pass 18: Table & Props spatial audio placement, gain/rate bounds & sound flood audit > a dealer's reach is a per-night geometry query, not a hidden cooldown or payment
+ ↓ |unit| tests/table.audio-and-events.test.ts > Pass 18: Table & Props spatial audio placement, gain/rate bounds & sound flood audit > normal multi-hand gameplay (night.first, seed 2): all table happenings and sound events are finite, in-room, bounded, flood-free, and drop zero transitions
+ ✓ |unit| tests/table.audio-and-events.test.ts > Pass 18: Table & Props spatial audio placement, gain/rate bounds & sound flood audit > 1,000-tick rapid physics, knock, drop, rail-scrape, tip/spill & stray-return churn: finite in-room coordinates, valid bounds, zero impact/bounce floods, world-owned cooldown state, and zero dropped transitions 1183ms
+ ↓ |unit| tests/table.audio-and-events.test.ts > Pass 18: Table & Props spatial audio placement, gain/rate bounds & sound flood audit > distinct collision targets are not suppressed by per-surface cooldown and floor left_table resets when prop returns to table
+ ↓ |unit| tests/table.audio-and-events.test.ts > Pass 18: Table & Props spatial audio placement, gain/rate bounds & sound flood audit > bit-exact determinism of sound events and table happenings across two independent runs (normal gameplay and 1,000-tick churn)
+ ✓ |unit| tests/hands.skip.test.ts > a hand that has not changed is not stepped > hands at rest: after the first two ticks both hands are skipped on every tick, and world.hands is the same tick for tick 1151ms
+ ↓ |unit| tests/hands.skip.test.ts > a hand that has not changed is not stepped > a whole hand by scripted hands on the real table: the same hands and the same things at every tick with the skip and without
+
+ Test Files  2 passed (2)
+      Tests  2 passed | 5 skipped (7)
+   Start at  09:14:19
+   Duration  7.11s (transform 3.14s, setup 0ms, import 4.44s, tests 2.34s, environment 0ms)
+
+exit=0
+2026-12-21T09:14:26-07:00
+2026-12-21T09:14:26-07:00
+node_modules/.bin/vitest run --project unit --maxWorkers=1 --retry=0 --no-color --reporter=verbose tests/livesound.heldlines.test.ts -t seed [23]\b
+
+ RUN  v4.1.12 /home/user/workspace/joint
+
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 1987: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 1987: at decode times x1, x4 and x10 no later line of a row of the talk is held (B3771 (2))
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 1987: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3))
+ ✓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 2: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played 66340ms
+ ✓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 2: at decode times x1, x4 and x10 no later line of a row of the talk is held (B3771 (2)) 3ms
+ ✓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 2: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3)) 1ms
+ ✓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 3: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played 94220ms
+ ✓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 3: at decode times x1, x4 and x10 no later line of a row of the talk is held (B3771 (2)) 4ms
+ ✓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 3: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3)) 1ms
+stdout | tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > seed 2: with the page's wants no row is skipped for a file not loaded, no ask of the loader fails and no line is left unstarted, at x1, x4 and x10
+MEASURE seed 2, decode x1: held 23 (most 1 ticks), never started 0; player: notLoaded 0, skipped 0, late 0, waitingForFile 0, waitingForLine 0; loader: failed 0, failedAsks 0, undecodable 0, missing 0
+MEASURE seed 2, decode x4: held 23 (most 4 ticks), never started 0; player: notLoaded 0, skipped 0, late 0, waitingForFile 0, waitingForLine 0; loader: failed 0, failedAsks 0, undecodable 0, missing 0
+MEASURE seed 2, decode x10: held 23 (most 10 ticks), never started 0; player: notLoaded 0, skipped 0, late 0, waitingForFile 0, waitingForLine 0; loader: failed 0, failedAsks 0, undecodable 0, missing 0
+
+stdout | tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > seed 3: with the page's wants no row is skipped for a file not loaded, no ask of the loader fails and no line is left unstarted, at x1, x4 and x10
+MEASURE seed 3, decode x1: held 32 (most 2 ticks), never started 0; player: notLoaded 0, skipped 0, late 0, waitingForFile 0, waitingForLine 0; loader: failed 0, failedAsks 0, undecodable 0, missing 0
+MEASURE seed 3, decode x4: held 32 (most 5 ticks), never started 0; player: notLoaded 0, skipped 0, late 0, waitingForFile 0, waitingForLine 0; loader: failed 0, failedAsks 0, undecodable 0, missing 0
+MEASURE seed 3, decode x10: held 32 (most 11 ticks), never started 0; player: notLoaded 0, skipped 0, late 0, waitingForFile 0, waitingForLine 0; loader: failed 0, failedAsks 0, undecodable 0, missing 0
+
+ × |unit| tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > NEGATIVE CONTROL, seed 2 at decode time x1: with the older two wants alone the same night holds a later line of a row, and holds lines the page's wants do not 53424ms
+   → the older two wants: later lines of a row held: expected 0 to be greater than 0
+ ↓ |unit| tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > seed 1987: with the page's wants no row is skipped for a file not loaded, no ask of the loader fails and no line is left unstarted, at x1, x4 and x10
+ ✓ |unit| tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > seed 2: with the page's wants no row is skipped for a file not loaded, no ask of the loader fails and no line is left unstarted, at x1, x4 and x10 3ms
+ ✓ |unit| tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > seed 3: with the page's wants no row is skipped for a file not loaded, no ask of the loader fails and no line is left unstarted, at x1, x4 and x10 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > NEGATIVE CONTROL, seed 2 at decode time x1: with the older two wants alone the same night holds a later line of a row, and holds lines the page's wants do not
+AssertionError: the older two wants: later lines of a row held: expected 0 to be greater than 0
+ ❯ tests/livesound.heldlines.test.ts:169:78
+    167|       // The check of B3771 (2), word for word, on the control night: …
+    168|       const later = laterLines(older, clock.tickHz) as { id: string; t…
+    169|       expect(later.length, "the older two wants: later lines of a row …
+       |                                                                              ^
+    170|       // By the happening, not by a tick: a line (its id and its row's…
+    171|       const key = (h: Held) => `${h.id}@${h.tick}`;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed | 4 skipped (13)
+   Start at  09:14:28
+   Duration  218.05s (transform 3.07s, setup 0ms, import 3.85s, tests 214.04s, environment 0ms)
+
+exit=1
+2026-12-21T09:18:06-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8586289152 17541513216  33% /
+2026-12-21T09:18:06-07:00

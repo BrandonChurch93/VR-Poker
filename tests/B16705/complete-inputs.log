@@ -1,0 +1,94 @@
+2026-12-21T09:18:14-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8586285056 17541517312  33% /
+a872da67105c94e81646d74f153c9dcc210d6d44
+0f8eec131a172d60784144a65aa7901d442289d6
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+S audio/sfx/cuts/ext.blast.piece1.wav
+S audio/sfx/cuts/pour.stream.piece1.wav
+100644 blob 6a6a73affa277b43ef37345b52419b3c911946b1	audio/sfx/cuts/ext.blast.piece1.wav
+100644 blob 9d305b24af3b8afaf1297f671c85ed7d5bc812e9	audio/sfx/cuts/pour.stream.piece1.wav
+H audio/sfx/cuts/ext.blast.piece1.wav
+H audio/sfx/cuts/pour.stream.piece1.wav
+9d305b24af3b8afaf1297f671c85ed7d5bc812e9
+6a6a73affa277b43ef37345b52419b3c911946b1
+Clean worktree. WAV blob IDs match.
+2026-12-21T09:18:15-07:00
+node_modules/.bin/vitest run --project unit --maxWorkers=1 --retry=0 --no-color --reporter=verbose tests/B16270/flow.test.ts -t moves on either side of the handoff
+
+ RUN  v4.1.12 /home/user/workspace/joint
+
+ × |unit| tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade 331ms
+   → Cannot read properties of undefined (reading 'road')
+ ↓ |unit| tests/B16270/flow.test.ts > pour: exact identity, no future position, bad slices hold, no other loop follows
+ × |unit| tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade 191ms
+   → Cannot read properties of undefined (reading 'road')
+ ↓ |unit| tests/B16270/flow.test.ts > blast: exact identity, no future position, bad slices hold, no other loop follows
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade
+ FAIL  |unit| tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade
+TypeError: Cannot read properties of undefined (reading 'road')
+ ❯ tests/B16270/flow.test.ts:82:49
+     80|     expect(hash(steady)).toBe(hash(mix({...still,slices:{...still.slic…
+     81|     const m = mix(t), row = t.sound[0];
+     82|     expect(m.used["sound|"+row.id+"|"+row.take].road).toBe("shipped");
+       |                                                 ^
+     83|     expect(m.played).toHaveLength(1);
+     84|     expect(t).toEqual(original);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 skipped (4)
+   Start at  09:18:17
+   Duration  4.93s (transform 3.35s, setup 0ms, import 4.25s, tests 523ms, environment 0ms)
+
+exit=1
+2026-12-21T09:18:22-07:00
+2026-12-21T09:18:22-07:00
+node_modules/.bin/vitest run --project browser --maxWorkers=1 --retry=0 --no-color --reporter=verbose tests/room.shaders.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/joint
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn 30379ms
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn 180376ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  09:18:24
+   Duration  216.63s (transform 3.11s, setup 0ms, import 5.71s, tests 210.76s, environment 0ms)
+
+exit=0
+2026-12-21T09:22:01-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8598835200 17528967168  33% /
+2026-12-21T09:22:01-07:00
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
