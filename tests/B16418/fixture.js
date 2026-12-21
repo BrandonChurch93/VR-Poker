@@ -193,7 +193,7 @@ function monitor(input) {
   };
 }
 
-window.prepareFixture=async input=>{
+window.prepareFixture=async (input,meter)=>{
   const monitorAudio=monitor(input);
   const sound=createSound({fetchBytes:async url=>{
     const response=await fetch(url);
@@ -204,7 +204,11 @@ window.prepareFixture=async input=>{
   log(setup);
   const {audio,loader}=sound.parts();
   check(audio instanceof AudioContext && setup.state==="ready" && setup.set==="first","no native Opus");
-  await audio.audioWorklet.addModule("/meter.js");
+  // AudioWorklet requests may bypass page routing. Keep the module entirely
+  // local, like the product's limiter, rather than opening a server.
+  const address=URL.createObjectURL(new Blob([meter],{type:"text/javascript"}));
+  try { await audio.audioWorklet.addModule(address); }
+  finally { URL.revokeObjectURL(address); }
   await Promise.all([loader.demand(id,0),loader.demand(id,1)]);
   await monitorAudio.arm(loader);
   sound.beginLoading();

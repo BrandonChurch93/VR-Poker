@@ -38,14 +38,15 @@ try {
     requests.set(p,(requests.get(p)??0)+1);
     if (p==="/") return route.fulfill({contentType:"text/html",body:'<!doctype html><button disabled>Start fixture</button><script type="module" src="/fixture.js"></script>'});
     if (p==="/fixture.js") return route.fulfill({contentType:"text/javascript",body:Buffer.from(bundle)});
-    if (p==="/meter.js") return route.fulfill({contentType:"text/javascript",body:readFileSync("tests/B16418/meter.js")});
     const file = assets.get(p) ?? (/^\/audio\/opus\/[a-zA-Z0-9_./ -]+\.ogg$/.test(p) ? readFileSync("public"+p) : null);
     if (!file) { errors.push("not allowed: "+p); return route.abort(); }
     return route.fulfill({contentType:p.endsWith(".json")?"application/json":p.endsWith(".ogg")?"audio/ogg":"model/gltf-binary",body:file});
   });
   await page.goto(origin,{timeout:90000});
   await page.waitForFunction(()=>typeof window.prepareFixture==="function",null,{timeout:30000});
-  await page.evaluate(input=>window.prepareFixture(input),receipt);
+  const meter=readFileSync("tests/B16418/meter.js","utf8");
+  console.log("worklet-sha256",sha(meter));
+  await page.evaluate(({input,meter})=>window.prepareFixture(input,meter),{input:receipt,meter});
   await page.locator("button").click();
   const result = await page.evaluate(()=>window.measurement);
   console.log("result",JSON.stringify(result));
