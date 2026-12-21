@@ -14,12 +14,16 @@ type Sample = {
   id: string; origin: Vec3; peak: number; air?: number; radius?: number;
   reach?: number; leftTable?: number; pickup?: number; man?: string;
   scheduled?: number; toss?: number; home?: number; pickupAt?: Vec3;
+  moved?: number; maxRadiusBeforePickup?: number; jolt?: number;
 };
 const limit = Math.round(config.shop.returnSeconds * config.clock.tickHz);
 const delta = (end?: number, start?: number) =>
   end === undefined || start === undefined ? null : end - start;
 
-it("clocks a dealt row and pile from their own first §7 exit, not a fresh three seconds on pickup", () => {
+it.each([
+  { label: "row", at: [-0.12, 0.36] as [number, number] },
+  { label: "outer pile", at: [-0.29, 0.255] as [number, number] },
+])("$label: measure toss and settled home from first exit, not merely assignment", ({ label, at }) => {
   const night = startNight({ preset: "night.later", seed: 1987, autoplay: true });
   const world = night.engine.world as World;
   const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
@@ -44,7 +48,7 @@ it("clocks a dealt row and pile from their own first §7 exit, not a fresh three
   expect(bought).toHaveLength(1);
   const string = bought[0];
   hands.add([{ do: "take", hand: "right", thing: string.id },
-    { do: "put", hand: "right", at: [-0.12, 0.36] }, { do: "rest", hand: "right" }]);
+    { do: "put", hand: "right", at }, { do: "rest", hand: "right" }]);
   for (let i = 0; i < 420; i++) step();
   expect([string.where, string.asleep, string.heldBy, world.hands.right.holds]).toEqual(["table", true, null, null]);
   const samples = new Map<string, Sample>();
@@ -61,7 +65,7 @@ it("clocks a dealt row and pile from their own first §7 exit, not a fresh three
     const tick = world.tick;
     for (const j of world.shop.jolt ?? []) {
       bangs.push(tick);
-      console.log("B15037 bang", JSON.stringify({ tick, ...j, limit, radius: TABLE.radius }));
+      console.log("B15037 bang", JSON.stringify({ label, tick, ...j, limit, radius: TABLE.radius }));
     }
     const rec = night.set.shop.engine().recovery;
     for (const row of rec.displaced) {
@@ -76,7 +80,10 @@ it("clocks a dealt row and pile from their own first §7 exit, not a fresh three
       if (s.pickup === undefined) {
         // came_back.at retains the pre-relocation origin on the pickup tick.
         // A man's subsequent reach outside the polygon is NOT the player's loss.
-        const [x, , z] = back?.at ?? t.p;
+        const [x, y, z] = back?.at ?? t.p;
+        if (typeof t.data.jolt === "number") s.jolt ??= tick;
+        if (Math.hypot(x-s.origin[0], y-s.origin[1], z-s.origin[2]) > 1e-6) s.moved ??= tick;
+        s.maxRadiusBeforePickup = Math.max(s.maxRadiusBeforePickup ?? 0, Math.hypot(x, z));
         if (t.where === "air") s.air ??= tick;
         if (Math.hypot(x, z) > TABLE.radius) s.radius ??= tick;
         if (!insideReach([x, z])) s.reach ??= tick;
@@ -95,26 +102,29 @@ it("clocks a dealt row and pile from their own first §7 exit, not a fresh three
       if (s.pickup !== undefined && t.asleep && t.where === "table" && d <= 0.005) s.home = tick;
     }
   }
-  const rows = [...samples.values()].filter(s => s.pickup !== undefined || s.peak > .05).map(s => {
+  const rows = [...samples.values()].filter(s => s.jolt !== undefined || s.pickup !== undefined || s.peak > .05).map(s => {
     const first = Math.min(s.radius ?? Infinity, s.reach ?? Infinity, s.leftTable ?? Infinity);
     const exit = Number.isFinite(first) ? first : undefined;
-    return { ...s, exit: exit ?? null, exitToPickup: delta(s.pickup, exit), exitToToss: delta(s.toss, exit),
+    return { label, ...s, exit: exit ?? null, exitToPickup: delta(s.pickup, exit), exitToToss: delta(s.toss, exit),
       exitToHome: delta(s.home, exit), airToToss: delta(s.toss, s.air), airToHome: delta(s.home, s.air),
+      movedToToss: delta(s.toss, s.moved), movedToHome: delta(s.home, s.moved),
       bangToHome: delta(s.home, bangs[0]), pickupToHome: delta(s.home, s.pickup) };
   });
   for (const r of rows) console.log("B15037 piece", JSON.stringify(r));
   const lateToss = rows.filter(r => r.exitToToss !== null && r.exitToToss > limit);
   const lateHome = rows.filter(r => r.exitToHome !== null && r.exitToHome > limit);
-  console.log("B15037 result", JSON.stringify({ count: rows.length, exits: rows.filter(r => r.exit !== null).length,
+  console.log("B15037 result", JSON.stringify({ label, count: rows.length, exits: rows.filter(r => r.exit !== null).length,
     lateToss: lateToss.map(r => r.id), lateHome: lateHome.map(r => r.id), watched: [...watched],
     unreachable: [...unreachable], hidden: [...hidden], assignments }));
   expect(bangs).toHaveLength(1);
-  expect(rows).toHaveLength(17);
+  if (label === "row") expect(rows).toHaveLength(17);
+  expect(rows.length).toBeGreaterThan(0);
   for (const r of rows) {
     expect(assignments.filter(id => id === r.id), r.id).toHaveLength(1);
     expect(["Sal", "Donnie", "Vince"], r.id).toContain(r.man);
     expect(r.toss, r.id).toBeGreaterThan(r.pickup!);
     expect(r.home, r.id).toBeGreaterThan(r.toss!);
+    expect.soft(r.pickupToHome, r.id).toBeLessThanOrEqual(limit);
   }
   expect.soft(lateToss.map(r => r.id), "first exit to actual toss").toEqual([]);
   expect.soft(lateHome.map(r => r.id), "first exit to settled home").toEqual([]);
