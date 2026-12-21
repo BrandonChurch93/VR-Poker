@@ -1,0 +1,104 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8002699264 18125103104  31% /
+3b257458e3fafa1b0c8d85255aaf470ec4b51d70
+++ NO_COLOR=1
+++ timeout -k 2s 90s node --input-type=module -e 'import {startVitest} from "vitest/node"; const v=await startVitest("test",["tests/B16590/ball-spatial.test.ts"],{config:false,watch:false,run:true,maxWorkers:2,silent:true,reporters:["verbose"],testTimeout:60000}); await v.close()'
+
+ RUN  v4.1.12 /home/user/workspace
+
+ × tests/B16590/ball-spatial.test.ts > Donnie uncaught ball: physical point survives capture and live playback real 3204ms
+   → expected [ 0.39999999999999997, 0.74, +0 ] to deeply equal [ 0.6499703464741443, …(2) ]
+ × tests/B16590/ball-spatial.test.ts > Sal uncaught ball: physical point survives capture and live playback real 1396ms
+   → expected [ +0, 0.74, -0.39999999999999997 ] to deeply equal [ 0.019330562935935314, …(2) ]
+ × tests/B16590/ball-spatial.test.ts > Sal uncaught ball: physical point survives capture and live playback head 1259ms
+   → expected [ +0, 0.74, -0.39999999999999997 ] to deeply equal [ -0.003531232470219518, …(2) ]
+ ✓ tests/B16590/ball-spatial.test.ts > a delayed catch keeps the original seat and no bounce 1074ms
+ ✓ tests/B16590/ball-spatial.test.ts > a nonfinite contact falls back to the seat 1214ms
+ ✓ tests/B16590/ball-spatial.test.ts > a press after the physical head hit never inherits its point 1115ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16590/ball-spatial.test.ts > Donnie uncaught ball: physical point survives capture and live playback real
+AssertionError: expected [ 0.39999999999999997, 0.74, +0 ] to deeply equal [ 0.6499703464741443, …(2) ]
+
+- Expected
++ Received
+
+  [
+-   0.6499703464741443,
+-   0.8893422375000001,
+-   0.14013822662273187,
++   0.39999999999999997,
++   0.74,
++   0,
+  ]
+
+ ❯ tests/B16590/ball-spatial.test.ts:93:22
+     91|     expect(row.at).not.toBe(at);
+     92|     const saved: SoundEvent = JSON.parse(JSON.stringify(row));
+     93|     expect(saved.at).toEqual(at);
+       |                      ^
+     94|     expect(await playLogged(saved)).toEqual(at);
+     95|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/B16590/ball-spatial.test.ts > Sal uncaught ball: physical point survives capture and live playback real
+AssertionError: expected [ +0, 0.74, -0.39999999999999997 ] to deeply equal [ 0.019330562935935314, …(2) ]
+
+- Expected
++ Received
+
+  [
+-   0.019330562935935314,
+-   0.8777025375,
+-   -0.609748461716723,
++   0,
++   0.74,
++   -0.39999999999999997,
+  ]
+
+ ❯ tests/B16590/ball-spatial.test.ts:93:22
+     91|     expect(row.at).not.toBe(at);
+     92|     const saved: SoundEvent = JSON.parse(JSON.stringify(row));
+     93|     expect(saved.at).toEqual(at);
+       |                      ^
+     94|     expect(await playLogged(saved)).toEqual(at);
+     95|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/B16590/ball-spatial.test.ts > Sal uncaught ball: physical point survives capture and live playback head
+AssertionError: expected [ +0, 0.74, -0.39999999999999997 ] to deeply equal [ -0.003531232470219518, …(2) ]
+
+- Expected
++ Received
+
+  [
+-   -0.003531232470219518,
+-   1.2126527714004072,
+-   -0.7082115662466617,
++   0,
++   0.74,
++   -0.39999999999999997,
+  ]
+
+ ❯ tests/B16590/ball-spatial.test.ts:93:22
+     91|     expect(row.at).not.toBe(at);
+     92|     const saved: SoundEvent = JSON.parse(JSON.stringify(row));
+     93|     expect(saved.at).toEqual(at);
+       |                      ^
+     94|     expect(await playLogged(saved)).toEqual(at);
+     95|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  15:21:19
+   Duration  13.72s (transform 3.42s, setup 0ms, import 4.27s, tests 9.26s, environment 0ms)
+
+++ code=1
+++ set +x
+red exit: 1
