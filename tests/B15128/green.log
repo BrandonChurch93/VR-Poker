@@ -1,0 +1,48 @@
+
+ RUN  v4.1.12 /home/user/workspace/cards-b15069
+
+stdout | tests/B15128/paired.test.ts > the current and last submitted desktop must independently exclude both locations
+previous saw support 75 [] floor
+previous saw floor 76 [] floor
+current saw support 77 [] floor
+current saw floor 78 [] floor
+first frame 79 [] floor
+mixed 80 [] floor
+break 81 [] floor
+old 82 [] floor
+hands still old 83 [] floor
+no aspect 84 [] floor
+bad head 85 [] floor
+bad aspect 86 [] floor
+bad field 87 [] floor
+wider prior projection 88 [] floor
+safe pair 89 [ 'stack.0' ] table
+
+stdout | tests/B15128/paired.test.ts > a serialized input without desktop history keeps the older head and projection checks
+legacy 0 70 [] floor
+legacy 1 70 [] floor
+legacy 2 undefined [] floor
+legacy 3 70 [ 'stack.0' ] table
+
+ ✓ |unit| tests/B15128/paired.test.ts (2 tests) 14ms
+stdout | tests/B15128/no-loose.test.ts > no loose ten available: A fails in view, through skipped submissions and on landing; one fresh A pays
+{
+  start: 562,
+  tens: 15,
+  lastVisible: 753,
+  before: [ 5, 20, 20, 3, 3 ],
+  head: {
+    p: [ 0, 1.2, 0.9 ],
+    q: [ -0.0355247, -0.4995792, -0.0205102, 0.8652965 ]
+  },
+  previous: { p: [ 0, 1.2, 0.9 ], q: [ -0.0880416, -0, 0, 0.9961168 ] }
+}
+{ landing: 754, fresh: 755, paid: 1, after: [ 6, 19, 19, 4, 4 ] }
+
+ ✓ |unit| tests/B15128/no-loose.test.ts (1 test) 2574ms
+   ✓ no loose ten available: A fails in view, through skipped submissions and on landing; one fresh A pays  2573ms
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  01:53:54
+   Duration  6.52s (transform 4.78s, setup 0ms, import 6.48s, tests 2.59s, environment 0ms)
