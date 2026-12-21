@@ -40,6 +40,9 @@ type Bus = "voice" | "effects" | "beds" | "radio";
 const movingSource = (source: string | null) =>
   source?.startsWith("thing:") || source?.startsWith("hand:") ? source : null;
 
+const streetSiren = (row: SoundEvent) =>
+  row.kind === "sound" && !row.loop && row.id === "street.siren_pass" && row.key === row.id;
+
 // A set with no named source keeps following the same hand or thing, even if it gives a position.
 const changedRow = (play: SoundEvent, change: SoundEvent): SoundEvent => ({
   ...play, gain: change.gain, rate: change.rate, at: change.at ?? play.at, source: change.source ?? play.source,
@@ -903,8 +906,13 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     const late = bookmark !== undefined || lateTicks / clock.tickHz > TUNING.lateSeconds;
     const long = row.loop || row.kind === "music" || row.kind === "line";
     if (late && !long) {
-      countLate(row, "came too late", ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate, null);
-      return;
+      // The moving siren spans the table's quiet. Join it in progress, never
+      // in decoder padding after its listed end. Leave transient sounds alone.
+      const into = ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate;
+      if (!streetSiren(row) || into >= (loader.pieces(row.id)[pieceIndexOf(row)]?.seconds ?? 0)) {
+        countLate(row, "came too late", into, null);
+        return;
+      }
     }
     // THE TAIL (the lead's B3771 (3), on the trial of B3745 (2)): a line that was held runs behind the night
     // by its hold, and the same man's next line, started on the night's tick, would end it that much before
@@ -1089,7 +1097,14 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     if (kept) givenUp.set(row.key, changedRow(kept, row));
     if (!v) return;
     const seconds = row.fadeTicks / clock.tickHz;
-    ramp(v.gain.gain, row.gain * v.level, seconds);
+    // The street repeats the same level on each pan. A queued position update
+    // must not cancel the short rise on a seek, even across audio quanta.
+    const rise = lines.get(v.gain.gain);
+    const panDuringRise = v.into > 0 && streetSiren(v.row) && streetSiren(row) &&
+      row.action === "set" && row.at !== null && seconds === 0 && row.gain === v.row.gain && row.rate === v.row.rate &&
+      rise?.from === 0 && rise.to === row.gain * v.level && rise.start < v.startedAt + TUNING.stopFadeSeconds &&
+      rise.end === rise.start + TUNING.stopFadeSeconds && audio.currentTime < rise.end;
+    if (!panDuringRise) ramp(v.gain.gain, row.gain * v.level, seconds);
     ramp(v.source.playbackRate, row.rate, seconds);
     if (row.at && v.panner) place(v.panner, row.at);
     v.row = changedRow(v.row, row);
