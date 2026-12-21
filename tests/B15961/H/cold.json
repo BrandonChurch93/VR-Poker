@@ -1,0 +1,12251 @@
+{
+ "tick": 4405,
+ "audio": [
+  {
+   "time": 14176.400000000373,
+   "tick": null,
+   "op": "packSlice",
+   "offset": 280767,
+   "length": 37096,
+   "sha": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c"
+  },
+  {
+   "time": 14179.700000000186,
+   "tick": null,
+   "op": "decode",
+   "length": 37096,
+   "sha": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c",
+   "resolved": {
+    "time": 14200.5,
+    "tick": null
+   },
+   "duration": 3.99
+  },
+  {
+   "time": 15336.799999999814,
+   "tick": null,
+   "op": "packSlice",
+   "offset": 2464895,
+   "length": 4930,
+   "sha": "ee9de6d12aad53a9ed1ef24323e8b9ce5c080ad45a0b976633cea6b2ad6eefea"
+  },
+  {
+   "time": 25482.299999999814,
+   "tick": 3,
+   "op": "start",
+   "args": [
+    7.586666666666667,
+    0
+   ],
+   "state": "running",
+   "clock": 7.586666666666667,
+   "decoded": {
+    "time": 14179.700000000186,
+    "tick": null,
+    "op": "decode",
+    "length": 37096,
+    "sha": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c",
+    "resolved": {
+     "time": 14200.5,
+     "tick": null
+    },
+    "duration": 3.99
+   }
+  },
+  {
+   "time": 65235.40000000037,
+   "tick": 4220,
+   "op": "decode",
+   "length": 4930,
+   "sha": "ee9de6d12aad53a9ed1ef24323e8b9ce5c080ad45a0b976633cea6b2ad6eefea",
+   "resolved": {
+    "time": 67482.10000000056,
+    "tick": 4220
+   },
+   "duration": 0.61
+  },
+  {
+   "time": 67493,
+   "tick": 4220,
+   "op": "start",
+   "args": [
+    49.57333333333333,
+    0
+   ],
+   "state": "running",
+   "clock": 49.57333333333333,
+   "decoded": {
+    "time": 65235.40000000037,
+    "tick": 4220,
+    "op": "decode",
+    "length": 4930,
+    "sha": "ee9de6d12aad53a9ed1ef24323e8b9ce5c080ad45a0b976633cea6b2ad6eefea",
+    "resolved": {
+     "time": 67482.10000000056,
+     "tick": 4220
+    },
+    "duration": 0.61
+   }
+  }
+ ],
+ "input": [
+  {
+   "time": 17878.5,
+   "tick": null,
+   "name": "pointermove",
+   "x": 576,
+   "y": 716.5,
+   "target": "sit",
+   "trusted": true
+  },
+  {
+   "time": 17879.60000000056,
+   "tick": null,
+   "name": "click",
+   "x": 576,
+   "y": 716,
+   "target": "sit",
+   "trusted": true
+  },
+  {
+   "time": 42779.799999999814,
+   "tick": 4123,
+   "name": "pointermove",
+   "x": 641.835693359375,
+   "y": 538.3654174804688,
+   "target": "view",
+   "trusted": true
+  },
+  {
+   "time": 58567.60000000056,
+   "tick": 4147,
+   "name": "keydown",
+   "code": "Space",
+   "target": "",
+   "trusted": true
+  },
+  {
+   "time": 58599.200000000186,
+   "tick": 4150,
+   "name": "keyup",
+   "code": "Space",
+   "target": "",
+   "trusted": true
+  }
+ ],
+ "frames": [
+  {
+   "tick": 3,
+   "ms": 27701.799999999814,
+   "note": "VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.\ntick 3, seed 1987, 84 draws, 179144 triangles, 1 samples\nsound: the first set (ogg audio/ogg; codecs=\"opus\"); 554 of 945 files loaded, 387 lines fetched and decoded when said, 0 not on the site, 0 not decoded, 4 of music not asked for yet, 23.8 MB; playing 6, guard held 0 times, 0.0 ms in all, deepest 0.00 dB (2.13 s not seen), limiter on, the fixed curve behind it"
+  },
+  {
+   "tick": 4147,
+   "ms": 51695.90000000037,
+   "note": "VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.\ntick 4147, seed 1987, 84 draws, 179144 triangles, 1 samples\nsound: the first set (ogg audio/ogg; codecs=\"opus\"); 555 of 945 files loaded, 387 lines fetched and decoded when said, 0 not on the site, 0 not decoded, 3 of music not asked for yet, 26.2 MB; playing 5, guard held 0 times, 0.0 ms in all, deepest 0.00 dB (25.29 s not seen), limiter on, the fixed curve behind it"
+  },
+  {
+   "tick": 4220,
+   "ms": 67498.60000000056,
+   "note": "VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.\ntick 4220, seed 1987, 84 draws, 179144 triangles, 1 samples\nsound: the first set (ogg audio/ogg; codecs=\"opus\"); 555 of 945 files loaded, 387 lines fetched and decoded when said, 0 not on the site, 0 not decoded, 3 of music not asked for yet, 26.2 MB; playing 6, guard held 0 times, 0.0 ms in all, deepest 0.00 dB (40.62 s not seen), limiter on, the fixed curve behind it"
+  },
+  {
+   "tick": 4405,
+   "ms": 85477.60000000056,
+   "note": "VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.\ntick 4405, seed 1987, 84 draws, 179144 triangles, 1 samples\nsound: the first set (ogg audio/ogg; codecs=\"opus\"); 555 of 945 files loaded, 387 lines fetched and decoded when said, 0 not on the site, 0 not decoded, 3 of music not asked for yet, 26.2 MB; playing 5, guard held 0 times, 0.0 ms in all, deepest 0.00 dB (58.14 s not seen), limiter on, the fixed curve behind it"
+  }
+ ],
+ "changes": [
+  {
+   "t": 1,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.01",
+     0,
+     239,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [
+    {
+     "kind": "night_started",
+     "seed": 1987,
+     "nightNumber": 1,
+     "lastNightBust": false,
+     "startDollars": 200,
+     "tick": 0,
+     "hand": 0
+    },
+    {
+     "kind": "line_said",
+     "tick": 0,
+     "hand": 0,
+     "line": {
+      "speaker": "Donnie",
+      "lineId": "E1.01",
+      "words": "There he is! Guys, this is my buddy I was telling you about.",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 0
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 2,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.01",
+     0,
+     239,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.01",
+     0,
+     239,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "E1.01",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 240,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 252,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.02",
+     251,
+     315,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 251,
+     "hand": 0,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "E1.02",
+      "words": "The one with the money?",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 251
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 253,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.02",
+     251,
+     315,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 256,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.02",
+     251,
+     315,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.02"
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 316,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 361,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.03",
+     360,
+     533,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 360,
+     "hand": 0,
+     "line": {
+      "speaker": "Donnie",
+      "lineId": "E1.03",
+      "words": "The one who... yeah, that one.",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 360
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 362,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.03",
+     360,
+     533,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 364,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.03",
+     360,
+     533,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "E1.03",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 534,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    "E1.03",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 536,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 546,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.04",
+     545,
+     895,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 545,
+     "hand": 0,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "E1.04",
+      "words": "Sit! You're sitting, good. I'm Sal — my bar, my table, my deck.",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 545
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 547,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.04",
+     545,
+     895,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 548,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.04",
+     545,
+     895,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.04"
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 720,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.04",
+     545,
+     895,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.04"
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 896,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 908,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.05",
+     907,
+     963,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    1507
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 907,
+     "hand": 0,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "E1.05",
+      "words": "That's Vince.",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 907
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 909,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.05",
+     907,
+     963,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 912,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.05",
+     907,
+     963,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.05"
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 964,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1009,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.06",
+     1008,
+     1055,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    1507
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 1008,
+     "hand": 0,
+     "line": {
+      "speaker": "Vince",
+      "lineId": "E1.06",
+      "words": "Pal.",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 1008
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 1010,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.06",
+     1008,
+     1055,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1012,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.06",
+     1008,
+     1055,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    "E1.06",
+    null
+   ],
+   "vince": [
+    "E1.06",
+    "nod",
+    1068,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1056,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "nod",
+    1068,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1068,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.07",
+     1067,
+     1216,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 1067,
+     "hand": 0,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "E1.07",
+      "words": "The kid you know. Sorry about that.",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 1067
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 1069,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.07",
+     1067,
+     1216,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1072,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.07",
+     1067,
+     1216,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.07"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1216,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.07",
+     1067,
+     1216,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1217,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1229,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.08",
+     1228,
+     1375,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 1228,
+     "hand": 0,
+     "line": {
+      "speaker": "Donnie",
+      "lineId": "E1.08",
+      "words": "Uncle Sal!",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 1228
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 1230,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.08",
+     1228,
+     1375,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1232,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.08",
+     1228,
+     1375,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "E1.08",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1376,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1421,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.09",
+     1420,
+     1530,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 1420,
+     "hand": 0,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "E1.09",
+      "words": "Kid, your friend got a name?",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 1420
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 1422,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.09",
+     1420,
+     1530,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1424,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.09",
+     1420,
+     1530,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.09"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    1507
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1508,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.09",
+     1420,
+     1530,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.09"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1531,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.09"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1532,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1543,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.10",
+     1542,
+     1648,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 1542,
+     "hand": 0,
+     "line": {
+      "speaker": "Donnie",
+      "lineId": "E1.10",
+      "words": "Sure he's got a name.",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 1542
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 1544,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.10",
+     1542,
+     1648,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "E1.10",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1648,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.10",
+     1542,
+     1648,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1649,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1694,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.11",
+     1693,
+     1752,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 1693,
+     "hand": 0,
+     "line": {
+      "speaker": "Vince",
+      "lineId": "E1.11",
+      "words": "What is it?",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 1693
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 1695,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.11",
+     1693,
+     1752,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1696,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.11",
+     1693,
+     1752,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    "E1.11",
+    null
+   ],
+   "vince": [
+    "E1.11",
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1752,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.11",
+     1693,
+     1752,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1753,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1873,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.12",
+     1872,
+     1988,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 1872,
+     "hand": 0,
+     "line": {
+      "speaker": "Donnie",
+      "lineId": "E1.12",
+      "words": "I just call him pal.",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 1872
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 1874,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.12",
+     1872,
+     1988,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1876,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.12",
+     1872,
+     1988,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "E1.12",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1988,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.12",
+     1872,
+     1988,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 1989,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2001,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.13",
+     2000,
+     2077,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 2000,
+     "hand": 0,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "E1.13",
+      "words": "New guy it is.",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 2000
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 2002,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.13",
+     2000,
+     2077,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2004,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.13",
+     2000,
+     2077,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.13"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2078,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.13"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [
+    {
+     "kind": "hand_started",
+     "phase": "early",
+     "keysHand": false,
+     "carriedStacks": 0,
+     "tick": 2077,
+     "hand": 1
+    },
+    {
+     "kind": "ante_called",
+     "stacks": 1,
+     "dollars": 10,
+     "tick": 2077,
+     "hand": 1
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 2079,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.13"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2080,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2123,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.14",
+     2122,
+     2385,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 2122,
+     "hand": 1,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "E1.14",
+      "words": "Five-card draw, that's two hundred in front of you. Every stack is ten bucks.",
+      "why": "E1.m02 (The first time you sit down: The house rules), set off by hand.start",
+      "momentId": "E1.m02",
+      "startTick": 2122
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 2124,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.14",
+     2122,
+     2385,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.14"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2386,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.14"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2388,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2398,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.19",
+     2397,
+     2510,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 2397,
+     "hand": 1,
+     "line": {
+      "speaker": "Vince",
+      "lineId": "E1.19",
+      "words": "And don't touch the pot.",
+      "why": "E1.m02 (The first time you sit down: The house rules), set off by hand.start",
+      "momentId": "E1.m02",
+      "startTick": 2397
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 2399,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.19",
+     2397,
+     2510,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2400,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.19",
+     2397,
+     2510,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    "E1.19",
+    null
+   ],
+   "vince": [
+    "E1.19",
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2511,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "E1.19",
+    null
+   ],
+   "vince": [
+    "E1.19",
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2512,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2523,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.20",
+     2522,
+     2660,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 2522,
+     "hand": 1,
+     "line": {
+      "speaker": "Donnie",
+      "lineId": "E1.20",
+      "words": "Yeah, the last guy touched the pot.",
+      "why": "E1.m02 (The first time you sit down: The house rules), set off by hand.start",
+      "momentId": "E1.m02",
+      "startTick": 2522
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 2524,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.20",
+     2522,
+     2660,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "E1.20",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    2562
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2564,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.20",
+     2522,
+     2660,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "E1.20",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2660,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.20",
+     2522,
+     2660,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2661,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2673,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.21",
+     2672,
+     2794,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 2672,
+     "hand": 1,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "E1.21",
+      "words": "We don't talk about the last guy.",
+      "why": "E1.m02 (The first time you sit down: The house rules), set off by hand.start",
+      "momentId": "E1.m02",
+      "startTick": 2672
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 2674,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.21",
+     2672,
+     2794,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2676,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.21",
+     2672,
+     2794,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.21"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2795,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.21"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2796,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2840,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.22",
+     2839,
+     3095,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 2839,
+     "hand": 1,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "E1.22",
+      "words": "You forget what beats what, there's a card by your elbow. Or check your watch.",
+      "why": "E1.m02 (The first time you sit down: The house rules), set off by hand.start",
+      "momentId": "E1.m02",
+      "startTick": 2839
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 2841,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.22",
+     2839,
+     3095,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 2844,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.22",
+     2839,
+     3095,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.22"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3096,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3141,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.23",
+     3140,
+     3220,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 3140,
+     "hand": 1,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "E1.23",
+      "words": "Alright, ante up!",
+      "why": "E1.m02 (The first time you sit down: The house rules), set off by hand.start",
+      "momentId": "E1.m02",
+      "startTick": 3140
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 3142,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.23",
+     3140,
+     3220,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3144,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.23",
+     3140,
+     3220,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E1.23"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3220,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.23",
+     3140,
+     3220,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3221,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E2.01",
+     3220,
+     3508,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 3220,
+     "hand": 1,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "E2.01",
+      "words": "See the line on the felt? Push one stack past it. That's your ante.",
+      "why": "E2.m01 (Help the first time you need it: Your first ante), set off by hand.start",
+      "momentId": "E2.m01",
+      "startTick": 3220
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 3222,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E2.01",
+     3220,
+     3508,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3224,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E2.01",
+     3220,
+     3508,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E2.01"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    3482
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3484,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E2.01",
+     3220,
+     3508,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "E2.01"
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3508,
+   "pending": [
+    "Donnie",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 2107,
+   "nudge": null,
+   "voice": [
+    [
+     "E2.01",
+     3220,
+     3508,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3509,
+   "pending": [
+    "Vince",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 3538,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    4477
+   ],
+   "happened": [
+    {
+     "kind": "ante_paid",
+     "seat": "Donnie",
+     "stacks": 1,
+     "dollars": 10,
+     "allIn": false,
+     "tick": 3508,
+     "hand": 1
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 3510,
+   "pending": [
+    "Vince",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 3538,
+   "nudge": null,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3521,
+   "pending": [
+    "Vince",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 3538,
+   "nudge": null,
+   "voice": [
+    [
+     "D4.05",
+     3520,
+     3663,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    4477
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 3520,
+     "hand": 1,
+     "line": {
+      "speaker": "Donnie",
+      "lineId": "D4.05",
+      "words": "I heard he doesn't even like Florida.",
+      "why": "D4.m01 (Lou: Lou comes up), set off by talk.calm",
+      "momentId": "D4.m01",
+      "startTick": 3520
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 3522,
+   "pending": [
+    "Vince",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 3538,
+   "nudge": null,
+   "voice": [
+    [
+     "D4.05",
+     3520,
+     3663,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3524,
+   "pending": [
+    "Vince",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 3538,
+   "nudge": null,
+   "voice": [
+    [
+     "D4.05",
+     3520,
+     3663,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "D4.05",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3539,
+   "pending": [
+    "Sal",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 3568,
+   "nudge": null,
+   "voice": [
+    [
+     "D4.05",
+     3520,
+     3663,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "D4.05",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    1084,
+    4477
+   ],
+   "happened": [
+    {
+     "kind": "ante_paid",
+     "seat": "Vince",
+     "stacks": 1,
+     "dollars": 10,
+     "allIn": false,
+     "tick": 3538,
+     "hand": 1
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 3540,
+   "pending": [
+    "Sal",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 3568,
+   "nudge": null,
+   "voice": [
+    [
+     "D4.05",
+     3520,
+     3663,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "D4.05",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "ante",
+    3644,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3569,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 3928,
+   "voice": [
+    [
+     "D4.05",
+     3520,
+     3663,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "D4.05",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "ante",
+    3644,
+    4477
+   ],
+   "happened": [
+    {
+     "kind": "ante_paid",
+     "seat": "Sal",
+     "stacks": 1,
+     "dollars": 10,
+     "allIn": false,
+     "tick": 3568,
+     "hand": 1
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 3570,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 3928,
+   "voice": [
+    [
+     "D4.05",
+     3520,
+     3663,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "D4.05",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "ante",
+    3644,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3644,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 3928,
+   "voice": [
+    [
+     "D4.05",
+     3520,
+     3663,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    "D4.05",
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3664,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 3928,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3709,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 3928,
+   "voice": [
+    [
+     "D4.03",
+     3708,
+     3796,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [
+    {
+     "kind": "line_said",
+     "tick": 3708,
+     "hand": 1,
+     "line": {
+      "speaker": "Vince",
+      "lineId": "D4.03",
+      "words": "He didn't get a vote.",
+      "why": "D4.m01 (Lou: Lou comes up), set off by talk.calm",
+      "momentId": "D4.m01",
+      "startTick": 3708
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 3710,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 3928,
+   "voice": [
+    [
+     "D4.03",
+     3708,
+     3796,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3712,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 3928,
+   "voice": [
+    [
+     "D4.03",
+     3708,
+     3796,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    "D4.03",
+    null
+   ],
+   "vince": [
+    "D4.03",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3796,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 3928,
+   "voice": [
+    [
+     "D4.03",
+     3708,
+     3796,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3797,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 3928,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3929,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [
+    [
+     "A1.10",
+     3928,
+     4068,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [
+    {
+     "kind": "nudge_due",
+     "tick": 3928,
+     "hand": 1,
+     "about": "ante",
+     "which": 1,
+     "seconds": 6
+    },
+    {
+     "kind": "line_said",
+     "tick": 3928,
+     "hand": 1,
+     "line": {
+      "speaker": "Sal",
+      "lineId": "A1.10",
+      "words": "One stack past the line, new guy.",
+      "why": "A1.m02 (Ante: You have not paid after 6 seconds), set off by talk.ante_nudge",
+      "momentId": "A1.m02",
+      "startTick": 3928
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 3930,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [
+    [
+     "A1.10",
+     3928,
+     4068,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 3932,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [
+    [
+     "A1.10",
+     3928,
+     4068,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    "A1.10"
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4068,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [
+    [
+     "A1.10",
+     3928,
+     4068,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4069,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4169,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [
+    {
+     "kind": "move_refused",
+     "tried": "knock",
+     "reason": "not_now",
+     "words": "that move means nothing at this point of the hand",
+     "tick": 4168,
+     "hand": 1
+    }
+   ],
+   "moves": [
+    {
+     "do": "knock"
+    }
+   ]
+  },
+  {
+   "t": 4170,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4220,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4260,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  }
+ ],
+ "afterKnock": [
+  {
+   "t": 4147,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4148,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4149,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4150,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4151,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4152,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4153,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4154,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4155,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4156,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4157,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4158,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4159,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4160,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4161,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4162,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4163,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4164,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4165,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4166,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4167,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4168,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4169,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [
+    {
+     "kind": "move_refused",
+     "tried": "knock",
+     "reason": "not_now",
+     "words": "that move means nothing at this point of the hand",
+     "tick": 4168,
+     "hand": 1
+    }
+   ],
+   "moves": [
+    {
+     "do": "knock"
+    }
+   ]
+  },
+  {
+   "t": 4170,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4171,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4172,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4173,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4174,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4175,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4176,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4177,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4178,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4179,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4180,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4181,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4182,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4183,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4184,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4185,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4186,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4187,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4188,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4189,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4190,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4191,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4192,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4193,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4194,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4195,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4196,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4197,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4198,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4199,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4200,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4201,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4202,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4203,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4204,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4205,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4206,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4207,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4208,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4209,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4210,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4211,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4212,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4213,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4214,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4215,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4216,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4217,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4218,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4219,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4220,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4221,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4222,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4223,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4224,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4225,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4226,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4227,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4228,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4229,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4230,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4231,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4232,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4233,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4234,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4235,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4236,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4237,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4238,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4239,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4240,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4241,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4242,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4243,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4244,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4245,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4246,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4247,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4248,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4249,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4250,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4251,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4252,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4253,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4254,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4255,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4256,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4257,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4258,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4259,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    "F1.23",
+    null
+   ],
+   "vince": [
+    "F1.23",
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4260,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4261,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4262,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4263,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4264,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4265,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4266,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4267,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4268,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4269,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4270,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4271,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4272,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4273,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4274,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4275,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4276,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4277,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4278,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4279,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4280,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4281,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4282,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4283,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4284,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4285,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4286,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4287,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4288,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4289,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4290,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4291,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4292,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4293,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4294,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4295,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4296,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4297,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4298,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4299,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4300,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4301,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4302,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4303,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4304,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4305,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4306,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4307,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4308,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4309,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4310,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4311,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4312,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4313,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4314,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4315,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4316,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4317,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4318,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4319,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4320,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4321,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4322,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4323,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4324,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4325,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4326,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4327,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4328,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4329,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4330,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4331,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4332,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4333,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4334,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4335,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4336,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4337,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4338,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4339,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4340,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4341,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4342,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4343,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4344,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4345,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4346,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4347,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4348,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4349,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4350,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4351,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4352,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4353,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4354,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4355,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4356,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4357,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4358,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4359,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4360,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4361,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4362,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4363,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4364,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4365,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4366,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4367,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4368,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4369,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4370,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4371,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4372,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4373,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4374,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4375,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4376,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4377,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4378,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4379,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4380,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4381,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4382,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4383,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4384,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4385,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4386,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4387,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4388,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4389,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4390,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4391,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4392,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4393,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4394,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4395,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4396,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4397,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4398,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4399,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4400,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4401,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4402,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4403,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4404,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  },
+  {
+   "t": 4405,
+   "pending": [
+    "You",
+    "ante"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": null,
+   "nudge": 4468,
+   "voice": [],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    3660,
+    4477
+   ],
+   "happened": [],
+   "moves": []
+  }
+ ],
+ "lines": [
+  {
+   "at": 1,
+   "row": {
+    "tick": 0,
+    "action": "play",
+    "id": "E1.01",
+    "kind": "line",
+    "at": [
+     0.6654,
+     1.2062,
+     -0.0014
+    ],
+    "source": "Donnie.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Donnie",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 252,
+   "row": {
+    "tick": 251,
+    "action": "play",
+    "id": "E1.02",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 361,
+   "row": {
+    "tick": 360,
+    "action": "play",
+    "id": "E1.03",
+    "kind": "line",
+    "at": [
+     0.6654,
+     1.2062,
+     -0.0014
+    ],
+    "source": "Donnie.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Donnie",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 546,
+   "row": {
+    "tick": 545,
+    "action": "play",
+    "id": "E1.04",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 908,
+   "row": {
+    "tick": 907,
+    "action": "play",
+    "id": "E1.05",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 1009,
+   "row": {
+    "tick": 1008,
+    "action": "play",
+    "id": "E1.06",
+    "kind": "line",
+    "at": [
+     -0.6556,
+     1.2607,
+     -0.0014
+    ],
+    "source": "Vince.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Vince",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 1068,
+   "row": {
+    "tick": 1067,
+    "action": "play",
+    "id": "E1.07",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 1229,
+   "row": {
+    "tick": 1228,
+    "action": "play",
+    "id": "E1.08",
+    "kind": "line",
+    "at": [
+     0.6654,
+     1.2062,
+     -0.0014
+    ],
+    "source": "Donnie.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Donnie",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 1421,
+   "row": {
+    "tick": 1420,
+    "action": "play",
+    "id": "E1.09",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 1543,
+   "row": {
+    "tick": 1542,
+    "action": "play",
+    "id": "E1.10",
+    "kind": "line",
+    "at": [
+     0.6654,
+     1.2062,
+     -0.0014
+    ],
+    "source": "Donnie.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Donnie",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 1694,
+   "row": {
+    "tick": 1693,
+    "action": "play",
+    "id": "E1.11",
+    "kind": "line",
+    "at": [
+     -0.6556,
+     1.2607,
+     -0.0014
+    ],
+    "source": "Vince.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Vince",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 1873,
+   "row": {
+    "tick": 1872,
+    "action": "play",
+    "id": "E1.12",
+    "kind": "line",
+    "at": [
+     0.6654,
+     1.2062,
+     -0.0014
+    ],
+    "source": "Donnie.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Donnie",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 2001,
+   "row": {
+    "tick": 2000,
+    "action": "play",
+    "id": "E1.13",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 2123,
+   "row": {
+    "tick": 2122,
+    "action": "play",
+    "id": "E1.14",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 2398,
+   "row": {
+    "tick": 2397,
+    "action": "play",
+    "id": "E1.19",
+    "kind": "line",
+    "at": [
+     -0.6556,
+     1.2607,
+     -0.0014
+    ],
+    "source": "Vince.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Vince",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 2523,
+   "row": {
+    "tick": 2522,
+    "action": "play",
+    "id": "E1.20",
+    "kind": "line",
+    "at": [
+     0.6654,
+     1.2062,
+     -0.0014
+    ],
+    "source": "Donnie.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Donnie",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 2673,
+   "row": {
+    "tick": 2672,
+    "action": "play",
+    "id": "E1.21",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 2840,
+   "row": {
+    "tick": 2839,
+    "action": "play",
+    "id": "E1.22",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 3141,
+   "row": {
+    "tick": 3140,
+    "action": "play",
+    "id": "E1.23",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 3221,
+   "row": {
+    "tick": 3220,
+    "action": "play",
+    "id": "E2.01",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 3521,
+   "row": {
+    "tick": 3520,
+    "action": "play",
+    "id": "D4.05",
+    "kind": "line",
+    "at": [
+     0.6654,
+     1.2062,
+     -0.0014
+    ],
+    "source": "Donnie.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Donnie",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 3709,
+   "row": {
+    "tick": 3708,
+    "action": "play",
+    "id": "D4.03",
+    "kind": "line",
+    "at": [
+     -0.6556,
+     1.2607,
+     -0.0014
+    ],
+    "source": "Vince.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Vince",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 3929,
+   "row": {
+    "tick": 3928,
+    "action": "play",
+    "id": "A1.10",
+    "kind": "line",
+    "at": [
+     -0.0065,
+     1.1303,
+     -0.5329
+    ],
+    "source": "Sal.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Sal",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  },
+  {
+   "at": 4220,
+   "row": {
+    "tick": 4219,
+    "action": "play",
+    "id": "F1.23",
+    "kind": "line",
+    "at": [
+     -0.6556,
+     1.2607,
+     -0.0014
+    ],
+    "source": "Vince.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "wordless:Vince",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  }
+ ],
+ "network": [],
+ "knock": 4147,
+ "refusal": 4169,
+ "playAt": 4220
+}

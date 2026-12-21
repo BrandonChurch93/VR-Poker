@@ -1,0 +1,204 @@
+{
+ "tick": 3,
+ "audio": [
+  {
+   "time": 14176.400000000373,
+   "tick": null,
+   "op": "packSlice",
+   "offset": 280767,
+   "length": 37096,
+   "sha": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c"
+  },
+  {
+   "time": 14179.700000000186,
+   "tick": null,
+   "op": "decode",
+   "length": 37096,
+   "sha": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c",
+   "resolved": {
+    "time": 14200.5,
+    "tick": null
+   },
+   "duration": 3.99
+  },
+  {
+   "time": 15336.799999999814,
+   "tick": null,
+   "op": "packSlice",
+   "offset": 2464895,
+   "length": 4930,
+   "sha": "ee9de6d12aad53a9ed1ef24323e8b9ce5c080ad45a0b976633cea6b2ad6eefea"
+  },
+  {
+   "time": 25482.299999999814,
+   "tick": 3,
+   "op": "start",
+   "args": [
+    7.586666666666667,
+    0
+   ],
+   "state": "running",
+   "clock": 7.586666666666667,
+   "decoded": {
+    "time": 14179.700000000186,
+    "tick": null,
+    "op": "decode",
+    "length": 37096,
+    "sha": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c",
+    "resolved": {
+     "time": 14200.5,
+     "tick": null
+    },
+    "duration": 3.99
+   }
+  }
+ ],
+ "input": [
+  {
+   "time": 17878.5,
+   "tick": null,
+   "name": "pointermove",
+   "x": 576,
+   "y": 716.5,
+   "target": "sit",
+   "trusted": true
+  },
+  {
+   "time": 17879.60000000056,
+   "tick": null,
+   "name": "click",
+   "x": 576,
+   "y": 716,
+   "target": "sit",
+   "trusted": true
+  }
+ ],
+ "frames": [
+  {
+   "tick": 3,
+   "ms": 27701.799999999814,
+   "note": "VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.\ntick 3, seed 1987, 84 draws, 179144 triangles, 1 samples\nsound: the first set (ogg audio/ogg; codecs=\"opus\"); 554 of 945 files loaded, 387 lines fetched and decoded when said, 0 not on the site, 0 not decoded, 4 of music not asked for yet, 23.8 MB; playing 6, guard held 0 times, 0.0 ms in all, deepest 0.00 dB (2.13 s not seen), limiter on, the fixed curve behind it"
+  }
+ ],
+ "changes": [
+  {
+   "t": 1,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.01",
+     0,
+     239,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [
+    {
+     "kind": "night_started",
+     "seed": 1987,
+     "nightNumber": 1,
+     "lastNightBust": false,
+     "startDollars": 200,
+     "tick": 0,
+     "hand": 0
+    },
+    {
+     "kind": "line_said",
+     "tick": 0,
+     "hand": 0,
+     "line": {
+      "speaker": "Donnie",
+      "lineId": "E1.01",
+      "words": "There he is! Guys, this is my buddy I was telling you about.",
+      "why": "E1.m01 (The first time you sit down: Sitting down), set off by night.start",
+      "momentId": "E1.m01",
+      "startTick": 0
+     }
+    }
+   ],
+   "moves": []
+  },
+  {
+   "t": 2,
+   "pending": [
+    "Sal",
+    "start_hand"
+   ],
+   "holds": [
+    null,
+    null
+   ],
+   "step": 120,
+   "nudge": null,
+   "voice": [
+    [
+     "E1.01",
+     0,
+     239,
+     null
+    ]
+   ],
+   "coming": [],
+   "men": [
+    null,
+    null,
+    null
+   ],
+   "vince": [
+    null,
+    "idle",
+    16,
+    720
+   ],
+   "happened": [],
+   "moves": []
+  }
+ ],
+ "afterKnock": [],
+ "lines": [
+  {
+   "at": 1,
+   "row": {
+    "tick": 0,
+    "action": "play",
+    "id": "E1.01",
+    "kind": "line",
+    "at": [
+     0.6654,
+     1.2062,
+     -0.0014
+    ],
+    "source": "Donnie.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Donnie",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+   }
+  }
+ ],
+ "network": []
+}
