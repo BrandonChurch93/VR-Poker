@@ -1,0 +1,67 @@
+ RUN  v4.1.12 <checkout>
+ ✓  unit  tests/B15105/reader.test.ts > a dry bank shot credits the first man only, without wetting him 6ms
+ ✓  unit  tests/B15105/reader.test.ts > a second grip invalidates the release even with stale lastHeld 24ms
+ ✓  unit  tests/B15105/reader.test.ts > never resurrects an expired flight from lastHeld 1ms
+ ✓  unit  tests/B15113/whole.test.ts > lighter: bank, later release and first man only; no item use 11ms
+ ✓  unit  tests/B15113/whole.test.ts > whiskey_bottle: bank, later release and first man only; no item use 1ms
+ ✓  unit  tests/B15113/whole.test.ts > beer: bank, later release and first man only; no item use 23ms
+ ✓  unit  tests/B15113/whole.test.ts > peanuts: bank, later release and first man only; no item use 1ms
+ ✓  unit  tests/B15113/whole.test.ts > quarters: bank, later release and first man only; no item use 1ms
+ ✓  unit  tests/B15113/whole.test.ts > camera: bank, later release and first man only; no item use 15ms
+ ✓  unit  tests/B15113/whole.test.ts > boombox: bank, later release and first man only; no item use 1ms
+ ✓  unit  tests/B15113/whole.test.ts > hairspray: bank, later release and first man only; no item use 0ms
+ ✓  unit  tests/B15113/whole.test.ts > flare: bank, later release and first man only; no item use 1ms
+ ✓  unit  tests/B15113/whole.test.ts > firecrackers: bank, later release and first man only; no item use 1ms
+ ✓  unit  tests/B15113/whole.test.ts > bottle_rocket: bank, later release and first man only; no item use 0ms
+ ✓  unit  tests/B15113/whole.test.ts > extinguisher: bank, later release and first man only; no item use 13ms
+ ✓  unit  tests/B15113/whole.test.ts > clippers: bank, later release and first man only; no item use 0ms
+ ✓  unit  tests/B15113/whole.test.ts > tonic: bank, later release and first man only; no item use 1ms
+ ✓  unit  tests/B15113/whole.test.ts > lighter: regrip cancels, new launch then expires even with stale lastHeld 1ms
+ ✓  unit  tests/B15113/whole.test.ts > whiskey_bottle: regrip cancels, new launch then expires even with stale lastHeld 18ms
+ ✓  unit  tests/B15113/whole.test.ts > beer: regrip cancels, new launch then expires even with stale lastHeld 2ms
+ ✓  unit  tests/B15113/whole.test.ts > peanuts: regrip cancels, new launch then expires even with stale lastHeld 1ms
+ ✓  unit  tests/B15113/whole.test.ts > quarters: regrip cancels, new launch then expires even with stale lastHeld 1ms
+ ✓  unit  tests/B15113/whole.test.ts > camera: regrip cancels, new launch then expires even with stale lastHeld 2ms
+ ✓  unit  tests/B15113/whole.test.ts > boombox: regrip cancels, new launch then expires even with stale lastHeld 1ms
+ ✓  unit  tests/B15113/whole.test.ts > hairspray: regrip cancels, new launch then expires even with stale lastHeld 0ms
+ ✓  unit  tests/B15113/whole.test.ts > flare: regrip cancels, new launch then expires even with stale lastHeld 0ms
+ ✓  unit  tests/B15113/whole.test.ts > firecrackers: regrip cancels, new launch then expires even with stale lastHeld 0ms
+ ✓  unit  tests/B15113/whole.test.ts > bottle_rocket: regrip cancels, new launch then expires even with stale lastHeld 0ms
+ ✓  unit  tests/B15113/whole.test.ts > extinguisher: regrip cancels, new launch then expires even with stale lastHeld 0ms
+ ✓  unit  tests/B15113/whole.test.ts > clippers: regrip cancels, new launch then expires even with stale lastHeld 6ms
+ ✓  unit  tests/B15113/whole.test.ts > tonic: regrip cancels, new launch then expires even with stale lastHeld 3ms
+ ✓  unit  tests/B15113/whole.test.ts > lighter: no receipt for untracked release, zero-speed drop or mismatched sale 1ms
+ ✓  unit  tests/B15113/whole.test.ts > whiskey_bottle: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > beer: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > peanuts: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > quarters: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > camera: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > boombox: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > hairspray: no receipt for untracked release, zero-speed drop or mismatched sale 10ms
+ ✓  unit  tests/B15113/whole.test.ts > flare: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > firecrackers: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > bottle_rocket: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > extinguisher: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > clippers: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > tonic: no receipt for untracked release, zero-speed drop or mismatched sale 0ms
+ ✓  unit  tests/B15113/whole.test.ts > lighter: room props retain the single-release lookup 0ms
+ ✓  unit  tests/B15113/whole.test.ts > whiskey_bottle: room props retain the single-release lookup 0ms
+ ✓  unit  tests/B15113/whole.test.ts > peanuts: room props retain the single-release lookup 0ms
+stdout | tests/B15113/camera.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stdout | tests/B15113/camera.test.ts > a second release cannot erase an airborne paid camera hit
+delivery 921 [ 0.21, 0.7875, 0.13 ] [ 0.20593407811071096, 0.8757001463439651, 0.212056505777113 ] 0.4514783149283535
+pickup 1007 bought.1 [ 0.21, 0.7875, 0.13 ] 0.45843787958905896
+launch {"launch":1063,"startP":[0.1440659,0.9017998,0.5279435],"stroke":[-0.018064689655172415,0.24121406896551728,-0.14268884012539187],"p":[0.12261491798514404,1.1861977875,0.3585072306677894],"v":[-0.2031599880702146,2.55015825,-1.6047144114402625],"where":"air","arm":0.45843787958905896}
+account {"debits":[40],"pending":[5,"ante","You",16],"now":[5,"ante","You",16],"events":["buy.card","buy.camera","hands.throw.sal"]}
+impact {"intervene":false,"launch":1063,"secondAt":1090,"grip2":null,"lastHeld":"bought.1","arm":0.45843787958905896,"maxLean":0.26,"before":0,"after":1,"marks":null,"sounds":[1094],"contacts":[{"what":"hit","id":"bought.1","at":[0.01826611597352705,1.1732983000000001,-0.4655038982561703],"speed":1.6008937881855605,"on":"Sal","tick":1094},{"what":"landed","id":"bought.1","at":[0.01933726481590621,0.7875,-0.41538991679595944],"speed":3.7445917499999997,"on":"felt","tick":1102},{"what":"landed","id":"bought.1","at":[0.01985038881391211,0.7875,-0.39138327504322123],"speed":0.361290825,"on":"felt","tick":1106}]}
+delivery 921 [ 0.21, 0.7875, 0.13 ] [ 0.20593407811071096, 0.8757001463439651, 0.212056505777113 ] 0.4514783149283535
+pickup 1007 bought.1 [ 0.21, 0.7875, 0.13 ] 0.45843787958905896
+launch {"launch":1063,"startP":[0.1440659,0.9017998,0.5279435],"stroke":[-0.018064689655172415,0.24121406896551728,-0.14268884012539187],"p":[0.12261491798514404,1.1861977875,0.3585072306677894],"v":[-0.2031599880702146,2.55015825,-1.6047144114402625],"where":"air","arm":0.45843787958905896}
+account {"debits":[40],"pending":[5,"ante","You",16],"now":[5,"ante","You",16],"events":["buy.card","buy.camera","hands.throw.sal"]}
+impact {"intervene":true,"launch":1063,"secondAt":1090,"grip2":"glass.You","lastHeld":"glass.You","arm":0.45843787958905896,"maxLean":0.26,"before":0,"after":1,"marks":null,"sounds":[1094],"contacts":[{"what":"hit","id":"bought.1","at":[0.01826611597352705,1.1732983000000001,-0.4655038982561703],"speed":1.6008937881855605,"on":"Sal","tick":1094},{"what":"landed","id":"bought.1","at":[0.01933726481590621,0.7875,-0.41538991679595944],"speed":3.7445917499999997,"on":"felt","tick":1102},{"what":"landed","id":"bought.1","at":[0.01985038881391211,0.7875,-0.39138327504322123],"speed":0.361290825,"on":"felt","tick":1106}]}
+ ✓  unit  tests/B15113/camera.test.ts > a second release cannot erase an airborne paid camera hit 7818ms
+ Test Files  3 passed (3)
+      Tests  49 passed (49)
+   Start at  01:43:45
+   Duration  16.95s (transform 15.46s, setup 0ms, import 21.45s, tests 8.02s, environment 0ms)

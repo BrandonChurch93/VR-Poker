@@ -1,0 +1,12 @@
+ RUN  v4.1.12 <checkout>
+ ✓  unit  tests/B15113/special.test.ts > die still has its own throw response 2ms
+ ✓  unit  tests/B15113/special.test.ts > quarter still has its own throw response 0ms
+ ✓  unit  tests/B15113/special.test.ts > dart still has its own throw response 0ms
+ ✓  unit  tests/B15113/special.test.ts > ball still has its own throw response 0ms
+ ✓  unit  tests/B15113/special.test.ts > a loose cracker is not its parent string 0ms
+ ✓  unit  tests/B15113/special.test.ts > a nut is not its bowl 0ms
+ ✓  unit  tests/B15113/special.test.ts > the initial drink classification is not an ordinary object 0ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  01:44:18
+   Duration  2.99s (transform 2.27s, setup 0ms, import 2.81s, tests 5ms, environment 0ms)
