@@ -2,7 +2,7 @@
 
 Run from a clean detached L checkout using Node in module mode on the JavaScript below, with OUT pointing at an empty directory outside the measured worktree. No changes to the product or the test suite are needed. The controller calibration precedes both inputs; the first measured betting gesture begins after the player's turn. This is a stepped browser capture, not a real-time or full-hand test.
 
-The initial diagnostic, before the ACTIVE option, is reproduced exactly in commit a1517e53. ACTIVE=1 sends a new pose each moving tick, aims the left pinch 15 mm over the centre of the intended ten as it approaches, leans the head and keeps the initial right-hand pose with a closed pinch. That right hand starts on the fan, not the stake. The change of source is made with the money hand open. Only the emulator receives the requested head, finger and wrist or controller poses; the live game chooses what is actually held.
+The initial diagnostic, before the ACTIVE option, is reproduced exactly in commit a1517e53. ACTIVE=1 sends a new pose each moving tick, aims the left pinch 15 mm over the centre of the intended ten as it approaches, leans the head and keeps the initial right-hand pose with a closed pinch. This was intended to support the fan, but the right hand was empty by the player's turn. The change of source is made with the money hand open. Only the emulator receives the requested head, finger and wrist or controller poses; the live game chooses what is actually held.
 
 ```js
 import {createServer} from 'vite';

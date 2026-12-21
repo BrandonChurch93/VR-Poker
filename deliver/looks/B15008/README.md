@@ -17,6 +17,14 @@ In the live hand.after-draw preset, seed 1987, Donnie opened for $20. The player
 
 The [tick log](active/hand.jsonl) contains 347 consecutive post-turn states, 6818–7164, all with $800 total. The reader reported one stack twice. The game accepted just the second attempt and counted both tens. The wallet's physical money also came to $170. The [browser error list](active/hand-browser.json) is empty. The first direction ended December 20 at 5:50:39 PM MT.
 
+## Controller to tracked hand
+
+The reverse session gave the same single refusal at event 6984 and the same one $20 call at event 7163. The controller gripped stack.You.12 from state 6849 through 6907. The left hand was empty with requested pinch 0 on either side of 6985→6986, when the reader changed from controller to tracked. The new tracked grip held stack.You.13 from 7023 through 7086. Both original tens ended in the pot. The closing physical wallet was $170, the pot $80, the next turn Vince's.
+
+The [reverse tick log](active/controller.jsonl) also has 347 consecutive states after the turn. Both readers agreed about the input type at every recorded payment tick. In each run, all 346 states before 7164 showed $190 and $60; all 347 showed $800 total. The [reverse browser error list](active/controller-browser.json) is empty. The [combined capture log](active/trace.log) ends at 6:00:05 PM MT, exit 0. All eight JPEGs were viewed and matched their recorded SHA-256.
+
+Reverse stereo views: [first ten held at 6880](active/controller-1-held.jpg), [short at 6985](active/controller-2-short.jpg), [second ten held at 7054](active/controller-3-held.jpg), [after at 7164](active/controller-4-end.jpg). The pictures look similar because the trajectories target the same places. Use the recorded input kinds and tick events to distinguish the sessions.
+
 ## How to read the evidence
 
 The [CLI recipe](method.md) uses a local Vite server, the stock iwer Meta Quest 3 profile, a click on Sit down, the stock controller calibration and ACTIVE=1. It sends head and wrist poses, finger curls and pinch, or controller poses, trigger and squeeze. No game action or hold ID is submitted to the game. The built-in preset plays to the opening of the last round. Each active motion tick uses a new XR pose. The public test clock steps through waiting intervals holding the last sampled pose. This is not wall-clock performance or a new stereo picture for every waiting tick.

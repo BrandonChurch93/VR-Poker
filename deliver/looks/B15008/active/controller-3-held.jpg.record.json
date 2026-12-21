@@ -1,0 +1,80 @@
+{
+  "agent": "stereo_change_referee",
+  "commit": "f61b14f98e931ae7ce7a3dabcb382cad50e67450",
+  "tree": "e38c737f6088b6706aa1483d73efe4b5dab0c2c3",
+  "clean": true,
+  "browser": "159.0.8154.6",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "platform": "linux",
+    "node": "v20.20.2"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "preset": "hand.after-draw",
+  "seed": 1987,
+  "tier": "rough",
+  "pageCanvas": [
+    480,
+    270
+  ],
+  "session": "iwer Meta Quest 3 emulator; local Vite; not hardware",
+  "first": "controller",
+  "stage": "3-held",
+  "tick": 7054,
+  "frame": 184,
+  "kinds": {
+    "left": "tracked",
+    "right": "tracked"
+  },
+  "mode": "hand",
+  "pending": {
+    "actor": "You",
+    "what": "turn"
+  },
+  "due": 20,
+  "past": 1,
+  "cash": 190,
+  "pot": 60,
+  "total": 800,
+  "left": "stack.You.13",
+  "right": null,
+  "pinch": 0,
+  "wr": [
+    -0.285847,
+    0.8177524,
+    0.4572744
+  ],
+  "stacks": [
+    [
+      "stack.You.12",
+      null,
+      [
+        -0.095,
+        0.755,
+        0.0649999
+      ],
+      true,
+      "pile"
+    ],
+    [
+      "stack.You.13",
+      "left",
+      [
+        -0.2783088,
+        0.7943651,
+        0.3313839
+      ],
+      false,
+      "pile"
+    ]
+  ],
+  "format": [
+    1280,
+    720
+  ],
+  "file": "controller-3-held.jpg",
+  "bytes": 462939,
+  "sha256": "da34e1aef5c3328e35419a1146a4c1282a0d9724dc0e9ddb774b719fea8a7879",
+  "made": "12/20/2026, 5:58:05 PM MT"
+}
