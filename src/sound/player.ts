@@ -1207,9 +1207,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
           if (row.kind !== "line" || row.loop || !source.buffer || v.startedAt > audio.currentTime || stopLater.has(key)) continue;
           const elapsed = row.offsetTicks + Math.max(0, world.tick - row.tick - 1);
           if (elapsed / clock.tickHz * row.rate < source.buffer.duration) continue;
-          // An unread cut normally keeps its fall on return. After a refused
-          // wake the old voice can sound before the next draw: retire it here
-          // only if its own ordinary cut has also run out on the game clock.
+          // After a refused wake an expired cut can sound before the next draw.
+          // As in handle, atWord needs a word tail only for a delayed voice.
+          // Keep every held voice and any fall still due on the game clock.
           let keepCut = false;
           let reused = false;
           for (let i = cursor; i < log.length; i++) {
@@ -1218,7 +1218,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
             if (next.action === "play") reused = true;
             if (next.action !== "stop" || next.id !== row.id) continue;
             const fade = Math.max(next.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds);
-            keepCut = reused || next.kind !== "line" || !!next.atWord || v.behindTicks !== 0 ||
+            keepCut = reused || next.kind !== "line" || v.behindTicks !== 0 ||
               !ownsPause.refusedWake?.() || (world.tick - next.tick - 1) / clock.tickHz < fade;
             break; // Never consume rows here; handle still sees them in order.
           }
