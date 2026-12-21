@@ -1,0 +1,58 @@
+Mon Dec 21 17:18:34 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop
+{
+  reason: [32m'stop'[39m,
+  tick: [33m127[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [33m2.066666666666667[39m,
+  connected: [33mfalse[39m
+}
+
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop 123ms
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace
+{
+  reason: [32m'replace'[39m,
+  tick: [33m127[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [33m2.066666666666667[39m,
+  connected: [33mfalse[39m
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent
+{
+  reason: [32m'silent'[39m,
+  tick: [33m127[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [33m2.066666666666667[39m,
+  connected: [33mfalse[39m
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural
+{
+  reason: [32m'natural'[39m,
+  tick: [33m210[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [33m2.066666666666667[39m,
+  connected: [33mfalse[39m
+}
+
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace 3ms
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > checks a pending frame on refusal, not before, without needing another draw 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > keeps a valid frozen reply through a mismatched stop and refused resume 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > does not retire a started held word on the frozen clock 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > normal running cancellation still removes the pending reply 2ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  17:18:36
+   Duration  2.85s (transform 1.96s, setup 0ms, import 2.52s, tests 139ms, environment 0ms)
+
+vitest=0
+Mon Dec 21 17:18:39 UTC 2026
+tsc=0
+Mon Dec 21 17:18:48 UTC 2026

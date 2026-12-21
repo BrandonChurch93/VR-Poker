@@ -1,0 +1,113 @@
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop
+{
+  reason: [32m'stop'[39m,
+  tick: [33m127[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [1mnull[22m,
+  connected: [33mtrue[39m
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace
+{
+  reason: [32m'replace'[39m,
+  tick: [33m127[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [1mnull[22m,
+  connected: [33mtrue[39m
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent
+{
+  reason: [32m'silent'[39m,
+  tick: [33m127[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [1mnull[22m,
+  connected: [33mtrue[39m
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural
+{
+  reason: [32m'natural'[39m,
+  tick: [33m210[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [1mnull[22m,
+  connected: [33mtrue[39m
+}
+
+ × |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop 129ms
+   → expected null to be 2.066666666666667 // Object.is equality
+ × |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace 3ms
+   → expected null to be 2.066666666666667 // Object.is equality
+ × |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent 2ms
+   → expected null to be 2.066666666666667 // Object.is equality
+ × |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural 2ms
+   → expected null to be 2.066666666666667 // Object.is equality
+ × |unit| tests/B16784/wake.test.ts > checks a pending frame on refusal, not before, without needing another draw 3ms
+   → actual value must be number or bigint, received "object"
+ ✓ |unit| tests/B16784/wake.test.ts > keeps a valid frozen reply through a mismatched stop and refused resume 3ms
+ ✓ |unit| tests/B16784/wake.test.ts > does not retire a started held word on the frozen clock 2ms
+ × |unit| tests/B16784/wake.test.ts > normal running cancellation still removes the pending reply 3ms
+   → expected 'suspended' to be 'running' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop
+ FAIL  |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace
+ FAIL  |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent
+ FAIL  |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural
+AssertionError: expected null to be 2.066666666666667 // Object.is equality
+
+[32m- Expected:[39m
+2.066666666666667
+
+[31m+ Received:[39m
+null
+
+ ❯ tests/B16784/wake.test.ts:87:27
+     85|     s.audio.currentTime = s.old.started!.when + 0.01;
+     86|     console.log({ reason, tick, scheduled: s.old.started!.when, stoppe…
+     87|     expect(s.old.stopped).toBe((due + 1) / hz);
+       |                           ^
+     88|     expect(s.old.reaches(s.audio.destination)).toBe(false);
+     89|     s.sync(tick + 1 + (reason === "natural" ? 0 : 14));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |unit| tests/B16784/wake.test.ts > checks a pending frame on refusal, not before, without needing another draw
+TypeError: actual value must be number or bigint, received "object"
+ ❯ tests/B16784/wake.test.ts:105:25
+    103|   expect(s.old.stopped).toBeNull();
+    104|   expect(await rejection).toBe(false);
+    105|   expect(s.old.stopped).toBeLessThan(s.old.started!.when);
+       |                         ^
+    106|   expect(s.old.reaches(s.audio.destination)).toBe(false);
+    107| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |unit| tests/B16784/wake.test.ts > normal running cancellation still removes the pending reply
+AssertionError: expected 'suspended' to be 'running' // Object.is equality
+
+Expected: [32m"running"[39m
+Received: [31m"suspended"[39m
+
+ ❯ Object.wake tests/B16784/wake.test.ts:70:25
+     68|     audio.resume = resume;
+     69|     expect(await visibility.visibility.retryStart()).toBe(true);
+     70|     expect(audio.state).toBe("running");
+       |                         ^
+     71|   }
+     72|   return { old, audio, files, play, stop, sync, deny, wake };
+ ❯ tests/B16784/wake.test.ts:133:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 2 passed (8)
+   Start at  17:18:16
+   Duration  2.76s (transform 1.90s, setup 0ms, import 2.44s, tests 149ms, environment 0ms)
+
