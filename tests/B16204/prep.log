@@ -1,0 +1,22 @@
+X.part00: OK
+X.part01: OK
+X.part02: OK
+stage.part00: OK
+stage.part01: OK
+stage.part02: OK
+AI.tsv: OK
+X.tsv: OK
+stage.tsv: OK
+base.tsv 12703 8eca32acfb633d758a59eaa427054325de28dd13735730dc4d67b8932a7f542f
+x.tsv 12703 5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f
+x.tar.gz 119915151 b7b130e87ca5f811332b5bbc7c05d60cfec91f95cf19df6bd0a2779e06a7b012
+stage.tsv 16388 739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df
+stage.tar.gz 135003276 068ef2c1f318e3c2f750bdb69081ab881c9ea1614b31ffbea378fefdc829ed4c
+  128 base.tsv
+  166 stage.tsv
+  128 x.tsv
+  422 total
+{"time":"2026-12-21T10:34:55.158Z","event":"inventory","phase":"before","root":"stage","files":166,"sha":"739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df"}
+{"time":"2026-12-21T10:34:55.343Z","event":"inventory","phase":"before","root":"x","files":128,"sha":"5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f"}
+{"time":"2026-12-21T10:34:55.549Z","event":"expected","target":"packs/audio-12.59ccbcad.bin","key":"audio/mp3/sfx/flare.burn.mp3","offset":4361472,"length":265556,"packSha":"59ccbcade1d945cf21dfdf4fd9429aad18cee6b3a1c18c88b03d27cf7301e4cb","clipSha":"86e66d9eadaded465397c830f4fa761d6fc5b761fe61284fab9500f1ac2ef47d","oldSha":"1ea8a2ed64cf541f030646eabba01386073e44fb155952dd0414817b635f4362","newSha":"0085a31c79fb1bda097729dc0e0f61108795b67e4b330202aa2c2b023c446236","indexSha":"9d6773cad5048bc7e338b4ac222926aaad89f3e7f23b1761090315db65ac563d","firstLoadPacks":4,"oldIndex":"packs/audio-index.9d6773ca.json","newIndex":"packs/audio-index.1ed9ac90.json"}
+Mon Dec 21 03:34:55 MST 2026
