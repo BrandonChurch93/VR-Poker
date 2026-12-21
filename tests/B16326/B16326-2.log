@@ -1,0 +1,42 @@
+2026-12-21T11:51:09,569555583+00:00
+  PID  PGID
+24398 24396
+setup 8905912320
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+init 8905908224
+Initialized empty Git repository in /home/user/workspace/out/work/B16326/.git/
+objects 8905818112
+sparse 8905801728
+checkout 8905793536
+Already on 'agent/b16326-caption'
+046997a4676188e5d3a6ac71ede749528652ee55
+501296b9643e0049bd621eb739bfb867b371495f
+deps 8526872576
+audio 8522776576
+pins 8490704896
+64b7b2c0d9c0abf4fa1de7673f2e86c030f2542f
+../B16326-input.wav: OK
+e941aa3db14593a135a22e379e7d273d4bbd10a6149a41477026cff3a48c8e80  ../B16227-input/R.json
+[STREAM]
+codec_name=pcm_s16le
+sample_rate=48000
+channels=2
+time_base=1/48000
+duration_ts=8016000
+[/STREAM]
+done 8490708992
+2026-12-21T11:51:16,486583446+00:00
