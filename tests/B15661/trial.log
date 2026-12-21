@@ -1,0 +1,52 @@
+B15661 trial 2/3 bytes free 9623597056
+Mon Dec 21 05:44:28 UTC 2026
+50d317ea2a78cfb4408c27ec606aeb34a5694908
+c819930f616afe016580ab70e3dfffa03078b29f
+10e6bdb5e6ef5e00772578562906fe7a9a3bea7dda7d5f34274a41597aae46c4  tests/B15661/pads.test.ts
+ae8c0e35ea067254654b437c6633dd49b3e1ba3f5d0bc093f9b8b135ebbb0b38  src/hands/sources/mouse.ts
+
+ RUN  v4.1.12 /home/user/workspace/B15661
+
+stdout | tests/B15661/pads.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B15661/pads.test.ts > key on seat: requires a full second of real contact after travel; fires once
+{"method":"key","p":"seat","at":[0.3282884548402062,0.23459395138752873],"start":738,"contact":785,"travel":47,"longest":61,"fired":845,"hold":60,"presses":[["watch.seat",845]],"moves":[],"grips":[],"funds":[20,3,0,0],"pending":{"actor":"You","what":"ante"},"over":false}
+
+stdout | tests/B15661/pads.test.ts > key on leave: requires a full second of real contact after travel; fires once
+{"method":"key","p":"leave","at":[0.40763022132998183,-0.3207533019479846],"start":708,"contact":758,"travel":50,"longest":61,"fired":818,"hold":60,"presses":[["watch.leave",818]],"moves":["leave"],"grips":[],"funds":[20,3,0,0],"pending":{"actor":"Sal","what":"end_night"},"over":true}
+
+stdout | tests/B15661/pads.test.ts > pointer on seat: requires a full second of real contact after travel; fires once
+{"method":"pointer","p":"seat","at":[0.3282884548402062,0.23459395138752873],"start":738,"contact":785,"travel":47,"longest":61,"fired":845,"hold":60,"presses":[["watch.seat",845]],"moves":[],"grips":[],"funds":[20,3,0,0],"pending":{"actor":"You","what":"ante"},"over":false}
+
+stdout | tests/B15661/pads.test.ts > pointer on leave: requires a full second of real contact after travel; fires once
+{"method":"pointer","p":"leave","at":[0.40763022132998183,-0.3207533019479846],"start":708,"contact":758,"travel":50,"longest":61,"fired":818,"hold":60,"presses":[["watch.leave",818]],"moves":["leave"],"grips":[],"funds":[20,3,0,0],"pending":{"actor":"Sal","what":"end_night"},"over":true}
+
+stdout | tests/B15661/pads.test.ts > no hover, short hold, slide-in, off-and-back, cross-pad or delayed commit; fresh attempt required
+cancel sameTick contact 1173 no late action 1454
+cancel return contact 1504 no late action 1802
+cancel otherPad contact 1852 no late action 2150
+cancel up contact 2200 no late action 2481
+cancel cancel contact 2531 no late action 2812
+cancel source contact 2862 no late action 3151
+
+stdout | tests/B15661/pads.test.ts > outside-pad dial, H and ordinary house-card pickup remain available; occupied hand cannot leave
+{"started":970,"grab":991,"reopened":848,"picks":[991],"dispatch":[{"event":"buy.card","man":null,"moment":"G1.m01","raisedTick":991,"dispatchedTick":991,"givenTick":992}],"setup":[{"tick":848,"move":{"do":"thing","name":"watch.help","man":null,"happenedTick":848}},{"tick":992,"move":{"do":"thing","name":"buy.card","man":null,"happenedTick":991}}],"before":[20,3,0,0],"now":[20,3,0,0]}
+{"occupied":[],"held":"house_card","funds":[20,3,0,0]}
+
+ ✓ |unit| tests/B15661/pads.test.ts (7 tests) 29553ms
+   ✓ key on seat: requires a full second of real contact after travel; fires once  6620ms
+   ✓ key on leave: requires a full second of real contact after travel; fires once  2738ms
+   ✓ pointer on seat: requires a full second of real contact after travel; fires once  2137ms
+   ✓ pointer on leave: requires a full second of real contact after travel; fires once  2182ms
+   ✓ no hover, short hold, slide-in, off-and-back, cross-pad or delayed commit; fresh attempt required  9779ms
+   ✓ an ordinary drag starting outside cannot slide onto Leave; no stale pad after Help closes  2944ms
+   ✓ outside-pad dial, H and ordinary house-card pickup remain available; occupied hand cannot leave  3075ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:44:31
+   Duration  35.20s (transform 4.49s, setup 0ms, import 5.45s, tests 29.55s, environment 0ms)
+
+worker exit 0
+Mon Dec 21 05:45:06 UTC 2026
