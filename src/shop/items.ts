@@ -409,16 +409,16 @@ export const applyItemUseAction = (
 
     case "camera": {
       const rechargeTicks = secondsToTicks(c.shop.cameraRechargeSeconds, c);
-      if (
-        recovery.room.lastCameraFlashTick !== null &&
-        tick - recovery.room.lastCameraFlashTick < rechargeTicks
-      ) {
+      if (recovery.room.lastCameraFlashTick !== null &&
+          tick - recovery.room.lastCameraFlashTick < rechargeTicks) {
         return { events: [], sounds: [], blocked: true, notes: ["flash_recharging"] };
       }
       recovery.room.lastCameraFlashTick = tick;
-      sounds.push({ id: "camera.shot", tick, source: "camera" });
-      sounds.push({ id: "camera.print", tick, source: "camera" });
-      sounds.push({ id: "camera.charge", tick, source: "camera" });
+      // The hand reader validates the camera's order against its thing id. A scripted snap has no physical grip.
+      const source = heldItem?.kind === "camera" && !heldItem.scripted ? "thing:" + heldItem.uid : "camera";
+      sounds.push({ id: "camera.shot", tick, source });
+      sounds.push({ id: "camera.print", tick, source });
+      sounds.push({ id: "camera.charge", tick, source });
 
       const validSubject = isManName(action.centerMan) ? action.centerMan : null;
       recovery.room.prints.push({
@@ -675,7 +675,7 @@ export const applyItemUseAction = (
 
     case "clippers":
       if (action.kind === "switch_on") {
-        sounds.push({ id: "clip.on", tick, source: "clippers" });
+        sounds.push({ id: "clip.on", tick, source: clipSwitchSource(action, heldItem) });
         // ONE VOICE FOR THE CLIPPERS (the lead's B3517 (5), by the sound's owner's rule, Dec 8, 2026): clip.buzz is a
         // loop (sound/sounds.json: "while the clippers run"), asked for here alone, under one key, and no cut asks
         // for it again. Before, every cut that found no hair left asked for it anew with no key and no loop: five
@@ -689,7 +689,7 @@ export const applyItemUseAction = (
       }
       if (action.kind === "switch_off" || action.kind === "let_go") {
         // Switched off: the click, and the voice ends. Let go of: the voice ends, no click (nobody threw the switch).
-        if (action.kind === "switch_off") sounds.push({ id: "clip.off", tick, source: "clippers" });
+        if (action.kind === "switch_off") sounds.push({ id: "clip.off", tick, source: clipSwitchSource(action, heldItem) });
         if (!action[HAND_CUTS]) {
           stopClippersCut(recovery, tick, sounds);
           stopClippersBuzz(recovery, tick, sounds);
@@ -931,3 +931,7 @@ const resolveTonicShake = (
   }
   return { events: [{ event: "use.tonic.nothing.vince", heldItem }], sounds, notes: ["hair_already_whole"] };
 };
+
+// Only the hand reader identifies the switched pair. The buzz and cut remain shared.
+const clipSwitchSource = (action: Clippers, held: HeldItemContext | null): string =>
+  action[HAND_CUTS] && held?.kind === "clippers" && !held.scripted ? "thing:" + held.uid : "clippers";
