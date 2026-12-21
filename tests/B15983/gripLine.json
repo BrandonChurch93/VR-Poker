@@ -1,0 +1,87 @@
+[
+  {
+    "grip": "card fan",
+    "status": "pass",
+    "detail": "held five cards for 161 ticks, raised for 97; deepest 2.47 mm, thumb 7.333 mm from its seat, closed by tick 7; five back in their own places within 0 mm"
+  },
+  {
+    "grip": "single card",
+    "status": "pass",
+    "detail": "held 151 ticks in its core grip; deepest 1.85 mm, thumb 6.66 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "banded stack",
+    "status": "pass",
+    "detail": "held 151 ticks in its core grip; deepest -0.01 mm, thumb 0.14 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "roll",
+    "status": "pass",
+    "detail": "held 144 ticks in its core grip; deepest 0 mm, thumb 6.23 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "whiskey glass",
+    "status": "pass",
+    "detail": "held 160 ticks in its core grip; deepest -0.04 mm, thumb 3.95 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "whiskey bottle",
+    "status": "pass",
+    "detail": "held 168 ticks in its core grip; deepest -0.04 mm, thumb 2.48 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "beer bottle",
+    "status": "pass",
+    "detail": "held 162 ticks in its core grip; deepest -0.09 mm, thumb 1.86 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "bottle opener",
+    "status": "pass",
+    "detail": "held 144 ticks in its core grip; deepest 2 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "lighter",
+    "status": "pass",
+    "detail": "held 144 ticks in its core grip; deepest 0.97 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "peanut",
+    "status": "pass",
+    "detail": "held 144 ticks in its core grip; deepest 1.31 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "dice",
+    "status": "pass",
+    "detail": "held 144 ticks in its core grip; deepest 0.77 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "car keys",
+    "status": "pass",
+    "detail": "held 144 ticks in its core grip; deepest 0 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "lamp chain",
+    "status": "pass",
+    "detail": "held the handle 29 ticks; deepest 0.034 mm, thumb and index gaps 0.013 and 0 mm, closed by tick 6; one pull of 55 mm, 0 mm extension after release, poker decision unchanged"
+  },
+  {
+    "grip": "ranking card",
+    "status": "pass",
+    "detail": "held 151 ticks in its core grip; deepest 1.74 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "house card",
+    "status": "pass",
+    "detail": "held 151 ticks in its core grip; deepest 1.77 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "cigar",
+    "status": "pass",
+    "detail": "held 144 ticks in its core grip; deepest 0.61 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  },
+  {
+    "grip": "cigar cutter",
+    "status": "pass",
+    "detail": "held 144 ticks in its core grip; deepest 3.89 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim"
+  }
+]
