@@ -555,6 +555,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
   // A return to this night rereads the same rows. Only the exact line that sounded can
   // have a bookmark. null means it has no remaining voice; the next night has fresh rows.
   const spoken = new WeakMap<SoundEvent, number | null>();
+  // A return to the same frozen night rereads its log inside the late-start
+  // grace. Distinct taps can share both an id and a tick.
+  const startedLoose = new WeakSet<SoundEvent>();
   const keyed = new Map<string, Voice>();
   const loose = new Set<Voice>();
   /** Loops, music, lines, and on-demand clips whose file had not arrived when their row came: started as soon as it has. */
@@ -858,6 +861,8 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     const fade = row.loop ? Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds) : row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
     ramp(gain.gain, row.gain * level, fade, radioAt > now ? radioAt : undefined);
     source.start(startAt, offset);
+    if (row.kind === "sound" && row.key === null && !row.loop && audio.state === "running" && startAt <= now)
+      startedLoose.add(row);
     if (row.kind === "line" && !row.loop && row.key !== null) spoken.set(row, null);
     const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: movingSource(row.source), behindTicks: bookmark == null && fromFirstSample && !row.loop ? lateTicks + (putOff ? Math.ceil((startAt - now) * clock.tickHz - 1e-6) : 0) : 0, startedAt: startAt, into: offset, under, furtherDb };
     if (row.key !== null) {
@@ -883,6 +888,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
   };
 
   const play = (row: SoundEvent, worldTick: number) => {
+    if (startedLoose.has(row)) return;
     if (row.key !== null) givenUp.delete(row.key);
     // B2264 (2)-(3): A line the talk started silent is stamped on the row itself; pass it over and count it via skip(row) without re-asking or holding it in waiting.
     if (row.kind === "line" && row.silent) {
