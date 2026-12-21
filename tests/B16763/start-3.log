@@ -1,0 +1,22 @@
+Mon Dec 21 16:56:02 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16763/held-witness.test.ts > D1.m15: early first-line work frees the decoder for Sal; the older wants hold his whole reply
+{"page":false,"origin":271,"wants":[],"waits":["D1.164","D1.165"],"never":[],"jobs":[{"id":"D1.164","asked":432,"ready":493},{"id":"D1.165","asked":432,"ready":704},{"id":"D1.166","asked":432,"ready":705}]}
+{"page":false,"rows":[{"id":"D1.164","ms":4.5,"at":432,"start":493,"lag":61,"frames":108960,"first":1660,"last":103311},{"id":"D1.165","ms":3.3,"at":688,"start":704,"lag":16,"frames":88800,"first":1339,"last":83315},{"id":"D1.166","ms":2.7,"at":811,"start":811,"lag":0,"frames":69120,"first":1764,"last":63776}]}
+
+stdout | tests/B16763/held-witness.test.ts > D1.m15: early first-line work frees the decoder for Sal; the older wants hold his whole reply
+{"page":true,"origin":271,"wants":["D1.164"],"waits":[],"never":[],"jobs":[{"id":"D1.164","asked":0,"ready":61},{"id":"D1.165","asked":432,"ready":643},{"id":"D1.166","asked":432,"ready":644}]}
+{"page":true,"rows":[{"id":"D1.164","ms":4.5,"at":432,"start":432,"lag":0,"frames":108960,"first":1660,"last":103311},{"id":"D1.165","ms":3.3,"at":688,"start":688,"lag":0,"frames":88800,"first":1339,"last":83315},{"id":"D1.166","ms":2.7,"at":811,"start":811,"lag":0,"frames":69120,"first":1764,"last":63776}]}
+
+ ✓  unit  tests/B16763/held-witness.test.ts > D1.m15: early first-line work frees the decoder for Sal; the older wants hold his whole reply 581ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:56:04
+   Duration  3.31s (transform 2.00s, setup 0ms, import 2.57s, tests 583ms, environment 0ms)
+
+vitest=0
+tsc=0
+Mon Dec 21 16:56:17 UTC 2026

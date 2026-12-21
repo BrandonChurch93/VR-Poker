@@ -1,0 +1,42 @@
+Mon Dec 21 16:55:27 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace
+
+ ×  unit  tests/B16763/held-witness.test.ts > D1.m15: early first-line work frees the decoder for Sal; the older wants hold his whole reply 738ms
+   → expected [] to deeply equal [ 'D1.164', 'D1.165', 'D1.166' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16763/held-witness.test.ts > D1.m15: early first-line work frees the decoder for Sal; the older wants hold his whole reply
+AssertionError: expected [] to deeply equal [ 'D1.164', 'D1.165', 'D1.166' ]
+
+- Expected
++ Received
+
+- [
+-   "D1.164",
+-   "D1.165",
+-   "D1.166",
+- ]
++ []
+
+ ❯ run tests/B16763/held-witness.test.ts:118:38
+    116|       if (player.stats().waitingForFile) waits.push(...talk.started.ma…
+    117|     }
+    118|     expect(lines.map(l => l.lineId)).toEqual(ids);
+       |                                      ^
+    119|     expect(jobs.map(j => j.id)).toEqual(ids);
+    120|     const never = clips.filter(c => !audio.starts.some(s => s.buffer =…
+ ❯ tests/B16763/held-witness.test.ts:149:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  16:55:29
+   Duration  3.51s (transform 2.06s, setup 0ms, import 2.61s, tests 739ms, environment 0ms)
+
+vitest=1
+tsc=0
+Mon Dec 21 16:55:42 UTC 2026
