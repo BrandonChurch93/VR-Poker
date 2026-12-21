@@ -1,0 +1,68 @@
+Mon Dec 21 12:41:26 UTC 2026
+eceb7df972c9a4cd24ce2df2eaf4ec9d8dd18f08
+1d72b092659d80994c6a39350549498f6635c7099cc935a517537db76ac22c52  tests/B16365/camera-tap.test.ts
+29a75a544e04a42a0857f741357bd5aa9187a7a3c8bbedb60323579e9f09149b  src/hands/sources/mouse.ts
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16389492736 9738309632  63% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16365 --reporter=verbose --no-color
+
+
+ RUN  v4.1.12 /home/user/workspace/B16355
+
+stdout | tests/B16365/camera-tap.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16365/camera-tap.test.ts > paid camera: an entire T tap between steps after putting down and taking again fires exactly once
+pickup { tick: [33m2173[39m, id: [32m'bought.1'[39m, held: [32m'bought.1'[39m, grab: [33m1998[39m, pinch: [33m0[39m }
+pickup { tick: [33m2944[39m, id: [32m'bought.1'[39m, held: [32m'bought.1'[39m, grab: [33m2769[39m, pinch: [33m0[39m }
+regrip {
+  first: [33m2268[39m,
+  second: [33m3039[39m,
+  closed: [33m0[39m,
+  open: [33m0[39m,
+  flashes: [ [33m2268[39m ],
+  shots: [ [33m2268[39m ],
+  prints: [ { id: [32m'print_1'[39m, tick: [33m2268[39m, developedAt: [33m2508[39m, subject: [32m'Sal'[39m } ]
+}
+
+stdout | tests/B16365/camera-tap.test.ts > blur, switching away and releasing the camera defeat a tap; holding through recharge never repeats
+pickup { tick: [33m2173[39m, id: [32m'bought.1'[39m, held: [32m'bought.1'[39m, grab: [33m1998[39m, pinch: [33m0[39m }
+
+ × |unit| tests/B16365/camera-tap.test.ts > paid camera: an entire T tap between steps after putting down and taking again fires exactly once 11284ms
+   → expected [ 2268 ] to deeply equal [ 2268, 3039 ]
+ ✓ |unit| tests/B16365/camera-tap.test.ts > blur, switching away and releasing the camera defeat a tap; holding through recharge never repeats 8307ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16365/camera-tap.test.ts > paid camera: an entire T tap between steps after putting down and taking again fires exactly once
+AssertionError: expected [ 2268 ] to deeply equal [ 2268, 3039 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    2268,[22m
+[32m-   3039,[39m
+[2m  ][22m
+
+ ❯ check tests/B16365/camera-tap.test.ts:48:21
+     46|   const sound = (id: string) => w.sound.events.filter(r => r.id === id…
+     47|   const check = (ticks: number[]) => {
+     48|     expect(flashes).toEqual(ticks);
+       |                     ^
+     49|     expect(sound("camera.shot")).toEqual(ticks);
+     50|     expect(sound("camera.charge")).toEqual(ticks);
+ ❯ tests/B16365/camera-tap.test.ts:101:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  12:41:29
+   Duration  24.43s (transform 3.73s, setup 0ms, import 4.61s, tests 19.65s, environment 0ms)
+
+Mon Dec 21 12:41:53 UTC 2026
+exit 1

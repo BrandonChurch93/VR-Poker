@@ -1,0 +1,37 @@
+Mon Dec 21 12:40:54 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16389361664 9738440704  63% /
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch                lead/join-b16361 -> FETCH_HEAD
+Switched to a new branch 'agent/b16365-camera-tap'
+eceb7df972c9a4cd24ce2df2eaf4ec9d8dd18f08 07aba5fbd2abd60ad7f968896f7072b4e811f6b8 e5d02889d07fc7ae0066fb58d4330317eacdce5d
+100644 blob 32db6a0b515180eb46200ead3eaf40f857f2bd29	audio/FORMAT.json
+100644 blob 2711c8ef8df9cac46f3d4573daa3ab9b33e768d0	references/approved/MANIFEST.sha256
+100644 blob 62797056bca1ccb936ce81cbc61d2a97d3c659f8	src/hands/sources/mouse.ts
+100644 blob 5cc466e8e1a54ec19daf95c3216521609a08e487	tests/B16332/print.test.ts
+100644 blob 79c980bc0df02ea44d6e037c14cd976efe972d2a	tests/hands.aim-served.test.ts
+100644 blob 7b12332c34c4a5717e72134fea62ad8279599709	tests/hands.camera-lens.test.ts
+100644 blob 9e15fce50c776d11d015ebdd0c828d7387163709	tests/lean-camera/pickup.test.ts
+100644 blob 03b091dc398cd5f5314487f800ddf1f32c870d2f	tests/shop.nomoney.pins.json
+040000 tree 610f1c1c50c24ab6bd045a2c91a2388fb961e3d6	config
+040000 tree 392a6a1fded9d7e8b7176278505237823fb9b70a	script
+040000 tree 5f2bc3335377f763b63047d02a1e5c0550981934	tests
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+/home/user/workspace/B16355/out/verified
+?? out/check/
+?? out/verified/
+Mon Dec 21 12:40:56 UTC 2026
