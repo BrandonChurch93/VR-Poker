@@ -1,0 +1,33 @@
+619f39edf7fe4176b8e9b39d88a35fed4cba5e40
+0db1e33e0db48615703f0c63b5b766670559820d
+3e9b233e18873ab0a9fd592bc3f4d45b169e8a344791506c900e9c5c7938bf7b  src/ui/page/page.ts
+1c1673fcfb63ac0a864f37c6e3feb08a95d28f7c2a083c0f352fcd972afea91b  tests/page.headset-hint-b15665.test.ts
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20233699328 5894103040  78% /
+               total        used        free      shared  buff/cache   available
+Mem:            7957        1102        1272          25        5915        6854
+Swap:              0           0           0
+2026-12-21T09:32:51,422242976+00:00
+  PID  PGID COMMAND
+18523 18522 bash
+
+ RUN  v4.1.12 /home/user/workspace/v82
+
+ ✓  unit  tests/page.headset-hint-b15665.test.ts (27 tests) 202ms
+ ✓  unit  tests/tools.framed.test.ts (6 tests) 8ms
+ ✓  unit  tests/ui.ownpage.test.ts (8 tests) 7ms
+ ✓  unit  tests/page.blocked-lobby-b15485.test.ts (3 tests) 26ms
+
+ Test Files  4 passed (4)
+      Tests  44 passed (44)
+   Start at  09:32:53
+   Duration  1.06s (transform 189ms, setup 0ms, import 213ms, tests 243ms, environment 0ms)
+
+
+real	0m3.211s
+user	0m2.851s
+sys	0m0.635s
+2026-12-21T09:32:54,637567697+00:00
+exit=0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20233695232 5894107136  78% /
