@@ -42,6 +42,7 @@ it("counts only the first uninterrupted neck stream through Donnie after sipping
   const sip:number[]=[], caught:number[]=[], misses:number[]=[], near:number[]=[], hits:number[]=[];
   const errors:string[]=[], premature:number[]=[], samples:unknown[]=[];
   let sliding=false, attitude:Vec3 | undefined, peak=0, deep=0, out=0, received=0;
+  let minLipY=Infinity, minC=Infinity, firstHeadY:number|undefined, peakRise=0;
   const check=(ok:boolean,tick:number,why:string)=>{if(!ok && errors.length<12) errors.push(tick+":"+why);};
   const step = (count=1) => {
     for (let i=0;i<count;i++) {
@@ -97,6 +98,10 @@ it("counts only the first uninterrupted neck stream through Donnie after sipping
         };
         const p=local(sub(lip,h.p)), v=local([0,-1,0]);
         const A=dot(v,v), B=dot(p,v), C=dot(p,p)-1, disc=B*B-A*C;
+        firstHeadY??=h.p[1];
+        minLipY=Math.min(minLipY,lip[1]-h.p[1]);
+        minC=Math.min(minC,C);
+        peakRise=Math.max(peakRise,h.p[1]-firstHeadY);
         const entry=disc<0 ? Infinity : (-B-Math.sqrt(disc))/A;
         const through=entry>=0 && entry<lip[1]-floor.y;
         const distance=dist(bottle.p,h.p);
@@ -182,8 +187,10 @@ it("counts only the first uninterrupted neck stream through Donnie after sipping
     const fixed=hands.right, arm=sub(fixed.p,mouthPointOf(bottle));
     const move=(to:Vec3,n:number)=>go("right",{...fixed,p:add(to,arm)},n,[.211,.147,-.365]);
     move([.735,1.424,.108],36);
-    step(8);
-    move(add(w.men.Donnie.headDrawn!.p,[-.04,.16,.038]),24);
+    // Lift 75 mm during the eight ticks over the miss, then keep that
+    // clearance over the moving head. The tilt and horizontal path are fixed.
+    move([.735,1.499,.108],8);
+    move(add(w.men.Donnie.headDrawn!.p,[-.04,.235,.038]),24);
     step(30);
     expect(limits.arm).toBeLessThanOrEqual(.56);
     expect(limits.speed).toBeLessThanOrEqual(2.2);
@@ -204,6 +211,6 @@ it("counts only the first uninterrupted neck stream through Donnie after sipping
     const span=(a:number[])=>[a[0],a.at(-1),a.length];
     console.log("B15664",JSON.stringify({limits,locked,turn,tick:w.tick,errors,sip:span(sip),glass:span(caught),
       misses:span(misses),near:span(near),hits:span(hits),deep,received,out,samples,premature:span(premature),
-      peak,wet:w.shop.marks.Donnie.wetUntil,contacts:contacts(),shots:shots()}));
+      minLipY,minC,firstHeadY,peakRise,peak,wet:w.shop.marks.Donnie.wetUntil,contacts:contacts(),shots:shots()}));
   }
 },50000);
