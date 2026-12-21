@@ -1,0 +1,91 @@
+Mon Dec 21 14:06:29 UTC 2026
+11388841984
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m<checkout>[39m
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: dry
+[22m[39m{"mode":"dry","tick":662,"starts":1,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: set down
+[22m[39m{"mode":"set down","tick":662,"starts":1,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"air"}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: sip
+[22m[39m{"mode":"sip","tick":662,"starts":1,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"sip":661,"where":"hand"}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: hidden
+[22m[39m{"mode":"hidden","tick":662,"starts":1,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: set
+[22m[39m{"mode":"set","tick":663,"starts":1,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"],[661,"set","thing:beer_bottle.0"]],"where":"hand"}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: stop
+[22m[39m{"mode":"stop","tick":662,"starts":1,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: live
+[22m[39m{"mode":"live","tick":662,"starts":1,"expected":1,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: ordinary
+[22m[39m{"mode":"ordinary","tick":662,"starts":1,"expected":1,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: dry[32m 150[2mms[22m[39m
+[31m   → expected [ FakeSource{ kind: 'source', …(12) } ] to have a length of +0 but got 1[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: set down[32m 10[2mms[22m[39m
+[31m   → expected [ FakeSource{ kind: 'source', …(12) } ] to have a length of +0 but got 1[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: sip[32m 6[2mms[22m[39m
+[31m   → expected [ FakeSource{ kind: 'source', …(12) } ] to have a length of +0 but got 1[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: hidden[32m 6[2mms[22m[39m
+[31m   → expected [ FakeSource{ kind: 'source', …(12) } ] to have a length of +0 but got 1[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: set[32m 6[2mms[22m[39m
+[31m   → expected [ FakeSource{ kind: 'source', …(12) } ] to have a length of +0 but got 1[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: stop[32m 5[2mms[22m[39m
+[31m   → expected [ FakeSource{ kind: 'source', …(12) } ] to have a length of +0 but got 1[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: live[32m 8[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: ordinary[32m 5[2mms[22m[39m
+[31m   → expected 1 to be close to 1.0166666666666666, received difference is 0.016666666666666607, but expected 5e-11[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 7 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: dry
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: set down
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: sip
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: hidden
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: set
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: stop
+[31m[1mAssertionError[22m: expected [ FakeSource{ kind: 'source', …(12) } ] to have a length of +0 but got 1[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/B16452/hold.test.ts:[2m144:22[22m[39m
+    [90m142|[39m     [34mexpect[39m(w[33m.[39msound[33m.[39mevents)[33m.[39m[34mtoEqual[39m(log)[33m;[39m
+    [90m143|[39m     [34munchanged[39m()[33m;[39m
+    [90m144|[39m     [34mexpect[39m([34mstarts[39m())[33m.[39m[34mtoHaveLength[39m([33mNumber[39m(flowing))[33m;[39m
+    [90m   |[39m                      [31m^[39m
+    [90m145|[39m     [35mif[39m (mode [33m===[39m [32m"stop"[39m) {
+    [90m146|[39m       [35mfor[39m ([35mlet[39m i [33m=[39m [34m1[39m[33m;[39m i [33m<[39m holdTicks[33m;[39m i[33m++[39m) { [34mstep[39m()[33m;[39m [34mdraw[39m()[33m;[39m }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: ordinary
+[31m[1mAssertionError[22m: expected 1 to be close to 1.0166666666666666, received difference is 0.016666666666666607, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16452/hold.test.ts:[2m160:34[22m[39m
+    [90m158|[39m     [35mconst[39m node [33m=[39m [34mstarts[39m()[[34m0[39m][33m;[39m
+    [90m159|[39m     const pan = audio.made.find(n => n instanceof FakePanner && node.r…
+    [90m160|[39m     expect(node.started?.offset).toBeCloseTo(1 + (w.tick - origin - 1)…
+    [90m   |[39m                                  [31m^[39m
+    [90m161|[39m     [34mexpect[39m(pan[33m?.[39mat)[33m.[39m[34mtoEqual[39m(owner[33m.[39mp)[33m;[39m
+    [90m162|[39m     expect(rows().map(r => r.action)).toEqual(owner === b ? ["play", "…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 14:06:32
+[2m   Duration [22m 3.32s[2m (transform 2.27s, setup 0ms, import 2.93s, tests 198ms, environment 0ms)[22m
+
+Mon Dec 21 14:06:35 UTC 2026
+exit=1
