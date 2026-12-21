@@ -680,6 +680,8 @@ export interface WorkMemory {
   speedWas: Record<HandSide, number>;
   /** The man a slow hand has landed on and not yet come to rest on: the act is named where it rests. */
   slowOn: Record<HandSide, ManName | null>;
+  /** Last open, unobstructed sample of a pending brush, classified in that tick's head axes. */
+  brush: Record<HandSide, { tick: number; man: ManName; act: HandOnManAction } | null>;
   /** First open wrist after a break; resting there is not an approach. */
   resumedAt: Record<HandSide, "waiting" | Vec3 | null>;
   /** What each hand held on the last tick, and the tick each man's thing was last heard taken hold of, by thing id. */
@@ -729,6 +731,7 @@ export const newWorkMemory = (): WorkMemory => ({
   touchEndedAt: { left: -1e9, right: -1e9 },
   speedWas: { left: 0, right: 0 },
   slowOn: { left: null, right: null },
+  brush: { left: null, right: null },
   resumedAt: { left: null, right: null },
   heldWas: { left: null, right: null },
   grabbedAt: new Map(),
@@ -1953,7 +1956,13 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
       }
     }
     mem.fistWas[side] = closed;
+    // A direct change of person cannot finish the old landing with the new man's wrist sample.
+    if (withHim !== null && mem.slowOn[side] !== withHim) mem.slowOn[side] = null;
     const waits = mem.slowOn[side];
+    const previous = mem.brush[side];
+    mem.brush[side] = null;
+    const clearBrush = st?.holds === null && !unavailable && !threw && !closed && !more?.blockedBy &&
+      atGlass === null && mem.heldOn[side] === null;
     // A HAND HELD BACK AT HIS FACE ON ITS WAY TO THE GLASS HE DRINKS FROM (the lead's B8420: the hands' head gate
     // stops the hand a hand's length from the glass at his mouth, and a pat was said two ticks before the hold).
     // A slow landing with the wrist at that glass waits: a closing there is the hold and no pat is said of it; a
@@ -1968,8 +1977,14 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
       if (mem.heldOn[side] === waits) {
         // The hold said it.
       } else if (rests !== null && rests.thing === "jacket" && rests.byBone) out.push({ kind: "grab", man: "Vince", thing: "jacket" });
+      else if (withHim === null && clearBrush && previous?.man === waits && previous.tick === tick - 1)
+        out.push(previous.act);
       else out.push(slow(waits, real));
       mem.slowOn[side] = null;
+    } else if (waits !== null && man === waits && clearBrush && isPlace(real)) {
+      // Keep replacing it during the stroke: where he was touched last, not where it began
+      // or where the empty hand has already gone on the first tick outside.
+      mem.brush[side] = { tick, man: waits, act: slow(waits, real) };
     }
     if (man === null && mem.touching[side] !== null) mem.touchEndedAt[side] = tick;
     if (withHim === null && !closed) mem.heldOn[side] = null;
