@@ -1,0 +1,98 @@
+3/3 Offline audit. Estimate 5 minutes, cap 10 minutes including receipt. Single visit stopped at 06:28:23 after stalled transfer; listener idle pending expiry.
+2026-12-21T06:28:25,990210306-07:00
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17892139008 8235663360  69% /
+4c3acad50615d3a5080c6f3bd34b3bb52b980507276bb96fee680b79ad5eb41f pic-3806.png
+624ac1f6529baca5c8cc1e97c221c4e6ec6000f9a1da279278ef412d24124bd4 pic-3966.png
+1b7c2d005e9715c414e845fd71546913aef7722ef6e45eb2702ff7d0051a40b7 pic-4070.png
+fb7b4dfff0df631de5a2ef1f1c45db4940ee0057a108fb0d7aabe7dfb9630759 pic-4550.png
+b26bab107d95b7559e01661bac98332ef8f33ba93e535b620ea4337a5c461e81 pic-5258.png
+{
+  hz: 48000,
+  first: 0,
+  end: 65979008,
+  blocks: 4024,
+  gaps: undefined,
+  errors: undefined,
+  partial: true
+}
+Inferred sample rate from AudioContext/received block count (partial) 47927.48012994647
+[
+  {
+    id: 'D1.08',
+    picture: 'pic-3806.png',
+    start: 59773536,
+    end: 59890416
+  },
+  {
+    id: 'D1.09',
+    picture: 'pic-3966.png',
+    start: 62311776,
+    end: 62359776
+  },
+  {
+    id: 'D1.10',
+    picture: 'pic-4070.png',
+    start: 63976608,
+    end: 64048608
+  },
+  {
+    id: 'A6.23',
+    picture: 'pic-4550.png',
+    start: 71642560,
+    end: 71680960
+  },
+  {
+    id: 'B6.01',
+    picture: 'pic-5258.png',
+    start: 82933024,
+    end: 82999744
+  }
+]
+D1.08 matched sample 59557729 exclusive end 59674609 search from 59197536 L/R [lag, normalized correlation, samples, nulls [relative lag, correlation]] [[360193,0.7739568789007119,116880,[[-192000,0.009672033331648709],[192000,-0.000509235663317287],[-233760,0.02249664572791532],[233760,0.014224387135920202]]],[360193,0.7745220125846206,116880,[[-192000,0.0038710466189415906],[192000,-0.005106349835655374],[-233760,0.0022160291731264355],[233760,0.017445635105598035]]]]
+D1.09 matched sample 62051416 exclusive end 62099416 search from 61735776 L/R [lag, normalized correlation, samples, nulls [relative lag, correlation]] [[315671,0.5911585615244226,48000,[[-192000,0.0012622269111950725],[192000,0.003854239237315325],[-96000,0.01041721832517088],[96000,0.011819220215985395]]],[315640,0.8670637898247777,48000,[[-192000,0.003140594622097555],[192000,0.02085977990850043],[-96000,-0.0030759926850656306],[96000,0.00628035801321327]]]]
+D1.10 matched sample 63716441 exclusive end 63788441 search from 63400608 L/R [lag, normalized correlation, samples, nulls [relative lag, correlation]] [[315833,0.889478936689707,72000,[[-192000,0.0032490910992070744],[192000,0.01020743611641615],[-144000,-0.02938457984642554],[144000,-0.00944324054865592]]],[315862,0.7987970761471102,72000,[[-192000,-0.016744752096282716],[192000,0.014224530899769883],[-144000,-0.0334701883842039],[144000,0.007713711798041396]]]]
+A6.23 capture discontinuity or missing samples
+B6.01 capture discontinuity or missing samples
+{
+  spans: 7,
+  choice: {
+    first: 59365729,
+    last: 60229729,
+    seconds: 18,
+    score: 103,
+    ids: [ 'D1.08' ]
+  }
+}
+{
+  first: 59365729,
+  last: 60229729,
+  seconds: 18,
+  peak: 0.726595401763916,
+  leftRms: 0.038236722320059625,
+  rightRms: 0.03941155400401015,
+  sideDifferenceRms: 0.012547309050568814,
+  pcm: 'e18a9310a1ff646c0e4d16146d099b5a0cf182b709676ca88125d671e4e3f581',
+  wav: '3b1233cf1f2eabeacf090666e326c29cc821e6b0385b7bb9d9668b2b6d302d3d'
+}
+D1.08 relative matched seconds 4 6.435
+D1.09 relative matched seconds 55.9518125 56.9518125
+D1.10 relative matched seconds 90.63983333333333 92.13983333333333
+
+real	0m4.219s
+user	0m6.087s
+sys	0m0.891s
+[STREAM]
+codec_name=pcm_f32le
+sample_rate=48000
+channels=2
+duration_ts=864000
+duration=18.000000
+[/STREAM]
+e72d11c25706cd81028c514cc0faf01ed72540ea99a12b8b8bdd276ff18b7426  tests/B16385/exchange.vtt
+3b1233cf1f2eabeacf090666e326c29cc821e6b0385b7bb9d9668b2b6d302d3d  tests/B16385/exchange.wav
+WEBVTT
+
+00:00:04.000 --> 00:00:06.435
+Sal: Kid, your friend doesn't say much.
+2026-12-21T06:28:30,293575589-07:00

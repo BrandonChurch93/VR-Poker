@@ -1,0 +1,77 @@
+B16385 2/3 continued: real live WebGL, 23m combined estimate, cap 46m incl stock build. Remaining hard cap 2550s.
+2026-12-21T05:50:56,634038895-07:00
+dc277787954f822e88dbb93b623b1222d806f242b18ab0ec59f85a1ff4ab5ade  tests/B16385/watch.js
+f42b2a909a7c9f6be82303a1f63cf36db2ee8a7273280fcceddeba2e15e5520b  tests/B16385/tap.js
+caa35e3e3261686c0c280879bc7fdf084331733cd834b2b8f9d528b0ab18f98f  tests/B16385/loopback.mjs
+ac8907da071a086aaecf98f6e01b6abbad3063748baf9fd866f5a69166c72c7b  out/work/embedded/build.json
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17275854848 8851947520  67% /
+{"utc":"2026-12-21T12:50:56.792Z","pin":"a8dd5ed500cfca3a0bcc298665adf6ec59ed7639","ids":{"6a306ca1664d049b8e3b1381fe1903aed94a7cb2f4ec60b8017f807c682ae513":"D1.08","e92adb62273ab60cbf7413b7d635059161bb21357df7a063d4991b16f30784b0":"D1.09","dd196153fcd3b0cc53efbb4105b2509dd69b174e27d67a99c3db06d90e8c43ac":"D1.10","718e57673f4be372223acd33198a6e1944133fca20ccf10273346bebba74dc38":"A6.23","314f5f3fc9fce6852114f32375b533827c3df2e1869f1ce1c0338ae9eccf970d":"B6.01"},"fx":"packs/audio-3.f3a21145.bin","index":"3e952cdb7f4d132ba5720699194cf3e1d305fd26cef02bd56970bfcb3895b2d3","files":[["assets/index-C5V2d8TE.js","4acc754bda918e83b24ab262849f16a39beca416796bfe70e50a6c1b1464fddb"]]}
+{"utc":"2026-12-21T12:50:56.797Z","ready":true}
+{"utc":"2026-12-21T12:50:59.277Z","free":8851943424}
+{"utc":"2026-12-21T12:50:59.680Z","asset":"models/hands/left-hand.rough.glb","bytes":1826140}
+{"utc":"2026-12-21T12:50:59.684Z","asset":"models/hands/right-hand.rough.glb","bytes":1783424}
+{"utc":"2026-12-21T12:50:59.686Z","asset":"models/table/table.rough.glb","bytes":1508532}
+{"utc":"2026-12-21T12:50:59.692Z","asset":"models/table/table_props.rough.glb","bytes":2355900}
+{"utc":"2026-12-21T12:50:59.697Z","asset":"assets/men/sal-head.rough.glb","bytes":3397200}
+{"utc":"2026-12-21T12:50:59.704Z","asset":"assets/men/sal-body.rough.glb","bytes":4391100}
+{"utc":"2026-12-21T12:50:59.709Z","asset":"assets/men/vince-body.rough.glb","bytes":1445796}
+{"utc":"2026-12-21T12:50:59.712Z","asset":"assets/men/donnie-head.rough.glb","bytes":3406476}
+{"utc":"2026-12-21T12:50:59.720Z","asset":"assets/men/vince-head.rough.glb","bytes":3539896}
+{"utc":"2026-12-21T12:50:59.723Z","asset":"assets/men/donnie-body.rough.glb","bytes":1644264}
+{"utc":"2026-12-21T12:50:59.725Z","asset":"models/room/room.rough.glb","bytes":1064560}
+{"utc":"2026-12-21T12:51:00.241Z","asset":"packs/manifest.json","bytes":2036}
+{"utc":"2026-12-21T12:51:00.246Z","asset":"packs/audio-index.1ed9ac90.json","bytes":152870}
+{"utc":"2026-12-21T12:51:00.257Z","asset":"packs/audio-0.4b152eda.bin","bytes":1606636}
+{"utc":"2026-12-21T12:51:00.673Z","asset":"packs/faces.caf5b18c.json","bytes":2042117}
+{"utc":"2026-12-21T12:51:00.674Z","asset":"packs/audio-1.a97f341f.bin","bytes":1096754}
+{"utc":"2026-12-21T12:51:00.732Z","asset":"packs/audio-4.9d7c64c0.bin","bytes":709139}
+{"utc":"2026-12-21T12:51:00.734Z","asset":"packs/audio-2.58815cdf.bin","bytes":7290503}
+{"utc":"2026-12-21T12:51:00.740Z","asset":"packs/audio-3.f3a21145.bin","bytes":6344489}
+{"utc":"2026-12-21T12:51:04.825Z","asset":"packs/faces-later.decf76b4.json","bytes":1272956}
+{"utc":"2026-12-21T12:51:14.262Z","asset":"packs/audio-6.97409e0f.bin","bytes":7596035}
+{"utc":"2026-12-21T12:51:17.939Z","progress":{"tick":0,"ac":0.010666666666666666,"ms":18664,"draws":0,"blocks":0,"lines":[],"lastDraw":null},"fxBytes":18432}
+{"utc":"2026-12-21T12:52:57.448Z","progress":{"tick":300,"ac":99.47733333333333,"ms":118173,"draws":75,"blocks":291,"lines":[],"lastDraw":{"tick":300,"ac":98.136,"ms":116828.29999999981}},"fxBytes":119808}
+{"utc":"2026-12-21T12:54:34.772Z","progress":{"tick":600,"ac":196.744,"ms":215492,"draws":150,"blocks":572,"lines":[],"lastDraw":{"tick":600,"ac":195.488,"ms":214231.7000000002}},"fxBytes":219136}
+{"utc":"2026-12-21T12:56:09.942Z","closed":{"path":"packs/audio-3.f3a21145.bin","total":6344489,"sent":317440,"began":1797857460740,"last":1797857769931,"closed":1797857769942}}
+{"utc":"2026-12-21T12:56:09.985Z","asset":"packs/audio-3.f3a21145.bin","bytes":6344489}
+{"utc":"2026-12-21T12:56:12.544Z","progress":{"tick":900,"ac":294.464,"ms":313266.0999999996,"draws":225,"blocks":858,"lines":[],"lastDraw":{"tick":900,"ac":293.192,"ms":311996}},"fxBytes":3072}
+{"utc":"2026-12-21T12:57:49.506Z","progress":{"tick":1200,"ac":391.4053333333333,"ms":410230.2999999998,"draws":300,"blocks":1146,"lines":[],"lastDraw":{"tick":1200,"ac":390.152,"ms":408984.0999999996}},"fxBytes":102400}
+{"utc":"2026-12-21T12:59:26.167Z","progress":{"tick":1500,"ac":488.02666666666664,"ms":506888.2999999998,"draws":375,"blocks":1425,"lines":[],"lastDraw":{"tick":1500,"ac":486.704,"ms":505567.5}},"fxBytes":201728}
+{"utc":"2026-12-21T13:01:03.207Z","progress":{"tick":1800,"ac":585.008,"ms":603929.4000000004,"draws":450,"blocks":1710,"lines":[],"lastDraw":{"tick":1800,"ac":583.7146666666666,"ms":602634.4000000004}},"fxBytes":301056}
+{"utc":"2026-12-21T13:01:10.860Z","closed":{"path":"packs/audio-3.f3a21145.bin","total":6344489,"sent":308224,"began":1797857769985,"last":1797858070077,"closed":1797858070860}}
+{"utc":"2026-12-21T13:01:10.894Z","asset":"packs/audio-5.b5a218a3.bin","bytes":4900840}
+{"utc":"2026-12-21T13:01:12.418Z","asset":"packs/audio-3.f3a21145.bin","bytes":6344489}
+{"utc":"2026-12-21T13:02:40.992Z","progress":{"tick":2100,"ac":682.72,"ms":701715.7999999998,"draws":525,"blocks":1995,"lines":[],"lastDraw":{"tick":2100,"ac":681.408,"ms":700405.4000000004}},"fxBytes":91136}
+{"utc":"2026-12-21T13:04:19.091Z","progress":{"tick":2400,"ac":780.5653333333333,"ms":799796.9000000004,"draws":600,"blocks":2282,"lines":[],"lastDraw":{"tick":2400,"ac":779.272,"ms":798491.4000000004}},"fxBytes":191488}
+{"utc":"2026-12-21T13:05:57.316Z","progress":{"tick":2700,"ac":878.7173333333334,"ms":898037.9000000004,"draws":675,"blocks":2570,"lines":[],"lastDraw":{"tick":2700,"ac":877.3546666666666,"ms":896656.8000000007}},"fxBytes":291840}
+{"utc":"2026-12-21T13:06:20.965Z","closed":{"path":"packs/audio-3.f3a21145.bin","total":6344489,"sent":316416,"began":1797858072419,"last":1797858380566,"closed":1797858380965}}
+{"utc":"2026-12-21T13:06:41.897Z","asset":"packs/audio-3.f3a21145.bin","bytes":6344489}
+{"utc":"2026-12-21T13:07:36.545Z","progress":{"tick":3000,"ac":977.8346666666666,"ms":997266.3000000007,"draws":750,"blocks":2858,"lines":[],"lastDraw":{"tick":3000,"ac":976.512,"ms":995934.9000000004}},"fxBytes":56320}
+{"utc":"2026-12-21T13:09:15.838Z","progress":{"tick":3300,"ac":1076.9093333333333,"ms":1096544,"draws":825,"blocks":3152,"lines":[],"lastDraw":{"tick":3300,"ac":1075.5786666666668,"ms":1095207.1999999993}},"fxBytes":157696}
+{"utc":"2026-12-21T13:10:54.836Z","progress":{"tick":3602,"ac":1175.816,"ms":1195559.6999999993,"draws":900,"blocks":3438,"lines":[],"lastDraw":{"tick":3602,"ac":1174.4933333333333,"ms":1194235.0999999996}},"fxBytes":259072}
+{"utc":"2026-12-21T13:11:42.501Z","closed":{"path":"packs/audio-3.f3a21145.bin","total":6344489,"sent":308224,"began":1797858401898,"last":1797858702062,"closed":1797858702501}}
+{"utc":"2026-12-21T13:11:59.844Z","asset":"packs/audio-3.f3a21145.bin","bytes":6344489}
+{"utc":"2026-12-21T13:12:08.302Z","name":"pic-3806.png","bytes":405255,"sha":"4c3acad50615d3a5080c6f3bd34b3bb52b980507276bb96fee680b79ad5eb41f"}
+{"utc":"2026-12-21T13:12:34.797Z","progress":{"tick":3902,"ac":1275.704,"ms":1295520.0999999996,"draws":975,"blocks":3731,"lines":["D1.08"],"lastDraw":{"tick":3902,"ac":1274.392,"ms":1294206.5}},"fxBytes":35840}
+{"utc":"2026-12-21T13:13:01.255Z","name":"pic-3966.png","bytes":406913,"sha":"624ac1f6529baca5c8cc1e97c221c4e6ec6000f9a1da279278ef412d24124bd4"}
+{"utc":"2026-12-21T13:13:35.939Z","name":"pic-4070.png","bytes":407034,"sha":"1b7c2d005e9715c414e845fd71546913aef7722ef6e45eb2702ff7d0051a40b7"}
+{"utc":"2026-12-21T13:14:14.968Z","progress":{"tick":4202,"ac":1375.7013333333334,"ms":1395689.0999999996,"draws":1050,"blocks":4023,"lines":["D1.08","D1.09","D1.10"],"lastDraw":{"tick":4202,"ac":1374.3786666666667,"ms":1394372.4000000004}},"fxBytes":139264}
+{"utc":"2026-12-21T13:15:55.339Z","progress":{"tick":4502,"ac":1475.9493333333332,"ms":1496061.3000000007,"draws":1125,"blocks":4317,"lines":["D1.08","D1.09","D1.10"],"lastDraw":{"tick":4502,"ac":1474.6266666666668,"ms":1494737.8000000007}},"fxBytes":241664}
+{"utc":"2026-12-21T13:16:15.943Z","name":"pic-4550.png","bytes":409380,"sha":"fb7b4dfff0df631de5a2ef1f1c45db4940ee0057a108fb0d7aabe7dfb9630759"}
+{"utc":"2026-12-21T13:17:04.988Z","closed":{"path":"packs/audio-3.f3a21145.bin","total":6344489,"sent":312320,"began":1797858719844,"last":1797859024023,"closed":1797859024988}}
+{"utc":"2026-12-21T13:17:35.192Z","progress":{"tick":4802,"ac":1575.7173333333333,"ms":1595915.4000000004,"draws":1200,"blocks":4609,"lines":["D1.08","D1.09","D1.10","A6.23"],"lastDraw":{"tick":4802,"ac":1574.4533333333334,"ms":1594654.1999999993}},"fxBytes":312320}
+{"utc":"2026-12-21T13:19:14.407Z","progress":{"tick":5102,"ac":1674.7733333333333,"ms":1695126.5999999996,"draws":1275,"blocks":4900,"lines":["D1.08","D1.09","D1.10","A6.23"],"lastDraw":{"tick":5102,"ac":1673.4293333333333,"ms":1693779}},"fxBytes":312320}
+{"utc":"2026-12-21T13:19:30.246Z","asset":"packs/audio-3.f3a21145.bin","bytes":6344489}
+{"utc":"2026-12-21T13:20:11.405Z","name":"pic-5258.png","bytes":409602,"sha":"b26bab107d95b7559e01661bac98332ef8f33ba93e535b620ea4337a5c461e81"}
+{"utc":"2026-12-21T13:20:53.544Z","progress":{"tick":5402,"ac":1773.8586666666667,"ms":1794268.5999999996,"draws":1350,"blocks":5189,"lines":["D1.08","D1.09","D1.10","A6.23","B6.01"],"lastDraw":{"tick":5402,"ac":1772.5653333333332,"ms":1792972.4000000004}},"fxBytes":86016}
+{"utc":"2026-12-21T13:22:42.209Z","closed":{"path":"packs/audio-3.f3a21145.bin","total":6344489,"sent":196608,"began":1797859170246,"last":1797859361344,"closed":1797859362209}}
+{"utc":"2026-12-21T13:24:49.750Z","asset":"packs/audio-3.f3a21145.bin","bytes":6344489}
+{"utc":"2026-12-21T13:24:56.485Z","asset":"packs/audio-3.f3a21145.bin","bytes":6344489}
+{"utc":"2026-12-21T13:24:56.492Z","closed":{"path":"packs/audio-3.f3a21145.bin","total":6344489,"sent":1024,"began":1797859496485,"last":1797859496488,"closed":1797859496492}}
+{"utc":"2026-12-21T13:26:29.247Z","asset":"packs/audio-3.f3a21145.bin","bytes":6344489}
+{"utc":"2026-12-21T13:26:29.259Z","closed":{"path":"packs/audio-3.f3a21145.bin","total":6344489,"sent":1024,"began":1797859589247,"last":1797859589249,"closed":1797859589259}}
+{"utc":"2026-12-21T13:26:57.624Z","asset":"packs/audio-3.f3a21145.bin","bytes":6344489}
+{"utc":"2026-12-21T13:26:57.637Z","closed":{"path":"packs/audio-3.f3a21145.bin","total":6344489,"sent":1024,"began":1797859617625,"last":1797859617625,"closed":1797859617637}}
+{"utc":"2026-12-21T13:28:02.896Z","asset":"packs/audio-3.f3a21145.bin","bytes":6344489}
+{"utc":"2026-12-21T13:28:02.902Z","closed":{"path":"packs/audio-3.f3a21145.bin","total":6344489,"sent":1024,"began":1797859682897,"last":1797859682898,"closed":1797859682902}}
