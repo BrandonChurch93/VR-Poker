@@ -531,11 +531,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const validPos = Boolean(input?.wrist) && finiteBounded3(input.wrist.p);
     // XR can replace a controller with joints (or back) without a missing
     // frame. A closed replacement did not pick up the old device's play.
-    // At the keys offer even an already open replacement could stake the
-    // car. Give just this grip the normal loss return and fresh-open interlock.
+    // The keys can be carried into the offer. Return them on either kind
+    // of replacement, even before Sal asks, and require a fresh grip.
     const replaced = st.holds !== null && m.seen?.playByJoints !== undefined &&
       isBodied(input) && m.seen.playByJoints !== Boolean(input.joints) &&
-      (port.shape(world, st.holds)?.kind === "keys" ? world.game.view?.stage === "keys_offer" : isClosed(input));
+      (port.shape(world, st.holds)?.kind === "keys" || isClosed(input));
     st.tracked = Boolean(input?.tracked) && validPos && !replaced;
     const hz = Number.isFinite(ctx.clock.tickHz) && ctx.clock.tickHz > 0 ? ctx.clock.tickHz : 60;
     // Before the still-hand shortcut, and before the last step clears recovering.
