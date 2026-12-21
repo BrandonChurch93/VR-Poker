@@ -144,6 +144,65 @@ const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock, dea
   }
 };
 
+// B16251. A fold clears the game's credit before the table sees it. Keep
+// the physical receipt in the table state, not a guess from the next price.
+type ShortTable = World["things"] & {
+  foldOffer?: { id: string; since: number; prompt: number; hand: number; round: string; bank: number; pot: number };
+};
+
+// The table runs after hands but before this tick's reader. Its receipt
+// still describes the previous tick; either hand can already have a new grip.
+const settledTen = (world: World) => {
+  const { hands, things } = world;
+  const r = hands.more.reader;
+  if (r.toldStacks !== 1 || r.unsettledStacks || r.stacksSince < 0) return;
+  const past = pastTheLine(things, "You");
+  if (past.keys || past.stacks !== 1 || past.money.length !== 1 || past.money[0] !== r.seenStacks) return;
+  const id = past.money[0];
+  if (hands.left.holds === id || hands.right.holds === id) return;
+  const t = things.list.find(t => t.id === id);
+  if (t?.kind !== "stack" || !t.asleep || "goN" in t.data || "homeN" in t.data || typeof t.data.takeSince === "number") return;
+  return t.id;
+};
+
+const readFoldOffer = (world: World, tick: number, clock: Clock) => {
+  const things: ShortTable = world.things;
+  const { game, hands } = world;
+  const prior = things.foldOffer;
+  const list = game.happenings;
+  if (!prior && (!list.length || !list.some(e => e.kind === "move_refused" && e.reason === "too_few"))) return;
+  const v = game.view;
+  const r = hands.more.reader;
+  const only = hands.moves.length === 1 ? hands.moves[0] : undefined;
+  if (prior) delete things.foldOffer;
+  if (!v || world.mode !== "live" || hands.autoplay || v.keysHand || v.nightOver || v.player.allIn || !v.round) return;
+  if (!prior) {
+    const refusal = list.find(e => e.kind === "move_refused" && e.tried === "push_stacks" && e.reason === "too_few");
+    if (!refusal || refusal.tick !== tick - 1 || refusal.hand !== v.handNumber ||
+        refusal.tick - r.stacksSince < Math.round(config.game.commitSeconds * clock.tickHz) ||
+        list.some(e => e !== refusal && !NOTICES.has(e.kind)) || only?.do !== "push_stacks" || only.stacks !== 1 ||
+        v.turn !== "You" || !v.seats.You.inHand || v.player.stacksPastTheLine !== 1) return;
+    const id = settledTen(world);
+    if (id) things.foldOffer = { id, since: r.stacksSince, prompt: game.stepNumber, hand: v.handNumber,
+      round: v.round, bank: v.seats.You.stacks, pot: v.potStacks };
+    return;
+  }
+  if (prior.hand !== v.handNumber || prior.round !== v.round || prior.bank !== v.seats.You.stacks ||
+      prior.pot !== v.potStacks || prior.since !== r.stacksSince || prior.id !== settledTen(world)) return;
+  if (game.stepNumber === prior.prompt && v.turn === "You" && v.player.stacksPastTheLine === 1 &&
+      list.every(e => NOTICES.has(e.kind))) {
+    things.foldOffer = prior;
+    return;
+  }
+  const fold = list.find(e => e.kind === "move" && e.seat === "You" && e.move === "fold");
+  if (fold?.kind !== "move" || fold.tick !== tick - 1 || fold.hand !== prior.hand || fold.round !== prior.round ||
+      fold.stacks !== 0 || fold.stacksSlidBack !== 0 || fold.allIn || r.shortcutFoldTick !== fold.tick ||
+      only?.do !== "cards_past_line" || game.stepNumber !== prior.prompt + 1 ||
+      !v.seats.You.folded || v.seats.You.inHand || v.player.stacksPastTheLine !== 0 ||
+      list.some(e => e !== fold && e.kind !== "turn_started" && !NOTICES.has(e.kind))) return;
+  returnRefusedStacks(things, tick, clock);
+};
+
 /** Shows what the game said. The table decides nothing of the game: it moves the things the game names. */
 const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
   const things = world.things;
@@ -736,6 +795,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
   slot: "things",
 
   init(world: World, ctx: Ctx) {
+    delete (world.things as ShortTable).foldOffer;
     world.things.list = [];
     world.things.made = {};
     world.things.happened = [];
@@ -788,6 +848,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
       early.n = 0;
       early.happened.length = 0;
     }
+    readFoldOffer(world, safeTick, clock);
     for (let i = from; i < world.game.happenings.length; i++) show(world, world.game.happenings[i]!, safeTick, clock);
     dealWaiting(world, safeTick, clock);
     swapWaiting(world, safeTick, clock);

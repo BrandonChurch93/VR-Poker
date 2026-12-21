@@ -137,15 +137,17 @@ Switching browser tabs does not leave the table. It interrupts a pickup or watch
 
 Widening the game pane can reveal desktop controls but cannot grant tracking permission. No signed-out Quest Browser launch or physical Quest 3 session has been verified.
 
-These controls are for a standalone HTTPS game page that allows `xr-spatial-tracking`. Sit in your playing position and press **Sit down**. The game requests tracked hands or controllers when available.
+These controls are for a standalone HTTPS game page that allows `xr-spatial-tracking`. Sit where you want to play, face forward and press **Sit down**. If immersive mode starts, the game places the table using your head position and the direction you face. You can use tracked hands or controllers when available.
 
-For Help, turn the back of your left wrist toward your eyes and bring it within 60 cm. Tap the dial once with your right index finger, then lift straight off it. Wait for Help to unfold. Keep your finger clear while moving over the label you want, then touch **Set my seat again** or **Leave the table** for one uninterrupted second. Lift early to cancel. Crossing the dial again can close Help.
+For Help, turn the back of your left wrist toward your eyes and bring it within 60 cm. Tap the dial once with your right index finger, then lift straight off it. Wait for Help to unfold fully.
+
+To recenter, face forward. Keep your finger clear of the card until it is over the dot to the right of **Set my seat again**. Touch the dot, not the words, and hold for one uninterrupted second. Lift early to cancel. To leave, use the same gesture on the dot beside **Leave the table**. Crossing the dial again can close Help.
 
 To shop with controllers, use the trigger (pinch) or grip (fist) to hold the house card in either hand. Keep your other hand open. Tap a category, an item tile and then **Buy** with your index finger. Lift your finger clear between taps.
 
 To use the lighter, camera or hairspray, **hold the grip button and leave the trigger up**. Once the item settles in your hand, keep holding the grip and pull the trigger to light the flame, take the picture or spray. Pulling the trigger to pick something up does not also use it. With tracked hands, hold with your last three fingers and pinch your thumb and index finger to use the item.
 
-- **Blocked inside another site:** If you see Open as its own page, use it and press Sit down in the new tab. If no tab opens, copy the address shown. A private preview may offer no link; use a standalone HTTPS page that allows spatial tracking, or play on a desktop.
+- **Tracking blocked by the page:** When the browser reports this restriction, **Sit down** starts mouse and keyboard play without requesting an immersive session. If an embedded game offers **Open as its own page**, the new page must also allow tracking. A private preview may offer no link.
 - **Session refused:** If the game says the headset session did not start, you are already seated on the page. Play there with a mouse and keyboard. A refusal does not open a new tab.
 
 ## Build
