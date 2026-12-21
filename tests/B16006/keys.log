@@ -1,0 +1,18 @@
+2026-12-21T01:58:29-07:00
+?? tests/B16006/keys-feedback.test.ts
+b77881f3bf6f14286ebb38533b6c5f55719c441f
+32d0dbaed52761cbe55b52151a0fa79ae377cb89
+free=5893861376
+
+ RUN  v4.1.12 /home/user/workspace/b15956
+
+stdout | tests/B16006/keys-feedback.test.ts > Y: one stake, one cue for that stake
+{"route":"Y","start":49517,"bank":0,"inputs":[49547],"stakes":[49547],"y":49547,"drops":[{"tick":49547,"source":"seat:You","at":[0,0.74,0.39999999999999997]}],"other":[],"trace":[{"what":"offer","tick":49547,"where":"table","held":null,"asleep":true,"at":[-0.39,0.744,0.2],"over":false,"owner":"You","heard":false},{"what":"prior to Y","tick":49547,"where":"table","held":null,"asleep":true,"at":[-0.39,0.744,0.2],"over":false,"owner":"You","heard":false},{"what":"after","tick":49757,"where":"table","held":null,"asleep":true,"at":[-0.105,0.744,0.032],"over":true,"owner":null,"spot":"pot","heard":false}]}
+
+ ✓ |unit| tests/B16006/keys-feedback.test.ts > Y: one stake, one cue for that stake 70513ms
+
+real	1m30.064s
+user	0m6.423s
+sys	0m1.295s
+rc=124
+2026-12-21T02:00:00-07:00
