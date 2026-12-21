@@ -13,6 +13,7 @@ import { TABLE } from "../../table/layout";
 import { START_FILL } from "../../table/setup";
 import { sipStepFill } from "./sipfill";
 import { SIP_LIPS_WINDOWS } from "./sip-windows";
+import { WRIST_LIMITS } from "./wrist";
 export { SIP_LIPS_WINDOWS } from "./sip-windows";
 import type { Clip } from "./man";
 import { SALS_PLACE } from "./moneyway";
@@ -426,6 +427,7 @@ const _qHandOrig = new THREE.Quaternion();
 const _qUpperOrig = new THREE.Quaternion();
 const _qForeOrig = new THREE.Quaternion();
 const _qHandLocalOrig = new THREE.Quaternion();
+const _swivelWrist = new THREE.Euler();
 const _pClearEl = new THREE.Vector3();
 const _vClearAxis = new THREE.Vector3();
 const _vClearWas = new THREE.Vector3();
@@ -1104,7 +1106,17 @@ export const makeSipRig = (
           hand.parent!.getWorldQuaternion(_qParent);
           hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
           upper.updateMatrixWorld(true);
-          return true;
+          // A reaching sip still mixed out of idle, cut back to idle (B5498).
+          // A swivel may preserve the hold only by bending the wrist beyond
+          // its limits. The following wrist guard then swings the forearm to
+          // separate the hands. Reject that solution before the guard; try
+          // the ordinary translation from the original pose instead.
+          if (!wideTurn || world.men.Sal.action !== "idle") return true;
+          _swivelWrist.setFromQuaternion(hand.quaternion, "YXZ");
+          const { flexMaxDeg, ulnarMaxDeg, radialMaxDeg } = WRIST_LIMITS;
+          const deg = Math.PI / 180;
+          if (Math.abs(_swivelWrist.x) <= flexMaxDeg * deg &&
+              _swivelWrist.z >= -ulnarMaxDeg * deg && _swivelWrist.z <= radialMaxDeg * deg) return true;
         }
         // Restore before Stage 2.
         upper.quaternion.copy(_qUpperOrig);
