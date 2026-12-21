@@ -1,0 +1,181 @@
+38b065a970f7f1f2a908da40ab3e6cd4b804015d 36da0f28c816cb65581df3c699bbafd348f63392 39684bab3ef9e4507860bd92180105c96fece8f8
+verified references 15
+npm test -- --project unit tests/shop.items.test.ts tests/shop.comeback.test.ts tests/shop.gags.test.ts tests/shop.disposal.test.ts tests/shop.flow3d.test.ts tests/shop.buying.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose --bail=1
+free 10656837632 group 2673 360/720s 2026-12-21 09:59:38.878720+00:00
+
+> vr-poker@0.0.0 test
+> vitest run --project unit tests/shop.items.test.ts tests/shop.comeback.test.ts tests/shop.gags.test.ts tests/shop.disposal.test.ts tests/shop.flow3d.test.ts tests/shop.buying.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose --bail=1
+
+
+ RUN  v4.1.12 /home/user/workspace/AA
+
+ ✓ |unit| tests/shop.disposal.test.ts > Shop Pass 15: GPU resource disposal audit > releases 100% of BufferGeometries, Materials, and CanvasTextures/DataTextures for all 18 3D props 60ms
+ ✓ |unit| tests/shop.disposal.test.ts > Shop Pass 15: GPU resource disposal audit > idempotently disposes 100% of house card and active prop GPU resources on teardown 78ms
+ ✓ |unit| tests/shop.disposal.test.ts > Shop Pass 15: GPU resource disposal audit > the prints' 1 px blank (shop.print.field.blank): one a build, the same through repaints and things coming and going, let go exactly once at teardown and at each rebuild (B10194) 315ms
+ ✓ |unit| tests/shop.disposal.test.ts > Shop Pass 15: GPU resource disposal audit > releases 100% of removed prop GPU resources on prop toggle, removal, and re-mount 50ms
+ ✓ |unit| tests/shop.disposal.test.ts > Shop Pass 15: GPU resource disposal audit > releases 100% of GPU resources across consecutive rough <-> film rebuilds 110ms
+ ✓ |unit| tests/shop.disposal.test.ts > Shop Pass 15: 18-item purchase-to-felt-to-persist round-trip > rejects short, pot-only, non-detail, and duplicate same-tick purchases cleanly 12ms
+ ✓ |unit| tests/shop.disposal.test.ts > Shop Pass 15: 18-item purchase-to-felt-to-persist round-trip > buys all 18 items, decrements bankroll accurately, draws a model for each thing that is the shop's to draw where the table put it, and survives serialize/deserialize without duplicating meshes or moving them 93ms
+ ✓ |unit| tests/shop.flow3d.test.ts > Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopScene) > runs the full lifecycle: open card -> switch all 3 tabs (6, 5, 7 tiles) -> detail (affordable vs short-funds) -> purchase -> spawn 3D prop on valid slot -> close card -> dispose() 63ms
+ ✓ |unit| tests/shop.flow3d.test.ts > Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopScene) > renders interactive 3-tab house-card states: active/inactive tabs, hover focus highlight, low-bankroll dimming, and owned badges 33ms
+ ✓ |unit| tests/shop.flow3d.test.ts > Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopScene) > audits all 18 catalog items: purchase validation (sufficient & insufficient), sound/event hooks, collision-free 3D prop mount, and leak-free nightOver/onNewNight teardown 157ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles darts without ever sticking in a man and separates player bullseye 5ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles rubber ball: Donnie/Vince catch with free hand (temper 0), Sal never catches, head bounce is specific 1ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles camera recharge, printsKept cap, and center-man targeting 10ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles boombox play/stop/eject/tape-end and wires music.tape 2ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles hairspray fire ordering, flare, firecrackers, bottle rocket, and extinguisher extinguishing all flames 1ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles clippers and hair tonic across Sal, Donnie, and Vince including new-night reset 6ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > can raise every single one of the 125 events declared in script/shop_events.json (1:1 parity) 42ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > wets a man on drink splash from bottle, glass, or beer and dries off after dryOffSeconds 2ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > there is one gag for each of the 125 events of script/shop_events.json, and it has the event's name 5ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > each bought thing has the preset shop.<thing>, every other gag has gag.<event>, and each starts at tick 0 of a later night 9ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > the address takes a gag's name, mends a near one and refuses any other 6ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > a press is a use or a hand only when it is whole and names a thing, a kind and a man the shop knows 1ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > a thing that was not served tonight cannot be used, one that is in the room from the start can, and a refused press changes nothing 536ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > a name that is no gag is not played and the night says so 7ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > a take of a gag holds the gag's name only when one was asked for, and plays back to the same world 5901ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.card: its presses are all taken, its event is raised, and the men's answer is said inside the take 795ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.short: its presses are all taken, its event is raised, and the men's answer is said inside the take 6458ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.again: its presses are all taken, its event is raised, and the men's answer is said inside the take 2662ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.lighter: its presses are all taken, its event is raised, and the men's answer is said inside the take 1720ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.whiskey_bottle: its presses are all taken, its event is raised, and the men's answer is said inside the take 1710ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.glass: its presses are all taken, its event is raised, and the men's answer is said inside the take 1687ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.beer: its presses are all taken, its event is raised, and the men's answer is said inside the take 1664ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.dice: its presses are all taken, its event is raised, and the men's answer is said inside the take 1572ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.peanuts: its presses are all taken, its event is raised, and the men's answer is said inside the take 1568ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.darts: its presses are all taken, its event is raised, and the men's answer is said inside the take 1617ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.ball: its presses are all taken, its event is raised, and the men's answer is said inside the take 1581ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.quarters: its presses are all taken, its event is raised, and the men's answer is said inside the take 1539ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.camera: its presses are all taken, its event is raised, and the men's answer is said inside the take 1746ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.boombox: its presses are all taken, its event is raised, and the men's answer is said inside the take 1937ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.hairspray: its presses are all taken, its event is raised, and the men's answer is said inside the take 1583ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.flare: its presses are all taken, its event is raised, and the men's answer is said inside the take 1544ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.firecrackers: its presses are all taken, its event is raised, and the men's answer is said inside the take 1733ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.bottle_rocket: its presses are all taken, its event is raised, and the men's answer is said inside the take 1718ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.extinguisher: its presses are all taken, its event is raised, and the men's answer is said inside the take 1922ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.clippers: its presses are all taken, its event is raised, and the men's answer is said inside the take 1932ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag buy.tonic: its presses are all taken, its event is raised, and the men's answer is said inside the take 1777ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.lighter.flame.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 1545ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.lighter.flame.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 1659ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.lighter.flame.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1617ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.darts.bull: its presses are all taken, its event is raised, and the men's answer is said inside the take 1799ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.darts.hit.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 1710ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.darts.hit.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 1679ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.darts.hit.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1677ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.ball.catch.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1548ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.ball.catch.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 1512ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.ball.head.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 1521ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.ball.hit.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 1528ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.ball.hit.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 1561ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.ball.hit.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1542ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.quarters.hit.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 1816ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.quarters.hit.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 1904ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.quarters.hit.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1844ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.camera.shot.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 2017ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.camera.shot.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 2064ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.camera.shot.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1934ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.boombox.play: its presses are all taken, its event is raised, and the men's answer is said inside the take 2337ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.boombox.stop: its presses are all taken, its event is raised, and the men's answer is said inside the take 2690ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.hairspray.spray.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 1681ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.hairspray.spray.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 1789ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.hairspray.spray.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1706ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.hairspray.fire: its presses are all taken, its event is raised, and the men's answer is said inside the take 2063ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.hairspray.fire.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 2137ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.hairspray.fire.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 2139ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.hairspray.fire.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 2375ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.flare.strike: its presses are all taken, its event is raised, and the men's answer is said inside the take 2774ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.firecrackers.string: its presses are all taken, its event is raised, and the men's answer is said inside the take 2052ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.firecrackers.single.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 1980ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.firecrackers.single.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 1756ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.firecrackers.single.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1762ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.bottle_rocket.launch: its presses are all taken, its event is raised, and the men's answer is said inside the take 2098ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.bottle_rocket.spent: its presses are all taken, its event is raised, and the men's answer is said inside the take 2418ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.extinguisher.blast.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 2042ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.extinguisher.blast.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 2089ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.extinguisher.blast.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 2082ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.clippers.mullet.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 2286ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.clippers.mustache.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1988ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.clippers.hair.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 2065ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.clippers.sides.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 2008ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.clippers.bald.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 2005ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.clippers.newhair.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 3338ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.clippers.skin.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 2148ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.clippers.skin.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 2065ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.clippers.skin.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 2028ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.tonic.grow.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 1962ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.tonic.grow.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 3468ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.tonic.grow.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 3576ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.tonic.nothing.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 2688ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.tonic.nothing.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1866ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.tonic.nothing.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 1882ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag use.tonic.shuffle: its presses are all taken, its event is raised, and the men's answer is said inside the take 11640ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.slap.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 692ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.slap.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 757ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.slap.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 688ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.fist.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 679ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.fist.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 692ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.fist.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 732ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.pat.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 705ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.pat.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 671ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.pat.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 667ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.drink.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 1668ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.drink.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 1602ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.drink.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1668ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.hair.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 687ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.hair.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 638ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.hair.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 2210ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.head.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 751ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.jacket.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 661ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.peanut.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 1720ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.peanut.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 1699ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.peanut.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1833ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.cards.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 754ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.cards.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 769ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.cards.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 661ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.cash.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 649ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.cash.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 740ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.cash.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 716ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.throw.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 1664ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.throw.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 1749ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.throw.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 1691ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.cutter.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 636ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.cutter.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 651ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.cutter.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 660ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.cigar.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 696ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.toothpick.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 692ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.chain.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 670ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.glass.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 670ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.glass.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 715ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.glass.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 660ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.cards.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 686ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.cards.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 637ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.cards.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 696ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.money.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take 634ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.money.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take 631ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag hands.grab.money.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take 614ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag temper.sal.2: its presses are all taken, its event is raised, and the men's answer is said inside the take 893ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag temper.vince.2: its presses are all taken, its event is raised, and the men's answer is said inside the take 846ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag temper.donnie.2: its presses are all taken, its event is raised, and the men's answer is said inside the take 872ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag temper.sal.3: its presses are all taken, its event is raised, and the men's answer is said inside the take 1740ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag temper.vince.3: its presses are all taken, its event is raised, and the men's answer is said inside the take 2697ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > gag temper.donnie.3: its presses are all taken, its event is raised, and the men's answer is said inside the take 1127ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > buy.short: four prices, one refusal, then stake at the keys offer 6817ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > buy.short: four prices, one refusal, then keep at the keys offer 5839ms
+ ✓ |unit| tests/shop.gags.test.ts > the shop's gags > buy.short: four prices, one refusal, then leave at the keys offer 4701ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > buys all 18 items, raises buy.<id> first time and buy.again on repeat 46ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > takes payment when Sal reaches for the money (not at Buy tap) and breaks rolls without touching the pot 1ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > emits exact spend stacks for the game's own running-out rule without touching pot money 0ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > queues Sal's serve until level-1 talk gap and never serves while dealing 3ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > never skips the player's turn in an active poker hand 4ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > respects shop.maxLooseOfAKind: never evicts inView items, evicts oldest out-of-view item once out of view 10ms
+ ✓ |unit| tests/shop.comeback.test.ts > shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet > automatically returns all 5 shop.alwaysComeBack kinds within shop.returnSeconds 8ms
+ ✓ |unit| tests/shop.comeback.test.ts > shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet > returns unreachable protected objects when their home spot is out of the player's view 3ms
+ ✓ |unit| tests/shop.comeback.test.ts > shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet > recovers frost, soot, wet, and flare cleanly over their configured durations 12ms
+ ✓ |unit| tests/shop.comeback.test.ts > shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet > kit/13-SHOP.md section 7 gauntlet: fires items at every man mid-hand, recovers all protected objects, and finishes the poker hand cleanly 15ms
+
+ Test Files  6 passed (6)
+      Tests  163 passed (163)
+   Start at  09:59:41
+   Duration  241.82s (transform 3.45s, setup 0ms, import 6.98s, tests 233.86s, environment 1ms)
+
+wall 244.30005061700012 exit 0 after 10656821248 status ''

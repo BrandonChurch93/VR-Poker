@@ -1,0 +1,41 @@
+free 11665375232 group 2277 90/180s 2026-12-21 09:59:21.308313+00:00
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16140 -> FETCH_HEAD
+38b065a970f7f1f2a908da40ab3e6cd4b804015d 36da0f28c816cb65581df3c699bbafd348f63392 39684bab3ef9e4507860bd92180105c96fece8f8
+Preparing worktree (detached HEAD 38b065a)
+HEAD is now at 38b065a Play keyboard bets at the stacks and correct the extinguisher loop (B16140)
+M	public/audio/manifest.json
+M	public/audio/mp3/sfx/ext.blast.mp3
+M	public/audio/opus/sfx/ext.blast.ogg
+A	src/core/key-payment.ts
+M	src/hands/moves.ts
+M	src/hands/sources/mouse.ts
+M	src/scenes/table/index.ts
+M	src/sound/system.ts
+A	tests/hands.mouse-rising-dial-b16122.test.ts
+A	tests/sound.key-payment.test.ts
+A	tests/sound.sip-place-b16125.test.ts
+Verified 8690 tracked files 309 sfx inputs
+7b1be25fbf68701941a77f50977085202582931e37bb842aedaf64e5a416e565  tests/shop.items.test.ts
+e22b9df0faf2df7bbc45a437e8cd6e48701e5b8257d58fcfe2292289481c6c98  tests/shop.comeback.test.ts
+804755394d43b5286f124983ba72d2c5ce25914fe21167591747867805a75537  tests/shop.gags.test.ts
+77f267b25493307fe3e8340d808500f440460d2bc29f9e93e861731face382b8  tests/shop.disposal.test.ts
+513272bdab19eeac8bafea941c6714fbff00e5bc9b693429b61cd95e315a3d2c  tests/shop.flow3d.test.ts
+ff16d6ac1bf9d6fc52478b6bdad43c472279d810ca719c504072ae223dab7212  tests/shop.buying.test.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6591b93e64bea48df5628f01f330eccb2d6e19e491106e4e7d727ab32c2f806c  vite.config.ts
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15014219776 11113582592  58% /
+v20.20.2
+10.8.2
+@iwsdk/core 1.1.0
+three 0.185.0
+@types/node 20.19.43
+iwer 2.9.2
+playwright-core 1.65.2
+tsx 4.23.15
+typescript 7.0.2
+vite 8.4.1
+vitest 4.1.12
+/home/user/workspace/AA/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 15
+wall 13.406572959000187 exit 0 after 10656854016
