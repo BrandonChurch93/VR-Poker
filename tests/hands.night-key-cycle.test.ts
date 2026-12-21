@@ -43,8 +43,11 @@ it("one desktop listener set: masked and repeated keys, same-draw reseat, win, w
     press: (name: string) => { sent.push(name); return current.queue.push(name); },
     mouse: (e: MouseEvent) => { routed.push(e); current.mouse.push(world().tick, e); return true; },
   };
-  const win = new EventTarget(), canvas = Object.assign(new EventTarget(), { style: {} });
-  const note = { style: { setProperty() {} }, textContent: "" };
+  const removed: string[] = [];
+  const win = new EventTarget(), canvas = Object.assign(new EventTarget(), {
+    style: {}, removeAttribute: (name: string) => { removed.push(name); },
+  });
+  const note = { style: { setProperty() {} }, textContent: "", hidden: false };
   const doc = Object.assign(new EventTarget(), {
     hidden: false, body: {}, activeElement: null as unknown,
     getElementById: (id: string) => id === "view" ? canvas : note,
@@ -70,7 +73,7 @@ it("one desktop listener set: masked and repeated keys, same-draw reseat, win, w
   vi.doMock("../src/sound", () => ({ SOUND_IS_SHIPPED: false, NoSoundError: Error,
     sound: { sitDown: noop, standUp: noop, visibility: async () => true, beginLoading: noop } }));
   const key = (key: string, repeat = false, up = false, ctrlKey = false) => {
-    const code = key === "Escape" ? key : /^\d$/.test(key) ? "Digit" + key : "Key" + key.toUpperCase();
+    const code = key === "`" ? "Backquote" : key === "Escape" ? key : /^\d$/.test(key) ? "Digit" + key : "Key" + key.toUpperCase();
     const e = Object.assign(new Event(up ? "keyup" : "keydown", { cancelable: true }), { key, code, repeat, ctrlKey });
     win.dispatchEvent(e);
     return e.defaultPrevented;
@@ -94,7 +97,11 @@ it("one desktop listener set: masked and repeated keys, same-draw reseat, win, w
     expect(condition(), JSON.stringify(world().game.pending)).toBe(true);
   };
   const mine = (what: string) => world().game.pending?.actor === "You" && world().game.pending?.what === what;
-  const close = async () => { page.standUp(); await Promise.resolve(); expect(seated).toBe(false); };
+  const close = async () => {
+    const before = removed.length;
+    page.standUp(); await Promise.resolve(); expect(seated).toBe(false);
+    expect(removed.slice(before)).toEqual(["tabindex"]);
+  };
   try {
     await import("../src/main");
     await page.ready;
@@ -111,18 +118,54 @@ it("one desktop listener set: masked and repeated keys, same-draw reseat, win, w
     doc.activeElement = canvas;
     key("a", true); key("a", false, false, true);
     expect([sent, routed]).toEqual([[], []]);
+    // B15601: the last submitted frame was the ante. The live engine advances
+    // the same world in place; do not notify another draw before opening the note.
+    const live = world();
+    notify(live, 0);
+    const ante = tableLine(live, config.game.stackValue);
+    expect(ante).toContain("You: ante");
+    expect(ante).toContain("you $200");
+    expect(note.hidden).toBe(true);
+    expect(note.textContent).toContain(ante);
     tap("a"); step();
     until(() => mine("turn"));
+    expect(world()).toBe(live);
+    const turn = tableLine(world(), config.game.stackValue);
+    expect(turn).toContain("You: turn");
+    expect(turn).not.toBe(ante);
+    const turnTick = live.tick;
+    tap("`");
+    expect(note.hidden).toBe(false);
+    expect.soft(note.textContent, "open on the current decision, not the old ante").toContain(turn);
+    expect.soft(note.textContent, "the old prompt must not remain").not.toContain("You: ante");
+    expect([live.tick, sent.length]).toEqual([turnTick, 1]);
+    tap("`");
+    expect(note.hidden).toBe(true);
     key("b", true);
     expect(sent).toHaveLength(1);
     tap("b"); step();
     until(() => mine("draw"));
+    // Start with a fresh unmarked picture. No engine step or draw notification
+    // between these taps: the next D would submit the selection immediately.
+    notify(world(), 1);
+    tap("`");
+    expect(note.hidden).toBe(false);
+    const drawTick = world().tick;
+    expect(note.textContent).toContain(tableLine(world(), config.game.stackValue));
     // Even when the seed, hand, night, phase and step match, standing must clear a marked place.
     tap("3"); key("3", true);
     const first = world();
     const clean = tableLine(first, config.game.stackValue);
     const marked = tableLine(first, config.game.stackValue, [2]);
     expect(marked).not.toBe(clean);
+    expect.soft(note.textContent, "mark before another picture").toContain(marked);
+    tap("3");
+    expect.soft(note.textContent, "remove the mark before another picture").toContain(clean);
+    tap("3");
+    expect.soft(note.textContent, "restore the mark before another picture").toContain(marked);
+    expect([first.tick, sent.length, mine("draw")]).toEqual([drawTick, 2, true]);
+    tap("`");
+    expect(note.hidden).toBe(true);
     notify(first, 0);
     expect(note.textContent).toContain(marked);
     await close();
