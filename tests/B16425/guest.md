@@ -41,6 +41,12 @@ JPEGs are direct game-area crops. Times are rounded file-save times, not exact i
 - 07:05:38 [Sal announces the stakes](stacks.jpg). The panel added “Sal: Five-card draw, that's two hundred in front of you.” By 07:07:56 it showed “Every stack is ten bucks.”
 - 07:18:02 [Rules](rules.jpg) and 07:20:14 [Ante up](ante-up.jpg). Sal's “Alright, ante up!” was a line of dialogue. The panel still said “Donnie: ante” with the pot at $0; the guest did not pay on that cue. At 07:23:14 Sal's line was “See the line on the felt? Push one stack past it.”
 
+- 07:25:47 [Vince's ante prompt](vince.jpg): pot $10, guest $200. At 07:25:57 [Sal's ante prompt](sal.jpg): pot $20, guest $200. No poker input from the guest.
+- 07:29:13 [Guest's turn](prompt.jpg): “Hand 1, ante | pot $30 | you $200 | You: ante”. The browser issued one ordinary lowercase A keypress between 07:29:16.705 and 07:29:23.186. It did not inject an event into the DOM or call the game.
+- 07:29:26.706 the panel showed “Hand 1, ante | pot $40 | you $190 | Sal: shuffle”. The [paid ante](paid.jpg) was saved at 07:29:30.821. This verifies a $10 game ante and the change of turn, not a real-money transaction.
+
+Viewport qualification: the browser had reverted to 1694×766 (1670×698 iframe) when measured at 07:25. The earlier rules and ante-up JPEGs therefore show just a partial view; their panel readings came from the public text separately, not from the JPEGs. I restored the 960×540 viewport before the Vince shot in the same frame without navigation. No change to device pixel ratio or game time.
+
 ## Visible guest-frame cadence
 
 At 07:07:35.617 the document was visible and focused. The only canvas measured 1280×720 backing pixels and 555×312 client pixels with the turn panel showing. A longer read-only native requestAnimationFrame sample timed out at the browser tool. Two shorter observations in the same visible, focused frame returned these consecutive callback timestamps in milliseconds relative to the document time origin:
@@ -67,4 +73,8 @@ File-save times (MST) and SHA-256 of the JPEGs, not of the app:
 07:05:38.057 0c279647689aa5ad4c224a059b3cb237fd7bd8bc4f28031d9677ef89b81a2ad3  stacks.jpg
 07:18:02.609 439e45b08aa54a68703f200ae673ee7b8ea13c2eb614165371a1a25d304a1f0a  rules.jpg
 07:20:14.269 407db207a51e55780ade84aa7a9cd88be4e1f21377216b0e398c65f6212a2673  ante-up.jpg
+07:25:47.761 9d0f12573266cc96ef3e0bb8afbe7111e4427762c3f00134edbbab1f69040c83  vince.jpg
+07:25:57.969 851c562be6ec0e08f3093de340151e2fb90846de899eab3616172857ded8652f  sal.jpg
+07:29:13.561 89cdbb0fb7df35921cdd7879679f7ddb6f96b9ac6bf6c7f7d957f26d709ac623  prompt.jpg
+07:29:30.821 bbf4a784d6863ebcd11cfcd9e316c7c8e12d907d9369b438c720ac92141ef9db  paid.jpg
 ```
