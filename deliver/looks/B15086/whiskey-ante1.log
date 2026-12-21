@@ -1,0 +1,60 @@
+Mon Dec 21 01:28:35 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.6G   16G  35% /
+5029ae245907047ff674f8315956a79150d4611f
+++ timeout -k 3 177 node_modules/.bin/vitest run tests/B15086 -t ante --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/B15086/paid.test.ts > paid whiskey 'Sal' 'ante'
+grip {"stage":"ante","man":"Sal","uid":"bought.1","side":"right","served":1233,"grip":1312,"picked":"bought.1","pickup":{"tick":1293,"gripToBottleM":0.04530116202753656,"degrees":38.34771168435004,"near":{"id":"bought.1","d":0.04530116202753656}}}
+take {"stage":"ante","man":"Sal","uid":"bought.1","side":"right","served":1233,"grip":1312,"pickup":{"tick":1293,"gripToBottleM":0.04530116202753656,"degrees":38.34771168435004,"near":{"id":"bought.1","d":0.04530116202753656}},"holds":"bought.1","fill":1}
+pour {"item":"whiskey_bottle","stage":"ante","man":"Sal","price":20,"uid":"bought.1","served":1233,"side":"right","grip":1312,"trigger":1455,"d":0.32249026281862087,"firstSpill":1455,"firstFlow":1455,"flowTicks":95,"minD":0.3199009215066697,"before":1,"after":0.8793418672734477,"lostL":0.09049359954491426,"wetOn":"felt","ground":{"felt":{"count":59,"first":1455,"last":1549},"rail":{"count":36,"first":1493,"last":1528}},"triggerSample":{"arm":0.7697258820172672,"head":[-0.0520443,1.2528952,0.4561605],"wrist":[0.0589338,1.1833726,-0.3030278],"centre":[-0.0029197,1.2541546,-0.3885441],"target":[-0.003644905553878997,1.2148529438544806,-0.7085433316463117],"wetOn":"felt","wetTick":1455},"dry":[null,null,null],"wet":[1935,null,null],"peakArm":0.8154922720465053,"peakLean":0.4500000000000001,"peakSpeed":0.5734201541738024,"pickupM":0.6966824646805028,"fixedArm":1.2654922888009392,"outOfReach":140,"stock":[0.4,0.4]}
+settled {"item":"whiskey_bottle","stage":"ante","man":"Sal","price":20,"uid":"bought.1","served":1233,"side":"right","grip":1312,"trigger":1455,"d":0.32249026281862087,"firstSpill":1455,"firstFlow":1455,"flowTicks":95,"minD":0.3199009215066697,"before":1,"after":0.8793418672734477,"lostL":0.09049359954491426,"wetOn":"felt","ground":{"felt":{"count":59,"first":1455,"last":1549},"rail":{"count":36,"first":1493,"last":1528}},"triggerSample":{"arm":0.7697258820172672,"head":[-0.0520443,1.2528952,0.4561605],"wrist":[0.0589338,1.1833726,-0.3030278],"centre":[-0.0029197,1.2541546,-0.3885441],"target":[-0.003644905553878997,1.2148529438544806,-0.7085433316463117],"wetOn":"felt","wetTick":1455},"dry":[null,null,null],"wet":[1935,null,null],"peakArm":0.8154922720465053,"peakLean":0.4500000000000001,"peakSpeed":0.5734201541738024,"pickupM":0.6966824646805028,"fixedArm":1.2654922888009392,"outOfReach":140,"stock":[0.4,0.4],"dispatch":[{"event":"hands.drink.sal","man":"Sal","moment":"H1.m10","raisedTick":1455,"dispatchedTick":1455,"givenTick":1456}],"answer":null,"actor":[{"tick":1459,"cue":"hands.drink.sal","since":1460}],"checks":7438,"spent":20,"sounds":[[1455,"Sal"]],"pot":160,"winner":["You"],"end":6180,"next":7438}
+pass {"item":"whiskey_bottle","stage":"ante","man":"Sal","trigger":1455,"end":6180,"next":7438}
+
+ ✓  unit  tests/B15086/paid.test.ts > paid whiskey 'Sal' 'ante' 24139ms
+stdout | tests/B15086/paid.test.ts > paid whiskey 'Donnie' 'ante'
+grip {"stage":"ante","man":"Donnie","uid":"bought.1","side":"right","served":1233,"grip":1312,"picked":"bought.1","pickup":{"tick":1293,"gripToBottleM":0.04530116202753656,"degrees":38.34771168435004,"near":{"id":"bought.1","d":0.04530116202753656}}}
+take {"stage":"ante","man":"Donnie","uid":"bought.1","side":"right","served":1233,"grip":1312,"pickup":{"tick":1293,"gripToBottleM":0.04530116202753656,"degrees":38.34771168435004,"near":{"id":"bought.1","d":0.04530116202753656}},"holds":"bought.1","fill":1}
+pour {"item":"whiskey_bottle","stage":"ante","man":"Donnie","price":20,"uid":"bought.1","served":1233,"side":"right","grip":1312,"trigger":1455,"d":0.322528891338561,"firstSpill":1455,"firstFlow":1455,"flowTicks":95,"minD":0.31431406607016726,"before":1,"after":0.8793418680082602,"lostL":0.09049359899380485,"wetOn":"floor","ground":{"floor":{"count":95,"first":1455,"last":1549}},"triggerSample":{"arm":0.5499999534380798,"head":[0.1622061,1.2635013,0.7145073],"wrist":[0.7128024,1.2407545,0.3135787],"centre":[0.6522806,1.3132874,0.2285781],"target":[0.8752954771783905,1.2732381220916076,-0.0009402340764278448],"wetOn":"floor","wetTick":1455},"dry":[null,null,null],"wet":[null,1935,null],"peakArm":0.5500000000000002,"peakLean":0.2569617100995273,"peakSpeed":0.5032375682029316,"pickupM":0.6966824646805028,"fixedArm":0.8069617256985673,"outOfReach":0,"stock":[0.4,0.4]}
+settled {"item":"whiskey_bottle","stage":"ante","man":"Donnie","price":20,"uid":"bought.1","served":1233,"side":"right","grip":1312,"trigger":1455,"d":0.322528891338561,"firstSpill":1455,"firstFlow":1455,"flowTicks":95,"minD":0.31431406607016726,"before":1,"after":0.8793418680082602,"lostL":0.09049359899380485,"wetOn":"floor","ground":{"floor":{"count":95,"first":1455,"last":1549}},"triggerSample":{"arm":0.5499999534380798,"head":[0.1622061,1.2635013,0.7145073],"wrist":[0.7128024,1.2407545,0.3135787],"centre":[0.6522806,1.3132874,0.2285781],"target":[0.8752954771783905,1.2732381220916076,-0.0009402340764278448],"wetOn":"floor","wetTick":1455},"dry":[null,null,null],"wet":[null,1935,null],"peakArm":0.5500000000000002,"peakLean":0.2569617100995273,"peakSpeed":0.5032375682029316,"pickupM":0.6966824646805028,"fixedArm":0.8069617256985673,"outOfReach":0,"stock":[0.4,0.4],"dispatch":[{"event":"hands.drink.donnie","man":"Donnie","moment":"H1.m12","raisedTick":1455,"dispatchedTick":1455,"givenTick":1456}],"answer":true,"actor":[{"tick":1459,"cue":"hands.drink.donnie","since":1460}],"checks":7219,"spent":20,"sounds":[[1455,"Donnie"]],"pot":160,"winner":["You"],"end":5964,"next":7219}
+pass {"item":"whiskey_bottle","stage":"ante","man":"Donnie","trigger":1455,"end":5964,"next":7219}
+
+ ✓  unit  tests/B15086/paid.test.ts > paid whiskey 'Donnie' 'ante' 20466ms
+stdout | tests/B15086/paid.test.ts > paid whiskey 'Vince' 'ante'
+grip {"stage":"ante","man":"Vince","uid":"bought.1","side":"right","served":1233,"grip":1312,"picked":"bought.1","pickup":{"tick":1293,"gripToBottleM":0.04530116202753656,"degrees":38.34771168435004,"near":{"id":"bought.1","d":0.04530116202753656}}}
+take {"stage":"ante","man":"Vince","uid":"bought.1","side":"right","served":1233,"grip":1312,"pickup":{"tick":1293,"gripToBottleM":0.04530116202753656,"degrees":38.34771168435004,"near":{"id":"bought.1","d":0.04530116202753656}},"holds":"bought.1","fill":1}
+pour {"item":"whiskey_bottle","stage":"ante","man":"Vince","price":20,"uid":"bought.1","served":1233,"side":"right","grip":1312,"trigger":1455,"d":0.32249031275390333,"firstSpill":1455,"firstFlow":1455,"flowTicks":95,"minD":0.3224902299196132,"before":1,"after":0.8793418680707377,"lostL":0.09049359894694675,"wetOn":"floor","ground":{"floor":{"count":95,"first":1455,"last":1549}},"triggerSample":{"arm":0.5499999571756892,"head":[-0.3216898,1.3121159,0.6485647],"wrist":[-0.5395599,1.2977526,0.3219541],"centre":[-0.6026706,1.3680185,0.2369321],"target":[-0.8179028325217792,1.3276383565443313,0.0001303220352314484],"wetOn":"floor","wetTick":1455},"dry":[null,null,null],"wet":[null,null,1935],"peakArm":0.6105747689506938,"peakLean":0.4500000000000001,"peakSpeed":0.8513087364396834,"pickupM":0.6966824646805028,"fixedArm":1.0605747857408923,"outOfReach":7,"stock":[0.4,0.4]}
+settled {"item":"whiskey_bottle","stage":"ante","man":"Vince","price":20,"uid":"bought.1","served":1233,"side":"right","grip":1312,"trigger":1455,"d":0.32249031275390333,"firstSpill":1455,"firstFlow":1455,"flowTicks":95,"minD":0.3224902299196132,"before":1,"after":0.8793418680707377,"lostL":0.09049359894694675,"wetOn":"floor","ground":{"floor":{"count":95,"first":1455,"last":1549}},"triggerSample":{"arm":0.5499999571756892,"head":[-0.3216898,1.3121159,0.6485647],"wrist":[-0.5395599,1.2977526,0.3219541],"centre":[-0.6026706,1.3680185,0.2369321],"target":[-0.8179028325217792,1.3276383565443313,0.0001303220352314484],"wetOn":"floor","wetTick":1455},"dry":[null,null,null],"wet":[null,null,1935],"peakArm":0.6105747689506938,"peakLean":0.4500000000000001,"peakSpeed":0.8513087364396834,"pickupM":0.6966824646805028,"fixedArm":1.0605747857408923,"outOfReach":7,"stock":[0.4,0.4],"dispatch":[{"event":"hands.drink.vince","man":"Vince","moment":"H1.m11","raisedTick":1455,"dispatchedTick":1455,"givenTick":1456}],"answer":null,"actor":[],"checks":7162,"spent":20,"sounds":[[1455,"Vince"]],"pot":160,"winner":["You"],"end":5904,"next":7162}
+pass {"item":"whiskey_bottle","stage":"ante","man":"Vince","trigger":1455,"end":5904,"next":7162}
+
+ ✓  unit  tests/B15086/paid.test.ts > paid whiskey 'Vince' 'ante' 18166ms
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Sal' 'deal'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Donnie' 'deal'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Vince' 'deal'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Sal' 'before_draw'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Donnie' 'before_draw'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Vince' 'before_draw'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Sal' 'draw'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Donnie' 'draw'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Vince' 'draw'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Sal' 'after_draw'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Donnie' 'after_draw'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Vince' 'after_draw'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Sal' 'showdown'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Donnie' 'showdown'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Vince' 'showdown'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Sal' 'pot'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Donnie' 'pot'
+ ↓  unit  tests/B15086/paid.test.ts > paid whiskey 'Vince' 'pot'
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 18 skipped (21)
+   Start at  01:28:38
+   Duration  69.40s (transform 5.29s, setup 0ms, import 6.27s, tests 62.86s, environment 0ms)
+
+++ r=0
+++ date -u
+Mon Dec 21 01:29:48 UTC 2026
+++ exit 0
