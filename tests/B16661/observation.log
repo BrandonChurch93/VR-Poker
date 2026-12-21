@@ -1,0 +1,105 @@
+2026-12-21T08:49:21,536415255-07:00
+e55813b0bd0dc8cfcc6dc042a731a515947b0840
+46eb3bfafaaa407f584c5cc8ee7430da220fc3dbff0a7d3941a2ffac3c99c2ab  tests/B16661/kept-cap.test.ts
+394077b78a7fd889da148209dbe5fe7cd02514e73bf91e6c88b6d5b18969ce81  tests/B16653/return-draw.test.ts
+73b66fb60cb23855de25de4bcfcbdfc06bc731a1138caf9afea084d49e38bc6d  src/shop/draw3d.ts
+2026-12-21T08:49:21,555499902-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13353205760 12774596608  52% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16661 tests/B16613 tests/B16653 tests/shop.kept.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+stdout | tests/B16613/draw-cap.test.ts > keeps a paid lighter and a new slide after 44 visible singles, then resumes ordinary table order
+paid paths bought.5 bought.6 selected [
+  'bought.1', 'bought.2', 'bought.3', 'bought.4',
+  'made.1',   'made.2',   'made.3',   'made.4',
+  'made.5',   'made.6',   'made.7',   'made.8',
+  'made.9',   'made.10',  'made.11',  'made.12',
+  'made.13',  'made.14',  'made.15',  'made.16',
+  'made.17',  'made.18',  'made.19',  'made.20',
+  'made.21',  'made.22',  'made.23',  'made.24',
+  'made.25',  'made.26',  'made.27',  'made.28',
+  'made.29',  'made.30',  'made.31',  'made.32',
+  'made.33',  'made.34',  'made.35',  'made.36',
+  'made.37',  'made.38',  'made.39',  'made.40',
+  'made.41',  'made.42',  'bought.5', 'bought.6'
+]
+
+ ✓  unit  tests/B16613/draw-cap.test.ts (5 tests) 151ms
+stdout | tests/shop.kept.test.ts > keptAt(row, tick) > goes without a jump: no tick's step is over 25 mm, the first and the last step of each leg are the smallest, and it is on the straight line of its leg
+MEASURE the kept thing's largest step 18.8 mm a tick (1.13 m/s)
+
+ ✓  unit  tests/shop.kept.test.ts (5 tests) 10ms
+stdout | tests/B16661/kept-cap.test.ts > rough: Vince's purchase with 47 other eligible props
+rough 47 bought.5 phase tick source base models can omittedSingle
+grip 3044 hand 48 48 1 -
+take 3584 hand 48 48 1 -
+carry 3585 away 47 48 1 -
+catch 3632 away 47 48 1 -
+rest 3700 away 47 48 1 -
+rest 3743 away 47 48 1 -
+back 3744 away 47 48 1 -
+air 3745 air 48 48 1 -
+flight-step 3746 table 48 48 1 -
+
+ ✓  unit  tests/B16653/return-draw.test.ts (6 tests) 420ms
+stdout | tests/B16661/kept-cap.test.ts > rough: Vince's purchase with 48 other eligible props
+rough 48 bought.5 phase tick source base models can omittedSingle
+grip 3045 hand 48 48 1 made.44
+take 3585 hand 48 48 1 made.44
+carry 3586 away 48 48 0 -
+catch 3633 away 48 48 0 -
+rest 3701 away 48 48 0 -
+rest 3744 away 48 48 0 -
+back 3745 away 48 48 0 -
+air 3746 air 48 48 1 made.44
+flight-step 3747 table 48 48 1 made.44
+
+stdout | tests/B16661/kept-cap.test.ts > film: Vince's purchase with 47 other eligible props
+film 47 bought.5 phase tick source base models can omittedSingle
+grip 3044 hand 48 48 1 -
+take 3584 hand 48 48 1 -
+carry 3585 away 47 48 1 -
+catch 3632 away 47 48 1 -
+rest 3700 away 47 48 1 -
+rest 3743 away 47 48 1 -
+back 3744 away 47 48 1 -
+air 3745 air 48 48 1 -
+flight-step 3746 table 48 48 1 -
+
+stdout | tests/B16661/kept-cap.test.ts > film: Vince's purchase with 48 other eligible props
+film 48 bought.5 phase tick source base models can omittedSingle
+grip 3045 hand 48 48 1 made.44
+take 3585 hand 48 48 1 made.44
+carry 3586 away 48 48 0 -
+catch 3633 away 48 48 0 -
+rest 3701 away 48 48 0 -
+rest 3744 away 48 48 0 -
+back 3745 away 48 48 0 -
+air 3746 air 48 48 1 made.44
+flight-step 3747 table 48 48 1 made.44
+
+ ✓  unit  tests/B16661/kept-cap.test.ts (4 tests) 592ms
+   ✓ rough: Vince's purchase with 47 other eligible props  314ms
+
+ Test Files  4 passed (4)
+      Tests  20 passed (20)
+   Start at  08:49:23
+   Duration  3.78s (transform 6.46s, setup 0ms, import 8.83s, tests 1.17s, environment 2ms)
+
+2026-12-21T08:49:27,810823920-07:00
+test_exit=0
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13353209856 12774592512  52% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+2026-12-21T08:49:37,685690566-07:00
+typecheck_exit=0
+2026-12-21T08:49:37,788782911-07:00
+exit=0
