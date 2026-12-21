@@ -635,6 +635,19 @@ export const createStage = (o: StageOptions) => {
       let liveFence: WebGLSync | null = null;
       const fenceGate = createFenceGate();
       let lastLiveDrawEnd: number | null = null;
+      const forgetLostFrame = () => {
+        liveFence = null;
+        fenceGate.reset();
+        lastLiveDrawEnd = null;
+        before = null;
+      };
+      if (liveLike) {
+        // Loss and restoration can both happen between callbacks. The old
+        // context's fence must not be queried or deleted in its replacement.
+        const lost = () => { if (desktopSeat()) forgetLostFrame(); };
+        o.canvas.addEventListener("webglcontextlost", lost);
+        onPageShutdown(() => o.canvas.removeEventListener("webglcontextlost", lost));
+      }
       // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
       // from the session's own frames (with the session's frame) while a session runs.
       const loop = (ms: number, xrFrame?: unknown) => {
@@ -648,12 +661,8 @@ export const createStage = (o: StageOptions) => {
         if (contextHold.lost() || compiling) {
           desktop.clear();
           headset?.discardView();
-          if (contextHold.lost()) {
-            liveFence = null;
-            fenceGate.reset();
-            lastLiveDrawEnd = null;
-          }
-          before = null;
+          if (contextHold.lost()) forgetLostFrame();
+          else before = null;
           return;
         }
         const session = headset && !headset.ended() && renderer.xr.isPresenting ? headset : null;
