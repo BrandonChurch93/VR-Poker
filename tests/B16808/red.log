@@ -1,0 +1,232 @@
+Mon Dec 21 17:37:05 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8933765120 17194037248  35% /
+5073 tests/B16808/interrupted.test.ts
+[agent/sound-b16808 95890e9] B16808: exercise interrupted seat exit under an active voice
+ 1 file changed, 111 insertions(+)
+ create mode 100644 tests/B16808/interrupted.test.ts
+95890e9fbab77a60b0e58ebd28f81a9c50f2c49a
+f137e0c1e455a5c87e799f48f8a77d1b0aac14ef
+
+ RUN  v4.1.12 <repo>
+
+stdout | tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false
+{
+  sameNight: false,
+  at: 1.25,
+  stopped: 1.3,
+  routed: true,
+  close: { kind: 'ramp', value: 0, time: 1.3 },
+  reopen: [
+    { kind: 'set', value: 1, time: 1.25 },
+    { kind: 'ramp', value: 1, time: 1.75 }
+  ],
+  history: [ true, true, true ],
+  processors: 1
+}
+
+stdout | tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true
+{
+  sameNight: true,
+  at: 1.25,
+  stopped: 1.3,
+  routed: true,
+  close: { kind: 'ramp', value: 0, time: 1.3 },
+  reopen: [
+    { kind: 'set', value: 1, time: 1.25 },
+    { kind: 'ramp', value: 1, time: 1.75 }
+  ],
+  history: [ true, true, true ],
+  processors: 1
+}
+
+ × |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false 146ms
+   → expected 1.3 to be 1.25 // Object.is equality
+   → expected true to be false // Object.is equality
+   → expected true to be false // Object.is equality
+   → expected { kind: 'ramp', value: +0, time: 1.3 } to deeply equal { kind: 'set', value: +0, time: 1.25 }
+   → expected [ …(2) ] to deeply equal [ …(2) ]
+   → expected [ true, true, true ] to deeply equal [ false, false, false ]
+   → expected 1 to be 2 // Object.is equality
+ × |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true 7ms
+   → expected 1.3 to be 1.25 // Object.is equality
+   → expected true to be false // Object.is equality
+   → expected true to be false // Object.is equality
+   → expected { kind: 'ramp', value: +0, time: 1.3 } to deeply equal { kind: 'set', value: +0, time: 1.25 }
+   → expected [ …(2) ] to deeply equal [ …(2) ]
+   → expected [ true, true, true ] to deeply equal [ false, false, false ]
+   → expected 1 to be 2 // Object.is equality
+ ✓ |unit| tests/B16808/interrupted.test.ts > a running departure keeps the ordinary fade and history 3ms
+ ✓ |unit| tests/B16808/interrupted.test.ts > departure does not rebuild or try to reopen a closed context 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true
+AssertionError: expected 1.3 to be 1.25 // Object.is equality
+
+- Expected
++ Received
+
+- 1.25
++ 1.3
+
+ ❯ tests/B16808/interrupted.test.ts:69:32
+     67|     console.info({ sameNight, at, stopped: voice.stopped, routed: voic…
+     68|       close, reopen, history, processors: nodes.length });
+     69|     expect.soft(voice.stopped).toBe(at);
+       |                                ^
+     70|     expect.soft(voice.connected).toBe(false);
+     71|     expect.soft(voice.reaches(audio.destination)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/B16808/interrupted.test.ts:70:34
+     68|       close, reopen, history, processors: nodes.length });
+     69|     expect.soft(voice.stopped).toBe(at);
+     70|     expect.soft(voice.connected).toBe(false);
+       |                                  ^
+     71|     expect.soft(voice.reaches(audio.destination)).toBe(false);
+     72|     expect.soft(close).toEqual({ kind: "set", value: 0, time: at });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/B16808/interrupted.test.ts:71:51
+     69|     expect.soft(voice.stopped).toBe(at);
+     70|     expect.soft(voice.connected).toBe(false);
+     71|     expect.soft(voice.reaches(audio.destination)).toBe(false);
+       |                                                   ^
+     72|     expect.soft(close).toEqual({ kind: "set", value: 0, time: at });
+     73|     expect.soft(reopen).toEqual([{ kind: "set", value: 0, time: at },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true
+AssertionError: expected { kind: 'ramp', value: +0, time: 1.3 } to deeply equal { kind: 'set', value: +0, time: 1.25 }
+
+- Expected
++ Received
+
+  {
+-   "kind": "set",
+-   "time": 1.25,
++   "kind": "ramp",
++   "time": 1.3,
+    "value": 0,
+  }
+
+ ❯ tests/B16808/interrupted.test.ts:72:24
+     70|     expect.soft(voice.connected).toBe(false);
+     71|     expect.soft(voice.reaches(audio.destination)).toBe(false);
+     72|     expect.soft(close).toEqual({ kind: "set", value: 0, time: at });
+       |                        ^
+     73|     expect.soft(reopen).toEqual([{ kind: "set", value: 0, time: at },
+     74|       { kind: "ramp", value: player.masterLevel, time: at + TUNING.bed…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+      "kind": "set",
+      "time": 1.25,
+-     "value": 0,
++     "value": 1,
+    },
+    {
+      "kind": "ramp",
+      "time": 1.75,
+      "value": 1,
+
+ ❯ tests/B16808/interrupted.test.ts:73:25
+     71|     expect.soft(voice.reaches(audio.destination)).toBe(false);
+     72|     expect.soft(close).toEqual({ kind: "set", value: 0, time: at });
+     73|     expect.soft(reopen).toEqual([{ kind: "set", value: 0, time: at },
+       |                         ^
+     74|       { kind: "ramp", value: player.masterLevel, time: at + TUNING.bed…
+     75|     expect.soft(history).toEqual([false, false, false]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true
+AssertionError: expected [ true, true, true ] to deeply equal [ false, false, false ]
+
+- Expected
++ Received
+
+  [
+-   false,
+-   false,
+-   false,
++   true,
++   true,
++   true,
+  ]
+
+ ❯ tests/B16808/interrupted.test.ts:75:26
+     73|     expect.soft(reopen).toEqual([{ kind: "set", value: 0, time: at },
+     74|       { kind: "ramp", value: player.masterLevel, time: at + TUNING.bed…
+     75|     expect.soft(history).toEqual([false, false, false]);
+       |                          ^
+     76|     expect.soft(nodes.length).toBe(2);
+     77|     expect((player.room.feeds.voice as FakeGain).outputs[0]).toBe(play…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false
+ FAIL  |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/B16808/interrupted.test.ts:76:31
+     74|       { kind: "ramp", value: player.masterLevel, time: at + TUNING.bed…
+     75|     expect.soft(history).toEqual([false, false, false]);
+     76|     expect.soft(nodes.length).toBe(2);
+       |                               ^
+     77|     expect((player.room.feeds.voice as FakeGain).outputs[0]).toBe(play…
+     78|     expect((player.room.feeds.voice as FakeGain).reaches(audio.destina…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  17:37:08
+   Duration  3.13s (transform 2.18s, setup 0ms, import 2.76s, tests 163ms, environment 0ms)
+
+red exit 1
+Mon Dec 21 17:37:11 UTC 2026
