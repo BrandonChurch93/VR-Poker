@@ -1,0 +1,113 @@
+B16021 #1 glass estimate 45s group cap 90s
+Mon Dec 21 09:06:16 UTC 2026
+7a2de29558b22b15434f812a1d227a76bc3ca259
+3aac0ae8f17139aab6d6deba5c8840052cbc8451
+d3a34ff4f60c0de48e1e2493ddf4e00e2af204e2
+ba1bda7474febcdc43647f398698c4566e782dd9
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  34% /
+PGID=18856
+
+ RUN  v4.1.12 /home/user/workspace/shopK
+
+stdout | tests/B16021/first-glass.test.ts > B16021: first left-hand attempt on Sal's glass through return to the deal
+manifest {"timed":"the list read","items":772,"lines":657,"linesTimed":635,"wordRows":635,"wordKept":597,"wordTimes":true,"said":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."}
+
+stdout | tests/B16021/first-glass.test.ts > B16021: first left-hand attempt on Sal's glass through return to the deal
+action {"read":1,"key":"0/idle","until":16,"now":{"name":"sal.action.idle-at-the-table.1","step":0,"as":"HOLD"}}
+speech {"read":13,"speaker":"Donnie","line":"E3.04","moment":"E3.m01","cue":0}
+sound {"tick":12,"action":"play","id":"E3.04","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0}
+before {"tick":30,"owner":"Sal","p":[0.219,0.7825,-0.38],"temper":0}
+action {"read":124,"key":"124/call the ante/1","until":148,"now":{"name":"sal.action.call-the-ante.1","step":0,"as":"PLAYS"}}
+grabbed {"tick":128,"read":129,"h":{"what":"grabbed","id":"glass.Sal","at":[0.219,0.7825,-0.38],"speed":0,"on":"Sal"},"owner":"Sal","where":"table","p":[0.219,0.7825,-0.38],"wrist":[0.1418071,0.792,-0.3274048],"holds":null}
+dispatch {"read":129,"event":"hands.grab.glass.sal","man":"Sal","moment":null,"raised":128}
+temper {"tick":128,"temper":1}
+pose {"read":129,"now":{"name":"sal.action.call-the-ante.1","step":1,"as":"PLAYS"},"hold":[0.2739236403353442,0.8388408372248001,-0.5196211108814639],"centre":[0.219,0.7825,-0.38],"owner":"Sal","where":"table","mm":160.26525141356035,"fromContactMm":160.26525141356035}
+thing_done {"read":130,"h":{"kind":"thing_done","name":"hands.grab.glass.sal","man":"Sal","happenedTick":128,"tick":129,"hand":1}}
+speech {"read":131,"speaker":"Sal","line":"A1.01","moment":"A1.m01","cue":120}
+sound {"tick":130,"action":"play","id":"A1.01","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}
+action {"read":148,"key":"148/answer/hands.grab.glass.sal","until":272,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":0,"as":"PLAYS"}}
+pose {"read":148,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":0,"as":"PLAYS"},"hold":[0.2741231429476849,0.8351194682459329,-0.5194617467809398],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":158.97555705764984,"fromContactMm":158.92434722882024}
+pose {"read":152,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":1,"as":"PLAYS"},"hold":[0.27413413252514934,0.8344126449493471,-0.51945471871806],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":158.7406332191706,"fromContactMm":158.68936274265818}
+pose {"read":156,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":2,"as":"PLAYS"},"hold":[0.22755911569842754,0.8323882731113009,-0.5165436775386578],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":145.72366726873668,"fromContactMm":145.62374164725952}
+pose {"read":160,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":3,"as":"PLAYS"},"hold":[0.14549895286693457,0.8469209989649515,-0.465013366862416],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":129.69482950538105,"fromContactMm":129.53664185311865}
+pose {"read":164,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":4,"as":"PLAYS"},"hold":[0.1312119242669047,0.8311928311940344,-0.43636500467932726],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":115.29649446085133,"fromContactMm":115.12928299573046}
+pose {"read":168,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":5,"as":"PLAYS"},"hold":[0.16861425011543454,0.853455298969864,-0.476340429377752],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":129.96836686068664,"fromContactMm":129.8262553416003}
+pose {"read":172,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":6,"as":"PLAYS"},"hold":[0.17755384094466636,0.8971097715815791,-0.45429936253140357],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":142.8384082630783,"fromContactMm":142.7360470063351}
+pose {"read":176,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":7,"as":"PLAYS"},"hold":[0.20851934546024128,0.9092423142333652,-0.4137790755567539],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":131.6258598582272,"fromContactMm":131.5845138391283}
+pose {"read":180,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":8,"as":"PLAYS"},"hold":[0.20145083946073533,0.903181682190204,-0.4029737106877639],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":124.13810231452477,"fromContactMm":124.09606292971333}
+pose {"read":184,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":9,"as":"PLAYS"},"hold":[0.2038610332656083,0.9024712505186702,-0.39658048725664086],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":122.08792109359847,"fromContactMm":122.05409383738903}
+pose {"read":188,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":10,"as":"PLAYS"},"hold":[0.20384638951819423,0.9024671022174805,-0.39659182346920124],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":122.08722969261945,"fromContactMm":122.0533741079158}
+pose {"read":192,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":11,"as":"PLAYS"},"hold":[0.20384310239266878,0.9024661861704012,-0.3965943706417856],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":122.08709011024507,"fromContactMm":122.05322816848167}
+pose {"read":196,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":12,"as":"PLAYS"},"hold":[0.20385123056090526,0.9024684576621761,-0.39658807450421213],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":122.08744209412997,"fromContactMm":122.05359587131176}
+pose {"read":200,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":13,"as":"PLAYS"},"hold":[0.20387064399160268,0.9024740417555164,-0.3965730456416667],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":122.08844374710299,"fromContactMm":122.05463510339946}
+pose {"read":204,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":14,"as":"PLAYS"},"hold":[0.20390113394715093,0.9024827329478686,-0.39654944553758],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":122.08995026466722,"fromContactMm":122.05620061808727}
+pose {"read":208,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":15,"as":"PLAYS"},"hold":[0.20394235215944148,0.9024943383741449,-0.39651754513772425],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":122.09186628586957,"fromContactMm":122.0581963561474}
+pose {"read":212,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":16,"as":"PLAYS"},"hold":[0.2039937751435872,0.9025089002737923,-0.39647775876030816],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":122.0943727800637,"fromContactMm":122.06080232052038}
+pose {"read":216,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":17,"as":"PLAYS"},"hold":[0.20405477596892543,0.9025262233815707,-0.3964305867682712],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":122.09744470665878,"fromContactMm":122.0639922423129}
+pose {"read":220,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":18,"as":"PLAYS"},"hold":[0.15564893691024617,0.8559662957223144,-0.39440912668629174],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":98.18360125086427,"fromContactMm":98.07281342768817}
+pose {"read":224,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":19,"as":"PLAYS"},"hold":[0.16111457996084677,0.8362396991318005,-0.3740360841882273],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":79.30758798716259,"fromContactMm":79.21013450118336}
+pose {"read":228,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":20,"as":"PLAYS"},"hold":[0.1686193914186659,0.8352622018421444,-0.3336516765955531],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":86.45321868536345,"fromContactMm":86.43045034396144}
+pose {"read":232,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":21,"as":"PLAYS"},"hold":[0.17113133727873922,0.8369975341165631,-0.3340891993344345],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":85.86326582224096,"fromContactMm":85.84399637284527}
+pose {"read":236,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":22,"as":"PLAYS"},"hold":[0.17116002107234016,0.8369288715093776,-0.3340770299077798],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":85.81015318793251,"fromContactMm":85.79093669889741}
+pose {"read":240,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":23,"as":"PLAYS"},"hold":[0.22836449931691982,0.8314077873094711,-0.5059965492669227],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":135.5774222836827,"fromContactMm":135.47987280085977}
+pose {"read":244,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":24,"as":"PLAYS"},"hold":[0.2881584143816289,0.8379648576070731,-0.5240209618076277],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":169.15831649661192,"fromContactMm":169.11911231185005}
+pose {"read":248,"now":{"name":"sal.answer.hands.grab.glass.sal.1","step":25,"as":"PLAYS"},"hold":[0.27392367498454595,0.8376173609983573,-0.5196211713635595],"centre":[0.21914504730647164,0.7825,-0.37988442662121275],"owner":"Sal","where":"table","mm":159.89052306157512,"fromContactMm":159.83931009036453}
+action {"read":252,"key":"252/ante","until":304,"now":{"name":"sal.action.push-a-bet.1","step":0,"as":"PLAYS"}}
+exit {"read":252,"due":272,"key":"252/ante","now":{"name":"sal.action.push-a-bet.1","step":0,"as":"PLAYS"},"steps":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}
+action {"read":304,"key":"304/lean back","until":392,"now":{"name":"sal.action.lean-back.1","step":0,"as":"PLAYS"}}
+action {"read":392,"key":"392/idle","until":408,"now":{"name":"sal.action.idle-at-the-table.1","step":0,"as":"HOLD"}}
+pre-ante {"tick":450,"prior":5,"held":null,"grabs":[128],"turns":["hands.grab.glass.sal"],"cues":[128],"starts":1,"due":272,"exit":252,"steps":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}
+input {"tick":450,"press":"move:{\"do\":\"push_stacks\",\"stacks\":1}"}
+ante {"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":450,"hand":1}
+speech {"read":511,"speaker":"Sal","line":"A2.01","moment":"A2.m01","cue":510}
+sound {"tick":510,"action":"play","id":"A2.01","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}
+action {"read":512,"key":"512/shuffle","until":740,"now":{"name":"sal.action.shuffle.1","step":0,"as":"PLAYS"}}
+action {"read":740,"key":"740/idle","until":756,"now":{"name":"sal.action.idle-at-the-table.1","step":0,"as":"HOLD"}}
+deal {"kind":"deal_started","tick":750,"hand":1}
+result {"count":751,"grabs":[128],"turns":["hands.grab.glass.sal"],"cues":[128],"changes":[1],"replies":[],"lost":0,"starts":1,"steps":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25],"due":272,"exit":252,"nearest":79.30758798716259,"nearestTick":224,"paid":1,"prior":5,"next":8,"deal":750,"held":null}
+
+ ×  unit  tests/B16021/first-glass.test.ts > B16021: first left-hand attempt on Sal's glass through return to the deal 3878ms
+   → expected [ Array(26) ] to deeply equal [ Array(31) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16021/first-glass.test.ts > B16021: first left-hand attempt on Sal's glass through return to the deal
+AssertionError: expected [ Array(26) ] to deeply equal [ Array(31) ]
+
+- Expected
++ Received
+
+@@ -23,11 +23,6 @@
+    21,
+    22,
+    23,
+    24,
+    25,
+-   26,
+-   27,
+-   28,
+-   29,
+-   30,
+  ]
+
+ ❯ tests/B16021/first-glass.test.ts:134:19
+    132|     expect(deal).toBeGreaterThan(grabs[0]!);
+    133|     expect(starts).toBe(1);
+    134|     expect(steps).toEqual(Array.from({ length: 31 }, (_, i) => i));
+       |                   ^
+    135|     expect(exit).toBe(due);
+    136|     expect(deal).toBeGreaterThan(exit);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  09:06:18
+   Duration  8.36s (transform 3.44s, setup 0ms, import 4.30s, tests 3.88s, environment 0ms)
+
+
+real	0m10.735s
+user	0m13.755s
+sys	0m1.475s
