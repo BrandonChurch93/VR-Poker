@@ -1,0 +1,13 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   13G  48% /
+df7cd43343ac660a526380394ec247e0c1c9a1b0
+clean
+
+> vr-poker@0.0.0 parts
+> node tools/parts.mjs --unit sal
+
+PASS  the register: parts/PARTS.json, 1838 rows, every row in the shape of src/core/CONTRACT.md, section F
+PASS  sal: 398 of 398 parts pass; 0 in state stand-in
+PASS  flags in src: 0 stand-in calls, every id in the register
+NOT MEASURED  sal, no flagged pixel in the standins view: give the unit's stills drawn with --diagnostic standins as --standins
+Parts, sal: FAIL, 398 of 398 parts pass. Record: out/work/parts/parts.sal.json

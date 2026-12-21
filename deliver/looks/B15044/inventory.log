@@ -1,0 +1,33 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   13G  48% /
+df7cd43343ac660a526380394ec247e0c1c9a1b0
+clean
+
+> vr-poker@0.0.0 parts
+> node tools/parts.mjs
+
+PASS  the register: parts/PARTS.json, 1838 rows, every row in the shape of src/core/CONTRACT.md, section F
+PASS  sal: 398 of 398 parts pass; 0 in state stand-in
+PASS  vince: 263 of 263 parts pass; 0 in state stand-in
+PASS  donnie: 274 of 274 parts pass; 0 in state stand-in
+PASS  room: 17 of 17 parts pass; 0 in state stand-in
+PASS  table: 30 of 30 parts pass; 0 in state stand-in
+PASS  hands: 27 of 27 parts pass; 0 in state stand-in
+PASS  shop: 38 of 38 parts pass; 0 in state stand-in
+PASS  code: 7 of 7 parts pass; 0 in state stand-in
+FAIL  sound: 761 of 784 parts pass; 23 in state stand-in
+      sound.tape.load: its state is stand-in
+      sound.voice.F1.07: its state is stand-in
+      sound.voice.F1.09: its state is stand-in
+      sound.voice.F1.10: its state is stand-in
+      sound.voice.F1.11: its state is stand-in
+      sound.voice.F1.12: its state is stand-in
+      sound.voice.F1.13: its state is stand-in
+      sound.voice.F1.14: its state is stand-in
+      sound.voice.F1.15: its state is stand-in
+      sound.voice.F1.17: its state is stand-in
+      sound.voice.F1.21: its state is stand-in
+      sound.voice.F1.28: its state is stand-in
+      and 11 more (--show N prints more; all are in the record)
+PASS  flags in src: 0 stand-in calls, every id in the register
+Parts: FAIL, 1815 of 1838 parts pass. Record: out/work/parts/parts.all.json

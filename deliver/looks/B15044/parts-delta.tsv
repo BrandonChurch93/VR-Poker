@@ -1,0 +1,22 @@
+changed path	unit	part id	state	C pass	D pass
+src/hands/sources/mouse.ts	hands	hands.mouse-hands	built	true	true
+src/hands/system.ts	hands	hands.grip.lamp-chain	built	true	true
+src/scenes/table/index.ts	sal	sal.action.swap-cards	built	true	true
+src/scenes/table/index.ts	vince	vince.act.B8.01	built	true	true
+src/scenes/table/peanut.ts	vince	vince.act.C6.10	built	true	true
+src/scenes/table/peanut.ts	donnie	donnie.act.C6.11	built	true	true
+src/scenes/table/peanut.ts	vince	vince.answer.hands.peanut.vince	built	true	true
+src/scenes/table/peanut.ts	donnie	donnie.answer.hands.peanut.donnie	built	true	true
+src/scenes/table/queries.ts	-	no direct file entry	-	-	-
+src/talk/engine.ts	donnie	donnie.act.A6.63	built	true	true
+src/talk/engine.ts	donnie	donnie.act.A6.82	built	true	true
+src/talk/engine.ts	vince	vince.act.A12.10	built	true	true
+src/talk/engine.ts	vince	vince.act.B7.16	built	true	true
+src/talk/engine.ts	vince	vince.act.B7.17	built	true	true
+src/talk/engine.ts	vince	vince.act.C8.03	built	true	true
+src/talk/engine.ts	vince	vince.act.C11.06	built	true	true
+src/talk/engine.ts	vince	vince.act.C11.08	built	true	true
+src/talk/engine.ts	donnie	donnie.act.C11.10	built	true	true
+src/talk/engine.ts	donnie	donnie.act.D3.30	built	true	true
+src/talk/engine.ts	donnie	donnie.act.D4.05	built	true	true
+src/talk/engine.ts	code	code.talk-engine	built	true	true
