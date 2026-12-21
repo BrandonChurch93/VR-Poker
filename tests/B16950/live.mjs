@@ -1,0 +1,51 @@
+// One bounded real prefix. Three independent decisions at the same draw,
+// no player injection, no change to the talk system or game inputs.
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {startNight} from "../../src/capture/worldtake.ts";
+import {config} from "../../src/core/config.ts";
+import {giveActFile} from "../../src/faces/acts.ts";
+import {readPerformance} from "../../src/faces/performance.ts";
+import {readTheList} from "../../src/sound/testing/listread.ts";
+import {readManifest} from "../../src/sound/manifest.ts";
+import {firstSpeech} from "../../src/talk/system.ts";
+import {prepareBurstWindows} from "../../src/sound/wordless-bursts.ts";
+import {liveGestures} from "../../src/sound/wordless.ts";
+const root=process.env.B16922_ROOT??"out/work/B16881";
+const read=f=>readFileSync(root+"/"+f);
+const bytes=read("receipt.json");
+assert.equal(createHash("sha256").update(bytes).digest("hex"),"a73228d5d1e6109c0f36112b593794d7e7b04a1a79eca411111fc53e6f804ed1");
+const {proposal,output}=JSON.parse(bytes);
+const bursts=await prepareBurstWindows([proposal],output,read);
+assert.equal(bursts[proposal.id+"."+proposal.cut].endFrame,20640);
+const {manifest}=readManifest(JSON.parse(read("public/audio/manifest.json")));
+assert.equal(liveGestures(manifest,config,()=>true,undefined,bursts,"table"),undefined);
+giveActFile(readPerformance(JSON.parse(readFileSync("public/faces/F1.43.json"))));
+await readTheList();
+const {engine}=startNight({preset:"night.first",mode:"live",seed:2,autoplay:true});
+const w=engine.world;
+engine.step(17758);
+let asks=0;
+const make=(scope,proof)=>liveGestures(manifest,config,()=>{if(scope==="table")asks++;return true},[proposal],proof,scope);
+const stock=make("same"),prior=make("same",bursts),table=make("table",bursts),missing=make("table");
+for(const reader of [stock,prior,table,missing])assert.equal(reader.read(w,true),undefined);
+engine.step();
+assert.equal(w.tick,17759);
+assert.deepEqual(w.talk.coming,[]);
+assert.deepEqual(firstSpeech(w),[{lineId:"A6.45",due:17770}]);
+const before=JSON.stringify(w);
+assert.equal(stock.read(w,true)?.id,"F1.43");
+assert.equal(prior.read(w,true)?.id,"F1.43");
+assert.equal(table.read(w,true),undefined);
+assert.equal(missing.read(w,true),undefined);
+assert.equal(JSON.stringify(w),before);
+assert.equal(asks,0);
+for(let age=1;age<=12;age++){
+  engine.step();
+  assert.equal(table.read(w,true),undefined);
+}
+assert.equal(w.tick,17771);
+assert.ok(w.talk.started.some(l=>l.speaker==="Sal"&&l.startTick===17770&&l.lineId==="A6.45"));
+assert.ok(!w.sound.events.some(r=>r.id==="F1.43"));
+console.log("17759 F1.43: offer / offer / veto; Sal A6.45 due 17770, published",w.tick);

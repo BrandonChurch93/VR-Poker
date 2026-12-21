@@ -10,20 +10,20 @@ import { sirenStartTick } from "../talk/system";
 import { finiteMouth } from "./line-mouth";
 import type { Manifest } from "./manifest";
 import type { FirstSpeech } from "../talk/engine";
-import { speechReserved } from "./wordless-reservation";
+import { speechReserved, type ReservationScope } from "./wordless-reservation";
 import { burstOf, type BurstWindows } from "./wordless-bursts";
 
 // Make no reader at all for the current game. The loader owns readiness;
 // asking for a buffer would reprioritise it. No want, demand or late start.
 export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: string) => boolean,
-  accepted?: readonly Acceptance[], bursts?: BurstWindows) {
+  accepted?: readonly Acceptance[], bursts?: BurstWindows, scope: ReservationScope = "same") {
   const allowed = allowedGestures(list, accepted);
   if (!allowed.length) return;
   const reserved = (w: Readonly<World>, a: Gesture, alias: string, extra?: readonly FirstSpeech[]) => {
-    if (bursts === undefined) return speechReserved(w, a.man, c, extra);
+    if (bursts === undefined) return scope === "table" || speechReserved(w, a.man, c, extra);
     const window = burstOf(bursts, alias);
     return !window || window.seconds !== list.items[a.id]?.pieces[0]?.seconds ||
-      speechReserved(w, a.man, c, extra, window.endFrame);
+      speechReserved(w, a.man, c, extra, window.endFrame, scope);
   };
   const seen = new WeakMap<SoundEvent[], number>();
   let previous: SoundEvent[] | undefined;
