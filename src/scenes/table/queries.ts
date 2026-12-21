@@ -1358,7 +1358,7 @@ const clearsWhiskey = (t: Thing, was: Vec3, now: Vec3, hz: number, hands: World[
  *     the speed that clears the overlap in HAND.easeTicks ticks, at most the hand's own speed and at most
  *     HAND.easeMostSpeed. From the next tick on, a hand still at it pushes it as above.
  */
-export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: string | null, tickHz: number, world?: PushWorld, tick?: number, side?: HandSide, input?: HandInput): string[] => {
+export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: string | null, tickHz: number, world?: PushWorld, tick?: number, side?: HandSide, input?: HandInput, obscuredPalm = false): string[] => {
   if (holds !== null) return [];
   if (!was.every(Number.isFinite) || !now.every(Number.isFinite)) return [];
   const mx = now[0] - was[0];
@@ -1375,6 +1375,9 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     // The broad horizontal box of a rocket would catch the opening palm.
     // In the neck it can be lifted by a grip, not shoved sideways through glass.
     if (!isFree(t) || t.where === "air" || inItsSeat(t) || t.data?.rocketBottle !== undefined) continue;
+    // B16219: don't add an obscured palm's push to the player's stake.
+    // Existing momentum and the ordinary settlement reader still run.
+    if (obscuredPalm && t.owner === "You" && isMoney(t) && moneySpotOf(t) === "pile") continue;
     // A refused grab still leaves an empty palm here. Do not scatter Sal's
     // piles. A dealt, dropped or returning card is not in either pile.
     if (dealersPile(t)) continue;
