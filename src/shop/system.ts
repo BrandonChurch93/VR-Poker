@@ -59,7 +59,7 @@ import { stepsOnMove } from "../scenes/table/onmove";
 import { cardIdOf, handOf, PATH, pathEnd } from "../scenes/table/cards";
 import { serveAfterOf } from "./serveafter";
 import { TAKE_ACTIONS } from "../scenes/table/handsteps";
-import { askBallCatch, ballCatchHand, ballHitAt, ballStep, newBallMemory, type FeltKinds } from "./ballback";
+import { askBallCatch, BALL_CATCH, ballCatchHand, ballHandSide, ballHitAt, ballStep, newBallMemory, type BallMemory, type FeltKinds } from "./ballback";
 import { SHOW_PRESS, showFeedOf, shownThings } from "./showrows";
 import { TABLE, insideReach } from "../scenes/table/layout";
 import { KINDS, yawOf } from "../scenes/table/kinds";
@@ -492,13 +492,29 @@ const waitingThroughThrow = (world: Readonly<World>, caught: number, hz: number)
     row.some(t => t.data.path && pathEnd(t) > caught + hold);
 };
 
-/** Vince's scheduling decision at shop entry. No contact, inventory or catch is needed to read it. */
-export const vinceDartReserved = (world: Readonly<World>, caught: number, hz: number, darts?: Readonly<StickMemory>): boolean =>
-  // The first request owns R even before the table answers. Once held,
-  // it gives R back on throwTick, not one tick after the next catch.
-  (darts !== undefined && (darts.toCatch.some(d => d.man === "Vince") ||
+// The first request reserves R even before the table answers. Once held,
+// it gives R back on throwTick, not one tick after the next catch.
+const dartOwnsR = (darts: Readonly<StickMemory>, caught: number): boolean =>
+  darts.toCatch.some(d => d.man === "Vince") ||
     darts.catching.some(d => d.man === "Vince") ||
-    darts.held.some(d => d.man === "Vince" && d.throwTick !== undefined && d.throwTick > caught))) ||
+    darts.held.some(d => d.man === "Vince" && d.throwTick !== undefined && d.throwTick > caught);
+
+export const vinceBallBlockedByDart = (world: Readonly<World>, hand: Vec3, caught: number, darts: Readonly<StickMemory>): boolean =>
+  dartOwnsR(darts, caught) && ballHandSide(world, "Vince", hand) === "handR";
+
+// Vince's ballStep releases at the minimum hold, unlike Donnie's speech wait.
+// The visual carry plan identifies the hand, not the release deadline.
+const ballOwnsR = (world: Readonly<World>, balls: Readonly<BallMemory>, caught: number, hz: number): boolean => {
+  const right = (b: { man: string; hand: Vec3 }) => b.man === "Vince" && ballHandSide(world, b.man, b.hand) === "handR";
+  return balls.toCatch.some(right) || balls.catching.some(right) ||
+    balls.held.some(b => b.man === "Vince" && (b.carry ? b.carry.side === "handR" : right(b)) &&
+      caught < (b.backTick ?? b.since + Math.max(1, Math.round(BALL_CATCH.holdSeconds * hz))));
+};
+
+/** Vince's scheduling decision at shop entry. No contact, inventory or catch is needed to read it. */
+export const vinceDartReserved = (world: Readonly<World>, caught: number, hz: number, darts?: Readonly<StickMemory>, balls?: Readonly<BallMemory>): boolean =>
+  (darts !== undefined && dartOwnsR(darts, caught)) ||
+  (balls !== undefined && ballOwnsR(world, balls, caught, hz)) ||
   pushingThroughThrow(world, caught, hz) || waitingThroughThrow(world, caught, hz);
 
 /**
@@ -1131,14 +1147,16 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
               (world.shop.salDartBounces ??= []).push({ id: thrown.thing, hit: safeTick });
               // As with a refused stick, no second request on the rebound.
               stickMemory.refused.add(thrown.thing);
-            } else if (thrown.man === "Vince" && vinceDartReserved(world, safeTick + 1, engine.config.clock.tickHz, stickMemory)) {
+            } else if (thrown.man === "Vince" && vinceDartReserved(world, safeTick + 1, engine.config.clock.tickHz, stickMemory, ballMemory)) {
               (world.shop.vinceDartBounces ??= []).push({ id: thrown.thing, hit: safeTick });
               stickMemory.refused.add(thrown.thing);
             } else askCatch(stickMemory, thrown.thing, thrown.man);
           }
           // The ball within reach of a free hand of Donnie's or Vince's (src/shop/ballback.ts): asked of the table on
           // this tick; the use is given on the next, caught or not, when the table has answered.
-          else if (thrown.act.use.item === "ball" && thrown.act.use.kind === "throw_at_man" && usableNow(engine, "ball") && (ballHand = ballCatchHand(world, thrown.man, ballHitAt(world, thrown.thing, thrown.man))) !== null) askBallCatch(ballMemory, thrown.thing, thrown.man, ballHand);
+          else if (thrown.act.use.item === "ball" && thrown.act.use.kind === "throw_at_man" && usableNow(engine, "ball") &&
+            (ballHand = ballCatchHand(world, thrown.man, ballHitAt(world, thrown.thing, thrown.man))) !== null &&
+            !(thrown.man === "Vince" && vinceBallBlockedByDart(world, ballHand, safeTick + 1, stickMemory))) askBallCatch(ballMemory, thrown.thing, thrown.man, ballHand);
           else if (thrown.act.use.item === "firecrackers") {
             // A repeated hit on a spent single isn't a second throw of an ordinary object either.
             if (canUse(engine, thrown.act.use)) giveUse(engine, thrown.act.use);
