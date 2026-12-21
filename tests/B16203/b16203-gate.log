@@ -1,0 +1,54 @@
+2026-12-21T10:37:19,334131355+00:00
+04558ed03a54a82bb3687d14c869b74be0e0c641
+102dab14859aff35d4e47778cfc1f4b4ae4134a2
+ M src/hands/moves.ts
+?? tests/B16203/visibility.test.ts
+af97464217efe8a456f445b2787dbe1b0d2fd1d258a013e3d1eda6b23de17cb7  src/hands/moves.ts
+c1b80ce9d6b7a5ba9dee8bf0ed24bd0922be6a676669817401324f53b47ecb68  tests/B16203/visibility.test.ts
+15
+17313640448
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m8.903s
+user	0m29.426s
+sys	0m3.980s
+2026-12-21T10:37:28,604254461+00:00
+04558ed03a54a82bb3687d14c869b74be0e0c641
+102dab14859aff35d4e47778cfc1f4b4ae4134a2
+ M src/hands/moves.ts
+?? tests/B16203/visibility.test.ts
+af97464217efe8a456f445b2787dbe1b0d2fd1d258a013e3d1eda6b23de17cb7  src/hands/moves.ts
+c1b80ce9d6b7a5ba9dee8bf0ed24bd0922be6a676669817401324f53b47ecb68  tests/B16203/visibility.test.ts
+15
+17313640448
+
+> vr-poker@0.0.0 test
+> vitest run tests/hands.keys-offer.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/hc[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.keys-offer.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 3446[2mms[22m[39m
+     [33m[2m✓[22m[39m a cancelled pointer or one frame of tracking loss does not consent to a stake [33m 532[2mms[22m[39m
+     [33m[2m✓[22m[39m counts the release only inside the offer and still needs the entire settle window [33m 477[2mms[22m[39m
+     [33m[2m✓[22m[39m a cancelled pointer or one frame of tracking loss does not consent to a stake [33m 1401[2mms[22m[39m
+     [33m[2m✓[22m[39m counts the release only inside the offer and still needs the entire settle window [33m 364[2mms[22m[39m
+     [33m[2m✓[22m[39m a cancelled pointer or one frame of tracking loss does not consent to a stake [33m 339[2mms[22m[39m
+     [33m[2m✓[22m[39m counts the release only inside the offer and still needs the entire settle window [33m 330[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 10:37:31
+[2m   Duration [22m 6.38s[2m (transform 2.21s, setup 0ms, import 2.78s, tests 3.45s, environment 0ms)[22m
+
+
+real	0m8.735s
+user	0m10.344s
+sys	0m0.909s
+
+real	0m18.422s
+user	0m40.195s
+sys	0m5.150s
