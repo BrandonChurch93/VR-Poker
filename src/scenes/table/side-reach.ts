@@ -24,6 +24,13 @@ export function sideFree(s: ManState | undefined, tick: number, reserved = false
 const inStrip = ([x, y, z]: Vec3) =>
   Math.abs(x - hip[0]) <= .15 && z >= .34 && z <= .5 && Math.abs(y - .003) <= .0001;
 
+// A centre can cross the strip while the paper still spans it. Keep the
+// pad inside the strip, well inside the ten's 31.5 mm half-width at any yaw.
+const onPaper = ([x, y, z]: Vec3): Vec3 => [
+  Math.max(hip[0] - .15, Math.min(hip[0] + .15, x)), y, Math.max(.34, Math.min(.5, z)),
+];
+const withdrawing = (cancel: number, now: number, start: number) => 2 * cancel - now - 2 - start;
+
 // During a short skid the drawn reach already follows t.p. Bound the entire
 // excursion from the reserved point, not each step (which could drift forever).
 // Never turn tracking a moving target into permission to lift it.
@@ -34,11 +41,13 @@ export function checkSide(t: Thing, tick: number, valid: boolean, s?: ManState) 
   if (s && tap(s) && d.sideCancel == null && (d.sideLeave == null || tick <= Number(d.sideLeave)))
     d.sideTapEnd = s.actionUntil;
   if (typeof d.sideLeave === "number") {
+    if (!valid) delete d.sideSkid;
     const end = d.sideTapEnd == null ? recovery : tapAfter(d.sideLeave, Number(d.sideTapEnd)) + tapBack;
     if (tick < d.sideLeave + end) return;
   } else {
-    if (valid && inStrip(t.p) &&
-        Math.hypot(t.p[0] - Number(d.sideX), t.p[2] - Number(d.sideZ)) <= .012) return;
+    const drift = Math.hypot(t.p[0] - Number(d.sideX), t.p[2] - Number(d.sideZ));
+    if (valid && (inStrip(t.p) && drift <= .012 || d.sideResumed && drift === 0)) return;
+    if (valid && !d.sideResumed) d.sideSkid = true;
     d.sideCancel = tick;
     delete d.sideTapEnd;
     d.sideLeave = tick + approach - recovery;
@@ -50,6 +59,8 @@ export function checkSide(t: Thing, tick: number, valid: boolean, s?: ManState) 
   delete d.sideLeave;
   delete d.sideCancel;
   delete d.sideTapEnd;
+  delete d.sideSkid;
+  delete d.sideResumed;
 }
 
 // Use the outgoing arc of the throw to reach the fan. A longer performance
@@ -59,6 +70,26 @@ const tapAfter = (leave: number, end: number) => Math.max(16, Math.min(36, end -
 export function reserveSide(list: ThingsSlice["list"], t: Thing, tick: number, left: number) {
   const d = t.data;
   if (typeof d.sideSince === "number") {
+    if (d.sideSkid && typeof d.sideCancel === "number" && t.asleep) {
+      // Resume once from the previous published bend, not from upright.
+      // Never restart on a regrip or borrow player-held time. Leave at
+      // least 32 ticks per leg for this short throw on the original clock.
+      const phase = Math.max(0, withdrawing(d.sideCancel, tick - 1, d.sideSince));
+      const spare = left - (approach + 1 - phase);
+      const [x, y, z] = t.p, pad = onPaper(t.p);
+      if (spare >= 64 && Math.abs(y - .003) <= .0001 &&
+          Math.hypot(x - Number(d.sideX), z - Number(d.sideZ)) <= .05 &&
+          Math.hypot(x - pad[0], z - pad[2]) <= .012) {
+        d.sideSince = tick - phase;
+        d.sideResumed = true;
+        d.sideX = x;
+        d.sideZ = z;
+        delete d.sideSkid;
+        delete d.sideCancel;
+        delete d.sideLeave;
+        return "wait";
+      }
+    }
     if (d.sideLeave != null) return "ordinary";
     return tick - d.sideSince > approach ? "contact" : "wait";
   }
@@ -82,7 +113,7 @@ export function sidePose(world: { men: { Vince: ManState }; things?: ThingsSlice
   let at: Vec3 = t.p;
   let knock: { out: number; back: number; row?: Vec3 } | undefined;
   if (typeof d.sideCancel === "number") {
-    share = ease((2 * d.sideCancel - now - 2 - Number(d.sideSince)) / approach);
+    share = ease(withdrawing(d.sideCancel, now, Number(d.sideSince)) / approach);
     at = [Number(d.sideX), .003, Number(d.sideZ)];
   } else if (typeof d.sideLeave === "number") {
     if (t.where !== "man" && t.where !== "air" && !(d.sideTapEnd != null && t.where === "table")) return;
@@ -100,6 +131,7 @@ export function sidePose(world: { men: { Vince: ManState }; things?: ThingsSlice
       } else share = ease(1 - elapsed / recovery);
     }
   } else if (t.where !== "floor" || t.heldBy) return;
+  if (d.sideResumed && d.sideCancel == null && (t.where === "floor" || t.where === "man")) at = onPaper(at);
   if (!share) return;
   const bend = share * Math.max(0, 1 - at[1] / sideThrow[1]);
   const q = knock?.row ? qAxis([0, 0, 1], -.21 * knock.out * share) : qAxis([1, 0, 0], .99 * bend);
