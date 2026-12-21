@@ -1213,11 +1213,13 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const opening = liveGlass && letGo && was.holds !== null && port.shape(world, was.holds)?.kind === "glass";
     const cutBack = recovering && toward !== m.real.p && dist(kept.p, curWristP) > most - CATCH_UP_ROOM_M;
     kept = shorten(kept, offsets, (liveGlass && glass) || opening || following);
-    // The table carries the clippers as a broad upright solid. Its correction
-    // used to move just the casing through the curled fingers. Solve for the
-    // clay wrist before publishing the grip; never move the measured source.
-    if (desktop && heldShape?.kind === "clippers" && port.clearClippers && m.thingInHand &&
-        st.holds === heldShape.id && input.holds === st.holds && st.gripBlend === 1 &&
+    // The table's upright tool solid may be taller than the turned bottle
+    // in the fingers. Solve for the clay wrist, not an offset to the bottle.
+    // During tonic pickup, use the actual interpolated grip as it closes.
+    const preview: TablePort["clearTonic"] = desktop && heldShape?.kind === "tonic" ? port.clearTonic
+      : desktop && heldShape?.kind === "clippers" && st.gripBlend === 1 ? port.clearClippers : undefined;
+    if (preview && heldShape && m.thingInHand &&
+        st.holds === heldShape.id && input.holds === st.holds &&
         !recovering && !m.recoveryStep && !m.awaitingOpen && !m.shown) {
       const lever = rot(tidyQ(m.real.q), m.thingInHand.p);
       const home: Vec3 = [0, ctx.config.seat.eyeHeightM, ctx.config.seat.tableDiameterM / 2 + 0.3];
@@ -1226,23 +1228,43 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const step = T.recoveryMetresPerSecond / hz;
       const within = (p: Vec3, from: Vec3, limit: number) =>
         dist(p, from) <= limit ? p : add(from, scale(norm(sub(p, from)), limit - CATCH_UP_ROOM_M));
-      let p = kept.p;
       // A clearance move may itself meet a finger stop or the arm limit.
       // Accept only a joint solution. The table still owns the final carry,
       // including its round-the-head path if no such solution is available.
-      for (let i = 0; i < 8; i++) {
-        const center = tidy3(add(tidy3(p), lever));
-        const clear = port.clearClippers(world, heldShape, center);
-        if (dist(center, clear) <= CATCH_UP_ROOM_M) {
-          if (!i && !m.blocked) break; // No table obstruction or previous collision lag.
-          if (dist(p, shoulder) <= arm && dist(p, curWristP) <= step) {
-            if (i) kept = { ...kept, p, moved: true };
-            break;
+      const bounded = (p: Vec3) => keepOut(within(within(p, shoulder, arm), curWristP, step),
+        offsets, layout.feltY, layout.tableRadius, solids, rail).p;
+      const solve = (start: Vec3): Vec3 | null => {
+        let p = start;
+        for (let i = 0; i < 16; i++) {
+          const wrist = { p: tidy3(p), q: tidyQ(m.real.q) };
+          const center = tidy3(add(wrist.p, lever));
+          // On E up the long lever turns back as the wrist comes down.
+          // Allow a step for each, but shorten the wrist translation if
+          // together they would throw the centre farther in a single tick.
+          const down = heldShape.kind === "tonic" && st.gripBlend === 1 && center[1] < heldShape.p[1];
+          const goal = down ? within(center, heldShape.p, 2 * step) : center;
+          const clear = preview.call(port, world, heldShape, goal, wrist);
+          if (goal === center && dist(center, clear) <= CATCH_UP_ROOM_M &&
+              dist(p, shoulder) <= arm && dist(p, curWristP) <= step) {
+            if (down && port.tonicOverPost?.(world, heldShape, center[1])) return null;
+            return p;
           }
+          p = bounded(add(p, sub(clear, center)));
         }
-        const next = within(within(add(p, sub(clear, center)), shoulder, arm), curWristP, step);
-        p = keepOut(next, offsets, layout.feltY, layout.tableRadius, solids, rail).p;
+        return null;
+      };
+      let result = solve(kept.p);
+      if (!result && heldShape.kind === "tonic" && kept.p[1] + lever[1] < heldShape.p[1]) {
+        // Aiming down inside a post can make the endpoint and the path
+        // alternate between its side and its top. Leave across the top
+        // toward our shoulder first. Account for the new wrist turn when
+        // preserving the last bottle height; never detach it from the grip.
+        const last = sub(heldShape.p, lever);
+        const out = norm([shoulder[0] - last[0], 0, shoulder[2] - last[2]]);
+        const across = add(last, scale(out, step));
+        result = solve(bounded(across)) ?? solve(bounded(add(across, [0, step / 4, 0]))) ?? solve(bounded(last));
       }
+      if (result && result !== kept.p) kept = { ...kept, p: result, moved: true };
     }
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));

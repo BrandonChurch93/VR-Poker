@@ -852,6 +852,34 @@ export const realTablePort = (): TablePort => {
     },
     clearClippers: (world, shape, at) =>
       table.keepOut(at, shape.halfHeight, shape.radius, table.headsOf(world.men)),
+    clearTonic: (world, shape, at, wrist) => {
+      const { size } = kindOf(shape.kind);
+      const half = Math.max(size[0], size[1]) / 2, heads = table.headsOf(world.men);
+      const t = world.things.list.find(item => item.id === shape.id);
+      const was = t?.heldBy && world.things.handWas[t.heldBy];
+      const near = was && wrist && dist(gripPointOf(wrist), was.p) < table.HELD_AT_AXIS.stillStepM;
+      const out = table.keepOut(at, half, shape.radius, heads, near ? t?.p : undefined);
+      if (!t?.heldBy) return out;
+      // carry() sweeps from the PREVIOUS height, not the proposed one.
+      // heldRound writes only its output vector here. The table alone
+      // advances roundSide, the last grip centre and the lagging flag.
+      const d = t.data, rule = table.HELD_ROUND;
+      const lag = d.roundX === t.p[0] && d.roundZ === t.p[2];
+      const ran = lag ? rule.gain * dist(at, [Number(d.roundHx), Number(d.roundHy), Number(d.roundHz)]) : 0;
+      table.heldRound(heads, t.p, out, half, shape.radius, lag, ran > rule.stepM ? ran : rule.stepM,
+        null, at, lag ? Number(d.roundSide ?? 0) : 0);
+      return out;
+    },
+    tonicOverPost: (world, shape, y) => {
+      // heldRound takes a short horizontal step directly. At the lip
+      // even that step can cut the corner between two clear endpoints.
+      const [x, , z] = shape.p;
+      const post = table.MEN_SOLIDS.find(m => Math.hypot(x - m.x, z - m.z) < m.r + shape.radius - 1e-6);
+      if (!post) return false;
+      const { size } = kindOf(shape.kind);
+      const out = table.keepOut([x, y, z], Math.max(size[0], size[1]) / 2, shape.radius, table.headsOf(world.men));
+      return Math.hypot(out[0] - post.x, out[2] - post.z) >= post.r + shape.radius - 1e-6;
+    },
     clearThrowArc: (world, shape, from, velocity, dt, substeps) =>
       table.clearThrowArc(table.headsOf(world.men), from, velocity, kindOf(shape.kind), shape.halfHeight, shape.radius, dt, substeps),
     headEggOf: (world, man) => {

@@ -471,12 +471,22 @@ export const voicesOf = (events, ticks, trackOf = null) => {
   const notes = [];
   const silent = [];
   const playing = new Map();
+  // The page gives a registered load a private key. Keep the persistent row
+  // a one-shot here too. Never tie the door to a button or a hiss-only stop.
+  let door = null;
   for (const r of rows) {
     // A row before tick 0 began before the stretch being mixed (a take of the game starts inside a night):
     // it is followed like any other, and what is left of its sound at tick 0 is heard.
     if (r.tick > ticks) {
       notes.push({ tick: r.tick, id: r.id, note: "after the take's end; left out" });
       continue;
+    }
+    const load = r.id === "tape.load" && r.kind === "sound" && !r.loop && !r.key && r.action === "play";
+    if (door && (load || (deckPlay(r) && r.kind === "music" &&
+        (r.action === "stop" ? r.source === door.row.source : r.action === "play" && r.source !== door.row.source)))) {
+      door.endTick = r.tick;
+      door.fadeOutTicks = r.fadeTicks;
+      door = null;
     }
     if (r.action === "play") {
       if (saidSilent(r)) {
@@ -488,6 +498,7 @@ export const voicesOf = (events, ticks, trackOf = null) => {
       const track = trackOf?.(r);
       if (track) v.track = track;
       voices.push(v);
+      if (load) door = v;
       if (r.key) playing.set(r.key, v);
     } else if (r.action === "stop" || r.action === "set") {
       const v = r.key ? playing.get(r.key) : null;
@@ -653,7 +664,8 @@ export const renderMix = ({ events, gestures = [], ticks, tickHz, mix, load, lis
     // The press still took the radio down. Do not defer the stop itself.
     if (start > written && (start >= length || (v.endTick !== null && v.endTick * perTick <= start))) continue;
     // Stopped before the stretch begins: nothing of it is heard, and its file is not asked for.
-    if (v.endTick !== null && v.endTick * perTick + Math.max(least, v.fadeOutTicks * perTick) <= 0) {
+    const stoppedDoor = r.id === "tape.load" && r.kind === "sound" && !r.loop && !r.key && v.endTick !== null;
+    if (!stoppedDoor && v.endTick !== null && v.endTick * perTick + Math.max(least, v.fadeOutTicks * perTick) <= 0) {
       // A line stopped just before the stretch: the plain sounds may still be on their way back up at tick 0.
       if (classOfRow(r, bedIds) === "voice") lines.push({ tick: r.tick, id: r.id, fromSeconds: v.startTick / tickHz, toSeconds: v.endTick / tickHz, heard: false });
       continue;
@@ -662,6 +674,15 @@ export const renderMix = ({ events, gestures = [], ticks, tickHz, mix, load, lis
     if (!samples || !samples.length) {
       skipped.push({ tick: r.tick, id: r.id, kind: r.kind, take: r.take, why: samples ? "its file is empty" : "its file is not there" });
       continue;
+    }
+    // A later Stop cannot lengthen a finished load. Resolve after loading so
+    // that an absent file is still counted exactly as it was without a key.
+    if (stoppedDoor) {
+      const frames = Math.floor((samples.length - r.offsetTicks * perTick) / r.rate);
+      if ((v.endTick - v.startTick) * perTick >= frames) {
+        v.endTick = null;
+        v.fadeOutTicks = 0;
+      } else if (v.endTick === v.startTick || v.endTick * perTick + Math.max(least, v.fadeOutTicks * perTick) <= 0) continue;
     }
     const cls = classOfRow(r, bedIds);
     const levelKey = `${r.kind}|${r.id}|${r.take}`;
@@ -679,7 +700,8 @@ export const renderMix = ({ events, gestures = [], ticks, tickHz, mix, load, lis
     // change has zero release; a speech ramp never runs beyond the file.
     const release = v.releaseFrames === undefined ? Math.max(least, v.fadeOutTicks * perTick)
       : Math.max(0, Math.min(v.releaseFrames, start + natural - v.endTick * perTick));
-    const oldEnd = Math.min(length, v.endTick !== null ? v.endTick * perTick + release : start + natural);
+    const oldEnd = Math.min(length, v.endTick !== null ? v.endTick * perTick + release : start + natural,
+      stoppedDoor ? start + natural : Infinity);
     const fadeIn = Math.max(r.loop ? least : edge, r.fadeTicks * perTick);
     const fadeOut = v.endTick !== null ? release : oldEnd === length ? Math.max(edge, v.fadeOutTicks * perTick) : edge;
     let handoff = null;

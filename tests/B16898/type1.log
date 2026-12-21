@@ -1,0 +1,4 @@
+src/scenes/men/gesture.ts(117,66): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+src/scenes/men/gesture.ts(168,59): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+src/scenes/men/gesture.ts(247,71): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+TS=1 Vitest=1

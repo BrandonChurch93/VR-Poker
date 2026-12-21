@@ -755,6 +755,16 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     if (rowAsked.size > 64) for (const [name, asked] of rowAsked) if (world.tick < asked || world.tick - asked > 2 * clock.tickHz) rowAsked.delete(name);
   };
   const ON_DEMAND_PREFIX = "__ondemand:";
+  // The shop logs a one-shot even when the load has no file. Only a listed
+  // cassette gets this private key. Keep the one-shot demand deadline and
+  // sample-zero start; unlike a loop it must never resume on a later visit.
+  const loadKey = ON_DEMAND_PREFIX + "boombox.load";
+  const readLoads = new WeakSet<SoundEvent>();
+  const doorLoad = (r: SoundEvent) => r.id === "tape.load" && r.kind === "sound" &&
+    r.action === "play" && r.key === null && !r.loop;
+  const retiresLoad = (load: SoundEvent, r: SoundEvent) =>
+    isDeckMusic(r, config.music.tape.id) && (r.action === "stop" ? r.source === load.source :
+      r.action === "play" && r.source !== load.source);
   let demandSeq = 0;
   const pieceIndexOf = (row: SoundEvent): number => {
     const pieces = loader.pieces(row.id);
@@ -1321,7 +1331,35 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     deliveries.delete(row);
   };
 
-  const handle = (row: SoundEvent, world: Readonly<World>, continued: boolean, fans?: DrawnFans, reader?: LiveGestures) => {
+  const handle = (row: SoundEvent, world: Readonly<World>, continued: boolean, fans?: DrawnFans, reader?: LiveGestures): void => {
+    // Play from open logs button, load, hiss, music in that order. The music
+    // stop is authoritative for Stop, Eject and transfer to another machine;
+    // neither an idle deck's click nor a gag's hiss-only stop is a transport cut.
+    if (row.key === "boombox.tape" || doorLoad(row)) {
+      const incoming = doorLoad(row) && loader.pieces(row.id).length > 0;
+      if (incoming) {
+        if (readLoads.has(row)) return;
+        readLoads.add(row);
+      }
+      const previous = keyed.get(loadKey);
+      if (previous && previous.endsAt <= audio.currentTime) drop(previous);
+      const active = keyed.get(loadKey)?.row ?? waiting.get(loadKey);
+      if (active && (incoming || retiresLoad(active, row))) {
+        // Use the ordinary keyed stop, including its wait cancellation and fade.
+        handle({ ...active, tick: row.tick, action: "stop", fadeTicks: row.fadeTicks }, world, continued);
+      }
+      if (incoming) {
+        // Stop and Play may both precede this draw. Do not start a stale
+        // attack just to fade it, or request its file on a return to the seat.
+        if (world.tick - row.tick - 1 <= TUNING.lateSeconds * clock.tickHz) {
+          const log = world.sound.events;
+          for (let i = cursor + 1; i < log.length; i++) {
+            if (doorLoad(log[i]) || retiresLoad(row, log[i])) return;
+          }
+        }
+        return play({ ...row, key: loadKey }, world, fans);
+      }
+    }
     // The private offer goes straight to begin(), never through a log.
     // No replayed play, stop or set may claim that key or its recording.
     if (row.key?.startsWith("gesture:")) {
