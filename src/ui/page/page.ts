@@ -356,7 +356,9 @@ export const buildPage = (): PageHandle => {
       if (over) {
         page.standUp();
         inHeadset = false;
-        set("first", copy.page.over);
+        set("first", own.kind === "unavailable" && headsetBrowser
+          ? `${copy.page.over} ${copy.page.headsetNotHere}`
+          : copy.page.over);
         fit();
         if (now() === "first") sit.focus();
       }
