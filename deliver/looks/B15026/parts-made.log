@@ -1,0 +1,9 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  35% /
+0400f69da12acf40f970f99134dcc52422129481
+clean
+
+> vr-poker@0.0.0 parts:made
+> node parts/make-parts.mjs --check
+
+parts/PARTS.json is up to date: 1838 parts, 23 of them stand-ins.
