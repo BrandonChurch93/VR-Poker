@@ -1,0 +1,52 @@
+2026-12-21T02:07:58-07:00
+181f985d3057ae46935696e8ccdffeeb3b05e961
+b876404e265a79f6fdf07653b21df630c3c14ee8
+3aac0ae8f17139aab6d6deba5c8840052cbc8451
+free=5545709568
+696dd3c328a755487a17b5f15b34484df34ccf65
+PR_SET_CHILD_SUBREAPER ./node_modules/.bin/vitest run --project unit tests/B16029/transfer.test.ts --maxWorkers=1 --retry=0 --reporter=verbose --reporter=json --outputFile=../out/B16029/green/transfer.json --no-color
+
+ RUN  v4.1.12 /home/user/workspace/b15956
+
+stdout | tests/B16029/transfer.test.ts > free, upper first, supported
+{"after":false,"first":"upper","lost":false,"before":[{"id":"upper","asleep":true,"gapMm":0},{"id":"lower","asleep":true,"gapMm":0}],"afterWake":[{"id":"upper","asleep":true,"gapMm":0},{"id":"lower","asleep":true,"gapMm":0}]}
+
+stdout | tests/B16029/transfer.test.ts > free, upper first, support lost
+{"after":false,"first":"upper","lost":true,"before":[{"id":"upper","asleep":true,"gapMm":0},{"id":"lower","asleep":true,"gapMm":1.0000000000000009}],"afterWake":[{"id":"upper","asleep":false,"gapMm":7.000000000000006},{"id":"lower","asleep":false,"gapMm":1.0000000000000009}]}
+
+stdout | tests/B16029/transfer.test.ts > free, lower first, supported
+{"after":false,"first":"lower","lost":false,"before":[{"id":"lower","asleep":true,"gapMm":0},{"id":"upper","asleep":true,"gapMm":0}],"afterWake":[{"id":"lower","asleep":true,"gapMm":0},{"id":"upper","asleep":true,"gapMm":0}]}
+
+stdout | tests/B16029/transfer.test.ts > free, lower first, support lost
+{"after":false,"first":"lower","lost":true,"before":[{"id":"lower","asleep":true,"gapMm":1.0000000000000009},{"id":"upper","asleep":true,"gapMm":0}],"afterWake":[{"id":"lower","asleep":false,"gapMm":1.0000000000000009},{"id":"upper","asleep":false,"gapMm":7.000000000000006}]}
+
+stdout | tests/B16029/transfer.test.ts > afterReturns, upper first, supported
+{"after":true,"first":"upper","lost":false,"before":[{"id":"upper","asleep":true,"gapMm":0},{"id":"lower","asleep":true,"gapMm":0}],"afterWake":[{"id":"upper","asleep":true,"gapMm":0},{"id":"lower","asleep":true,"gapMm":0}]}
+
+stdout | tests/B16029/transfer.test.ts > afterReturns, upper first, support lost
+{"after":true,"first":"upper","lost":true,"before":[{"id":"upper","asleep":true,"gapMm":0},{"id":"lower","asleep":true,"gapMm":1.0000000000000009}],"afterWake":[{"id":"upper","asleep":false,"gapMm":7.000000000000006},{"id":"lower","asleep":false,"gapMm":1.0000000000000009}]}
+
+stdout | tests/B16029/transfer.test.ts > afterReturns, lower first, supported
+{"after":true,"first":"lower","lost":false,"before":[{"id":"lower","asleep":true,"gapMm":0},{"id":"upper","asleep":true,"gapMm":0}],"afterWake":[{"id":"lower","asleep":true,"gapMm":0},{"id":"upper","asleep":true,"gapMm":0}]}
+
+stdout | tests/B16029/transfer.test.ts > afterReturns, lower first, support lost
+{"after":true,"first":"lower","lost":true,"before":[{"id":"lower","asleep":true,"gapMm":1.0000000000000009},{"id":"upper","asleep":true,"gapMm":0}],"afterWake":[{"id":"lower","asleep":false,"gapMm":1.0000000000000009},{"id":"upper","asleep":false,"gapMm":7.000000000000006}]}
+
+ ✓ |unit| tests/B16029/transfer.test.ts > free, upper first, supported 5ms
+ ✓ |unit| tests/B16029/transfer.test.ts > free, upper first, support lost 1ms
+ ✓ |unit| tests/B16029/transfer.test.ts > free, lower first, supported 1ms
+ ✓ |unit| tests/B16029/transfer.test.ts > free, lower first, support lost 1ms
+ ✓ |unit| tests/B16029/transfer.test.ts > afterReturns, upper first, supported 1ms
+ ✓ |unit| tests/B16029/transfer.test.ts > afterReturns, upper first, support lost 1ms
+ ✓ |unit| tests/B16029/transfer.test.ts > afterReturns, lower first, supported 0ms
+ ✓ |unit| tests/B16029/transfer.test.ts > afterReturns, lower first, support lost 0ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  02:08:01
+   Duration  438ms (transform 214ms, setup 0ms, import 264ms, tests 10ms, environment 0ms)
+
+JSON report written to /home/user/workspace/out/B16029/green/transfer.json
+all children reaped, seconds 2.6202339120000033
+rc=0
+2026-12-21T02:08:01-07:00
