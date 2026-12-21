@@ -1,0 +1,110 @@
+B16036 #1 estimate 45s group cap 90s
+Mon Dec 21 09:13:46 UTC 2026
+b7c82e6c77caec3dcf4b123b132d3b8141e4985b
+3aac0ae8f17139aab6d6deba5c8840052cbc8451
+fb7341c01704f54fc0ec325fd4ce761ad1c9eebf
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  34% /
+PGID=21903
+
+ RUN  v4.1.12 /home/user/workspace/shopK
+
+stdout | tests/B16036/live-at.test.ts > anonymous scripted uses retain the table and seat with no contact
+anonymous [{"tick":0,"action":"play","id":"coins.break","kind":"sound","at":[0,0.74,0],"source":"table","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":0,"action":"play","id":"coins.scatter","kind":"sound","at":[0,0.74,0],"source":"table","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":0,"action":"play","id":"hit.slap","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"Vince","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]
+
+stdout | tests/B16036/live-at.test.ts > outgoing Donnie cheek or bad-head fallback true
+{"tick":64,"ids":["hit.slap"],"source":"head","at":[0.18,1.15,0.7],"rows":[{"tick":64,"action":"play","id":"hit.slap","kind":"sound","at":[0.18,1.15,0.7],"source":"head","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16036/live-at.test.ts > outgoing Donnie cheek or bad-head fallback false
+{"tick":64,"ids":["hit.slap"],"source":"head","at":[0,0.74,0.39999999999999997],"rows":[{"tick":64,"action":"play","id":"hit.slap","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"head","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16036/live-at.test.ts > both live roll sounds use the table's first struck rail point
+{"tick":1233,"ids":["coins.break","coins.scatter"],"source":"table","at":[0.18199173210656422,0.752,0.5481750443856451],"rows":[{"tick":1233,"action":"play","id":"coins.break","kind":"sound","at":[0,0.74,0],"source":"table","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1233,"action":"play","id":"coins.scatter","kind":"sound","at":[0,0.74,0],"source":"table","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓  unit  tests/B16036/live-at.test.ts > anonymous scripted uses retain the table and seat with no contact 9ms
+ ✓  unit  tests/B16036/live-at.test.ts > outgoing Donnie cheek or bad-head fallback true 10ms
+ ✓  unit  tests/B16036/live-at.test.ts > outgoing Donnie cheek or bad-head fallback false 4ms
+stdout | tests/B16036/live-at.test.ts > live open-hand sound uses the accepted right wrist on the cheek tick
+{"tick":4815,"ids":["hit.slap"],"source":"Vince","at":[-0.6393677411245768,1.2921406957107275,-0.01572052852834016],"rows":[{"tick":4815,"action":"play","id":"hit.slap","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"Vince","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ×  unit  tests/B16036/live-at.test.ts > both live roll sounds use the table's first struck rail point 3231ms
+   → expected [ [ +0, 0.74, +0 ], [ +0, 0.74, +0 ] ] to deeply equal [ [ 0.18199173210656422, …(2) ], …(1) ]
+ ×  unit  tests/B16036/live-at.test.ts > live open-hand sound uses the accepted right wrist on the cheek tick 6527ms
+   → expected [ [ -0.39999999999999997, 0.74, +0 ] ] to deeply equal [ [ -0.6393677411245768, …(2) ] ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16036/live-at.test.ts > both live roll sounds use the table's first struck rail point
+AssertionError: expected [ [ +0, 0.74, +0 ], [ +0, 0.74, +0 ] ] to deeply equal [ [ 0.18199173210656422, …(2) ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     0.18199173210656422,
+-     0.752,
+-     0.5481750443856451,
++     0,
++     0.74,
++     0,
+    ],
+    [
+-     0.18199173210656422,
+-     0.752,
+-     0.5481750443856451,
++     0,
++     0.74,
++     0,
+    ],
+  ]
+
+ ❯ check tests/B16036/live-at.test.ts:22:31
+     20|   console.log(JSON.stringify({ tick, ids, source, at, rows }));
+     21|   expect(rows.map(r => [r.tick, r.id, r.source, r.action])).toEqual(id…
+     22|   expect(rows.map(r => r.at)).toEqual(ids.map(() => at));
+       |                               ^
+     23| };
+     24| const coins = ["coins.break", "coins.scatter"];
+ ❯ tests/B16036/live-at.test.ts:99:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/B16036/live-at.test.ts > live open-hand sound uses the accepted right wrist on the cheek tick
+AssertionError: expected [ [ -0.39999999999999997, 0.74, +0 ] ] to deeply equal [ [ -0.6393677411245768, …(2) ] ]
+
+- Expected
++ Received
+
+  [
+    [
+-     -0.6393677411245768,
+-     1.2921406957107275,
+-     -0.01572052852834016,
++     -0.39999999999999997,
++     0.74,
++     0,
+    ],
+  ]
+
+ ❯ check tests/B16036/live-at.test.ts:22:31
+     20|   console.log(JSON.stringify({ tick, ids, source, at, rows }));
+     21|   expect(rows.map(r => [r.tick, r.id, r.source, r.action])).toEqual(id…
+     22|   expect(rows.map(r => r.at)).toEqual(ids.map(() => at));
+       |                               ^
+     23| };
+     24| const coins = ["coins.break", "coins.scatter"];
+ ❯ tests/B16036/live-at.test.ts:135:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  09:13:48
+   Duration  14.74s (transform 3.75s, setup 0ms, import 4.71s, tests 9.83s, environment 0ms)
+
+
+real	0m17.129s
+user	0m24.243s
+sys	0m1.602s
