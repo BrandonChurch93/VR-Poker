@@ -958,6 +958,12 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     if (row.at) {
       panner = audio.createPanner();
       panner.panningModel = "HRTF";
+      // One bottle mouth. The stereo recording can pull a right-hand pour
+      // left even at a stationary panner. Fold only its dry input; the
+      // separate room feed above still receives the original channels.
+      if (row.id === POUR_KEY && row.kind === "sound" && row.loop && row.key === POUR_KEY) {
+        Object.assign(panner, { channelCount: 1, channelCountMode: "explicit", channelInterpretation: "speakers" });
+      }
       panner.distanceModel = "inverse";
       panner.refDistance = TUNING.pannerRefDistanceM;
       // Only a plain sound falls with its distance; a row with no listed loudness plays as before M31.
