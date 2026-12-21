@@ -1,0 +1,48 @@
+B16628 start 1/3 setup 90s cap 180s 5 GiB + 1 GiB
+Mon Dec 21 15:34:31 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11420946432 14706855936  44% /
+Preparing worktree (detached HEAD b96002ce8)
+HEAD is now at b96002ce8 Try one scatter at the first landing of a thrown handful (B16625)
+b96002ce8a4c68de198988a499ba32a401c0e5ed
+9c25c47009c657aef8e1d4894e47c539eb17a9d7
+parent 2f3864037eca483ccbaecf440da319ceb3490513
+parent 8c46ded8c80e2c99ff3d7ebb4b44f4944702fa5c
+src
+700
+config
+2
+kit
+350
+script
+7
+public/audio
+3163
+sound/sounds.json
+1
+M	src/shop/rocket.ts
+M	src/shop/things.ts
+M	src/sound/quarter.ts
+cdf5299ffba7632173b12d8060b66f7c1a7dedbc1896eed484c842b9ee6018f1  src/sound/testing/played.mjs
+c7a23372bbc61f3aa77ff5ca9f0bd6649d0e4a4898ce6cf92b51740202c341c3  src/sound/testing/playedshop.mjs
+9f6aaaa607e2652fdfa5e34de28547a53a1bf981e510f4e4382cd352bbb9bb4d  src/sound/testing/shophooks.mjs
+876eb057f69306d9a537e9a0772a11dea6c9456b3de3aece263d58a13c8f75d6  src/sound/quarter.ts
+ad6eb6d0af7d77dc046694d4dc880b4e90943e5480dd0dc6af05776f18b712d4  src/sound/things.ts
+84e88ca9df6cd6293e028c1d775219d3fc1302bcd03d7d8bf4a3eb396add1c1e  src/sound/plan.json
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+0ac71e65ca3d234d09186f967b5179ec38845978f09a324cf26c0f2f6a9db51b  kit/03-METHOD.md
+fc6f686fcce2e2984da7edfe368dc1a4b0daafd7bdc5d2a92692c8f330006150  kit/08-BUILD-ORDER.md
+57e8009b6d0696c6d1f1a55929f30cabf53a048ebfa7d1a70cd657167581dd96  script/moments.json
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+34320dda5bf603acd3dd7060a9f9bdd593492c7ce166cf024078943b25c9754c  sound/sounds.json
+5951a6110857a9ddf35b460f0d117797f912508d9dc046eafc7533726eda5297  src/sound/PLAYED.md
+51d3ff2e0a055787e52644d8b35e6b9980921f4d90e6f170bf8d9b67b0967c9f  src/sound/PLAYED-SHOP-MUSIC.md
+71:    const id = handful ? "coins.scatter" : "coins.single", ranks = rankedOf(id);
+78:    written.push(addSound(world, { id, take, gain: Math.round(gain * 1e6) / 1e6, at: [...hit.at] }));
+    "sound:played": "node src/sound/testing/played.mjs",
+v20.20.2
+10.8.2
+Mon Dec 21 15:34:34 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11597729792 14530072576  45% /
