@@ -1,0 +1,159 @@
+{
+  "made": "Dec 20, 2026, 6:02 PM MT",
+  "agent": "seated_lean_engineer",
+  "commit": "df7cd43",
+  "code": {
+    "tools/compare.mjs": "d93ee0963114b1b65e48a391dcbdac7e7df2157193d21950aa8c917eb7c0f5f8",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "compare",
+  "view": "vince.sheet / P2",
+  "key": null,
+  "frame": {
+    "path": "/home/user/workspace/comparison-b15045/out/work/B15045/vince.sheet.png",
+    "sha256": "16b97a6d600cf169c2ede2d979b2fa4b5cac3486aff89c9958cdba819c00397c",
+    "codec": "png",
+    "width": 2400,
+    "height": 1792,
+    "pixFmt": "rgba",
+    "fps": 25,
+    "frames": 1
+  },
+  "picture": {
+    "path": "/home/user/workspace/comparison-b15045/out/work/keys-b15045/VR Poker - R4 P2 - 2400x1792.png",
+    "readFrom": "/home/user/workspace/comparison-b15045/out/work/keys-b15045/VR Poker - R4 P2 - 2400x1792.png",
+    "sha256": "26c5a76cbcf3074c4bcd048eccad9ec96e2e3049592bc03da42f7d78dded2f2b",
+    "width": 2400,
+    "height": 1792,
+    "fitted": false
+  },
+  "sameSizeOnTheSheet": true,
+  "title": "vince.sheet / P2 beside its picture",
+  "labels": [
+    "the build, vince.sheet / P2, 2400x1792, commit df7cd43",
+    "approved, 2400x1792"
+  ],
+  "output": {
+    "path": "/home/user/workspace/comparison-b15045/out/work/B15045/vince.sheet-P2.png",
+    "width": 4868,
+    "height": 1952,
+    "bytes": 10413517,
+    "sha256": "28ff9eebe00f76e39e13dc915993a0931faaf1dfa42622a22032685666d28c79"
+  },
+  "sheet": {
+    "tool": "sheet",
+    "time": "Dec 20, 2026, 6:02 PM MT",
+    "commit": "df7cd43",
+    "machine": {
+      "host": "space-sandbox",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "cores": 4,
+      "memoryGb": 7.8,
+      "platform": "linux 6.1.155",
+      "node": "v20.20.2"
+    },
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "code": {
+      "tools/sheet.mjs": "e38eb1e442883f61914a8c950ce87855f650cd6e04d34d922f6f2b28eea71971"
+    },
+    "options": {
+      "title": "vince.sheet / P2 beside its picture",
+      "cols": 2,
+      "max": {
+        "width": 5600,
+        "height": 2000
+      },
+      "labels": [
+        "the build, vince.sheet / P2, 2400x1792, commit df7cd43",
+        "approved, 2400x1792"
+      ],
+      "bg": "141110",
+      "upscale": false,
+      "labelPx": 26,
+      "titlePx": 44,
+      "font": "\"DejaVu Sans\", Arial, sans-serif"
+    },
+    "inputs": [
+      {
+        "path": "/home/user/workspace/comparison-b15045/out/work/B15045/vince.sheet.png",
+        "bytes": 2221565,
+        "sha256": "16b97a6d600cf169c2ede2d979b2fa4b5cac3486aff89c9958cdba819c00397c",
+        "width": 2400,
+        "height": 1792,
+        "label": "the build, vince.sheet / P2, 2400x1792, commit df7cd43",
+        "labelDrawn": "the build, vince.sheet / P2, 2400x1792, commit df7cd43",
+        "drawn": {
+          "x": 24,
+          "y": 96,
+          "width": 2400,
+          "height": 1792,
+          "scale": 1
+        },
+        "labelBox": {
+          "x": 24,
+          "y": 1894,
+          "width": 2400,
+          "height": 34
+        }
+      },
+      {
+        "path": "/home/user/workspace/comparison-b15045/out/work/keys-b15045/VR Poker - R4 P2 - 2400x1792.png",
+        "bytes": 5557190,
+        "sha256": "26c5a76cbcf3074c4bcd048eccad9ec96e2e3049592bc03da42f7d78dded2f2b",
+        "width": 2400,
+        "height": 1792,
+        "label": "approved, 2400x1792",
+        "labelDrawn": "approved, 2400x1792",
+        "drawn": {
+          "x": 2444,
+          "y": 96,
+          "width": 2400,
+          "height": 1792,
+          "scale": 1
+        },
+        "labelBox": {
+          "x": 2444,
+          "y": 1894,
+          "width": 2400,
+          "height": 34
+        }
+      }
+    ],
+    "layout": {
+      "columns": 2,
+      "rows": 1,
+      "cell": {
+        "width": 2400,
+        "height": 1792
+      },
+      "rowHeights": [
+        1792
+      ],
+      "titleDrawn": "vince.sheet / P2 beside its picture",
+      "titleBox": {
+        "x": 24,
+        "y": 24,
+        "width": 4820,
+        "height": 56
+      }
+    },
+    "output": {
+      "path": "/home/user/workspace/comparison-b15045/out/work/B15045/vince.sheet-P2.png",
+      "width": 4868,
+      "height": 1952,
+      "bytes": 10413517,
+      "sha256": "28ff9eebe00f76e39e13dc915993a0931faaf1dfa42622a22032685666d28c79"
+    }
+  }
+}
