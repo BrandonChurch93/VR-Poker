@@ -1,0 +1,278 @@
+Mon Dec 21 10:48:24 UTC 2026
+28c8f077106f8551c58dfe5393d882bbdcfe0182
+3b4204d70774acb1c5a1bcf2af34c9b6a6d6fb20
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11320545280 14807257088  44% /
+++ timeout 860s node_modules/.bin/vitest run --project unit --maxWorkers=1 tests/B16218/knock.test.ts tests/B16203/visibility.test.ts tests/B16208/visibility.test.ts tests/hands.knock-or-take.test.ts tests/B16217/listener.test.ts tests/tools.places.test.ts tests/tools.room.test.ts tests/tools.duck.test.ts tests/tools.duckfurther.test.ts tests/B16225/guide.test.ts
+
+ RUN  v4.1.12 <checkout>
+
+ ✓  unit  tests/hands.knock-or-take.test.ts (51 tests) 184276ms
+     ✓ a fist brought down on the felt beside the player's glass knocks and takes nothing, however the fist is made  892ms
+     ✓ a hand that closes on the glass from over the same spots takes it, stopped or still arriving  813ms
+     ✓ beside the player's cards, the house card and his roll: the fist knocks, the hand that closes on the thing takes it  1831ms
+     ✓ an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: left box, the near half  5426ms
+     ✓ an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: left box, the far half  5391ms
+     ✓ an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: right box, the near half  4958ms
+     ✓ an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: right box, the far half  5185ms
+     ✓ a reach at the knock's speed for a stack of his, his cards, the house card, his roll and his glass sends no knock move  449ms
+     ✓ an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the near half  4567ms
+     ✓ an open hand that strikes and stays down sends none, at every spot: left box, the near half  4327ms
+     ✓ an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the far half  3452ms
+     ✓ an open hand that strikes and stays down sends none, at every spot: left box, the far half  4235ms
+     ✓ an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the near half  3500ms
+     ✓ an open hand that strikes and stays down sends none, at every spot: right box, the near half  4410ms
+     ✓ an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the far half  3491ms
+     ✓ an open hand that strikes and stays down sends none, at every spot: right box, the far half  4292ms
+     ✓ a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the near half  5358ms
+     ✓ a fist that strikes and stays down sends none, at every spot: left box, the near half  6259ms
+     ✓ a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the far half  5704ms
+     ✓ a fist that strikes and stays down sends none, at every spot: left box, the far half  6446ms
+     ✓ a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the near half  5586ms
+     ✓ a fist that strikes and stays down sends none, at every spot: right box, the near half  6238ms
+     ✓ a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the far half  5554ms
+     ✓ a fist that strikes and stays down sends none, at every spot: right box, the far half  6592ms
+     ✓ a fist rapped on the same bare felt sends exactly one, on the lift and not on the strike  400ms
+     ✓ the move follows the lift: a hand down longer comes later, and a lift later than the time sends none  10261ms
+     ✓ a hand lowered through the table to the lap sends none, open or fist; one that dips under the felt and comes back above it sends one  982ms
+     ✓ an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: left box, the near half  6652ms
+     ✓ an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: left box, the far half  7374ms
+     ✓ an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: right box, the near half  6457ms
+     ✓ an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: right box, the far half  6911ms
+       ✓ rapped on the middle of each of his five cards and of the house card and lifted: one knock move, on the lift  526ms
+       ✓ an open hand tapped on the same cards and lifted sends none  398ms
+       ✓ a fist that raps a card and stays down, or lifts late, sends none  1309ms
+       ✓ a card that moves more than 2 mm under the fist between the strike and the lift: none; 1 mm: one  1229ms
+     ✓ a touch on a card of his, or a slide of it past the line, sends no knock move, the hand landing on the card or on the felt beside it  7520ms
+     ✓ while a check would be legal, names the hand for one tick, on the lift, and sends no move: every spot of the left box that lands on a card of his  5794ms
+     ✓ while a check would be legal, names the hand for one tick, on the lift, and sends no move: every spot of the right box that lands on a card of his  5775ms
+     ✓ raises nothing while no check is legal: a bet to answer, another man's turn, no turn at all  8491ms
+     ✓ a touch (the hand set down on a card for 6 ticks and lifted) is the same movement: named once while a check is legal, never while it is not; a slide past the line is never named  3689ms
+     ✓ a hand that stays down on his cards, comes up late or closes there is not named; a fist's rap there still sends its one move and is not named  3285ms
+     ✓ a tap that lands on bare felt beside his cards with a fingertip on one sends no move, and is named once while a check is legal and never while it is not  1438ms
+ ✓  unit  tests/tools.duck.test.ts (13 tests) 5531ms
+     ✓ lays the same gain over time on a plain sound as mixerDuckOf says, across the start and the end of a line  1114ms
+     ✓ names the mix's highest sample: when, on which side, the voices' part of it and the rows that sound there  795ms
+     ✓ turns nothing but the rows it is told: a bed, the radio and the voice itself keep their level under a line  1197ms
+     ✓ turns the plain sound's share of the room with it, and measures the voices over the rest block by block and line by line  2410ms
+stdout | tests/tools.places.test.ts > a placed row (M40 (b)) > reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none
+The nine places, both ears together, MEASURED (the page's figures are STATED): 1 Sal's mouth: page 1.55, mixer 1.55, page less mixer 0.00 dB; 2 Donnie's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 3 Vince's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 4 the radio's shelf: page 1.37, mixer 1.37, page less mixer 0.00 dB (trimmed); 5 the tape's place: page 0.58, mixer 0.57, page less mixer 0.01 dB (trimmed); 6 the fan: page -2.98, mixer -2.98, page less mixer 0.00 dB (trimmed); 7 the neon: page -1.23, mixer -1.23, page less mixer 0.00 dB (trimmed); 8 the street: page 1.48, mixer 1.55, page less mixer -0.07 dB; 9 the middle of the felt: page 2.43, mixer 1.46, page less mixer 0.97 dB.
+
+ ✓  unit  tests/tools.places.test.ts (15 tests) 3424ms
+     ✓ leaves the room's tail of a click with no place where it was: mix.roomTailBelowDryDb under the click's own samples, either way  470ms
+     ✓ keeps the split between the ears equal power at every place: the gain moves both ears by the same amount  889ms
+     ✓ reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none  358ms
+     ✓ has a trim only where the place stood more than 1.0 dB from the page with the one gain alone, and each trim is at a place of the page's column  414ms
+     ✓ lays the gain on after the room is fed: the room's tail of a placed click does not move with it  417ms
+stdout | tests/B16203/visibility.test.ts > controller / deliberate: a visible deliberate opening is needed to stake
+B16203 {"kind":"controller","route":"deliberate","offer":9108,"deadline":10308,"start":9109,"samples":349,"changes":[],"blocked":[],"hold":9191,"released":9257,"intent":9257,"reading":9276,"moves":[[9348,"stake_keys"]],"events":[[9348,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9276,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9348,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > controller / obscured-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"controller","route":"obscured-open","offer":9108,"deadline":10308,"start":9109,"samples":670,"changes":[[9257,"visible-blurred"],[9260,"visible"]],"blocked":[9257,9258,9259,9260],"hold":9191,"released":9257,"intent":9579,"reading":9598,"moves":[[9670,"stake_keys"]],"events":[[9670,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open obscured","visibility":"visible-blurred","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9260,"note":"visible again","visibility":"visible","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.8719920999999999,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9513,"note":"fresh close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014554,0.744,0.0417336],"beyond":true,"stage":"keys_offer"},{"t":9579,"note":"fresh open","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9598,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9670,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > controller / first-visible-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"controller","route":"first-visible-open","offer":9108,"deadline":10308,"start":9109,"samples":667,"changes":[[9257,"hidden"],[9257,"visible"]],"blocked":[9257],"hold":9191,"released":9257,"intent":9576,"reading":9595,"moves":[[9667,"stake_keys"]],"events":[[9667,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9510,"note":"fresh close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014554,0.744,0.0417336],"beyond":true,"stage":"keys_offer"},{"t":9576,"note":"fresh open","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9595,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9667,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > controller / held-then-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"controller","route":"held-then-open","offer":9108,"deadline":10308,"start":9109,"samples":361,"changes":[[9257,"hidden"],[9257,"visible"]],"blocked":[9257],"hold":9191,"released":9269,"intent":9269,"reading":9288,"moves":[[9360,"stake_keys"]],"events":[[9360,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"visible still closed","visibility":"visible","blocked":true,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9269,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9288,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9360,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > controller / open-then-interrupt: a visible deliberate opening is needed to stake
+B16203 {"kind":"controller","route":"open-then-interrupt","offer":9108,"deadline":10308,"start":9109,"samples":349,"changes":[[9258,"hidden"],[9258,"visible"]],"blocked":[9258],"hold":9191,"released":9257,"intent":9257,"reading":9276,"moves":[[9348,"stake_keys"]],"events":[[9348,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0,"squeeze":0.9230769230769231,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9276,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9348,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > tracked / deliberate: a visible deliberate opening is needed to stake
+B16203 {"kind":"tracked","route":"deliberate","offer":9108,"deadline":10308,"start":9109,"samples":349,"changes":[],"blocked":[],"hold":9191,"released":9257,"intent":9257,"reading":9276,"moves":[[9348,"stake_keys"]],"events":[[9348,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086086,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9276,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9348,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > tracked / obscured-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"tracked","route":"obscured-open","offer":9108,"deadline":10308,"start":9109,"samples":670,"changes":[[9257,"visible-blurred"],[9260,"visible"]],"blocked":[9257,9258,9259,9260],"hold":9191,"released":9257,"intent":9579,"reading":9598,"moves":[[9670,"stake_keys"]],"events":[[9670,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086086,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open obscured","visibility":"visible-blurred","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9260,"note":"visible again","visibility":"visible","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.8719920999999999,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9513,"note":"fresh close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014554,0.744,0.0417336],"beyond":true,"stage":"keys_offer"},{"t":9579,"note":"fresh open","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9598,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9670,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > tracked / first-visible-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"tracked","route":"first-visible-open","offer":9108,"deadline":10308,"start":9109,"samples":667,"changes":[[9257,"hidden"],[9257,"visible"]],"blocked":[9257],"hold":9191,"released":9257,"intent":9576,"reading":9595,"moves":[[9667,"stake_keys"]],"events":[[9667,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086086,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":true,"closed":false,"pinch":0,"squeeze":0,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9510,"note":"fresh close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014554,0.744,0.0417336],"beyond":true,"stage":"keys_offer"},{"t":9576,"note":"fresh open","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9595,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9667,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > tracked / held-then-open: a visible deliberate opening is needed to stake
+B16203 {"kind":"tracked","route":"held-then-open","offer":9108,"deadline":10308,"start":9109,"samples":361,"changes":[[9257,"hidden"],[9257,"visible"]],"blocked":[9257],"hold":9191,"released":9269,"intent":9269,"reading":9288,"moves":[[9360,"stake_keys"]],"events":[[9360,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086086,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"visible still closed","visibility":"visible","blocked":true,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9269,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9288,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9360,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+stdout | tests/B16203/visibility.test.ts > tracked / open-then-interrupt: a visible deliberate opening is needed to stake
+B16203 {"kind":"tracked","route":"open-then-interrupt","offer":9108,"deadline":10308,"start":9109,"samples":349,"changes":[[9258,"hidden"],[9258,"visible"]],"blocked":[9258],"hold":9191,"released":9257,"intent":9257,"reading":9276,"moves":[[9348,"stake_keys"]],"events":[[9348,"keys_staked"]],"trace":[{"t":9191,"note":"close","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086086,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.39,0.744,0.2],"beyond":false,"stage":"keys_offer"},{"t":9245,"note":"across","visibility":"visible","blocked":false,"closed":true,"pinch":0.8346309506086093,"squeeze":0,"gesture":"left","holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9257,"note":"open visible","visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"stage":"keys_offer"},{"t":9276,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"keys_offer"},{"t":9348,"visibility":"visible","blocked":false,"closed":false,"pinch":0,"squeeze":0,"gesture":"released","holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"stage":"ante"}]}
+
+ ✓  unit  tests/B16203/visibility.test.ts (10 tests) 83614ms
+   ✓ controller / deliberate: a visible deliberate opening is needed to stake  9341ms
+   ✓ controller / obscured-open: a visible deliberate opening is needed to stake  9494ms
+   ✓ controller / first-visible-open: a visible deliberate opening is needed to stake  8977ms
+   ✓ controller / held-then-open: a visible deliberate opening is needed to stake  8085ms
+   ✓ controller / open-then-interrupt: a visible deliberate opening is needed to stake  8094ms
+   ✓ tracked / deliberate: a visible deliberate opening is needed to stake  6997ms
+   ✓ tracked / obscured-open: a visible deliberate opening is needed to stake  8351ms
+   ✓ tracked / first-visible-open: a visible deliberate opening is needed to stake  8448ms
+   ✓ tracked / held-then-open: a visible deliberate opening is needed to stake  7963ms
+   ✓ tracked / open-then-interrupt: a visible deliberate opening is needed to stake  7823ms
+stdout | tests/B16208/visibility.test.ts > blocked ten: the release sample alone decides
+short preserved [ 'stack.You.12', 'stack.You.13' ] {
+  scenario: 'blocked ten',
+  marks: { turn: 2772, short: 2955, over: 3073, safe: 3170 },
+  tick: 3170,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'controller'
+}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  scenario: 'blocked ten',
+  marks: { turn: 2772, short: 2955, over: 3073, safe: 3170 },
+  tick: 3353,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'controller'
+}
+
+stdout | tests/B16208/visibility.test.ts > viewer gap ten: the release sample alone decides
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  scenario: 'viewer gap ten',
+  marks: { turn: 2772, short: 2955, over: 3073 },
+  tick: 3165,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'controller'
+}
+
+stdout | tests/B16208/visibility.test.ts > blocked discard: the release sample alone decides
+blocked discard [ 'card.22' ] {
+  scenario: 'blocked discard',
+  marks: {},
+  tick: 2480,
+  pushes: [],
+  calls: [],
+  due: 0,
+  past: 0,
+  cash: 190,
+  pot: 40,
+  grip: null,
+  reader: 'tracked'
+}
+
+stdout | tests/B16208/visibility.test.ts > blocked fan: the release sample alone decides
+blocked fan [ 'card.3', 'card.6', 'card.10', 'card.14', 'card.22' ] {
+  scenario: 'blocked fan',
+  marks: {},
+  tick: 2318,
+  pushes: [],
+  calls: [],
+  due: 0,
+  past: 0,
+  cash: 190,
+  pot: 40,
+  grip: null,
+  reader: 'controller'
+}
+
+ ✓  unit  tests/B16208/visibility.test.ts (4 tests) 24979ms
+   ✓ blocked ten: the release sample alone decides  9805ms
+   ✓ viewer gap ten: the release sample alone decides  6656ms
+   ✓ blocked discard: the release sample alone decides  4716ms
+   ✓ blocked fan: the release sample alone decides  3762ms
+ ✓  unit  tests/tools.room.test.ts (8 tests) 2695ms
+     ✓ feeds a plain sound before its place and before its fall with distance: near, far and with no place, the tail is the same  1002ms
+     ✓ says a placed click in numbers by its own fold (mixerRoomOf): the game's tail, the same in both ears wherever the click is  668ms
+     ✓ feeds a voice, and leaves a bed dry  784ms
+stdout | tests/tools.duckfurther.test.ts > a plain sound that stands further down under a voice, in the mix (renderMix, B8650) > lays it the further dB under the other plain sounds while the line sounds, and at its own level before and after
+Further under a voice, the mixer, MEASURED on made-up files: the release against its own level at 1 s before 0.00 dB, after 0.00 dB; at 3 s before -10.00 dB, after -18.00 dB; at 5 s before 0.00 dB, after 0.00 dB (the line sounds 2 s to 4 s; the rule 8 dB on top of 10).
+
+stdout | tests/tools.duckfurther.test.ts > a plain sound that stands further down under a voice, in the mix (renderMix, B8650) > THE NO-VOICE CASE: with no line in the take the mix is the mix without the rule, sample for sample
+Further under a voice, the no-voice case, MEASURED: 288000 samples a side, 0 differ.
+
+ ✓  unit  tests/tools.duckfurther.test.ts (5 tests) 3896ms
+     ✓ lays it the further dB under the other plain sounds while the line sounds, and at its own level before and after  1142ms
+     ✓ THE NO-VOICE CASE: with no line in the take the mix is the mix without the rule, sample for sample  909ms
+     ✓ moves no other plain sound: a card dealt under the same line is mix.voiceOverRestMinDb down with and without the rule  945ms
+     ✓ is not turned at all when the turn is off, and a number under 0 or a rule that is no function is refused  891ms
+stdout | tests/B16218/knock.test.ts > controller / obscured: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"controller","edge":"obscured","start":4810,"blocked":[5055,5056,5842,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+stdout | tests/B16218/knock.test.ts > controller / strike: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"controller","edge":"strike","start":4810,"blocked":[5055,5842],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+stdout | tests/B16218/knock.test.ts > controller / middle: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"controller","edge":"middle","start":4810,"blocked":[5056,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+stdout | tests/B16218/knock.test.ts > controller / lift: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"controller","edge":"lift","start":4810,"blocked":[5058,5845],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+stdout | tests/B16218/knock.test.ts > controller / after: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"controller","edge":"after","start":4810,"blocked":[5059,5846],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+stdout | tests/B16218/knock.test.ts > controller / viewer: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"controller","edge":"viewer","start":4810,"blocked":[],"gaps":[5058,5845],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+stdout | tests/B16218/knock.test.ts > tracked / obscured: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"tracked","edge":"obscured","start":4810,"blocked":[5055,5056,5842,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+stdout | tests/B16218/knock.test.ts > tracked / strike: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"tracked","edge":"strike","start":4810,"blocked":[5055,5842],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+stdout | tests/B16218/knock.test.ts > tracked / middle: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"tracked","edge":"middle","start":4810,"blocked":[5056,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+stdout | tests/B16218/knock.test.ts > tracked / lift: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"tracked","edge":"lift","start":4810,"blocked":[5058,5845],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+stdout | tests/B16218/knock.test.ts > tracked / after: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"tracked","edge":"after","start":4810,"blocked":[5059,5846],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+stdout | tests/B16218/knock.test.ts > tracked / viewer: only an uninterrupted tap checks or keeps five
+B16218 {"kind":"tracked","edge":"viewer","start":4810,"blocked":[],"gaps":[5058,5845],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+ ✓  unit  tests/B16218/knock.test.ts (12 tests) 91286ms
+   ✓ controller / obscured: only an uninterrupted tap checks or keeps five  10236ms
+   ✓ controller / strike: only an uninterrupted tap checks or keeps five  8116ms
+   ✓ controller / middle: only an uninterrupted tap checks or keeps five  7532ms
+   ✓ controller / lift: only an uninterrupted tap checks or keeps five  7418ms
+   ✓ controller / after: only an uninterrupted tap checks or keeps five  7255ms
+   ✓ controller / viewer: only an uninterrupted tap checks or keeps five  7154ms
+   ✓ tracked / obscured: only an uninterrupted tap checks or keeps five  7258ms
+   ✓ tracked / strike: only an uninterrupted tap checks or keeps five  7513ms
+   ✓ tracked / middle: only an uninterrupted tap checks or keeps five  7116ms
+   ✓ tracked / lift: only an uninterrupted tap checks or keeps five  7285ms
+   ✓ tracked / after: only an uninterrupted tap checks or keeps five  7147ms
+   ✓ tracked / viewer: only an uninterrupted tap checks or keeps five  7214ms
+stdout | tests/B16217/listener.test.ts > moves a sustained Sal line across the ears with constant power and no step at a slice boundary
+Sal L-R before/after, max relative jump, power error, head reads -0.07270479947328568 0.07270479947328568 0.0007404185494881771 1.0037709508026182e-7 17
+
+stdout | tests/B16217/listener.test.ts > tracks distance independently of a keyed loop's gain change and stop fade
+loop relative gains [
+     1, 0.75, 0.5,
+  0.25,  0.5, 0.5,
+  0.25,    0
+]
+
+stdout | tests/B16217/listener.test.ts > keeps a stationary mix byte-identical including same-key replacement, set and stop
+stationary Float32 pair SHA256 c7f22a231a07bcb60a7f9c766ba2d13b8059625617f2eae88574cba2d12dcb5d
+
+ ✓  unit  tests/B16217/listener.test.ts (5 tests) 176ms
+ ✓  unit  tests/B16225/guide.test.ts (10 tests) 104ms
+
+ Test Files  10 passed (10)
+      Tests  133 passed (133)
+   Start at  10:48:26
+   Duration  411.93s (transform 3.74s, setup 0ms, import 10.29s, tests 399.98s, environment 1ms)
+
+
+real	6m54.362s
+user	8m1.163s
+sys	0m9.015s
+++ r=0
+++ set +x
+status=0
+Mon Dec 21 10:55:18 UTC 2026
