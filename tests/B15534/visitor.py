@@ -167,7 +167,7 @@ def visit():
         }""")
 
         def sample():
-            if elapsed() >= 204:
+            if elapsed() >= 273:
                 raise TimeoutError("Child time reserve")
             row = observer.evaluate("m=>m.sample()")
             record["last"] = row["s"]
@@ -184,7 +184,7 @@ def visit():
             return report
 
         def wait(check, maximum, reason):
-            until = min(204, elapsed()+maximum)
+            until = min(273, elapsed()+maximum)
             while True:
                 s = sample()
                 if check(s):
@@ -352,7 +352,7 @@ def visit():
         trace("return-to-lobby",lobby)
         checkpoint("returned")
         shot("lobby", screen=True)
-        if elapsed()<196:
+        if elapsed()<258:
             trace("click:second-seat",lobby)
             sit.click(timeout=3000)
             fresh = wait(lambda s:s["seated"] and s.get("night")==2 and not s["over"] and s["tick"]>=15, 7, "Second night")

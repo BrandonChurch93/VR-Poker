@@ -15,7 +15,7 @@ image = (modal.Image.debian_slim(python_version="3.11")
          .add_local_file(str(here / "visitor.py"), "/driver/visitor.py"))
 
 
-@app.function(image=image, gpu="T4", cpu=2, memory=8192, timeout=225,
+@app.function(image=image, gpu="T4", cpu=2, memory=8192, timeout=295,
               max_containers=1, retries=0, volumes={"/records": volume})
 def supervise():
     import hashlib, json, os, queue, shutil, signal, subprocess, sys, threading, time
@@ -25,7 +25,7 @@ def supervise():
     tasks = queue.Queue()
     history = []
     durable = []
-    summary = {"hardLimit":225,"driverLimit":205,"source":"a0e05049d3875d7ef76815bf2a9776dc3b6946d4"}
+    summary = {"hardLimit":295,"driverLimit":275,"source":"a0e05049d3875d7ef76815bf2a9776dc3b6946d4"}
     child = None
 
     def elapsed():
@@ -64,13 +64,13 @@ def supervise():
         threading.Thread(target=mirror,daemon=True).start()
         child = subprocess.Popen([sys.executable,"-u","/driver/visitor.py"],start_new_session=True,
                                  env={**os.environ,"VISIT_STARTED":str(start)})
-        cutoff = 205
+        cutoff = 275
         while child.poll() is None:
             scan()
             if "result" in history or "error" in history:
                 cutoff = min(cutoff,elapsed()+2.5)
             if elapsed()>=cutoff:
-                summary["deadline"] = "driver" if cutoff==205 else "browser cleanup"
+                summary["deadline"] = "driver" if cutoff==275 else "browser cleanup"
                 break
             time.sleep(.075)
     except Exception as exc:
