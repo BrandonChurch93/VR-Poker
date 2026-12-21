@@ -2,11 +2,11 @@
 
 [Play VR Poker on desktop](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). You have the fourth seat at a five-card draw table with Sal, Vince and Donnie. Built by Brandon Church with Perplexity Computer.
 
-- Use a mouse and keyboard. Open **How to play** while the room loads, close it and choose **Sit down** when the button is ready. A desktop guest reached the table without signing in.
-- Press `W` to raise the watch, then `H` for Help. Give the card time to open. “Ante: 1 stack ($10)” explains the rule, not whose turn it is. Wait through the welcome. On your turn, carry a $10 stack across the stitched line and release it, or press `A` to ante.
-- If you see only the room and a desktop/headset message, widen the game pane to at least 821 CSS pixels. A touch-only browser with a coarse pointer and no hover also hides the controls.
-- Latest [shared upload](#what-is-measured-and-what-is-unknown): **AO** (`bf79570`). Reloading starts a first night. To play another night on the same page, [leave via the watch](#the-watch-on-desktop), wait for the fade and choose **Sit down** again.
-- The shared page blocked VR tracking in the signed-out visit. **Sit down** starts desktop play there, not VR. See [headset requirements](#in-a-headset).
+- Use a mouse and keyboard and give the game pane at least 821 CSS pixels of width. A coarse pointer with no hover can also hide the controls. Open **How to play** while the room loads, close it and choose **Sit down** when the button is ready.
+- Once seated, press backquote (left of `1` on a US keyboard) to see whose turn it is. Wait through the welcome for **You: ante**. Tap `A` once or carry a $10 stack across the stitched line and release it.
+- For Help, empty both hands, press `W` to raise the watch, then `H`. Give the card time to open. “Ante: 1 stack ($10)” explains the rule, not whose turn it is.
+- Current [desktop preview](#what-is-measured-and-what-is-unknown): **BN** (`d8a7906`), not a final release. To play another night on the same page, [leave via the watch](#the-watch-on-desktop), wait for the fade and choose **Sit down** again.
+- The [signed-out desktop visit](https://github.com/BrandonChurch93/VR-Poker/blob/d46670f2d92abd39c129f1432da1f54dfb7183ce/tests/B15848/guest.md) reached the table and Help. Quest play remains unverified. See [headset requirements](#in-a-headset).
 - Where the build stands: `kit/PROGRESS.md`. The plan: `AGENTS.md` and `kit/`.
 - For the plan that films it: `FILMING.md`.
 
@@ -31,7 +31,7 @@ The page opens on the first view and waits for **Sit down**. On a compatible bro
 
 Once seated, use the mouse hands or the [poker shortcuts](#poker-shortcuts). The physical backquote key (left of `1` on a US keyboard) toggles the note showing your cards, the pot and your draw marks. Poker shortcuts apply to the current decision only. They do not queue a move for later.
 
-In the local build, if the desktop note appears, wait for “You: ante” after the welcome. Tap `A` once to pay. Don’t keep pressing it while you wait.
+The welcome can take longer on slower devices. Don’t keep pressing `A` while you wait for “You: ante”.
 
 ### Playing with your hands
 
@@ -111,7 +111,7 @@ Lower the watch before using `Tab` or `Q` to switch hands without passing an ite
 
 To reset your view or leave, set everything down and release the mouse button. With the watch up and Help open, hold `R` to recenter without restarting, or `L` to leave the table. Keep holding for one second of game time after your finger touches the label. Let go early to cancel. After leaving, wait for the farewell and the light to fade, then choose **Sit down** to play another night.
 
-In the local build, you can also use the mouse. With both hands empty and the right hand active, aim at the dot on the small pad to the right of **Set my seat again** or **Leave the table** on the open Help card, not the words. Press and hold the mouse button for one second of game time after your fingertip touches the pad. Release early or move the pointer off the pad to cancel.
+You can also use the mouse. With both hands empty and the right hand active, aim at the dot on the small pad to the right of **Set my seat again** or **Leave the table** on the open Help card, not the words. Press and hold the mouse button for one second of game time after your fingertip touches the pad. To cancel, release early. Don’t rely on moving off the pad and back while holding the button.
 
 With your right hand free, press `H` or click the raised dial again to close Help. The worn card on your side of the table lists the hands from best to worst.
 
@@ -133,7 +133,7 @@ Switching browser tabs does not leave the table. It interrupts a pickup or watch
 
 ### In a headset
 
-The shared page offered no separate VR launch in the signed-out visit. Widening the game pane can reveal desktop controls but cannot grant tracking permission. No signed-out Quest Browser launch or physical Quest 3 session has been verified.
+The BN desktop visit showed no separate VR launch and did not check tracking permission. The earlier [AO desktop visit](https://github.com/BrandonChurch93/VR-Poker/blob/42f1e23ef772c141288842590591e57c1ae8699f/tests/B15589/guest.md#L18) found tracking blocked in the frame. Widening the pane cannot grant permission. No Quest Browser launch or physical Quest 3 session has been verified.
 
 These controls are for a standalone HTTPS game page that allows `xr-spatial-tracking`. Sit in your playing position and press **Sit down**. The game requests tracked hands or controllers when available.
 
@@ -254,7 +254,15 @@ For headset tests, `?xr=emulator` loads the emulator in the default standalone b
 
 ## What is MEASURED and what is UNKNOWN
 
-### AO shared desktop upload, December 20, 2026
+### BN desktop preview, December 21, 2026
+
+The [12:33 AM MST upload receipt](https://github.com/BrandonChurch93/VR-Poker/blob/cf293b5f0046b53b599f29e1af41b3d5da244f13/tests/B15864/receipt.md) records [BN](https://github.com/BrandonChurch93/VR-Poker/commit/d8a7906215f926f64056f2ef6f153a3d72aac60a) at the same address. All 128 returned paths matched the [local inventory](https://github.com/BrandonChurch93/VR-Poker/blob/cf293b5f0046b53b599f29e1af41b3d5da244f13/tests/B15862/site.tsv) (143,879,924 bytes). The guest saw three matching file names and sizes, including `index-Bsojwj3K.js`. The hosted files were not hashed.
+
+In [one signed-out Chromium Incognito visit](https://github.com/BrandonChurch93/VR-Poker/blob/d46670f2d92abd39c129f1432da1f54dfb7183ce/tests/B15848/guest.md), the guest chose **Sit down** once, raised the watch with `W` and opened Help with `H`. The greeting was still underway. Help showed the ante rule, not a payment request. This visit did not verify a balance, audio, an ante, a completed hand, leaving or sitting down again.
+
+In a [separate BN gameplay check](https://github.com/BrandonChurch93/VR-Poker/blob/a3afda14b826faf8ef1426facb8565bac9814cb1/tests/B15863/README.md), the player used backquote, paid the ante with `A` and folded with `X`. Vince won the pot and the next hand reached **You: ante**. This was not the signed-out visit.
+
+### Earlier AO desktop upload, December 20, 2026
 
 The [10:01:58 PM MT upload receipt](https://github.com/BrandonChurch93/VR-Poker/blob/87eaa10fd546c1a67ac2a606f2d923b384b85474/deliver/looks/B15579/receipt.md) records an update at the same address from [bf79570a144b75794b56ea67696b80897fc82e8c](https://github.com/BrandonChurch93/VR-Poker/commit/bf79570a144b75794b56ea67696b80897fc82e8c). All 128 returned paths matched the [local inventory](https://github.com/BrandonChurch93/VR-Poker/blob/c000f8750ecf86aac69f8e0db38dd7594ed898c9/deliver/looks/B15567/site.tsv) (143,861,159 bytes, local site hash `eaa1fc88febc9904b1e220b52f4fff43286747ac28d868a5b250ea1a4a2a9590`).
 
