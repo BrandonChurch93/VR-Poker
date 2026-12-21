@@ -1,0 +1,66 @@
+Mon Dec 21 15:33:21 UTC 2026 free=14789611520 growth=536870912
+
+ RUN  v4.1.12 /home/user/workspace/potfloor
+
+stdout | tests/B16622/pot-floor.test.ts > returns the same unawarded pot ten, visible through pickup and home within §7 from first exit
+{"id":"stack.Donnie.14","before":"[5,{\"actor\":\"You\",\"what\":\"ante\"},30,3,[200,20],[190,19],[190,19],[190,19]]","exit":560,"release":712,"floor":739,"pickup":748,"flight":897,"stable":928,"takes":1,"returns":1,"elapsed":368,"limit":180,"maxStep":1.7789876241396643,"missing":149,"first":748,"last":896}
+
+ ❯ |unit| tests/B16622/pot-floor.test.ts (1 test | 1 failed) 3249ms
+   × returns the same unawarded pot ten, visible through pickup and home within §7 from first exit 3248ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16622/pot-floor.test.ts > returns the same unawarded pot ten, visible through pickup and home within §7 from first exit
+AssertionError: expected 368 to be less than or equal to 180
+ ❯ tests/B16622/pot-floor.test.ts:111:30
+    109|   assert(exit >= 0 && release >= 0 && release < floor && exit < floor …
+    110|   expect(w.tick - 1 - stable).toBe(120);
+    111|   expect.soft(stable - exit).toBeLessThanOrEqual(limit);
+       |                              ^
+    112|   expect.soft(missing.length).toBe(0);
+    113|   expect.soft(maxStep).toBeLessThan(.1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/B16622/pot-floor.test.ts > returns the same unawarded pot ten, visible through pickup and home within §7 from first exit
+AssertionError: expected 149 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 149[39m
+
+ ❯ tests/B16622/pot-floor.test.ts:112:31
+    110|   expect(w.tick - 1 - stable).toBe(120);
+    111|   expect.soft(stable - exit).toBeLessThanOrEqual(limit);
+    112|   expect.soft(missing.length).toBe(0);
+       |                               ^
+    113|   expect.soft(maxStep).toBeLessThan(.1);
+    114| }, 60000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/B16622/pot-floor.test.ts > returns the same unawarded pot ten, visible through pickup and home within §7 from first exit
+AssertionError: expected 1.7789876241396643 to be less than 0.1
+ ❯ tests/B16622/pot-floor.test.ts:113:24
+    111|   expect.soft(stable - exit).toBeLessThanOrEqual(limit);
+    112|   expect.soft(missing.length).toBe(0);
+    113|   expect.soft(maxStep).toBeLessThan(.1);
+       |                        ^
+    114| }, 60000);
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:33:23
+   Duration  7.35s (transform 3.14s, setup 0ms, import 3.94s, tests 3.25s, environment 0ms)
+
+
+real	0m9.633s
+user	0m12.519s
+sys	0m1.442s
+exit=1

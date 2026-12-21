@@ -1,0 +1,368 @@
+Mon Dec 21 15:34:45 UTC 2026 free=14789607424 growth=1073741824
+
+ RUN  v4.1.12 /home/user/workspace/potfloor
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > A. CONTROL, no hand: a pot of 3 pushed to Vince: all 3 are his on the tick and lie in his piles
+HELDAWARD A: sent 3; counts pot 3 to 0, Vince 20 to 23; at the end the three: stack.You.14 owner Vince pile lying true at (-323, 791, 85); stack.You.12 owner Vince pile lying true at (-325, 785, 89); stack.You.13 owner Vince pile lying true at (-413, 791, 29)
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > B. his left hand holds the top stack of the pot, 250 mm up, when the pot is pushed to Vince: the stack is not taken out of his hand while he holds it (a handoff or his own let go first)
+HELDAWARD B: the held stack stack.You.14 at the grip (-35, 993, -72); potTo sent 3; counts pot 3 to 0, Vince 20 to 23; ON THE TICK: held by left, where hand, on a way false, owner Vince, spot pile; in the 300 ticks after, the hand's input still naming it: ticks it is not in his hand 0 (first +-1), most from his grip 0 mm, ticks the counts are off 0; at the end held by left, where hand, owner Vince, spot pile, lying false at (-35, 993, -72); the hand's input says it holds stack.You.14
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > C. a payment still in the air to the heap when the pot is pushed (potLand) and caught by his hand in the air: after his let go it comes to its owner's pile
+HELDAWARD C: in the air +1: stack.You.14; potTo sent 3; counts pot 3 to 0, Vince 20 to 23; marked potLand true, owner Vince, spot pile; caught: held by left, where hand, potLand true, waits true; held 120 ticks: not in his hand 0, most from the grip 0 mm, counts off 0; 300 ticks after his let go: owner Vince, spot pile, lying true at (-323, 791, 85), 1 mm in the flat from the nearest lying stack of Vince's and 198 mm from the nearest of the player's own; potLand false, waits false; counts {"you":17,"win":23,"pot":0}
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > D. MEASURED: a stack of Vince's call that waits for his top up (potWait), caught by the player's hand in the air: it is the pot's by count in his hand and after; the next push of the pot takes it from where he let it go
+HELDAWARD D: top up of 5 brought (5), topping up true; a call of 2 took stack.Vince.19, stack.Vince.18, waiting 2; counts Vince 25 to 23, pot 0 to 2; in the air +8: stack.Vince.18; caught: held by left, where hand, waits false, owner null, spot pot; held 120 ticks: not in his hand 0, counts off 0, then waits false, owner null, spot pot; 400 ticks after his let go: owner null, spot pot, lying true at (35, 743, 59), waits false; counts {"you":20,"win":23,"pot":2}; the other of the call: stack.Vince.19 pot lying true at (-35, 743, -72); the pot pushed to Vince sent 2: counts {"you":20,"win":25,"pot":0}; at the end owner Vince, spot pile, lying true at (-413, 797, 29)
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > E. he lets the held stack go over the line, over the heap: it is Vince's by count on every tick (no bet of the player's, no piece of the pot), it comes to rest and goes on from there to Vince's pile; nothing waits after
+HELDAWARD E: stack.You.14 let go at (-35, 993, -72) after 60 ticks in the hand (not in his hand 0); lies +14, sent on +20; ticks counts off 0, ticks not Vince's by count 0; at the end lying true at (-323, 791, 85), 1 mm in the flat from the nearest of Vince's; waits false, potLand false, potHeld false, potGoes undefined
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > F. a payment of the pot on its way to Vince, taken out of the air by his hand: Vince's by count in the hand; after his let go over his own side it comes to rest and goes on to Vince's pile
+HELDAWARD F: potTo sent 3; stack.You.12 in the air +1, caught: held by left, where hand, owner Vince, potLand true, potHeld true; 60 ticks in the hand: not in his hand 0, counts off 0; let go at (100, 850, 300): lies +9, sent on +29; counts off 0, not Vince's 0; at the end lying true at (-325, 791, 89), 0 mm from the nearest of Vince's, 194 mm from the nearest of the player's; the other two: stack.You.14 Vince lying true potGoes undefined potThen undefined; stack.You.13 Vince lying true potGoes undefined potThen undefined
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > G. he lets the held stack go off the table: it is Vince's by count on every tick, waits for nothing on the floor, and is brought home to Vince's as a stray is
+HELDAWARD G: stack.You.14 let go at (200, 950, 1300); on the floor +29; counts off 0, not Vince's 0; 1500 ticks on: where table, lying true at (-325, 791, 88), 1 mm from the nearest of Vince's; waits false, potLand false
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > H. a new debt of Vince's while the player still holds it: Vince pays all he has, the held one last, and it is the pot's again in the hand with no wait left on it; the next pot, pushed to Vince, leaves it in the hand; after the let go it comes to Vince's pile once; a pot pushed after that moves nothing of it
+HELDAWARD H: Vince pays 23: sent 22, the held one among those sent false; counts Vince 23 to 0, pot 0 to 23; in the hand: held by left, where hand, owner null, spot pot, potWait undefined, potLand undefined, potHeld undefined, potThen undefined; 300 ticks: not in his hand 0, counts off 0; the pot of 23 to Vince sent 23: counts Vince 23, pot 0; 300 ticks: not in his hand 0, counts off 0; let go: lies +14, sent on +20, counts off 0, not Vince's 0; at the end lying true, 1 mm from the nearest of Vince's; a pot of 0 after: sent 0, most it moved 0.0 mm
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > I. CONSTRUCTED: a roll of the pot's in his hand when the pot is pushed to Vince: it stays in the hand, Vince's by count; after the let go it comes to rest and goes on to Vince's rolls
+HELDAWARD I: roll.You.0 in his hand; the pot of 5 to Vince sent 5: counts Vince 20 to 25, pot 0; 200 ticks: not in his hand 0, most from the grip 0 mm, counts off 0; let go: lies +15, sent on +21, counts off 0, not Vince's 0; at the end lying true at (-196, 767, 8), 70 mm from the nearest of Vince's 1 rolls
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > J. the pot comes to the player while he holds a piece of it: it is his in his hand on the tick, with no wait on it, and lies where he lays it
+HELDAWARD J: the pot of 3 to the player sent 3: counts the player 17 to 20, pot 0; on the tick left, hand, You, pile, undefined, undefined; 100 ticks: not in his hand 0, counts off 0; after his let go at (100, 780, 300): counts off 0; at the end owner You, lying true at (170, 743, 300), on a way ever after: false
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > K. a stack of Vince's call that waits for his top up, Donnie's by count since the pot was pushed (potThen), caught by the player's hand in the air: Donnie's in the hand; Donnie's ante crosses while it waits and takes another; after a later let go it comes to rest and goes on to Donnie's pile
+HELDAWARD K: the pot of 2 to Donnie sent 2: Donnie 20 to 22, pot 0; stack.Vince.18 owed: potThen Donnie, potFrom Vince, owner Donnie; caught: held by left, where hand, owner Donnie, waits true, potLand true; Donnie's ante took stack.Donnie.14 (the held one false): Donnie 21, pot 1; in the hand 180 ticks: not in his hand 0; then owner Donnie, waits true; let go at (100, 850, 300): lies +9, sent on +29; counts off 0; at the end owner Donnie, lying true at (332, 785, 73), 1 mm from the nearest of Donnie's; the other of the call: stack.Vince.19 Donnie lying true 0 mm from Donnie's
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > L. a stack of Vince's call that still waits for his top up, in the player's hand since the tick before the pot is pushed to Donnie: Donnie's by count on the tick, it stays in the hand; after a later let go it goes on to Donnie's pile
+HELDAWARD L: stack.Vince.18 grabbed: held by left, waits true, spot pot; the pot of 2 to Donnie sent 2: Donnie 20 to 22, pot 0; 180 ticks in the hand: not in his hand 0; owner Donnie, spot pile, waits true, potLand true; let go: lies +9, sent on +29; counts off 0; at the end owner Donnie, lying true at (332, 791, 73), 1 mm from the nearest of Donnie's
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > M. the same grab, the pot pushed back to Vince himself (the payer): his own by count on the tick, it stays in the hand; after a later let go it goes on to Vince's pile
+HELDAWARD M: the pot of 2 back to Vince sent 2: Vince 23 to 25, pot 0; 180 ticks in the hand: not in his hand 0; let go: lies +9, sent on +29; counts off 0; at the end owner Vince, lying true at (-413, 797, 29), 0 mm from the nearest of Vince's
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > N. a pot of 4 shared by Vince and Donnie on one tick (index.ts, pot_pushed: each his even share) while the player holds its top stack: 2 and 2 by count on the tick; the held one is the second winner's and stays in the hand; after the let go it goes on to Donnie's pile
+HELDAWARD N: shares of 2: sent Vince 2, Donnie 2; counts Vince 20 to 22, Donnie 20 to 22, pot 4 to 0; 300 ticks: not in his hand 0; in the hand owner Donnie, spot pile; let go: lies +14, sent on +20; counts off 0; at the end: stack.You.14 Donnie lying true 0 mm from its owner's or the other winner's; stack.You.12 Vince lying true 0 mm from its owner's or the other winner's; stack.You.13 Vince lying true 1 mm from its owner's or the other winner's; stack.You.10 Donnie lying true 1 mm from its owner's or the other winner's
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > O. a pot of 3 shared by two: one stack cannot be shared and stays in the middle: it is the one in his hand, the pot's by count with no wait on it; where he lays it it lies, the pot's; the next pot's push takes it
+HELDAWARD O: shares of 1: sent 1, 1; counts Vince 21, Donnie 21, pot 1; on the tick left, hand, null, pot, undefined, undefined, undefined; 300 ticks: not in his hand 0, counts off 0; laid: owner null, spot pot, lying true; the next pot of 1 to Vince sent 1: Vince 22, pot 0; at the end owner Vince, lying true, 1 mm from the nearest of Vince's
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > P. he throws the held stack (the hand lets go while it moves, 2.4 m/s toward his own side): it flies as any thrown thing; Vince's by count on every tick; wherever it comes to rest it ends on Vince's pile, and no mark is left
+HELDAWARD P: stack.You.14 let go at (-35, 993, 168) with the hand moving; farthest in free flight 1209 mm from there; on the floor +46; counts off 0, not Vince's 0; at the end where table, lying true at (-325, 791, 88), 1 mm from the nearest of Vince's
+
+ ✓ |unit| tests/table.heldaward.test.ts (16 tests) 2288ms
+     ✓ A. CONTROL, no hand: a pot of 3 pushed to Vince: all 3 are his on the tick and lie in his piles  400ms
+stdout | tests/shop.section7-joined.test.ts > the string of firecrackers lit beside the player's own cards and money in a hand that is being played (kit/13-SHOP.md, section 5: "Cards and money near it jump"; section 7) > bought by the card's press, laid by the right hand between his row and his pile, lit: his real cards, stacks and roll jump, each is handed back by a man to its own place inside shop.returnSeconds of his taking it, the game's cards and pot are as they were, and the hand is played to its payout and the next deal
+MEASURED the string lit at (-0.132, 0.747, 0.372) on tick 1848, the hand at before_draw: 20 things lay within 0.25 m; 4 of the player's row cards, 12 of his stacks and 1 roll jumped more than 50 mm (the most 735.3 mm); other things that moved more than 50 mm: bought.1 (firecrackers, owner You, spot undefined) 68.5 mm, now 0.0 mm off, where away
+MEASURED the 17 jumped things of the player's all lay at their places again; the last 224 ticks (3.73 s) after the bang; shop.returnSeconds is 3 s, counted by the table from the man's taking each (its came_back row)
+MEASURED the hand played out: hand 1 ended on tick 5299 with Donnie $160, You $160, Vince $180, Sal $280; hand 2 lay dealt on tick 6491
+
+stdout | tests/shop.section7-joined.test.ts > ordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7) > the ball is caught by Donnie (use.ball.catch.donnie, once); each thrown thing of shop.alwaysComeBack lies at its own place again inside shop.returnSeconds of leaving the hand or of a man's taking it; the game's cards and pot change only by the game's own draw and moves, and the hand is played to its payout and the next deal
+MEASURED thrown off the table in hand 1:
+  the car keys (keys, You undefined), the hand at before_draw: the left hand held it 127 ticks and let it go on tick 1942, 1154.2 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 1981 (39 ticks after the let-go); it lies at (-0.390, 0.744, 0.200), 0.0 mm from where it lay, where table, at rest
+  the ranking card (ranking_card, You undefined), the hand at before_draw: the right hand held it 126 ticks and let it go on tick 2385, 1492.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2436 (51 ticks after the let-go); it lies at (0.000, 0.740, 0.161), 0.0 mm from where it lay, where table, at rest
+  the house card (house_card, You undefined), the hand at before_draw: the left hand held it 122 ticks and let it go on tick 2836, 1413.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2885 (49 ticks after the let-go); it lies at (0.005, 0.740, 0.286), 0.0 mm from where it lay, where table, at rest
+  the top stack of his own pile (stack.You.10, You pile), the hand at draw: the right hand held it 145 ticks and let it go on tick 3310, 2167.2 mm at the furthest from its place; the table's rows: landed on floor, left_table on floor, came_back on Donnie, landed on felt; at rest within 5 mm of its place from tick 3426 (116 ticks after the let-go, 80 after Donnie took it); it lies at (-0.328, 0.773, 0.286), 1.6 mm from where it lay, where table, at rest
+  the top stack of the pot (stack.Donnie.12, null pot), the hand at draw: the left hand held it 163 ticks and let it go on tick 3876, 1710.9 mm at the furthest from its place; the table's rows: activity on pot, hit on wall, landed on floor, left_table on floor, came_back on Vince, landed on felt; at rest within 5 mm of its place from tick 3981 (105 ticks after the let-go, 71 after Vince took it); it lies at (-0.035, 0.761, -0.072), 142.5 mm from where it lay, where table, at rest
+MEASURED the hand played out: hand 1 ended on tick 5533 with Donnie $160, You $170, Vince $180, Sal $280; hand 2 lay dealt on tick 6891
+
+stdout | tests/shop.section7-joined.test.ts > ordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7) > takes and returns all three things even with only half a second between returns and reaches
+MEASURED quick throw: keys (keys, You undefined), the hand at before_draw: the left hand held it 127 ticks and let it go on tick 1942, 1154.2 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 1981 (39 ticks after the let-go); it lies at (-0.390, 0.744, 0.200), 0.0 mm from where it lay, where table, at rest
+MEASURED quick throw: ranking_card (ranking_card, You undefined), the hand at before_draw: the right hand held it 126 ticks and let it go on tick 2192, 1492.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2243 (51 ticks after the let-go); it lies at (0.000, 0.740, 0.161), 0.0 mm from where it lay, where table, at rest
+MEASURED quick throw: house_card (house_card, You undefined), the hand at before_draw: the left hand held it 122 ticks and let it go on tick 2442, 1413.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2491 (49 ticks after the let-go); it lies at (0.005, 0.740, 0.286), 0.0 mm from where it lay, where table, at rest
+MEASURED the hand played out: hand 1 ended on tick 5345 with Donnie $160, You $170, Vince $180, Sal $280; hand 2 lay dealt on tick 6703
+
+stdout | tests/shop.section7-joined.test.ts > ordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7) > returns a house card shoved outside reach on the felt by an open hand, without charging for it
+{
+  outside: [33m235[39m,
+  returnedBy: [ [32m'Donnie'[39m ],
+  homeAgain: [33m296[39m,
+  ticks: [33m61[39m,
+  limit: [33m180[39m
+}
+MEASURED second return: ranking_card (ranking_card, You undefined), the hand at ante: the right hand held it 87 ticks and let it go on tick 384, 1482.3 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 435 (51 ticks after the let-go); it lies at (0.000, 0.740, 0.161), 0.0 mm from where it lay, where table, at rest
+MEASURED the hand played out: hand 1 ended on tick 4977 with Donnie $160, You $180, Vince $180, Sal $280; hand 2 lay dealt on tick 6335
+
+ ✓ |unit| tests/shop.section7-joined.test.ts (6 tests) 30366ms
+     ✓ bought by the card's press, laid by the right hand between his row and his pile, lit: his real cards, stacks and roll jump, each is handed back by a man to its own place inside shop.returnSeconds of his taking it, the game's cards and pot are as they were, and the hand is played to its payout and the next deal  7928ms
+     ✓ the ball is caught by Donnie (use.ball.catch.donnie, once); each thrown thing of shop.alwaysComeBack lies at its own place again inside shop.returnSeconds of leaving the hand or of a man's taking it; the game's cards and pot change only by the game's own draw and moves, and the hand is played to its payout and the next deal  9056ms
+     ✓ takes and returns all three things even with only half a second between returns and reaches  7243ms
+     ✓ returns a house card shoved outside reach on the felt by an open hand, without charging for it  6076ms
+stdout | tests/held-stack-return/carry.test.ts > right carries cash outside +84 ticks
+{
+  hand: [32m'right'[39m,
+  extra: [33m84[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m-1[39m,
+  freeTicks: [33m0[39m,
+  heldTicks: [33m138[39m,
+  exit: [33m1419[39m,
+  release: [33m1557[39m,
+  floor: [33m1584[39m,
+  pickup: [33m1593[39m,
+  flight: [33m1634[39m,
+  stable: [33m1673[39m,
+  peak: [33m0.04999999900000025[39m,
+  airborne: [33m24[39m,
+  sliding: [33m15[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > left carries cash outside +225 ticks
+{
+  hand: [32m'left'[39m,
+  extra: [33m225[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m-1[39m,
+  freeTicks: [33m0[39m,
+  heldTicks: [33m277[39m,
+  exit: [33m1383[39m,
+  release: [33m1660[39m,
+  floor: [33m1687[39m,
+  pickup: [33m1694[39m,
+  flight: [33m1735[39m,
+  stable: [33m1764[39m,
+  peak: [33m0.04999999900000043[39m,
+  airborne: [33m13[39m,
+  sliding: [33m16[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > right carries cash outside +225 ticks, comes inside and goes out again
+{
+  hand: [32m'right'[39m,
+  extra: [33m225[39m,
+  back: [33mtrue[39m,
+  gapAt: [33m-1[39m,
+  freeTicks: [33m0[39m,
+  heldTicks: [33m54[39m,
+  exit: [33m1726[39m,
+  release: [33m1780[39m,
+  floor: [33m1807[39m,
+  pickup: [33m1816[39m,
+  flight: [33m1864[39m,
+  stable: [33m1906[39m,
+  peak: [33m0.04937060623601539[39m,
+  airborne: [33m26[39m,
+  sliding: [33m16[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > right carries cash outside +5 ticks
+{
+  hand: [32m'right'[39m,
+  extra: [33m5[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m-1[39m,
+  freeTicks: [33m0[39m,
+  heldTicks: [33m59[39m,
+  exit: [33m1419[39m,
+  release: [33m1478[39m,
+  floor: [33m1505[39m,
+  pickup: [33m1514[39m,
+  flight: [33m1557[39m,
+  stable: [33m1599[39m,
+  peak: [33m0.04999999900000025[39m,
+  airborne: [33m26[39m,
+  sliding: [33m16[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > right carries cash outside +215 ticks, catches it after a 1-tick release
+{
+  hand: [32m'right'[39m,
+  extra: [33m215[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m1442[39m,
+  freeTicks: [33m1[39m,
+  heldTicks: [33m269[39m,
+  exit: [33m1419[39m,
+  release: [33m1689[39m,
+  floor: [33m1716[39m,
+  pickup: [33m1725[39m,
+  flight: [33m1766[39m,
+  stable: [33m1805[39m,
+  peak: [33m0.04999999900000025[39m,
+  airborne: [33m24[39m,
+  sliding: [33m15[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > right carries cash outside +215 ticks, catches it after a 7-tick release
+{
+  hand: [32m'right'[39m,
+  extra: [33m215[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m1447[39m,
+  freeTicks: [33m7[39m,
+  heldTicks: [33m269[39m,
+  exit: [33m1419[39m,
+  release: [33m1695[39m,
+  floor: [33m1722[39m,
+  pickup: [33m1731[39m,
+  flight: [33m1772[39m,
+  stable: [33m1811[39m,
+  peak: [33m0.04999999900000025[39m,
+  airborne: [33m24[39m,
+  sliding: [33m15[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > left carries cash outside +215 ticks, catches it after a 1-tick release
+{
+  hand: [32m'left'[39m,
+  extra: [33m215[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m1405[39m,
+  freeTicks: [33m1[39m,
+  heldTicks: [33m267[39m,
+  exit: [33m1383[39m,
+  release: [33m1651[39m,
+  floor: [33m1678[39m,
+  pickup: [33m1685[39m,
+  flight: [33m1726[39m,
+  stable: [33m1755[39m,
+  peak: [33m0.04999999900000043[39m,
+  airborne: [33m13[39m,
+  sliding: [33m16[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > left carries cash outside +215 ticks, catches it after a 7-tick release
+{
+  hand: [32m'left'[39m,
+  extra: [33m215[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m1410[39m,
+  freeTicks: [33m7[39m,
+  heldTicks: [33m267[39m,
+  exit: [33m1383[39m,
+  release: [33m1657[39m,
+  floor: [33m1684[39m,
+  pickup: [33m1691[39m,
+  flight: [33m1732[39m,
+  stable: [33m1761[39m,
+  peak: [33m0.04999999900000043[39m,
+  airborne: [33m13[39m,
+  sliding: [33m16[39m
+}
+
+ ✓ |unit| tests/held-stack-return/carry.test.ts (8 tests) 22002ms
+   ✓ right carries cash outside +84 ticks  3855ms
+   ✓ left carries cash outside +225 ticks  2897ms
+   ✓ right carries cash outside +225 ticks, comes inside and goes out again  3019ms
+   ✓ right carries cash outside +5 ticks  2162ms
+   ✓ right carries cash outside +215 ticks, catches it after a 1-tick release  2693ms
+   ✓ right carries cash outside +215 ticks, catches it after a 7-tick release  2651ms
+   ✓ left carries cash outside +215 ticks, catches it after a 1-tick release  2307ms
+   ✓ left carries cash outside +215 ticks, catches it after a 7-tick release  2384ms
+stdout | tests/hands.qa5-missing-money.test.ts > Vince by mouse
+{"target":"Vince","mode":"mouse","reach":false,"id":"stack.Vince.13","start":[-0.32489420075993986,0.779,0.08965834179660305],"end":[-0.32489420075993986,0.779,0.08965834179660305],"arm":0.5599990591200935,"peak":0.360449357993727,"held":0,"moved":0,"saw":true,"rows":["677 grabbed stack.Vince.13 Vince "],"facts":["677 678 hands.grab.money.vince"],"lines":["677 678 Vince B9.07"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Vince","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > Donnie by mouse
+{"target":"Donnie","mode":"mouse","reach":false,"id":"stack.Donnie.12","start":[0.3313631127293806,0.779,0.07189436166622454],"end":[0.3313631127293806,0.779,0.07189436166622454],"arm":0.5599990391444346,"peak":0.37814362346601843,"held":0,"moved":0,"saw":true,"rows":["665 grabbed stack.Donnie.12 Donnie "],"facts":["665 666 hands.grab.money.donnie"],"lines":["665 666 Donnie B9.11"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Donnie","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > Sal by mouse
+{"target":"Sal","mode":"mouse","reach":false,"id":"stack.Sal.13","start":[-0.26020579924006015,0.779,-0.28244165820339695],"end":[-0.26020579924006015,0.779,-0.28244165820339695],"arm":0.559999125059263,"peak":0.4500000247554881,"held":0,"moved":0,"saw":true,"rows":["668 grabbed stack.Sal.13 Sal "],"facts":["668 669 hands.grab.money.sal"],"lines":["668 669 Sal B9.09"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Sal","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > pot by mouse
+{"target":"pot","mode":"mouse","reach":false,"id":"stack.Vince.14","start":[0.03457,0.743,0.05918],"end":[0.03457,0.743,0.05918],"arm":0.5599990597889786,"peak":0.40694777919862146,"held":201,"moved":0.3150836337784096,"saw":false,"rows":["648 activity stack.Vince.14 pot pot.take"],"facts":["648 648 money.take.pot"],"lines":["648 648 Sal B9.01"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":null,"spot":"pot","skipped":[]}
+RECOVERY mouse {"trace":[["gripped",648,[0.03457,0.743,0.05918],null,"pot","hand","right",[20,19,19,19,3]],["out",737,[0.07903,0.7848,0.10182],null,"pot","hand","right",[20,19,19,19,3]],["released",849,[0.17698,0.743,0.3008],null,"pot","table",null,[20,19,19,19,3]],["returned",879,[0.04574,0.9091,0.07808],null,"pot","air",null,[20,19,19,19,3]],["before ante",1222,[0.03457,0.743,0.05918],null,"pot","table",null,[20,19,19,19,3]],["paid",1479,[0.03457,0.743,0.05918],null,"pot","table",null,[19,19,19,19,4]],["next prompt",2295,[0.03457,0.743,0.05918],null,"pot","table",null,[19,19,19,19,4]]],"returned":true,"paid":1,"pending":{"actor":"You","what":"turn"},"cash":[19,19,19,19,4]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > Vince by scripted
+{"target":"Vince","mode":"scripted","reach":false,"id":"stack.Vince.13","start":[-0.32489420075993986,0.779,0.08965834179660305],"end":[-0.32919344713439,0.779,0.08136233954182545],"arm":0.7493229543371538,"peak":1.1102230246251565e-16,"held":0,"moved":0.009343830734741397,"saw":true,"rows":["552 grabbed stack.Vince.13 Vince "],"facts":["552 553 hands.grab.money.vince","697 698 buy.card"],"lines":["552 553 Vince B9.07"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Vince","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > Donnie by scripted
+{"target":"Donnie","mode":"scripted","reach":false,"id":"stack.Donnie.12","start":[0.3313631127293806,0.779,0.07189436166622454],"end":[0.3367818217075796,0.779,0.06563953702408602],"arm":0.7669503672482203,"peak":1.1102230246251565e-16,"held":0,"moved":0.008275580843319533,"saw":true,"rows":["554 grabbed stack.Donnie.12 Donnie "],"facts":["554 555 hands.grab.money.donnie","686 686 glass.over"],"lines":["554 555 Donnie B9.11"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Donnie","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > Sal by scripted
+{"target":"Sal","mode":"scripted","reach":false,"id":"stack.Sal.13","start":[-0.26020579924006015,0.779,-0.28244165820339695],"end":[-0.2611140797518476,0.779,-0.2920129953981464],"arm":1.100833916457051,"peak":1.1102230246251565e-16,"held":0,"moved":0.009614336648135801,"saw":true,"rows":["576 grabbed stack.Sal.13 Sal "],"facts":["576 577 hands.grab.money.sal","712 713 buy.card"],"lines":["576 577 Sal B9.09"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Sal","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > pot by scripted
+{"target":"pot","mode":"scripted","reach":false,"id":"stack.Vince.14","start":[0.03457,0.743,0.05918],"end":[0.03457,0.743,0.05918],"arm":0.792188944625744,"peak":1.1102230246251565e-16,"held":147,"moved":0.31440586855649666,"saw":false,"rows":["550 activity stack.Vince.14 pot pot.take"],"facts":["550 550 money.take.pot"],"lines":["550 550 Sal B9.01"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":null,"spot":"pot","skipped":[]}
+RECOVERY scripted {"trace":[["gripped",550,[0.034,0.743,0.05165],null,"pot","hand","right",[20,19,19,19,3]],["out",679,[0.06976,0.82784,0.12688],null,"pot","hand","right",[20,19,19,19,3]],["released",697,[0.1,0.744,0.3],null,"pot","table",null,[20,19,19,19,3]],["returned",735,[0.04558,0.9091,0.07793],null,"pot","air",null,[20,19,19,19,3]],["before ante",1065,[0.03457,0.743,0.05918],null,"pot","table",null,[20,19,19,19,3]],["paid",1252,[0.03457,0.743,0.05918],null,"pot","table",null,[19,19,19,19,4]],["next prompt",2068,[0.03457,0.743,0.05918],null,"pot","table",null,[19,19,19,19,4]]],"returned":true,"paid":1,"pending":{"actor":"You","what":"turn"},"cash":[19,19,19,19,4]}
+
+ ✓ |unit| tests/hands.qa5-missing-money.test.ts (8 tests) 19011ms
+   ✓ Vince by mouse  2978ms
+   ✓ Donnie by mouse  2086ms
+   ✓ Sal by mouse  1803ms
+   ✓ pot by mouse  5349ms
+   ✓ Vince by scripted  1285ms
+   ✓ Donnie by scripted  1609ms
+   ✓ Sal by scripted  1265ms
+   ✓ pot by scripted  2595ms
+stdout | tests/B16622/pot-floor.test.ts > returns the same unawarded pot ten, visible through pickup and home within §7 from first exit
+{"id":"stack.Donnie.14","before":"[5,{\"actor\":\"You\",\"what\":\"ante\"},30,3,[200,20],[190,19],[190,19],[190,19]]","crossings":[{"tick":504,"x":-0.03519,"z":-0.07208,"reach":false,"rail":false},{"tick":560,"x":-0.0362463,"z":-0.0797713,"reach":false,"rail":false},{"tick":622,"x":0.0349617,"z":-0.0233582,"reach":true,"rail":false},{"tick":647,"x":0.5021812,"z":0.3453296,"reach":true,"rail":true},{"tick":670,"x":0.9342004,"z":0.7163711,"reach":false,"rail":true},{"tick":781,"x":0.8279649966409772,"z":0.35546371009162847,"reach":true,"rail":true},{"tick":788,"x":0.5800719067580663,"z":0.12808265210355163,"reach":true,"rail":false},{"tick":791,"x":0.5241255205740625,"z":0.041822906809323074,"reach":false,"rail":false}],"firstOutside":560,"railExit":647,"stamp":647,"stampErrors":[],"freeFlight":27,"exit":647,"release":712,"floor":739,"pickup":748,"flight":796,"stable":827,"takes":1,"returns":1,"elapsed":180,"limit":180,"maxStep":0.049285749354241015,"missing":0}
+
+ ✓ |unit| tests/B16622/pot-floor.test.ts (1 test) 3039ms
+   ✓ returns the same unawarded pot ten, visible through pickup and home within §7 from first exit  3038ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts (5 tests) 11749ms
+   ✓ rough: the same ten is drawn once at every physical pose from floor through launch and rest  4058ms
+   ✓ rough: a seek to release needs no prior draw; unstamped top-ups stay hidden  609ms
+   ✓ film: the same ten is drawn once at every physical pose from floor through launch and rest  4583ms
+   ✓ film: a seek to release needs no prior draw; unstamped top-ups stay hidden  2457ms
+stdout | tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: right toward 1.4, 0.9
+{
+  hand: [32m'right'[39m,
+  x: [33m1.4[39m,
+  z: [33m0.9[39m,
+  exit: [33m1419[39m,
+  floor: [33m1500[39m,
+  pickup: [33m1509[39m,
+  flight: [33m1557[39m,
+  stable: [33m1599[39m,
+  elapsed: [33m180[39m,
+  limit: [33m180[39m
+}
+
+stdout | tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: left toward -1.4, 1.1
+{
+  hand: [32m'left'[39m,
+  x: [33m-1.4[39m,
+  z: [33m1.1[39m,
+  exit: [33m1383[39m,
+  floor: [33m1462[39m,
+  pickup: [33m1469[39m,
+  flight: [33m1534[39m,
+  stable: [33m1563[39m,
+  elapsed: [33m180[39m,
+  limit: [33m180[39m
+}
+
+stdout | tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: right toward 0.6, -1.1
+{
+  hand: [32m'right'[39m,
+  x: [33m0.6[39m,
+  z: [33m-1.1[39m,
+  exit: [33m1408[39m,
+  floor: [33m1497[39m,
+  pickup: [33m1506[39m,
+  flight: [33m1547[39m,
+  stable: [33m1588[39m,
+  elapsed: [33m180[39m,
+  limit: [33m180[39m
+}
+
+ ✓ |unit| tests/stray-stack-deadline/deadline.test.ts (3 tests) 7659ms
+   ✓ returns loose $10 within §7 from first exit: right toward 1.4, 0.9  3399ms
+   ✓ returns loose $10 within §7 from first exit: left toward -1.4, 1.1  2177ms
+   ✓ returns loose $10 within §7 from first exit: right toward 0.6, -1.1  2039ms
+
+ Test Files  7 passed (7)
+      Tests  47 passed (47)
+   Start at  15:34:47
+   Duration  105.75s (transform 3.57s, setup 0ms, import 8.46s, tests 96.11s, environment 1ms)
+
+
+real	1m47.940s
+user	2m37.574s
+sys	0m3.762s
+vitest=0
+Mon Dec 21 15:36:33 UTC 2026 free=14789570560 growth=1073741824
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m9.055s
+user	0m28.659s
+sys	0m4.383s
+typecheck=0
+
+real	1m57.020s
+user	3m6.261s
+sys	0m8.184s
+exit=0
