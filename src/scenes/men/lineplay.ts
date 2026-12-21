@@ -10,6 +10,7 @@ import type { FaceWorld } from "../../faces/types";
 import { catchPoseAt } from "./catch";
 import { TAKE_ACTION } from "../sal/built/fine";
 import type { DartHeld, StuckDart } from "../../shop/stuck";
+import type { DartApproach } from "../../shop/dartApproach";
 import { headDrawnAt as salAt } from "../sal/built/headdrawn";
 import { headDrawnAt as vinceAt } from "../vince/built/headdrawn";
 import { headDrawnAt as donnieAt } from "../donnie/built/headdrawn";
@@ -28,6 +29,7 @@ import { REACH, solveArm } from "./reach";
 type BodyWorld = FaceWorld & Partial<Pick<World, "things" | "hands" | "shop" | "room">>;
 type Hand = "R" | "L";
 type ShopPlaces = {
+  dartApproach?: DartApproach;
   dartHeld?: readonly DartHeld[];
   stuck?: readonly StuckDart[];
 };
@@ -118,6 +120,21 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
   }
   if (man === "Vince") {
     const held = shop.dartHeld?.find(h => h.man === "Vince" && h.since <= tick);
+    const a = shop.dartApproach;
+    const ready = a && a.tick === tick-1 && roomPoint(a.at) && a.share > 0 && a.share <= 1 &&
+      a.launch <= a.since && a.since <= a.tick && a.hit >= a.since + 2*k && a.hit <= a.since + 4*k;
+    // Receive with the fingers up, then roll into his ordinary throwing
+    // grip about the actual centre. The last step and return are unchanged.
+    const receiving = (at: Vec3, turn: number): Vec3 => {
+      const high = Math.min(1,Math.max(0,(at[1]-TABLE.feltY-.09)/.16));
+      return [.78-.75*high*turn,.15+.60*high*turn,-.57];
+    };
+    if (ready && !held && a.phase !== "held" && world.men.Vince.action === "idle" &&
+        (a.phase === "return" ? tick <= a.hit+4*k : a.tick <= a.hit &&
+          world.things?.list.some(t => t.id === a.id && t.kind === "dart" && t.where === "air" &&
+            t.owner === "You" && t.heldBy === null && t.data.takenTick === a.taken))) {
+      return { id:"G3.05", step:Math.floor((a.tick-a.since)/k), R:place(a.at,receiving(a.at,1),a.share,.015) };
+    }
     // The image at throwTick still shows the shop's last completed step
     // (draw3d.ts, syncThings). Keep its final grip, never a seventh step.
     // Once a throw is present the return below owns the hand instead.
@@ -128,6 +145,11 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
       world.things?.list.some(t => t.id === held.id && t.kind === "dart" && t.where === "away" && t.heldBy === null);
     if (held && roomPoint(held.from) && held.throwTick !== undefined && (tick < held.throwTick || terminal)) {
       const step = Math.floor(((terminal ? tick - 1 : tick) - held.since) / k);
+      if (ready && a.phase === "held" && a.id === held.id && a.hit+1 === held.since &&
+          held.from.every((v,i) => Math.abs(v-a.at[i]) < 1e-6)) {
+        const turn = 1-stroke(step/Math.max(1,Math.ceil((held.throwTick-held.since)/k)-1));
+        return { id:"G3.05", step, R:place(held.from,receiving(held.from,turn),1,.015) };
+      }
       return { id: "G3.05", step, R: place(held.from, [0.78, 0.15, -0.57],
         stroke((step + 1) * k / (held.throwTick - held.since)), 0.015) };
     }

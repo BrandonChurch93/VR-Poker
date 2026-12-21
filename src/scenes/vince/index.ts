@@ -2,6 +2,7 @@
 // Loads the built Vince body + skeleton + actions (with clay stand-in head on vince_head_mount) when shipped;
 // otherwise draws the stand-in puppet cleanly without requesting missing files.
 import { VINCE } from "./character";
+import { incomingAtPick } from "../../shop/dartApproach";
 import { withHeadDrawn } from "../sal/puppet/drawnhead";
 import { cutByHisOwnLine, makeManSystem } from "../sal/puppet/system";
 import { businessGate } from "../men/known";
@@ -27,7 +28,10 @@ const gate = businessGate("Vince", longestSteps, cutByHisOwnLine);
 const puppet = makeManSystem(VINCE, {
   drawer: builtVince(),
   clipSteps,
-  businessMayBegin: (action, s, T, world, ctx) => !vinceHeldStill(world, T, ctx.config.clock.tickHz) && gate(action, s, T, world, ctx),
+  // T names the resulting pose. Physics has just stepped T-1; the shop
+  // still has the receipt from T-2. Never cut an action already started.
+  businessMayBegin: (action, s, T, world, ctx) => !vinceHeldStill(world, T, ctx.config.clock.tickHz) &&
+    gate(action, s, T, world, ctx) && !(action === "shoot his cuffs" && incomingAtPick(world, T-1, ctx.clock)),
   own: ownGiver(ownTable as unknown as OwnTable, ownDrawnAt),
 });
 const stillPuppet: typeof puppet = {

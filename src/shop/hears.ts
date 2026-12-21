@@ -142,6 +142,11 @@ const flightKey = (t: Thing) => t.kind === "peanut"
   : wholePurchase(t) ? "whole:" + t.id
   : JSON.stringify([t.kind, t.id, boughtUidOf(t), t.data.takenTick]);
 
+// Read only AFTER throwsHeard consumed this tick's first surfaces. A grip
+// key, lastHeld alone or a rebound is never a live release receipt.
+export const dartLaunch = (t: Thing, flights: ReadonlyMap<string, number>) =>
+  t.kind === "dart" && paidProjectile(t) ? flights.get(flightKey(t)) : undefined;
+
 // The bowl carries the order; the table gives each withdrawal its own
 // identity. A later throw of the same nut needs a fresh player grip, even
 // when it has no owner after Donnie returned it.
