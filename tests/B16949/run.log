@@ -1,0 +1,42 @@
+2026-12-21T12:21:09-07:00
+{
+  before: {
+    sha256: '0d3419ed9e1128468e5e430a2b52de3629edd22f10aeaf93518fd55ead170d96',
+    files: 131,
+    bytes: 143995168
+  },
+  inputs: 700,
+  trace: '84864a774acd0b48a95ad2e81bec1cfa6d55ac8d837786172f4a20802c40933e',
+  pump: '4ce7c7171d12d1abe5ac9a0e9c2029c160df2d6e7d0ec794ce19297c5a9da60a',
+  meter: '986e8acadd5d7dd0d02f1e7d5d7845fb998b066895616a10991f740e8b28e5b2'
+}
+seat { x: 0, y: 0, width: 960, height: 540 }
+frame {"until":4970,"wall":21437.799999999814,"at":8.109333333333334,"state":"running","bald":true,"right":null,"orders":[],"frames":2,"after":8.288,"started":false,"chunks":0}
+frame {"until":5090,"wall":21744.799999999814,"at":8.418666666666667,"state":"running","bald":true,"right":null,"orders":["tonic"],"frames":3,"after":8.418666666666667,"started":false,"chunks":0}
+frame {"until":6000,"wall":26382.699999999255,"at":13.058666666666667,"state":"running","bald":true,"right":"bought.1","orders":["tonic"],"frames":2,"after":13.098666666666666,"started":false,"chunks":0}
+frame {"until":6110,"wall":28731.199999999255,"at":15.402666666666667,"state":"running","bald":true,"right":"bought.1","orders":["tonic"],"frames":2,"after":15.442666666666666,"started":false,"chunks":0}
+frame {"until":6330,"wall":33315.699999999255,"at":19.992,"state":"running","bald":true,"right":"bought.1","orders":["tonic"],"frames":2,"after":20.053333333333335,"started":false,"chunks":0}
+warm {"time":20.064,"state":"running","rate":48000,"decoded":[{"bytes":52768,"tick":0,"clock":0,"duration":3,"samples":144000,"rate":48000,"sha256":"d1cbac0e8127bf1d83a324a56ec3a880fda6bf0645643302aeb9301a76229ab7","file":"opus/sfx/tonic.splash.2.ogg"},{"bytes":44540,"tick":0,"clock":0,"duration":3,"samples":144000,"rate":48000,"sha256":"928df7e7f8a03201645c37b79e2ccfaeefb2436caf17ddbd367b4c3575b95db7","file":"opus/sfx/tonic.grow.2.ogg"}]}
+frame {"until":6434,"wall":36031.59999999963,"at":22.709333333333333,"state":"running","bald":false,"right":"bought.1","orders":["tonic"],"drift":0,"frames":2,"after":22.848,"started":false,"chunks":988}
+frame {"until":6446,"wall":37047.5,"at":23.72,"state":"running","bald":false,"right":"bought.1","orders":["tonic"],"drift":0.8106666666666655,"frames":2,"after":23.741333333333333,"started":false,"chunks":1371}
+frame {"until":6450,"wall":37697.799999999814,"at":24.370666666666665,"state":"running","bald":false,"right":"bought.1","orders":["tonic"],"drift":1.394666666666665,"frames":2,"after":24.392,"started":true,"chunks":1615}
+frame {"until":6480,"wall":38580.39999999944,"at":25.253333333333334,"state":"running","bald":false,"right":"bought.1","orders":["tonic"],"drift":1.7773333333333339,"frames":2,"after":25.293333333333333,"started":true,"chunks":1924}
+frame {"until":6510,"wall":38681.09999999963,"at":25.354666666666667,"state":"running","bald":false,"right":"bought.1","orders":["tonic","hairspray"],"drift":1.3786666666666667,"frames":2,"after":25.354666666666667,"started":true,"chunks":1961}
+frame {"until":6540,"wall":39606.59999999963,"at":26.27466666666667,"state":"running","bald":false,"right":"bought.1","orders":["tonic","hairspray"],"drift":1.7986666666666684,"frames":2,"after":26.357333333333333,"started":true,"chunks":2326}
+frame {"until":6570,"wall":39732.09999999963,"at":26.405333333333335,"state":"running","bald":false,"right":"bought.1","orders":["tonic","hairspray"],"drift":1.429333333333335,"frames":2,"after":26.405333333333335,"started":true,"chunks":2327}
+frame {"until":6600,"wall":39788,"at":26.461333333333332,"state":"running","bald":false,"right":"bought.1","orders":["tonic","hairspray"],"drift":0.9853333333333323,"frames":2,"after":26.461333333333332,"started":true,"chunks":2397}
+frame {"until":6630,"wall":39864.799999999814,"at":26.536,"state":"running","bald":false,"right":null,"orders":["tonic","hairspray"],"drift":0.5600000000000014,"frames":2,"after":26.536,"started":true,"chunks":2401}
+frame {"until":6660,"wall":39917,"at":26.586666666666666,"state":"running","bald":false,"right":null,"orders":["tonic","hairspray"],"drift":0.11066666666666602,"frames":2,"after":26.586666666666666,"started":true,"chunks":2427}
+frame {"until":6690,"wall":40360.09999999963,"at":27.037333333333333,"state":"running","bald":false,"right":null,"orders":["tonic","hairspray"],"drift":0.061333333333332796,"frames":2,"after":27.037333333333333,"started":true,"chunks":2593}
+frame {"until":6720,"wall":40826.199999999255,"at":27.498666666666665,"state":"running","bald":false,"right":null,"orders":["tonic","hairspray"],"drift":0.02266666666666506,"frames":2,"after":27.538666666666668,"started":true,"chunks":2788}
+frame {"until":6734,"wall":42071.09999999963,"at":28.741333333333333,"state":"running","bald":false,"right":null,"orders":["tonic","hairspray"],"drift":1.032,"frames":2,"after":28.76,"started":true,"chunks":3250}
+measured {"gaps":[],"first":963072,"blocks":3938,"rate":48000,"count":221760,"sampleStart":24.381333333333334,"sampleEnd":29.001333333333335,"decodedCorrelation":1,"lagSamples":432,"lagSeconds":0.009,"mismatchedLag":-0.008435086764862735,"overall":{"from":0,"to":4.62,"source":0.08989173362592166,"panner":0.0677652272607738,"output":0.06921936005380185,"correlation":0.9792143446077941},"windows":[{"from":0,"to":0.5,"source":0.06850202814579988,"panner":0.025300242037369216,"output":0.029522768845838192,"correlation":0.8643873842917505},{"from":0.5,"to":1,"source":0.07937758829022432,"panner":0.06586515549837117,"output":0.06619651949852998,"correlation":0.9826264345244786},{"from":1,"to":1.5,"source":0.050675502498896255,"panner":0.030173596177845246,"output":0.032652707754726666,"correlation":0.9216556914304678},{"from":1.5,"to":2,"source":0.06222597691536489,"panner":0.0521533072443688,"output":0.05648419684326877,"correlation":0.9463308612472742},{"from":2,"to":2.5,"source":0.0015392554985734364,"panner":0.0010868591133236071,"output":0.012605154984467626,"correlation":0.10442748160663023},{"from":2.5,"to":3,"source":0.08460582078879826,"panner":0.06565720498839879,"output":0.0667785557936276,"correlation":0.9808518223329801},{"from":3,"to":3.5,"source":0.1385479772282753,"panner":0.11294067726286552,"output":0.11420927333450384,"correlation":0.9913301729206525},{"from":3.5,"to":4,"source":0.07978917975077973,"panner":0.053220367744183594,"output":0.054951760629447434,"correlation":0.9721873263123153},{"from":4,"to":4.5,"source":0.1565507922342552,"panner":0.11799318229934377,"output":0.11853325598989041,"correlation":0.9926207694865429},{"from":4.5,"to":4.62,"source":0.0006818097236400273,"panner":0.000520962789382371,"output":0.01112538117907895,"correlation":-0.0009614821564545052}]}
+starts [{"info":{"bytes":52768,"tick":0,"clock":0,"duration":3,"samples":144000,"rate":48000,"sha256":"d1cbac0e8127bf1d83a324a56ec3a880fda6bf0645643302aeb9301a76229ab7","file":"opus/sfx/tonic.splash.2.ogg"},"call":22.738666666666667,"tick":6434,"args":[22.738666666666667,0],"state":"running","rate":1,"loop":false,"stops":[],"forward":22.738666666666667,"ended":25.744,"endTick":6523,"endState":"running"},{"info":{"bytes":44540,"tick":0,"clock":0,"duration":3,"samples":144000,"rate":48000,"sha256":"928df7e7f8a03201645c37b79e2ccfaeefb2436caf17ddbd367b4c3575b95db7","file":"opus/sfx/tonic.grow.2.ogg"},"call":22.738666666666667,"tick":6434,"args":[22.738666666666667,0],"state":"running","rate":1,"loop":false,"stops":[],"forward":22.738666666666667,"ended":25.744,"endTick":6523,"endState":"running"},{"info":{"bytes":37186,"tick":6446,"clock":23.741333333333333,"duration":4.62,"samples":221760,"rate":48000,"sha256":"a749d7fd4b5d81fde12ba3aeff151643d01ad6a484d9b9aba9f1d81e8c15c65b","file":"opus/voice/G5.13.ogg"},"call":24.381333333333334,"tick":6450,"args":[24.381333333333334,0],"state":"running","rate":1,"loop":false,"stops":[],"path":["AudioBufferSourceNode","GainNode","PannerNode","GainNode","GainNode","AudioWorkletNode","GainNode","WaveShaperNode","destination"],"forward":24.381333333333334,"ended":29.002666666666666,"endTick":6734,"endState":"running"}]
+PASS real context, not physical playback
+site unchanged
+
+real	0m45.487s
+user	0m4.128s
+sys	0m1.360s
+2026-12-21T12:21:54-07:00
+status:0
