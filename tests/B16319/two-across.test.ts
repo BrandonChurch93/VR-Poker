@@ -270,7 +270,9 @@ it("a physical two-card fold leaving three held should free the refused ten for 
   assert(v().potDollars === pot && me().dollars === 40 && r.seenStacks === ten.id && since === r.stacksSince);
   assert(ten.asleep && ten.heldBy === null && isPastLineOf("You", [ten.p[0], ten.p[2]]));
   step();
-  notice("confirmation", { tick: w.tick - 1, ...trace(), ...stats() });
+  // Original red (the nested tick was overwritten by stats):
+  // https://github.com/BrandonChurch93/VR-Poker/blob/6648389205ae3968f4d133080937cc1f07238bfa/tests/B16319/two-across.test.ts#L273
+  notice("confirmation", { processedTick: w.tick - 1, ...trace(), ...stats() });
   assertKept();
   assert.deepEqual(cardsOf(w.things).filter(c => [single, firstCard].includes(c.id)).map(c => c.data.spot), ["discards", "discards"]);
   assert.equal(v().potDollars, pot);
