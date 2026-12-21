@@ -14,6 +14,7 @@ import { readWav } from "../faces/lib/wav.mjs";
 import { voicedAttack } from "./lib/voiced-attack.mjs";
 import { holdGesturePeak } from "./lib/gesture-level.mjs";
 import { fromSrc } from "../../tools/lib/src.mjs";
+import { gestureBakeIdentity, gesturePcm } from "../../tools/lib/gesture-pcm.mjs";
 
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const sum = file => hash(fs.readFileSync(file));
@@ -136,10 +137,12 @@ export async function stageGesture({ id, cut, sha256, out }) {
   assert.ok(matches(manifest, proposal), "gesture metadata would not load");
   const item = manifest.items[id], timingFile = entry.files.opus.timing;
   assert.equal(gainDbOf("voice", item.pieces[0], config.mix).gainDb, level.after);
-  const faceWav = dest(entry.source);
+  const { pcmPath: faceWav, soundSha } = gesturePcm(proposal, shipped.items[id].pieces[0], entry, base, config.mix.truePeakMaxDb);
+  const pcmSha256 = gestureBakeIdentity(proposal, soundSha, entry.gainDb, output[timingFile]);
   const made = makeRow(all, row, { voice: { ...readWav(faceWav), wavFile: entry.source,
     wavSeconds: pcm.seconds, seconds: item.pieces[0].seconds, characters: [], wordTimes: [],
-    timing: item.timing, timingFile, timingSha: output[timingFile].slice(0, 16), soundSha: sum(faceWav).slice(0, 16) } });
+    timing: item.timing, timingFile, timingSha: output[timingFile].slice(0, 16), soundSha: soundSha.slice(0, 16) } });
+  if (pcmSha256) made.file.made.pcmSha256 = pcmSha256;
   // A second key leaves giveActFile and the button-stage silent animation untouched.
   const face = "public/faces/" + stem + ".json";
   const text = fileText({ ...voicedAttack(made.file, made.voice), id: stem });

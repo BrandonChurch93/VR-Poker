@@ -11,8 +11,10 @@ On B16919 both the real B16829 inventory and the real store reader (pack
 supplied in memory) reject the candidate. The reviewed raw SHA owns the
 alias. A -0.4 dB level-only WAV owns the bake. The timing file also differs:
 the shipper appends timing and pulse measurements to the raw JSON. Neither
-identity can replace the other. The test isolates the store predicate with
-an in-memory false-stamp control only. No such stamp is in the packet.
+identity can replace the other. The before-control at 8df1dbba isolated
+the store predicate with an in-memory false stamp. B16938 now records a
+full PCM digest in addition to its prefix and tests the unmarked rejection.
+Positive runtime acceptance requires the independent B16940 reader.
 
 The dry hit uses the actual metadata and a test-only selection; it is not
 device playback. B16913 (3d7f12db) reported die and lighter starts at hits

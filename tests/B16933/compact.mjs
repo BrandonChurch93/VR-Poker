@@ -8,7 +8,7 @@ const json = file => JSON.parse(bytes(file));
 const sha = file => createHash("sha256").update(bytes(file)).digest("hex");
 const input = resolve("out/work/B16933-stage"), dest = resolve("tests/B16933/private");
 const capsule = input + "/capsule.json";
-assert.equal(sha(capsule), "66e7494e2fcc5e462c657bc0b8e46719591fb9bd80f1df778d0f2a98cfb7157d");
+assert.equal(sha(capsule), "06355db935ab9e34fb689f795c2917172724aa9584e41b68205b5ed0e5d01ff7");
 const receipt = json(capsule), [proposal] = receipt.proposals;
 const { id, cut } = proposal, alias = id + "." + cut;
 assert.deepEqual(receipt.inputs.selected,json("tests/B16933/selection.json"));

@@ -41,19 +41,19 @@ it("binds raw to exact levelled PCM, not the other way round", () => {
   expect(baked.timing.sha).toBe(sha(base+delta.voice.files.opus.timing).slice(0,16));
   expect(baked.timing.sha).not.toBe(sha("audio/voice/cuts/F1.42.json").slice(0,16));
 });
-it("B16919 inventory rejects the levelled path", () => {
-  expect(() => verifyGesture(root,grant)).toThrow(/levelled/);
+it("the historical raw-only predicates fail; inventory proves both identities", () => {
+  expect(delta.voice.source).not.toBe("audio/voice/cuts/F1.42.wav");
+  expect(baked.made.sound).not.toBe(grant.cut.slice(0,16));
+  expect(verifyGesture(root,grant).soundSha).toBe(delta.receipt.output[delta.voice.source]);
 });
-it("B16919 actual pack reader rejects the levelled bake, independently of metadata", async () => {
+it("an unmarked levelled bake is still refused at the pack reader", async () => {
   expect(readPerformance(baked)?.id).toBe(alias);
   const pack = vi.mocked(getFacesPack);
-  pack.mockResolvedValue({ rows:{ [alias]:baked } } as unknown as Awaited<ReturnType<typeof getFacesPack>>);
+  const old = structuredClone(baked);
+  delete old.made.pcmSha256;
+  pack.mockResolvedValue({ rows:{ [alias]:old } } as unknown as Awaited<ReturnType<typeof getFacesPack>>);
   expect(await loadPerformance("/faces",alias)).toBeNull();
   expect(pack).toHaveBeenCalled();
-  // Counterfactual ONLY: isolate the exact reader predicate; never persist this false stamp.
-  const control = {...baked,made:{...baked.made,sound:grant.cut.slice(0,16)}};
-  pack.mockResolvedValue({ rows:{ [alias]:control } } as unknown as Awaited<ReturnType<typeof getFacesPack>>);
-  expect((await loadPerformance("/faces",alias))?.id).toBe(alias);
 });
 it("offers only the fresh direct hit once under an explicit in-memory selection", () => {
   giveActFile(readPerformance(json("public/faces/F1.42.json"))!);

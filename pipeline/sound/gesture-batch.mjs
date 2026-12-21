@@ -10,7 +10,7 @@ import { fromSrc } from "../../tools/lib/src.mjs";
 import { stageGesture } from "./gesture-ship.mjs";
 import { writeManifest, listenFirstOf } from "./lib/ship.mjs";
 import { checkGestureMotion } from "./lib/gesture-motion.mjs";
-import { gesturePcm } from "../../tools/lib/gesture-pcm.mjs";
+import { gestureBakeIdentity, gesturePcm } from "../../tools/lib/gesture-pcm.mjs";
 
 const { values: args } = parseArgs({ options: {
   out: { type: "string" }, cuts: { type: "string", default: "audio/voice/cuts" },
@@ -121,6 +121,7 @@ for (const r of selected) {
   assert.ok(readPerformance(perf) && perf.id === stem && !perf.silent && !perf.words.length);
   assert.equal(perf.man, prior.rows[id].man);
   assert.equal(perf.made.sound, soundSha.slice(0, 16));
+  assert.equal(perf.made.pcmSha256, gestureBakeIdentity(proposal, soundSha, e.gainDb, sum(target(timing))));
   assert.equal(perf.timing.from, "pulses");
   assert.equal(perf.timing.file, timing);
   assert.equal(perf.timing.sha, sum(target(timing)).slice(0, 16));
