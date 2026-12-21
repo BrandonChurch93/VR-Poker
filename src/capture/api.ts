@@ -38,7 +38,7 @@ import { builtState as builtVinceState } from "../scenes/vince/built";
 import { builtDonnieState } from "../scenes/donnie/built";
 import { menDrawn } from "../scenes/sal/puppet/limit";
 import { gradeNumbers } from "../world";
-import { desktopEyesInput, eyesFovDegrees, gameViews, horizontalFovDegrees, type ViewNumbers } from "./views";
+import { desktopEyesInput, desktopSubmissions, eyesFovDegrees, gameViews, horizontalFovDegrees, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
 import { nightKeeper, readyForLobby, startsAgain } from "./remember";
@@ -268,6 +268,7 @@ export const createStage = (o: StageOptions) => {
     });
   }
   let mouse: MouseHands | null = null;
+  const desktop = desktopSubmissions();
   let headset: HeadsetSession | null = null;
   let headsetHands: HeadsetSource | null = null;
   /** Asked for once: the picture on the canvas at the end of the next frame of the session (a session's picture is gone after its frame). */
@@ -303,6 +304,8 @@ export const createStage = (o: StageOptions) => {
       if (headset) {
         const eligible = headsetHands && !seatAgainOwed && !world.game.over && !stepped && !take && !worldTake;
         from.stereoView = eligible ? headset.stereoAt(from, tick) : null;
+      } else if (mouse && liveLike) {
+        from.desktopView = seated && !stepped ? desktop.at(from, tick) : null;
       }
       return pressed.length ? { ...from, presses: [...from.presses, ...pressed.splice(0)] } : from;
     },
@@ -314,6 +317,7 @@ export const createStage = (o: StageOptions) => {
     },
   }, () => headset?.latest() ?? null);
   const startGame = (name: string, useSeed: number | null) => {
+    desktop.clear();
     const memory = keeper?.start();
     night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, gag: o.gag ?? null, captions, memory, byHands: liveByHands ? true : undefined });
     for (const line of night.notes) console.warn(line);
@@ -472,6 +476,8 @@ export const createStage = (o: StageOptions) => {
 
   /** Draws one frame of the game: every system's draw() for every sample, each at its place in the open shutter. */
   const drawGame = (game: { world: World; sceneTick: number; next: World | null; frame: number; wristsBefore?: readonly WristsAt[] }, viewName: string | null, sync = true) => {
+    // A failed draw cannot certify either picture. A skipped draw never gets here.
+    desktop.clear();
     const g = gameScene;
     if (!g) throw new Error("The game's scene is not built yet: wait for vrPoker.ready.");
     const world = game.world;
@@ -516,6 +522,15 @@ export const createStage = (o: StageOptions) => {
     // Each seen head's jaw as the mesh this frame was drawn with holds it (info().mouths; B1856 (4)).
     mouthsDrawn = mouthsIn(g.scene);
     count(samples, sync);
+    if (liveLike && seated && mouse && !headset && !stepped && !named && view === "eyes" &&
+        !take && !worldTake && !world.game.over && !world.hands.autoplay && last.calls > 0 &&
+        !contextHold.lost() && !gl.isContextLost()) {
+      // A level identity input can be aimed down at the table by GameScene.
+      // Read the actual eyes camera without updating its matrices or changing the draw.
+      const { position: p, quaternion: q, fov, aspect } = g.camera;
+      desktop.submitted({ head: { p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w] },
+        fovXDegrees: horizontalFovDegrees(fov, aspect), fovYDegrees: fov });
+    }
   };
 
   /**
@@ -605,6 +620,7 @@ export const createStage = (o: StageOptions) => {
       const desktopSeat = () => liveLike && seated && !headset;
       if (liveLike) {
         const reset = () => {
+          desktop.clear();
           if (desktopSeat()) before = null;
         };
         document.addEventListener("visibilitychange", reset);
@@ -628,6 +644,7 @@ export const createStage = (o: StageOptions) => {
         // M45: while the WebGL context is lost the night holds. No tick is stepped, nothing is drawn, and the
         // frame is not handed to the session; the time that passes is not caught up at the restore.
         if (contextHold.lost() || compiling) {
+          desktop.clear();
           headset?.discardView();
           if (contextHold.lost()) {
             liveFence = null;
@@ -786,11 +803,13 @@ export const createStage = (o: StageOptions) => {
     // Without this the browser never gives the context back.
     e.preventDefault();
     // A short loss can begin and end without a single animation callback.
+    desktop.clear();
     headset?.discardView();
     rendererLabel.reset();
     contextHold.lose();
   });
   o.canvas.addEventListener("webglcontextrestored", () => {
+    desktop.clear();
     headset?.discardView();
     rendererLabel.reset();
     contextHold.restore();
@@ -883,6 +902,7 @@ export const createStage = (o: StageOptions) => {
         note(`format ${String(w)} ${String(h)} is not usable; kept ${width}x${height}.`);
         return { width, height };
       }
+      desktop.clear();
       width = nw;
       height = nh;
       renderer.setSize(width, height, false);
@@ -921,6 +941,7 @@ export const createStage = (o: StageOptions) => {
     redraw: markIdleDirty,
     /** Loads a take (the object or its text). Everything it needs is loaded before a frame is drawn. */
     loadTake: async (t: Take | WorldTake | string) => {
+      desktop.clear();
       const given: unknown = typeof t === "string" ? JSON.parse(t) : t;
       studies?.clear();
       frameIndex = 0;
@@ -993,12 +1014,14 @@ export const createStage = (o: StageOptions) => {
     png: () => o.canvas.toDataURL("image/png"),
     /** The free camera of capture. With no place, the camera goes back to the player's eyes. */
     setCamera: (place?: Vec3 | null, aim?: Vec3, fieldOfView?: number) => {
+      desktop.clear();
       free = place && aim ? { place: [...place] as Vec3, aim: [...aim] as Vec3, fieldOfView: fieldOfView ?? eyesFovDegrees(config, o.canvas.width / Math.max(1, o.canvas.height)) } : null;
       markIdleDirty();
       return free;
     },
     /** For tests: the clock stops following real time and is stepped that many ticks. */
     step: (ticks = 1) => {
+      desktop.clear();
       stepped = true;
       take = null;
       worldTake = null;
@@ -1043,6 +1066,7 @@ export const createStage = (o: StageOptions) => {
     events: () => gameAt(currentTick())?.world.sound.events ?? (take ? take.events : sim.events),
     /** Runs a list of scripted inputs, each at its tick number counted from the preset's start (the game), or scripted hand moves (the test scene). */
     hands: (script: HandMove[] | ScriptRow[]) => {
+      desktop.clear();
       if (night) {
         headset?.discardView();
         const rows = cleanScript(script as ScriptRow[]);
@@ -1111,6 +1135,7 @@ export const createStage = (o: StageOptions) => {
         // they are reallocated on demand when flat-screen drawing resumes after the session ends.
         sampler.releaseTargets();
         headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
+        desktop.clear();
         headset = started;
         // A watch press still on the frozen world belonged to the old space.
         seatedAgainAt = night.engine.world.tick;
@@ -1154,6 +1179,7 @@ export const createStage = (o: StageOptions) => {
     },
     /** The night is over or the player left the table: the ticks stop. */
     stand: () => {
+      desktop.clear();
       headset?.discardView();
       rememberNight();
       seated = !liveLike;
@@ -1165,6 +1191,7 @@ export const createStage = (o: StageOptions) => {
     readyForLobby: () => !!night && readyForLobby(night.engine.world, stepped),
     /** True: the made-up player plays the player's moves from the next tick. */
     setAutoplay: (on: boolean) => {
+      if (night && night.engine.world.hands.autoplay !== !!on) desktop.clear();
       if (night && night.engine.world.hands.autoplay !== !!on) headset?.discardView();
       if (night) night.engine.world.hands.autoplay = !!on;
       return night ? night.engine.world.hands.autoplay : false;

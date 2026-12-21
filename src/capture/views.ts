@@ -9,7 +9,7 @@
 //                                 this file (seatViews, below): the views from the seat the kit names by unit
 // "eyes" is not in the list: it is the player's head of the world at that tick.
 import { config } from "../core/config";
-import { stillInputs, type Inputs, type Vec3 } from "../core/world";
+import { stillInputs, type DesktopSample, type Inputs, type Vec3 } from "../core/world";
 import { stillViews } from "../scenes/room/views";
 import { CRATE, MAN_HOLD, SEATS, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT, eyesOf } from "../scenes/table/layout";
 import { VIEW_SHOP_THINGS } from "../shop/showrows";
@@ -164,6 +164,7 @@ export const desktopEyesInput = (sample: Inputs, tick: number, width: number, he
   // A forwarded or frozen sample cannot certify XR. Only a session inside its
   // own frame callback can add a current pair, after this adapter.
   if (sample.stereoView) sample = { ...sample, stereoView: null };
+  if (sample.desktopView) sample = { ...sample, desktopView: null };
   const y = sample.desktopFovYDegrees;
   if (desktopEyes && sample.tick === tick && Number.isSafeInteger(tick) && tick >= 0 &&
       sample.stereoView === undefined && sample.headsetField === undefined && sample.xrHandoverAt === undefined &&
@@ -175,4 +176,28 @@ export const desktopEyesInput = (sample: Inputs, tick: number, width: number, he
   if (!("desktopFovXDegrees" in sample || "desktopFovYDegrees" in sample)) return sample;
   const { desktopFovXDegrees: _x, desktopFovYDegrees: _y, ...rest } = sample;
   return rest;
+};
+
+/** Per live stage, never per tick. A fence skip makes no call to submitted().
+ * Keep only the submitted eyes camera, not the world, browser or mutable camera. */
+export const desktopSubmissions = () => {
+  let previous: DesktopSample | null = null;
+  const angle = (x?: number) => typeof x === "number" && x > 0 && x < 180;
+  return {
+    clear() { previous = null; },
+    submitted(sample: DesktopSample) {
+      const { head: { p, q }, fovXDegrees: x, fovYDegrees: y } = sample;
+      previous = p.length === 3 && q.length === 4 && Number.isFinite(Math.hypot(...p)) &&
+        Math.abs(Math.hypot(...q) - 1) <= 1e-6 && angle(x) && angle(y)
+        ? { head: { p: [...p], q: [...q] }, fovXDegrees: x, fovYDegrees: y } : null;
+    },
+    /** Called after desktopEyesInput, which establishes the two current angles. */
+    at(input: Inputs, tick: number): Inputs["desktopView"] {
+      if (!previous || input.tick !== tick || !Number.isSafeInteger(tick) || tick < 0 ||
+          input.desktopView !== undefined || input.stereoView !== undefined ||
+          input.xrHandoverAt !== undefined || input.headsetField !== undefined ||
+          !angle(input.desktopFovXDegrees) || !angle(input.desktopFovYDegrees)) return null;
+      return { tick, previous };
+    },
+  };
 };
