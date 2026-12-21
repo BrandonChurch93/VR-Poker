@@ -1,7 +1,7 @@
 // THE STREET OUTSIDE (the manager's calls M54 and M69; kit/addenda/014): when a car passes, when a horn sounds far
 // off, from when a siren is due, and the rows of the three sounds in the sound log.
 //
-// The schedule is a function of the seed and nothing else: no clock, no Math.random, no state kept between ticks.
+// The schedule is a function of the seed: no clock, no Math.random. Only derived gap boundaries are cached.
 // The same seed gives the same night, every run. It runs in Node, with no three.js, like room.ts.
 //
 // WHO ASKS WHOM (014, section 3.2; the door is the engine's owner's, src/talk/system.ts):
@@ -140,10 +140,28 @@ export const carTicks = (seed: number, untilTick: number, hz: number): number[] 
 /** The ticks a far horn is due on, up to and with `untilTick`. A function of the seed alone. */
 export const hornTicks = (seed: number, untilTick: number, hz: number): number[] => startsUpTo(seed, STREAM.horn, STREET.horn.gapSeconds, untilTick, hz);
 
-/** The last start at or before `tick`, or null. Walks the gaps from tick 0: a few dozen sums for a whole night. */
-const lastStart = (seed: number, stream: number, gap: readonly [number, number], tick: number, hz: number): number | null => {
-  const starts = startsUpTo(seed, stream, gap, tick, hz);
-  return starts.length ? starts[starts.length - 1] : null;
+// Same rounded sums as startsUpTo. Keep just the interval bracketing the query:
+// a rewind inside it is still exact; before it, start again from gap zero.
+type Interval = {
+  seed: number; hz: number; low: number; high: number;
+  last: number | null; next: number; index: number;
+};
+const cars = new WeakMap<World, Interval>();
+const horns = new WeakMap<World, Interval>();
+const lastStart = (world: World, seed: number, stream: number, gap: readonly [number, number], tick: number, hz: number): number | null => {
+  const cache = stream === STREAM.car ? cars : horns;
+  const low = gap[0], high = gap[1];
+  let at = cache.get(world);
+  if (!at || at.seed !== seed || at.hz !== hz || at.low !== low || at.high !== high ||
+      (at.last !== null && tick < at.last)) {
+    at = { seed, hz, low, high, last: null, next: ticksOf(low + (high - low) * valueAt(seed, stream, 0), hz), index: 1 };
+    cache.set(world, at);
+  }
+  while (at.next <= tick) {
+    at.last = at.next;
+    at.next += ticksOf(low + (high - low) * valueAt(seed, stream, at.index++), hz);
+  }
+  return at.last;
 };
 
 // ---- the rows ----
@@ -195,7 +213,7 @@ export const streetOff = (world: World): void => void off.add(world);
 
 /**
  * One tick of the street. Called by the room's system after `stepRoom`, in every mode.
- * Nothing is kept between ticks: what is written on a tick is read from the seed, the tick, this tick's happenings
+ * What is written on a tick is read from the seed, the tick, this tick's happenings
  * of the game, and the talk's record of the sirens that have started.
  */
 export const stepStreet = (world: World, tick: number, ctx: Ctx): void => {
@@ -227,11 +245,11 @@ export const stepStreet = (world: World, tick: number, ctx: Ctx): void => {
   // siren or under the words said after its fall (the manager heard the room still after the fall: 014, "Where
   // its first line lands"). The rule is the room's owner's, not the kit's. A car that is already passing when a
   // siren starts goes on to its end.
-  const car = lastStart(seed, STREAM.car, STREET.car.gapSeconds, tick, hz);
+  const car = lastStart(world, seed, STREAM.car, STREET.car.gapSeconds, tick, hz);
   const carPass = car !== null && !sirenSoundsAt(world, car, hz) ? passRow(seed, SOUND.streetCar, STREET_KEY.car, car, tick, hz) : null;
   if (carPass) addSound(world, { id: SOUND.streetCar, ...carPass });
 
   // A far horn, by the tick, from the outside wall's middle. It does not move. The same rule beside a siren.
-  const horn = lastStart(seed, STREAM.horn, STREET.horn.gapSeconds, tick, hz);
+  const horn = lastStart(world, seed, STREAM.horn, STREET.horn.gapSeconds, tick, hz);
   if (horn !== null && horn === tick && !sirenSoundsAt(world, horn, hz)) addSound(world, { id: SOUND.streetHorn, at: [...streetAt] as Vec3, take: takeOf(seed, SOUND.streetHorn, horn) });
 };

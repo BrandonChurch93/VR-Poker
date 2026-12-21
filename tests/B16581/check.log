@@ -1,0 +1,55 @@
+e88ad74b35c9e287ce57e169fd22f766a9284eba
+67e90c709b169d4b028930c21c0d8716ef1cdfce
+reference and lock checked
+2026-12-21T15:18:09Z free=16497901568
+
+> vr-poker@0.0.0 test
+> vitest run tests/room.street.test.ts tests/B16581/street.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ✓ |unit| tests/room.street.test.ts (6 tests) 12ms
+stdout | tests/B16581/street.test.ts > matches every row through long consecutive runs and draws each scheduled gap once
+{
+  seed: 2,
+  ticks: 108001,
+  rows: 801,
+  rebuilt: 638662,
+  cursor: 11,
+  avoided: 638651
+}
+{
+  seed: 42,
+  ticks: 108001,
+  rows: 721,
+  rebuilt: 631877,
+  cursor: 10,
+  avoided: 631867
+}
+{
+  seed: 1987,
+  ticks: 108001,
+  rows: 801,
+  rebuilt: 638015,
+  cursor: 11,
+  avoided: 638004
+}
+
+ ✓ |unit| tests/B16581/street.test.ts (2 tests) 699ms
+   ✓ matches every row through long consecutive runs and draws each scheduled gap once  682ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  15:18:11
+   Duration  1.10s (transform 357ms, setup 0ms, import 440ms, tests 712ms, environment 0ms)
+
+vitest exit=0
+2026-12-21T15:18:12Z free=16497909760
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit=0
+2026-12-21T15:18:22Z free=16497909760
+## agent/street-B16581...origin/agent/street-B16581
