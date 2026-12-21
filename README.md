@@ -1,14 +1,15 @@
 # VR Poker
 
-A night of five-card draw in a back room, against three clay men, Sal, Vince and Donnie, who talk, bluff and answer back. Played in a desktop browser with mouse hands, or in a headset. Built by Brandon Church with Perplexity Computer.
+[Play VR Poker on desktop](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). You have the fourth seat at a five-card draw table with Sal, Vince and Donnie. Built by Brandon Church with Perplexity Computer.
 
-- [Play it in a desktop browser](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) with a mouse and keyboard. Open **How to play** before you sit down. Wait for **Sit down** to become available.
+- Use a mouse and keyboard. Open **How to play** while the room loads, close it and choose **Sit down** when the button is ready. On your turn, carry a $10 stack across the stitched line and release it, or press `A` to ante.
 - If you see only the room and a desktop/headset message, widen the game pane to at least 821 CSS pixels. A touch-only browser with a coarse pointer and no hover also hides the controls.
-- For immersive play, serve the standalone build as a top-level HTTPS page that allows `xr-spatial-tracking`. The shared desktop page did not grant that permission in the signed-out test. A physical Quest 3 is still unverified.
+- The shared player is **X** (`39a6153`), not necessarily the latest source checkout. It does not save nights across reloads. To start another night on the same page, leave via the watch, wait for the fade and choose **Sit down** again.
+- The shared link opens a desktop game inside a frame. No immersive route through that frame has been verified. See [headset requirements](#in-a-headset) and [what was checked on X](#what-is-measured-and-what-is-unknown).
 - Where the build stands: `kit/PROGRESS.md`. The plan: `AGENTS.md` and `kit/`.
 - For the plan that films it: `FILMING.md`.
 
-Every claim below is MEASURED (run and seen; the last section names the commit), STATED (a file of the repo says so) or UNKNOWN (nobody has measured it).
+Play instructions describe the controls as written in the game. The last section distinguishes measured results from what is still unknown.
 
 ## Run
 
@@ -23,13 +24,13 @@ No picture setup is needed. The first build, local page, test or phase gate copi
 
 To supply your own copy, set `VRPOKER_REFERENCE_COPY` to its directory under `out/` or `deliver/`, including `MANIFEST.sha256`. An empty setting, missing file or changed copy stops the command. Unset the variable to go back to automatic setup. If the automatic copy is damaged, use a clean clone. Never edit or upload the originals.
 
-The page opens on the first view and waits for "Sit down". The mouse hands play in a desktop browser; a headset is asked for from the same press where the browser has one.
+The page opens on the first view and waits for **Sit down**. On a compatible browser with permission, that button also requests an immersive session.
 
 ## Play
 
-The game keys work once you are seated. These instructions describe the local build (T, `8d86c9561`). The shared desktop preview last recorded here is F (`47fb7b45d`), not T. Both use the same gestures for staking your keys and shopping on the felt. T adds instructions for both and changes how the mouse hand approaches the house card: it can lift the palm before crossing the card to avoid pushing it away.
+Once seated, use the mouse hands or the [poker shortcuts](#poker-shortcuts). The physical backquote key (left of `1` on a US keyboard) toggles the note showing your cards, the pot and your draw marks. Poker shortcuts apply to the current decision only. They do not queue a move for later.
 
-The moves, by your two hands:
+### Playing with your hands
 
 | Move | How |
 | --- | --- |
@@ -41,11 +42,19 @@ The moves, by your two hands:
 | Draw | Slide the cards you do not want, face down, toward Sal. To keep all five, knock. |
 | Show | On your turn, lay your cards face up or turn the fan to the men. Too early? Turn them back toward you and show again. |
 | Last hand | When Sal offers, drag your car keys past the line and release to play. They must rest there for 1.2 seconds before the offer ends. Prefer to pass? Wait 20 seconds to keep them and end the night. |
-| Shop | With one free hand, quickly click a printed tile on the house card lying on the felt to open it. Click a category, an item, then Buy. Keep the pointer still until each tap lands. |
+| Shop | With one free hand, quickly click the house card lying on the felt. Click a category, an item, then Buy. Keep the pointer still until each tap lands. |
 
-**Buy it again** replaces supplies, not your cards or car keys. In the local build a dealt card dropped on the floor returns free. Leaving a card past the line during betting or the draw is a poker move instead.
+### What comes back for free
 
-The mouse controls below describe the local build. In F, mouse-hand letters use US key positions, so a different layout can switch hands instead of paying the ante. Move a stack with the mouse if that happens. The local build uses the letters A to Z as typed and adds `Shift+Tab` to leave the game controls, then `Tab` to return. In both builds, type the actual digits `1` to `5` to mark cards.
+- Dropped playing cards, the ranking card, the house card, your car keys and stray cash (stacks, rolls and bills) do not require a purchase. Let the item settle. If a stack is out of reach, look away from both it and your pile. If it returns, retry payment only on your turn.
+- A card across the line can be a fold or a discard. Money paid into the pot or spent in the shop is not stray cash. If you aim at a man and throw cash with `Shift+T`, he keeps it if it hits him. Loose quarters from a cracked roll are not replacement poker cash.
+- **Buy it again** sells a lighter, whiskey bottle, glass, beer, dice and peanuts. It does not restore a bet or replace a card. To roll a pair, hold `E` and press on one die. Release `E` but keep the mouse button down, aim at clear felt and tap `T` before releasing the button.
+
+### Reaching and switching hands
+
+Point first, then hold `E` to lean toward that spot. To change targets, release `E`, point again and hold it again. For a low target, drag on empty space to look down first. For a tap or grab that needs Shift while reaching, press `E` **before** Shift. With empty hands and the button up, Shift **before** `E` leans back instead. Aim is not contact: use the nearer hand and wait for Sal to lean in if he is too far away.
+
+Use `Tab` or `Q` to switch hands without passing an item. Use `Shift+Tab` to move focus out of the game and `Tab` to return. Letter shortcuts use the letters you type, not US key positions. Use the actual digits `1` through `5` for the draw.
 
 <!-- keys:begin (made by node tools/lib/keys-table.mjs --write from src/hands/mouse-keys.json; do not edit by hand) -->
 | Mouse or key | What it does |
@@ -91,23 +100,36 @@ The mouse controls below describe the local build. In F, mouse-hand letters use 
 5. **Draw.** With the free hand, drag up to three unwanted cards out of the fan, one at a time, past the line toward Sal. Move your free hand away from the fan when you're done. Knock to keep all five. Switch back to the fan, press and release over your side of the felt to put it down.
 6. **Show.** Wait for your turn at showdown. Press `S`, or pick up the fan and press `F` twice to face the men. If you turned it too early, face the cards toward yourself again before showing. Holding the original pose does not count as another try.
 
-To read your hand, start with both hands empty. Raise the watch with `W`, then press `H` or click the watch face to open Help. Take the fan in your right hand and turn the cards toward you. The name of your hand appears below them. Lower the watch with `W` to free your left hand for a check.
+### The watch on desktop
+
+1. **Raise the watch.** Start with both hands empty and the mouse button up. Press `W`. Raising the watch does not open Help.
+2. **Open Help.** Press `H` or click the dial once. To read your hand, take the fan in your right hand and press `F` to face the cards toward you. The hand name appears below them. Lower the watch with `W` to free your left hand for a check.
 
 To reset your seat or leave, set everything down and release the mouse button. If the watch is down, raise it with `W`. Press `H` only if Help is closed. Hold `R` to reset your seat or `L` to leave. Once your finger touches the label, keep holding for one second. Let go early to cancel. After leaving, wait for the farewell and the light to fade, then choose **Sit down** to play another night.
 
+With your right hand free, press `H` or click the raised dial again to close Help. The worn card on your side of the table lists the hands from best to worst.
+
+### Poker shortcuts
+
+| When | Keys and limits |
+| --- | --- |
+| Ante or call | `A` pays the ante or calls what you owe. Put held cash down on your side first. Let any partial payment settle; the shortcut adds only what is missing. |
+| Check | `Space` or `K` knocks with a free hand when you owe nothing. |
+| Bet or raise | `B` bets or raises. After two raises in a betting round, it calls instead. |
+| Fold | `X` folds on your betting turn, even while you hold your cards. |
+| Draw | `1` through `5` mark cards from left to right. Press again to unmark. Choose at most three. `D` replaces marked cards, or keeps all five if none are marked. |
+| Show | `S` shows at showdown. If everyone folds to you, showing is optional until Sal collects the cards. |
+| Last hand | `Y` stakes the car keys from your hand or the table during Sal's offer. If they are away, try again when they return, before the 20-second offer ends. |
+
+A physical move takes priority over a simultaneous shortcut. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has focus, belongs to the page rather than the game.
+
 Switching browser tabs is different from pressing the game's `Tab` key. If you return still holding something, press and hold again to move it. Release slowly on your own side of the felt to set it down.
-
-Desktop keys on your turn: `A` pays the ante or calls a bet you owe. Use `Space` to check. `B` bets or raises (calls at the raise limit). `X` folds during betting, even with the cards in your hands. If you already pushed some cash across, let it settle first: the key adds only what is missing. At the draw, use `1` to `5` to mark up to three cards. Press a number again to unmark it. Press `D` to draw the marked cards or keep all five if none are marked. `S` lays out your cards at showdown. If everyone folds to you, showing is optional: press `S` before Sal collects the cards.
-
-When Sal offers a last hand, press `Y` to stake your keys from your hand or the table. If they're away, press `Y` again when they return, while the offer is still open. A physical move takes priority over a simultaneous shortcut. The physical backquote key (left of `1` on a US keyboard) shows and hides the note under the picture. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has the focus, is the page's and not the game's.
-
-On desktop, press `H` or click the raised watch face again with your right hand free to close Help. The worn card on your side of the table lists the hands from best to worst.
 
 ### In a headset
 
-For Quest, open a standalone HTTPS game page that allows `xr-spatial-tracking`, not the shared desktop frame. Sit in your playing position and press **Sit down**. The game requests tracked hands or controllers when available. No physical Quest 3 session has been verified.
+These are control instructions, not a hardware test. Use a standalone HTTPS game page that allows `xr-spatial-tracking`. Enlarging the shared frame is not a verified way to obtain that permission. Sit in your playing position and press **Sit down**. The game requests tracked hands or controllers when available. No physical Quest 3 session has been verified.
 
-For Help, turn the back of your left wrist toward your eyes and bring it within 60 cm. Tap the watch face with your right index finger, lift it clear and wait for Help to unfold. Keep the watch facing you and hold your fingertip on **Set my seat again** or **Leave the table** for one second. Lift early to cancel.
+For Help, turn the back of your left wrist toward your eyes and bring it within 60 cm. Tap the dial once with your right index finger, then lift straight off it. Wait for Help to unfold. Keep your finger clear while moving over the label you want, then touch **Set my seat again** or **Leave the table** for one uninterrupted second. Lift early to cancel. Crossing the dial again can close Help.
 
 To shop with controllers, use the trigger (pinch) or grip (fist) to hold the house card in either hand. Keep your other hand open. Tap a category, an item tile and then **Buy** with your index finger. Lift your finger clear between taps.
 
@@ -224,6 +246,16 @@ For headset tests, `?xr=emulator` loads the emulator in the default standalone b
 
 ## What is MEASURED and what is UNKNOWN
 
+### X on the shared desktop page
+
+MEASURED Dec 20, 2026, Mountain Time. The [X build receipt](https://github.com/BrandonChurch93/VR-Poker/blob/a74f3fa52aadb027288d309bc27257f4f9c88c2d/deliver/looks/B15323/README.md) identifies source [39a6153eb82cbdbd89e0dfbcfd0e8b23f7c702eb](https://github.com/BrandonChurch93/VR-Poker/commit/39a6153eb82cbdbd89e0dfbcfd0e8b23f7c702eb), built with `npm run build:play`. TypeScript and all 14 strict local hosting checks passed. The clean player contained 127 files, 143,851,401 bytes, both audio formats and the live graphics tier. Its [site hash](https://github.com/BrandonChurch93/VR-Poker/blob/a74f3fa52aadb027288d309bc27257f4f9c88c2d/deliver/looks/B15323/siteHash.json) was `ad153a10ff267a26ba8763d9c042d303bc8160cabff484cb71ab7f5fcf96a266`.
+
+The [in-place update and browser receipt](https://github.com/BrandonChurch93/VR-Poker/blob/a74f3fa52aadb027288d309bc27257f4f9c88c2d/deliver/looks/B15323/release.md) records 127 files uploaded to the existing app by 8:26 PM. The explicitly signed-out browser stayed on the verification screen and received no player files. A second desktop browser opened **How to play**, closed it and reached [the table](https://github.com/BrandonChurch93/VR-Poker/blob/a74f3fa52aadb027288d309bc27257f4f9c88c2d/deliver/looks/B15323/live.jpg) without a sign-in prompt. Its prior sign-in state is UNKNOWN. All 102 game resource entries returned HTTP 200, including two re-reads: the SHA-256 digests of `assets/index-DOhp9tGU.js` and `packs/manifest.json` matched the local package.
+
+That visit did not verify all 127 hosted files, a complete hand or a headset session. The [local mouse visit](https://github.com/BrandonChurch93/VR-Poker/blob/a74f3fa52aadb027288d309bc27257f4f9c88c2d/deliver/looks/B15323/guest.md) moved a stack into the pot during the opening dialogue. A stack in the pot alone does not prove that the game accepted an ante.
+
+### Earlier builds, not the current release
+
 MEASURED Dec 20, 2026: the [F upload receipt](https://github.com/BrandonChurch93/VR-Poker/blob/3ba0083e432fbe2545d37aa8c94b37d8df8d1207/deliver/looks/B15112/receipt.md) records an `uploaded` response at 6:35:58 PM MT for the existing desktop address. One signed-out visit stopped at a verification page. Another reached the seated greeting. The full hand in that report was played locally. Whether every hosted file matched the local package is UNKNOWN.
 
 MEASURED Dec 16 on the gameplay branch. Build L (`f610d3857`) passed 14 hosting checks on its own page: 127 files, 146.37 MB total, 6.98 MB to the first view. At `77c7e3e69` the seated browser checks and both room shader checks passed; 23 of 1,838 registered parts remained stand-ins, all sound. They are the cassette loading sound and 22 wordless reactions, not missing poker commands. The physical headset experience is UNKNOWN.
@@ -298,13 +330,15 @@ MEASURED on an older joined top, and not run again on 68f01c26:
 - `node tools/unitstills.mjs`: on the joined top cb27236b the room and the table are MADE (`--unit room,table`: exit 0; the room's still 386 s and the table's 239 s at the film tier, 2720x1530, each beside a copy of its approved picture: `tools/lib/gate-runs/cb27236b/unitstills/`); `sal`, `hands`, `vince`, `donnie` and `shop` are NOT MADE: the page has no view named `sal.seat`, `hands.seat`, `vince.seat`, `donnie.seat` or `shop.things`. Nothing is kept under `export.files.unitStill` yet: the top is not frozen, and the number of each is the critics'.
 - `npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989 --timed silent`, on the joined top 4095b489: the old night, where every line has its silent length (another night, with other ticks), has the same fault on the second night for 357 ticks. One frame of the fault: `tools/lib/gate-runs/4095b489/captions/`.
 
-UNKNOWN on a real headset, all of it. Nobody in the build has a headset, and an emulator is not a headset:
+### What remains UNKNOWN on a real headset
+
+The desktop and emulator runs do not establish:
 
 - whether the game starts, and at what frame rate, in a headset's browser;
-- whether a headset at the live address can enter at all: the frame there grants no headset permission (read Dec 16), and no headset has opened it;
+- whether the shared address can start an immersive session on hardware;
 - comfort, the scale of the room and the height of the seat;
 - how tracked hands grab, hold and let go, and whether a pinch is read as the player means it;
 - how the picture and its colour look through the lenses;
-- how the sound is heard, in a headset or out of one: nobody in the build can hear, and Brandon has not heard it.
+- how the audio sounds in a headset. Checking the files and decoder probes does not measure listening quality.
 
-Also UNKNOWN: the frame rate on a desktop machine with a graphics card (open the page with `?stats=1` to read it).
+The X desktop receipt does not measure sustained frame rate. Use `?stats=1` on a standalone build to check the machine you are playing on.
