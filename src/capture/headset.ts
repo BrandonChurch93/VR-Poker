@@ -15,6 +15,12 @@ import { headFromXR } from "../hands/sources/tracked";
 import { isClosed } from "../hands/system";
 import { HAND_SIDES, type HandSide, type Inputs, type InputSource, type Pose, type StereoSample, type StereoView, type World } from "../core/world";
 
+/** Only after session.frame accepted this draw in the current seat space. No previous pose or eye pair needed. */
+export function xrListenerHead(frame: HeadsetFrame | null, state: { seated: boolean; stepped: boolean; playingTake: boolean }): Readonly<Pose> | undefined {
+  if (!state.seated || state.stepped || state.playingTake || frame?.viewerUnavailable) return undefined;
+  return frame?.head ?? undefined;
+}
+
 // Browser identities belong to this frame only, never to recorded inputs.
 const frameSources = new WeakMap<HeadsetFrame, SourceSelection>();
 // Shared by the session's callbacks, not by different sessions. A visibility

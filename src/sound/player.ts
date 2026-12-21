@@ -3,7 +3,7 @@
 // depends on it. The audio clock is used only to say when a file starts on the sound card.
 //
 //   every sound from its source's place, heard from the player's head (a panner each; the listener
-//     follows world.hands.head); bed.room_tone has no place and is everywhere
+//     follows the live XR viewer or world.hands.head); bed.room_tone has no place and is everywhere
 //   one short room for every dry sound (mix.roomReverbSeconds): voices, table sounds and the radio
 //     are sent to one convolver
 //   levels by `mix`, from the one rule of src/sound/levels.ts (`gainDbOf`, the manager's call M31):
@@ -21,7 +21,7 @@
 // In capture this file is never made: nothing plays, and `npm run mix` reads the same log.
 import type { ShowcaseConfig } from "../core/config";
 import type { ClockNumbers } from "../core/tick";
-import type { SoundEvent, Vec3, World } from "../core/world";
+import type { Pose, SoundEvent, Vec3, World } from "../core/world";
 import type { AnalyserLike, AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
 import { BED_IDS } from "./book";
 import { brushPlace } from "./brush";
@@ -1329,8 +1329,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     v.moves = movingSource(v.row.source);
   };
 
-  const hear = (world: Readonly<World>) => {
-    const { p, q } = world.hands.head;
+  const hear = ({ p, q }: Readonly<Pose>) => {
     const turn = (v: Vec3): Vec3 => {
       const [x, y, z, w] = q;
       const [vx, vy, vz] = v;
@@ -1513,7 +1512,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
      * Once for each drawn frame of a live night: plays the rows the log has gained, moves the
      * listener with the player's head and the sources that are carried, and lets go of what has ended.
      */
-    sync(world: Readonly<World>, gestures?: LiveGestures) {
+    sync(world: Readonly<World>, gestures?: LiveGestures, xrListenerHead?: Readonly<Pose>) {
       const gesture = gestures?.read(world, running && clockOpened && audio.state === "running" && canResumeBed?.() === true);
       // Leave new rows unread until first start or recovery of our own pause.
       // A refused wake can leave game ticks advancing on a frozen audio clock.
@@ -1539,7 +1538,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         events = world.sound.events;
         cursor = 0;
       }
-      hear(world);
+      hear(xrListenerHead ?? world.hands.head);
       for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world, continued);
       const under = reach.ready(world);
       if (under) play(under, world);
