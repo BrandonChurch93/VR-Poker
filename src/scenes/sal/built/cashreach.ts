@@ -104,6 +104,21 @@ export const makeCashReach = (root: THREE.Object3D, k: number) => {
     goal.lerp(from.fromArray(at), share);
     goal.y += (lift ?? 0) * 4 * share * (1 - share);
 
+    // The answer holds the arm still on keys 23–28, then takes the
+    // empty index 69 mm sideways and 76 mm forward on key 29. Lead
+    // that stroke over the four preceding keys, before the same arm
+    // solve and guards. Key 29 itself already contains the whole move.
+    // Only the matching stack in flight: never anticipate a release
+    // while it waits at the palm, or reach for an older catch.
+    if (step >= 25 && step < 29 && share < 1 && world.things?.list.some(t =>
+      t?.kind === "stack" && t.where === "air" && t.owner === "Sal" && t.data?.keptBy === "Sal" &&
+      t.data.path === true && t.data.pathT0 === t.data.keptLeaves && typeof t.data.keptLeaves === "number" &&
+      tick > t.data.keptLeaves + 1 && typeof t.data.keptTick === "number" && Math.floor((tick - t.data.keptTick) / k) === pose.step
+    )) {
+      const lead = ease((step - 24) / 5) * .76;
+      goal.addScaledVector(local.set(-.069, .008, .076).applyQuaternion(root.getWorldQuaternion(turn)), lead);
+    }
+
     // The forearm and hand together are the second link. Locate the
     // elbow on the circle shared by the two links, easing out to the
     // side instead of flipping across the chest as the flinch reverses.
