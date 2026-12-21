@@ -3,7 +3,11 @@ import type { AudioLike } from "./audio-types";
 // One live page, one audio clock. A denied Sit needs the player (including its master);
 // a return from our own pause only needs the audio clock.
 // Tab visibility is desktop-only. WebGL loss holds both desktop and immersive seats.
-export const soundVisibility = (active: () => AudioLike | null, onHide?: () => void) => {
+export const soundVisibility = (
+  active: () => AudioLike | null,
+  onHide?: () => void,
+  { xrPlayerSitRetry = false }: { xrPlayerSitRetry?: boolean } = {},
+) => {
   const done = Promise.resolve(true);
   let hidden = false;
   let ours = false;
@@ -12,7 +16,7 @@ export const soundVisibility = (active: () => AudioLike | null, onHide?: () => v
   let starting: Promise<boolean> | null = null;
   let canNudge = false;
   let moving: Promise<boolean> | null = null;
-  let denied: (() => Promise<void>) | null = null;
+  let denied: { audio: AudioLike | null; retry: () => Promise<void> } | null = null;
 
   // Native calls cannot be cancelled. Never let an old visit clear a newer
   // promise. Reconcile only a change we made on this very same live clock.
@@ -86,7 +90,7 @@ export const soundVisibility = (active: () => AudioLike | null, onHide?: () => v
       starting = null;
       canNudge = false;
       if (!ok) {
-        denied = retry;
+        denied = retry ? { audio, retry } : null;
         return false;
       }
       return sync();
@@ -117,7 +121,7 @@ export const soundVisibility = (active: () => AudioLike | null, onHide?: () => v
   // refusal reaching the current watcher. Never claim an outside suspension.
   const needsGesture = () => !hidden && active()?.state === "suspended"
     && (starting ? canNudge : ours && (!moving || canNudge));
-  // Only the seat's trusted press handler calls this, still inside the gesture.
+  // Only the desktop seat's trusted press handler calls this, still inside the gesture.
   const retryStart = () => {
     const audio = active();
     if (!audio || hidden) return done;
@@ -139,12 +143,23 @@ export const soundVisibility = (active: () => AudioLike | null, onHide?: () => v
       }
       return mine;
     }
-    return denied ? begin(denied(), denied) : sync();
+    if (!denied) return sync();
+    const { retry } = denied;
+    return begin(retry(), retry);
   };
   const wakeRefused = () => ours && !hidden && !moving && !starting && refusedWake !== null && refusedWake === active();
   const retryRefusedWake = () => {
-    // Unlike a desktop retry, never nudge a pending call or retry the initial Sit.
-    if (denied || !wakeRefused() || refusedWake?.state !== "suspended") return;
+    // Trusted visible headset action only. Never nudge a pending call. A denied
+    // Sit requires the same player's master, not a bare AudioContext.resume().
+    if (denied) {
+      const { audio, retry } = denied;
+      if (!xrPlayerSitRetry || hidden || moving || starting || ours ||
+          !audio || audio !== active() || audio.state !== "suspended") return;
+      denied = null;
+      void begin(retry(), retry);
+      return;
+    }
+    if (!wakeRefused() || refusedWake?.state !== "suspended") return;
     refusedWake = null; // Consume before the native call. Only another refusal rearms it.
     void sync();
   };
