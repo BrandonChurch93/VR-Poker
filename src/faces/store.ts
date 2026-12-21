@@ -36,6 +36,13 @@ export interface LoadPerformanceOptions {
 const join = (url: string, file: string) => `${url.replace(/\/$/, "")}/${file}`;
 const pulseId = /^(F1\.\d{2})\.([0-9a-f]{64})$/;
 
+// B16940: the alias identifies the raw cut. This one bake read its -0.4 dB
+// copy instead. The offline verifier reproduces that WAV and checks both
+// digests; this binding is NOT an approval or a source of playable aliases.
+const impactCut = "F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095";
+const impactPcm = "8711da5f7c31ee4166d3c6ac8cd50ed6da4bc3000777023b8c1f8118ec77050a";
+const impactTiming = "865cd9fab306c74a";
+
 const baseOf = (facesUrl: string): string => {
   const base = facesUrl.replace(/\/?faces\/?$/, "");
   if (base) return `${base.replace(/\/$/, "")}/`;
@@ -313,10 +320,14 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
     const pulse = pulseId.exec(id);
     if (pulse) {
       const [, stem, cut] = pulse;
-      const row = raw as { made?: { sound?: string }; timing?: { file?: string }; silent?: boolean };
+      const row = raw as { made?: { sound?: string; pcmSha256?: string }; timing?: { file?: string; sha?: string }; silent?: boolean };
+      if (id === impactCut) {
+        if (row.made?.pcmSha256 !== impactPcm || row.timing?.sha !== impactTiming) return null;
+      } else if (row.made?.pcmSha256 !== undefined || cut === impactPcm) return null;
       if (row.silent !== false || perf.kind !== "sound" || !gestureOwners.has(stem) ||
           gestureOwners.get(stem) !== perf.man || perf.words.length || perf.timing.from !== "pulses" ||
-          row.made?.sound !== cut.slice(0, 16) || row.timing?.file !== "public/audio/opus/voice/" + id + ".json" ||
+          row.made?.sound !== (id === impactCut ? impactPcm : cut).slice(0, 16) ||
+          row.timing?.file !== "public/audio/opus/voice/" + id + ".json" ||
           !Number.isFinite(perf.seconds) || !(perf.seconds > 0) || !Number.isFinite(perf.hz) ||
           perf.frames !== Math.round(perf.seconds * perf.hz) + 1) return null;
       // B16823's offline checker supplies both explicitly to inspect the
