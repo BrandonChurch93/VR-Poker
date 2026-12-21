@@ -591,6 +591,13 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
   // A return to the same frozen night rereads its log inside the late-start
   // grace. Distinct taps can share both an id and a tick.
   const startedLoose = new WeakSet<SoundEvent>();
+  const looseShot = (row: SoundEvent) => row.kind === "sound" && row.key === null && !row.loop;
+  // A source scheduled on an externally frozen clock may start and even
+  // finish between draws. Record it before losing the voice, including
+  // when the clock is suspended again. Equality alone proves no progress.
+  const rememberLoose = (v: Voice, now: number) => {
+    if (looseShot(v.row) && now > v.startedAt) startedLoose.add(v.row);
+  };
   const keyed = new Map<string, Voice>();
   const loose = new Set<Voice>();
   /** Loops, music, lines, and on-demand clips whose file had not arrived when their row came: started as soon as it has. */
@@ -775,6 +782,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     loose.add(v);
   };
   const drop = (v: Voice) => {
+    rememberLoose(v, audio.currentTime);
     loose.delete(v);
     if (v.row.key !== null && keyed.get(v.row.key) === v) keyed.delete(v.row.key);
     for (const n of [v.source, ...v.nodes]) n.disconnect();
@@ -952,7 +960,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     const fade = row.loop ? Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds) : row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
     ramp(gain.gain, row.gain * level, fade, radioAt > now ? radioAt : undefined);
     source.start(startAt, offset);
-    if (row.kind === "sound" && row.key === null && !row.loop && audio.state === "running" && startAt <= now)
+    if (looseShot(row) && audio.state === "running" && startAt <= now)
       startedLoose.add(row);
     if (row.kind === "line" && !row.loop && row.key !== null) spoken.set(row, null);
     const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: movingSource(row.source), behindTicks: bookmark == null && fromFirstSample && !row.loop ? lateTicks + (putOff ? Math.ceil((startAt - now) * clock.tickHz - 1e-6) : 0) : 0, startedAt: startAt, into: offset, under, furtherDb, tapeGain };
@@ -1324,14 +1332,19 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
   /** Ends everything that sounds, `after` seconds from now. */
   const silence = (after = 0) => {
     for (const v of [...keyed.values(), ...loose]) {
+      const now = audio.currentTime;
+      rememberLoose(v, now);
+      // A still-frozen shot remains eligible on return. Don't leave an
+      // old copy connected for the first 50 ms of the returning clock.
+      const unbegun = looseShot(v.row) && !startedLoose.has(v.row);
       try {
         // A voice whose start is still to come is stopped before it: it never sounds, under any master.
-        v.source.stop(v.startedAt > audio.currentTime + 1e-9 ? audio.currentTime : audio.currentTime + after);
+        v.source.stop(unbegun || v.startedAt > now + 1e-9 ? now : now + after);
       } catch {
         // It had ended already.
       }
       // Cut at once, a voice is taken out of the graph; faded, it is left to run out under the closed master.
-      if (after <= 0) for (const n of [v.source, ...v.nodes]) n.disconnect();
+      if (unbegun || after <= 0) for (const n of [v.source, ...v.nodes]) n.disconnect();
     }
     keyed.clear();
     loose.clear();
