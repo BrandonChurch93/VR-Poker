@@ -1,0 +1,39 @@
+B16685 #2 estimate 90/180 s +1 GiB reserve 5 GiB
+2026-12-21T09:01:03,906406487-07:00
+934ffe509d4680314849c5bba888b46cefa212f5
+## agent/guide-B16685
+b32e6458ca02d42bb6d84db68afe37b314a0a73dd5cdc3ab8f0f08cb75311b49  tests/B16685/floor.test.ts
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15471931392 10655870976  60% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16685/floor.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/joined85
+
+stdout | tests/B16685/floor.test.ts > traces the fixed floor throw through a turn, one stale pair and the first valid hidden return
+{"firstFloor":38,"rest":58,"floor":[1.696545876641293,0.0005,1.8783050096451783],"tick":3600,"arrived":-1,"margins":[{"man":"Sal","metres":1.6127035029463368},{"man":"Vince","metres":1.257851381920994},{"man":"Donnie","metres":0.23367649736976476}],"reachable":false,"radius":0.11371675338313174,"target":[0.005,0.7404999999999999,0.286],"slot":19,"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0,0,1]},"position":[1.696545876641293,0.0005,1.8783050096451783],"where":"floor"}
+{"log":[{"tick":3600,"pitch":0,"now":false,"prior":false,"stamp":3600},{"tick":3619,"pitch":0.38,"now":true,"prior":false,"stamp":3619},{"tick":3620,"pitch":0.4,"now":true,"prior":true,"stamp":3619},{"tick":3621,"pitch":0.4,"now":true,"prior":true,"stamp":3621}],"firstHidden":3619,"stale":3620,"eligible":3621,"arrived":3621,"last":3661,"at":[0.005,0.7404999999999999,0.286]}
+
+ ✓  unit  tests/B16685/floor.test.ts (1 test) 799ms
+   ✓ traces the fixed floor throw through a turn, one stale pair and the first valid hidden return  798ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:01:06
+   Duration  3.53s (transform 2.02s, setup 0ms, import 2.56s, tests 799ms, environment 0ms)
+
+vitest=0
+2026-12-21T09:01:10,019869374-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15471927296 10655875072  60% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/B16685/floor.test.ts(96,11): error TS7022: 'now' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer.
+tests/B16685/floor.test.ts(97,11): error TS7022: 'prior' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer.
+tsc=1
+2026-12-21T09:01:19,845673983-07:00
+exit=1

@@ -93,8 +93,8 @@ it("traces the fixed floor throw through a turn, one stale pair and the first va
   for (let i = 0; i <= 60; i++) {
     const pitch = i * .02;
     const current = eyes(centre, pitch);
-    const now = clear(current, floor) && clear(current, target);
-    const prior = clear(previous, floor) && clear(previous, target);
+    const now: boolean = clear(current, floor) && clear(current, target);
+    const prior: boolean = clear(previous, floor) && clear(previous, target);
     if (now && firstHidden < 0) firstHidden = tick;
     const invalid = now && prior && stale < 0;
     if (invalid) stale = tick;

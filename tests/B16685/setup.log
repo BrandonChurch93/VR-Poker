@@ -1,0 +1,37 @@
+B16685 setup #1 estimate 120/240s +2GiB reserve 5GiB
+2026-12-21T09:00:27,087537691-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14791946240 11335856128  57% /
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+35373ecbd0f383934abd489c02d2d11fc5f13d86
+265ebf3c054b1c852d4e9bff0d84c0fa9b9b5a02
+Preparing worktree (new branch 'agent/guide-B16685')
+## agent/guide-B16685
+100644 blob 311fe9aedbe1735f976057892739a223459a5644	package-lock.json
+100644 blob 219aa2210e7ac2fef756704578bffd0528948e61	src/scenes/table/guide-lift.ts
+100644 blob b0644d2b11d0343651b3d03a0b77c63486803840	src/scenes/table/hidden-cash.ts
+100644 blob c5b2e973b8b367ba2ec8e78a5e2a2d92ed9bbcc4	src/scenes/table/queries.ts
+100644 blob f516cb1bda89948440be248baec7bbdd617c004a	src/scenes/table/things.ts
+100644 blob eac5b7d47c98d9daa351dce5a5ba67781b4f28d4	tests/table.hand-arrives.test.ts
+v20.20.2
+10.8.2
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15105474560 11022327808  58% /
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15471824896 10655977472  60% /
+2026-12-21T09:00:32,318903285-07:00
+exit=0
