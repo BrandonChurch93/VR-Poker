@@ -1,0 +1,1363 @@
+{
+  "base": "4a10bf02ab98a2ebabcd87501f71d7cbc8ed8487",
+  "head": "a34a6113cf14dcdad7aa33d5dd6898e514d09ea8",
+  "tree": "221406454f9aff4cbe227d092ac34d2c52019446",
+  "node": "v20.20.2",
+  "free": 18120142848,
+  "paths": {
+    "src/sound/player.ts": "c6b883a7575f9b88514fd012f47c74a488e72dea",
+    "src/sound/index.ts": "e70dd456bd615436c548106ab0d0a57d985b8910",
+    "src/sound/visibility.ts": "df0bd81b2500ba89efcd1a93c5bd927e31a33983",
+    "src/sound/tuning.ts": "474ca7afc479be289762d6e9d3e23d79a828e270",
+    "src/ui/page/seat-visibility.ts": "7948df0433a4f8758ebedc1f4874cfb48c254d4f",
+    "src/scenes/room/street.ts": "83d4ccf577384fd30f5a2df720325c4c80b7aa99",
+    "src/scenes/room/room.ts": "8f909f42cac742894b496b66e6bab86f0ef9e0c6",
+    "src/sound/loader.ts": "0f4cc25875202844bb3fe4e8b4c945853cdfa996",
+    "config/showcase.json": "b2077195d72d81baffd66a6463069b2027861456",
+    "sound/sounds.json": "ab73fe24356eb888a3436214ee20874e24f9e650",
+    "tests/B15792/run.mjs": "05109cb3979913727ca11e312aab4dcf842e1185",
+    "tests/B15792/pass.ts": "99b1730abe0440cbff5c646e613144b6b378d39a"
+  },
+  "assets": {
+    "audio/manifest.json": "60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a",
+    "audio/opus/decode-test.ogg": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "audio/opus/sfx/street.siren_pass.ogg": "edf3dea7e207ed470ddbe8181a159a25d987330621e7fd6b91b582186c76c3e1",
+    "audio/opus/sfx/street.car_pass.1.ogg": "e570f16504929a0c9b0aa3dfa533ce88f28a31a42c245069e17470bf621f9922",
+    "audio/opus/sfx/street.car_pass.2.ogg": "e24dfd0a4a3123eb475657bbf96439c2a7376a327515ab979a93b64d698fbaee",
+    "audio/opus/sfx/watch.button.1.ogg": "64ff938ebe254a314cb67916006e7dba7e2c4de210f56b8b5abd8e591ea1bbab",
+    "audio/opus/sfx/watch.button.2.ogg": "ad23a9068d91f902ca1a0de2d345ff1163c9aeb2464d83f488f395afaa2ca17b",
+    "audio/opus/sfx/watch.button.3.ogg": "dfaba94a9fdf52cdcd1dc271e82131d652d67fb1f3397b0f53274be3e4bc3168",
+    "audio/opus/sfx/bed.room_tone.ogg": "c47a6c606a6b3698599795c2c3638d64b1a7a3b14b9fe5e499b82926ff46cf07",
+    "audio/mp3/decode-test.mp3": "283895f86c2c5a0ab746582d74be9f046af24797977eb89823403611e0df550f",
+    "audio/mp3/sfx/street.siren_pass.mp3": "a50dc81e017a0c1437794c2f189714de846b5135f5043edd79c7355319e91a3d",
+    "audio/mp3/sfx/street.car_pass.1.mp3": "ad713cd0fbcb0001c77cb08aaa462be5a685a6276f0d2d12a34b51dd8c9d2799",
+    "audio/mp3/sfx/street.car_pass.2.mp3": "baeca2694b74ad6c01ee8a01761d0f0843472cd1adf3346243a3e8fa449d7fae",
+    "audio/mp3/sfx/watch.button.1.mp3": "414e9c91eab84c6183cc16822932398cbeea3fde66fee94701f404b6fc6410a7",
+    "audio/mp3/sfx/watch.button.2.mp3": "d5bd4aef09e1a17ac4c8dd83360c7bea843e12b06b4724f8ab57a051df86f2f7",
+    "audio/mp3/sfx/watch.button.3.mp3": "f8fa72c9188744d98bc7ef02f060693a6bd25caa922e92f6b79be704aded76d1",
+    "audio/mp3/sfx/bed.room_tone.mp3": "6abc11ea8725843b4dc46695df3ad5582dbb8f754f516896fb5ea60af9ed4b93"
+  },
+  "cases": [
+    {
+      "codec": "opus",
+      "id": "street.siren_pass",
+      "age": 0,
+      "capacity": 18120101888,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "first",
+        "reason": "the first set is loaded (ogg)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/bed.room_tone.ogg",
+        "audio/opus/sfx/watch.button.1.ogg",
+        "audio/opus/sfx/watch.button.2.ogg",
+        "audio/opus/sfx/watch.button.3.ogg",
+        "audio/opus/sfx/street.siren_pass.ogg",
+        "audio/opus/sfx/street.car_pass.1.ogg",
+        "audio/opus/sfx/street.car_pass.2.ogg"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 1,
+      "offset": 0,
+      "level": 0.03935500754557775,
+      "at": [
+        -7.3,
+        1,
+        5
+      ],
+      "expectedPan": [
+        -7.3,
+        1,
+        5
+      ],
+      "next": [
+        -7.168333333333333,
+        1,
+        5
+      ],
+      "expectedNext": [
+        -7.168333333333333,
+        1,
+        5
+      ],
+      "sets": 1,
+      "starts": 1,
+      "lateRows": [],
+      "faults": []
+    },
+    {
+      "codec": "opus",
+      "id": "street.siren_pass",
+      "age": 15,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "first",
+        "reason": "the first set is loaded (ogg)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/bed.room_tone.ogg",
+        "audio/opus/sfx/watch.button.1.ogg",
+        "audio/opus/sfx/watch.button.2.ogg",
+        "audio/opus/sfx/watch.button.3.ogg",
+        "audio/opus/sfx/street.siren_pass.ogg",
+        "audio/opus/sfx/street.car_pass.1.ogg",
+        "audio/opus/sfx/street.car_pass.2.ogg"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": 0,
+      "level": 0.03935500754557775,
+      "at": [
+        -7.036666666666666,
+        1,
+        5
+      ],
+      "expectedPan": [
+        -7.036666666666666,
+        1,
+        5
+      ],
+      "next": [
+        -6.904999999999999,
+        1,
+        5
+      ],
+      "expectedNext": [
+        -6.904999999999999,
+        1,
+        5
+      ],
+      "sets": 3,
+      "starts": 1,
+      "lateRows": [],
+      "faults": []
+    },
+    {
+      "codec": "opus",
+      "id": "street.siren_pass",
+      "age": 16,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "first",
+        "reason": "the first set is loaded (ogg)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/bed.room_tone.ogg",
+        "audio/opus/sfx/watch.button.1.ogg",
+        "audio/opus/sfx/watch.button.2.ogg",
+        "audio/opus/sfx/watch.button.3.ogg",
+        "audio/opus/sfx/street.siren_pass.ogg",
+        "audio/opus/sfx/street.car_pass.1.ogg",
+        "audio/opus/sfx/street.car_pass.2.ogg"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        -7.036666666666666,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        -6.904999999999999,
+        1,
+        5
+      ],
+      "sets": 3,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.siren_pass",
+          "key": "street.siren_pass",
+          "tick": 1000,
+          "why": "came too late",
+          "intoSeconds": 0.26666666666666666,
+          "fileSeconds": null
+        }
+      ],
+      "faults": [
+        "start count"
+      ]
+    },
+    {
+      "codec": "opus",
+      "id": "street.siren_pass",
+      "age": 60,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "first",
+        "reason": "the first set is loaded (ogg)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/bed.room_tone.ogg",
+        "audio/opus/sfx/watch.button.1.ogg",
+        "audio/opus/sfx/watch.button.2.ogg",
+        "audio/opus/sfx/watch.button.3.ogg",
+        "audio/opus/sfx/street.siren_pass.ogg",
+        "audio/opus/sfx/street.car_pass.1.ogg",
+        "audio/opus/sfx/street.car_pass.2.ogg"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        -5.983333333333333,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        -5.851666666666667,
+        1,
+        5
+      ],
+      "sets": 11,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.siren_pass",
+          "key": "street.siren_pass",
+          "tick": 1000,
+          "why": "came too late",
+          "intoSeconds": 1,
+          "fileSeconds": null
+        }
+      ],
+      "faults": [
+        "start count"
+      ]
+    },
+    {
+      "codec": "opus",
+      "id": "street.siren_pass",
+      "age": 719,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "first",
+        "reason": "the first set is loaded (ogg)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/bed.room_tone.ogg",
+        "audio/opus/sfx/watch.button.1.ogg",
+        "audio/opus/sfx/watch.button.2.ogg",
+        "audio/opus/sfx/watch.button.3.ogg",
+        "audio/opus/sfx/street.siren_pass.ogg",
+        "audio/opus/sfx/street.car_pass.1.ogg",
+        "audio/opus/sfx/street.car_pass.2.ogg"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "sets": 119,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.siren_pass",
+          "key": "street.siren_pass",
+          "tick": 1000,
+          "why": "came too late",
+          "intoSeconds": 11.983333333333333,
+          "fileSeconds": null
+        }
+      ],
+      "faults": [
+        "start count"
+      ]
+    },
+    {
+      "codec": "opus",
+      "id": "street.siren_pass",
+      "age": 720,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "first",
+        "reason": "the first set is loaded (ogg)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/bed.room_tone.ogg",
+        "audio/opus/sfx/watch.button.1.ogg",
+        "audio/opus/sfx/watch.button.2.ogg",
+        "audio/opus/sfx/watch.button.3.ogg",
+        "audio/opus/sfx/street.siren_pass.ogg",
+        "audio/opus/sfx/street.car_pass.1.ogg",
+        "audio/opus/sfx/street.car_pass.2.ogg"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "sets": 119,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.siren_pass",
+          "key": "street.siren_pass",
+          "tick": 1000,
+          "why": "came too late",
+          "intoSeconds": 12,
+          "fileSeconds": null
+        }
+      ],
+      "faults": []
+    },
+    {
+      "codec": "opus",
+      "id": "street.siren_pass",
+      "age": 721,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "first",
+        "reason": "the first set is loaded (ogg)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/bed.room_tone.ogg",
+        "audio/opus/sfx/watch.button.1.ogg",
+        "audio/opus/sfx/watch.button.2.ogg",
+        "audio/opus/sfx/watch.button.3.ogg",
+        "audio/opus/sfx/street.siren_pass.ogg",
+        "audio/opus/sfx/street.car_pass.1.ogg",
+        "audio/opus/sfx/street.car_pass.2.ogg"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "sets": 119,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.siren_pass",
+          "key": "street.siren_pass",
+          "tick": 1000,
+          "why": "came too late",
+          "intoSeconds": 12.016666666666667,
+          "fileSeconds": null
+        }
+      ],
+      "faults": []
+    },
+    {
+      "codec": "opus",
+      "id": "street.car_pass",
+      "age": 60,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 11520,
+      "route": {
+        "state": "ready",
+        "set": "first",
+        "reason": "the first set is loaded (ogg)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/bed.room_tone.ogg",
+        "audio/opus/sfx/watch.button.1.ogg",
+        "audio/opus/sfx/watch.button.2.ogg",
+        "audio/opus/sfx/watch.button.3.ogg",
+        "audio/opus/sfx/street.siren_pass.ogg",
+        "audio/opus/sfx/street.car_pass.1.ogg",
+        "audio/opus/sfx/street.car_pass.2.ogg"
+      ],
+      "play": {
+        "tick": 11520,
+        "action": "play",
+        "id": "street.car_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.car_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        -5.324999999999999,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        -5.1274999999999995,
+        1,
+        5
+      ],
+      "sets": 11,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.car_pass",
+          "key": "street.car_pass",
+          "tick": 11520,
+          "why": "came too late",
+          "intoSeconds": 1,
+          "fileSeconds": null
+        },
+        {
+          "id": "watch.button",
+          "key": null,
+          "tick": 11520,
+          "why": "came too late",
+          "intoSeconds": 1,
+          "fileSeconds": null
+        }
+      ],
+      "faults": []
+    },
+    {
+      "codec": "mp3",
+      "id": "street.siren_pass",
+      "age": 0,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "second",
+        "reason": "the second set is loaded (mp3; the first set's probe audio/opus/decode-test.ogg not decoded; the second set's probe audio/mp3/decode-test.mp3 decoded)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "not decoded"
+          },
+          {
+            "set": "second",
+            "url": "audio/mp3/decode-test.mp3",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/bed.room_tone.mp3",
+        "audio/mp3/sfx/watch.button.1.mp3",
+        "audio/mp3/sfx/watch.button.2.mp3",
+        "audio/mp3/sfx/watch.button.3.mp3",
+        "audio/mp3/sfx/street.siren_pass.mp3",
+        "audio/mp3/sfx/street.car_pass.1.mp3",
+        "audio/mp3/sfx/street.car_pass.2.mp3"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 1,
+      "offset": 0,
+      "level": 0.03935500754557775,
+      "at": [
+        -7.3,
+        1,
+        5
+      ],
+      "expectedPan": [
+        -7.3,
+        1,
+        5
+      ],
+      "next": [
+        -7.168333333333333,
+        1,
+        5
+      ],
+      "expectedNext": [
+        -7.168333333333333,
+        1,
+        5
+      ],
+      "sets": 1,
+      "starts": 1,
+      "lateRows": [],
+      "faults": []
+    },
+    {
+      "codec": "mp3",
+      "id": "street.siren_pass",
+      "age": 15,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "second",
+        "reason": "the second set is loaded (mp3; the first set's probe audio/opus/decode-test.ogg not decoded; the second set's probe audio/mp3/decode-test.mp3 decoded)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "not decoded"
+          },
+          {
+            "set": "second",
+            "url": "audio/mp3/decode-test.mp3",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/bed.room_tone.mp3",
+        "audio/mp3/sfx/watch.button.1.mp3",
+        "audio/mp3/sfx/watch.button.2.mp3",
+        "audio/mp3/sfx/watch.button.3.mp3",
+        "audio/mp3/sfx/street.siren_pass.mp3",
+        "audio/mp3/sfx/street.car_pass.1.mp3",
+        "audio/mp3/sfx/street.car_pass.2.mp3"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": 0,
+      "level": 0.03935500754557775,
+      "at": [
+        -7.036666666666666,
+        1,
+        5
+      ],
+      "expectedPan": [
+        -7.036666666666666,
+        1,
+        5
+      ],
+      "next": [
+        -6.904999999999999,
+        1,
+        5
+      ],
+      "expectedNext": [
+        -6.904999999999999,
+        1,
+        5
+      ],
+      "sets": 3,
+      "starts": 1,
+      "lateRows": [],
+      "faults": []
+    },
+    {
+      "codec": "mp3",
+      "id": "street.siren_pass",
+      "age": 16,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "second",
+        "reason": "the second set is loaded (mp3; the first set's probe audio/opus/decode-test.ogg not decoded; the second set's probe audio/mp3/decode-test.mp3 decoded)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "not decoded"
+          },
+          {
+            "set": "second",
+            "url": "audio/mp3/decode-test.mp3",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/bed.room_tone.mp3",
+        "audio/mp3/sfx/watch.button.1.mp3",
+        "audio/mp3/sfx/watch.button.2.mp3",
+        "audio/mp3/sfx/watch.button.3.mp3",
+        "audio/mp3/sfx/street.siren_pass.mp3",
+        "audio/mp3/sfx/street.car_pass.1.mp3",
+        "audio/mp3/sfx/street.car_pass.2.mp3"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        -7.036666666666666,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        -6.904999999999999,
+        1,
+        5
+      ],
+      "sets": 3,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.siren_pass",
+          "key": "street.siren_pass",
+          "tick": 1000,
+          "why": "came too late",
+          "intoSeconds": 0.26666666666666666,
+          "fileSeconds": null
+        }
+      ],
+      "faults": [
+        "start count"
+      ]
+    },
+    {
+      "codec": "mp3",
+      "id": "street.siren_pass",
+      "age": 60,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "second",
+        "reason": "the second set is loaded (mp3; the first set's probe audio/opus/decode-test.ogg not decoded; the second set's probe audio/mp3/decode-test.mp3 decoded)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "not decoded"
+          },
+          {
+            "set": "second",
+            "url": "audio/mp3/decode-test.mp3",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/bed.room_tone.mp3",
+        "audio/mp3/sfx/watch.button.1.mp3",
+        "audio/mp3/sfx/watch.button.2.mp3",
+        "audio/mp3/sfx/watch.button.3.mp3",
+        "audio/mp3/sfx/street.siren_pass.mp3",
+        "audio/mp3/sfx/street.car_pass.1.mp3",
+        "audio/mp3/sfx/street.car_pass.2.mp3"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        -5.983333333333333,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        -5.851666666666667,
+        1,
+        5
+      ],
+      "sets": 11,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.siren_pass",
+          "key": "street.siren_pass",
+          "tick": 1000,
+          "why": "came too late",
+          "intoSeconds": 1,
+          "fileSeconds": null
+        }
+      ],
+      "faults": [
+        "start count"
+      ]
+    },
+    {
+      "codec": "mp3",
+      "id": "street.siren_pass",
+      "age": 719,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "second",
+        "reason": "the second set is loaded (mp3; the first set's probe audio/opus/decode-test.ogg not decoded; the second set's probe audio/mp3/decode-test.mp3 decoded)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "not decoded"
+          },
+          {
+            "set": "second",
+            "url": "audio/mp3/decode-test.mp3",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/bed.room_tone.mp3",
+        "audio/mp3/sfx/watch.button.1.mp3",
+        "audio/mp3/sfx/watch.button.2.mp3",
+        "audio/mp3/sfx/watch.button.3.mp3",
+        "audio/mp3/sfx/street.siren_pass.mp3",
+        "audio/mp3/sfx/street.car_pass.1.mp3",
+        "audio/mp3/sfx/street.car_pass.2.mp3"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "sets": 119,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.siren_pass",
+          "key": "street.siren_pass",
+          "tick": 1000,
+          "why": "came too late",
+          "intoSeconds": 11.983333333333333,
+          "fileSeconds": null
+        }
+      ],
+      "faults": [
+        "start count"
+      ]
+    },
+    {
+      "codec": "mp3",
+      "id": "street.siren_pass",
+      "age": 720,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "second",
+        "reason": "the second set is loaded (mp3; the first set's probe audio/opus/decode-test.ogg not decoded; the second set's probe audio/mp3/decode-test.mp3 decoded)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "not decoded"
+          },
+          {
+            "set": "second",
+            "url": "audio/mp3/decode-test.mp3",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/bed.room_tone.mp3",
+        "audio/mp3/sfx/watch.button.1.mp3",
+        "audio/mp3/sfx/watch.button.2.mp3",
+        "audio/mp3/sfx/watch.button.3.mp3",
+        "audio/mp3/sfx/street.siren_pass.mp3",
+        "audio/mp3/sfx/street.car_pass.1.mp3",
+        "audio/mp3/sfx/street.car_pass.2.mp3"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "sets": 119,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.siren_pass",
+          "key": "street.siren_pass",
+          "tick": 1000,
+          "why": "came too late",
+          "intoSeconds": 12,
+          "fileSeconds": null
+        }
+      ],
+      "faults": []
+    },
+    {
+      "codec": "mp3",
+      "id": "street.siren_pass",
+      "age": 721,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 1000,
+      "route": {
+        "state": "ready",
+        "set": "second",
+        "reason": "the second set is loaded (mp3; the first set's probe audio/opus/decode-test.ogg not decoded; the second set's probe audio/mp3/decode-test.mp3 decoded)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "not decoded"
+          },
+          {
+            "set": "second",
+            "url": "audio/mp3/decode-test.mp3",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/bed.room_tone.mp3",
+        "audio/mp3/sfx/watch.button.1.mp3",
+        "audio/mp3/sfx/watch.button.2.mp3",
+        "audio/mp3/sfx/watch.button.3.mp3",
+        "audio/mp3/sfx/street.siren_pass.mp3",
+        "audio/mp3/sfx/street.car_pass.1.mp3",
+        "audio/mp3/sfx/street.car_pass.2.mp3"
+      ],
+      "play": {
+        "tick": 1000,
+        "action": "play",
+        "id": "street.siren_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.siren_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        8.368333333333336,
+        1,
+        5
+      ],
+      "sets": 119,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.siren_pass",
+          "key": "street.siren_pass",
+          "tick": 1000,
+          "why": "came too late",
+          "intoSeconds": 12.016666666666667,
+          "fileSeconds": null
+        }
+      ],
+      "faults": []
+    },
+    {
+      "codec": "mp3",
+      "id": "street.car_pass",
+      "age": 60,
+      "capacity": 18120163328,
+      "hand": 6,
+      "t": 11520,
+      "route": {
+        "state": "ready",
+        "set": "second",
+        "reason": "the second set is loaded (mp3; the first set's probe audio/opus/decode-test.ogg not decoded; the second set's probe audio/mp3/decode-test.mp3 decoded)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "not decoded"
+          },
+          {
+            "set": "second",
+            "url": "audio/mp3/decode-test.mp3",
+            "result": "decoded"
+          }
+        ]
+      },
+      "asked": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/bed.room_tone.mp3",
+        "audio/mp3/sfx/watch.button.1.mp3",
+        "audio/mp3/sfx/watch.button.2.mp3",
+        "audio/mp3/sfx/watch.button.3.mp3",
+        "audio/mp3/sfx/street.siren_pass.mp3",
+        "audio/mp3/sfx/street.car_pass.1.mp3",
+        "audio/mp3/sfx/street.car_pass.2.mp3"
+      ],
+      "play": {
+        "tick": 11520,
+        "action": "play",
+        "id": "street.car_pass",
+        "kind": "sound",
+        "at": [
+          -7.3,
+          1,
+          5
+        ],
+        "source": null,
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "street.car_pass",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "calls": 3,
+      "offset": null,
+      "level": null,
+      "at": null,
+      "expectedPan": [
+        -5.324999999999999,
+        1,
+        5
+      ],
+      "next": null,
+      "expectedNext": [
+        -5.1274999999999995,
+        1,
+        5
+      ],
+      "sets": 11,
+      "starts": 0,
+      "lateRows": [
+        {
+          "id": "street.car_pass",
+          "key": "street.car_pass",
+          "tick": 11520,
+          "why": "came too late",
+          "intoSeconds": 1,
+          "fileSeconds": null
+        },
+        {
+          "id": "watch.button",
+          "key": null,
+          "tick": 11520,
+          "why": "came too late",
+          "intoSeconds": 1,
+          "fileSeconds": null
+        }
+      ],
+      "faults": []
+    }
+  ],
+  "passed": false
+}
