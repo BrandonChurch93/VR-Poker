@@ -1160,8 +1160,11 @@ export class ShopEngine {
    * The dart Vince caught and threw stands in the board (src/shop/stuck.ts, CATCH): "a dart sticks" is asked for
    * from the dart on this tick. No event (the bull is the player's throw only), no temper, nothing spent.
    */
-  dartLanded(id: string): void {
-    this.sounds.push({ id: "darts.board", tick: this.ensureValidTick(), source: `${THING_SOURCE}${id}` });
+  dartLanded(id: string, impact: Vec3): void {
+    const hook: ShopSoundHook = { id: "darts.board", tick: this.ensureValidTick(), source: `${THING_SOURCE}${id}` };
+    // The retired thing still sits at Vince's catch. His return lands at the stuck dart's pose.
+    if (isFiniteVec3(impact)) this.dartImpact.set(hook, [...impact]);
+    this.sounds.push(hook);
   }
 
   // A pulled single is not a bought order. Nominate only sleeping singles, then

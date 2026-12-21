@@ -1386,7 +1386,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         }
       }
       // Vince's dart stands in the bull: the board's sound from the dart, and no bull of the player's.
-      for (const row of darts.landed) engine.dartLanded(row.id);
+      for (const row of darts.landed) engine.dartLanded(row.id, row.p);
 
       // The ball a man catches and gives back (src/shop/ballback.ts): named to the table, held, then given back.
       const balls = ballStep(world, safeTick, engine.config.clock.tickHz, ballMemory, TABLE.feltY, TABLE.feltRadius, FELT_KINDS);
