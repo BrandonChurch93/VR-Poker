@@ -1,0 +1,34 @@
+      Avail
+14676865024
+
+ RUN  v4.1.12 <AA>
+
+stdout | tests/hands.fan-hold.test.ts > the card fan held up: which rows the hold takes (B1286, 6) > the cards the measures are made on are the table's own: fanCardPoseAt at a man's step is the table's fanCardPose, and at the player's step where the table has one
+[fan-hold] the table draws the player's fan at 0.33 rad from one card to the next (its own fanStepOf)
+
+stdout | tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.2 rad from one card to the next: where the hand is (B417, 2c) > held up to look, no man at the table has the faces: every card's face is turned from each man's eyes (0.1 at most, where the table calls 0.2 shown), by the hands' bench table and by the game's table
+[fan-hold] the faces toward each man's eyes, five cards, the game's table (1 is square on): left Sal -0.418; left Vince -0.247; left Donnie 0.066; right Sal -0.485; right Vince 0.066; right Donnie -0.343
+
+stdout | tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.33 rad from one card to the next: where the hand is (B417, 2c) > held up to look, no man at the table has the faces: every card's face is turned from each man's eyes (0.1 at most, where the table calls 0.2 shown), by the hands' bench table and by the game's table
+[fan-hold] the faces toward each man's eyes, five cards, the game's table (1 is square on): left Sal -0.415; left Vince -0.241; left Donnie 0.067; right Sal -0.480; right Vince 0.067; right Donnie -0.336
+
+stdout | tests/hands.fan-hold.test.ts > the left hand's rows for the player's fan: the middle finger's depth on the two tiers at the plate and beside it (B3313 (4)) > at the plate of five and at the two plates beside it named to the lead, the middle finger lies within 0.3 mm of the same depth in the backs on rough and film
+[fan-hold] the left plate of five for the player's fan, the middle finger on the two tiers. HELD: 0 mm across, 0 mm down: rough 0.30, film 0.22 mm in the backs, 0.08 mm apart (middle's curl 0.385); 1 mm across, 0 mm down: rough 0.23, film 0.26 mm in the backs, 0.04 mm apart (middle's curl 0.374); 1 mm across, 1 mm down: rough 0.22, film 0.26 mm in the backs, 0.03 mm apart (middle's curl 0.369). PRINTED, no bar: -1 mm across, 0 mm down: rough -0.03, film 0.52 mm in the backs, 0.55 mm apart (middle's curl 0.402); 0 mm across, -1 mm down: rough -0.22, film 0.71 mm in the backs, 0.93 mm apart (middle's curl 0.400); 0 mm across, 1 mm down: rough -0.10, film 0.60 mm in the backs, 0.70 mm apart (middle's curl 0.380)
+
+ ✓  unit  tests/hands.fan-hold.test.ts (17 tests) 5172ms
+     ✓ the rows are the ones reckoned for the step: a man's 0.2 and none said give the first set, the player's 0.33 the wide set, and the game's own table gets the set for the step it draws  302ms
+     ✓ the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in the backs, for one to five cards, both hands, both tiers; no finger is deeper, and no card passes through the palm or the thumb's root  474ms
+     ✓ the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in the backs, for one to five cards, both hands, both tiers; no finger is deeper, and no card passes through the palm or the thumb's root  408ms
+     ✓ at the plate of five and at the two plates beside it named to the lead, the middle finger lies within 0.3 mm of the same depth in the backs on rough and film  3189ms
+ ✓  unit  tests/hands.grips.test.ts (4 tests) 337ms
+ ✓  unit  tests/hands.wrap.test.ts (10 tests) 73ms
+
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  10:04:19
+   Duration  9.42s (transform 2.24s, setup 0ms, import 3.36s, tests 5.58s, environment 0ms)
+
+
+real	0m11.634s
+user	0m13.662s
+sys	0m1.327s
