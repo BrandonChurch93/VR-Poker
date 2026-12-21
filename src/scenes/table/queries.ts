@@ -5,6 +5,8 @@
 import type { ClockNumbers } from "../../core/tick";
 import type { HandInput, Inputs, ManState, World } from "../../core/world";
 import { sight } from "./acts";
+import { handOf } from "./cards";
+import { fanPass } from "./fan-pass";
 import { layAt, isLow } from "./things";
 import { indexClearOfWrap } from "../../hands/system";
 import { checkSide, reserveSide, sideFree, sideThrow } from "./side-reach";
@@ -966,8 +968,10 @@ const rememberToss = (things: ThingsSlice, t: Thing, held: string, v: Vec3, tick
 };
 
 /** Respond only to a real collision. A miss also returns, before the move reader can mistake it for a play. */
-export const stepCardThrows = (things: ThingsSlice, now: number, clock: ClockNumbers): void => {
+export const stepCardThrows = (things: ThingsSlice, now: number, clock: ClockNumbers, world?: World): void => {
   if (!things.cardThrows) return;
+  let launch: number | undefined;
+  const gripped = things.cardThrows.some(row => thingById(things, row.id)?.heldBy);
   const last = Math.round(config.shop.returnSeconds * clock.tickHz);
   const down = qLying(ROWS.You.yaw, false);
   things.cardThrows = things.cardThrows.filter(({ id, held, tick }) => {
@@ -979,12 +983,28 @@ export const stepCardThrows = (things: ThingsSlice, now: number, clock: ClockNum
     const home = rowPlace("You", slot);
     if (!hit && t.where === "air" && t.p[1] > TABLE.feltY + 0.02 && now - tick + homeWayTicks(things, t, home, down) < last) return true;
     if (hit) hit.cardThrow = { held, tick };
+    const miss = world && !hit && held === FAN_ID && t.where === "air" && Math.hypot(t.p[0], t.p[2]) > TABLE.radius;
     t.data.spot = "row";
     t.data.faceUp = false;
     startHomeWay(things, t, home, down);
+    if (miss) t.data.fanMiss = launch = tick;
     return false;
   });
   if (!things.cardThrows.length) delete things.cardThrows;
+  if (launch === undefined || !world || things.cardThrows || gripped) return;
+  const own = handOf(things, "You");
+  if (!own.every(o => o.heldBy || o.data.fanMiss === launch && o.data.path && o.where === "air")) return;
+  const packet = own.filter(o => !o.heldBy);
+  const pass = fanPass(world, packet, now, launch, clock);
+  if (!pass) return;
+  packet.forEach((o,i) => {
+    // If another card turned a tick earlier, continue from where it is now.
+    startHomeWay(things, o, rowPlace("You", Number(o.data.slot)), down, pass.end - now - 1);
+    o.data.passK = pass.first + 2 * i * pass.k - now - 1;
+    o.data.passMan = pass.man;
+    o.data.passLast = pass.last - 1;
+    if (!i) o.data.passStart = now + 1;
+  });
 };
 
 /** Tracking loss is not a play. A zero-speed drop can still slide over the line, or
