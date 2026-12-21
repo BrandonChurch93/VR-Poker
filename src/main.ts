@@ -307,9 +307,12 @@ const makeStage = (): Api => {
         canvas.addEventListener(
           "wheel",
           (e) => {
-            if (!api.seated()) return;
+            if (!api.seated() || e.ctrlKey || e.metaKey) return;
+            // Shift can put a wheel turn on the horizontal axis. Plain lift stays vertical.
+            const dy = e.shiftKey && e.deltaY === 0 ? e.deltaX : e.deltaY;
+            if (!Number.isFinite(dy) || dy === 0) return;
             e.preventDefault();
-            api.mouse({ type: "wheel", dy: e.deltaY, shift: e.shiftKey });
+            api.mouse({ type: "wheel", dy, shift: e.shiftKey });
           },
           { passive: false },
         );
