@@ -1516,7 +1516,9 @@ export const createTalk = (options: TalkOptions): Talk => {
         inHand = false;
         break;
       case "keys.offer":
-        timer("keys", G.keysHoldSeconds, "talk.keys_hold");
+        // B15529: the game that tells the nudges also tells keys.kept after
+        // processing a stake or Leave on the deadline. Only stand-alone talk times it.
+        if (!nudgesTold) timer("keys", G.keysHoldSeconds, "talk.keys_hold");
         break;
       case "keys.in":
         keysIn = true;
