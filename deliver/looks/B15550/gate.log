@@ -1,0 +1,25 @@
+Mon Dec 21 04:48:42 UTC 2026
+11b6e0a739a366babb9d8aa612cc8ab2196a9c6e 78c07884e26aa2589dc92be715ed5e5c9b73fc22
+100644 blob 311fe9aedbe1735f976057892739a223459a5644	package-lock.json
+040000 tree 9b3d275849ff1fefce3391349e7805eee86095b0	public
+100644 blob e94505d57af8944f9beffcb535fc85cbb3f6e12b	tests/men.reach.helpers.ts
+100644 blob 2fb2084325d3d290102f5b715d45ab35b1020eef	tests/room.shaders.test.ts
+100644 blob d9042c502568852280612d170129eb712469689f	tests/shop.printpicture.rows.ts
+040000 tree 75f416221ff67d20b4eb34d14140ed44445a9783	tools
+tests/room.shaders.test.ts: OK
+package-lock.json: OK
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+verified external 15 15
+v20.20.2
+123 installed; mismatches 0 vitest 4.1.12 playwright 1.65.2
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   14G   11G  55% /
+Clean; no competing launch
+045558b2f167db04624e36d952496705418a85d87ff9b5fb55a8c40cc59201ae  /home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
+0ff025bdfd64786056faeaeb5ffa6deb5c25af67405d062ed2c7ebf2584b5590  /home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/libEGL.so
+5e037933baee359f73cdc08020ccffa751154bde4b82664bf9be5e58dac35aed  /home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/libGLESv2.so
+a72984211c716a8a59604c73a78b689cf4e430290e4837c4a4fa5904c80c68ac  /home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/libvk_swiftshader.so
+c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd  /home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/vk_swiftshader_icd.json
+B15550 1/3 300/600s VRPOKER_REFERENCE_COPY=/tmp/b15524/out/refs VRPOKER_BROWSER=$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome timeout -k 1s 600s node node_modules/vitest/vitest.mjs run tests/room.shaders.test.ts --reporter=verbose --maxWorkers=1
