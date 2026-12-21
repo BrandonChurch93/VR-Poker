@@ -279,7 +279,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     if (wanted.length) loader.want(wanted);
     player.sync(world, gestures, sat && world.mode === "live" ? frame.xrListenerHead : undefined,
       live ? takeDrawnFans(world, frame) : undefined);
-    held.readBlockedPrefix(live && !visibility.isHidden());
+    held.readBlockedPrefix(live && !visibility.isHidden(), world.talk.speaking, world.tick);
   };
 
   const logged = createSoundSystem({
