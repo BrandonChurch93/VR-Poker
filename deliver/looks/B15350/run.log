@@ -1,0 +1,49 @@
+0.155 Tesla T4, 620.70.10
+4.238 Y full tree verified
+9.913 {'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'lost': False, 'failed': None}
+28.179 {'sha256': '15e28b94ab2e07b7e2053aad86210040550a840910930a332235b84f5df91074', 'ticks': 6840, 'characters': 101713306}
+31.102 {'preset': 'hand.whole', 'seed': 15350, 'ticks': 6840, 'frames': 3421}
+46.672 rough-context-v1 tick 2816 calls 85 programs 63
+46.682 hardware smoke complete
+50.231 rough-context-eyes tick 2816 calls 83 programs 65
+50.726 rough-shuffle-start-977 tick 4032 calls 83 programs 66
+51.062 rough-shuffle-middle-1030 tick 4138 calls 84 programs 66
+51.375 rough-shuffle-farCandidate-1070 tick 4218 calls 84 programs 66
+53.302 rough-deal-start-1097 tick 4272 calls 82 programs 66
+53.644 rough-deal-middle-1165 tick 4408 calls 83 programs 66
+53.970 rough-deal-farCandidate-1215 tick 4508 calls 83 programs 66
+54.302 rough-look-at-his-cards-start-1247 tick 4572 calls 83 programs 66
+54.608 rough-look-at-his-cards-middle-1263 tick 4604 calls 82 programs 66
+56.545 rough-look-at-his-cards-farCandidate-1277 tick 4632 calls 82 programs 66
+56.863 rough-puff-his-cigar-start-1295 tick 4668 calls 82 programs 66
+57.174 rough-puff-his-cigar-middle-1337 tick 4752 calls 82 programs 66
+57.546 rough-puff-his-cigar-farCandidate-1369 tick 4816 calls 84 programs 67
+57.902 rough-deal-the-draw-start-2023 tick 6124 calls 83 programs 67
+59.597 rough-deal-the-draw-middle-2039 tick 6156 calls 83 programs 67
+59.898 rough-deal-the-draw-farCandidate-2053 tick 6184 calls 82 programs 67
+60.211 rough-laugh-start-2641 tick 7360 calls 82 programs 67
+60.506 rough-laugh-middle-2661 tick 7400 calls 82 programs 67
+60.796 rough-laugh-farCandidate-2678 tick 7434 calls 82 programs 67
+86.507 film-context-v1 tick 2816 calls 4627 programs 111
+87.642 film-context-eyes tick 2816 calls 4595 programs 111
+89.761 film-sal.sheet tick 2816 calls 833 programs 121
+91.215 film-sal.faces tick 2816 calls 1137 programs 122
+92.115 film-shuffle-start-977 tick 4032 calls 4621 programs 123
+94.012 film-shuffle-middle-1030 tick 4138 calls 4637 programs 123
+94.535 film-shuffle-farCandidate-1070 tick 4218 calls 4634 programs 123
+95.271 film-deal-start-1097 tick 4272 calls 4590 programs 123
+95.733 film-deal-middle-1165 tick 4408 calls 4605 programs 123
+96.223 film-deal-farCandidate-1215 tick 4508 calls 4605 programs 123
+98.312 film-look-at-his-cards-start-1247 tick 4572 calls 4608 programs 123
+98.766 film-look-at-his-cards-middle-1263 tick 4604 calls 4595 programs 123
+99.266 film-look-at-his-cards-farCandidate-1277 tick 4632 calls 4590 programs 123
+99.842 film-puff-his-cigar-start-1295 tick 4668 calls 4587 programs 123
+100.379 film-puff-his-cigar-middle-1337 tick 4752 calls 4590 programs 123
+103.070 film-puff-his-cigar-farCandidate-1369 tick 4816 calls 4620 programs 123
+103.910 film-deal-the-draw-start-2023 tick 6124 calls 4614 programs 123
+104.349 film-deal-the-draw-middle-2039 tick 6156 calls 4622 programs 123
+104.807 film-deal-the-draw-farCandidate-2053 tick 6184 calls 4588 programs 123
+105.320 film-laugh-start-2641 tick 7360 calls 4604 programs 123
+107.109 film-laugh-middle-2661 tick 7400 calls 4635 programs 123
+107.571 film-laugh-farCandidate-2678 tick 7434 calls 4591 programs 123
+109.320 completed one take
