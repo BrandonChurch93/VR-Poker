@@ -3,41 +3,18 @@
 // the name of a mutable cut: a replacement must get a new content stem.
 import type { ShowcaseConfig } from "../core/config";
 import type { SoundEvent, World } from "../core/world";
-import { gestureOwners, gesturesAt, type Gesture } from "../faces/gesture-cue";
-import type { ManName } from "../game/events";
-import { LINE } from "../talk/data";
+import { gesturesAt, type Gesture } from "../faces/gesture-cue";
+import { allowedGestures, matches, type Acceptance } from "./gesture-approval";
+export type { Acceptance } from "./gesture-approval";
 import { sirenStartTick } from "../talk/system";
 import { finiteMouth } from "./line-mouth";
 import type { Manifest } from "./manifest";
 
-export interface Acceptance {
-  id: string;
-  man: ManName;
-  role: "wordless" | "breath-only" | "toothpick";
-  // The reviewed source cut's full digest, in its immutable shipped stem.
-  // This binds metadata; the asset publisher must verify the bytes.
-  cut: string;
-}
-const approved: readonly Acceptance[] = [];
-const role = (id: string) => id === "F1.12" || id === "F1.13" ? "breath-only"
-  : id === "F1.28" ? "toothpick" : "wordless";
-
-function matches(list: Manifest, a: Acceptance) {
-  const script = LINE.get(a.id), item = list.items[a.id], p = item?.pieces[0], t = item?.timing;
-  return gestureOwners.get(a.id) === a.man && script?.speaker === a.man && script.kind === "sound" &&
-    script.spoken === "" && !script.sound_id && a.role === role(a.id) && /^[0-9a-f]{64}$/.test(a.cut) &&
-    item?.kind === "line" && item.pieces.length === 1 && p.file === "voice/" + a.id + "." + a.cut &&
-    p.loop === null && Number.isFinite(p.seconds) && p.seconds > 0 &&
-    Number.isFinite(p.lufs) && Number.isFinite(p.peakDb) &&
-    t?.passed === true && t.words.length === 0 && t.sound != null &&
-    t.sound.from >= 0 && t.sound.to > t.sound.from && t.sound.to <= p.seconds;
-}
-
 // Make no reader at all for the current game. The loader owns readiness;
 // asking for a buffer would reprioritise it. No want, demand or late start.
 export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: string) => boolean,
-  accepted: readonly Acceptance[] = approved) {
-  const allowed = accepted.filter(a => matches(list, a) && accepted.filter(b => b.id === a.id).length === 1);
+  accepted?: readonly Acceptance[]) {
+  const allowed = allowedGestures(list, accepted);
   if (!allowed.length) return;
   const seen = new WeakMap<SoundEvent[], number>();
   let previous: SoundEvent[] | undefined;
