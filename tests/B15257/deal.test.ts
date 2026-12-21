@@ -86,6 +86,8 @@ function trial(man: typeof men[number]) {
     caught?: string; L: Vec3; R: Vec3; head: Vec3 }[] = [];
   let due = -1;
   const history: unknown[] = [];
+  const voices: unknown[] = [];
+  let lastVoice = "";
   const path: unknown[] = [];
   let flying = "";
   const receipts: unknown[] = [], changes: unknown[] = [];
@@ -94,6 +96,15 @@ function trial(man: typeof men[number]) {
   const step = (n: number) => {
     for (let i = 0; i < n; i++) {
       const tick = w.tick, pre = w.game.view?.stage ?? "-", hand = w.game.view?.handNumber ?? -1;
+      if (hand===1 && (w.game.pending?.what==="deal" || (due>0 && tick<=due+120))) {
+        const active=w.talk.speaking.map(l=>[l.speaker,l.momentId,l.lineId,l.startTick,l.endTick,l.cutTick]);
+        const s=w.men.Sal;
+        const signature=JSON.stringify([active,s.action,s.busyUntil]);
+        if(signature!==lastVoice || tick===due || tick===due-1) {
+          voices.push([tick,pre,s.action,s.busyUntil,active]);
+          lastVoice=signature;
+        }
+      }
       engine.step(1);
       if (flying) {
         const t=w.things.list.find(d=>d.id===flying);
@@ -193,7 +204,10 @@ function trial(man: typeof men[number]) {
   advancing=true;
   wait(()=>w.game.pending?.what==="deal" && w.game.view?.handNumber===1);
   const prompt=w.tick, flightTicks=man==="Donnie"?18:17;
-  due=prompt+Math.round(paceSeconds.shuffle*hz);
+  // B15262: shuffle alone is an earliest time, not permission to deal.
+  // F six launches + Q two non-dealer contacts independently place deal at 1650.
+  const earliest=prompt+Math.round(paceSeconds.shuffle*hz);
+  due=1650;
   const startTick=due-flightTicks-3;
   step(startTick-w.tick);
   zone="throw"; measure=true;
@@ -254,7 +268,7 @@ function trial(man: typeof men[number]) {
   };
   const frames=motion.filter((m,i)=>i===0||m.tick%4===0||Math.abs(m.tick-due)<=3||
     m.action!==motion[i-1]?.action||m.caught!==motion[i-1]?.caught||m.pose!==motion[i-1]?.pose);
-  console.log("settled",JSON.stringify({...receipt,path,order,history,flight,hit,hitStage,heard,dispatch,sound,caughtBy,game,reply,
+  console.log("settled",JSON.stringify({...receipt,earliest,voices,path,order,history,flight,hit,hitStage,heard,dispatch,sound,caughtBy,game,reply,
     phases,keysAt,book,debit:events.filter(e=>e.kind==="money_spent"),pot,push:events.find(e=>e.kind==="pot_pushed"),end,next:w.tick,
     L:metrics("L"),R:metrics("R"),head:metrics("head")}));
   console.log("motion",JSON.stringify({man,frames}));

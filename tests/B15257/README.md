@@ -24,3 +24,21 @@ All reached settlement before the stage check: one $20 house debit, $160 showdow
 
     timeout 50 node_modules/.bin/tsc --ignoreConfig --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --strict --noEmit --skipLibCheck --resolveJsonModule --isolatedModules --types node,vite/client tests/B15257/deal.test.ts src/core/facts.d.ts
     timeout 180 node_modules/.bin/vitest run tests/B15257/deal.test.ts --maxWorkers=1 --no-color
+
+## B15262 · Final permitted job
+
+Two prior starts counted per target: B15109's deal release and B15257's late-ante impact attempt. No additional paid aimed deal impact attempt identified in the B15075 matrix, gate referee check, Q dart tests, remote dart branch names or journal through 9265f9e. B15110 was a different item. This is start three, closed, no fourth. B15257's exact first job remains at 6f409138cab455be5a0ad308bffbfd280a3d3ea5 and attempt.log is unchanged. The final file preserves every expect line verbatim. Only scheduling changed, plus read-only voice and body logging.
+
+Third attempt used the observed 1650 deal tick, not a new seed, changed game clock, forced stage, motion rate or projectile. This tick occurred in the six F deal/before_draw release rows and the two Q side-target rows. Sal stopped shuffling by 1484. The fixed wait from 1255 expired at 1495, but Sal's C11.04 voice ran 1434–1649. The dealer needs permission to move (src/game/night.ts:443–448, src/game/system.ts:97–144, src/talk/adapter.ts:256–265). A non-under voice holds its own speaker while end > now (src/talk/engine.ts:434,1867–1879). The voice spans the extra wait. Each trace records deal_started at 1649, pre-step deal at 1650, deal_done at 1650 and pre-step before_draw at 1651.
+
+| Target | Stroke / release | First hit / pre-step stage | Use / game tick | Reply onset | Result |
+|---|---|---|---|---|---|
+| Donnie | 1629 / 1632 | 1650 deal | 1650 bounce / 1651 | G3.06 1651 | Pass |
+| Vince | 1630 / 1633 | 1650 deal | 1651 catch / 1652 | G3.05 1696 | Pass |
+| Sal | 1630 / 1633 | 1651 before_draw | 1652 catch / 1653 | G3.04 1653 | Fail |
+
+Sal's dart was still in air without collision at 1650. It took 18 ticks after release rather than 17. The path length check failed at line 278 (19 samples instead of 18); later checks did not execute for him. No credit for this row. All three runs reached a fresh playable hand before scoring the impact: one $20 purchase each, $160 to You, push 5542, end 5680, reconciled stacks and next turn 6937. Observed peak active wrist reach across the jobs in final.log: purchase 467 mm, grip 490 mm, stroke 336 mm. Maximum commanded step 62.3 mm.
+
+The motion records cover input ticks 1647–1770, inclusive. Donnie entered lean back for use.darts.hit.donnie at 1651 and returned to idle at 1751. His L/R/head peak offsets from 1650 measured 47/262/41 mm. Vince kept the idle clip; L/R/head peaks 12/11/64 mm. His nearest sampled wrist to the fixed impact was 565 mm away despite a shop hold from 1651 with throwTick 1675. Do not count a visible palm catch. Sal entered deal at 1651 and showed catchMotion by 1653, with 348/306/110 mm offsets that include dealing. These are rig observations, not isolated animation differences. Sound IDs and line starts are engine records, not playback.
+
+7/14 min assignment. Verified external manifest, 16 GiB free. Same single vitest command as above, 90/180 s estimate/cap, 02:48:35–02:49:19 UTC Dec 21, 44.00 s, exit 1 (2 passed, 1 failed). No additional job. SHA256 deal.test.ts dcf67fc42f99633bca6b7d33dfd346b7f4347b0eeb56cb7d5b7957941271eb60, final.log 2405270f88de33d61031f52acdd8b776235ad27438eec2f58fb2022656e11380.
