@@ -47,6 +47,17 @@ export const hairAt = (man: ManName, kind: HairKind, own: Readonly<Vec3>, halfM:
 /** The top of the grey at the sides of Sal's head, metres over the middle of his head as drawn, in his head's own axes. STATED: 3 mm over the highest painted point of the grey (MEASURED 0.182 m, the film head). */
 export const SAL_GREY_TOP_M = 0.185;
 
+// B15438: only after hairAt("Sal", "grown") and the existing one-pass gate.
+// Project the blade's direction onto the same ellipsoid as the hair map.
+// Sal's headsteps.json middleOwn.x is -2 mm in bone axes. On both tiers
+// bone X = 1.55 * scalp X (sal_head_mount; tests/B15438). Split at the
+// midpoint of the existing 16–30 mm feather on the unscaled scalp.
+export const grownPatchAt = (own: Readonly<Vec3>, half: Readonly<Vec3>): 1 | 2 | 4 => {
+  const radius = Math.hypot(own[0] / half[0], own[1] / half[1], own[2] / half[2]) || 1;
+  const x = (own[0] / radius - 0.002) / 1.55;
+  return Math.abs(x) < 0.023 ? 1 : x < 0 ? 2 : 4;
+};
+
 /**
  * The part of Sal's head, before the tonic, a place is at: his bald top or the grey at his sides. `own`: the place
  * in his head's own axes as drawn, metres from its middle; `halfM`: the half sizes of his head as drawn.

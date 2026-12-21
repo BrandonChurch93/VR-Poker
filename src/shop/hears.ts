@@ -20,8 +20,8 @@ import { throwOf } from "../scenes/table/queries";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
 import { isManName, secondsToTicks } from "./catalog";
-import { hairAt, salsPartAt, toAnotherPart } from "./clipzone";
-import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
+import { grownPatchAt, hairAt, salsPartAt, toAnotherPart } from "./clipzone";
+import { SAL_PATCH, type ClippersZone, type HandOnManAction, type ItemUseAction } from "./items";
 import { orderUidOfThing, type LooseShopItem } from "./buying";
 import { lensOf, manInLens } from "./printpicture";
 import { HELD_AT_AXIS, insideASolid } from "../scenes/table/things";
@@ -1413,12 +1413,16 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
             const stoodWhole = stand !== undefined && stand === standWas && comeOn(stand) <= HELD_AT_AXIS.nearAxisM;
             const movedByMan = !again && grip !== undefined && (grip.at.size > 0 || (stoodWhole && hisSinceStood)) && (resting ? byHim : byHimFast);
             if (!again && !movedByMan && (worked || handoff || came || cameToHair || toOtherPart)) {
-              out.push({ item: "clippers", kind: "cut", man, zone });
+              // A patch describes this accepted contact, never a new trigger.
+              // Crossing the crown in a single pass still hears one "newhair".
+              const drawnThen = drawnHeadOf(world, man, here);
+              const patch = zone === "newhair" && man === "Sal" && drawnThen !== FAR && drawnThen !== null
+                ? grownPatchAt(inHeadsAxes(drawnThen, here), drawnThen.halfM) : 1;
+              out.push({ item: "clippers", kind: "cut", man, zone, ...(patch === 1 ? {} : { [SAL_PATCH]: patch }) });
               if (inHair) mem.cutting.add(id);
               if (!grip) mem.clipKept.set(id, grip = { side, at: new Map(), pass: new Set(), fast: !resting });
               remember(grip.at, part, wrist);
               grip.pass.add(part);
-              const drawnThen = drawnHeadOf(world, man, here);
               // A hand that comes moving has come from behind: the trailing place begins the band behind it on
               // its own way (as it would trail had it been followed). Where the hand stands, it is that place.
               const speed = isPlace(more?.v) ? Math.hypot(...more.v) : 0;

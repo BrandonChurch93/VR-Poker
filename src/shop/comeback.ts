@@ -43,6 +43,8 @@ export interface HairState {
   salSidesCut: boolean;
   /** Strip cut from Sal's new tonic hair. */
   salNewHairCut: boolean;
+  /** Same bit convention as ShopHair; a cut with no mask is the centre. */
+  salNewHairMask?: number;
   /** True once tonic has grown Sal's hair and before Sal's first shuffle after it. */
   salShufflePending: boolean;
   /** Donnie's mullet hair. */

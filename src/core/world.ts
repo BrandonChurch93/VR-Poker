@@ -1038,6 +1038,9 @@ export interface ShopHair {
   salBald: boolean;
   salSidesCut: boolean;
   salNewHairCut: boolean;
+  /** When cut: 1 centre, 2 negative and 4 positive scalp-local X, combined.
+   * Omitted for whole hair and for the original centre-only cut. */
+  salNewHairMask?: number;
   donnieMulletCut: boolean;
   donnieMustacheWhole: boolean;
   vinceHairCut: boolean;
