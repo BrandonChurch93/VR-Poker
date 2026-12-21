@@ -1,0 +1,29 @@
+Mon Dec 21 19:59:55 UTC 2026
+
+> vr-poker@0.0.0 hostcheck
+> node tools/hostcheck.mjs --skip-build --dist out/work/play/site --record ../evidence/playhost972.json
+
+PASS  the site has files: 131 files, index.html among them
+PASS  the whole site: 144.00 MB of budgets.site.totalMb 400 MB
+PASS  the largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of budgets.site.largestFileMb 10 MB
+PASS  the two limits on one file are the same number: budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10
+PASS  no shipped file over the hosted limit: none over repo.hostedFileMaxMb 10 MB
+PASS  the first load: 32 files, 7.58 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.7 s)
+NOTE  asked for until the game said it was ready: 104 files, 70648582 bytes (70.65 MB), 9.1 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.
+PASS  index.html asks only for relative paths: every src and href is relative
+PASS  no outside call and no missing file: 104 files asked for, all from the site itself
+PASS  the headset permission xr-spatial-tracking, where the build is served as its own page: allowed; the game is the top page; navigator.xr present; secure context true
+PASS  embedded pack integrity: 3817 pack-only members, with the face index and both decoder probes also checked on disk
+PASS  the sound that ships: the manifest, two sets, the start's decode file in each: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site
+PASS  the music's credit lines are in the build: 10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address
+PASS  no file of the build says "supplied by Brandon Church": 68 text files read, none holds the words
+PASS  the deploy settings leave the headset permission alone: there is no vercel.json
+NOTE  the headset permission xr-spatial-tracking at the live address: not asked in this run (give --live); tools/signedout.mjs asks it after every publish
+Hostcheck: PASS, 14 of 14 lines. Record: /home/user/workspace/evidence/playhost972.json
+playhost=0
+Mon Dec 21 20:00:12 UTC 2026
+fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3
+e72e25cfbbd7894807c58a377bbc7210a192def2
+138M	out/work/play/site
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   16G  9.0G  64% /

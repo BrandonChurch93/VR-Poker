@@ -1,0 +1,82 @@
+Mon Dec 21 19:43:33 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace/worker972
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+ ❯ |browser| tests/faces.vince-pick-lip-crossing.browser.test.ts (2 tests | 2 skipped) 180005ms
+     ↓ film: 0 stick px hidden by flat-coloured lower lip at crossing, and 0 lit stick px on upper teeth
+     ↓ rough: 0 stick px hidden by flat-coloured lower lip at crossing, and 0 lit stick px on upper teeth
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/faces.vince-pick-teeth-slit.browser.test.ts > B3962 (2): Vince toothpick C6.21 frame 40 (pose c) — 0 lit stick px on upper teeth and 0 lighter px in inter-tooth slits
+MEASURED B3962(2)/B5569(4) film close (C6.21 f40, headPitch=-0.495 deg): upperToothPx=5784 rimToothPx=2140 fullPartVal=223 slitPx=40 litStickOnTeethPx=0 litStickOnRimPx=0 slitLighterPx=0
+MEASURED B3962(2)/B5569(4) film seat (C6.21 f40, headPitch=-0.495 deg): upperToothPx=2651 rimToothPx=399 fullPartVal=223 slitPx=52 litStickOnTeethPx=0 litStickOnRimPx=0 slitLighterPx=0
+
+stdout | tests/faces.vince-pick-teeth-slit.browser.test.ts > B3962 (2): Vince toothpick C6.21 frame 40 (pose c) — 0 lit stick px on upper teeth and 0 lighter px in inter-tooth slits
+MEASURED B3962(2)/B5569(4) rough close (C6.21 f40, headPitch=-0.495 deg): upperToothPx=6642 rimToothPx=550 fullPartVal=223 slitPx=148 litStickOnTeethPx=0 litStickOnRimPx=0 slitLighterPx=0
+MEASURED B3962(2)/B5569(4) rough seat (C6.21 f40, headPitch=-0.495 deg): upperToothPx=2703 rimToothPx=363 fullPartVal=223 slitPx=56 litStickOnTeethPx=0 litStickOnRimPx=0 slitLighterPx=0
+
+ ✓ |browser| tests/faces.vince-pick-teeth-slit.browser.test.ts (4 tests) 177782ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/join.shaderconsole.test.ts > the page's console over the seat's first frames holds no shader error (B1488 (3)) > the plain page, rough: the first 20 frames from the seat of hand.ante and hand.before-draw write 0 shader faults
+MEASURED plain page, rough: 40 frames drawn from the seat in 45210 ms with the page's start, 0 console lines, 0 shader faults
+
+stdout | tests/join.shaderconsole.test.ts > the page's console over the seat's first frames holds no shader error (B1488 (3)) > the plain page, film: the first 3 frames from the seat of hand.ante and hand.before-draw write 0 shader faults
+MEASURED plain page, film: 6 frames drawn from the seat in 127260 ms with the page's start, 0 console lines, 0 shader faults
+
+stdout | tests/join.shaderconsole.test.ts > the whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3)) > the plain page, rough: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt
+MEASURED held cards, rough: hand.whole frame 1470 (tick 5018) in 29401 ms with the page's start, 0 console lines, 0 shader faults; {"meshes":1,"tick":5018,"count":52,"inSight":true,"asked":1,"seats":{"you":5,"men":10,"none":37},"programs":[{"material":"prop.cards.mat","linked":true}],"changed":1625}
+
+stdout | tests/join.shaderconsole.test.ts > the whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3)) > the plain page, film: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt
+MEASURED held cards, film: hand.whole frame 1470 (tick 5018) in 83546 ms with the page's start, 0 console lines, 0 shader faults; {"meshes":1,"tick":5018,"count":52,"inSight":true,"asked":16,"seats":{"you":5,"men":10,"none":37},"programs":[{"material":"prop.cards.mat","linked":true}],"changed":1631}
+
+stdout | tests/join.shaderconsole.test.ts > the emulated headset's console over the seat's first frames holds no shader error (B1488 (3); the emulator is not a headset) > in the emulated headset (rough, the canvas at 640x360): "Sit down" on hand.ante and the first 20 frames of two eyes write 0 shader faults
+MEASURED shaderconsole emulated headset setup: readyMs=1859.5 ms, pumps=1 of 400, picture=game
+
+stdout | tests/join.shaderconsole.test.ts > the emulated headset's console over the seat's first frames holds no shader error (B1488 (3); the emulator is not a headset) > in the emulated headset (rough, the canvas at 640x360): "Sit down" on hand.ante and the first 20 frames of two eyes write 0 shader faults
+MEASURED emulated headset, rough: 20 frames of two eyes after "Sit down", 3 console lines, 0 shader faults
+
+ ✓ |browser| tests/join.shaderconsole.test.ts (5 tests) 369813ms
+     ✓ the plain page, rough: the first 20 frames from the seat of hand.ante and hand.before-draw write 0 shader faults  45313ms
+     ✓ the plain page, film: the first 3 frames from the seat of hand.ante and hand.before-draw write 0 shader faults  127378ms
+     ✓ the plain page, rough: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt  29510ms
+     ✓ the plain page, film: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt  83724ms
+     ✓ in the emulated headset (rough, the canvas at 640x360): "Sit down" on hand.ante and the first 20 frames of two eyes write 0 shader faults  82163ms
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts (2 tests) 207165ms
+     ✓ compiles and links every rough room program with walls and a developed photo drawn  29571ms
+     ✓ compiles and links every film room program with walls and a developed photo drawn  177591ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser| tests/faces.vince-pick-lip-crossing.browser.test.ts > B4059 (a) Vince toothpick lower-lip crossing & upper-teeth clearance at C6.21 f40
+Error: Hook timed out in 180000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ tests/faces.vince-pick-lip-crossing.browser.test.ts:391:3
+    389|   const reads: Partial<Record<"film" | "rough", CrossingRead>> = {};
+    390|
+    391|   beforeAll(async () => {
+       |   ^
+    392|     reads.film = await measureTier("film");
+    393|     reads.rough = await measureTier("rough");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  11 passed | 2 skipped (13)
+   Start at  19:43:35
+   Duration  943.01s (transform 3.41s, setup 0ms, import 7.50s, tests 934.77s, environment 0ms)
+
+browser=1
+Mon Dec 21 19:59:18 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   16G  9.1G  63% /

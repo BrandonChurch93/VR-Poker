@@ -1,0 +1,5 @@
+
+> vr-poker@0.0.0 hostcheck
+> node tools/hostcheck.mjs --skip-build --record ../evidence/host972.json
+
+FAIL  the site has files: dist has no index.html

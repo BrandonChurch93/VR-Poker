@@ -1,0 +1,78 @@
+Mon Dec 21 19:34:15 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace/worker972
+
+stdout | tests/B16966/record.test.mjs > B16966: live and recorded table boundaries, missed draws and cold controls
+{
+  seed: 7,
+  mode: 'normal',
+  liveRows: [ [ 'F1.43', 3125 ], [ 'A6.45', 3158 ] ],
+  offline: [ [ 'F1.43', 3125 ], [ 'A6.45', 3158 ] ]
+}
+{
+  seed: 7,
+  mode: 'land',
+  liveRows: [ [ 'F1.43', 3125 ], [ 'A6.45', 3158 ] ],
+  offline: [ [ 'F1.43', 3125 ], [ 'A6.45', 3158 ] ]
+}
+{
+  seed: 7,
+  mode: 'after',
+  liveRows: [ [ 'F1.43', 3125 ], [ 'A6.45', 3158 ] ],
+  offline: [ [ 'F1.43', 3125 ], [ 'A6.45', 3158 ] ]
+}
+{
+  seed: 7,
+  mode: 'skip',
+  liveRows: [ [ 'A6.45', 3158 ] ],
+  offline: [ [ 'A6.45', 3158 ] ]
+}
+{
+  seed: 7,
+  mode: 'cold',
+  liveRows: [ [ 'A6.45', 3158 ] ],
+  offline: [ [ 'A6.45', 3158 ] ]
+}
+
+stdout | tests/B16966/record.test.mjs > B16966: live and recorded table boundaries, missed draws and cold controls
+{
+  seed: 5,
+  mode: 'normal',
+  liveRows: [ [ 'A6.48', 10161 ] ],
+  offline: [ [ 'A6.48', 10161 ] ]
+}
+{
+  seed: 5,
+  mode: 'land',
+  liveRows: [ [ 'A6.48', 10161 ] ],
+  offline: [ [ 'A6.48', 10161 ] ]
+}
+{
+  seed: 5,
+  mode: 'after',
+  liveRows: [ [ 'A6.48', 10161 ] ],
+  offline: [ [ 'A6.48', 10161 ] ]
+}
+{
+  seed: 5,
+  mode: 'skip',
+  liveRows: [ [ 'A6.48', 10161 ] ],
+  offline: [ [ 'A6.48', 10161 ] ]
+}
+{
+  seed: 5,
+  mode: 'cold',
+  liveRows: [ [ 'A6.48', 10161 ] ],
+  offline: [ [ 'A6.48', 10161 ] ]
+}
+
+ ✓ tests/B16966/record.test.mjs (1 test) 20510ms
+   ✓ B16966: live and recorded table boundaries, missed draws and cold controls  20509ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:34:16
+   Duration  25.38s (transform 3.80s, setup 0ms, import 4.69s, tests 20.51s, environment 0ms)
+
+record=0
+Mon Dec 21 19:34:41 UTC 2026

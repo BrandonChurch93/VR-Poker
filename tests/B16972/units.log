@@ -1,0 +1,691 @@
+Mon Dec 21 19:34:19 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace/worker972
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+faces: Vince's film head, extras.blinkShutAt: {"left":1,"right":1} (generator pipeline/heads/vince/tripo/fit_head.py)
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+faces: Vince's film head, the laugh with jawOpen 0.50: 151 points of the lower lip's fold within 36 mm of the middle, 66 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.47 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+faces: Vince's film head, the toothpick's four cells are read at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z), the laugh's cell on the faces' own laugh (jawOpen 0.36)
+faces: Vince's film head, laugh: the seat's eye 1.6 degrees off the head's front; the mouth 132.66 mm wide as the seat sees it; the toothpick's thickness 0.047 of it (F2 0.054), its length outside the lips 0.356 (F2 0.305), its slope 30.8 degrees (F2 30.2)
+faces: Vince's film head, rest: the seat's eye 1.7 degrees off the head's front; the mouth 96.50 mm wide as the seat sees it; the toothpick's thickness 0.065 of it (F2 0.064), its length outside the lips 0.436 (F2 0.415), its slope 30.2 degrees (F2 32.0)
+faces: Vince's film head, scowl: the seat's eye 1.7 degrees off the head's front; the mouth 99.76 mm wide as the seat sees it; the toothpick's thickness 0.063 of it (F2 0.067), its length outside the lips 0.428 (F2 0.468), its slope 30.0 degrees (F2 34.7)
+faces: Vince's film head, sideEye: the seat's eye 1.7 degrees off the head's front; the mouth 99.88 mm wide as the seat sees it; the toothpick's thickness 0.063 of it (F2 0.061), its length outside the lips 0.414 (F2 0.431), its slope 30.1 degrees (F2 31.0)
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+faces: Vince's film head, the laugh with jawOpen 0.50: the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z) stands 0.31 mm clear of the lower jaw's skin at 18.0 mm along from its inner end
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+faces: Vince's film head, the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0), the stick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z), times the toothpick's middle line passes through a row's surface, and how many of those places show from the seat or the front: 0.0: upper 2 at 2.5, 6.6 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.1: upper 0 of which 0 show, lower 0 of which 0 show; 0.2: upper 0 of which 0 show, lower 0 of which 0 show; 0.3: upper 0 of which 0 show, lower 0 of which 0 show; 0.4: upper 0 of which 0 show, lower 0 of which 0 show; 0.5: upper 0 of which 0 show, lower 0 of which 0 show; 0.6: upper 0 of which 0 show, lower 0 of which 0 show; 0.7: upper 0 of which 0 show, lower 0 of which 0 show; 0.8: upper 0 of which 0 show, lower 0 of which 0 show; 0.9: upper 0 of which 0 show, lower 0 of which 0 show; 1.0: upper 0 of which 0 show, lower 0 of which 0 show
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+faces: Vince's film head, the toothpick (67.00 mm long, its inner end's radius 1.80 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z), the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0): places of its inner end open to the seat's eye: 0.0: 0 of 13 (the end at (10.12, -99.33, 44.32) mm); 0.1: 0 of 13 (the end at (16.88, -110.23, 47.91) mm); 0.2: 0 of 13 (the end at (18.62, -112.56, 45.18) mm); 0.3: 0 of 13 (the end at (20.26, -114.69, 42.43) mm); 0.4: 0 of 13 (the end at (21.79, -116.62, 39.66) mm); 0.5: 0 of 13 (the end at (23.22, -118.34, 36.86) mm); 0.6: 0 of 13 (the end at (24.53, -119.86, 34.05) mm); 0.7: 0 of 13 (the end at (25.74, -121.18, 31.20) mm); 0.8: 0 of 13 (the end at (26.84, -122.29, 28.34) mm); 0.9: 0 of 13 (the end at (27.83, -123.20, 25.45) mm); 1.0: 0 of 13 (the end at (28.72, -123.90, 22.54) mm)
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+faces: Vince's film head, rest: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z): its middle line comes within 0.12 mm of the upper lip's showing skin (at 18.5 mm along) and 1.81 mm of the lower lip's (at 18.0 mm); radius 3.00 mm; past the lips it stays 0.07 mm clear of all skin
+faces: Vince's film head, scowl: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z): its middle line comes within 0.10 mm of the upper lip's showing skin (at 11.5 mm along) and 2.27 mm of the lower lip's (at 18.0 mm); radius 3.00 mm; past the lips it stays 0.63 mm clear of all skin
+faces: Vince's film head, sideEye: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z): its middle line comes within 0.09 mm of the upper lip's showing skin (at 19.5 mm along) and 1.83 mm of the lower lip's (at 18.5 mm); radius 3.00 mm; past the lips it stays 0.74 mm clear of all skin
+faces: Vince's film head, smile: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z): its middle line comes within 0.14 mm of the upper lip's showing skin (at 19.5 mm along) and 1.92 mm of the lower lip's (at 18.5 mm); radius 3.00 mm; past the lips it stays 0.41 mm clear of all skin
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+faces: Vince's film head, the laugh's opening from the front, 121.8 mm wide: 0.105 at 0.04 of its width from his left corner (F2 0.065), 0.143 at 0.076 (F2 0.112), 0.179 at 0.15, 0.307 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+faces: Vince's film head, the laugh's opening from the seat, 115.0 mm wide: 0.155 at 0.04 of its width from his left corner (was 0.155), 0.205 at 0.076 (was 0.205), 0.294 at 0.15, 0.336 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+faces: Vince's film head, his resting face, from the front, 2009 by 275 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 38752, nothing 0
+faces: Vince's film head, his resting face, from the proofs' eye, 1902 by 268 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 37225, nothing 0
+faces: Vince's film head, no weight at all, from the front, 1964 by 294 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 103990, nothing 0
+faces: Vince's film head, no weight at all, from the proofs' eye, 1873 by 296 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 94136, nothing 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+faces: Vince's film head against the pair of 0db74d3a: the mend names no shape; shapes that move a point otherwise and are not named: none
+faces: Vince's film head against the rest places of shape_pins.points.json (written from the pair of 0db74d3a): 28273 pinned points; standing over 0.01 mm from their place there: 0; the farthest 0.0000 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+faces: Vince's film head, the skin within 10 mm under the lower lip's line: 81 points, 84 sides two of its triangles share; sides over 20 degrees: 13 at rest, 18 at the laugh; over 60 degrees: 0 at rest, 0 at the laugh; over 90 degrees: 0 at rest, 0 at the laugh; the greatest at the laugh 48.0 degrees, between triangles 17381 and 17384
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+faces: Vince's film head, the skin within 10 mm under the lower lip's line: 81 points; stored normal against the laugh's own surface: median 16.7 degrees, over 10 degrees at 60 points, over 20 at 25, greatest 66.4
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+faces: Vince's film head, lower teeth pushed 6 mm down on purpose: 138 points through, 135 deeper than 0.2 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+faces: Vince's film head, rest: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, laugh: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, scowl: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, sideEye: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, smile: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+faces: Vince's rough head, extras.blinkShutAt: {"left":1,"right":1} (generator pipeline/heads/vince/tripo/fit_head.py)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+faces: Vince's rough head, the laugh with jawOpen 0.50: 30 points of the lower lip's fold within 36 mm of the middle, 14 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.45 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+faces: Vince's rough head, the toothpick's four cells are read at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z), the laugh's cell on the faces' own laugh (jawOpen 0.36)
+faces: Vince's rough head, laugh: the seat's eye 1.7 degrees off the head's front; the mouth 131.16 mm wide as the seat sees it; the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.362 (F2 0.305), its slope 30.9 degrees (F2 30.2)
+faces: Vince's rough head, rest: the seat's eye 1.8 degrees off the head's front; the mouth 91.98 mm wide as the seat sees it; the toothpick's thickness 0.068 of it (F2 0.064), its length outside the lips 0.466 (F2 0.415), its slope 30.3 degrees (F2 32.0)
+faces: Vince's rough head, scowl: the seat's eye 1.7 degrees off the head's front; the mouth 95.25 mm wide as the seat sees it; the toothpick's thickness 0.066 of it (F2 0.067), its length outside the lips 0.443 (F2 0.468), its slope 30.0 degrees (F2 34.7)
+faces: Vince's rough head, sideEye: the seat's eye 1.8 degrees off the head's front; the mouth 95.29 mm wide as the seat sees it; the toothpick's thickness 0.066 of it (F2 0.061), its length outside the lips 0.451 (F2 0.431), its slope 30.1 degrees (F2 31.0)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+faces: Vince's rough head, the laugh with jawOpen 0.50: the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z) stands -0.12 mm clear of the lower jaw's skin at 16.5 mm along from its inner end
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+faces: Vince's rough head, the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0), the stick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z), times the toothpick's middle line passes through a row's surface, and how many of those places show from the seat or the front: 0.0: upper 1 at 1.2 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.1: upper 0 of which 0 show, lower 0 of which 0 show; 0.2: upper 0 of which 0 show, lower 0 of which 0 show; 0.3: upper 0 of which 0 show, lower 0 of which 0 show; 0.4: upper 0 of which 0 show, lower 0 of which 0 show; 0.5: upper 0 of which 0 show, lower 0 of which 0 show; 0.6: upper 0 of which 0 show, lower 0 of which 0 show; 0.7: upper 0 of which 0 show, lower 0 of which 0 show; 0.8: upper 0 of which 0 show, lower 0 of which 0 show; 0.9: upper 0 of which 0 show, lower 0 of which 0 show; 1.0: upper 0 of which 0 show, lower 0 of which 0 show
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+faces: Vince's rough head, the toothpick (67.00 mm long, its inner end's radius 1.80 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z), the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0): places of its inner end open to the seat's eye: 0.0: 0 of 13 (the end at (9.74, -99.87, 45.74) mm); 0.1: 0 of 13 (the end at (16.39, -110.91, 49.26) mm); 0.2: 0 of 13 (the end at (18.03, -113.39, 46.47) mm); 0.3: 0 of 13 (the end at (19.56, -115.67, 43.65) mm); 0.4: 0 of 13 (the end at (20.98, -117.73, 40.81) mm); 0.5: 0 of 13 (the end at (22.30, -119.60, 37.94) mm); 0.6: 0 of 13 (the end at (23.51, -121.26, 35.06) mm); 0.7: 0 of 13 (the end at (24.61, -122.72, 32.15) mm); 0.8: 0 of 13 (the end at (25.61, -123.97, 29.22) mm); 0.9: 0 of 13 (the end at (26.49, -125.02, 26.26) mm); 1.0: 0 of 13 (the end at (27.27, -125.86, 23.28) mm)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+faces: Vince's rough head, rest: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z): its middle line comes within 0.02 mm of the upper lip's showing skin (at 17.0 mm along) and 1.77 mm of the lower lip's (at 17.5 mm); radius 3.00 mm; past the lips it stays 0.15 mm clear of all skin
+faces: Vince's rough head, scowl: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z): its middle line comes within 0.17 mm of the upper lip's showing skin (at 10.5 mm along) and 2.42 mm of the lower lip's (at 18.5 mm); radius 3.00 mm; past the lips it stays 0.60 mm clear of all skin
+faces: Vince's rough head, sideEye: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z): its middle line comes within 0.03 mm of the upper lip's showing skin (at 17.5 mm along) and 1.85 mm of the lower lip's (at 17.5 mm); radius 3.00 mm; past the lips it stays 0.38 mm clear of all skin
+faces: Vince's rough head, smile: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-11.28, 5.07, -8.47) mm, turned 9.4 degrees about z): its middle line comes within 0.11 mm of the upper lip's showing skin (at 16.5 mm along) and 2.10 mm of the lower lip's (at 17.5 mm); radius 3.00 mm; past the lips it stays 0.35 mm clear of all skin
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+faces: Vince's rough head, the laugh's opening from the front, 119.8 mm wide: 0.112 at 0.04 of its width from his left corner (F2 0.065), 0.152 at 0.076 (F2 0.112), 0.207 at 0.15, 0.359 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+faces: Vince's rough head, the laugh's opening from the seat, 112.4 mm wide: 0.158 at 0.04 of its width from his left corner (was 0.158), 0.208 at 0.076 (was 0.21), 0.285 at 0.15, 0.327 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+faces: Vince's rough head, his resting face, from the front, 1921 by 215 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 83279, nothing 0
+faces: Vince's rough head, his resting face, from the proofs' eye, 1808 by 237 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 85246, nothing 0
+faces: Vince's rough head, no weight at all, from the front, 1877 by 244 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 165470, nothing 0
+faces: Vince's rough head, no weight at all, from the proofs' eye, 1778 by 267 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 159692, nothing 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+faces: Vince's rough head against the pair of 0db74d3a: the mend names no shape; shapes that move a point otherwise and are not named: none
+faces: Vince's rough head against the rest places of shape_pins.points.json (written from the pair of 0db74d3a): 7439 pinned points; standing over 0.01 mm from their place there: 0; the farthest 0.0000 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 26 points, 32 sides two of its triangles share; sides over 20 degrees: 11 at rest, 12 at the laugh; over 60 degrees: 0 at rest, 1 at the laugh; over 90 degrees: 0 at rest, 1 at the laugh; the greatest at the laugh 167.0 degrees, between triangles 4022 and 4023
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 26 points; stored normal against the laugh's own surface: median 9.9 degrees, over 10 degrees at 12 points, over 20 at 2, greatest 55.6
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+faces: Vince's rough head, lower teeth pushed 6 mm down on purpose: 58 points through, 54 deeper than 0.2 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+faces: Vince's rough head, rest: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, laugh: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, scowl: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, sideEye: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, smile: 1 points through the flesh, 0 deeper than 0.2 mm; deepest 0.10 mm, median 0.10 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast > the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+faces: Vince's film head after loading: 4 draws, 52188 triangles; cast (1): head 50600; say castShadow false (3): eyeball_L 736, eyeball_R 736, toothpick 116
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast > a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+faces: Vince's film head, 1891 copies of skin points (one place, one normal at rest); shapes in which a copy parts from its point by over 0.01 mm at weight 1: {}
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast > no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+faces: Vince's film head, the unwrapping of its draw: 0 of 50600 triangles cover over 0.001 of the picture (the largest 0.0002); 0 triangles that are not hair lie over the hair's cells (0 cells of 1048576, counted once a triangle); 0 points lie at 0, 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+faces: Vince's rough head after loading: 4 draws, 13578 triangles; cast (1): head 12646; say castShadow false (3): eyeball_L 408, eyeball_R 408, toothpick 116
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > the 40 front rows of the rough hairline hold 4 texels a square millimetre or more at the middle, in the one colour picture (lead's B1696 (3))
+faces: Vince's rough head, the hairline's 40 rows: 3.97 / 4.28 / 4.44 texels a mm2 (least / middle / most) in a colour picture of 1024 x 1024; the furthest row lies 0.01 mm from its named place; 7439 points in the head's draw
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+faces: Vince's rough head, 549 copies of skin points (one place, one normal at rest); shapes in which a copy parts from its point by over 0.01 mm at weight 1: {}
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+faces: Vince's rough head, the unwrapping of its draw: 0 of 12646 triangles cover over 0.001 of the picture (the largest 0.0010); 0 triangles that are not hair lie over the hair's cells (0 cells of 1048576, counted once a triangle); 0 points lie at 0, 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1
+faces: Vince's rough head (built by fit_head.py): 7439 points with a tangent; furthest from unit length 4.58e-8, furthest from square to the normal 7.20e-8, of the other hand 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, the eyeballs' stored normals (public/assets/men/vince-head.film.glb) > every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+faces: Vince's film head, eyeball_L: 417 points, least (stored normal . outward from the node's origin) 0.202, 0 not outward; 32 doubled places, all 23.625 to 23.625 degrees from the axis fitted through them; the ball's +z stands 1.161 degrees off that axis, the build writes 1.16 (pipeline/heads/vince/tripo/built/fit_head.json)
+faces: Vince's film head, eyeball_R: 417 points, least (stored normal . outward from the node's origin) 0.166, 0 not outward; 32 doubled places, all 22.125 to 22.125 degrees from the axis fitted through them; the ball's +z stands 1.721 degrees off that axis, the build writes 1.72 (pipeline/heads/vince/tripo/built/fit_head.json)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, the eyeballs' stored normals (public/assets/men/vince-head.rough.glb) > every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+faces: Vince's rough head, eyeball_L: 241 points, least (stored normal . outward from the node's origin) 0.202, 0 not outward; 24 doubled places, all 23.625 to 23.625 degrees from the axis fitted through them; the ball's +z stands 1.029 degrees off that axis, the build writes 1.03 (pipeline/heads/vince/tripo/built/fit_head.json)
+faces: Vince's rough head, eyeball_R: 241 points, least (stored normal . outward from the node's origin) 0.166, 0 not outward; 24 doubled places, all 22.125 to 22.125 degrees from the axis fitted through them; the ball's +z stands 1.779 degrees off that axis, the build writes 1.78 (pipeline/heads/vince/tripo/built/fit_head.json)
+
+stdout | tests/faces.head.vince.test.ts > Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band > seed 2: his greatest jawOpen stays under the weight at which the step is whole
+faces: Vince's jaw, seed 2, stepped: 67082 ticks, 0 of them with his action laugh; greatest jawOpen 0.2196 at tick 3584 (line D4.03, action idle); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+faces: Vince's jaw, seed 2, smooth: 67082 ticks, 0 of them with his action laugh; greatest jawOpen 0.2196 at tick 3586 (line D4.03, action idle); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+
+stdout | tests/faces.head.vince.test.ts > Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band > seed 1987: his greatest jawOpen stays under the weight at which the step is whole
+faces: Vince's jaw, seed 1987, stepped: 114356 ticks, 0 of them with his action laugh; greatest jawOpen 0.3137 at tick 63546 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+faces: Vince's jaw, seed 1987, smooth: 114356 ticks, 0 of them with his action laugh; greatest jawOpen 0.3294 at tick 63546 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+
+stdout | tests/faces.head.vince.test.ts > Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band > seed 3: his greatest jawOpen stays under the weight at which the step is whole
+faces: Vince's jaw, seed 3, stepped: 96552 ticks, 0 of them with his action laugh; greatest jawOpen 0.3137 at tick 26562 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+faces: Vince's jaw, seed 3, smooth: 96552 ticks, 0 of them with his action laugh; greatest jawOpen 0.3294 at tick 26562 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+
+ ✓ |unit| tests/faces.head.vince.test.ts (47 tests) 54187ms
+     ✓ at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))  339ms
+     ✓ in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin  388ms
+     ✓ at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))  1316ms
+     ✓ the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted  867ms
+     ✓ no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces  551ms
+     ✓ at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))  548ms
+     ✓ seed 2: his greatest jawOpen stays under the weight at which the step is whole  13288ms
+     ✓ seed 1987: his greatest jawOpen stays under the weight at which the step is whole  18178ms
+     ✓ seed 3: his greatest jawOpen stays under the weight at which the step is whole  14776ms
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > makes each sound in a real gap, from his mouth, on his face, and never in the talk
+night.first seed 2, the list read, 71057 ticks, 399 lines of the talk: 6 wordless sounds: Vince F1.23 at 10723, Vince F1.27 at 23622, Vince F1.18 at 35723, Sal F1.16 at 39748, Vince F1.23 at 45615, Sal F1.16 at 48868
+F1.23: trigger 10672, sound [10723, 10760) 
+F1.27: trigger 23531, sound [23622, 23674) {
+  lineId: 'D2.29',
+  speaker: 'Donnie',
+  what: 'line',
+  startTick: 23530,
+  setOffTick: 23530,
+  endTick: 23806,
+  cutTick: null,
+  momentId: 'D2.m02'
+}
+F1.18: trigger 35584, sound [35723, 35769) 
+F1.16: trigger 39696, sound [39748, 39812) 
+F1.23: trigger 45564, sound [45615, 45652) 
+F1.16: trigger 48816, sound [48868, 48932) 
+night.first seed 2: of 6 wordless sounds, a line of the talk started inside 0 (); 0 were stopped for the man's own line
+
+stdout | tests/faces.unvoiced.test.ts
+[unvoiced] MEASURED seed 2 same-act handoffs: [{"act":"F1.12","since":9852,"from":"A3.02","to":"B1.01","at":9858}]
+[unvoiced] night.first seed 2, 71057 ticks: heard of the 22 0; begun {"Vince nod":1,"Sal puff his cigar":43,"Sal lean back":11,"Sal call the ante":12,"Sal act E2.01":1,"Donnie ante":12,"Vince ante":12,"Sal ante":12,"Sal shuffle":12,"Donnie fix his hair":20,"Sal sip":13,"Sal deal":12,"Donnie look at his cards":12,"Vince look at his cards":12,"Sal look at his cards":12,"Sal turn to a man":25,"Donnie knock":9,"Vince lean in":1,"Vince knock":5,"Sal knock":2,"Donnie eat a peanut":21,"Sal deal the draw":28,"Donnie ask for cards":12,"Donnie sip":14,"Vince ask for cards":7,"Vince smooth his jacket":8,"Sal dealer draws":11,"Sal turn to the player":14,"Donnie lean back":11,"Donnie drum the rail":22,"Vince shoot his cuffs":20,"Sal call for the cards":12,"Sal read a hand":24,"Donnie show his cards":9,"Vince show his cards":6,"Donnie play with his chain":29,"Sal show his cards":6,"Vince lean back":8,"Sal laugh":5,"Sal pull in the pot":4,"Sal gather the cards":12,"Sal square the deck":9,"Vince push a bet":2,"Sal raise":7,"Donnie call":9,"Sal wave it back":4,"Vince call":12,"Donnie push a bet":15,"Donnie raise":4,"Sal fold":6,"Vince sip":9,"Sal push the pot":8,"Sal take a fold":12,"Vince fold":6,"Sal nudge":5,"Donnie laugh":8,"Donnie pull in the pot":4,"Sal push a bet":3,"Sal lean in":1,"Sal call":8,"Donnie fold":3,"Vince raise":1,"Vince pull in the pot":3,"Donnie top up":1,"Sal break a roll":1,"Donnie lean in":1,"Sal offer the keys hand":1}; tell ticks {"sal_puffs_faster":8412,"donnie_goes_quiet":7592,"donnie_grins":10152,"vince_toothpick_stops":2312}; Sal puffs begun under sal_puffs_faster 15; Vince laughs 0; the cue D2.r04 on Vince []; things that hit Donnie 0
+[unvoiced] MEASURED seed 2 F1.10 Sal: begun 12 at 8008 14174 21087 28440 33476 39083 43554 48269 52316 57675 61705 68993; ticks due 864; a row of his began in 9 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.2415 (seed 2 tick 14185 Sal eyeSquintRight 0.1198 to 0.3614) under the bound 0.3020 (file step 0.2392, file peak 0.5020); HANDOFF: the most held on the tick before a row 0.4000 (seed 2 tick 8022 eyeSquintLeft, before A9.07 of tick 8022), largest step of the 12 ticks after 0.1307; a blink's own lid step 0.0502
+[unvoiced] MEASURED seed 2 F1.11 Sal: begun 4 at 25228 27832 47748 65252; ticks due 240; a row of his began in 1 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.1190 (seed 2 tick 25239 Sal eyeSquintLeft 0.0617 to 0.1807) under the bound 0.1490 (file step 0.1176, file peak 0.2510); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 2 F1.12 Sal: begun 5 at 9852 11012 36308 56692 63988; ticks due 336; a row of his began in 1 (a second row in 0); he was saying a row at its first tick in 2 (and a row began in it in 1); largest one-tick step 0.0510 (seed 2 tick 11027 Sal eyeBlinkLeft 0.1255 to 0.1765) under the bound 0.0936 (file step 0.0510, file peak 0.3412); HANDOFF: the most held on the tick before a row 0.0922 (seed 2 tick 9858 eyeSquintLeft, before B1.01 of tick 9858), largest step of the 12 ticks after 0.0228; a blink's own lid step 0.0188
+[unvoiced] MEASURED seed 2 F1.17 Vince: begun 3 at 33652 39176 52408; ticks due 216; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0471 (seed 2 tick 33667 Vince noseSneerLeft 0.0275 to 0.0745) under the bound 0.0598 (file step 0.0471, file peak 0.1020); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 2 F1.21 Vince: begun 2 at 48359 69083; ticks due 144; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0863 (seed 2 tick 48374 Vince eyeWideLeft 0.7804 to 0.8667) under the bound 0.2113 (file step 0.0863, file peak 1.0000); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 2 F1.41 Donnie: begun 5 at 8098 14264 33651 52406 57929; ticks due 360; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0667 (seed 2 tick 8112 Donnie browDownLeft 0.3765 to 0.4431) under the bound 0.1451 (file step 0.0667, file peak 0.6275); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0104
+[unvoiced] MEASURED seed 2 F1.42 Donnie: begun 0
+[unvoiced] MEASURED seed 1987 same-act handoffs: []
+[unvoiced] night.first seed 1987, 121132 ticks: heard of the 22 0; begun {"Vince nod":1,"Sal lean back":16,"Sal square the deck":30,"Sal call the ante":23,"Sal sip":23,"Sal act E2.01":1,"Donnie ante":23,"Vince ante":23,"Sal ante":23,"Sal shuffle":23,"Donnie play with his chain":46,"Sal deal":23,"Donnie look at his cards":23,"Vince look at his cards":23,"Sal look at his cards":23,"Sal turn to a man":49,"Vince smooth his jacket":19,"Sal turn to the player":27,"Donnie knock":14,"Donnie drum the rail":48,"Vince call":20,"Sal call":21,"Donnie call":17,"Sal deal the draw":50,"Donnie ask for cards":20,"Donnie sip":20,"Vince ask for cards":15,"Sal dealer draws":16,"Donnie push a bet":29,"Sal puff his cigar":51,"Sal take a fold":26,"Vince fold":13,"Donnie eat a peanut":38,"Sal call for the cards":18,"Sal read a hand":38,"Donnie show his cards":16,"Vince sip":5,"Sal show his cards":12,"Donnie lean back":27,"Sal laugh":15,"Sal pull in the pot":4,"Sal gather the cards":23,"Vince shoot his cuffs":34,"Donnie fix his hair":40,"Donnie laugh":13,"Sal push the pot":19,"Donnie pull in the pot":9,"Sal nudge":10,"Vince push a bet":4,"Sal raise":9,"Donnie raise":5,"Sal fold":11,"Vince raise":7,"Vince show his cards":10,"Vince lean back":14,"Vince pull in the pot":1,"Donnie fold":3,"Vince knock":3,"Sal push a bet":1,"Sal break a roll":1,"Donnie top up":1,"Sal act C2.09":1,"Sal act A11.07":1,"Sal top up":2,"Vince top up":2,"Sal wave it back":2,"Sal knock":2,"Sal act D1.58":1,"Sal good night":1}; tell ticks {"donnie_grins":12356,"sal_puffs_faster":9192,"donnie_goes_quiet":6980,"vince_toothpick_stops":11712}; Sal puffs begun under sal_puffs_faster 11; Vince laughs 0; the cue D2.r04 on Vince [{"tick":34126,"since":34124,"action":"idle","sounded":true}]; things that hit Donnie 0
+[unvoiced] MEASURED seed 1987 F1.10 Sal: begun 18 at 8101 12293 20075 24736 30312 40436 50092 56196 62240 67651 72964 85592; ticks due 1296; a row of his began in 12 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.2415 (seed 1987 tick 20086 Sal eyeSquintRight 0.1198 to 0.3614) under the bound 0.3020 (file step 0.2392, file peak 0.5020); HANDOFF: the most held on the tick before a row 0.4000 (seed 1987 tick 24750 eyeSquintLeft, before A9.20 of tick 24750), largest step of the 12 ticks after 0.1307; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 1987 F1.11 Sal: begun 2 at 17232 105548; ticks due 88; a row of his began in 1 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.1190 (seed 1987 tick 105559 Sal eyeSquintLeft 0.0617 to 0.1807) under the bound 0.1490 (file step 0.1176, file peak 0.2510); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0173; a blink's own lid step 0.0046
+[unvoiced] MEASURED seed 1987 F1.12 Sal: begun 6 at 14332 20316 37844 48568 49524 96480; ticks due 432; a row of his began in 2 (a second row in 0); he was saying a row at its first tick in 1 (and a row began in it in 0); largest one-tick step 0.0510 (seed 1987 tick 14347 Sal eyeBlinkLeft 0.1255 to 0.1765) under the bound 0.0936 (file step 0.0510, file peak 0.3412); HANDOFF: the most held on the tick before a row 0.1843 (seed 1987 tick 49564 eyeSquintLeft, before B1.09 of tick 49564), largest step of the 12 ticks after 0.0228; a blink's own lid step 0.0188
+[unvoiced] MEASURED seed 1987 F1.17 Vince: begun 1 at 20236; ticks due 72; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0471 (seed 1987 tick 20251 Vince noseSneerLeft 0.0275 to 0.0745) under the bound 0.0598 (file step 0.0471, file peak 0.1020); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 1987 F1.21 Vince: begun 2 at 62330 73054; ticks due 144; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0863 (seed 1987 tick 62345 Vince eyeWideLeft 0.7804 to 0.8667) under the bound 0.2113 (file step 0.0863, file peak 1.0000); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 1987 F1.41 Donnie: begun 11 at 8191 20233 30402 40533 56286 67741 85682 94576 103553 107719 117684; ticks due 792; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0667 (seed 1987 tick 8205 Donnie browDownLeft 0.3765 to 0.4431) under the bound 0.1451 (file step 0.0667, file peak 0.6275); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0307
+[unvoiced] MEASURED seed 1987 F1.42 Donnie: begun 0
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.17 on the two nights: every silent reaction of Vince's (lean back, pleased) begins it and nothing else does; the story row D2.r04, the same breath with its voice, is the talk's and is not the act; every cut by another action is printed
+[unvoiced] MEASURED F1.17 on Vince's silent reaction: begun 3 times on seed 2 (33652, 39176, 52408) and 1 on seed 1987 (20236); the story row D2.r04 on his face 0 and 1 times ([{"tick":34126,"since":34124,"action":"idle","sounded":true}]); begun while he was saying a line 0 and 0; a row of his began in the act 0 and 0; cut by another action before its 72 ticks 0 (none); largest one-tick step 0.0471 under 0.0598
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.17 cut by hand: another action 16, 20 and 24 ticks into the reaction takes his face on that tick (the incoming action wins); a lean back that is not pleased and another man's pleased lean back show no nose
+[unvoiced] MEASURED F1.17 cut by hand (another action takes him): 16 ticks in 0.0745 to 0.0000; 20 ticks in 0.0588 to 0.0000; 24 ticks in 0.0000 to 0.0000; the nose on ticks 14 to 22 of the reaction; the file's most 0.1020, its bound 0.0598
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > the spoken handoff on the two nights: a row of his that begins in an act takes the face over 12 ticks, for good, with no step over the bound
+[unvoiced] MEASURED live Sal A3.02 → B1.01, F1.12 9852..9923, row 9858, clear 9870 through last tick
+[unvoiced] MEASURED the spoken handoff, both nights: a row began in 26 acts (1 of them begun while he was saying another); the most an act held on the tick before a row 0.4000 (a cut in one tick would drop that); the largest one-tick step of the 12 ticks after 0.1307
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > the spoken handoff by its ticks: full to the row's first tick, gone 12 ticks later and to the act's end; a second row brings nothing back; a row before the act takes nothing
+[unvoiced] MEASURED the handoff by ticks (F1.12, act 63988..64059, row at 64008, second at 64038): browInnerUp added 0.3176 on the row's first tick, 0.1059 6 ticks later, 0 12 ticks later; largest one-tick step 0.0411 under the bound 0.0936
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > a tick asked for alone (a seek): a saved world gives the face it had, and a second night stepped to the tick with no face asked before gives it too
+[unvoiced] MEASURED seek: 16 worlds saved 6 ticks into a handoff (2:8028 F1.10, 2:9864 F1.12, 2:21124 F1.10, 2:25256 F1.11, 2:28457 F1.10, 2:39103 F1.10, 2:43574 F1.10, 2:48286 F1.10, 1987:8118 F1.10, 1987:12310 F1.10, 1987:17240 F1.11, 1987:24756 F1.10, 1987:49570 F1.12, 1987:56213 F1.10, 1987:62260 F1.10, 1987:67671 F1.10) each give the face they had; a second night of seed 2 stepped to tick 8028 gives it too
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.11 and F1.12 by the puff: variant 1 always F1.12; variants 0 and 2 the cough on about one puff in three, by the seed and the puff's first tick alone; a puff cut short takes its act out over 12 ticks
+[unvoiced] MEASURED the cough: 95 of 300 puffs of variant 0 (first ticks 65060..65359, seed 2); a puff cut short at tick 65183: the act held 0.2510 there, largest one-tick step to nothing 0.0703 under the bound 0.1490
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.42 on the men's own step: a thing that hits Donnie opens his eyes for 72 ticks, his mouth as with no act; a hit on Sal does not
+[unvoiced] F1.42 on the men's step: hit at 40, act on ticks 40..111, eyes wide from tick 42; on the nights (no thing is thrown by the made-up player) hits on Donnie 0 and 0
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.42 hit again in the gasp, on the men's own step with the table's rows by hand: the first gasp plays on, the next comes in under it, nothing adds up, it ends 72 ticks after the last hit; one thing that hits him again, or hits him and then the table, plays on too (his earlier hits are kept, a bounded list); more hits than are kept is the miss that stays
+[unvoiced] MEASURED F1.42 handover (two things, the second as the first goes out): 56 ticks apart least 0.5608 at 102, step 0.0863; 60 ticks apart least 0.5608 at 70, step 0.0863; 66 ticks apart least 0.2804 at 106, step 0.0863; the file's least 0.5608
+[unvoiced] MEASURED F1.42 hit again (men's step, three things at 40, 64, 104): eye wide added 0.7961 at 63, 0.7451 at 64, 0.5608 at 103, 0.5608 at 104; least 0.5608 on 52..164 (the file's least 0.5608), most 1.0000 (the file's most 1.0000), largest one-tick step 0.0863 under 0.2113; last act tick 175, nothing at 176. One thing twice (40, 64): 0.7961 at 63, 0.7451 at 64. One thing three times (40, 52, 64), two things on 52: 0.7961 at 63, 0.7451 at 64, largest step 0.0863, earlier hits kept [40,52]; with the list taken away 0 of 184 ticks differ in the men's state, the sound's rows or the talk. MISS: one thing twelve times on twelve ticks: 8 earlier hits kept at most, largest one-tick step 0.0863 (bound 0.2113)
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.42 on a night by the hands: two dice and a lighter thrown at Donnie hit him three times; the gasp is not begun again, ends 72 ticks after the last hit; his mouth, the talk and the captions are as with no act file
+[unvoiced] MEASURED F1.42 by the hands (night.later seed 1987, ticks 230..529): hits on Donnie dice.0 289, dice.1 289, lighter 345; eye wide added 0.0000 at 344, 0.0000 at 345, 0.0110 at 346; least 0.5608 where the gasp has his face (301..323 and 357..405; his own line begins at 323 and has his face from 335, eye wide added 0.0000 there), most 1.0000, largest one-tick step 0.0863 under 0.2113; last act tick 416; rows said in the 300 ticks 2 (C7.09@323 H1.09@478), captions differing from the night with no act file on 0 of 300 ticks
+
+ ✓ |unit| tests/faces.unvoiced.test.ts (91 tests) 133128ms
+     ✓ a tick asked for alone (a seek): a saved world gives the face it had, and a second night stepped to the tick with no face asked before gives it too  4052ms
+     ✓ F1.42 on a night by the hands: two dice and a lighter thrown at Donnie hit him three times; the gasp is not begun again, ends 72 ticks after the last hit; his mouth, the talk and the captions are as with no act file  3638ms
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "call for the cards", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINT, cut by "call for the cards" | sal.action.sip.1 cut at step 1 | the first 10 drawn steps from the cut, mm | R 2.3 6.1 9.7 15.3 24.4 35.2 38.2 29.7 18.0 5.8 | the cutter's own R 0.0 0.8 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6 | L 29.1 14.6 19.0 14.5 33.4 41.6 41.2 43.0 31.5 11.1 | the cutter's own L 0.0 0.8 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6
+CUT POINT, cut by "call for the cards" | sal.action.sip.1 cut at step 2 | the first 10 drawn steps from the cut, mm | R 4.7 5.4 10.3 15.7 24.6 34.7 37.3 28.2 16.8 5.4 | the cutter's own R 0.0 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6 0.5 | L 13.6 15.8 14.4 12.0 36.0 40.1 38.5 39.6 29.0 10.2 | the cutter's own L 0.0 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6 0.5
+CUT POINT, cut by "call for the cards" | sal.action.sip.2 cut at step 1 | the first 10 drawn steps from the cut, mm | R 2.3 6.1 9.7 15.3 24.4 35.2 38.2 29.7 18.0 5.8 | the cutter's own R 0.0 0.8 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6 | L 29.1 14.6 19.0 14.5 33.4 41.6 41.2 43.0 31.5 11.1 | the cutter's own L 0.0 0.8 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6
+CUT POINT, cut by "call for the cards" | sal.action.sip.2 cut at step 2 | the first 10 drawn steps from the cut, mm | R 4.2 5.7 10.5 15.7 24.4 34.2 36.6 27.9 16.7 5.4 | the cutter's own R 0.0 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6 0.5 | L 14.4 16.0 13.1 12.8 35.8 40.0 38.4 39.6 29.0 10.2 | the cutter's own L 0.0 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6 0.5
+CUT POINT, cut by "call for the cards" | sal.action.sip.3 cut at step 1 | the first 10 drawn steps from the cut, mm | R 2.3 6.1 9.7 15.3 24.4 35.2 38.2 29.7 18.0 5.8 | the cutter's own R 0.0 0.8 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6 | L 29.1 14.6 19.0 14.5 33.4 41.6 41.2 43.0 31.5 11.1 | the cutter's own L 0.0 0.8 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6
+CUT POINT, cut by "call for the cards" | sal.action.sip.3 cut at step 2 | the first 10 drawn steps from the cut, mm | R 4.7 5.4 10.3 15.7 24.6 34.7 37.3 28.3 16.9 5.4 | the cutter's own R 0.0 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6 0.5 | L 13.7 15.8 14.4 12.1 36.0 40.1 38.5 39.6 29.0 10.2 | the cutter's own L 0.0 0.8 0.8 0.8 0.8 0.7 0.7 0.6 0.6 0.5
+CUT POINTS, cut by "call for the cards", over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.2 cut at step 38, hand_R 54.8 mm (the cutter's own 0.4 mm), 13 steps after the cut, 54.4 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it
+MEASURED walk home, cut by "call for the cards": 0 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (0 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 0 on sips cut before that. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "deal the draw", over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.2 cut at step 38, hand_R 54.8 mm (the cutter's own 34.0 mm), 13 steps after the cut, 20.9 mm over it; sal.action.sip.1 cut at step 8, hand_L 113.8 mm (the cutter's own 58.3 mm), 4 steps after the cut, 55.5 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.1 cut at step 8, hand_L 104.4 mm (the cutter's own 35.4 mm), 5 steps after the cut, 68.9 mm over it
+MEASURED walk home, cut by "deal the draw": 3 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (3 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 3 on sips cut before that; the worst sal.action.sip.1 cut at step 8, hand_L 104.4 mm (the cutter's own 35.4 mm), 5 steps after the cut. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "ante", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "ante", over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.2 cut at step 6, hand_R 81.4 mm (the cutter's own 83.5 mm), 9 steps after the cut, -2.0 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it
+MEASURED walk home, cut by "ante": 0 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (0 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 0 on sips cut before that. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "look at his cards", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "look at his cards", over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.3 cut at step 8, hand_R 60.6 mm (the cutter's own 2.2 mm), 5 steps after the cut, 58.4 mm over it; sal.action.sip.1 cut at step 8, hand_L 76.1 mm (the cutter's own 25.8 mm), 2 steps after the cut, 50.3 mm over it. The step furthest over the cutter's own: sal.action.sip.3 cut at step 8, hand_R 60.6 mm (the cutter's own 2.2 mm), 5 steps after the cut, 58.4 mm over it; sal.action.sip.1 cut at step 8, hand_L 76.1 mm (the cutter's own 25.8 mm), 2 steps after the cut, 50.3 mm over it
+MEASURED walk home, cut by "look at his cards": 0 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (0 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 0 on sips cut before that. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "idle", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "idle", over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.2 cut at step 38, hand_R 54.8 mm (the cutter's own 0.4 mm), 13 steps after the cut, 54.4 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it
+MEASURED walk home, cut by "idle": 0 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (0 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 0 on sips cut before that. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "shuffle", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "shuffle", over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.1 cut at step 44, hand_R 165.0 mm (the cutter's own 165.0 mm), 44 steps after the cut, 0.0 mm over it; sal.action.sip.2 cut at step 7, hand_L 192.3 mm (the cutter's own 187.5 mm), 9 steps after the cut, 4.8 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it
+MEASURED walk home, cut by "shuffle": 0 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (0 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 0 on sips cut before that. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.9 mm (sal.action.sip.1 cut at step 15, hand_R 60.4 mm (the cutter's own 59.5 mm), 18 steps after the cut), held at 30.0 mm
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", his look on Vince, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "deal the draw", his look on Vince, over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.3 cut at step 29, hand_R 56.3 mm (the cutter's own 34.8 mm), 27 steps after the cut, 21.5 mm over it; sal.action.sip.1 cut at step 8, hand_L 118.8 mm (the cutter's own 60.8 mm), 4 steps after the cut, 57.9 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.1 cut at step 8, hand_L 108.7 mm (the cutter's own 34.2 mm), 5 steps after the cut, 74.4 mm over it
+MEASURED walk home, cut by "deal the draw", his look on Vince: 5 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (5 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 5 on sips cut before that; the worst sal.action.sip.1 cut at step 8, hand_L 108.7 mm (the cutter's own 34.2 mm), 5 steps after the cut. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 46.0 mm (sal.action.sip.3 cut at step 35, hand_L 89.1 mm (the cutter's own 43.1 mm), 26 steps after the cut), held at 30.0 mm
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "call the ante", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "call the ante", over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.2 cut at step 65, hand_R 57.0 mm (the cutter's own 46.2 mm), 12 steps after the cut, 10.7 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it
+MEASURED walk home, cut by "call the ante": 0 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (0 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 0 on sips cut before that. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "push the pot", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "push the pot", over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.1 cut at step 23, hand_R 115.9 mm (the cutter's own 111.7 mm), 26 steps after the cut, 4.2 mm over it; sal.action.sip.2 cut at step 49, hand_L 124.7 mm (the cutter's own 122.9 mm), 26 steps after the cut, 1.7 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.3 cut at step 8, hand_L 80.2 mm (the cutter's own 28.9 mm), 5 steps after the cut, 51.3 mm over it
+MEASURED walk home, cut by "push the pot": 0 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (0 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 0 on sips cut before that. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 14.7 mm (sal.action.sip.1 cut at step 18, hand_L 69.4 mm (the cutter's own 54.7 mm), 22 steps after the cut), held at 30.0 mm
+MEASURED walk home, cut by "push the pot", his right hand over his money: 0 of 12545 drawn steps (the cut to 64 steps after it, 193 cut points) with a point under the piles' top (0.819 m, 16 things) inside his money's box, of 25 points read on each (17 joints of his right forearm, hand and fingers, 5 fingertips, 3 along his forearm); the deepest 0.0 mm
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "idle" as he begins to say A3.07, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "idle" as he begins to say A3.07, over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.2 cut at step 38, hand_R 54.8 mm (the cutter's own 0.4 mm), 13 steps after the cut, 54.4 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it
+MEASURED walk home, cut by "idle" as he begins to say A3.07: 0 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (0 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 0 on sips cut before that. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+MEASURED walk home, cut by "idle" as he begins to say A3.07, the hold of his left hand: its largest drawn step 50.6 mm (sal.action.sip.3 cut at step 29, 0 steps after the cut)
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "idle" as he begins to say E1.07, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "idle" as he begins to say E1.07, over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.2 cut at step 38, hand_R 54.8 mm (the cutter's own 0.4 mm), 13 steps after the cut, 54.4 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it
+MEASURED walk home, cut by "idle" as he begins to say E1.07: 0 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (0 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 0 on sips cut before that. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+MEASURED walk home, cut by "idle" as he begins to say E1.07, the hold of his left hand: its largest drawn step 50.6 mm (sal.action.sip.3 cut at step 29, 0 steps after the cut)
+
+ ❯ |unit| tests/scene.sal.walkhome-cutters.test.ts (34 tests | 5 failed) 217314ms
+     ✓ row 6, cut by "call for the cards", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  14372ms
+     ✓ row 6, cut by "call for the cards", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 0ms
+     ✓ row 6, cut by "call for the cards": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 0ms
+     ✓ row 6, cut by "deal the draw", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  22521ms
+     × row 6, cut by "deal the draw", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 10ms
+     × row 6, cut by "deal the draw": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 1ms
+     ✓ row 6, cut by "ante", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  16363ms
+     ✓ row 6, cut by "ante", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 0ms
+     ✓ row 6, cut by "ante": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 0ms
+     ✓ row 6, cut by "look at his cards", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  24626ms
+     ✓ row 6, cut by "look at his cards", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 0ms
+     ✓ row 6, cut by "look at his cards": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 0ms
+     ✓ row 6, cut by "idle", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  14348ms
+     ✓ row 6, cut by "idle", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 2ms
+     ✓ row 6, cut by "idle": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 0ms
+     ✓ row 6, cut by "shuffle", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  24789ms
+     ✓ row 6, cut by "shuffle", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 0ms
+     ✓ row 6, cut by "shuffle": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 0ms
+     × row 6, cut by "deal the draw", his look on Vince, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm 26383ms
+     × row 6, cut by "deal the draw", his look on Vince, the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 1ms
+     × row 6, cut by "deal the draw", his look on Vince: the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 1ms
+     ✓ row 6, cut by "call the ante", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  15627ms
+     ✓ row 6, cut by "call the ante", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 0ms
+     ✓ row 6, cut by "call the ante": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 0ms
+     ✓ row 6, cut by "push the pot", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  27787ms
+     ✓ row 6, cut by "push the pot", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 0ms
+     ✓ row 6, cut by "push the pot": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 0ms
+     ✓ row 8, cut by "push the pot": on every drawn step from the cut to idle, no joint or fingertip of his right hand and no point of his right forearm stands under his piles' top inside his money's box (0 mm) 1ms
+     ✓ row 6, cut by "idle" as he begins to say A3.07, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  14887ms
+     ✓ row 6, cut by "idle" as he begins to say A3.07, the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 0ms
+     ✓ row 6, cut by "idle" as he begins to say A3.07: the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 0ms
+     ✓ row 6, cut by "idle" as he begins to say E1.07, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  14977ms
+     ✓ row 6, cut by "idle" as he begins to say E1.07, the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 0ms
+     ✓ row 6, cut by "idle" as he begins to say E1.07: the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 0ms
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > the key's own place: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "the key's own place": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 20.4 mm (flat 5.7), at touch 20.4 at let go 17.7; nearest bone of the hand most 20.4 mm; hold's longest step while the plan has him 43.0 mm at age 21 (on the reach 33.0); tied: takes 0, moved false
+KEYS film "the key's own place": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 20.4 mm (flat 5.7), at touch 20.4 at let go 17.7; nearest bone of the hand most 20.4 mm; hold's longest step while the plan has him 43.0 mm at age 21 (on the reach 33.0); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: his far right, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: his far right, at the line": side R; ring from -150.0,744.0,0.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13799; drawn first moved 13754 down 13799; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 27.5 mm (flat 15.2), at touch 27.5 at let go 17.7; nearest bone of the hand most 27.5 mm; hold's longest step while the plan has him 41.1 mm at age 21 (on the reach 35.5); tied: takes 0, moved false
+KEYS film "mouse: his far right, at the line": side R; ring from -150.0,744.0,0.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13799; drawn first moved 13754 down 13799; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 27.5 mm (flat 15.2), at touch 27.5 at let go 17.7; nearest bone of the hand most 27.5 mm; hold's longest step while the plan has him 41.1 mm at age 21 (on the reach 35.5); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: his far left, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: his far left, at the line": side R; ring from 150.0,744.0,0.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 18.7 mm (flat 1.8), at touch 18.2 at let go 17.7; nearest bone of the hand most 18.7 mm; hold's longest step while the plan has him 49.3 mm at age 7 (on the reach 49.3); tied: takes 0, moved false
+KEYS film "mouse: his far left, at the line": side R; ring from 150.0,744.0,0.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 18.7 mm (flat 1.8), at touch 18.2 at let go 17.7; nearest bone of the hand most 18.7 mm; hold's longest step while the plan has him 49.3 mm at age 7 (on the reach 49.3); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: toward the player, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: toward the player, at the line": side R; ring from 0.0,744.0,59.6 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13804; drawn first moved 13754 down 13804; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 19.0 mm (flat 2.4), at touch 17.2 at let go 17.7; nearest bone of the hand most 19.0 mm; hold's longest step while the plan has him 45.0 mm at age 19 (on the reach 40.4); tied: takes 0, moved false
+KEYS film "mouse: toward the player, at the line": side R; ring from 0.0,744.0,59.6 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13804; drawn first moved 13754 down 13804; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 19.0 mm (flat 2.4), at touch 17.2 at let go 17.7; nearest bone of the hand most 19.0 mm; hold's longest step while the plan has him 45.0 mm at age 19 (on the reach 40.4); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: the player's left corner: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: the player's left corner": side R; ring from -106.1,744.8,106.1 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13787; drawn first moved 13754 down 13787; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 18.7 mm (flat 1.2), at touch 16.5 at let go 16.9; nearest bone of the hand most 18.7 mm; hold's longest step while the plan has him 48.9 mm at age 21 (on the reach 41.6); tied: takes 0, moved false
+KEYS film "mouse: the player's left corner": side R; ring from -106.1,744.8,106.1 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13787; drawn first moved 13754 down 13787; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 18.7 mm (flat 1.2), at touch 16.5 at let go 16.9; nearest bone of the hand most 18.7 mm; hold's longest step while the plan has him 48.9 mm at age 21 (on the reach 41.6); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: the player's right corner: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: the player's right corner": side R; ring from 106.1,744.8,106.1 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13787; drawn first moved 13754 down 13787; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 18.0 mm (flat 1.7), at touch 16.5 at let go 16.9; nearest bone of the hand most 18.0 mm; hold's longest step while the plan has him 52.8 mm at age 7 (on the reach 52.8); tied: takes 0, moved false
+KEYS film "mouse: the player's right corner": side R; ring from 106.1,744.8,106.1 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13787; drawn first moved 13754 down 13787; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 18.0 mm (flat 1.7), at touch 16.5 at let go 16.9; nearest bone of the hand most 18.0 mm; hold's longest step while the plan has him 52.8 mm at age 7 (on the reach 52.8); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: toward Sal, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: toward Sal, at the line": side R; ring from 0.0,744.0,-150.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13763; cut -1; world first moved 13754 down 13784; drawn first moved 13754 down 13784; cues 13754; plan 13744..13798; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 18.2 mm (flat 0.4), at touch 17.8 at let go 17.7; nearest bone of the hand most 18.2 mm; hold's longest step while the plan has him 41.9 mm at age 17 (on the reach 30.9); tied: takes 0, moved false
+KEYS film "mouse: toward Sal, at the line": side R; ring from 0.0,744.0,-150.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13763; cut -1; world first moved 13754 down 13784; drawn first moved 13754 down 13784; cues 13754; plan 13744..13798; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 18.2 mm (flat 0.4), at touch 17.8 at let go 17.7; nearest bone of the hand most 18.2 mm; hold's longest step while the plan has him 41.9 mm at age 17 (on the reach 30.9); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: the place of seed 38139: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: the place of seed 38139": side R; ring from -7.5,744.0,57.6 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13803; drawn first moved 13754 down 13803; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 19.0 mm (flat 2.6), at touch 17.5 at let go 17.7; nearest bone of the hand most 19.0 mm; hold's longest step while the plan has him 44.8 mm at age 19 (on the reach 39.4); tied: takes 0, moved false
+KEYS film "mouse: the place of seed 38139": side R; ring from -7.5,744.0,57.6 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13803; drawn first moved 13754 down 13803; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 19.0 mm (flat 2.6), at touch 17.5 at let go 17.7; nearest bone of the hand most 19.0 mm; hold's longest step while the plan has him 44.8 mm at age 19 (on the reach 39.4); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > a tied keys hand: no take and the ring where it lay; lost on the deal after, he takes it
+KEYS rough "tied, then lost": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 16236; action 16280..16304; grab 16290 release 16299; touch 16289 letGo 16304; cut -1; world first moved 16290 down 16337; drawn first moved 16290 down 16337; cues 16290; plan 16280..16339; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 19.2 mm (flat 3.1), at touch 19.2 at let go 17.7; nearest bone of the hand most 19.2 mm; hold's longest step while the plan has him 43.1 mm at age 13 (on the reach 33.0); tied: takes 0, moved false
+KEYS film "tied, then lost": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 16236; action 16280..16304; grab 16290 release 16299; touch 16289 letGo 16304; cut -1; world first moved 16290 down 16337; drawn first moved 16290 down 16337; cues 16290; plan 16280..16339; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 19.2 mm (flat 3.1), at touch 19.2 at let go 17.7; nearest bone of the hand most 19.2 mm; hold's longest step while the plan has him 43.1 mm at age 13 (on the reach 33.0); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > cut before the grab: the table sends the ring alone, with no cue, and his hand goes out with no step
+KEYS rough "cut at age 3": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch -1 letGo -1; cut 13747; world first moved 13750 down 13797; drawn first moved 13750 down 13797; cues ; plan 13744..13759; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 0.0 mm (flat 0.0), at touch - at let go -; nearest bone of the hand most 0.0 mm; hold's longest step while the plan has him 57.0 mm at age 16 (on the reach 0.0); tied: takes 0, moved false
+KEYS film "cut at age 3": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch -1 letGo -1; cut 13747; world first moved 13750 down 13797; drawn first moved 13750 down 13797; cues ; plan 13744..13759; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 0.0 mm (flat 0.0), at touch - at let go -; nearest bone of the hand most 0.0 mm; hold's longest step while the plan has him 57.0 mm at age 16 (on the reach 0.0); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > cut while he carries it: the ring leaves his hold on the cut and goes on alone; no step of the hold
+KEYS rough "cut at age 12": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut 13756; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13771; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 20.4 mm (flat 5.7), at touch 20.4 at let go 17.6; nearest bone of the hand most 20.4 mm; hold's longest step while the plan has him 42.9 mm at age 13 (on the reach 33.0); tied: takes 0, moved false
+KEYS film "cut at age 12": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut 13756; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13771; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 20.4 mm (flat 5.7), at touch 20.4 at let go 17.6; nearest bone of the hand most 20.4 mm; hold's longest step while the plan has him 42.9 mm at age 13 (on the reach 33.0); tied: takes 0, moved false
+
+ ✓ |unit| tests/scene.sal.keys-take.test.ts (11 tests) 83428ms
+     ✓ the key's own place: the ring leaves the felt under his hold and rides it to its place, both tiers  11295ms
+     ✓ mouse: his far right, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers  8080ms
+     ✓ mouse: his far left, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers  7679ms
+     ✓ mouse: toward the player, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers  7086ms
+     ✓ mouse: the player's left corner: the ring leaves the felt under his hold and rides it to its place, both tiers  6862ms
+     ✓ mouse: the player's right corner: the ring leaves the felt under his hold and rides it to its place, both tiers  6919ms
+     ✓ mouse: toward Sal, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers  6856ms
+     ✓ mouse: the place of seed 38139: the ring leaves the felt under his hold and rides it to its place, both tiers  6836ms
+     ✓ a tied keys hand: no take and the ring where it lay; lost on the deal after, he takes it  8256ms
+     ✓ cut before the grab: the table sends the ring alone, with no cue, and his hand goes out with no step  6701ms
+     ✓ cut while he carries it: the ring leaves his hold on the cut and goes on alone; no step of the hold  6854ms
+stdout | tests/men.vince-pick.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/men.vince-pick.test.ts > a lower hit, a catch on the same path, and opening a motionless hand cause no withdrawal
+{"release":1594,"velocity":[-1.835,1.25,-1.57],"start":959,"hit":1608,"caught":false,"held":false,"lost":-1,"since":-1,"seat":-1,"done":-1}
+{"release":1500,"velocity":[-1.835,1.55,-1.57],"start":959,"hit":1515,"caught":true,"held":true,"lost":-1,"since":-1,"seat":-1,"done":-1}
+{"release":1594,"velocity":[0,0,0],"start":959,"hit":-1,"caught":false,"held":false,"lost":-1,"since":-1,"seat":-1,"done":-1}
+
+stdout | tests/men.vince-pick.test.ts > the purchased ball crosses both picks before the solid, then Vince himself fits one and restores the guard
+film air 1608 [ -0.6575668029422701, 1.1907187499999998, 0.10851232663794842 ] { pick: -0.012298959804312306, skin: 0.02555297911494553 }
+rough air 1608 [ -0.6575668029422701, 1.1907187499999998, 0.10851232663794842 ] { pick: -0.013813477984001309, skin: 0.025679134252104323 }
+film seat 1788 { d: 6.332273097321046e-8, surface: 0.002450448059777212 }
+rough seat 1788 { d: 6.332606357911865e-8, surface: 0.0024504480251211214 }
+{"release":1594,"velocity":[-1.835,1.55,-1.57],"start":959,"hit":1609,"caught":false,"held":false,"lost":1609,"since":1724,"seat":1788,"done":1884}
+largest wrist step 0.029905006546640234
+fresh grab [ 2094 ] true
+
+stdout | tests/men.vince-pick.test.ts > the cutter targets the protected point and the man's existing push-away keeps the pick
+held cutter [ 402 ] 0.052999999999999936
+
+ ✓ |unit| tests/men.vince-pick.test.ts (5 tests) 17044ms
+   ✓ a lower hit, a catch on the same path, and opening a motionless hand cause no withdrawal  10580ms
+   ✓ the purchased ball crosses both picks before the solid, then Vince himself fits one and restores the guard  4293ms
+   ✓ the cutter targets the protected point and the man's existing push-away keeps the pick  2122ms
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > the key's own place, rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK rough "the key's own place": copies 13698..13834, since 13744, plan 13744..13803, cut -1; 53 parts; cold seek: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; 30 Hz: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; every fourth: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; one dropped: 135 drawn (60 in the plan), 0 differ, most 0.0 mm; seek, then next: 136 drawn (60 in the plan), 0 differ, most 0.0 mm; twice: 136 drawn (60 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > the key's own place, film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK film "the key's own place": copies 13698..13834, since 13744, plan 13744..13803, cut -1; 53 parts; cold seek: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; 30 Hz: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; every fourth: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; one dropped: 135 drawn (60 in the plan), 0 differ, most 0.0 mm; seek, then next: 136 drawn (60 in the plan), 0 differ, most 0.0 mm; twice: 136 drawn (60 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > mouse: the player's right corner, rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK rough "mouse: the player's right corner": copies 13698..13834, since 13744, plan 13744..13803, cut -1; 53 parts; cold seek: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; 30 Hz: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; every fourth: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; one dropped: 135 drawn (60 in the plan), 0 differ, most 0.0 mm; seek, then next: 136 drawn (60 in the plan), 0 differ, most 0.0 mm; twice: 136 drawn (60 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > mouse: the player's right corner, film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK film "mouse: the player's right corner": copies 13698..13834, since 13744, plan 13744..13803, cut -1; 53 parts; cold seek: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; 30 Hz: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; every fourth: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; one dropped: 135 drawn (60 in the plan), 0 differ, most 0.0 mm; seek, then next: 136 drawn (60 in the plan), 0 differ, most 0.0 mm; twice: 136 drawn (60 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > cut before the grab (age 3), rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK rough "cut before the grab (age 3)": copies 13698..13790, since 13744, plan 13744..13759, cut 13747; 53 parts; cold seek: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; 30 Hz: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; every fourth: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; one dropped: 91 drawn (16 in the plan), 0 differ, most 0.0 mm; seek, then next: 92 drawn (16 in the plan), 0 differ, most 0.0 mm; twice: 92 drawn (16 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > cut before the grab (age 3), film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK film "cut before the grab (age 3)": copies 13698..13790, since 13744, plan 13744..13759, cut 13747; 53 parts; cold seek: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; 30 Hz: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; every fourth: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; one dropped: 91 drawn (16 in the plan), 0 differ, most 0.0 mm; seek, then next: 92 drawn (16 in the plan), 0 differ, most 0.0 mm; twice: 92 drawn (16 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > seeds 5, 6, 3 and 1, the made-up player: twelve rows are heard, each after its own physical trigger and inside its window; nothing booked inside any; whole where no line starts inside, cut short only for a line the player's own move brings (seed 1 his raise); Donnie's sigh at a drink is heard whole on seed 20, on the first tick the rules leave free, and on seeds 6 and 3 no tick of its window is free
+THE ROWS ON A REAL PATH (night.first, capture, the made-up player, the list read)
+seed 5 Vince F1.22 "move: Vince folds": trigger 5215, sound 5460 to 5514, whole
+seed 5 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 26864, sound 26916 to 26980, whole
+seed 5 Vince F1.20 "drink_poured_for Vince": trigger 34350, sound 34467 to 34519, whole
+seed 5 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 39020, sound 39072 to 39136, whole
+seed 5 Vince F1.23 "move_refused, not out of turn": trigger 67085, sound 67145 to 67182, whole
+seed 5 Vince F1.18 "move: You check, Vince still in the hand": trigger 68868, sound 69007 to 69053, whole
+seed 5 Sal F1.06 "pot_ended at a showdown he showed at and lost": trigger 74865, sound 75024 to 75078, whole
+seed 5 Sal F1.06 "pot_ended at a showdown he showed at and lost": trigger 88758, sound 88929 to 88983, whole
+seed 5 Vince F1.18 "move: You check, Vince still in the hand": trigger 90518, sound 90657 to 90703, whole
+seed 5 Vince F1.25 "move_refused: out of turn (a warning)": trigger 94138, sound 94189 to 94243, whole
+seed 5: wants held (once a want and a cause): by a line due 9, by a step due 9, by a nudge due 0, on a step with a happening 9
+seed 5: keyed and not heard (row, times keyed): F1.08 0, F1.19 1, F1.24 1, F1.26 0, F1.27 0, F1.29 3, F1.45 0
+seed 6 Vince F1.29 "move: Vince raises": trigger 11189, sound 11240 to 11301, whole
+seed 6 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 12632, sound 12684 to 12748, whole
+seed 6 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 26316, sound 26368 to 26432, whole
+seed 6 Vince F1.18 "move: You check, Vince still in the hand": trigger 28282, sound 28450 to 28496, whole
+seed 6 Vince F1.22 "move: Vince folds": trigger 34937, sound 35159 to 35213, whole
+seed 6 Vince F1.23 "move_refused, not out of turn": trigger 46074, sound 46125 to 46162, whole
+seed 6 Vince F1.22 "move: Vince folds": trigger 54778, sound 55209 to 55263, whole
+seed 6 Sal F1.06 "pot_ended at a showdown he showed at and lost": trigger 94785, sound 94944 to 94998, whole
+seed 6 Vince F1.29 "move: Vince raises": trigger 98808, sound 98859 to 98920, whole
+seed 6: wants held (once a want and a cause): by a line due 9, by a step due 17, by a nudge due 0, on a step with a happening 9
+seed 6: keyed and not heard (row, times keyed): F1.08 2, F1.19 1, F1.20 0, F1.24 0, F1.25 4, F1.26 0, F1.27 0, F1.45 1
+seed 6: a drink poured for Donnie on 70738, window 70789 to 71179: no free tick, no sigh; ticks kept off by rule: a line 364, his business 27
+seed 3 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 7644, sound 7696 to 7760, whole
+seed 3 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 11992, sound 12044 to 12108, whole
+seed 3 Vince F1.18 "move: You check, Vince still in the hand": trigger 35873, sound 36012 to 36058, whole
+seed 3 Vince F1.23 "move_refused, not out of turn": trigger 38597, sound 38648 to 38685, whole
+seed 3 Vince F1.29 "move: Vince raises": trigger 70590, sound 70641 to 70702, whole
+seed 3 Vince F1.18 "move: You check, Vince still in the hand": trigger 76285, sound 76459 to 76505, whole
+seed 3 Vince F1.29 "move: Vince raises": trigger 85250, sound 85301 to 85362, whole
+seed 3 Vince F1.27 "the first line of a longer story Donnie tells starts, its moment with no cue of this sound (D2.m02)": trigger 87826, sound 87917 to 87969, under its line
+seed 3: wants held (once a want and a cause): by a line due 4, by a step due 11, by a nudge due 0, on a step with a happening 5
+seed 3: keyed and not heard (row, times keyed): F1.06 9, F1.08 2, F1.19 0, F1.20 0, F1.22 4, F1.24 1, F1.25 2, F1.26 0, F1.45 1
+seed 3: a drink poured for Donnie on 4620, window 4671 to 5061: no free tick, no sigh; ticks kept off by rule: a line 391
+seed 1 Sal F1.08 "nudge_due, the second nudge or a later one": trigger 12267, sound 12428 to 12452 of 12495: CUT for Sal's B1.11 (B1.m04) on 12455, after the player's move raise on 12444; stop row 12451, fade 4
+seed 1 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 34552, sound 34604 to 34668, whole
+seed 1 Vince F1.19 "cards_swapped: You draw none or one, Vince still in the hand": trigger 37161, sound 37300 to 37343, whole
+seed 1 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 44292, sound 44344 to 44408, whole
+seed 1 Vince F1.22 "move: Vince folds": trigger 53499, sound 53822 to 53876, whole
+seed 1 Vince F1.20 "drink_poured_for Vince": trigger 59261, sound 59378 to 59430, whole
+seed 1 Vince F1.29 "move: Vince raises": trigger 64345, sound 64396 to 64457, whole
+seed 1 Vince F1.18 "move: You check, Vince still in the hand": trigger 69933, sound 70098 to 70144, whole
+seed 1 Vince F1.29 "move: Vince raises": trigger 84083, sound 84134 to 84195, whole
+seed 1 Vince F1.18 "move: You check, Vince still in the hand": trigger 88574, sound 88713 to 88759, whole
+seed 1: wants held (once a want and a cause): by a line due 6, by a step due 13, by a nudge due 0, on a step with a happening 7
+seed 1: keyed and not heard (row, times keyed): F1.06 6, F1.23 1, F1.24 0, F1.25 1, F1.26 0, F1.27 0, F1.45 0
+seed 20 Vince F1.20 "drink_poured_for Vince": trigger 23305, sound 23652 to 23704, whole
+seed 20 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 26432, sound 26484 to 26548, whole
+seed 20 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 41380, sound 41432 to 41496, whole
+seed 20 Vince F1.27 "the first line of a longer story Donnie tells starts, its moment with no cue of this sound (D2.m02)": trigger 42106, sound 42197 to 42249, under its line
+seed 20 Donnie F1.45 "drink_poured_for Donnie": trigger 56238, sound 56653 to 56720, whole
+seed 20 Vince F1.23 "move_refused, not out of turn": trigger 58488, sound 58539 to 58576, whole
+seed 20 Vince F1.23 "move_refused, not out of turn": trigger 74352, sound 74403 to 74440, whole
+seed 20 Vince F1.29 "move: Vince raises": trigger 76420, sound 76471 to 76532, whole
+seed 20 Vince F1.18 "move: You check, Vince still in the hand": trigger 79660, sound 79799 to 79845, whole
+seed 20 Vince F1.18 "move: You check, Vince still in the hand": trigger 116092, sound 116231 to 116277, whole
+seed 20: wants held (once a want and a cause): by a line due 11, by a step due 19, by a nudge due 0, on a step with a happening 12
+seed 20: keyed and not heard (row, times keyed): F1.06 6, F1.08 1, F1.19 1, F1.22 13, F1.24 0, F1.25 3, F1.26 0
+seed 20: a drink poured for Donnie on 56238, window 56289 to 56679: first free tick 56653, the sigh on 56653; ticks kept off by rule: a line 364
+seed 20: a drink poured for Donnie on 100326, window 100377 to 100767: no free tick, no sigh; ticks kept off by rule: his mouth 30, booked 87, a line 274
+seed 6, the boundary: his next business was due on 71209; Donnie begins "fix his hair" (variant 1) on 71212, until 71296
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > seeds 6 and 1, where a sound is cut short for a line the player's move brings (seed 1, his raise): the same lines, happenings and actions on the same ticks with the sounds and without
+night.first seed 1, 99563 ticks, 511 lines the same with and without; Sal's F1.08 12428 to 12452 (cut for the line on 12455); his face wore the row on 24 ticks
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > cut while he carries it (age 12), rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK rough "cut while he carries it (age 12)": copies 13698..13802, since 13744, plan 13744..13771, cut 13756; 53 parts; cold seek: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; 30 Hz: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; every fourth: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; one dropped: 103 drawn (28 in the plan), 0 differ, most 0.0 mm; seek, then next: 104 drawn (28 in the plan), 0 differ, most 0.0 mm; twice: 104 drawn (28 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > cut while he carries it (age 12), film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK film "cut while he carries it (age 12)": copies 13698..13802, since 13744, plan 13744..13771, cut 13756; 53 parts; cold seek: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; 30 Hz: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; every fourth: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; one dropped: 103 drawn (28 in the plan), 0 differ, most 0.0 mm; seek, then next: 104 drawn (28 in the plan), 0 differ, most 0.0 mm; twice: 104 drawn (28 in the plan), 0 differ, most 0.0 mm
+
+ ✓ |unit| tests/scene.sal.keys-seek.test.ts (8 tests) 76224ms
+     ✓ the key's own place, rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  15600ms
+     ✓ the key's own place, film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  7533ms
+     ✓ mouse: the player's right corner, rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  14231ms
+     ✓ mouse: the player's right corner, film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  7203ms
+     ✓ cut before the grab (age 3), rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  11200ms
+     ✓ cut before the grab (age 3), film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  4060ms
+     ✓ cut while he carries it (age 12), rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  11273ms
+     ✓ cut while he carries it (age 12), film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  5122ms
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > seed 19: Vince's huh in the showdown's wait on the player's cards is cut short for Sal's call of them, the line the player's own show brings
+THE PLAYER'S SHOW AT A SHOWDOWN (night.first seed 19)
+seed 19 Vince F1.24 "player_all_in, the first of the night": trigger 44724, sound 45600 to 45627 of 45646: CUT for Sal's A8.07 (A8.m04) on 45630, after the player's hand_shown at his own step show on 45619; stop row 45626, fade 4
+seed 19: wants held (once a want and a cause): by a line due 7, by a step due 6, by a nudge due 0, on a step with a happening 7
+
+ ✓ |unit| tests/B16922/reservation.test.ts (14 tests) 19299ms
+   ✓ natural 1987 night.first: imminent B1.09 protects the first step of F1.11  13312ms
+   ✓ real capture: stock bytes, sparse evidence, same speaker only and identical offline decisions  5931ms
+ ✓ |unit| tests/faces.wordless-start.test.ts (3 tests) 16ms
+ ✓ |unit| tests/B16922/offline.test.ts (1 test) 10763ms
+   ✓ live reader and stock offline walker agree on real private F1.43  10759ms
+stdout | tests/scene.sal.money-top-landing.test.ts > the top the lift over his money reads where stacks on a way come to stand (B5529 (1)) > row 1, the eight stacks of seed 1987's top up at tick 81,756: the top moves in no tick by more than the tallest's height over its path's ticks, and never goes down
+the top's largest move in one tick: 1.77 mm at tick 81810 (bar 1.77 mm); ticks it went down: 0; at 81,788 35.00 mm, at 81,789 35.00 mm over the felt
+
+ ✓ |unit| tests/scene.sal.money-top-landing.test.ts (2 tests) 6ms
+ ✓ |unit| tests/faces.wordless-syllables.test.ts (2 tests) 11ms
+ ✓ |unit| tests/B16914/ride.test.ts (1 test) 5ms
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > F1.24 on a real path (seed 5): the player's first all in, the men answer, the showdown waits on his cards, and Vince's huh is heard whole in that quiet; the same talk with and without
+F1.24, night.first seed 5, the list read: the first all in on 31871; the last line before the quiet Donnie A9.11 to 32458; his show step from 32391, shown on 32692; Vince's huh 32508 to 32554 (637 ticks, 10.6 s, after the all in); on his face 48 ticks; the pot ended 32963; 9 lines from the all in on, the same with and without
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > F1.26 on a real path: the player wins with less than a pair, everyone folded, and shows; a pair shown names no row
+F1.26, night.first seed 4: the player shows less than a pair at tick 13163; Vince's scoff began 0 times; the talk from there: Donnie A6.79 13143 to 13350; Sal A7.14 13350 to 13501; Sal B13.01 13501 to 13645; Donnie B13.02 13657 to 13839; Sal B2.01 13839 to 13999; Donnie B2.02 13990 to 14123
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > F1.26 heard on a real path (seed 34): the second shown bluff of the night, the men's answer said at the first, and Vince's scoff is heard whole; all three shown, a line covers the second and the scoff comes after the third; the same talk with and without
+F1.26, night.first seed 34: the men's answer to the first shown, PATH ONE same step (show 48661, held by nothing), PATH TWO wait (show 29506, held by A6.79 to 29694), PATH THREE wait: won on 29476, 48269, 76058; shown on 29507, 48690, 76479; the table is quiet from 48741 after the second show; the scoff 48741 to 48776 and again 76566 to 76601 after the third (27825 ticks apart)
+F1.26, night.first seed 34, the list read. PATH ONE: pots won with less than a pair, everyone folded, on 29476, 48241, 76214; the first kept face down; shown on 48662, 76635; after the first shown Donnie B13.02, Sal A1.01, Donnie D1.124; after the second shown Vince's scoff 76722 to 76757 (87 ticks after the show), on his face 38 ticks; the next hand 76841; 443 lines, the same with and without. PATH TWO: won on 29476, 48269, 76058; shown on 29507, 48470, 76479; at the second Sal A7.14 is live (48433 to 48584); after the third Vince's scoff 76566 to 76601, on his face 38 ticks; the next hand 76685
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > a night Donnie tells the Velvet Hammer in (seed 3): the same talk with and without, and Vince's F1.27 once, under the story's first line
+night.first seed 3, the list read, 101285 ticks: 8 wordless sounds: Sal F1.16 at 7696, Sal F1.16 at 12044, Vince F1.18 at 36012, Vince F1.23 at 38648, Vince F1.29 at 70641, Vince F1.18 at 76459, Vince F1.29 at 85301, Vince F1.27 at 87917
+
+stdout | tests/faces.wordless.test.ts > one sound by hand, at a quiet tick of that night's world > waits the settle, starts, is stopped for a line of the talk, and keeps the row's most and the spacing
+quiet ante through 4703: 51 ticks; no step, nudge, line, siren or pending want
+
+stdout | tests/faces.wordless.test.ts > one sound by hand, at a quiet tick of that night's world > does not start where a line was live inside the settle, and drops the want when its window has passed
+quiet ante through 4703: 51 ticks; no step, nudge, line, siren or pending want
+
+stdout | tests/faces.wordless.test.ts > one sound by hand, at a quiet tick of that night's world > a line of his own does not drop what he wants: Vince folds, says so, and sighs in the gap after, inside the window
+quiet ante through 4703: 51 ticks; no step, nudge, line, siren or pending want
+
+stdout | tests/faces.wordless.test.ts > one sound by hand, at a quiet tick of that night's world > THE EXACT HOLDS by hand: a line, a step or a nudge due on the sound's last tick holds it, due on the tick after does not; nothing scheduled holds nothing; a step overdue and a happening on the step hold
+quiet ante through 4703: 51 ticks; no step, nudge, line, siren or pending want
+
+stdout | tests/faces.wordless.test.ts > one sound by hand, at a quiet tick of that night's world > is held while his body is not free: a glass at his mouth, or his next idle business due before the sound ends
+quiet ante through 4703: 51 ticks; no step, nudge, line, siren or pending want
+
+stdout | tests/faces.wordless.test.ts > one sound by hand, at a quiet tick of that night's world > F1.27 by hand: under the story's first line 90 ticks in, once a night; not under a line too short for it, nor with a line of his own coming
+quiet ante through 4703: 51 ticks; no step, nudge, line, siren or pending want
+
+stdout | tests/faces.wordless.test.ts > one sound by hand, at a quiet tick of that night's world > says no row in a world of the review piece review.hand, live or in a take, where the same world under the night's own preset says it
+quiet ante through 4703: 51 ticks; no step, nudge, line, siren or pending want
+
+stdout | tests/faces.wordless.test.ts > one sound by hand, at a quiet tick of that night's world > CUT SHORT by hand: a line of any man's booked after the sound began stops it with a fade that ends on the line's tick; booked for its end or later, or nothing booked, it lasts whole; a line live with no word ahead stops it on the tick it is seen
+quiet ante through 4703: 51 ticks; no step, nudge, line, siren or pending want
+
+stdout | tests/faces.wordless.test.ts > one sound by hand, at a quiet tick of that night's world > F1.24 by hand: the first all in keeps its want for the hand (15 s, gone with the hand's pot); it is made whole in the first quiet after the incident's own lines; behind the story's breath it comes back
+quiet ante through 4703: 51 ticks; no step, nudge, line, siren or pending want
+
+stdout | tests/faces.wordless.test.ts > one sound by hand, at a quiet tick of that night's world > says no row in a world with no shipped list, in the modes probe and face, or in a world told to leave it out
+quiet ante through 4703: 51 ticks; no step, nudge, line, siren or pending want
+
+ ✓ |unit| tests/faces.wordless.test.ts (48 tests) 888615ms
+     ✓ has the same lines, happenings and actions on the same ticks  84467ms
+     ✓ seeds 5, 6, 3 and 1, the made-up player: twelve rows are heard, each after its own physical trigger and inside its window; nothing booked inside any; whole where no line starts inside, cut short only for a line the player's own move brings (seed 1 his raise); Donnie's sigh at a drink is heard whole on seed 20, on the first tick the rules leave free, and on seeds 6 and 3 no tick of its window is free  488184ms
+     ✓ seed 19: Vince's huh in the showdown's wait on the player's cards is cut short for Sal's call of them, the line the player's own show brings  24630ms
+     ✓ F1.24 on a real path (seed 5): the player's first all in, the men answer, the showdown waits on his cards, and Vince's huh is heard whole in that quiet; the same talk with and without  37291ms
+     ✓ F1.26 on a real path: the player wins with less than a pair, everyone folded, and shows; a pair shown names no row  37788ms
+     ✓ F1.26 heard on a real path (seed 34): the second shown bluff of the night, the men's answer said at the first, and Vince's scoff is heard whole; all three shown, a line covers the second and the scoff comes after the third; the same talk with and without  195954ms
+     ✓ waits the settle, starts, is stopped for a line of the talk, and keeps the row's most and the spacing  2036ms
+     ✓ does not start where a line was live inside the settle, and drops the want when its window has passed  1909ms
+     ✓ a line of his own does not drop what he wants: Vince folds, says so, and sighs in the gap after, inside the window  2159ms
+     ✓ THE EXACT HOLDS by hand: a line, a step or a nudge due on the sound's last tick holds it, due on the tick after does not; nothing scheduled holds nothing; a step overdue and a happening on the step hold  1989ms
+     ✓ is held while his body is not free: a glass at his mouth, or his next idle business due before the sound ends  1919ms
+     ✓ F1.27 by hand: under the story's first line 90 ticks in, once a night; not under a line too short for it, nor with a line of his own coming  1973ms
+     ✓ says no row in a world of the review piece review.hand, live or in a take, where the same world under the night's own preset says it  2115ms
+     ✓ CUT SHORT by hand: a line of any man's booked after the sound began stops it with a fade that ends on the line's tick; booked for its end or later, or nothing booked, it lasts whole; a line live with no word ahead stops it on the tick it is seen  1941ms
+     ✓ F1.24 by hand: the first all in keeps its want for the hand (15 s, gone with the hand's pot); it is made whole in the first quiet after the incident's own lines; behind the story's breath it comes back  2099ms
+     ✓ says no row in a world with no shipped list, in the modes probe and face, or in a world told to leave it out  1962ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+AssertionError: cut points with a wrist step over 60 mm and more than 60 mm over the cutter's own: sal.action.sip.1 cut at step 8, hand_L 104.4 mm (the cutter's own 35.4 mm), 5 steps after the cut; sal.action.sip.3 cut at step 8, hand_L 103.7 mm (the cutter's own 35.4 mm), 5 steps after the cut; sal.action.sip.2 cut at step 8, hand_L 103.5 mm (the cutter's own 35.4 mm), 5 steps after the cut: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/scene.sal.walkhome-cutters.test.ts:397:171
+    395|       () => {
+    396|         const read = readOf(ci);
+    397|         expect(read.earlyPoints, `cut points with a wrist step over ${…
+       |                                                                                                                                                                           ^
+    398|       },
+    399|       120_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |unit| tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+AssertionError: sal.action.sip.1 cut at step 8, hand_L 104.4 mm (the cutter's own 35.4 mm), 5 steps after the cut; sal.action.sip.3 cut at step 8, hand_L 103.7 mm (the cutter's own 35.4 mm), 5 steps after the cut; sal.action.sip.2 cut at step 8, hand_L 103.5 mm (the cutter's own 35.4 mm), 5 steps after the cut: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/scene.sal.walkhome-cutters.test.ts:405:55
+    403|       () => {
+    404|         const read = readOf(ci);
+    405|         expect(read.earlyPoints, worstOf(read.early)).toBe(cutter.earl…
+       |                                                       ^
+    406|         expect(read.early.every((o) => o.cut < BEFORES_STEPS)).toBe(tr…
+    407|       },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |unit| tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", his look on Vince, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+AssertionError: PIN (not a bar): a step over 60 mm on a named walk home exceeds the cutter's own by more than 30 mm: sal.action.sip.3 cut at step 35, hand_L 89.1 mm (the cutter's own 43.1 mm), 26 steps after the cut: expected 45.97359258818535 to be less than or equal to 30
+ ❯ tests/scene.sal.walkhome-cutters.test.ts:388:219
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |unit| tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", his look on Vince, the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+AssertionError: cut points with a wrist step over 60 mm and more than 60 mm over the cutter's own: sal.action.sip.1 cut at step 8, hand_L 108.7 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.3 cut at step 8, hand_L 107.4 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.2 cut at step 8, hand_L 106.7 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.1 cut at step 7, hand_L 95.7 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.3 cut at step 7, hand_L 95.0 mm (the cutter's own 34.2 mm), 5 steps after the cut: expected 5 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 5
+
+ ❯ tests/scene.sal.walkhome-cutters.test.ts:397:171
+    395|       () => {
+    396|         const read = readOf(ci);
+    397|         expect(read.earlyPoints, `cut points with a wrist step over ${…
+       |                                                                                                                                                                           ^
+    398|       },
+    399|       120_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |unit| tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", his look on Vince: the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+AssertionError: sal.action.sip.1 cut at step 8, hand_L 108.7 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.3 cut at step 8, hand_L 107.4 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.2 cut at step 8, hand_L 106.7 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.1 cut at step 7, hand_L 95.7 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.3 cut at step 7, hand_L 95.0 mm (the cutter's own 34.2 mm), 5 steps after the cut: expected 5 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 5
+
+ ❯ tests/scene.sal.walkhome-cutters.test.ts:405:55
+    403|       () => {
+    404|         const read = readOf(ci);
+    405|         expect(read.earlyPoints, worstOf(read.early)).toBe(cutter.earl…
+       |                                                       ^
+    406|         expect(read.early.every((o) => o.cut < BEFORES_STEPS)).toBe(tr…
+    407|       },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  5 failed | 257 passed | 5 expected fail (267)
+   Start at  19:34:22
+   Duration  894.15s (transform 8.66s, setup 0ms, import 17.62s, tests 1500.04s, environment 1ms)
+
+units=1
+Mon Dec 21 19:49:16 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   15G  9.6G  61% /
