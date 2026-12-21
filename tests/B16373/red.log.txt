@@ -1,0 +1,90 @@
+4a3d86b3896e421a336467731a03005d45a55273
+7226118b6da071fccb49f37f5f9e1427d7cef56c
+Mon Dec 21 12:42:10 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8547430400 17580371968  33% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/voice[39m
+
+[90mstdout[2m | tests/B16373/lifetime.test.ts[2m > [22m[2ma desktop hide with zero draws cannot earn the one-second start
+[22m[39m90s no draws: return, +.999, +1 [ [33m1[39m, [33m1[39m, [33m1[39m ] [
+  [32m'audio/manifest.json'[39m,
+  [32m'packs/manifest.json'[39m,
+  [32m'packs/index'[39m,
+  [32m'packs/probe'[39m,
+  [32m'packs/effects'[39m,
+  [32m'packs/faces'[39m,
+  [32m'packs/tail'[39m,
+  [32m'packs/head'[39m
+]
+
+[90mstdout[2m | tests/B16373/lifetime.test.ts[2m > [22m[2mone held slice joins a real cue, survives hide, cannot restart the old cue after stand / new Sit
+[22m[39mreseat: fresh starts, peak [33m1[39m [33m1[39m
+
+[90mstdout[2m | tests/B16373/lifetime.test.ts[2m > [22m[2ma former generation cannot claim replacement slices, replay, or refill after late decode
+[22m[39mreplacement: old starts, new reads [33m0[39m [33m1[39m
+
+[90mstdout[2m | tests/B16373/lifetime.test.ts[2m > [22m[2m384 is per loader, not per seat; more work waits for ordinary capacity
+[22m[39macross three seats: speculative, peak [33m384[39m [33m1[39m
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22ma desktop hide with zero draws cannot earn the one-second start[32m 269[2mms[22m[39m
+[31m   → expected [ 1, 1, 1 ] to deeply equal [ +0, +0, 1 ][39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22mone held slice joins a real cue, survives hide, cannot restart the old cue after stand / new Sit[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22ma former generation cannot claim replacement slices, replay, or refill after late decode[32m 19[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22mdoes not skip a missing split head even while later slices are complete[32m 8[2mms[22m[39m
+[31m   → expected false to be true // Object.is equality[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22m384 is per loader, not per seat; more work waits for ordinary capacity[32m 104[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22ma desktop hide with zero draws cannot earn the one-second start
+[31m[1mAssertionError[22m: expected [ 1, 1, 1 ] to deeply equal [ +0, +0, 1 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0,[39m
+[32m-   0,[39m
+[31m+   1,[39m
+[31m+   1,[39m
+[2m    1,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16373/lifetime.test.ts:[2m127:37[22m[39m
+    [90m125|[39m   [35mawait[39m h[33m.[39m[34mdraw[39m([34m91[39m)[33m;[39m
+    [90m126|[39m   console.log("90s no draws: return, +.999, +1", [first, early, h.coun…
+    [90m127|[39m   [34mexpect[39m([first[33m,[39m early[33m,[39m h[33m.[39m[34mcount[39m()])[33m.[39m[34mtoEqual[39m([[34m0[39m[33m,[39m [34m0[39m[33m,[39m [34m1[39m])[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m128|[39m   [35mawait[39m h[33m.[39m[34mclose[39m()[33m;[39m
+    [90m129|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22mdoes not skip a missing split head even while later slices are complete
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B16373/lifetime.test.ts:[2m206:37[22m[39m
+    [90m204|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m205|[39m   [35mawait[39m h[33m.[39m[34mdraw[39m([34m4.1[39m)[33m;[39m
+    [90m206|[39m   [34mexpect[39m(h[33m.[39mpage[33m.[39m[34misLineLoaded[39m(next))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m207|[39m   [35mawait[39m h[33m.[39m[34mclose[39m()[33m;[39m
+    [90m208|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 12:42:12
+[2m   Duration [22m 3.33s[2m (transform 2.16s, setup 0ms, import 2.74s, tests 419ms, environment 0ms)[22m
+
+exit 1
+Mon Dec 21 12:42:15 UTC 2026
