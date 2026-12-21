@@ -1,0 +1,845 @@
+[
+  {
+    "item": "ball",
+    "man": "Sal",
+    "phase": "ante",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "body hit",
+    "outcome": "hit",
+    "release": 1188,
+    "releaseStage": "ante",
+    "minGapM": 0.55611,
+    "freeTicks": 14,
+    "impact": 1202,
+    "impactStage": "ante",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 1202,
+    "event": "use.ball.hit.sal",
+    "game": 1203,
+    "action": {
+      "event": "use.ball.hit.sal",
+      "name": "answer",
+      "since": 1240
+    },
+    "temperDelta": 1,
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5462,
+    "end": 5600,
+    "deckTicks": 5601,
+    "proof": "ante.log#L5"
+  },
+  {
+    "item": "ball",
+    "man": "Vince",
+    "phase": "ante",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch; air-only return observer did not see roll",
+    "outcome": "catch",
+    "release": 1188,
+    "releaseStage": "ante",
+    "minGapM": 0.54434,
+    "freeTicks": 13,
+    "impact": 1201,
+    "impactStage": "ante",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 1202,
+    "event": "use.ball.catch.vince",
+    "game": 1203,
+    "action": {
+      "event": "use.ball.catch.vince",
+      "name": "lean in",
+      "since": 1204
+    },
+    "temperDelta": 0,
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5462,
+    "end": 5600,
+    "deckTicks": 5601,
+    "proof": "ante.log#L9"
+  },
+  {
+    "item": "ball",
+    "man": "Donnie",
+    "phase": "ante",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch and observed return",
+    "outcome": "catch",
+    "release": 1181,
+    "releaseStage": "ante",
+    "minGapM": 0.54278,
+    "freeTicks": 13,
+    "impact": 1194,
+    "impactStage": "ante",
+    "contactWrist": [
+      0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 1195,
+    "event": "use.ball.catch.donnie",
+    "game": 1196,
+    "action": {
+      "event": "use.ball.catch.donnie",
+      "name": "lean in",
+      "since": 1200
+    },
+    "temperDelta": 0,
+    "returnTick": 1585,
+    "returnWhere": "air",
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5539,
+    "end": 5676,
+    "deckTicks": 5677,
+    "proof": "ante.log#L13"
+  },
+  {
+    "item": "ball",
+    "man": "Sal",
+    "phase": "deal",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "shop head allowance only",
+    "outcome": "head",
+    "release": 1284,
+    "releaseStage": "ante",
+    "minGapM": 0.55611,
+    "freeTicks": 14,
+    "impact": 1298,
+    "impactStage": "deal",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 1298,
+    "event": "use.ball.head.sal",
+    "game": 1299,
+    "action": {
+      "event": "use.ball.head.sal",
+      "name": "answer",
+      "since": 1680
+    },
+    "temperDelta": 1,
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5190,
+    "end": 5328,
+    "deckTicks": 5329,
+    "proof": "head.log#L5",
+    "priorRed": "later.log#L5"
+  },
+  {
+    "item": "ball",
+    "man": "Vince",
+    "phase": "deal",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch and observed return",
+    "outcome": "catch",
+    "release": 1285,
+    "releaseStage": "ante",
+    "minGapM": 0.54434,
+    "freeTicks": 13,
+    "impact": 1298,
+    "impactStage": "deal",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 1299,
+    "event": "use.ball.catch.vince",
+    "game": 1300,
+    "action": {
+      "event": "use.ball.catch.vince",
+      "name": "lean in",
+      "since": 1304
+    },
+    "temperDelta": 0,
+    "returnTick": 1348,
+    "returnWhere": "table",
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5190,
+    "end": 5328,
+    "deckTicks": 5329,
+    "proof": "later.log#L11"
+  },
+  {
+    "item": "ball",
+    "man": "Donnie",
+    "phase": "deal",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch and observed return",
+    "outcome": "catch",
+    "release": 1285,
+    "releaseStage": "ante",
+    "minGapM": 0.54278,
+    "freeTicks": 13,
+    "impact": 1298,
+    "impactStage": "deal",
+    "contactWrist": [
+      0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 1299,
+    "event": "use.ball.catch.donnie",
+    "game": 1300,
+    "action": {
+      "event": "use.ball.catch.donnie",
+      "name": "lean in",
+      "since": 1304
+    },
+    "temperDelta": 0,
+    "returnTick": 1567,
+    "returnWhere": "air",
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5190,
+    "end": 5328,
+    "deckTicks": 5329,
+    "proof": "later.log#L17"
+  },
+  {
+    "item": "ball",
+    "man": "Sal",
+    "phase": "before_draw",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "shop head allowance only",
+    "outcome": "head",
+    "release": 1490,
+    "releaseStage": "before_draw",
+    "minGapM": 0.5415,
+    "freeTicks": 14,
+    "impact": 1504,
+    "impactStage": "before_draw",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 1504,
+    "event": "use.ball.head.sal",
+    "game": 1505,
+    "action": {
+      "event": "use.ball.head.sal",
+      "name": "answer",
+      "since": 1680
+    },
+    "temperDelta": 1,
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5225,
+    "end": 5364,
+    "deckTicks": 5365,
+    "proof": "head.log#L12",
+    "priorRed": "later.log#L21"
+  },
+  {
+    "item": "ball",
+    "man": "Vince",
+    "phase": "before_draw",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch and observed return",
+    "outcome": "catch",
+    "release": 1490,
+    "releaseStage": "before_draw",
+    "minGapM": 0.53509,
+    "freeTicks": 13,
+    "impact": 1503,
+    "impactStage": "before_draw",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 1504,
+    "event": "use.ball.catch.vince",
+    "game": 1505,
+    "action": {
+      "event": "use.ball.catch.vince",
+      "name": "lean in",
+      "since": 1508
+    },
+    "temperDelta": 0,
+    "returnTick": 1553,
+    "returnWhere": "table",
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5190,
+    "end": 5328,
+    "deckTicks": 5329,
+    "proof": "later.log#L24"
+  },
+  {
+    "item": "ball",
+    "man": "Donnie",
+    "phase": "before_draw",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch and observed return",
+    "outcome": "catch",
+    "release": 1483,
+    "releaseStage": "before_draw",
+    "minGapM": 0.54278,
+    "freeTicks": 13,
+    "impact": 1496,
+    "impactStage": "before_draw",
+    "contactWrist": [
+      0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 1497,
+    "event": "use.ball.catch.donnie",
+    "game": 1498,
+    "action": {
+      "event": "use.ball.catch.donnie",
+      "name": "lean in",
+      "since": 1500
+    },
+    "temperDelta": 0,
+    "returnTick": 1765,
+    "returnWhere": "air",
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5190,
+    "end": 5328,
+    "deckTicks": 5329,
+    "proof": "later.log#L30"
+  },
+  {
+    "item": "ball",
+    "man": "Sal",
+    "phase": "draw",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "body hit",
+    "outcome": "hit",
+    "release": 2596,
+    "releaseStage": "draw",
+    "minGapM": 0.55611,
+    "freeTicks": 14,
+    "impact": 2610,
+    "impactStage": "draw",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 2610,
+    "event": "use.ball.hit.sal",
+    "game": 2611,
+    "action": {
+      "event": "use.ball.hit.sal",
+      "name": "answer",
+      "since": 2692
+    },
+    "temperDelta": 1,
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5190,
+    "end": 5328,
+    "deckTicks": 5329,
+    "proof": "later.log#L34"
+  },
+  {
+    "item": "ball",
+    "man": "Vince",
+    "phase": "draw",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch and observed return",
+    "outcome": "catch",
+    "release": 2596,
+    "releaseStage": "draw",
+    "minGapM": 0.54434,
+    "freeTicks": 13,
+    "impact": 2609,
+    "impactStage": "draw",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 2610,
+    "event": "use.ball.catch.vince",
+    "game": 2611,
+    "action": {
+      "event": "use.ball.catch.vince",
+      "name": "lean in",
+      "since": 2612
+    },
+    "temperDelta": 0,
+    "returnTick": 2659,
+    "returnWhere": "table",
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5280,
+    "end": 5420,
+    "deckTicks": 5421,
+    "proof": "later.log#L38"
+  },
+  {
+    "item": "ball",
+    "man": "Donnie",
+    "phase": "draw",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch and observed return",
+    "outcome": "catch",
+    "release": 2589,
+    "releaseStage": "draw",
+    "minGapM": 0.54278,
+    "freeTicks": 13,
+    "impact": 2602,
+    "impactStage": "draw",
+    "contactWrist": [
+      0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 2603,
+    "event": "use.ball.catch.donnie",
+    "game": 2604,
+    "action": {
+      "event": "use.ball.catch.donnie",
+      "name": "lean in",
+      "since": 2708
+    },
+    "temperDelta": 0,
+    "returnTick": 3144,
+    "returnWhere": "air",
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5390,
+    "end": 5528,
+    "deckTicks": 5529,
+    "proof": "later.log#L42"
+  },
+  {
+    "item": "ball",
+    "man": "Sal",
+    "phase": "after_draw",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "body hit",
+    "outcome": "hit",
+    "release": 3333,
+    "releaseStage": "after_draw",
+    "minGapM": 0.55611,
+    "freeTicks": 14,
+    "impact": 3347,
+    "impactStage": "after_draw",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 3347,
+    "event": "use.ball.hit.sal",
+    "game": 3348,
+    "action": {
+      "event": "use.ball.hit.sal",
+      "name": "answer",
+      "since": 3352
+    },
+    "temperDelta": 1,
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5190,
+    "end": 5328,
+    "deckTicks": 5329,
+    "proof": "later.log#L46"
+  },
+  {
+    "item": "ball",
+    "man": "Vince",
+    "phase": "after_draw",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch and observed return",
+    "outcome": "catch",
+    "release": 3333,
+    "releaseStage": "after_draw",
+    "minGapM": 0.54434,
+    "freeTicks": 13,
+    "impact": 3346,
+    "impactStage": "after_draw",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 3347,
+    "event": "use.ball.catch.vince",
+    "game": 3348,
+    "action": {
+      "event": "use.ball.catch.vince",
+      "name": "lean in",
+      "since": 3352
+    },
+    "temperDelta": 0,
+    "returnTick": 3396,
+    "returnWhere": "table",
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5268,
+    "end": 5408,
+    "deckTicks": 5409,
+    "proof": "later.log#L50"
+  },
+  {
+    "item": "ball",
+    "man": "Donnie",
+    "phase": "after_draw",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch and observed return",
+    "outcome": "catch",
+    "release": 3326,
+    "releaseStage": "after_draw",
+    "minGapM": 0.54278,
+    "freeTicks": 13,
+    "impact": 3339,
+    "impactStage": "after_draw",
+    "contactWrist": [
+      0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 3340,
+    "event": "use.ball.catch.donnie",
+    "game": 3341,
+    "action": {
+      "event": "use.ball.catch.donnie",
+      "name": "lean in",
+      "since": 3344
+    },
+    "temperDelta": 0,
+    "returnTick": 3648,
+    "returnWhere": "air",
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5444,
+    "end": 5584,
+    "deckTicks": 5585,
+    "proof": "later.log#L54"
+  },
+  {
+    "item": "ball",
+    "man": "Sal",
+    "phase": "showdown",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "body hit",
+    "outcome": "hit",
+    "release": 4246,
+    "releaseStage": "showdown",
+    "minGapM": 0.55611,
+    "freeTicks": 14,
+    "impact": 4260,
+    "impactStage": "showdown",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 4260,
+    "event": "use.ball.hit.sal",
+    "game": 4261,
+    "action": {
+      "event": "use.ball.hit.sal",
+      "name": "answer",
+      "since": 4316
+    },
+    "temperDelta": 1,
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5197,
+    "end": 5336,
+    "deckTicks": 5337,
+    "proof": "later.log#L58"
+  },
+  {
+    "item": "ball",
+    "man": "Vince",
+    "phase": "showdown",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch and observed return",
+    "outcome": "catch",
+    "release": 4246,
+    "releaseStage": "showdown",
+    "minGapM": 0.54434,
+    "freeTicks": 13,
+    "impact": 4259,
+    "impactStage": "showdown",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 4260,
+    "event": "use.ball.catch.vince",
+    "game": 4261,
+    "action": {
+      "event": "use.ball.catch.vince",
+      "name": "lean in",
+      "since": 4264
+    },
+    "temperDelta": 0,
+    "returnTick": 4309,
+    "returnWhere": "table",
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5036,
+    "end": 5286,
+    "deckTicks": 5287,
+    "proof": "later.log#L62"
+  },
+  {
+    "item": "ball",
+    "man": "Donnie",
+    "phase": "showdown",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "body hit",
+    "outcome": "hit",
+    "release": 4239,
+    "releaseStage": "showdown",
+    "minGapM": 0.54278,
+    "freeTicks": 13,
+    "impact": 4252,
+    "impactStage": "showdown",
+    "contactWrist": [
+      0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 4252,
+    "event": "use.ball.hit.donnie",
+    "game": 4253,
+    "action": {
+      "event": "use.ball.hit.donnie",
+      "name": "lean back",
+      "since": 4288
+    },
+    "temperDelta": 1,
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5190,
+    "end": 5328,
+    "deckTicks": 5329,
+    "proof": "later.log#L66"
+  },
+  {
+    "item": "ball",
+    "man": "Sal",
+    "phase": "pot",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "body hit",
+    "outcome": "hit",
+    "release": 4776,
+    "releaseStage": "pot",
+    "minGapM": 0.55611,
+    "freeTicks": 14,
+    "impact": 4790,
+    "impactStage": "pot",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 4790,
+    "event": "use.ball.hit.sal",
+    "game": 4791,
+    "action": {
+      "event": "use.ball.hit.sal",
+      "name": "answer",
+      "since": 4792
+    },
+    "temperDelta": 1,
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5190,
+    "end": 5328,
+    "deckTicks": 5329,
+    "proof": "later.log#L70"
+  },
+  {
+    "item": "ball",
+    "man": "Vince",
+    "phase": "pot",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch and observed return",
+    "outcome": "catch",
+    "release": 4776,
+    "releaseStage": "pot",
+    "minGapM": 0.54434,
+    "freeTicks": 13,
+    "impact": 4789,
+    "impactStage": "pot",
+    "contactWrist": [
+      -0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 4790,
+    "event": "use.ball.catch.vince",
+    "game": 4791,
+    "action": {
+      "event": "use.ball.catch.vince",
+      "name": "lean in",
+      "since": 4792
+    },
+    "temperDelta": 0,
+    "returnTick": 4839,
+    "returnWhere": "table",
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5030,
+    "end": 5280,
+    "deckTicks": 5281,
+    "proof": "later.log#L74"
+  },
+  {
+    "item": "ball",
+    "man": "Donnie",
+    "phase": "pot",
+    "reaches": true,
+    "responds": true,
+    "finishes": true,
+    "note": "catch; no return recorded by hand end",
+    "outcome": "catch",
+    "release": 4769,
+    "releaseStage": "pot",
+    "minGapM": 0.54278,
+    "freeTicks": 13,
+    "impact": 4782,
+    "impactStage": "pot",
+    "contactWrist": [
+      0.21,
+      1.06,
+      0.66
+    ],
+    "dispatch": 4783,
+    "event": "use.ball.catch.donnie",
+    "game": 4784,
+    "action": {
+      "event": "use.ball.catch.donnie",
+      "name": "lean in",
+      "since": 4788
+    },
+    "temperDelta": 0,
+    "paid": 10,
+    "pot": 160,
+    "winners": [
+      "You"
+    ],
+    "push": 5030,
+    "end": 5168,
+    "deckTicks": 5169,
+    "proof": "later.log#L78"
+  }
+]
