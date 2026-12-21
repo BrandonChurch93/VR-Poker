@@ -2171,10 +2171,10 @@ export interface HeardNoise {
 /** What is kept of each held can between ticks: where it was, the way it last went fast, the ticks of its turns, the tick it last rattled. */
 export interface NoiseMemory {
   cans: Map<string, { p: Vec3; way: Vec3 | null; turns: number[]; shookAt: number; sampleTick: number }>;
-  // Two contacts with the same thing in one tick need not have the same speed.
+  dartImpact: WeakMap<HeardNoise, Vec3>;
   speed: WeakMap<HeardNoise, number>;
 }
-export const newNoiseMemory = (): NoiseMemory => ({ cans: new Map(), speed: new WeakMap() });
+export const newNoiseMemory = (): NoiseMemory => ({ cans: new Map(), speed: new WeakMap(), dartImpact: new WeakMap() });
 
 /** The shaken, set down and dropped things of this tick. Reads the world; writes only `mem`. */
 export const noisesHeard = (world: Readonly<World>, tick: number, tickHz: number, mem: NoiseMemory): HeardNoise[] => {
@@ -2194,9 +2194,9 @@ export const noisesHeard = (world: Readonly<World>, tick: number, tickHz: number
       const id = row.on === "floor" ? "ball.floor" : row.on === "wall" ? "ball.wall" : row.on === "felt" || row.on === "rail" ? "ball.table" : null;
       if (id) out.push({ id, source: "ball", thing: thing.id });
     } else if (thing.kind === "dart" && row.on === "floor" && speed >= NOISE.dropSpeedMps) out.push({ id: "darts.bounce", source: "floor", thing: thing.id });
+    if (out[before]?.id === "darts.bounce" && isPlace(row.at)) mem.dartImpact.set(out[before], [...row.at]);
     if (out.length > before && Number.isFinite(row.speed) && row.speed >= 0) mem.speed.set(out[before], row.speed);
   }
-  // The can shaken in the hand.
   const seen = new Set<string>();
   for (const t of list) {
     if (t.kind !== "hairspray" || t.where === "away" || (t.heldBy !== "left" && t.heldBy !== "right") || !isPlace(t.p)) continue;
