@@ -1,0 +1,47 @@
+  PID  PGID COMMAND
+  906   904 bash
+{
+  commit: '099d9cb764',
+  files: 128,
+  bytes: 143891826,
+  site: 'f73ee1bb03f5a2fd930d99caafe80e367ec3ee5cc9634be2342146a9c2a2bd05',
+  inventory: '8258307a8e2f7372e87d3c4c33f30e25a980dd31822b6f087657691d18d707a4',
+  index: 'd8ada8ec2d7331937b2fcdc96fe47cf704c76e59c611d079b76be7ecbd794f01',
+  audio: 3162,
+  entry: [ 'assets/index-8ojVeTw6.js' ]
+}
+2026-12-21T08:45:09,289375993+00:00
+node tools/visitor.mjs --address http://127.0.0.1:44459/ --seed 1987 --hand 1 --every 0 --out out/work/B15981-whole
+visitor: http://127.0.0.1:44459/?seed=1987
+  first view after 8.9 s, seated after 21 s (measures of this machine); seed 1987
+  tick   3929  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   4827  before_draw: check: Space knocks on the felt
+  tick   5662  draw: keep all five: Space knocks with the free hand while the other holds the cards
+  tick   7236  after_draw: call: 2 stacks carried past the line (stack.You.12, stack.You.13)
+  tick   8169  showdown: show: the cards turned face up with F and laid on the felt
+  tick   9569  ante: the hand is over: hand 2 has started
+  tick   9751  the help on the watch: W, then H: the help is open
+  tick  10513  after the leaving: 540 ticks of farewell stepped; game.over true, the page seated: false
+  tick  10513  leaving: L held for 2.2 s with the help open: the night is over (left); the page shows "Sit down" again
+  the hand: ante, check, keep all five, call, show; ticks 12 to 9569; ended by showdown, won by Vince
+  money: 800 dollars before, 800 after: the same sum
+  keys pressed: Space, KeyF, KeyW, KeyH, KeyL; keys that name a move outright (A, B, D, S, Y, 1 to 5): none
+  page errors: 0
+  the page says of what it draws: {"built":["sal","vince","donnie"],"fellBack":[],"flagged":0,"standIns":23,"registerKnown":true,"continuing":true}
+  stills: out/work/B15981-whole/first.png, out/work/B15981-whole/seated.png, out/work/B15981-whole/end.png, out/work/B15981-whole/help.png, out/work/B15981-whole/left.png; state: out/work/B15981-whole/state.before.json, out/work/B15981-whole/state.after.json
+visitor: PASS, a visit from sitting down to leaving, with one whole hand by mouse hands and the help on the watch, was played at http://127.0.0.1:44459/?seed=1987.
+missing []
+2026-12-21T08:50:30,721520329+00:00
+stock-exit=0
+{
+  commit: '099d9cb764',
+  files: 128,
+  bytes: 143891826,
+  site: 'f73ee1bb03f5a2fd930d99caafe80e367ec3ee5cc9634be2342146a9c2a2bd05',
+  inventory: '8258307a8e2f7372e87d3c4c33f30e25a980dd31822b6f087657691d18d707a4',
+  index: 'd8ada8ec2d7331937b2fcdc96fe47cf704c76e59c611d079b76be7ecbd794f01',
+  audio: 3162,
+  entry: [ 'assets/index-8ojVeTw6.js' ]
+}
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15663730688 10464071680  60% /
