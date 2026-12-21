@@ -225,16 +225,24 @@ export const finishPhase6VoiceTail = ({
   const eventCount = before.events.length;
   const orders = s => JSON.stringify([s.shop.orders, s.shop.bought]);
   const initialOrders = orders(before);
+  // A reach or slide is no longer in orders and not yet in bought. Check
+  // before stepping, too: a spend can be consumed on the very next tick.
+  const checkService = state => {
+    if (faults.length) return;
+    const { shop, events, happenings, owed } = state;
+    const action = happenings.find(e => e.kind === "money_spent" || e.kind === "thing_done");
+    const reason = events[eventCount]?.event ?? action?.kind ?? shop.serve?.phase ??
+      (shop.orders.length ? "pending order" :
+       shop.priceDue != null || shop.held?.length || shop.spends.length || owed?.length ? "payment" :
+       orders(state) !== initialOrders ? "order change" : null);
+    if (reason) faults.push(`Voice tail tick ${ticks}: unexpected ${reason}`);
+  };
+  checkService(before);
   while (ticks < fileEnd + cushion && ticks + frame <= originalEnd + cap && !faults.length) {
     for (let i = 0; i < frame; i++) {
       step();
       ticks++;
-      const state = shopState();
-      const extra = state.events.slice(eventCount).find(d => /^(buy|use)\./.test(d.event));
-      if (!faults.length && (extra || state.shop.spends.length || orders(state) !== initialOrders ||
-          state.happenings.some(e => e.kind === "money_spent"))) {
-        faults.push(`Voice tail tick ${ticks}: unexpected ${extra?.event ?? "payment or order change"}`);
-      }
+      checkService(shopState());
     }
     observe();
   }
@@ -445,7 +453,8 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
       ticks: t, startTick: night.startTick, clock, talk: slices.talk, secondsOf: timing.secondsOf,
       roomReverbSeconds: config.mix.roomReverbSeconds, duckSeconds: TUNING.duckSeconds,
       step: stepHeld,
-      shopState: () => ({ shop: world.shop, events: set.shop.dispatchedEvents(), happenings: world.game.happenings }),
+      shopState: () => ({ shop: world.shop, events: set.shop.dispatchedEvents(),
+        happenings: world.game.happenings, owed: world.things.owed }),
     });
   }
 
