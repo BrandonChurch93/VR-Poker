@@ -1,0 +1,48 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/dc16515[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16515/expired-pass.test.ts[2m > [22m'desktop' pass first heard at ++0 ticks, wake at age 719[32m 198[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16515/expired-pass.test.ts[2m > [22m'desktop' pass first heard at +120 ticks, wake at age 719[32m 46[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16515/expired-pass.test.ts[2m > [22m'external' pass first heard at ++0 ticks, wake at age 720[32m 42[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16515/expired-pass.test.ts[2m > [22m'desktop' pass first heard at ++0 ticks, wake at age 720[32m 50[2mms[22m[39m
+[31m   → expected { before: true, atWake: true, …(1) } to deeply equal { before: false, atWake: false, …(1) }[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16515/expired-pass.test.ts[2m > [22m'desktop' pass first heard at +120 ticks, wake at age 720[32m 55[2mms[22m[39m
+[31m   → expected { before: true, atWake: true, …(1) } to deeply equal { before: false, atWake: false, …(1) }[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16515/expired-pass.test.ts[2m > [22m'xr' pass first heard at ++0 ticks, wake at age 780[32m 44[2mms[22m[39m
+[31m   → expected { before: true, atWake: true, …(1) } to deeply equal { before: false, atWake: false, …(1) }[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16515/expired-pass.test.ts[2m > [22m'desktop' pass first heard at ++0 ticks, wake at age 720
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16515/expired-pass.test.ts[2m > [22m'desktop' pass first heard at +120 ticks, wake at age 720
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16515/expired-pass.test.ts[2m > [22m'xr' pass first heard at ++0 ticks, wake at age 780
+[31m[1mAssertionError[22m: expected { before: true, atWake: true, …(1) } to deeply equal { before: false, atWake: false, …(1) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "afterDraw": false,[39m
+[32m-   "atWake": false,[39m
+[32m-   "before": false,[39m
+[31m+   "afterDraw": true,[39m
+[31m+   "atWake": true,[39m
+[31m+   "before": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B16515/expired-pass.test.ts:[2m168:51[22m[39m
+    [90m166|[39m   [34mexpect[39m(beds[[34m0[39m][33m.[39mstopped)[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m167|[39m   expect(audio.starts.filter(s => s.buffer === pass.buffer)).toHaveLen…
+    [90m168|[39m   expect({ before, atWake, afterDraw: active() }).toEqual({ before: !e…
+    [90m   |[39m                                                   [31m^[39m
+    [90m169|[39m })[33m;[39m
+    [90m170|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 14:55:09
+[2m   Duration [22m 3.74s[2m (transform 2.42s, setup 0ms, import 3.13s, tests 437ms, environment 0ms)[22m
+
