@@ -54,7 +54,12 @@ function geometry(ctx:Ctx,tier:"film"|"rough"){
       const models=drawer.activePropsGroup.children.filter(o=>o.userData.thingId===d.id);
       expect(models).toHaveLength(1);
       const triangles:Triangle[]=[];
-      models[0].traverseVisible(o=>{
+      // A sleeping rough dart's exact merged mesh feeds the visible still
+      // batch (draw3d.ts:2590-2618). Its private copy is then hidden.
+      // Read only this contributor, not a shadow or a second representation.
+      const holder=models[0],batched=holder.userData.inStillShape===true;
+      const part=batched?holder.userData.stillPart as Mesh:undefined;
+      const readMesh=(o:import("three").Object3D)=>{
         const m=o as Mesh;
         if(!m.isMesh) return;
         const g=m.geometry;
@@ -63,7 +68,9 @@ function geometry(ctx:Ctx,tier:"film"|"rough"){
           const t=new Triangle(v(i),v(i+1),v(i+2));
           if(t.getArea()>0) triangles.push(t);
         }
-      });
+      };
+      if(part) readMesh(part);
+      else holder.traverseVisible(readMesh);
       expect(triangles.length).toBeGreaterThan(0);
       faces.set(d.id,triangles);
     }
@@ -186,7 +193,7 @@ it("one paid rack: two hands, grip alignment, seams and shaft offsets",async()=>
     const rows:ReturnType<typeof trial>[]=[];
     for(const side of ["left","right"] as const){
       for(const x of [-20,0,20]) rows.push(trial(side,"grasp",x,0));
-      for(const x of [-20,-10,0,10,20]) rows.push(trial(side,"pinch",x,0));
+      for(const x of [-20,-10,0,10,20,-60]) rows.push(trial(side,"pinch",x,0));
       for(const z of [-30,30]) rows.push(trial(side,"pinch",0,z));
     }
     const full=trial("left","grasp",-20,0,true);
