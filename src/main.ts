@@ -216,6 +216,7 @@ const makeStage = (): Api => {
           noteOpen = !noteOpen;
           noteBox.hidden = !noteOpen;
           if (noteOpen && mode === "live" && !address.stats && !api.headset.state().on && !api.contextHold.state().lost) writeNote(world);
+          cancelIfShifted();
           return;
         }
         // Plain Tab switches hands. Let Shift+Tab leave the game natively,
@@ -247,7 +248,7 @@ const makeStage = (): Api => {
       });
       // The page loses the keyboard with a key down (another window, another tab): no keyup comes, so every held key
       // of the mouse hands is let go here (a held lean sits back, a held tip rights itself).
-      let pointer: number | null = null;
+      let pointer: { id: number; box: DOMRect } | null = null;
       // An up is a play (it can bet or fold). Losing the pointer is not.
       const cancelInput = () => {
         pointer = null;
@@ -255,6 +256,13 @@ const makeStage = (): Api => {
       };
       const cancelPointer = () => {
         if (pointer !== null) cancelInput();
+      };
+      // A stationary pointer can lose its target without a move. The note can
+      // translate the picture without resizing it. Never play an up on shifted felt.
+      const cancelIfShifted = () => {
+        if (!pointer) return;
+        const was = pointer.box, now = canvas.getBoundingClientRect();
+        if (was.left !== now.left || was.top !== now.top || was.width !== now.width || was.height !== now.height) cancelPointer();
       };
       const letGoAll = () => {
         for (const code of held.releaseAll()) api.mouse({ type: "key", code, down: false });
@@ -270,21 +278,23 @@ const makeStage = (): Api => {
         const point = (e: PointerEvent | WheelEvent) => {
           const box = canvas.getBoundingClientRect();
           if (box.width > 0 && box.height > 0) api.mouse({ type: "move", x: ((e.clientX - box.left) / box.width) * 2 - 1, y: 1 - ((e.clientY - box.top) / box.height) * 2 });
+          return box;
         };
+        window.addEventListener("resize", cancelIfShifted);
         canvas.addEventListener("webglcontextlost", letGoAll);
         canvas.addEventListener("pointermove", (e) => {
-          if (pointer !== null && pointer !== e.pointerId) return;
+          if (pointer !== null && pointer.id !== e.pointerId) return;
           if (!(e.buttons & 1)) cancelPointer();
           if (api.seated()) point(e);
         });
         canvas.addEventListener("pointerdown", (e) => {
-          if (e.button !== 0 || !api.seated() || (pointer !== null && pointer !== e.pointerId)) return;
+          if (e.button !== 0 || !api.seated() || (pointer !== null && pointer.id !== e.pointerId)) return;
           cancelPointer();
           e.preventDefault();
           canvas.setPointerCapture?.(e.pointerId);
-          point(e);
+          const box = point(e);
           if (api.mouse({ type: "down", shift: e.shiftKey })) {
-            pointer = e.pointerId;
+            pointer = { id: e.pointerId, box };
             // preventDefault also stops the browser returning keyboard focus from an outer page.
             if (e.isPrimary) {
               canvas.tabIndex = -1;
@@ -293,14 +303,16 @@ const makeStage = (): Api => {
           }
         });
         canvas.addEventListener("pointerup", (e) => {
-          if (e.pointerId !== pointer) return;
+          if (e.pointerId !== pointer?.id) return;
           if (!api.seated()) return cancelPointer();
+          cancelIfShifted();
+          if (!pointer) return;
           pointer = null;
           point(e);
           api.mouse({ type: "up" });
         });
         const interrupted = (e: PointerEvent) => {
-          if (e.pointerId === pointer) cancelPointer();
+          if (e.pointerId === pointer?.id) cancelPointer();
         };
         canvas.addEventListener("pointercancel", interrupted);
         canvas.addEventListener("lostpointercapture", interrupted);
