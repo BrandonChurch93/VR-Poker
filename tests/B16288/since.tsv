@@ -1,0 +1,8 @@
+M	README.md
+M	src/scenes/table/index.ts
+M	src/shop/items.ts
+A	tests/B16267/row-guards.test.ts
+A	tests/B16267/touch-fold.test.ts
+A	tests/B16270/flow.test.ts
+A	tests/B16277/motor.test.ts
+M	tools/mix.mjs

@@ -1,0 +1,68 @@
+{
+  "pristine": {
+    "dir": "play/out/work/play/site",
+    "files": 128,
+    "bytes": 143912270,
+    "site": "c3e706b6c9b8a883a023feff6e7e34d9b012bb1b152d6f6833ef68964d6f8196",
+    "inventory": "023bfe9dcaebdaa83cfe6604462f52e594911d634fa91409a9ba4e643a55b4ff"
+  },
+  "AI": {
+    "dir": "../AI/out/work/play/site",
+    "files": 128,
+    "bytes": 143906960,
+    "site": "1fc072ab87d1a3775339a684d74f10ff2d76f7ccf6111372a9e55201d11e9746",
+    "inventory": "8eca32acfb633d758a59eaa427054325de28dd13735730dc4d67b8932a7f542f"
+  },
+  "X": {
+    "dir": "../X/out/work/play/site",
+    "files": 128,
+    "bytes": 143885373,
+    "site": "0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d",
+    "inventory": "5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f"
+  },
+  "rollback": {
+    "dir": "../AI-data/stage",
+    "files": 166,
+    "bytes": 161271145,
+    "site": "ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512",
+    "inventory": "739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df"
+  },
+  "stage": {
+    "dir": "stage",
+    "files": 196,
+    "bytes": 163791054,
+    "site": "df99238bfc73b7233a7f01e2e213e8f4656cd098ca8042dda00aa9c9e2246d0f",
+    "inventory": "efa76d2fa5a1b197eddaf1831f95ec1d821bba6d7250fb214a47809b95ff5eac"
+  },
+  "counts": {
+    "AI": {
+      "same": 94,
+      "changed": [
+        "index.html",
+        "lobby-still.json",
+        "packs/manifest.json",
+        "sw.js"
+      ],
+      "onlyNew": 30,
+      "onlyOld": 30,
+      "retained": 30,
+      "addedBytes": 2514599
+    },
+    "X": {
+      "same": 85,
+      "changed": [
+        "audio/manifest.json",
+        "index.html",
+        "lobby-still.json",
+        "packs/manifest.json",
+        "sw.js"
+      ],
+      "onlyNew": 38,
+      "onlyOld": 38,
+      "retained": 38,
+      "addedBytes": 17364185
+    }
+  },
+  "retainedHash": "e54b8a5cb0e39fe9da1fe16a86a2e559a91b565f1dad5e00b4ae3b5177494cb1",
+  "deltaHash": "9567f74ed8cd83d3b9c1ad84ae397c38c4c2c555095d14d066313a7ad80067fe"
+}

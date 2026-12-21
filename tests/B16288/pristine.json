@@ -1,0 +1,16 @@
+{
+  "sha": "a5cafe3f5b4ae578cb8ac774efe3182dc63be3f2",
+  "tree": "8ff94b7304a1f567dd63456a6a474b8ec25b9c32",
+  "entry": "assets/index-ClVGuxwW.js",
+  "entryHash": "ab86b927b6da68f46448fc4b132c6f5da01886d6966c6e4e3d80988d2b952433",
+  "index": "b9f806b894d918376d7a93801d58c366dca0b8ef13c1d6bc83fb793763710e89",
+  "files": 128,
+  "bytes": 143912270,
+  "site": "c3e706b6c9b8a883a023feff6e7e34d9b012bb1b152d6f6833ef68964d6f8196",
+  "inventory": "023bfe9dcaebdaa83cfe6604462f52e594911d634fa91409a9ba4e643a55b4ff",
+  "audioIndex": "packs/audio-index.1ed9ac90.json",
+  "packs": 21,
+  "packedBytes": 93489495,
+  "members": 3162,
+  "memberHash": "812378c7f070efec8bf4701ed10b7d1604c599b9b2726762ad62c7914c66220b"
+}
