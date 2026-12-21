@@ -391,7 +391,17 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
   for (let n = 0; n < ids.length; n++) {
     const id = ids[n];
     const landing: Landing = found[n];
-    const q = landingQ(landing.yaw);
+    let q = landingQ(landing.yaw);
+    if (row.kind === "clippers") {
+      // Offer the handle to the buyer. The planner chose the axis of a
+      // rectangular box, not which end leads. Its teeth point along +Z.
+      // Reverse that axis before the carry, never partway through it.
+      const teeth = qTurn(q, [0, 0, 1]);
+      const [x, z] = SEATS.You.at;
+      if (teeth[0] * (x - landing.at[0]) + teeth[2] * (z - landing.at[1]) > 0) {
+        q = [0, q[3], 0, -q[1]]; // landingQ multiplied by a half turn about Y
+      }
+    }
     const step = memberStep(item, n, landing.yaw);
     const data: Thing["data"] = { bought: uid, item, orderN: n, orderOf: ids.length, stepX: step[0], stepZ: step[1] };
     if (row.kind in SERVE.fill) data.fill = SERVE.fill[row.kind];
