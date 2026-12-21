@@ -32,3 +32,13 @@ VRPOKER_BROWSER=/opt/pplx-chromium/chrome timeout --kill-after=8 2100 npm run cl
   --tier rough --format 640x360 --shipped --captions --chunk 15 --attached \
   --name b15205.menu-slide --dir ../out/B15205
 ```
+
+## Finished capture
+
+MEASURED 19:35:11 MT. Exit 0 in 923.457 s wall time (922.1 s recorder). One uninterrupted draw, 47 chunks, zero reused, no offsets or overlays added. The built site SHA256 is 3595488d89ac48032729c6e1187ba723a01d5ffdb454b3062fe0d72267f36ae2. The built site and clip records both identify 857045c7e3 without a dirty suffix. The tool's internal frame-zero recheck after 704 matched the first PNG. Its standIns list is empty; the original take separately declares moves, not a claim that the game is complete. The MP4 and original recorder JSON are byte-identical copies under delivery names. The JSON retains original output paths, not instructions to locate the delivered files.
+
+FFprobe with -count_frames measured 705 H.264 yuv420p frames at 640×360, 30/1, start zero and 23.500000 s. AAC stereo at 48 kHz: start zero, duration 1,128,000 sample ticks, 23.500000 s. Full FFmpeg -xerror decode of both streams to null with ebur128=peak=true completed, 705 frames, −19.2 LUFS, 16.9 LU range and −1.2 dBFS true peak. The recorder's 59 plays, 30 shipped files, 0 skips and −19.12 LUFS refer to the entire 30-second input; the 23.5-second selection contains 51 starts, not 59. No listening assessment.
+
+The recorder found 410/410 whole plate frames, 167/167 word-owed frames covered and five script-matching rows. Of 421 voiced frames, 11 had no plate, but none missed an owed word. This is geometry and text matching, not a test for obstruction, phone legibility or acting. No null jaw sample for the speaking man during any of the five file intervals; that alone cannot certify visibility or lip sync.
+
+Full-frame JPEGs were decoded from the final MP4, zero-based FFmpeg select at quality 2. No crop or resizing. At 92 the grid sits in the left hand; at 191 the fingertip covers much of the button beside the flare icon. The small prices and balance are not reliably legible here. Donnie's head is outside the right edge during these views. Sal and the other two heads are back in view by payment. At 643 Sal leans across with the red and yellow flare in his hand; at 695 the flare rests beside the bottle and glass on the right. The glass partly overlaps the near end from this view. No claim of ignition, a purchase-specific spoken response, a live visitor or headset proof.
