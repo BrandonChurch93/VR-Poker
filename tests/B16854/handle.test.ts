@@ -8,15 +8,17 @@ import { eyesFovDegrees, gameViews } from "../../src/capture/views";
 import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
 import type { Vec3 } from "../../src/core/world";
-import { depthInHeld } from "../../src/hands/grips";
+import { depthInHeld, fistOn } from "../../src/hands/grips";
 import { shownCurls } from "../../src/hands/skeleton";
 import { kindOf } from "../../src/scenes/table/kinds";
 import { buildShopKindMesh, disposeObject3D } from "../../src/shop/props3d";
 import { Box3, Mesh, Vector3 } from "three";
-import { add, rot, dist, sub, qConj, dot, norm } from "../../src/hands/math";
+import { add, rot, dist, sub, qConj, dot, norm, qMul, qAxis } from "../../src/hands/math";
+import donnieHead from "../../src/scenes/donnie/built/head.json";
 import { SLEEVE, shoulderOf } from "../../src/hands/sleeve";
 import { MOUSE_LEAN } from "../../src/hands/sources/mouse";
-import { CLIPPERS_BLADE_M, CLIPPERS_FACE_M } from "../../src/shop/hears";
+import { CLIPPERS_BLADE_M, CLIPPERS_FACE_M, CLIPPERS_HALF_EDGE_M, CLIPPERS_HALF_THICKNESS_M,
+  DONNIE_HEAD_NODE_Z_M, DONNIE_MULLET_BOX_M } from "../../src/shop/hears";
 import { hairAt } from "../../src/shop/clipzone";
 import { mouseHands, type MouseEvent } from "../../src/hands/sources/mouse";
 import { tablePort } from "../../src/hands/table-port";
@@ -59,7 +61,18 @@ for(const route of ["right","left"] as const)it.runIf(process.env.B16854_RECORD=
   night.setSource(m);
   const presses:string[]=[],spent:number[]=[];
   log("mesh",{blade,rough,shop:CLIPPERS_FACE_M});
+  for(const kind of ["camera","hairspray","tonic"]){
+    const row=kindOf(kind),[a,b,c]=row.size;
+    const shape={kind,radius:Math.min(a,c)/2,halfHeight:b/2,flat:false,
+      boxHalf:row.shape==="box"?[a/2,b/2,c/2] as Vec3:undefined};
+    const q=qAxis([1,0,0],-.15);
+    assert.deepEqual(fistOn(route,shape,q,true),fistOn(route,shape,q));
+    log("other",{kind,unchanged:true});
+  }
   let sound=0,skin=0,minForward=1,minOut=1,maxPoseError=0,settled=0,clipStarted=false;
+  let maxTransform=0,translated=0,free=0,maxFree=0,maxFinalDepth=0,tonicTicks=0;
+  let worstShift:object={},worstDepth:object={};
+  const contacts:string[]=[];
   const step=(count=1)=>{
     for(let n=0;n<count;n++){
       engine.step(1);
@@ -67,16 +80,61 @@ for(const route of ["right","left"] as const)it.runIf(process.env.B16854_RECORD=
         const hand=w.hands[h],more=w.hands.more[h];
         if(!hand.holds || !more.thingInHand)continue;
         const held=tablePort.shape(w,hand.holds);
+        if(held?.kind==="tonic"){
+          assert(!more.thingFrom?.clipperHandle);
+          tonicTicks++;
+        }
         if(held?.kind!=="clippers")continue;
         const solid=w.things.list.find(t=>t.id===hand.holds)!;
         const depth=depthInHeld(h,shownCurls(hand.pinch,hand.curl),more.thingInHand,held,false,more.around??0);
         skin=Math.max(skin,depth);
         const p=add(solid.p,rot(solid.q,blade)),axis=norm(sub(p,solid.p)),v=sub(solid.p,hand.wrist.p);
         const forward=dot(axis,rot(hand.wrist.q,[0,0,-1])),out=dot(axis,norm(v));
-        const delta=dist(p,add(hand.wrist.p,rot(hand.wrist.q,add(more.thingInHand.p,rot(more.thingInHand.q,blade)))));
+        const wristEdge=add(hand.wrist.p,rot(hand.wrist.q,add(more.thingInHand.p,rot(more.thingInHand.q,blade))));
+        const delta=dist(p,wristEdge);
+        const grip=more.thing!;
+        const shift=sub(solid.p,grip.p);
+        const finalLocal={p:rot(qConj(hand.wrist.q),sub(solid.p,hand.wrist.p)),q:qMul(qConj(hand.wrist.q),solid.q)};
+        const finalDepth=depthInHeld(h,shownCurls(hand.pinch,hand.curl),finalLocal,held,false,more.around??0);
+        if(finalDepth>maxFinalDepth){
+          worstDepth={tick:w.tick-1,shift,finalDepth,depth,p,finalLocal};maxFinalDepth=finalDepth;
+        }
         if(hand.gripBlend===1){
+          assert(more.thingFrom?.clipperHandle);
+          if(delta>maxPoseError)worstShift={tick:w.tick-1,shift,delta,depth,finalDepth,p,wristEdge};
+          // queries.ts translates through keepOut and heldRound, without changing rotation.
+          maxTransform=Math.max(maxTransform,dist(p,add(wristEdge,shift)));
+          if(Math.hypot(...shift)>1e-6)translated++;
+          else {free++;maxFree=Math.max(maxFree,delta);}
           minForward=Math.min(minForward,forward);minOut=Math.min(minOut,out);
           maxPoseError=Math.max(maxPoseError,delta);settled++;
+        }
+        for(const e of set.shop.dispatchedEvents()){
+          if(e.raisedTick!==w.tick-1 || !e.event.startsWith("use.clippers."))continue;
+          const man=e.event.endsWith(".sal")?"Sal":"Donnie";
+          const head=w.men[man].headDrawn!;
+          const local=(a:Vec3)=>rot(qConj(head.q),sub(a,head.p));
+          const ratio=(a:Vec3,r=0)=>Math.hypot(...a.map((n,j)=>n/(head.halfM[j]+r)));
+          const hair=man==="Sal"?"grey":"hair";
+          const stats=(body:typeof grip)=>{
+            const center=local(body.p),end=local(add(body.p,rot(body.q,blade)));
+            let inside=0,paint=0,box=0,minRatio=10,minBox=10;
+            for(let i=-6;i<=6;i++)for(let j=-1;j<=1;j++){
+              const a=local(add(body.p,rot(body.q,add(blade,[i/6*CLIPPERS_HALF_EDGE_M,j*CLIPPERS_HALF_THICKNESS_M,0]))));
+              const r=ratio(a);
+              minRatio=Math.min(minRatio,r);
+              if(r<=1){inside++;if(hairAt(man,hair,a,head.halfM))paint++;}
+              if(man==="Donnie"){
+                const node=add(a,[donnieHead.middleOwn[0],donnieHead.middleOwn[1],donnieHead.middleOwn[2]-DONNIE_HEAD_NODE_Z_M]);
+                const gap=Math.hypot(...node.map((v,k)=>Math.max(0,DONNIE_MULLET_BOX_M.min[k]-v,v-DONNIE_MULLET_BOX_M.max[k])));
+                minBox=Math.min(minBox,gap);if(gap===0)box++;
+              }
+            }
+            return {center,end,gate:ratio(center,CLIPPERS_BLADE_M),centerHair:hairAt(man,hair,center,head.halfM),
+              tipRatio:ratio(end),minRatio,inside,paint,...(man==="Donnie"?{box,minBox}:{})};
+          };
+          contacts.push(e.event);
+          log("contact",{e,shift,delta,p,wristEdge,depth,finalDepth,grip:stats(grip),drawn:stats(solid),hair:w.shop.hair});
         }
         if(!settled||settled===1&&hand.gripBlend===1)log("close",{h,blend:hand.gripBlend,depth,forward,out,delta,wrist:hand.wrist,tool:solid.p,q:solid.q,p,local:more.thingInHand,curl:hand.curl});
       }
@@ -245,6 +303,8 @@ for(const route of ["right","left"] as const)it.runIf(process.env.B16854_RECORD=
     buy("clippers");const c=ready(0);hand(side);grip(c);
     run(c,"tonic");
     assert(clipStarted && settled>200);
+    assert(!w.shop.hair.salSidesCut && contacts.includes("use.clippers.skin.sal"));
+    assert.deepEqual(spent,[30,30]);
     if(w.shop.hair.salSidesCut){
       drop(c);const bottle=ready(1);hand("right");grip(bottle);run(bottle,"hairspray");
       assert(!w.shop.hair.salSidesCut && !w.shop.hair.salBald);
@@ -260,8 +320,12 @@ for(const route of ["right","left"] as const)it.runIf(process.env.B16854_RECORD=
       keyDown("KeyT",true,12);keyDown("KeyT",false,50);
       run(bottle,"","Donnie");
       assert(events().some(e=>e.event==="use.tonic.grow.donnie"));
+      assert(tonicTicks>100 && contacts.includes("use.clippers.mullet.donnie") && !w.shop.hair.donnieMulletCut);
     }
-    assert(minForward>.94 && minOut>.4 && maxPoseError<.00001);
+    assert(minForward>.94 && minOut>.4 && maxTransform<.00001);
+    assert(free>100 && maxFree<.00001);
     assert(skin<=config.hands.checks.skinDeepMm/1000);
-  }finally{log("end",{spent,settled,minForward,minOut,maxPoseError,skin,limit:config.hands.checks.skinDeepMm,...reading(),events:events()});}
+    assert(maxFinalDepth<=config.hands.checks.skinDeepMm/1000);
+  }finally{log("end",{spent,settled,minForward,minOut,maxPoseError,skin,maxTransform,translated,free,maxFree,
+    maxFinalDepth,worstShift,worstDepth,contacts,tonicTicks,limit:config.hands.checks.skinDeepMm,...reading(),events:events()});}
 },125000);
