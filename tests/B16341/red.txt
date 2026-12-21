@@ -1,0 +1,131 @@
+Mon Dec 21 12:12:13 UTC 2026
+15 MANIFEST.sha256
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8904785920 17223016448  35% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/radio[39m
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: no intervening draw
+[22m[39m{"delayed":false,"short":false,"tick":104,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0},{"when":1.06,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: delayed decode
+[22m[39m{"delayed":true,"short":false,"tick":104,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0},{"when":1.06,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: suspended again
+[22m[39m{"delayed":false,"short":false,"tick":104,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0},{"when":1.06,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: short clip dropped
+[22m[39m{"delayed":false,"short":true,"tick":104,"when":1,"stop":null,"now":1.06,"connected":false,"starts":[{"when":1,"offset":0},{"when":1.06,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mexit before any clock advance disconnects now and leaves exactly one eligible return
+[22m[39m{"delayed":false,"short":false,"tick":101,"when":1,"stop":1.05,"now":1,"connected":true,"starts":[{"when":1,"offset":0},{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mexit before any clock advance disconnects now and leaves exactly one eligible return
+[22m[39m{"delayed":false,"short":false,"tick":101,"when":1,"stop":1.05,"now":1,"connected":true,"starts":[{"when":1,"offset":0},{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2monly the exact thawed object is consumed, not a second watch row
+[22m[39m{"delayed":false,"short":false,"tick":102,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0},{"when":1.06,"offset":0},{"when":1.06,"offset":0}]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: no intervening draw[32m 153[2mms[22m[39m
+[31m   → expected [ FakeSource{ …(13) }, …(1) ] to have a length of 1 but got 2[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: delayed decode[32m 6[2mms[22m[39m
+[31m   → expected [ FakeSource{ …(13) }, …(1) ] to have a length of 1 but got 2[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: suspended again[32m 4[2mms[22m[39m
+[31m   → expected [ FakeSource{ …(13) }, …(1) ] to have a length of 1 but got 2[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: short clip dropped[32m 5[2mms[22m[39m
+[31m   → expected [ FakeSource{ …(13) }, …(1) ] to have a length of 1 but got 2[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mexit before any clock advance disconnects now and leaves exactly one eligible return[32m 8[2mms[22m[39m
+[31m   → expected 1.05 to be 1 // Object.is equality[39m
+[31m   → expected true to be false // Object.is equality[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22monly the exact thawed object is consumed, not a second watch row[32m 4[2mms[22m[39m
+[31m   → expected [ FakeSource{ …(13) }, …(2) ] to have a length of 2 but got 3[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: no intervening draw
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: delayed decode
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: suspended again
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: short clip dropped
+[31m[1mAssertionError[22m: expected [ FakeSource{ …(13) }, …(1) ] to have a length of 1 but got 2[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m tests/B16341/thaw.test.ts:[2m101:26[22m[39m
+    [90m 99|[39m     }
+    [90m100|[39m     [35mawait[39m [34mback[39m()[33m;[39m
+    [90m101|[39m     [34mexpect[39m(audio[33m.[39mstarts)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m102|[39m   })[33m;[39m
+    [90m103|[39m }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mexit before any clock advance disconnects now and leaves exactly one eligible return
+[31m[1mAssertionError[22m: expected 1.05 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 1.05[39m
+
+[36m [2m❯[22m tests/B16341/thaw.test.ts:[2m108:28[22m[39m
+    [90m106|[39m   [35mconst[39m { audio[33m,[39m old[33m,[39m back } [33m=[39m [35mawait[39m [34mvisit[39m()[33m;[39m
+    [90m107|[39m   [35mawait[39m [34mback[39m()[33m;[39m
+    [90m108|[39m   expect[33m.[39m[34msoft[39m(old[33m.[39mstopped)[33m.[39m[34mtoBe[39m(old[33m.[39mstarted[33m![39m[33m.[39mwhen)[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m109|[39m   expect[33m.[39m[34msoft[39m(old[33m.[39m[34mreaches[39m(audio[33m.[39mdestination))[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m110|[39m   [34mexpect[39m(audio[33m.[39mstarts)[33m.[39m[34mtoHaveLength[39m([34m2[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mexit before any clock advance disconnects now and leaves exactly one eligible return
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m tests/B16341/thaw.test.ts:[2m109:47[22m[39m
+    [90m107|[39m   [35mawait[39m [34mback[39m()[33m;[39m
+    [90m108|[39m   expect[33m.[39m[34msoft[39m(old[33m.[39mstopped)[33m.[39m[34mtoBe[39m(old[33m.[39mstarted[33m![39m[33m.[39mwhen)[33m;[39m
+    [90m109|[39m   expect[33m.[39m[34msoft[39m(old[33m.[39m[34mreaches[39m(audio[33m.[39mdestination))[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m   |[39m                                               [31m^[39m
+    [90m110|[39m   [34mexpect[39m(audio[33m.[39mstarts)[33m.[39m[34mtoHaveLength[39m([34m2[39m)[33m;[39m
+    [90m111|[39m   [34mexpect[39m(audio[33m.[39mstarts[[34m1[39m][33m.[39m[34mreaches[39m(audio[33m.[39mdestination))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22monly the exact thawed object is consumed, not a second watch row
+[31m[1mAssertionError[22m: expected [ FakeSource{ …(13) }, …(2) ] to have a length of 2 but got 3[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m tests/B16341/thaw.test.ts:[2m124:24[22m[39m
+    [90m122|[39m   w[33m.[39mtick[33m++[39m[33m;[39m
+    [90m123|[39m   [35mawait[39m [34mback[39m()[33m;[39m
+    [90m124|[39m   [34mexpect[39m(audio[33m.[39mstarts)[33m.[39m[34mtoHaveLength[39m([34m2[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m125|[39m   [34mexpect[39m(audio[33m.[39mstarts[[34m1[39m][33m.[39m[34mreaches[39m(audio[33m.[39mdestination))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m126|[39m   [35mawait[39m [34mback[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[90m (6)[39m
+[2m   Start at [22m 12:12:16
+[2m   Duration [22m 4.36s[2m (transform 3.25s, setup 0ms, import 3.85s, tests 182ms, environment 0ms)[22m
+
+Mon Dec 21 12:12:21 UTC 2026
+vitest=1

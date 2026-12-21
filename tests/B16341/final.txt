@@ -1,0 +1,58 @@
+Mon Dec 21 12:12:33 UTC 2026
+15 MANIFEST.sha256
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8904880128 17222922240  35% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/radio[39m
+
+[90mstdout[2m | tests/B15762/return.test.ts[2m > [22m[2mdoes not start the same loose tap twice on a frozen return
+[22m[39msame row table.fingertap [33m100[39m return [33m107[39m starts [ [ [33m1[39m, [33m0[39m, [33mtrue[39m ] ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22mdoes not start the same loose tap twice on a frozen return[32m 153[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22mplays distinct same-id same-tick taps; uninterrupted frames do not duplicate them[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22ma queued tap not yet drawn is eligible on return, as is a new tap afterwards[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22ma source scheduled on a frozen external clock has not begun playing[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22mrebuilds the loop and resumes the spoken line from its own clock[32m 4[2mms[22m[39m
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: no intervening draw
+[22m[39m{"delayed":false,"short":false,"tick":104,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: delayed decode
+[22m[39m{"delayed":true,"short":false,"tick":104,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: suspended again
+[22m[39m{"delayed":false,"short":false,"tick":104,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: short clip dropped
+[22m[39m{"delayed":false,"short":true,"tick":104,"when":1,"stop":null,"now":1.06,"connected":false,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mexit before any clock advance disconnects now and leaves exactly one eligible return
+[22m[39m{"delayed":false,"short":false,"tick":101,"when":1,"stop":1,"now":1,"connected":false,"starts":[{"when":1,"offset":0},{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mexit before any clock advance disconnects now and leaves exactly one eligible return
+[22m[39m{"delayed":false,"short":false,"tick":101,"when":1,"stop":1,"now":1,"connected":false,"starts":[{"when":1,"offset":0},{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2monly the exact thawed object is consumed, not a second watch row
+[22m[39m{"delayed":false,"short":false,"tick":102,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0},{"when":1.06,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2monly the exact thawed object is consumed, not a second watch row
+[22m[39m{"delayed":false,"short":false,"tick":102,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0},{"when":1.06,"offset":0}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: no intervening draw[32m 277[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: delayed decode[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: suspended again[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: short clip dropped[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mexit before any clock advance disconnects now and leaves exactly one eligible return[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22monly the exact thawed object is consumed, not a second watch row[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 12:12:37
+[2m   Duration [22m 4.73s[2m (transform 6.22s, setup 0ms, import 8.27s, tests 491ms, environment 0ms)[22m
+
+vitest=0
+Mon Dec 21 12:12:42 UTC 2026
+15 MANIFEST.sha256
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8904888320 17222914048  35% /
+tsc=0
+Mon Dec 21 12:13:00 UTC 2026
