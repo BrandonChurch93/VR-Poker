@@ -1,0 +1,40 @@
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B15762/return.test.ts > does not start the same loose tap twice on a frozen return
+same row table.fingertap 100 return 107 starts [ [ 1, 0, true ], [ 11.1, 0, true ] ]
+
+ × |unit| tests/B15762/return.test.ts > does not start the same loose tap twice on a frozen return 140ms
+   → expected 2 to be 1 // Object.is equality
+ ✓ |unit| tests/B15762/return.test.ts > plays distinct same-id same-tick taps; uninterrupted frames do not duplicate them 4ms
+ ✓ |unit| tests/B15762/return.test.ts > a queued tap not yet drawn is eligible on return, as is a new tap afterwards 4ms
+ ✓ |unit| tests/B15762/return.test.ts > a source scheduled on a frozen external clock has not begun playing 3ms
+ ✓ |unit| tests/B15762/return.test.ts > rebuilds the loop and resumes the spoken line from its own clock 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15762/return.test.ts > does not start the same loose tap twice on a frozen return
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/B15762/return.test.ts:86:26
+     84|   console.log("same row", row.id, row.tick, "return", w.tick, "starts",
+     85|     sources.map(s => [s.started?.when, s.started?.offset, s.reaches(au…
+     86|   expect(sources.length).toBe(1);
+       |                          ^
+     87| });
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  06:27:36
+   Duration  2.85s (transform 1.98s, setup 0ms, import 2.52s, tests 157ms, environment 0ms)
+
