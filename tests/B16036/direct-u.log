@@ -1,0 +1,40 @@
+B16036 #3 FINAL U estimate 55s group cap 110s
+Mon Dec 21 09:19:58 UTC 2026
+ba78d060fb91e3c572c35cbac211088c4c00a130
+d691ff40f42997b7ea0a4a73f28d36c6c28e7aac
+dab0cf137bf60581a34cbb224f53c3522b9a09f1
+## HEAD (no branch)
+A  tests/B16036/direct-u.test.ts
+027d5f982b014c1d5218156cb25d3e35a2008368013930b93d72509b2ac207ae  tests/B16036/direct-u.test.ts
+60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a  public/audio/manifest.json
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  34% /
+PGID=25799
+
+ RUN  v4.1.12 /home/user/workspace/shopK
+
+stdout | tests/B16036/direct-u.test.ts
+list {"timed":"the list read","items":772,"lines":657,"linesTimed":635,"wordRows":635,"wordKept":597,"wordTimes":true,"said":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."}
+
+stdout | tests/B16036/direct-u.test.ts > both live roll sounds use the table's first struck rail point
+contact rail {"read":1234,"heard":{"tick":1233,"by":"strike","what":"quarters.crack_roll"},"listener":{"p":[0,1.2,0.9],"q":[0,0,0,1]},"right":{"p":[0.22962102532661186,0.8447046991690041,0.6061015837008149],"q":[0,0,0,1]},"blockedBy":null,"velocity":[0,-1.5,0],"input":{"right":{"tracked":true,"wrist":{"p":[0.22962102532661186,0.8447046991690041,0.6061015837008149],"q":[0,0,0,1]},"pinch":1,"curl":[1,1,0,0,0],"joints":null},"presses":[]},"table":[{"what":"struck","id":"bought.1","at":[0.18199173210656422,0.752,0.5481750443856451],"speed":1.5000000000000013,"on":"rail"}],"things":[{"id":"bought.1","p":[0.2080244,0.7865966,0.525817],"heldBy":"right"}],"sound":[{"tick":1233,"action":"play","id":"coins.break","kind":"sound","at":[0.18199173210656422,0.752,0.5481750443856451],"source":"table","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1233,"action":"play","id":"coins.scatter","kind":"sound","at":[0.18199173210656422,0.752,0.5481750443856451],"source":"table","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"speaking":[{"lineId":"A1.11","speaker":"Sal","what":"line","startTick":1191,"setOffTick":1191,"endTick":1329,"cutTick":null,"momentId":"A1.m03"}]}
+{"tick":1233,"ids":["coins.break","coins.scatter"],"source":"table","at":[0.18199173210656422,0.752,0.5481750443856451],"rows":[{"tick":1233,"action":"play","id":"coins.break","kind":"sound","at":[0.18199173210656422,0.752,0.5481750443856451],"source":"table","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1233,"action":"play","id":"coins.scatter","kind":"sound","at":[0.18199173210656422,0.752,0.5481750443856451],"source":"table","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+sealed {"path":"out/work/B16036-U-rail.json","ticks":1594,"leg":"rail","events":52,"head":1595,"voiceCount":6,"bytes":43099,"sha256":"a09c157c14d7641a181afe09b2c91ea8a682dd9a311872836599b77ab88d9936","commit":"ba78d060fb91e3c572c35cbac211088c4c00a130","tree":"d691ff40f42997b7ea0a4a73f28d36c6c28e7aac","manifestSHA256":"60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a","fixtureSHA256":"027d5f982b014c1d5218156cb25d3e35a2008368013930b93d72509b2ac207ae","mode":"live","byHands":true,"autoplay":false,"source":"scripted wrist and finger input; no replay","samples":1594,"inputJSONLSHA256":"546e0e5d226a2fda9bcd7522657ef428a9c6134e71078f6ada346e28282a6e66","hitTick":1233,"ticksAfterContactRead":360,"latestVoiceEnd":1329,"voiceTailTicks":32,"eventsSHA256":"b5b6cf1b7b048e579a17b5af2eb17b71f53632906b150a90608e45276b960920","note":"No legacy HandMove or phase0 smoke inputs. Modern raw SoundEvent rows including null at. Listener p,q sampled at states 0..ticks. Never a WorldTake."}
+
+ ✓  unit  tests/B16036/direct-u.test.ts > both live roll sounds use the table's first struck rail point 3487ms
+stdout | tests/B16036/direct-u.test.ts > live open-hand sound uses the accepted right wrist on the cheek tick
+contact slap {"read":4816,"heard":{"tick":4815,"by":"touch","what":"slap.Vince"},"listener":{"p":[0,1.2,0.9],"q":[-0.2340569,2e-7,0,0.9722229]},"right":{"p":[-0.6393677411245768,1.2921406957107275,-0.01572052852834016],"q":[0.049930073617899154,0.04425804496538987,-0.0022147481794295223,0.997769165736672]},"blockedBy":{"man":"Vince","part":"face","speed":7.9110994,"hand":"open"},"velocity":[-5.8452581,3.5035552,-4.017904],"input":{"right":{"tracked":true,"wrist":{"p":[-0.6393677411245768,1.2921406957107275,-0.01572052852834016],"q":[0.049930073617899154,0.04425804496538987,-0.0022147481794295223,0.997769165736672]},"pinch":0,"curl":[0,0,0,0,0],"joints":null},"presses":[]},"table":[],"targetHead":{"p":[-0.8155667720987202,1.3313766847778492,-0.0035988201958094997],"q":[-0.002369706514075112,0.7311101667589559,0.001167694764176133,0.6822543111198833],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697,"mouth":[-0.6732526801453006,1.2278418859587545,-0.012272176354020458],"next":{"p":[-0.8155667720987202,1.3313766847778492,-0.0035988201958094997],"q":[-0.002369706514075112,0.7311101667589559,0.001167694764176133,0.6822543111198833],"mouth":[-0.6732526801453006,1.2278418859587545,-0.012272176354020458]}},"things":[],"sound":[{"tick":4815,"action":"play","id":"hit.slap","kind":"sound","at":[-0.6393677411245768,1.2921406957107275,-0.01572052852834016],"source":"Vince","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"speaking":[]}
+{"tick":4815,"ids":["hit.slap"],"source":"Vince","at":[-0.6393677411245768,1.2921406957107275,-0.01572052852834016],"rows":[{"tick":4815,"action":"play","id":"hit.slap","kind":"sound","at":[-0.6393677411245768,1.2921406957107275,-0.01572052852834016],"source":"Vince","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+sealed {"path":"out/work/B16036-U-slap.json","ticks":5398,"leg":"slap","events":144,"head":5399,"voiceCount":29,"bytes":229112,"sha256":"f0889a61e4325ad3ba3431625aa32f0a5a6a0f46d2d2c3b43335e93083c30d2f","commit":"ba78d060fb91e3c572c35cbac211088c4c00a130","tree":"d691ff40f42997b7ea0a4a73f28d36c6c28e7aac","manifestSHA256":"60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a","fixtureSHA256":"027d5f982b014c1d5218156cb25d3e35a2008368013930b93d72509b2ac207ae","mode":"live","byHands":true,"autoplay":false,"source":"scripted wrist and finger input; no replay","samples":5398,"inputJSONLSHA256":"3f5d47916d8524ab725d24a19d1655d00f4946c198cd6a872617b70cd2d47091","hitTick":4815,"ticksAfterContactRead":582,"latestVoiceEnd":5366,"voiceTailTicks":32,"eventsSHA256":"837e32c6b28cf825f9a0ea289a602b32fc4333a819111f540efdf2a51778327f","note":"No legacy HandMove or phase0 smoke inputs. Modern raw SoundEvent rows including null at. Listener p,q sampled at states 0..ticks. Never a WorldTake."}
+
+ ✓  unit  tests/B16036/direct-u.test.ts > live open-hand sound uses the accepted right wrist on the cheek tick 8232ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  09:20:01
+   Duration  16.20s (transform 3.36s, setup 0ms, import 4.25s, tests 11.77s, environment 0ms)
+
+
+real	0m18.622s
+user	0m25.902s
+sys	0m1.768s
