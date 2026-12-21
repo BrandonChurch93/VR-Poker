@@ -14,6 +14,7 @@ import {joinFromDisk} from "../../src/scenes/sal/built/testing";
 import {seatSal} from "../../src/scenes/sal/built/man";
 import {registerSalHandSteps} from "../../src/scenes/sal/built/handsteps";
 import {createPlayer} from "../../src/sound/player";
+import {followedRake} from "../../src/sound/rake-follow";
 import {FakeAudio,FakePanner,fakeFile} from "../../src/sound/testing/fake-audio";
 import type {Manifest} from "../../src/sound/manifest";
 
@@ -80,6 +81,8 @@ async function check(name:string,delay:number) {
       stepPaths(w.things,t);
       if(name==="detach"&&t===cue+7)stacks[0].heldBy="left";
       if(name==="detach"&&t===cue+8)stacks[0].heldBy=null;
+      if(name==="sealed"&&t===cue+25)stacks[0].heldBy="left";
+      if(name==="sealed"&&t===cue+26)stacks[0].heldBy=null;
       if(name==="stamp"&&t===cue+7)stacks[0].data.mvSince=since-1;
       if(name==="stamp"&&t===cue+8)stacks[0].data.mvSince=since;
     }};
@@ -87,7 +90,8 @@ async function check(name:string,delay:number) {
   const engine=createEngine({mode:"live",seed:1987,config,systems:[setup,showsSystem,sound],after(w){
     if(w.tick<cue)return;
     const now=w.tick-1;
-    if(name==="split"||(["cut","detach","stamp"].includes(name)&&now>=cue+7))seal=true;
+    if(name==="split"||(["cut","detach","stamp"].includes(name)&&now>=cue+7)||
+        (name==="sealed"&&now>=cue+25))seal=true;
     if(seal)return;
     const active:Vec3[]=[];
     for(const t of stacks){
@@ -132,6 +136,15 @@ async function check(name:string,delay:number) {
   let worst=dist(initial,last),checked=0;
   const sample=()=>{
     const p=live.at()!,e=dist(p,last);
+    const copied=followedRake(row,w);
+    if(copied){
+      const original=[...copied];
+      copied[0]=123;
+      expect(followedRake(row,w)).toEqual(original);
+    }
+    expect(followedRake({...row},w)).toBeUndefined();
+    expect(followedRake(row,{...w,tick:w.tick-1})).toBeUndefined();
+    expect(followedRake(row,{...w,sound:{events:[row]}})).toBeUndefined();
     console.log("PAN",JSON.stringify({name,tick:w.tick,expected:last,actual:p,e,seal}));
     worst=Math.max(worst,e);checked++;
   };
@@ -143,17 +156,21 @@ async function check(name:string,delay:number) {
   draw(cue+1+delay+duration-1-w.tick);sample();
   draw(2);
   expect(live.at()).toBeUndefined();
+  expect(followedRake(row,w)).toBeUndefined();
   expect(live.audio.starts).toHaveLength(1);
   expect(rows().map(r=>JSON.stringify(r))).toEqual([original]);
   console.log("RESULT",JSON.stringify({name,delay,checked,worst,droppedAt:w.tick,seal}));
   expect.soft(worst,name+" pre-start and sync error in m").toBeLessThan(1e-9);
+  return {original,checked,worst,initial,last};
 }
 
 it("follows through skipped draws and decoder waits without reviving stopped cohorts",async()=>{
   const sal=await joinFromDisk("rough");seatSal(sal,config);
   const off=registerSalHandSteps(sal,config);
   try{
-    for(const [name,delay] of [["push",0],["pull",12],["edge",15],["expired",16],["split",12],["detach",12],["stamp",12],["cut",12]] as const)
-      await check(name,delay);
+    const push=await check("push",0);
+    for(const [name,delay] of [["pull",12],["edge",15],["expired",16],["split",12],["detach",12],
+      ["stamp",12],["cut",12],["sealed",0]] as const)await check(name,delay);
+    expect(await check("push",0)).toEqual(push);
   }finally{off();}
 },60000);

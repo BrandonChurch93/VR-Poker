@@ -1,0 +1,231 @@
+B16397 candidate #3 estimate 840s timeout 1680s
+6ccd758f07acbb58bcfe7cbb630c7e75da4a9395
+a6dcfa9727e4b0ec0e199d03d78f4885dce43d6a
+free=5389340672
+[stdin]:2
+const config=ts.readConfigFile("tsconfig.json",ts.sys.readFile).config;
+                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'readFile')
+    at [stdin]:2:55
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:118:14
+    at [stdin]-wrapper:6:24
+    at runScript (node:internal/process/execution:101:62)
+    at evalScript (node:internal/process/execution:133:3)
+    at node:internal/main/eval_stdin:32:5
+    at Socket.<anonymous> (node:internal/process/execution:234:5)
+    at Socket.emit (node:events:536:35)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+
+Node.js v20.20.2
+types=1
+free=5389340672
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/cadence[39m
+
+[90mstdout[2m | tests/B16397/cadence.test.ts[2m > [22m[2mfollows through skipped draws and decoder waits without reviving stopped cohorts
+[22m[39mSTART {"name":"push","delay":0,"first":200,"since":203,"row":{"tick":247,"action":"play","id":"money.rake","kind":"sound","at":[0,0.74,0],"source":"table","gain":0.310904,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"now":248,"requests":0,"decoded":2,"started":{"when":4.133333333333333,"offset":0},"initial":[0,0.74,0],"expected":[0,0.74,0]}
+PAN {"name":"push","tick":248,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"push","tick":248,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"push","tick":249,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"push","tick":251,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"push","tick":255,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"push","tick":258,"expected":[0.021843343500716258,0.7480517999616103,-0.012854166490928867],"actual":[0.021843343500716258,0.7480517999616103,-0.01285416649092887],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"push","tick":263,"expected":[0.02081089511022578,0.7478620496699062,-0.011856525021256094],"actual":[0.02081089511022578,0.7478620496699062,-0.011856525021256097],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"push","tick":265,"expected":[0.02089235852708956,0.747877232963087,-0.011933322428276643],"actual":[0.02089235852708956,0.747877232963087,-0.01193332242827664],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"push","tick":266,"expected":[0.020933090235521448,0.7478848246096774,-0.011971721131786899],"actual":[0.020933090235521448,0.7478848246096775,-0.011971721131786902],"e":1.1107649934270853e-16,"seal":false}
+PAN {"name":"push","tick":272,"expected":[-0.12546226609446945,0.7553948522543188,0.13685023342425062],"actual":[-0.12546226609446948,0.7553948522543186,0.13685023342425062],"e":2.237726045655905e-16,"seal":false}
+PAN {"name":"push","tick":276,"expected":[-0.21024713983009097,0.7781457285155293,0.22328938022446776],"actual":[-0.21024713983009094,0.7781457285155292,0.22328938022446776],"e":1.1443916996305594e-16,"seal":false}
+PAN {"name":"push","tick":279,"expected":[-0.25495679705965574,0.7817500000000001,0.2690734111036349],"actual":[-0.2549567970596557,0.7817500000000001,0.2690734111036349],"e":5.551115123125783e-17,"seal":false}
+PAN {"name":"push","tick":285,"expected":[-0.30036182511280957,0.7805871463653272,0.3040837947494516],"actual":[-0.30036182511280957,0.7805871463653273,0.3040837947494516],"e":1.1102230246251565e-16,"seal":false}
+PAN {"name":"push","tick":286,"expected":[-0.30313771412082724,0.7766,0.3069177397322626],"actual":[-0.30313771412082724,0.7766,0.3069177397322626],"e":0,"seal":false}
+PAN {"name":"push","tick":294,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+PAN {"name":"push","tick":304,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+PAN {"name":"push","tick":427,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+RESULT {"name":"push","delay":0,"checked":17,"worst":2.237726045655905e-16,"droppedAt":429,"seal":false}
+
+[90mstdout[2m | tests/B16397/cadence.test.ts[2m > [22m[2mfollows through skipped draws and decoder waits without reviving stopped cohorts
+[22m[39mSTART {"name":"pull","delay":12,"first":200,"since":203,"row":{"tick":227,"action":"play","id":"money.rake","kind":"sound","at":[0,0.74,0],"source":"table","gain":0.310904,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"now":240,"requests":1,"decoded":2,"started":{"when":4,"offset":0},"initial":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949],"expected":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949]}
+PAN {"name":"pull","tick":240,"expected":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949],"actual":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949],"e":0,"seal":false}
+PAN {"name":"pull","tick":240,"expected":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949],"actual":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949],"e":0,"seal":false}
+PAN {"name":"pull","tick":241,"expected":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949],"actual":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949],"e":0,"seal":false}
+PAN {"name":"pull","tick":243,"expected":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949],"actual":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949],"e":0,"seal":false}
+PAN {"name":"pull","tick":247,"expected":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949],"actual":[-0.03872006400537879,0.7419435711593604,-0.07249965638049949],"e":0,"seal":false}
+PAN {"name":"pull","tick":250,"expected":[0.023309735370647948,0.7421835793944522,-0.10663501218197403],"actual":[0.023309735370647944,0.7421835793944523,-0.10663501218197403],"e":1.1107649934270853e-16,"seal":false}
+PAN {"name":"pull","tick":255,"expected":[0.023518113349789573,0.7407804952010237,-0.20846418642241063],"actual":[0.023518113349789576,0.7407804952010237,-0.2084641864224106],"e":2.797157557069881e-17,"seal":false}
+PAN {"name":"pull","tick":257,"expected":[0.022330502501662755,0.7406811301927783,-0.23273421220267787],"actual":[0.02233050250166276,0.740681130192778,-0.23273421220267787],"e":2.220717083251841e-16,"seal":false}
+PAN {"name":"pull","tick":258,"expected":[0.021736697077599357,0.7406314476886555,-0.24486922509281148],"actual":[0.021736697077599353,0.7406314476886554,-0.24486922509281145],"e":1.1449174941446927e-16,"seal":false}
+PAN {"name":"pull","tick":264,"expected":[-0.022234983598398983,0.7507786849192486,-0.24639525069482054],"actual":[-0.022234983598398986,0.7507786849192486,-0.24639525069482054],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"pull","tick":268,"expected":[-0.16417105619678732,0.781549596646459,-0.27868170476327236],"actual":[-0.1641710561967873,0.781549596646459,-0.27868170476327236],"e":2.7755575615628914e-17,"seal":false}
+PAN {"name":"pull","tick":271,"expected":[-0.23321992941720815,0.7814184313131624,-0.29531891507623376],"actual":[-0.23321992941720818,0.7814184313131622,-0.29531891507623376],"e":1.1443916996305594e-16,"seal":false}
+PAN {"name":"pull","tick":277,"expected":[-0.29673478233729533,0.7769256739795873,-0.32118036272419465],"actual":[-0.29673478233729533,0.7769256739795873,-0.3211803627241947],"e":5.551115123125783e-17,"seal":false}
+PAN {"name":"pull","tick":278,"expected":[-0.311258496383829,0.7673280970794288,-0.33493991302960113],"actual":[-0.311258496383829,0.7673280970794288,-0.33493991302960113],"e":0,"seal":false}
+PAN {"name":"pull","tick":286,"expected":[-0.31125269394312055,0.761,-0.33580060608861967],"actual":[-0.31125269394312055,0.761,-0.33580060608861967],"e":0,"seal":false}
+PAN {"name":"pull","tick":296,"expected":[-0.31125269394312055,0.761,-0.33580060608861967],"actual":[-0.31125269394312055,0.761,-0.33580060608861967],"e":0,"seal":false}
+PAN {"name":"pull","tick":419,"expected":[-0.31125269394312055,0.761,-0.33580060608861967],"actual":[-0.31125269394312055,0.761,-0.33580060608861967],"e":0,"seal":false}
+RESULT {"name":"pull","delay":12,"checked":17,"worst":2.220717083251841e-16,"droppedAt":421,"seal":false}
+
+[90mstdout[2m | tests/B16397/cadence.test.ts[2m > [22m[2mfollows through skipped draws and decoder waits without reviving stopped cohorts
+[22m[39mSTART {"name":"edge","delay":15,"first":200,"since":203,"row":{"tick":247,"action":"play","id":"money.rake","kind":"sound","at":[0,0.74,0],"source":"table","gain":0.310904,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"now":263,"requests":1,"decoded":2,"started":{"when":4.383333333333333,"offset":0},"initial":[0.02081089511022578,0.7478620496699062,-0.011856525021256097],"expected":[0.02081089511022578,0.7478620496699062,-0.011856525021256094]}
+PAN {"name":"edge","tick":263,"expected":[0.02081089511022578,0.7478620496699062,-0.011856525021256094],"actual":[0.02081089511022578,0.7478620496699062,-0.011856525021256097],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"edge","tick":263,"expected":[0.02081089511022578,0.7478620496699062,-0.011856525021256094],"actual":[0.02081089511022578,0.7478620496699062,-0.011856525021256097],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"edge","tick":264,"expected":[0.020851626818657664,0.7478696413164967,-0.011894923724766374],"actual":[0.020851626818657664,0.7478696413164965,-0.011894923724766377],"e":2.220717083251841e-16,"seal":false}
+PAN {"name":"edge","tick":266,"expected":[0.020933090235521448,0.7478848246096774,-0.011971721131786899],"actual":[0.020933090235521448,0.7478848246096775,-0.011971721131786902],"e":1.1107649934270853e-16,"seal":false}
+PAN {"name":"edge","tick":270,"expected":[-0.07228183032828644,0.7526064568627171,0.08274761475500168],"actual":[-0.07228183032828644,0.7526064568627171,0.0827476147550017],"e":1.3877787807814457e-17,"seal":false}
+PAN {"name":"edge","tick":273,"expected":[-0.1493554842529679,0.7602969067684513,0.16118078144159],"actual":[-0.14935548425296788,0.7602969067684513,0.16118078144159],"e":2.7755575615628914e-17,"seal":false}
+PAN {"name":"edge","tick":278,"expected":[-0.24185157779952948,0.7817500000000001,0.2556259083554359],"actual":[-0.24185157779952948,0.7817500000000001,0.25562590835543586],"e":5.551115123125783e-17,"seal":false}
+PAN {"name":"edge","tick":280,"expected":[-0.2662640165033865,0.7817500000000001,0.28070707297364383],"actual":[-0.2662640165033865,0.7817500000000001,0.28070707297364383],"e":0,"seal":false}
+PAN {"name":"edge","tick":281,"expected":[-0.27577323613072197,0.7817500000000001,0.2905268939654627],"actual":[-0.2757732361307219,0.7817500000000001,0.2905268939654627],"e":5.551115123125783e-17,"seal":false}
+PAN {"name":"edge","tick":287,"expected":[-0.30810459597518663,0.7800300305078206,0.30463953397118565],"actual":[-0.30810459597518663,0.7800300305078206,0.3046395339711857],"e":5.551115123125783e-17,"seal":false}
+PAN {"name":"edge","tick":291,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+PAN {"name":"edge","tick":294,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+PAN {"name":"edge","tick":300,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+PAN {"name":"edge","tick":301,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+PAN {"name":"edge","tick":309,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+PAN {"name":"edge","tick":319,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+PAN {"name":"edge","tick":442,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+RESULT {"name":"edge","delay":15,"checked":17,"worst":2.220717083251841e-16,"droppedAt":444,"seal":false}
+
+[90mstdout[2m | tests/B16397/cadence.test.ts[2m > [22m[2mfollows through skipped draws and decoder waits without reviving stopped cohorts
+[22m[39mSTART {"name":"expired","delay":16,"first":200,"since":203,"row":{"tick":247,"action":"play","id":"money.rake","kind":"sound","at":[0,0.74,0],"source":"table","gain":0.310904,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"now":264,"requests":1,"decoded":2,"expected":[0.020851626818657664,0.7478696413164967,-0.011894923724766374]}
+
+[90mstdout[2m | tests/B16397/cadence.test.ts[2m > [22m[2mfollows through skipped draws and decoder waits without reviving stopped cohorts
+[22m[39mSTART {"name":"split","delay":12,"first":200,"since":203,"row":{"tick":247,"action":"play","id":"money.rake","kind":"sound","at":[0,0.74,0],"source":"table","gain":0.310904,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"now":260,"requests":1,"decoded":2,"started":{"when":4.333333333333333,"offset":0},"initial":[0,0.74,0],"expected":[0,0.74,0]}
+PAN {"name":"split","tick":260,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":260,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":261,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":263,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":267,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":270,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":275,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":277,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":278,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":284,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":288,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":291,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":297,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":298,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":306,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":316,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"split","tick":439,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+RESULT {"name":"split","delay":12,"checked":17,"worst":0,"droppedAt":441,"seal":true}
+
+[90mstdout[2m | tests/B16397/cadence.test.ts[2m > [22m[2mfollows through skipped draws and decoder waits without reviving stopped cohorts
+[22m[39mSTART {"name":"detach","delay":12,"first":200,"since":203,"row":{"tick":247,"action":"play","id":"money.rake","kind":"sound","at":[0,0.74,0],"source":"table","gain":0.310904,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"now":260,"requests":1,"decoded":2,"started":{"when":4.333333333333333,"offset":0},"initial":[0,0.74,0],"expected":[0,0.74,0]}
+PAN {"name":"detach","tick":260,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":260,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":261,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":263,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":267,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":270,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":275,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":277,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":278,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":284,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":288,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":291,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":297,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":298,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":306,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":316,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"detach","tick":439,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+RESULT {"name":"detach","delay":12,"checked":17,"worst":0,"droppedAt":441,"seal":true}
+
+[90mstdout[2m | tests/B16397/cadence.test.ts[2m > [22m[2mfollows through skipped draws and decoder waits without reviving stopped cohorts
+[22m[39mSTART {"name":"stamp","delay":12,"first":200,"since":203,"row":{"tick":247,"action":"play","id":"money.rake","kind":"sound","at":[0,0.74,0],"source":"table","gain":0.310904,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"now":260,"requests":1,"decoded":2,"started":{"when":4.333333333333333,"offset":0},"initial":[0,0.74,0],"expected":[0,0.74,0]}
+PAN {"name":"stamp","tick":260,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":260,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":261,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":263,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":267,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":270,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":275,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":277,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":278,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":284,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":288,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":291,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":297,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":298,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":306,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":316,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"stamp","tick":439,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+RESULT {"name":"stamp","delay":12,"checked":17,"worst":0,"droppedAt":441,"seal":true}
+
+[90mstdout[2m | tests/B16397/cadence.test.ts[2m > [22m[2mfollows through skipped draws and decoder waits without reviving stopped cohorts
+[22m[39mSTART {"name":"cut","delay":12,"first":200,"since":203,"row":{"tick":247,"action":"play","id":"money.rake","kind":"sound","at":[0,0.74,0],"source":"table","gain":0.310904,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"now":260,"requests":1,"decoded":2,"started":{"when":4.333333333333333,"offset":0},"initial":[0,0.74,0],"expected":[0,0.74,0]}
+PAN {"name":"cut","tick":260,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":260,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":261,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":263,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":267,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":270,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":275,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":277,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":278,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":284,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":288,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":291,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":297,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":298,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":306,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":316,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+PAN {"name":"cut","tick":439,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":true}
+RESULT {"name":"cut","delay":12,"checked":17,"worst":0,"droppedAt":441,"seal":true}
+
+[90mstdout[2m | tests/B16397/cadence.test.ts[2m > [22m[2mfollows through skipped draws and decoder waits without reviving stopped cohorts
+[22m[39mSTART {"name":"sealed","delay":0,"first":200,"since":203,"row":{"tick":247,"action":"play","id":"money.rake","kind":"sound","at":[0,0.74,0],"source":"table","gain":0.310904,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"now":248,"requests":0,"decoded":2,"started":{"when":4.133333333333333,"offset":0},"initial":[0,0.74,0],"expected":[0,0.74,0]}
+PAN {"name":"sealed","tick":248,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"sealed","tick":248,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"sealed","tick":249,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"sealed","tick":251,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"sealed","tick":255,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"sealed","tick":258,"expected":[0.021843343500716258,0.7480517999616103,-0.012854166490928867],"actual":[0.021843343500716258,0.7480517999616103,-0.01285416649092887],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"sealed","tick":263,"expected":[0.02081089511022578,0.7478620496699062,-0.011856525021256094],"actual":[0.02081089511022578,0.7478620496699062,-0.011856525021256097],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"sealed","tick":265,"expected":[0.02089235852708956,0.747877232963087,-0.011933322428276643],"actual":[0.02089235852708956,0.747877232963087,-0.01193332242827664],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"sealed","tick":266,"expected":[0.020933090235521448,0.7478848246096774,-0.011971721131786899],"actual":[0.020933090235521448,0.7478848246096775,-0.011971721131786902],"e":1.1107649934270853e-16,"seal":false}
+PAN {"name":"sealed","tick":272,"expected":[-0.12546226609446945,0.7553948522543188,0.13685023342425062],"actual":[-0.12546226609446948,0.7553948522543186,0.13685023342425062],"e":2.237726045655905e-16,"seal":false}
+PAN {"name":"sealed","tick":276,"expected":[-0.12546226609446945,0.7553948522543188,0.13685023342425062],"actual":[-0.12546226609446948,0.7553948522543186,0.13685023342425062],"e":2.237726045655905e-16,"seal":true}
+PAN {"name":"sealed","tick":279,"expected":[-0.12546226609446945,0.7553948522543188,0.13685023342425062],"actual":[-0.12546226609446948,0.7553948522543186,0.13685023342425062],"e":2.237726045655905e-16,"seal":true}
+PAN {"name":"sealed","tick":285,"expected":[-0.12546226609446945,0.7553948522543188,0.13685023342425062],"actual":[-0.12546226609446948,0.7553948522543186,0.13685023342425062],"e":2.237726045655905e-16,"seal":true}
+PAN {"name":"sealed","tick":286,"expected":[-0.12546226609446945,0.7553948522543188,0.13685023342425062],"actual":[-0.12546226609446948,0.7553948522543186,0.13685023342425062],"e":2.237726045655905e-16,"seal":true}
+PAN {"name":"sealed","tick":294,"expected":[-0.12546226609446945,0.7553948522543188,0.13685023342425062],"actual":[-0.12546226609446948,0.7553948522543186,0.13685023342425062],"e":2.237726045655905e-16,"seal":true}
+PAN {"name":"sealed","tick":304,"expected":[-0.12546226609446945,0.7553948522543188,0.13685023342425062],"actual":[-0.12546226609446948,0.7553948522543186,0.13685023342425062],"e":2.237726045655905e-16,"seal":true}
+PAN {"name":"sealed","tick":427,"expected":[-0.12546226609446945,0.7553948522543188,0.13685023342425062],"actual":[-0.12546226609446948,0.7553948522543186,0.13685023342425062],"e":2.237726045655905e-16,"seal":true}
+RESULT {"name":"sealed","delay":0,"checked":17,"worst":2.237726045655905e-16,"droppedAt":429,"seal":true}
+
+[90mstdout[2m | tests/B16397/cadence.test.ts[2m > [22m[2mfollows through skipped draws and decoder waits without reviving stopped cohorts
+[22m[39mSTART {"name":"push","delay":0,"first":200,"since":203,"row":{"tick":247,"action":"play","id":"money.rake","kind":"sound","at":[0,0.74,0],"source":"table","gain":0.310904,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"now":248,"requests":0,"decoded":2,"started":{"when":4.133333333333333,"offset":0},"initial":[0,0.74,0],"expected":[0,0.74,0]}
+PAN {"name":"push","tick":248,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"push","tick":248,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"push","tick":249,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"push","tick":251,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"push","tick":255,"expected":[0,0.74,0],"actual":[0,0.74,0],"e":0,"seal":false}
+PAN {"name":"push","tick":258,"expected":[0.021843343500716258,0.7480517999616103,-0.012854166490928867],"actual":[0.021843343500716258,0.7480517999616103,-0.01285416649092887],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"push","tick":263,"expected":[0.02081089511022578,0.7478620496699062,-0.011856525021256094],"actual":[0.02081089511022578,0.7478620496699062,-0.011856525021256097],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"push","tick":265,"expected":[0.02089235852708956,0.747877232963087,-0.011933322428276643],"actual":[0.02089235852708956,0.747877232963087,-0.01193332242827664],"e":3.469446951953614e-18,"seal":false}
+PAN {"name":"push","tick":266,"expected":[0.020933090235521448,0.7478848246096774,-0.011971721131786899],"actual":[0.020933090235521448,0.7478848246096775,-0.011971721131786902],"e":1.1107649934270853e-16,"seal":false}
+PAN {"name":"push","tick":272,"expected":[-0.12546226609446945,0.7553948522543188,0.13685023342425062],"actual":[-0.12546226609446948,0.7553948522543186,0.13685023342425062],"e":2.237726045655905e-16,"seal":false}
+PAN {"name":"push","tick":276,"expected":[-0.21024713983009097,0.7781457285155293,0.22328938022446776],"actual":[-0.21024713983009094,0.7781457285155292,0.22328938022446776],"e":1.1443916996305594e-16,"seal":false}
+PAN {"name":"push","tick":279,"expected":[-0.25495679705965574,0.7817500000000001,0.2690734111036349],"actual":[-0.2549567970596557,0.7817500000000001,0.2690734111036349],"e":5.551115123125783e-17,"seal":false}
+PAN {"name":"push","tick":285,"expected":[-0.30036182511280957,0.7805871463653272,0.3040837947494516],"actual":[-0.30036182511280957,0.7805871463653273,0.3040837947494516],"e":1.1102230246251565e-16,"seal":false}
+PAN {"name":"push","tick":286,"expected":[-0.30313771412082724,0.7766,0.3069177397322626],"actual":[-0.30313771412082724,0.7766,0.3069177397322626],"e":0,"seal":false}
+PAN {"name":"push","tick":294,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+PAN {"name":"push","tick":304,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+PAN {"name":"push","tick":427,"expected":[-0.3089320409196517,0.763,0.3054425305353799],"actual":[-0.3089320409196517,0.763,0.3054425305353799],"e":0,"seal":false}
+RESULT {"name":"push","delay":0,"checked":17,"worst":2.237726045655905e-16,"droppedAt":429,"seal":false}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16397/cadence.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1154[2mms[22m[39m
+   [33m[2m✓[22m[39m follows through skipped draws and decoder waits without reviving stopped cohorts [33m 1153[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 13:00:40
+[2m   Duration [22m 5.55s[2m (transform 3.37s, setup 0ms, import 4.24s, tests 1.15s, environment 0ms)[22m
+
+probe=0
+
+real	0m7.713s
+user	0m9.142s
+sys	0m1.121s
