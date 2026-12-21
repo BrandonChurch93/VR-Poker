@@ -1,4 +1,5 @@
 import type { Vec3 } from "../../core/world";
+import { solids } from "../room/solids";
 import { kindOf } from "./kinds";
 import { FLOOR } from "./landing";
 import type { FloorRect } from "./floor-pickup";
@@ -12,6 +13,42 @@ const distance = (a: Flat, b: Flat) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const gap = ([x, z]: Flat, box: FloorRect) => Math.hypot(
   Math.max(0, box.x0 - x, x - box.x1), Math.max(0, box.z0 - z, z - box.z1));
 const men = [SEATS.Sal, SEATS.Vince, SEATS.Donnie];
+
+// A low freestanding room box can lie between the boards and the hand.
+// Don't treat the bottom course of a tall pile as a top we can cross.
+const lowBoxes = solids.filter(s => s.kind === "big" && s.min[1] <= 0 &&
+  s.max[1] <= TABLE.feltY + TABLE.railRise && !solids.some(g =>
+    g.kind === "big" && g.min[1] >= s.max[1] - 1e-6 &&
+    g.min[0] < s.max[0] && g.max[0] > s.min[0] && g.min[2] < s.max[2] && g.max[2] > s.min[2]));
+
+// Clip every leg, not just its endpoints, against the corner-expanded box.
+// Leave a whole sample of lead: a chord that cuts across a bend can touch
+// the box even where neither of its two sampled poses does.
+function riseBy(route: Flat[], y: number, lead: number, high: number): number {
+  for (const box of lowBoxes) {
+    if (y - thick / 2 >= box.max[1]) continue;
+    const pad = reach + lead;
+    let walked = 0;
+    for (let i = 1; i < route.length && walked < high; ++i) {
+      const a = route[i - 1], b = route[i];
+      let enter = 0, leave = 1;
+      for (const k of [0, 1] as const) {
+        const axis = k * 2, delta = b[k] - a[k];
+        const lo = box.min[axis] - pad - a[k], hi = box.max[axis] + pad - a[k];
+        if (delta === 0) {
+          if (lo > 0 || hi < 0) { enter = 2; break; }
+        } else {
+          enter = Math.max(enter, (delta > 0 ? lo : hi) / delta);
+          leave = Math.min(leave, (delta > 0 ? hi : lo) / delta);
+        }
+      }
+      const leg = distance(a, b);
+      if (enter <= leave) high = Math.min(high, walked + enter * leg);
+      walked += leg;
+    }
+  }
+  return high;
+}
 
 // The centre may settle outside a top while the end of the ten is
 // underneath it. Slide it out on the boards first. A radial shove can
@@ -70,7 +107,11 @@ export function stackLiftAt(floor: Vec3, hand: Vec3, ticks: number, until: numbe
   let span = 0;
   for (let i = 1; i < route.length; i++) span += distance(route[i - 1], route[i]);
   const margin = reach + 0.025;
-  const high = Math.max(0, Math.min(Math.hypot(...a) - TABLE.radius, gap(a, SIDE_TABLE)) - margin);
+  const out = distance([x, z], a);
+  // Horizontal travel plus the full rise bounds the length even when a
+  // short pickup has to use all its ticks without easing.
+  const lead = Math.max(step, (out + span + Math.abs(hand[1] - y)) / ticks);
+  const high = riseBy(route, y, lead, Math.max(0, Math.min(Math.hypot(...a) - TABLE.radius, gap(a, SIDE_TABLE)) - margin));
   const low = Math.max(0, Math.min(gap(a, CRATE), gap(a, FLOOR.chairBuilt)) - margin);
   // A tick can straddle the turn, cutting its corner. Rise a full
   // ordinary step above the top before turning; distant throws also
@@ -84,7 +125,6 @@ export function stackLiftAt(floor: Vec3, hand: Vec3, ticks: number, until: numbe
   const last = profile[profile.length - 1];
   if ((top - last[1]) * (span - last[0]) > (hand[1] - last[1]) * (high - last[0])) profile.push([high, top]);
   profile.push([span, hand[1]]);
-  const out = distance([x, z], a);
   let length = out;
   for (let i = 1; i < profile.length; i++) length += distance(profile[i - 1], profile[i]);
   // Ease both ends when there is room. If even constant speed would

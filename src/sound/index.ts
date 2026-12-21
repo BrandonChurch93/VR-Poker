@@ -83,7 +83,6 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   const purchaseLines = purchaseReader();
   const paid = new Set<string>();
   const menu = new Set<string>();
-  const pendingLine = (id: string) => { if (isMenuReply(id)) menu.add(id); };
   let purchaseIds: string[] = [];
   const clearPurchases = () => {
     purchaseLines(null, paid);
@@ -240,8 +239,12 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     // Only what the talk has actually queued, or the remaining entries of
     // the fixed goodbye sequence already speaking. Nothing survives a draw.
     const farewell: string[] | null = sat && world.mode === "live" && world.game?.view?.nightOver ? [] : null;
+    const shuffle: string[] = [];
     const wanted = pageWants(world, { fileState: (id) => held.fileState(id), clock, config: c, linesSetOff, soundsWanted,
-      pendingLine: live ? pendingLine : farewell ? id => {
+      pendingLine: live ? id => {
+        if (isMenuReply(id)) menu.add(id);
+        if (id.startsWith("A2.")) shuffle.push(id);
+      } : farewell ? id => {
         if (id === "E9.03" || id === "E9.04" || id === "E9.05") farewell.push(id);
       } : undefined });
     if (farewell) {
@@ -257,6 +260,10 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       if (lines || menu.size !== before) held.preferPurchases(purchaseIds, paidLead(world.shop, world.game?.view?.nightNumber ?? 0), paid, menu);
       // The transfer can finish between draws with no change in the shop.
       if (paid.size || menu.size) held.readPaidReply();
+      // Like the goodbye, a queued shuffle call can already be in the first-night
+      // pack while every ordinary slot waits on effects. Share the resident-only
+      // reader after paid replies; no demand or preference survives this draw.
+      if (shuffle.length) held.readFarewell(shuffle);
     }
     if (wanted.length) loader.want(wanted);
     player.sync(world);
