@@ -81,7 +81,7 @@ for (const query of ["", "?stats=1", "?mode=probe", "?mode=probe&stats=1"]) {
     const world = () => api.state() as World;
     const pump = (dt: number) => { ms += dt; driver.pump(ms); };
     const lobby = query ? 2 : 1;
-    pump(17); pump(17);
+    pump(33); pump(1);
     expect([world().tick, stamps.length, driver.render.mock.calls.length]).toEqual([0, lobby, lobby]);
     expect(api.sit()).toBe(0);
     pump(17);
