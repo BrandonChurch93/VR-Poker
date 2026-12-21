@@ -1,0 +1,49 @@
+Mon Dec 21 11:40:16 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8390561792 17737240576  33% /
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8390565888 17737236480  33% /
+/*
+!/*/
+/kit/*.md
+!/kit/*/
+/kit/shared/
+/kit/addenda/
+/src/
+/config/
+/script/
+/sound/
+/parts/
+/tests/
+/tools/
+/public/**/*.json
+/audio/**/*.json
+/pipeline/blender/
+/pipeline/heads/vince/presets.json
+/pipeline/**/*.ts
+/pipeline/**/*.mjs
+/kit/notes/third_reader/backed22.ts
+Switched to a new branch 'agent/b16318-squeeze'
+9df52d5eea710162a6613f668d11c4c5095acc09
+f480a4a01eaf18b0f6ab5098d7465a206f381a02
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+202b86d81eeeba1a96578033260f911b8e4aaf594c9a5cd9e93c16e6fe8d858b  tests/B16309/mixed.test.ts
+## agent/b16318-squeeze
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8390459392 17737342976  33% /
+Mon Dec 21 11:40:17 UTC 2026
