@@ -1,5 +1,9 @@
 # B16025 · R · Preview 01 capture pair
 
+[Listen to the full hand — lossless stereo WAV, 2:47](VR-Poker-R-One-Whole-Hand-167s.wav). This is the unedited offline mix of the recorded game events, not live browser audio or a video. The loudest voice peak holds the program below the −18 LUFS target: −18.80 LUFS, −1.01 dBTP. No gain adjustment or transcoding was applied to the stock WAV for delivery.
+
+Music: [“In Your Arms”](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500042) (ISRC USUAN1500042) and [“Nile's Blues”](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100610) (ISRC USUAN1100610) by Kevin MacLeod ([incompetech.com](https://incompetech.com/)). Licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpted, level-adjusted, radio-filtered, spatialized and mixed in game. See [R credits](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/CREDITS.md#L7-L13).
+
 The [documented take command](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/FILMING.md#L45-L57) passed once on clean detached commit `3aac0ae8f17139aab6d6deba5c8840052cbc8451`, tree `d3a34ff4f60c0de48e1e2493ddf4e00e2af204e2`. This is a new scripted gameplay capture, not the older OP5 movie, an interactive visitor session, a rendered preview, a phone or listening check, or Review Stop 3 approval.
 
 ## Recover the originals without starting another game
@@ -27,7 +31,7 @@ printf '%s  %s\n' e941aa3db14593a135a22e379e7d273d4bbd10a6149a41477026cff3a48c8e
 | Take | 211880616 | 26204993 | `0c175fbdb663613564a2b8ded3843fbcc39c88f8735015ec1b5b4480b8cf47d5` |
 | Sibling record | 14381 | 3231 | `19e7a353a622e95db3969b7a637e6f8b4286e6a36248f83ce27405139e4000ad` |
 
-Both decompressed streams matched the original bytes by cmp and SHA-256. The record contains machine and tool provenance, the script-driven route, and measurements; the take holds game state and event data. No raw JSON, frame, audio file, dependency cache or render packet is checked in here.
+Both decompressed streams matched the original bytes by cmp and SHA-256. The record contains machine and tool provenance, the script-driven route, and measurements; the take holds game state and event data. The listening WAV is included separately. No raw JSON, frame, dependency cache or render packet is checked in here.
 
 ## Measured on December 21, 2026
 
@@ -60,7 +64,7 @@ One `node tools/mix.mjs --take "$T" --shipped` on clean R with the same environm
 | R public/audio/manifest.json | `60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a` |
 | Mix record, 208295 B original | `02b8f41da572f5f2ebb47312ff91ab238e856c798f90329cf9782a387b37abe1` |
 | Mix record, 21545 B gzip | `9e7fd8c23a9d5fe33848067b7cb76ef79edc46c92ce2232cb081bdf5e1c937d2` |
-| WAV, 32064044 B, local only | `9baf894ee670bf7f201a804976269855b69c7e49400f9265c318bb0e04f80fb5` |
+| Review WAV, 32064044 B | `9baf894ee670bf7f201a804976269855b69c7e49400f9265c318bb0e04f80fb5` |
 
 The stereo PCM16 output has 8016000 frames per channel at 48000 Hz. All five [stock checks](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/tools/mix.mjs#L547-L552) passed, including songs after band filtering. The mixer reports −18.80 LUFS, heldByPeak=true, −1.01 dBTP, program gain −1.21 dB. This passes by the [single-gain peak rule](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/tools/lib/mixer.mjs#L876-L889), not by being within half a LU. No separate decoding of the WAV or AAC is claimed. The largest absolute sample, not necessarily the true-peak instant, is right at 28.7856 s, D4.05 active.
 
@@ -86,4 +90,4 @@ All 116 keys resolved to public/audio/opus. To display each exact file and SHA-2
 gzip -dc preview01.wholehand.mix.wav.record.json.gz | jq -r '.used | to_entries[] | [.key,.value.file,.value.sha256] | @tsv'
 ```
 
-Music: “In Your Arms” and “Nile's Blues” by Kevin MacLeod ([incompetech.com](https://incompetech.com/)), [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpts level-adjusted, radio-filtered, spatialized and mixed in game. See [R credits](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/CREDITS.md#L7-L13).
+The credited radio files are `public/audio/opus/music/radio.in_your_arms.ogg` and `public/audio/opus/music/radio.niles_blues.ogg`. Their exact hashes are in the mix record.
