@@ -761,6 +761,14 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           if (wants === "" && whole && carried) return false;
           // a flat thing is reached in its own frame: across its face, and off it
           const off = rot(qConj(qSafe(s.q)), sub(from, s.p));
+          // The standing whiskey bottle's 140 mm half-height admits the neck,
+          // but is not its 46 mm radius. A live controller fist must also
+          // reach the wall. Keep the sphere below; tipped bottles already
+          // report their radius as half-height (table halfOf).
+          if (wants === "" && whole && s.kind === "whiskey_bottle" && s.where === "table" &&
+              !s.flat && s.halfHeight > s.radius && world.mode === "live" &&
+              input.holds === undefined && input.joints === null && isBodied(input) &&
+              Math.hypot(off[0], off[2]) > s.radius + T.grabReachM) return false;
           // These two sheets meet at their long edges. Their round reach proxies
           // cross the gap and miss the outer corners. A pinch ON the sheet counts
           // right to its edge; keep the normal height limit and all other gates.

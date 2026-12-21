@@ -90,6 +90,34 @@ function unseenOnFloor(world: World, t: Thing, head?: Pose, fovY?: number) {
   return !!sight(head, fovY)?.outside(...t.p, radius) && !!sight(world.hands?.head, fovY)?.outside(...t.p, radius);
 }
 
+// A cracked roll is gone already. Its coins share a made row, NOT a retirement:
+// leave the other eight, the cap and Donnie's collection receipts to their owners.
+function abandonedQuarter(w: World, t: Thing, tick: number, hands?: Inputs["hands"]): boolean {
+  const { id, data: d } = t, s = w.shop;
+  const { made, from, lastLandTick } = d;
+  // takeQuarters arms a handled coin; stepQuarters clears its flight back to -1.
+  // A fresh spill from the paper has no such stamp. A stamp alone is not a landing.
+  if (w.game.over || w.game.view?.nightOver || t.owner !== "You" || d.quarterAt !== -1 ||
+      d.on !== "floor" || d.lastLandOn !== "floor" || typeof lastLandTick !== "number" ||
+      !Number.isSafeInteger(lastLandTick) || lastLandTick >= tick || d.path || d.broken ||
+      d.takeSince != null || d.inGlass || d.quarterWith || d.quarterThrow || d.jolt != null ||
+      d.script || d.scripted || t.v.some(v => v !== 0) || t.w.some(v => v !== 0)) return false;
+  if (typeof made !== "string" || !made || (id !== made && !id.startsWith(made + ".")) ||
+      typeof from !== "string" || !s.bought.some(b => b.uid === from && b.item === "quarters" &&
+        b.tick >= 0 && b.tick < lastLandTick)) return false;
+  for (const side of ["left", "right"] as const) {
+    const input = hands?.[side];
+    if (w.hands[side].holds === id || w.things.handWas?.[side]?.holds === id ||
+        w.hands.more?.[side]?.slide?.id === id ||
+        input?.holds === id || input?.pendingPickup === id || input?.quarterFist === id) return false;
+  }
+  // The reach precedes the request, and the recovery pose can outlive it.
+  return !s.coinReach?.ids.includes(id) && !s.coinsTaken?.some(row => row.ids.includes(id)) &&
+    !s.reservedQuarters?.includes(id) && !s.retireQuarters?.includes(id) && !s.usedUp?.includes(id) &&
+    !s.gone.includes(made) && !s.taken?.includes(id) && !s.kept?.some(k => k.id === id) &&
+    s.takeOff?.thing !== id && !w.things.mountedReturns?.some(h => h.id === id);
+}
+
 // A dropped lighter isn't a free return. A new reach can already be on its way even
 // though the fingers haven't closed. Keep the flame's own lighter, not every spare.
 function abandonedLighter(world: World, t: Thing, hands?: Inputs["hands"]): boolean {
@@ -170,6 +198,8 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
         handsInput?.left.pendingPickup !== t.id && handsInput?.right.pendingPickup !== t.id &&
         unseenOnFloor(world, t, head, desktopFovY)) takeAway(t);
     if (!t || !t.data) continue;
+    if (t.kind === "quarter" && t.where === "floor" && t.asleep && t.heldBy === null &&
+        unseenOnFloor(world, t, head, desktopFovY) && abandonedQuarter(world, t, tick, handsInput)) takeAway(t);
     if (t.kind === "die" && t.where === "floor" && t.asleep && t.heldBy === null &&
         unseenOnFloor(world, t, head, desktopFovY) && fallenCompanion(world, t, tick, handsInput)) takeAway(t);
     if (t.kind === "ball" && t.where === "floor" && t.asleep && t.heldBy === null &&

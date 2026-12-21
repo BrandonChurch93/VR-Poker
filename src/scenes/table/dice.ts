@@ -17,7 +17,8 @@
 // beside the first (`data.with` = the first's id, `heldBy` the same hand), goes where the first goes, and is
 // let go on the tick the first is: thrown, both with the hand's speed, the second a little away from the first
 // and with its own spin; set down or sent to a place, the second beside it. A die of another pair is never taken along.
-import type { HandSide, Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
+import type { HandInput, HandSide, Quat, ShopSlice, Thing, ThingsSlice, Vec3 } from "../../core/world";
+import { pathEnd } from "./cards";
 import { gripFor, turnInto } from "../../hands/grips";
 import { qConj } from "../../hands/math";
 import { hyp2, hyp3 } from "./hyp";
@@ -43,15 +44,40 @@ const isDie = (t: Thing | undefined): t is Thing => Boolean(t && t.kind === "die
 const byId = (things: ThingsSlice, id: string): Thing | undefined => things.list.find((t) => t && t.id === id);
 export const pairOf = (t: Thing): string => (typeof t.data.pair === "string" ? t.data.pair : typeof t.data.bought === "string" ? t.data.bought : "dice");
 
+type DeliveryGrip = {
+  tick: number;
+  shop: Readonly<ShopSlice>;
+  otherHold: string | null;
+  otherInput?: HandInput;
+  otherClose?: string;
+};
+
+// The purchase is booked one table step before both dice are laid.
+// Only their common last serve sample counts as lying together.
+const finishingPair = (t: Thing, g: Thing, grip: DeliveryGrip): boolean => {
+  const { shop, tick, otherHold, otherInput, otherClose } = grip;
+  const uid = t.data.bought;
+  if (typeof uid !== "string" || g.data.bought !== uid || pairOf(t) !== uid ||
+      g.id === otherHold || g.id === otherInput?.holds || g.id === otherInput?.pendingPickup ||
+      g.id === otherClose || shop.takeOff?.thing === g.id) return false;
+  const arriving = (d: Thing) => d.where === "air" && d.owner === "You" && d.data.item === "dice" &&
+    d.data.orderOf === 2 && (d.data.orderN === 0 ? d.id === uid : d.data.orderN === 1 && d.id === uid + ".2") &&
+    d.data.path === true && d.data.pathThen !== "away" && d.data.takeSince == null && pathEnd(d) === tick;
+  return arriving(t) && arriving(g) && t.data.orderN !== g.data.orderN &&
+    shop.bought.some(b => b.uid === uid && b.item === "dice" && b.tick === tick);
+};
+
 /** The pair's other die lying in no hand within reach of this one, before a hand takes this one. The nearest; null when none. */
-export const dieMateNear = (things: ThingsSlice, id: string): Thing | null => {
+export const dieMateNear = (things: ThingsSlice, id: string, grip?: DeliveryGrip): Thing | null => {
   const t = byId(things, id);
   if (!isDie(t) || t.heldBy !== null) return null;
   let best: Thing | null = null;
   let least: number = DICE.pairNearM;
   for (const g of things.list) {
-    if (!isDie(g) || g === t || g.heldBy !== null || (g.where !== "table" && g.where !== "floor") || g.data.path === true || typeof g.data.takeSince === "number") continue;
+    if (!isDie(g) || g === t || g.heldBy !== null || typeof g.data.takeSince === "number") continue;
     if (pairOf(g) !== pairOf(t)) continue;
+    const lying = (g.where === "table" || g.where === "floor") && g.data.path !== true;
+    if (!lying && !(grip && finishingPair(t, g, grip))) continue;
     const d = hyp2(g.p[0] - t.p[0], g.p[2] - t.p[2]);
     if (d < least && Math.abs(g.p[1] - t.p[1]) < DICE.pairNearM) {
       least = d;
