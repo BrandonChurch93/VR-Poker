@@ -1,0 +1,14 @@
+Mon Dec 21 09:20:33 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10310881280 15816921088  40% /
+PGID=26184
+Mix: out/work/B16045/rail.wav, 26.567 s, 1275200 samples at 48000 Hz, two channels; sha256 020d0de28a7c
+Events 52: 52 played, 0 skipped for a missing file, 0 left out with a note.
+Mixed from the shipped files. Sources: 30 the list's shipped file (the file the page fetches), 0 the piece's own cut played whole (road a), 0 cut and turned by the list's record (road b), 0 named another way and played whole; each is in the record.
+Loudness -19.22 LUFS (mix.programLufs -18; held under it by the peak limit), true peak -1.01 dB (mix.truePeakMaxDb -1), program gain -1.19 dB; the voices stand 14.04 dB over the rest (mix.voiceOverRestMinDb 10: met).
+MEASURED: 6 of 6 lines stand 10 dB or more over everything else, each over its whole length (kit/12, section 8); the lowest is A1.01 at 12.71 dB. The share of 0.4 s blocks below is for knowing and fails nothing.
+Under a voice the plain sounds are turned down by 10 dB (ramp 0.08 s; 22 rows turned, 6 lines, 17.063 s down). Of 178 blocks of 0.4 s with a voice, 70.8% have the voices 10 dB or more over everything else together, 94.4% over the plain sounds alone (of the 148 blocks wholly inside a line: 77.7% and 99.3%); over the plain sounds alone the voices stand 23.2 dB; the lowest block is -45.43 dB at 4.7 s.
+status=0 elapsed=7
+Mon Dec 21 09:20:40 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10327982080 15799820288  40% /

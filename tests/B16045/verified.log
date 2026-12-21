@@ -1,0 +1,429 @@
+Mon Dec 21 09:20:57 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10345373696 15782428672  40% /
+PGID=27266
+{
+ "leg": "rail",
+ "commit": "ba78d060fb91",
+ "recordSha256": "547ea5c88c2bce96d6b93521b739b47a2349d28308e9c70da78a2f4e67837a16",
+ "recordBytes": 49618,
+ "take": {
+  "file": "out/work/B16045/B16036-U-rail.json",
+  "sha256": "a09c157c14d7641a181afe09b2c91ea8a682dd9a311872836599b77ab88d9936",
+  "preset": "audio projection only of live night.later rail; not a game take",
+  "seed": 1060,
+  "ticks": 1594,
+  "tickHz": 60
+ },
+ "output": {
+  "path": "out/work/B16045/rail.wav",
+  "bytes": 5100844,
+  "sha256": "020d0de28a7c0b8d952a99c74efad357369f0e90e54722ff11fe96e164f800d2",
+  "rate": 48000,
+  "channels": 2,
+  "bits": 16,
+  "samples": 1275200
+ },
+ "manifest": "60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a",
+ "eventsSHA256": "b5b6cf1b7b048e579a17b5af2eb17b71f53632906b150a90608e45276b960920",
+ "head": [
+  0,
+  1.2,
+  0.9,
+  0,
+  0,
+  0,
+  1
+ ],
+ "list": [
+  {
+   "tick": 0,
+   "id": "radio.apero_hour",
+   "kind": "music",
+   "class": "radio",
+   "take": 0,
+   "key": "radio",
+   "turnedUnderAVoice": false,
+   "seconds": 26.5667,
+   "fileGainDb": -9.41,
+   "gain": 1,
+   "distanceM": 2.019,
+   "placedDb": 1.55,
+   "bandHz": [
+    300,
+    3400
+   ]
+  },
+  {
+   "tick": 1233,
+   "id": "coins.break",
+   "kind": "sound",
+   "class": "sound",
+   "take": 0,
+   "key": null,
+   "turnedUnderAVoice": true,
+   "seconds": 3,
+   "fileGainDb": 0,
+   "gain": 1,
+   "distanceM": 0.598,
+   "placedDb": 1.55
+  },
+  {
+   "tick": 1233,
+   "id": "coins.scatter",
+   "kind": "sound",
+   "class": "sound",
+   "take": 0,
+   "key": null,
+   "turnedUnderAVoice": true,
+   "seconds": 4,
+   "fileGainDb": 0,
+   "gain": 1,
+   "distanceM": 0.598,
+   "placedDb": 1.55
+  }
+ ],
+ "lines": [
+  {
+   "tick": 887,
+   "id": "G3.11",
+   "fromSeconds": 14.783,
+   "toSeconds": 17.533,
+   "overRestDb": 17.83,
+   "overPlainDb": 61.33,
+   "blocks": 24,
+   "blocksAtOrOver": 22,
+   "lowestBlock": {
+    "db": 5.95,
+    "fromSeconds": 15.5
+   }
+  },
+  {
+   "tick": 1191,
+   "id": "A1.11",
+   "fromSeconds": 19.85,
+   "toSeconds": 22.15,
+   "overRestDb": 16.69,
+   "overPlainDb": 21.02,
+   "blocks": 19,
+   "blocksAtOrOver": 19,
+   "lowestBlock": {
+    "db": 13.71,
+    "fromSeconds": 21.3
+   }
+  }
+ ],
+ "voices": [
+  {
+   "lineId": "G3.11",
+   "speaker": "Sal",
+   "what": "line",
+   "startTick": 887,
+   "setOffTick": 875,
+   "endTick": 1052,
+   "cutTick": null,
+   "momentId": "G3.m10"
+  },
+  {
+   "lineId": "A1.11",
+   "speaker": "Sal",
+   "what": "line",
+   "startTick": 1191,
+   "setOffTick": 1191,
+   "endTick": 1329,
+   "cutTick": null,
+   "momentId": "A1.m03"
+  }
+ ],
+ "checks": {
+  "truePeak": true,
+  "program": true,
+  "voiceOverRest": true,
+  "everyLineOverRest": true,
+  "songsAfterBand": true
+ },
+ "pre": {
+  "lufs": -18.03,
+  "truePeakDb": 0.18
+ },
+ "gain": -1.19,
+ "held": true,
+ "missing": {},
+ "notes": [],
+ "skipped": [],
+ "used": {
+  "shipped": 30
+ },
+ "cut": [],
+ "peak": {
+  "seconds": 1.5399,
+  "side": "left",
+  "sampleDb": -1.02,
+  "voicesDb": -0.99,
+  "restDb": -48.95,
+  "byAVoice": true,
+  "voices": [
+   {
+    "tick": 45,
+    "id": "E3.07",
+    "ownHighestDb": -1.12,
+    "ownHighestAtSeconds": 1.5399,
+    "itsOwnHighestIsThisSample": true
+   }
+  ],
+  "others": [
+   {
+    "tick": 0,
+    "id": "bed.room_tone",
+    "class": "bed"
+   },
+   {
+    "tick": 0,
+    "id": "bed.fan_motor",
+    "class": "bed"
+   },
+   {
+    "tick": 0,
+    "id": "bed.neon",
+    "class": "bed"
+   },
+   {
+    "tick": 0,
+    "id": "bed.street",
+    "class": "bed"
+   },
+   {
+    "tick": 0,
+    "id": "radio.apero_hour",
+    "class": "radio"
+   }
+  ],
+  "voicesAloneTruePeakDb": -0.98,
+  "note": "MEASURED on the mix after its one gain: the sample furthest from zero (not the true peak, which is read between samples), the voices' part and everything else's part of that one sample, the rows that sound at it (a row sounds to the end of its file, its last silence included; for a voice, its own highest sample before the room and when it is), and the true peak of the voices mixed alone at the same gain."
+ }
+}
+{
+ "leg": "slap",
+ "commit": "ba78d060fb91",
+ "recordSha256": "88c489e704d2a6d73848456cc09d69c76d52955fcde6d1d8185eae22d57e7f53",
+ "recordBytes": 105263,
+ "take": {
+  "file": "out/work/B16045/B16036-U-slap.json",
+  "sha256": "f0889a61e4325ad3ba3431625aa32f0a5a6a0f46d2d2c3b43335e93083c30d2f",
+  "preset": "audio projection only of live night.first slap; not a game take",
+  "seed": 2,
+  "ticks": 5398,
+  "tickHz": 60
+ },
+ "output": {
+  "path": "out/work/B16045/slap.wav",
+  "bytes": 17273644,
+  "sha256": "5d7aef3878b635c254ecad583ec286a011ffcb0931ef4d26b52404563c52d6dd",
+  "rate": 48000,
+  "channels": 2,
+  "bits": 16,
+  "samples": 4318400
+ },
+ "manifest": "60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a",
+ "eventsSHA256": "837e32c6b28cf825f9a0ea289a602b32fc4333a819111f540efdf2a51778327f",
+ "head": [
+  0,
+  1.2,
+  0.9,
+  -0.2340569,
+  2e-7,
+  0,
+  0.9722229
+ ],
+ "list": [
+  {
+   "tick": 0,
+   "id": "radio.apero_hour",
+   "kind": "music",
+   "class": "radio",
+   "take": 0,
+   "key": "radio",
+   "turnedUnderAVoice": false,
+   "seconds": 89.9667,
+   "fileGainDb": -9.41,
+   "gain": 1,
+   "distanceM": 2.019,
+   "placedDb": 1.55,
+   "bandHz": [
+    300,
+    3400
+   ]
+  },
+  {
+   "tick": 4815,
+   "id": "hit.slap",
+   "kind": "sound",
+   "class": "sound",
+   "take": 0,
+   "key": null,
+   "turnedUnderAVoice": true,
+   "seconds": 0.12,
+   "fileGainDb": 0,
+   "gain": 1,
+   "distanceM": 1.121,
+   "placedDb": 1.55
+  }
+ ],
+ "lines": [
+  {
+   "tick": 4819,
+   "id": "A6.11",
+   "fromSeconds": 80.317,
+   "toSeconds": 83.437,
+   "overRestDb": 18.28,
+   "overPlainDb": 35.28,
+   "blocks": 27,
+   "blocksAtOrOver": 23,
+   "lowestBlock": {
+    "db": 3.91,
+    "fromSeconds": 83
+   }
+  },
+  {
+   "tick": 5006,
+   "id": "E2.02",
+   "fromSeconds": 83.433,
+   "toSeconds": 88.453,
+   "overRestDb": 18.24,
+   "overPlainDb": 33.09,
+   "blocks": 46,
+   "blocksAtOrOver": 38,
+   "lowestBlock": {
+    "db": -22.17,
+    "fromSeconds": 85.8
+   }
+  },
+  {
+   "tick": 5307,
+   "id": "H1.02",
+   "fromSeconds": 88.45,
+   "toSeconds": 89.42,
+   "overRestDb": 17.64,
+   "overPlainDb": 2202.99,
+   "blocks": 6,
+   "blocksAtOrOver": 6,
+   "lowestBlock": {
+    "db": 13.38,
+    "fromSeconds": 89
+   }
+  }
+ ],
+ "voices": [
+  {
+   "lineId": "A6.11",
+   "speaker": "Donnie",
+   "what": "line",
+   "startTick": 4819,
+   "setOffTick": 4807,
+   "endTick": 5006,
+   "cutTick": null,
+   "momentId": "A6.m01"
+  },
+  {
+   "lineId": "E2.02",
+   "speaker": "Sal",
+   "what": "line",
+   "startTick": 5006,
+   "setOffTick": 4807,
+   "endTick": 5307,
+   "cutTick": null,
+   "momentId": "E2.m02"
+  },
+  {
+   "lineId": "H1.02",
+   "speaker": "Vince",
+   "what": "line",
+   "startTick": 5307,
+   "setOffTick": 4815,
+   "endTick": 5365,
+   "cutTick": null,
+   "momentId": "H1.m02"
+  }
+ ],
+ "checks": {
+  "truePeak": true,
+  "program": true,
+  "voiceOverRest": true,
+  "everyLineOverRest": true,
+  "songsAfterBand": true
+ },
+ "pre": {
+  "lufs": -18,
+  "truePeakDb": 0.08
+ },
+ "gain": -1.09,
+ "held": true,
+ "missing": {},
+ "notes": [],
+ "skipped": [],
+ "used": {
+  "shipped": 60
+ },
+ "cut": [],
+ "peak": {
+  "seconds": 59.6523,
+  "side": "right",
+  "sampleDb": -1.01,
+  "voicesDb": -1.02,
+  "restDb": -61.79,
+  "byAVoice": true,
+  "voices": [
+   {
+    "tick": 3520,
+    "id": "D4.05",
+    "ownHighestDb": -1.05,
+    "ownHighestAtSeconds": 59.6523,
+    "itsOwnHighestIsThisSample": true
+   }
+  ],
+  "others": [
+   {
+    "tick": 0,
+    "id": "bed.room_tone",
+    "class": "bed"
+   },
+   {
+    "tick": 0,
+    "id": "bed.fan_motor",
+    "class": "bed"
+   },
+   {
+    "tick": 0,
+    "id": "bed.neon",
+    "class": "bed"
+   },
+   {
+    "tick": 0,
+    "id": "bed.street",
+    "class": "bed"
+   },
+   {
+    "tick": 0,
+    "id": "radio.apero_hour",
+    "class": "radio"
+   },
+   {
+    "tick": 3538,
+    "id": "money.push",
+    "class": "sound"
+   },
+   {
+    "tick": 3568,
+    "id": "money.push",
+    "class": "sound"
+   }
+  ],
+  "voicesAloneTruePeakDb": -1.02,
+  "note": "MEASURED on the mix after its one gain: the sample furthest from zero (not the true peak, which is read between samples), the voices' part and everything else's part of that one sample, the rows that sound at it (a row sounds to the end of its file, its last silence included; for a voice, its own highest sample before the room and when it is), and the true peak of the voices mixed alone at the same gain."
+ }
+}
+status=0 elapsed=1
+Mon Dec 21 09:20:58 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10345373696 15782428672  40% /
+## HEAD (no branch)

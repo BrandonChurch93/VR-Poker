@@ -1,0 +1,14 @@
+Mon Dec 21 09:20:40 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10327990272 15799812096  40% /
+PGID=26594
+Mix: out/work/B16045/slap.wav, 89.967 s, 4318400 samples at 48000 Hz, two channels; sha256 5d7aef3878b6
+Events 144: 144 played, 0 skipped for a missing file, 0 left out with a note.
+Mixed from the shipped files. Sources: 60 the list's shipped file (the file the page fetches), 0 the piece's own cut played whole (road a), 0 cut and turned by the list's record (road b), 0 named another way and played whole; each is in the record.
+Loudness -19.09 LUFS (mix.programLufs -18; held under it by the peak limit), true peak -1.01 dB (mix.truePeakMaxDb -1), program gain -1.09 dB; the voices stand 15.45 dB over the rest (mix.voiceOverRestMinDb 10: met).
+MEASURED: 29 of 29 lines stand 10 dB or more over everything else, each over its whole length (kit/12, section 8); the lowest is D1.05 at 12.45 dB. The share of 0.4 s blocks below is for knowing and fails nothing.
+Under a voice the plain sounds are turned down by 10 dB (ramp 0.08 s; 42 rows turned, 29 lines, 72.391 s down). Of 766 blocks of 0.4 s with a voice, 74.0% have the voices 10 dB or more over everything else together, 98.6% over the plain sounds alone (of the 599 blocks wholly inside a line: 83.3% and 99.5%); over the plain sounds alone the voices stand 34.73 dB; the lowest block is -35.35 dB at 72.4 s.
+status=0 elapsed=12
+Mon Dec 21 09:20:52 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10345373696 15782428672  40% /
