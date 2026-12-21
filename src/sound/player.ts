@@ -544,6 +544,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   };
 
   let running = false;
+  let clockOpened = false;
   let visit = 0;
   const reach = liveReach();
   // Started here, once everything it reads is made. It never rejects.
@@ -1145,15 +1146,22 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       // A limiter that loaded during a night is joined now, while the master is shut.
       if (!running && limiter.state === "late") joinLimiter();
       running = true;
-      if (audio.state !== "running") await audio.resume();
+      if (audio.state !== "running") {
+        const pending = audio.resume();
+        // Some clocks start inside resume(), before its promise callback.
+        if (mine === visit && audio.state === "running") clockOpened = true;
+        await pending;
+      }
       // A native completion can outlive both leaving and the next Sit.
       if (mine !== visit) return;
+      clockOpened = true;
       ramp(master.gain, masterLevel, TUNING.bedFadeSeconds);
     },
     /** The night is over or the player left: the master closes over a short fade and every sound ends with it. */
     standUp() {
       visit++;
       running = false;
+      clockOpened = false;
       reach.leave();
       ramp(master.gain, 0, TUNING.stopFadeSeconds);
       // Freeze the file position before silence clears the voices. Use the actual audio
@@ -1180,7 +1188,9 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
      * listener with the player's head and the sources that are carried, and lets go of what has ended.
      */
     sync(world: Readonly<World>) {
-      if (!running) return;
+      // Keep the log unread until the first clock start. Then the existing late
+      // rules seek or skip each row. A later suspension is not another Sit.
+      if (!running || !clockOpened) return;
       watchGuard();
       if (world.sound.events !== events || cursor > world.sound.events.length) {
         silence();
