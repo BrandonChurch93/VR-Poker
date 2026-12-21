@@ -1,0 +1,116 @@
+Mon Dec 21 18:00:56 UTC 2026
+donnie-body.rough.glb
+donnie-head.rough.glb
+sal-body.rough.glb
+sal-head.rough.glb
+vince-body.rough.glb
+vince-head.rough.glb
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+stdout | tests/B16831/sight.test.ts > raise and aim the recovered can before T
+SEAT {"phase":"game","t":2077,"h":{"kind":"hand_started","phase":"early","keysHand":false,"carriedStacks":0,"tick":2077,"hand":1}}
+SEAT {"phase":"game","t":3508,"h":{"kind":"ante_paid","seat":"Donnie","stacks":1,"dollars":10,"allIn":false,"tick":3508,"hand":1}}
+SEAT {"phase":"game","t":3538,"h":{"kind":"ante_paid","seat":"Vince","stacks":1,"dollars":10,"allIn":false,"tick":3538,"hand":1}}
+SEAT {"phase":"game","t":3767,"h":{"kind":"ante_paid","seat":"Sal","stacks":1,"dollars":10,"allIn":false,"tick":3767,"hand":1}}
+SEAT {"phase":"ready","t":3887,"seed":877,"mode":"live","screen":"seated","standIns":[],"lines":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.","count":137,"pending":{"actor":"You","what":"ante"},"card":"lying"}
+SEAT {"phase":"point","t":3887,"p":[0.06263333333333336,0.7422,0.2391875],"ndc":[0.0688435856522227,-0.6542090912137419]}
+SEAT {"phase":"down","t":3917,"input":3918,"x":0.0688435856522227,"y":-0.6542090912137419,"hand":"right"}
+SEAT {"phase":"up","t":3925,"input":3926,"x":0.0688435856522227,"y":-0.6542090912137419,"hand":"right"}
+SEAT {"phase":"card","t":3950,"p":"shop.card.pick","contact":true}
+SEAT {"phase":"tap","t":4045,"control":"shop.category:Bad ideas","received":["shop.card.pick"],"pose":"open on the felt"}
+SEAT {"phase":"point","t":4045,"p":[0.04956466666666669,0.7808260173035539,0.2025643284222492],"ndc":[0.0523806214254475,-0.545495853513926]}
+SEAT {"phase":"down","t":4075,"input":4076,"x":0.0523806214254475,"y":-0.545495853513926,"hand":"right"}
+SEAT {"phase":"up","t":4083,"input":4084,"x":0.0523806214254475,"y":-0.545495853513926,"hand":"right"}
+SEAT {"phase":"card","t":4108,"p":"shop.category:Bad ideas","contact":true}
+SEAT {"phase":"tap","t":4203,"control":"shop.category:Bad ideas","received":["shop.category:Bad ideas"],"pose":"open on the felt"}
+SEAT {"phase":"point","t":4203,"p":[-0.05551515,0.7731858496980046,0.2228621757212792],"ndc":[-0.06014425157655187,-0.5805549064110386]}
+SEAT {"phase":"down","t":4233,"input":4234,"x":-0.060144251576551885,"y":-0.5805549064110386,"hand":"right"}
+SEAT {"phase":"up","t":4241,"input":4242,"x":-0.060144251576551885,"y":-0.5805549064110386,"hand":"right"}
+SEAT {"phase":"card","t":4266,"p":"shop.tile:hairspray","contact":true}
+SEAT {"phase":"tap","t":4361,"control":"shop.tile:hairspray","received":["shop.tile:hairspray"],"pose":"open on the felt"}
+SEAT {"phase":"point","t":4361,"p":[0.032679999999999994,0.7667385707148832,0.2399908424011298],"ndc":[0.03617246605093873,-0.6115413240509058]}
+SEAT {"phase":"down","t":4391,"input":4392,"x":0.036172466050938726,"y":-0.6115413240509058,"hand":"right"}
+SEAT {"phase":"up","t":4399,"input":4400,"x":0.036172466050938726,"y":-0.6115413240509058,"hand":"right"}
+SEAT {"phase":"card","t":4424,"p":"shop.buy","contact":true}
+SEAT {"phase":"spend","t":4479,"s":{"stacks":2,"to":"house","what":"hairspray"}}
+SEAT {"phase":"tap","t":4519,"control":"shop.buy","received":["shop.buy"],"pose":"open on the felt"}
+SEAT {"phase":"served","t":5095,"id":"bought.1","p":[0.22,0.8275,0.13],"v":[0,0,0],"where":"table","held":null,"asleep":true,"active":"right","left":null,"right":null,"blend":null,"orders":[{"uid":"bought.1","item":"hairspray","tick":5035}],"spent":[20]}
+SEAT {"phase":"point","t":5095,"p":[0.22,0.8275,0.13],"ndc":[0.21463865914418356,-0.4018167922489016]}
+SEAT {"phase":"key","t":5129,"input":5130,"code":"KeyE","down":true}
+SEAT {"phase":"point","t":5189,"p":[0.22,0.8275,0.13],"ndc":[0.32471844325177796,-0.5539243517279621]}
+SEAT {"phase":"point","t":5217,"p":[0.22,0.8275,0.13],"ndc":[0.32471844325177796,-0.5539243517279621]}
+SEAT {"phase":"lean","t":5233,"id":"bought.1","p":[0.22,0.8275,0.13],"v":[0,0,0],"where":"table","held":null,"asleep":true,"active":"right","left":null,"right":null,"blend":null,"orders":1,"lean":0.2990345328708041,"eye":[0.0074849,1.120473,0.6118315],"position":[0.32471844325177796,-0.5539243517279621]}
+SEAT {"phase":"down","t":5233,"input":5234,"x":0.32471844325177796,"y":-0.5539243517279621,"hand":"right"}
+
+ × tests/B16831/sight.test.ts > raise and aim the recovered can before T 10124ms
+   → Expected values to be strictly deep-equal:
++ actual - expected ... Lines skipped
+
+  {
+    p: [
+...
+    q: [
+      -0.0880416,
++     0,
+-     -0,
+      0,
+      0.9961168
+    ]
+  }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16831/sight.test.ts > raise and aim the recovered can before T
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected ... Lines skipped
+
+  {
+    p: [
+...
+    q: [
+      -0.0880416,
++     0,
+-     -0,
+      0,
+      0.9961168
+    ]
+  }
+
+- Expected
++ Received
+
+@@ -4,10 +4,10 @@
+      1.120473,
+      0.6118315,
+    ],
+    "q": [
+      -0.0880416,
+-     -0,
++     0,
+      0,
+      0.9961168,
+    ],
+  }
+
+ ❯ measure tests/B16831/sight.test.ts:62:12
+     60|     const can=(things.at(-1)[1] as typeof w.things).list.find(t=>t.id=…
+     61|     const nozzle=nozzleOf(can)!;
+     62|     assert.deepEqual(now.head,w.hands.head);
+       |            ^
+     63|     const pixel=(p:Vec3)=>{
+     64|       const [u,v]=m.screenOf(p)!;
+ ❯ record tests/B16831/sight.test.ts:90:7
+ ❯ step tests/B16831/sight.test.ts:104:7
+ ❯ button tests/B16831/sight.test.ts:139:42
+ ❯ take tests/B16831/sight.test.ts:201:5
+ ❯ tests/B16831/sight.test.ts:219:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  18:00:57
+   Duration  14.64s (transform 3.49s, setup 0ms, import 4.34s, tests 10.13s, environment 0ms)
+

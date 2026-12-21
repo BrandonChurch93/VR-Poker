@@ -1,0 +1,32 @@
+Mon Dec 21 18:00:35 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+src/capture/emulated.ts(18,48): error TS2307: Cannot find module '../../tools/emulator/hands-map' or its corresponding type declarations.
+src/capture/emulated.ts(19,48): error TS2307: Cannot find module '../../tools/emulator/xr-emulator' or its corresponding type declarations.
+src/capture/studies/actors/pose.ts(2,17): error TS2307: Cannot find module '../../../../pipeline/blender/sal/body.json' or its corresponding type declarations.
+src/capture/studies/actors/pose.ts(3,19): error TS2307: Cannot find module '../../../../pipeline/blender/vince/body.json' or its corresponding type declarations.
+src/capture/studies/actors/pose.ts(4,20): error TS2307: Cannot find module '../../../../pipeline/blender/donnie/body.json' or its corresponding type declarations.
+tests/B15043/guide-floor.test.ts(20,36): error TS2307: Cannot find module '../../tools/emulator/controllers-map' or its corresponding type declarations.
+tests/table.hand-arrives.test.ts(30,35): error TS2307: Cannot find module './helpers/guide-return' or its corresponding type declarations.
+ × tests/B16831/sight.test.ts > raise and aim the recovered can before T 7ms
+   → The sound's list was not read from /home/user/workspace/guide/public/audio/manifest.json. A night made now would have silent lengths.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16831/sight.test.ts > raise and aim the recovered can before T
+Error: The sound's list was not read from /home/user/workspace/guide/public/audio/manifest.json. A night made now would have silent lengths.
+ ❯ readTheList src/sound/testing/listread.ts:108:20
+
+ ❯ tests/B16831/sight.test.ts:29:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  18:00:36
+   Duration  5.44s (transform 4.32s, setup 0ms, import 5.22s, tests 9ms, environment 0ms)
+
+tsc=1 vitest=1
+Mon Dec 21 18:00:41 UTC 2026
