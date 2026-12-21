@@ -16,7 +16,7 @@ import { tablePort } from "../../src/hands/table-port";
 import { kindOf } from "../../src/scenes/table/kinds";
 import { LINE } from "../../src/scenes/table/layout";
 import { moneyOf, potOf, worthOf } from "../../src/scenes/table/money";
-import { gripPointOf, HAND, reachOf } from "../../src/scenes/table/queries";
+import { grabbable, gripPointOf, HAND, reachOf } from "../../src/scenes/table/queries";
 import { sound } from "../../src/sound";
 import { readTheList } from "../../src/sound/testing/listread";
 
@@ -28,8 +28,10 @@ const up = (h: HandPose, dy: number): HandPose => ({ ...h, p: add(h.p, [0, dy, 0
 const closed = (h: HandPose): HandPose => ({ ...h, pinch: 1, curl: CURLS.pinchRest });
 const open = (h: HandPose): HandPose => ({ ...h, pinch: 0, curl: CURLS.open });
 
-for (const mode of ["tracked", "mouse"] as const)
-  it.each(["pot", "Vince", "Donnie", "Sal"] as const)(mode + ": reach for %s, then post one ante", target => {
+for (const mode of ["tracked", "mouse"] as const) {
+  const cases = ["pot", "Vince", "Donnie", "Sal", mode === "tracked" ? "Donnie-offset" : "pot-carry"] as const;
+  it.each(cases)(mode + ": reach for %s, then post one ante", scenario => {
+    const target = scenario === "Donnie-offset" ? "Donnie" : scenario === "pot-carry" ? "pot" : scenario;
     const n = startNight({ preset: "night.later", seed: 2, mode: "live", byHands: true, autoplay: false });
     const { engine } = n, w = engine.world, v = gameViews["room.v1"];
     const m = mouseHands(config, tablePort, {
@@ -65,6 +67,7 @@ for (const mode of ["tracked", "mouse"] as const)
     let peak = 0, reach = 0, speed = 0, headSpeed = 0, maxMove = 0, pinch = 0;
     let out = -1, back = -1, closing = -1, proxyGap = Infinity, tipGap = Infinity;
     let paying = false;
+    let worst: unknown, close: unknown, rendered = 0, over = 0;
     function step(ticks: number) {
       for (let i = 0; i < ticks; i++) {
         const tick = w.tick, head = [...w.hands.head.p] as Vec3;
@@ -77,7 +80,12 @@ for (const mode of ["tracked", "mouse"] as const)
         for (const s of ["left", "right"] as const) {
           const h = w.hands[s], input = engine.lastInputs!.hands[s];
           if (mode === "tracked") assert(input.tracked && input.joints?.length === 175 && input.holds === undefined);
-          reach = Math.max(reach, dist(add(shoulderOf(s), shift), h.wrist.p));
+          const d = dist(add(shoulderOf(s), shift), h.wrist.p);
+          if (d > arm + 0.000002) over++;
+          if (d > reach) {
+            reach = d;
+            worst = [tick, s, h.holds, ...h.wrist.p, ...shift, dist(add(shoulderOf(s), shift), input.wrist.p)];
+          }
           speed = Math.max(speed, hz * dist(wrists[s], h.wrist.p));
           if (h.holds) (paying ? anteHolds : holds).add(h.holds);
         }
@@ -93,12 +101,19 @@ for (const mode of ["tracked", "mouse"] as const)
           assert.deepEqual(balances, before);
           maxMove = Math.max(maxMove, dist(item.p, start));
           const h = w.hands[side];
-          pinch = Math.max(pinch, h.pinch);
-          if (closing < 0 && h.pinch >= 0.7) {
+          // system.ts changes the displayed pinch when a held stack lies
+          // flat across the fingers. Check the actual source's close.
+          const source = engine.lastInputs!.hands[side];
+          rendered = Math.max(rendered, h.pinch);
+          pinch = Math.max(pinch, source.pinch);
+          if (closing < 0 && source.pinch >= 0.7) {
             closing = tick;
             proxyGap = reachOf(item, gripPointOf(h.wrist));
             const j = engine.lastInputs!.hands[side].joints;
             if (j) tipGap = Math.min(...TIP_JOINTS.map(k => reachOf(item, jointPlace(j, k))));
+            const more = w.hands.more[side];
+            close = { at: gripPointOf(h.wrist), tracked: h.tracked, told: more.closedAt, waiting: more.awaitingOpen,
+              nearest: grabbable(w.things, gripPointOf(h.wrist)).slice(0, 3).map(o => [o.id, o.distance]) };
           }
         }
         if (target === "pot") {
@@ -155,12 +170,13 @@ for (const mode of ["tracked", "mouse"] as const)
       select(side);
       point(item.p); key("KeyE", true); step(90); point(item.p);
       m.push(w.tick, { type: "down" }); step(90);
-      if (target === "pot") { key("KeyE", false); step(65); point([0.1, 0.74, 0.3]); }
+      if (scenario === "pot") { key("KeyE", false); step(65); point([0.1, 0.74, 0.3]); }
+      if (scenario === "pot-carry") { point([0.1, 0.74, 0.3]); step(65); }
       m.push(w.tick, { type: "up" }); key("KeyE", false);
     } else {
       const shape = tablePort.shape(w, item.id)!;
       let aim = graspPose(side, config, shape);
-      if (target !== "pot") {
+      if (target !== "pot" && scenario !== "Donnie-offset") {
         // A man's stack cannot be lifted. Pinch just over it; for the
         // far seat reach toward the near corner, never extend the arm.
         const [a, b, c] = kindOf(item.kind).size;
@@ -200,7 +216,8 @@ for (const mode of ["tracked", "mouse"] as const)
       go("left", open(restPose("left", config)), 48);
     }
     for (let i = 0; i < 3000 && !(w.game.pending?.actor === "You" && w.game.pending.what === "turn"); i++) step(1);
-    console.log(JSON.stringify({ mode, target, id: item.id, start, peak, reach, speed, headSpeed, maxMove, pinch,
+    console.log(JSON.stringify({ mode, scenario, id: item.id, start, peak, reach, speed, headSpeed, maxMove, pinch,
+      rendered, close, worst, over,
       closing, proxyGap, tipGap, contacts, facts, lines, seconds, holds: [...holds], out, back,
       anteHolds: [...anteHolds], paid, tick: w.tick, pending: w.game.pending, before, ledger: ledger(), cash: cash() }));
     assert(peak <= MOUSE_LEAN.mostM + 0.000002 && reach <= arm + 0.000002);
@@ -225,3 +242,4 @@ for (const mode of ["tracked", "mouse"] as const)
     assert.deepEqual(facts, [[cause, event, target === "pot" ? "money.take.pot" : "hands.grab.money." + target.toLowerCase()]]);
     assert.deepEqual(lines, [[cause, event, target === "pot" ? "Sal" : target, expected, 1]]);
   }, 60000);
+}
