@@ -38,7 +38,9 @@ const spans: Record<string, readonly [number, number, number]> = {
 // contact poses (both endpoints inclusive), then a whole step at rest.
 // Only selected before booking; a running stroke never changes pace.
 const fanCheckSpan = [12, 5, 12] as const;
-const spanOf = (g: { id: string; fanCheck?: true }) => g.fanCheck ? fanCheckSpan : spans[g.id]!;
+const heatFanSpan = [10, 5, 10] as const;
+const spanOf = (g: { id: string; fanCheck?: true; heatFan?: true }) =>
+  g.fanCheck ? fanCheckSpan : g.heatFan && g.id === "heat.donnie" ? heatFanSpan : spans[g.id]!;
 const freeActions = new Set([
   "idle", "lean in", "lean back", "turn to the player", "turn to a man", "nod", "laugh",
   "look at the player", "look at another man", "drum the rail", "fix his hair", "smooth his jacket",
@@ -89,7 +91,7 @@ export function gestureAt(s: ManState, tick: number, k: number) {
   return gestureStep(s.gesture, tick, k);
 }
 
-export function gestureStep(g: Pick<NonNullable<ManState["gesture"]>, "id" | "since" | "done" | "fanCheck"> | undefined, tick: number, k: number) {
+export function gestureStep(g: Pick<NonNullable<ManState["gesture"]>, "id" | "since" | "done" | "fanCheck" | "heatFan"> | undefined, tick: number, k: number) {
   if (!g || g.done || g.since == null || tick < g.since || !spans[g.id]) return null;
   const [rise, hold, fall] = spanOf(g);
   const step = Math.floor((tick - g.since) / k);
@@ -102,6 +104,44 @@ export function gestureStep(g: Pick<NonNullable<ManState["gesture"]>, "id" | "si
   // Keep the endpoints, the contact plateau and the normal strokes exact.
   const share = g.fanCheck ? phase - 0.24 * phase * (1 - phase) : phase;
   return { id: g.id, step, rise, hold, fall, share };
+}
+
+// The free right hand may fan the heat away. The left keeps the cards.
+// Use only the original, still unplayed receipt, never a line or a repeat.
+function flameWindow(world: Readonly<World>, man: ManName, tick: number, k: number, hz: number) {
+  const s = world.men[man], g = s.gesture!, { view, pending, waitingSince } = world.game;
+  if (!view || !pending || world.game.over || !view.stillIn.includes(man) ||
+      !((man === "Donnie" && g.id === "heat.donnie" && g.event === "use.lighter.flame.donnie") ||
+        (man === "Vince" && g.id === "C9.04" && g.event === "use.lighter.flame.vince")) ||
+      g.cue !== s.replies?.seen[g.id] || g.until !== g.cue + 2 + 96*k ||
+      s.replies?.waiting.length || s.clipperCue || s.lineId || s.heldBusiness || s.handback ||
+      s.showdownLoss || s.cards !== "held" || s.carried.length || s.inbox.some(r => r.action) ||
+      world.shop.serve || world.things.owed?.some(r => r.hand === man && r.stacks > 0) ||
+      cashPoseAt(world,man,tick,k) || world.things.list.some(t => t.kind === "glass" &&
+        t.owner === man && t.data.glassSince != null)) return;
+  const gap = knownNextTick(world,man,s,tick,hz,false,true) - tick;
+  const [up,on,down] = spans[g.id]!;
+  if (tick >= g.until) {
+    // The deal can leave him reading the fan until the round opens.
+    // At most two puppet steps to see the actual first turn. Never
+    // borrow time from that turn, or keep waiting once it's known.
+    if (tick >= g.until + 2*k || view.stage !== "before_draw" || s.action !== "idle" ||
+        s.before?.action !== "look at his cards" || s.before.since <= g.cue) return;
+    if (pending.what === "open_round") return tick + k < g.until + 2*k;
+    if (pending.what === "turn" && waitingSince >= tick - k && waitingSince <= tick &&
+        gap >= k * (up + on + down + 1)) g.since = tick;
+    return;
+  }
+  // Just the initial recoil. No second chance after a bet, no assumption
+  // that a voice might keep the poker clock waiting longer.
+  if (man === "Donnie" && s.action === "lean back" && s.actionSince === tick &&
+      s.args.includes(g.event) && tick === Math.ceil((g.cue + 2) / k) * k &&
+      ((view.stage === "after_draw" && pending.what === "open_round") ||
+       (view.stage === "showdown" && pending.what === "show" && pending.actor === man)) &&
+      gap >= k * (heatFanSpan[0] + heatFanSpan[1] + heatFanSpan[2] + 1)) {
+    g.heatFan = true;
+    g.since = tick;
+  }
 }
 
 // A booked stroke (even one cut short) is final. Only an unstarted
@@ -202,7 +242,9 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
     // second step snaps the wrist back to rest. Don't start a new one.
     const counterFree = !s.counter || (s.counter.man === "Vince" && g.since != null);
     const free = gestureFree(s, tick) && !world.things.peanutActs?.some(a => a.man === man) &&
-      (!g.fanCheck || (s.cards === "held" && !s.carried.length && !s.handback && !s.heldBusiness &&
+      (!(g.fanCheck || g.heatFan || ((g.id === "C9.04" || g.id === "heat.donnie") &&
+        g.since != null && g.since >= g.until)) ||
+        (s.cards === "held" && !s.carried.length && !s.handback && !s.heldBusiness &&
         !s.showdownLoss && !cashPoseAt(world,man,tick,k))) &&
       (!g.event || (counterFree && !s.catchMotion && !s.dip && !s.homing &&
         !(man === "Donnie" && (world.shop.coinReach || coinStepAt(world.shop, tick, k))) &&
@@ -217,6 +259,8 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
         if (!g.event || eyesOnly(g.id) ||
             tick + k * (up + on + down) <= knownNextTick(world, man, s, tick, hz, false, true)) g.since = tick;
       }
+      if (free && g.since == null && (g.id === "C9.04" || g.id === "heat.donnie") &&
+          flameWindow(world,man,tick,k,hz)) return;
     } else if (!free) g.done = true;
   }
   if (late && s.replies?.late === late && g.event === late.event && g.cue === late.cue) {

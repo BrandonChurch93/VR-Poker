@@ -32,12 +32,12 @@ export const contactSpans: Record<string, readonly [number, number, number]> = O
 
 type HeadPlace = (offset: Vec3, along: Vec3, lift: number) => Place;
 export function contactPlace(id: string, man: ManName, head: Vec3, jacket: Vec3 | undefined,
-  onHead: HeadPlace, beat: number, share: number): Place | null {
+  onHead: HeadPlace, beat: number, share: number, bookedHold?: number): Place | null {
   if (!Object.hasOwn(beats, id)) return null;
   const [event, , hold] = beats[id]!;
   if (!event.split(".").includes(man.toLowerCase())) return null;
   const v = man === "Vince" ? 1 : -1;
-  const u = beat / hold, pass = (1 - Math.cos(Math.PI * u)) / 2;
+  const u = beat / (bookedHold ?? hold), pass = (1 - Math.cos(Math.PI * u)) / 2;
   const arc = Math.sin(Math.PI * u);
   // The head turns independently of the jacket. Follow the lapel itself
   // for a brush or acknowledgement, and the rotating head for a face wipe.
@@ -58,6 +58,10 @@ export function contactPlace(id: string, man: ManName, head: Vec3, jacket: Vec3 
     case "C9.04": // A flat refusal, not Sal's lean toward the cigar.
       return palm(0.225, 0.102, 0.182 + 0.073 * pass, 0.18, 1, 0.16);
     case "heat.donnie":
+      // A shorter sweep below the chin, not the full face arc sped up.
+      if (bookedHold != null && bookedHold < hold)
+        return seat([head[0] - 0.214, head[1] - 0.119 - 0.034 * pass, head[2] - 0.12 - 0.066 * arc],
+          [-0.12, 0.89, 0.35], 0.022);
       return palm(0.224, 0.039 + 0.054 * pass, 0.112 + 0.099 * arc, 0.12, 0.89, -0.35);
     case "spray.vince":
       return onHead([-0.078 + 0.088 * pass, 0.066, 0.149], [0.87, 0.41, -0.19], 0.041);
