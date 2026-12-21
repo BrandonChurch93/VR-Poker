@@ -1,0 +1,25 @@
+{
+  "commit": "04558ed03a54a82bb3687d14c869b74be0e0c641",
+  "clean": "8eca32acfb633d758a59eaa427054325de28dd13735730dc4d67b8932a7f542f",
+  "rollback": "5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f",
+  "retained": "45ed0282d05b188daafc8c14ea44c61c7e49fe48d886b0cdbc5826b66a015b08",
+  "added": 38,
+  "js": 35,
+  "packs": [
+    "packs/audio-12.59ccbcad.bin",
+    "packs/audio-3.0e723ac1.bin",
+    "packs/audio-index.9d6773ca.json"
+  ],
+  "changed": [
+    "audio/manifest.json",
+    "index.html",
+    "lobby-still.json",
+    "packs/manifest.json",
+    "sw.js"
+  ],
+  "siteHash": "ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512",
+  "manifest": "739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df",
+  "files": 166,
+  "bytes": 161271145,
+  "index": "96892964398a023c387f110bb3a0e48109491d4213d9cbd5a22ed4c3edb291b8"
+}
