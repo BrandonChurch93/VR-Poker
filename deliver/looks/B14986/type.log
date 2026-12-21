@@ -1,0 +1,16 @@
+2026-12-20T17:08:01-07:00
+d4af91d65c7b93bf516cd78e1c3472dd41bd8a5c
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9933225984 16194576384  39% /
+60s estimate, 120s cap npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+src/scenes/table/queries.ts(1470,26): error TS2345: Argument of type 'boolean | undefined' is not assignable to parameter of type 'boolean'.
+  Type 'undefined' is not assignable to type 'boolean'.
+tests/faces.backed22.test.ts(13,26): error TS2307: Cannot find module '../kit/notes/third_reader/backed22' or its corresponding type declarations.
+EXIT:1
+2026-12-20T17:08:15-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9932701696 16195100672  39% /

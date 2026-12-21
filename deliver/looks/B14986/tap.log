@@ -1,0 +1,48 @@
+2026-12-20T17:08:01-07:00
+d4af91d65c7b93bf516cd78e1c3472dd41bd8a5c
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9933234176 16194568192  39% /
+180s estimate, 360s cap node_modules/.bin/vitest run tests/B14986
+
+ RUN  v4.1.12 /home/user/workspace/recover86
+
+ ❯ |unit| tests/B14986/keep-five.test.ts (4 tests | 4 failed) 13985ms
+   × rough keeps all five: the busy hand taps the cards after the throw (2043) 5243ms
+   × rough keeps all five: the busy hand taps the cards after the throw (2074) 2869ms
+   × film keeps all five: the busy hand taps the cards after the throw (2043) 2973ms
+   × film keeps all five: the busy hand taps the cards after the throw (2074) 2898ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B14986/keep-five.test.ts > rough keeps all five: the busy hand taps the cards after the throw (2043)
+ FAIL  |unit| tests/B14986/keep-five.test.ts > rough keeps all five: the busy hand taps the cards after the throw (2074)
+ FAIL  |unit| tests/B14986/keep-five.test.ts > film keeps all five: the busy hand taps the cards after the throw (2043)
+ FAIL  |unit| tests/B14986/keep-five.test.ts > film keeps all five: the busy hand taps the cards after the throw (2074)
+AssertionError: expected +0 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ tests/B14986/keep-five.test.ts:104:28
+    102|       if(air<0) continue;
+    103|       const cards=w.things.list.filter(o=>o?.kind==="card" && o.data.s…
+    104|       expect(cards.length).toBe(5);
+       |                            ^
+    105|       const fan=fanHoldOf("Vince",{p:pos(hold).toArray(),q:hold.getWor…
+    106|       const boxes=cards.map((_,i)=>fanCardPose(fan,i,cards.length));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  17:08:05
+   Duration  21.57s (transform 6.16s, setup 0ms, import 7.26s, tests 13.99s, environment 0ms)
+
+EXIT:1
+2026-12-20T17:08:27-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9906442240 16221360128  38% /

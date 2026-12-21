@@ -1,0 +1,35 @@
+2026-12-20T17:06:18-07:00
+6e1afb82b78aa58dbc1ac4cd6cd1ea365c41c7fd
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9813549056 16314253312  38% /
+180s estimate, 360s cap vitest run tests/B14984 -t nudge
+
+ RUN  v4.1.12 /home/user/workspace/recover86
+
+ ❯ |unit| tests/B14984/interrupt.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B14984/interrupt.test.ts [ tests/B14984/interrupt.test.ts ]
+Error: Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/recover86/src/faces/rest.ts
+ ❯ src/faces/rest.ts:4:1
+      2| // (pipeline/blender/<man>/<man>.json, presets.neutral): the same pose…
+      3| // end on (pipeline/faces/FORMAT.md, section 3). It is read here, neve…
+      4| import sal from "../../pipeline/blender/sal/sal.json";
+       | ^
+      5| import vincePresets from "../../pipeline/heads/vince/presets.json";
+      6| import { config as defaultConfig, shapeNames } from "../core/config";
+ ❯ src/faces/face.ts:16:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  17:06:20
+   Duration  1.25s (transform 795ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+EXIT:1
+2026-12-20T17:06:21-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9813553152 16314249216  38% /

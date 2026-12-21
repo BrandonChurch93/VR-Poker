@@ -1,0 +1,33 @@
+2026-12-20T17:08:56-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9906442240 16221360128  38% /
+60s estimate, 120s cap read-only night.later seat inventory on player turn
+1554 { actor: 'You', what: 'turn' } [
+  [ 'card.1', [ -0.26, 0.7407499999999999, -0.11 ], 'row', 2, 'table' ],
+  [
+    'card.7',
+    [ -0.26, 0.7404499999999999, -0.088 ],
+    'row',
+    1,
+    'table'
+  ],
+  [
+    'card.32',
+    [ -0.26, 0.7410499999999999, -0.132 ],
+    'row',
+    3,
+    'table'
+  ],
+  [ 'card.42', [ -0.26, 0.74015, -0.066 ], 'row', 0, 'table' ],
+  [
+    'card.50',
+    [ -0.26, 0.7413499999999998, -0.154 ],
+    'row',
+    4,
+    'table'
+  ]
+]
+EXIT:0
+2026-12-20T17:09:01-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9913802752 16213999616  38% /
