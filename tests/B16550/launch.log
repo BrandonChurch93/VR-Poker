@@ -1,0 +1,7 @@
+npm test -- tests/B16550/observe.test.ts 90s cap 180s, 5GiB+1GiB
+5aef5bd5503a0f67c81f3d3b2dfb75229161664c6bef09e135067029c4590554  tests/B16550/observe.test.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8167591936 17960210432  32% /
+2026-12-21T08:09:27,542336032-07:00
+2026-12-21T08:09:46,004216228-07:00
+exit=0
