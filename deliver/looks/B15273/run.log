@@ -1,0 +1,14 @@
+0.123 Tesla T4, 620.70.10
+4.812 {'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'lost': False, 'failed': None}
+29.058 seated tick=28 help=False holds=None,None cash=200 pot=0
+89.541 ante-wait tick=3619 help=False holds=None,None cash=200 pot=30
+90.507 dial tick=3677 help=False holds=None,None cash=200 pot=30
+93.437 approach tick=3849 help=False holds=None,None cash=200 pot=30
+94.035 contact tick=3876 help=True holds=None,None cash=200 pot=30
+97.622 help tick=4088 help=True holds=None,None cash=200 pot=30
+101.022 empty-before-loss tick=4288 help=True holds=None,None cash=200 pot=30
+101.471 lost tick=4315 help=True holds=None,None cash=200 pot=30
+104.671 resumed tick=4503 help=True holds=None,None cash=200 pot=30
+107.651 held tick=4678 help=True holds=stack.You.14,None cash=200 pot=30
+113.369 released tick=5016 help=True holds=None,None cash=190 pot=40
+116.163 finished
