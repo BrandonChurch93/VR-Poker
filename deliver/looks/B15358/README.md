@@ -1,0 +1,9 @@
+# B15358 — Z glass transfer integration
+
+Job 25024, Dec 20 2026 MT 20:33:18–20:33:37. Clean detached 5a9c9c423abbccf161af9fd7eac26e97108ce085, tree d75e5069eabcabb79580340ec53f14f05f52e8bf before and after. Z.log SHA-256 7ead531ef35e5f1f5dca57626d41eab2964ec74afe2a42bde72341df3f10b6b7 contains full commands, IDs, times, bytes free and output. The pre-existing workspace name X15324 is not the tested revision. The external copy passed reference setup before both commands: tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798, 16 blobs, 15 manifest rows, 14 configured references.
+
+One npm run typecheck (estimate 3 min / cap 6) and one single-worker Vitest unit run of tests/B15347/transfer.test.ts alone (1 min / cap 2), both exit 0. One file, one test passed. No companion tests or renderer. **Third and final transfer attempt**, including [isolated red and green](https://github.com/BrandonChurch93/VR-Poker/tree/890732071c1801bc642afccf700be1779c9c71eb/deliver/looks/B15347). The repeated test blob IDs in Z.log are frozen 506c641b2, product e0e7d5da4, proof 890732071 and Z in order.
+
+Y and the transfer parent share X 39a6153eb82cbdbd89e0dfbcfd0e8b23f7c702eb as merge base; no changed paths overlap. Z minus Y is exactly src/shop/hears.ts and the test from e0e7d5da4 plus README.md from 64613c2f7, identical blobs. The README parent differs from Y only by that file.
+
+TRANSFER and GLASS lines in Z.log match the isolated green byte for byte. Both controllers stayed gripped through a 59-tick transfer of 55.3914 mL to glass.You. No premature Donnie response; logged temper 0. Then 34 ticks of directed flow, only one response at tick 899 with old intake tick 752 and wet tick 899. Pending ante, player $200, pot $30. Native emulated input with stock whiskey, not a paid order, headset rendering, proof of liquid/head collision, prior wet-to-catch, rail miss, sip or overflow test.

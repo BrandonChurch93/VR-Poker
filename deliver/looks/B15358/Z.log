@@ -1,0 +1,48 @@
+5a9c9c423abbccf161af9fd7eac26e97108ce085 d75e5069eabcabb79580340ec53f14f05f52e8bf
+002c1c618a2938d7a835dbedce59ed511c4816b4 e0e7d5da4f22c4bda1c4a80b832f81c1163c7db3 64613c2f7535a58b6f5731ddebb351867715b3e7
+Keep a clean pour separate from a splash and explain the desktop controls (B15357)
+:100644 100644 fb0a6e333b3eb9522bdc0a9c85657b4874b6f20a 2a2c391423c81ce0ff8fcdd8279d104216bc6320 M	README.md
+:100644 100644 3dc29b75c8a1afd19fc7672fc4d47276d8c77346 19a1833a1517b0474839f2da61cc1744753ac8a0 M	src/shop/hears.ts
+:000000 100644 0000000000000000000000000000000000000000 35daaf74719f5be43817d58a4d6e339374d7a8d7 A	tests/B15347/transfer.test.ts
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+35daaf74719f5be43817d58a4d6e339374d7a8d7
+35daaf74719f5be43817d58a4d6e339374d7a8d7
+35daaf74719f5be43817d58a4d6e339374d7a8d7
+35daaf74719f5be43817d58a4d6e339374d7a8d7
+f7d5459007733d7c395e03f8a55077b8c60106326acfc381d4ed09e0e2cec1f4  tests/B15347/transfer.test.ts
+v20.20.2
+Sun Dec 20 20:33:18 MST 2026
+## HEAD (no branch)
+available bytes=15858298880
+/home/user/workspace/referee199/out/verified
+timeout -s KILL 360 npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit 0
+Sun Dec 20 20:33:27 MST 2026
+## HEAD (no branch)
+available bytes=15858302976
+/home/user/workspace/referee199/out/verified
+timeout -s KILL 120 node_modules/.bin/vitest run --project unit tests/B15347/transfer.test.ts --maxWorkers=1 --no-color
+
+ RUN  v4.1.12 /home/user/workspace/referee199/X15324
+
+stdout | tests/B15347/transfer.test.ts > fills my raised glass beside Donnie before aiming the same bottle at him
+TRANSFER {"lost":0.055391420654808676,"received":0.055391420654808565,"premature":[],"temper":0,"locked":"[\"glass.You\",\"whiskey_bottle\",521,374]","turn":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,200]"}
+GLASS {"limits":{"arm":0.46054899177323094,"lean":0.4410260763265592,"speed":0.8750000000000036},"cues":[["bottle.pickup","You"],["pour.own","You"]],"samples":[{"tick":694,"aimed":false,"p":[0.6176017,1.2521834,0.2],"mouth":[0.4792644703653015,1.2763455790614322,0.2],"axis":[-0.9685831438153256,0.24868995459571897,0],"glass":[0.482,1.0645,0.2],"head":[0.8693999427173709,1.264215247876467,-0.004582113895257655],"to":"glass.You","inTick":694},{"tick":899,"aimed":true,"p":[0.5812308,1.3003846,0.2248076],"mouth":[0.6819919257181972,1.3159997374056913,0.12824485859420187],"axis":[0.7090180113956133,0.18869662235524898,-0.6794755655859379],"glass":[0.482,1.0645,0.2],"head":[0.8753035615420329,1.2668989313239707,-0.000849427695377724],"to":"glass.You","inTick":752,"wet":899}],"spills":[694,695,696,697,698,699,700,701,899,900,901,902,903,904,905],"fill":59,"directed":34,"invalid":[],"shots":[899],"turn":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,200]","locked":"[\"glass.You\",\"whiskey_bottle\",521,374]","tick":933}
+
+ ✓ |unit| tests/B15347/transfer.test.ts (1 test) 3339ms
+   ✓ fills my raised glass beside Donnie before aiming the same bottle at him  3295ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:33:30
+   Duration  7.05s (transform 2.84s, setup 0ms, import 3.55s, tests 3.34s, environment 0ms)
+
+vitest exit 0
+Sun Dec 20 20:33:37 MST 2026
+## HEAD (no branch)
+available bytes=15858302976
+/home/user/workspace/referee199/out/verified
