@@ -1,0 +1,71 @@
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12139331584 13988470784  47% /
+e9e0f1f736f71dfbe3400af81d9cc6b3b389d23e
++ node_modules/.bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --types node,vite/client --resolveJsonModule --isolatedModules src/core/facts.d.ts tests/B16702/keyclick.test.ts
++ types=0
++ NO_COLOR=1
++ node --input-type=module -e 'import {startVitest} from "vitest/node";const v=await startVitest("test",process.argv.slice(1),{config:false,watch:false,run:true,maxWorkers:1,silent:false,reporters:["verbose"],testTimeout:120000});await v.close()' tests/B16702/keyclick.test.ts
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16702/keyclick.test.ts > measures deck two's first physical eject at the live output with the radio still playing
+{"radio":"radio.in_your_arms","row":{"tick":1853,"action":"play","id":"tape.buttons","kind":"sound","at":[-0.334,0.149,0.86],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"start":[-0.334,0.149,0.86],"follow":[-0.334,0.149,0.86],"first":[0.352,0.149,0.86],"second":[-0.334,0.149,0.86],"up":[-0.314,0.24109999999999998,0.81],"down":[-0.314,0.23709999999999998,0.81],"mm":{"toFirst":686,"toSecond":0,"toRaised":106.68837799873043,"toPressed":103.2550725146227}}
+
+ × tests/B16702/keyclick.test.ts > measures deck two's first physical eject at the live output with the radio still playing 5927ms
+   → expected 0.10668837799873043 to be less than 0.005
+   → expected 0.10668837799873043 to be less than 0.005
+   → expected 0.1032550725146227 to be less than 0.005
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16702/keyclick.test.ts > measures deck two's first physical eject at the live output with the radio still playing
+AssertionError: expected 0.10668837799873043 to be less than 0.005
+ ❯ tests/B16702/keyclick.test.ts:98:34
+     96|   // Allow either top height and small rounding; this is a geometric
+     97|   // question, not a claim about perceptibility or a shipping toleranc…
+     98|   expect.soft(dist(row.at!, up)).toBeLessThan(0.005);
+       |                                  ^
+     99|   expect.soft(dist(start, up)).toBeLessThan(0.005);
+    100|   expect.soft(dist(follow, down)).toBeLessThan(0.005);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/B16702/keyclick.test.ts > measures deck two's first physical eject at the live output with the radio still playing
+AssertionError: expected 0.10668837799873043 to be less than 0.005
+ ❯ tests/B16702/keyclick.test.ts:99:32
+     97|   // question, not a claim about perceptibility or a shipping toleranc…
+     98|   expect.soft(dist(row.at!, up)).toBeLessThan(0.005);
+     99|   expect.soft(dist(start, up)).toBeLessThan(0.005);
+       |                                ^
+    100|   expect.soft(dist(follow, down)).toBeLessThan(0.005);
+    101| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/B16702/keyclick.test.ts > measures deck two's first physical eject at the live output with the radio still playing
+AssertionError: expected 0.1032550725146227 to be less than 0.005
+ ❯ tests/B16702/keyclick.test.ts:100:35
+     98|   expect.soft(dist(row.at!, up)).toBeLessThan(0.005);
+     99|   expect.soft(dist(start, up)).toBeLessThan(0.005);
+    100|   expect.soft(dist(follow, down)).toBeLessThan(0.005);
+       |                                   ^
+    101| });
+    102|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  16:07:04
+   Duration  10.57s (transform 3.60s, setup 0ms, import 4.46s, tests 5.93s, environment 0ms)
+
++ tests=1
++ echo tsc=0 vitest=1
+tsc=0 vitest=1
++ exit 1
+
+real	0m13.539s
+user	0m20.769s
+sys	0m1.997s
+result=1
