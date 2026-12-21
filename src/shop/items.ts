@@ -409,16 +409,16 @@ export const applyItemUseAction = (
 
     case "camera": {
       const rechargeTicks = secondsToTicks(c.shop.cameraRechargeSeconds, c);
-      if (
-        recovery.room.lastCameraFlashTick !== null &&
-        tick - recovery.room.lastCameraFlashTick < rechargeTicks
-      ) {
+      if (recovery.room.lastCameraFlashTick !== null &&
+          tick - recovery.room.lastCameraFlashTick < rechargeTicks) {
         return { events: [], sounds: [], blocked: true, notes: ["flash_recharging"] };
       }
       recovery.room.lastCameraFlashTick = tick;
-      sounds.push({ id: "camera.shot", tick, source: "camera" });
-      sounds.push({ id: "camera.print", tick, source: "camera" });
-      sounds.push({ id: "camera.charge", tick, source: "camera" });
+      // The hand reader validates the camera's order against its thing id. A scripted snap has no physical grip.
+      const source = heldItem?.kind === "camera" && !heldItem.scripted ? "thing:" + heldItem.uid : "camera";
+      sounds.push({ id: "camera.shot", tick, source });
+      sounds.push({ id: "camera.print", tick, source });
+      sounds.push({ id: "camera.charge", tick, source });
 
       const validSubject = isManName(action.centerMan) ? action.centerMan : null;
       recovery.room.prints.push({
