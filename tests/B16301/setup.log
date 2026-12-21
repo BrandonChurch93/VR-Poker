@@ -1,0 +1,28 @@
+Mon Dec 21 11:28:28 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11401101312 14726701056  44% /
+Switched to a new branch 'agent/b16301-shaders'
+456ebff3524fdad59d88a3081109f85f19966f28 f40ac7eb0ed720866d837270b55baff1affe9d54 a5cafe3f5b4ae578cb8ac774efe3182dc63be3f2
+2fb2084325d3d290102f5b715d45ab35b1020eef tests/room.shaders.test.ts
+0e921c5404c8fd21f358e156e7cce8c532d90499 kit/notes/third_reader/backed22.ts
+7653394fbc18c1a8245324b3612d168334ab8c6d public/faces/G5.15.json
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0 manifest
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+clean
+Mon Dec 21 11:28:28 UTC 2026
