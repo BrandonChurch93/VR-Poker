@@ -1,0 +1,23 @@
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15087/ -t Donnie.*deal
+
+
+ RUN  v4.1.12 /home/user/workspace/glass87
+
+stdout | tests/B15087/paid.test.ts > paid glass 'Donnie' 'deal'
+served {"stage":"deal","man":"Donnie","uid":"bought.1","served":1233,"servedFill":0.5,"initial":[{"id":"glass.You","fill":0.5,"neck":0},{"id":"whiskey_bottle","fill":0.4,"neck":0},{"id":"glass.Sal","fill":0.5,"neck":0},{"id":"glass.Vince","fill":0.5,"neck":0},{"id":"glass.Donnie","fill":0.5,"neck":0}],"servedStock":[{"id":"glass.You","fill":0.5,"neck":0},{"id":"whiskey_bottle","fill":0.4,"neck":0},{"id":"glass.Sal","fill":0.5,"neck":0},{"id":"glass.Vince","fill":0.475,"neck":0},{"id":"glass.Donnie","fill":0.5,"neck":0}]}
+grip {"stage":"deal","man":"Donnie","uid":"bought.1","side":"right","served":1233,"grip":1299,"picked":"bought.1","pickup":{"tick":1288,"gripToGlassM":0.03866850767333257,"degrees":37.986121561643266,"near":{"id":"bought.1","d":0.03866850767333257}}}
+take {"stage":"deal","man":"Donnie","uid":"bought.1","side":"right","served":1233,"grip":1299,"pickup":{"tick":1288,"gripToGlassM":0.03866850767333257,"degrees":37.986121561643266,"near":{"id":"bought.1","d":0.03866850767333257}},"holds":"bought.1","fill":0.5}
+pour {"item":"glass","stage":"deal","man":"Donnie","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1299,"trigger":1836,"d":0.3224531913928704,"firstSpill":1836,"firstFlow":1836,"flowTicks":29,"minD":0.32185491049117215,"initial":[{"id":"glass.You","fill":0.5,"neck":0},{"id":"whiskey_bottle","fill":0.4,"neck":0},{"id":"glass.Sal","fill":0.5,"neck":0},{"id":"glass.Vince","fill":0.5,"neck":0},{"id":"glass.Donnie","fill":0.5,"neck":0}],"servedStock":[{"id":"glass.You","fill":0.5,"neck":0},{"id":"whiskey_bottle","fill":0.4,"neck":0},{"id":"glass.Sal","fill":0.5,"neck":0},{"id":"glass.Vince","fill":0.475,"neck":0},{"id":"glass.Donnie","fill":0.5,"neck":0}],"servedFill":0.5,"triggerStock":[{"id":"glass.You","fill":0.5,"neck":0},{"id":"whiskey_bottle","fill":0.4,"neck":0},{"id":"glass.Sal","fill":0.5,"neck":0},{"id":"glass.Vince","fill":0.475,"neck":0},{"id":"glass.Donnie","fill":0.5,"neck":0}],"ready":31,"hitFill":0.4906046813353954,"hitWet":"floor","hitLitres":0.002254876479505099,"grounds":["floor"],"before":0.5,"after":1.265766747603752e-8,"lostL":0.11999999696215981,"wetOn":"floor","dry":[null,null,null],"wet":[null,2316,null],"peakArm":0.5500000000000003,"peakLean":0.3449616047347955,"peakSpeed":0.6079207678790503}
+settled {"item":"glass","stage":"deal","man":"Donnie","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1299,"trigger":1836,"d":0.3224531913928704,"firstSpill":1836,"firstFlow":1836,"flowTicks":29,"minD":0.32185491049117215,"initial":[{"id":"glass.You","fill":0.5,"neck":0},{"id":"whiskey_bottle","fill":0.4,"neck":0},{"id":"glass.Sal","fill":0.5,"neck":0},{"id":"glass.Vince","fill":0.5,"neck":0},{"id":"glass.Donnie","fill":0.5,"neck":0}],"servedStock":[{"id":"glass.You","fill":0.5,"neck":0},{"id":"whiskey_bottle","fill":0.4,"neck":0},{"id":"glass.Sal","fill":0.5,"neck":0},{"id":"glass.Vince","fill":0.475,"neck":0},{"id":"glass.Donnie","fill":0.5,"neck":0}],"servedFill":0.5,"triggerStock":[{"id":"glass.You","fill":0.5,"neck":0},{"id":"whiskey_bottle","fill":0.4,"neck":0},{"id":"glass.Sal","fill":0.5,"neck":0},{"id":"glass.Vince","fill":0.475,"neck":0},{"id":"glass.Donnie","fill":0.5,"neck":0}],"ready":31,"hitFill":0.4906046813353954,"hitWet":"floor","hitLitres":0.002254876479505099,"grounds":["floor"],"before":0.5,"after":1.265766747603752e-8,"lostL":0.11999999696215981,"wetOn":"floor","dry":[null,null,null],"wet":[null,2316,null],"peakArm":0.5500000000000003,"peakLean":0.3449616047347955,"peakSpeed":0.6079207678790503,"dispatch":[{"event":"hands.drink.donnie","man":"Donnie","moment":"H1.m12","raisedTick":1836,"dispatchedTick":1836,"givenTick":1837}],"answer":true,"sounds":[[1836,"Donnie"]],"reply":[{"speaker":"Donnie","lineId":"H1.12","startTick":1837,"what":"line"}],"marks":[{"tick":0,"wet":[null,null,null]},{"tick":1836,"wet":[null,2316,null]},{"tick":2315,"wet":[null,null,null]}],"nextStock":[{"id":"glass.You","fill":0.5,"neck":0},{"id":"whiskey_bottle","fill":0.4,"neck":0},{"id":"glass.Sal","fill":0.5,"neck":0},{"id":"glass.Vince","fill":0.475,"neck":0},{"id":"glass.Donnie","fill":0.5,"neck":0}],"pot":160,"winner":["You"],"end":5868,"next":7123}
+pass {"item":"glass","stage":"deal","man":"Donnie","trigger":1836,"end":5868,"next":7123}
+
+ ✓ |unit| tests/B15087/paid.test.ts (21 tests | 20 skipped) 23726ms
+   ✓ paid glass 'Donnie' 'deal'  23676ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 20 skipped (21)
+   Start at  01:29:40
+   Duration  27.49s (transform 2.86s, setup 0ms, import 3.60s, tests 23.73s, environment 0ms)
+
