@@ -2143,6 +2143,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // With none standing the share is laid on once, by the lift, not twice: the top is handed over whole.
       if (salMoneyShare > 0 && salMoneyShare < 1 && salStacksTopY > feltY) salStacksTopY = feltY + (salStacksTopY - feltY) / salMoneyShare;
     }
+    let approach: THREE.Vector3 | null = null;
+    const shoulder = reachArms[0]!.upper?.parent;
     if (blendBase && blendChain.length > 0) {
       const base = blendBase;
       // The draw is posed by its two hand targets. Blending its elbow and
@@ -2433,6 +2435,25 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           if (_v.y > moneyCarry.y) moneyCarry.copy(_v);
         }
       }
+      // An incoming moving draw target on top of an interrupted glass reach:
+      // measure the chord of the empty wrist in this very mix, not the arc of
+      // an interpolated pair of joint rotations. Only the open interval before
+      // pickup is free. The pick pose and the action's first step stay intact.
+      // While the underlying pose still owns at least half the interrupted
+      // sip's mix, the wrist is still near home: keep that shorter reach.
+      if (shoulder && leftArm.hand && now.stroke && s.action === "deal the draw" && s.before?.action === "sip" &&
+          (blendChain[1]?.weight ?? 1) > 0.5 && cutReachShare() > 0 &&
+          mixTopElapsed > 0 && mixTopElapsed < DRAW_PICK && now.stroke.beat < DRAW_PICK) {
+        const top = blendChain[0]!, saved = top.pose;
+        mixPoses(0);
+        const from = leftArm.hand.getWorldPosition(new THREE.Vector3());
+        top.pose = performanceAt(s, s.actionSince + DRAW_PICK * k, k, names);
+        mixPoses((mixTopLow ? homeShare01 : smoothstep01)((DRAW_PICK + 1) / (mixTopSteps + 1)));
+        top.pose = saved;
+        const u = mixTopElapsed / DRAW_PICK;
+        // Carry some of the arrival into the middle, zero at either end.
+        approach = from.lerp(leftArm.hand.getWorldPosition(_v), u + u * u * (1 - u) * 0.45);
+      }
       mixPoses(null);
       const w0 = blendChain[0]!.weight;
       const bell = 4 * w0 * (1 - w0);
@@ -2501,6 +2522,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
     }
     root.updateMatrixWorld(true);
+    // Carry the sample in the collar frame until the look and breath land.
+    if (approach && shoulder) shoulder.worldToLocal(approach);
     order.push("action");
     // 1b. Sal's shop serve (B368) & take-off (B931 (1)): compute target & lean from
     // `(world.shop.serve | world.shop.takeOff, world.things, tick)` and apply the forward spine lean
@@ -3227,7 +3250,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // waiting for a skin collision then losing the whole lift in one step.
       // Both paths precede the actual glass, felt and rail guards.
       const home = (s as { homing?: { cutAt: number; since: number } | null }).homing;
-      if (leftHand && home && s.action === "idle" && s.before?.action === "deal the draw" &&
+      if (approach && shoulder) {
+        shoulder.localToWorld(approach);
+        const u = mixTopElapsed / DRAW_PICK;
+        approach.y += Math.max(0, feltY + 0.18 - approach.y) * 4 * u * (1 - u);
+        reachWrist(reachArms[0]!, approach);
+      } else if (leftHand && home && s.action === "idle" && s.before?.action === "deal the draw" &&
           home.cutAt === s.before.since && home.cutAt - home.since >= TRANSITION_BLEND_STEPS * k &&
           mixTopElapsed >= 0 && !carryingCutSip && !sipRowNow &&
           payList?.some(t => t?.id === "glass.Sal" && t.where === "table" && t.data.on === "felt")) {
@@ -3239,7 +3267,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           reachWrist(reachArms[0]!, p);
         }
       }
-      const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
+      const carried = !approach && glassCarry.lengthSq() >= 1e-8 && !!leftHand;
       if (carried) {
         root.updateMatrixWorld(true);
         leftHand!.getWorldPosition(glassFrom);

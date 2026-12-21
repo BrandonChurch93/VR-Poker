@@ -1,0 +1,104 @@
+TS:0
+false sal.action.sip.1 1 5 65.738 35.300 [ 76, 788, -400 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 4 5 60.246 35.343 [ 57, 798, -423 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 5 5 67.411 35.364 [ 47, 805, -437 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 6 4 63.520 58.259 [ 88, 863, -483 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 6 5 74.225 35.388 [ 38, 816, -454 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 7 1 71.843 40.339 [ 256, 902, -494 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 7 4 70.308 58.272 [ 96, 863, -494 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 7 5 75.240 35.414 [ 35, 827, -468 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 1 69.329 40.275 [ 303, 902, -507 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 2 74.829 41.210 [ 231, 923, -502 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 3 66.742 51.148 [ 165, 917, -502 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 4 80.518 58.285 [ 107, 861, -502 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 5 78.450 35.443 [ 36, 839, -477 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 1 5 65.738 35.300 [ 76, 788, -400 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 4 5 60.950 35.343 [ 60, 798, -422 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 5 5 69.182 35.364 [ 49, 805, -436 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 6 4 64.523 58.259 [ 90, 862, -486 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 6 5 76.154 35.388 [ 39, 814, -455 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 7 4 70.023 58.272 [ 96, 864, -500 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 7 5 79.289 35.414 [ 35, 822, -470 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 8 2 70.569 41.210 [ 227, 924, -513 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 8 3 65.943 51.148 [ 161, 920, -511 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 8 4 79.876 58.285 [ 104, 864, -509 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 8 5 81.072 35.443 [ 35, 832, -482 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 1 5 65.738 35.300 [ 76, 788, -400 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 4 5 60.279 35.343 [ 58, 798, -422 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 5 5 67.231 35.364 [ 47, 805, -437 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 6 4 63.547 58.259 [ 88, 863, -483 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 6 5 73.911 35.388 [ 38, 816, -455 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 7 1 81.289 40.339 [ 252, 904, -497 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 7 4 69.339 58.272 [ 94, 864, -496 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 7 5 78.433 35.414 [ 34, 823, -468 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 1 66.174 40.275 [ 295, 902, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 2 71.159 41.210 [ 227, 923, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 3 66.062 51.148 [ 161, 917, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 4 78.643 58.285 [ 104, 863, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 5 77.930 35.443 [ 35, 836, -479 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 1 5 66.837 34.101 [ -5, 788, -393 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 4 5 61.879 34.145 [ -18, 798, -419 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 5 5 69.311 34.167 [ -24, 805, -435 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 6 4 66.324 60.786 [ 30, 863, -473 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 6 5 77.125 34.192 [ -28, 816, -453 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 7 1 71.938 46.309 [ 217, 895, -468 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 7 2 63.661 45.153 [ 157, 916, -473 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 7 4 74.287 60.798 [ 44, 863, -484 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 7 5 80.190 34.219 [ -26, 827, -467 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 0 10.349 0.000 [ 363, 886, -498 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 1 94.835 46.102 [ 271, 900, -480 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 2 74.617 45.165 [ 198, 916, -481 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 3 72.262 40.882 [ 126, 914, -485 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 4 84.134 60.811 [ 61, 861, -491 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 5 85.853 34.249 [ -20, 839, -475 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 6 41.156 41.263 [ -14, 806, -451 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 7 34.475 42.322 [ -5, 827, -425 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 8 43.248 40.802 [ 11, 859, -402 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 9 6.219 0.056 [ 9, 863, -398 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 1 5 66.837 34.101 [ -5, 788, -393 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 3 5 60.162 34.127 [ -12, 797, -406 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 4 5 62.363 34.145 [ -16, 798, -417 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 5 5 70.487 34.167 [ -23, 805, -434 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 6 4 67.005 60.786 [ 31, 862, -476 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 6 5 78.696 34.192 [ -27, 814, -453 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 7 2 61.824 45.153 [ 153, 916, -481 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 7 4 73.165 60.798 [ 43, 864, -489 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 7 5 83.013 34.219 [ -26, 822, -469 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 8 1 73.730 46.102 [ 261, 905, -486 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 8 2 72.448 45.165 [ 190, 917, -489 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 8 3 70.758 40.882 [ 119, 915, -493 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 8 4 80.990 60.811 [ 56, 864, -497 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 8 5 86.569 34.249 [ -22, 832, -481 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 1 5 66.837 34.101 [ -5, 788, -393 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 4 5 61.816 34.145 [ -18, 798, -418 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 5 5 68.960 34.167 [ -24, 805, -434 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 6 4 66.164 60.786 [ 29, 863, -473 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 6 5 76.661 34.192 [ -28, 816, -454 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 7 1 73.268 46.309 [ 211, 897, -470 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 7 2 62.169 45.153 [ 152, 916, -474 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 7 4 73.035 60.798 [ 42, 864, -485 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 7 5 82.463 34.219 [ -27, 823, -467 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 8 1 92.434 46.102 [ 263, 902, -478 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 8 2 72.959 45.165 [ 191, 916, -482 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 8 3 71.093 40.882 [ 120, 915, -487 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 8 4 81.748 60.811 [ 57, 863, -492 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 8 5 84.378 34.249 [ -22, 836, -478 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 22 7.436 34.476 [ 147, 914, -421 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 23 10.719 37.339 [ 151, 920, -429 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 24 18.078 38.918 [ 165, 920, -440 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 25 27.722 40.948 [ 190, 920, -453 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 26 42.745 43.125 [ 222, 896, -467 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 27 41.506 41.894 [ 253, 877, -487 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 28 43.068 25.021 [ 279, 843, -492 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 29 31.577 7.833 [ 277, 814, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath
+matrix comparison {
+  right: 3024,
+  fixedLeft: 2736,
+  grip: 1080,
+  approach: 72,
+  returning: 151,
+  peakRight: 0,
+  peakFixed: 0
+}
+paired steps 2952 failures 0
+PROBE:0

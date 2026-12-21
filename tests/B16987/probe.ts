@@ -1,6 +1,8 @@
 // Same paired cut/plain slices as scene.sal.walkhome-cutters, focused on deal the draw.
 import * as THREE from "three";
 import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
 import { clockNumbers, config } from "../../src/core/config";
 import { createRandom } from "../../src/core/random";
 import { emptyWorld, type Before, type Ctx } from "../../src/core/world";
@@ -11,6 +13,17 @@ import { system as tableSystem } from "../../src/scenes/table";
 const BEFORES_STEPS = 9;
 const man = await joinFromDisk("rough"), plain = await joinFromDisk("rough");
 seatSal(man, config); seatSal(plain, config);
+// Optional comparison with a checkout of the pinned production sources.
+const baseRoot = process.env.SAL_COMPARE_ROOT;
+const loader: typeof import("../../src/scenes/sal/built/testing") | null = baseRoot
+  ? await import(pathToFileURL(resolve(baseRoot, "src/scenes/sal/built/testing.ts")).href) : null;
+const base = loader ? await loader.joinFromDisk("rough") : null;
+if (base) seatSal(base, config);
+const witness = { right: 0, fixedLeft: 0, grip: 0, approach: 0, returning: 0, peakRight: 0, peakFixed: 0 };
+const delta = (a: THREE.Object3D, b: THREE.Object3D) => {
+  a.updateWorldMatrix(true, false); b.updateWorldMatrix(true, false);
+  return Math.max(...a.matrixWorld.elements.map((v,i) => Math.abs(v - b.matrixWorld.elements[i]!)));
+};
 const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
 const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
 const world = emptyWorld(config, 2);
@@ -70,6 +83,23 @@ for (const look of [false,true]) {
         const after = (tick-cutAt)/k;
         const detail = (variant===0 && c===8 && after<=9 || variant===2 && c===35 && after>=22 && after<=29) && look;
         const out = man.drawAt(world,tick);
+        if (base) {
+          base.drawAt(world,tick);
+          const armDelta = (side: "R" | "L") => Math.max(delta(man.body.holds[side], base.body.holds[side]),
+            delta(man.root.getObjectByName("hand_"+side)!, base.root.getObjectByName("hand_"+side)!));
+          const left = armDelta("L");
+          witness.peakRight = Math.max(witness.peakRight, armDelta("R"));
+          witness.right++;
+          if (after >= 5 && after < cutter.steps) witness.grip++;
+          if (c > (BEFORES_STEPS + 1) / 2 && c < BEFORES_STEPS && after > 0 && after < 5) {
+            if (left > 1e-10) witness.approach++;
+          } else if (c >= BEFORES_STEPS && after >= cutter.steps && after < cutter.steps + BEFORES_STEPS) {
+            if (left > 1e-10) witness.returning++;
+          } else {
+            witness.peakFixed = Math.max(witness.peakFixed, left);
+            witness.fixedLeft++;
+          }
+        }
         plain.drawAt(plainWorld,tick);
         const p = man.root.getObjectByName("hand_L")!.getWorldPosition(new THREE.Vector3());
         const r = plain.root.getObjectByName("hand_L")!.getWorldPosition(new THREE.Vector3());
@@ -86,6 +116,14 @@ for (const look of [false,true]) {
   }
 }
 man.dispose(); plain.dispose();
+if (base) {
+  base.dispose();
+  console.log("matrix comparison", witness);
+  assert.equal(witness.right, 72 * 42);
+  assert.equal(witness.grip, 72 * 15);
+  assert.ok(witness.approach > 0 && witness.returning > 0);
+  assert.ok(witness.peakRight < 1e-10 && witness.peakFixed < 1e-10);
+}
 console.log("paired steps", cases, "failures", failures.length);
 assert.equal(cases, 2 * 3 * 12 * 41);
 assert.deepEqual(failures, []);

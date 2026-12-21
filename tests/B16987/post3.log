@@ -1,0 +1,19 @@
+
+ RUN  v4.1.12 /home/user/workspace/wrist
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "deal the draw", over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.2 cut at step 38, hand_R 54.8 mm (the cutter's own 34.0 mm), 13 steps after the cut, 20.9 mm over it; sal.action.sip.3 cut at step 7, hand_L 81.3 mm (the cutter's own 40.3 mm), 1 steps after the cut, 40.9 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.3 cut at step 29, hand_L 48.7 mm (the cutter's own 0.0 mm), 0 steps after the cut, 48.7 mm over it
+MEASURED walk home, cut by "deal the draw": 0 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (0 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 0 on sips cut before that. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", his look on Vince, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "deal the draw", his look on Vince, over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.3 cut at step 29, hand_R 56.3 mm (the cutter's own 34.8 mm), 27 steps after the cut, 21.5 mm over it; sal.action.sip.1 cut at step 8, hand_L 94.8 mm (the cutter's own 46.1 mm), 1 steps after the cut, 48.7 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.3 cut at step 56, hand_L 53.3 mm (the cutter's own 0.0 mm), 0 steps after the cut, 53.3 mm over it
+MEASURED walk home, cut by "deal the draw", his look on Vince: 0 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (0 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 0 on sips cut before that. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+
+ ✓  unit  tests/scene.sal.walkhome-cutters.test.ts (34 tests | 28 skipped) 48512ms
+     ✓ row 6, cut by "deal the draw", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  23059ms
+     ✓ row 6, cut by "deal the draw", his look on Vince, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  24830ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed | 28 skipped (34)
+   Start at  19:47:34
+   Duration  51.84s (transform 2.54s, setup 0ms, import 3.16s, tests 48.51s, environment 0ms)
