@@ -1,0 +1,54 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace[39m
+
+[90mstdout[2m | tests/B15703/ante.test.ts[2m > [22m[2mdeliberate: a second left pad cannot release the first pad's ante
+[22m[39mB15703 {"route":"deliberate","id":"stack.You.14","split":-1,"released":-1,"freed":-1,"regrab":-1,"lost":[],"firstRead":-1,"moves":[],"paid":[],"refused":[],"changes":[],"notes":[]}
+
+[90mstdout[2m | tests/B15703/ante.test.ts[2m > [22m[2mremoved: a second left pad cannot release the first pad's ante
+[22m[39mB15703 {"route":"removed","id":"stack.You.14","split":-1,"released":-1,"freed":-1,"regrab":-1,"lost":[],"firstRead":-1,"moves":[],"paid":[],"refused":[],"changes":[],"notes":[]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15703/ante.test.ts[2m > [22mdeliberate: a second left pad cannot release the first pad's ante[33m 1461[2mms[22m[39m
+[31m   → false == true[39m
+[90mstdout[2m | tests/B15703/ante.test.ts[2m > [22m[2mmixed: a second left pad cannot release the first pad's ante
+[22m[39mB15703 {"route":"mixed","id":"stack.You.14","split":-1,"released":-1,"freed":-1,"regrab":-1,"lost":[],"firstRead":-1,"moves":[],"paid":[],"refused":[],"changes":[],"notes":[]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15703/ante.test.ts[2m > [22mremoved: a second left pad cannot release the first pad's ante[33m 640[2mms[22m[39m
+[31m   → false == true[39m
+[90mstdout[2m | tests/B15703/ante.test.ts[2m > [22m[2moverlap: a second left pad cannot release the first pad's ante
+[22m[39mB15703 {"route":"overlap","id":"stack.You.14","split":-1,"released":-1,"freed":-1,"regrab":-1,"lost":[],"firstRead":-1,"moves":[],"paid":[],"refused":[],"changes":[],"notes":[]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15703/ante.test.ts[2m > [22mmixed: a second left pad cannot release the first pad's ante[33m 567[2mms[22m[39m
+[31m   → false == true[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15703/ante.test.ts[2m > [22moverlap: a second left pad cannot release the first pad's ante[33m 572[2mms[22m[39m
+[31m   → false == true[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15703/ante.test.ts[2m > [22mdeliberate: a second left pad cannot release the first pad's ante
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15703/ante.test.ts[2m > [22mremoved: a second left pad cannot release the first pad's ante
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15703/ante.test.ts[2m > [22mmixed: a second left pad cannot release the first pad's ante
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15703/ante.test.ts[2m > [22moverlap: a second left pad cannot release the first pad's ante
+[31m[1mAssertionError[22m: false == true[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15703/ante.test.ts:[2m158:5[22m[39m
+    [90m156|[39m     [34mtravel[39m([35mfrom[39m[33m,[39m[34m40[39m)[33m;[39m [34mstep[39m([34m16[39m)[33m;[39m
+    [90m157|[39m     a[33m=[39m{[33m...[39m[35mfrom[39m[33m,[39mpinch[33m:[39mto[33m.[39mpinch[33m,[39mcurl[33m:[39mto[33m.[39mcurl}[33m;[39m [34mstep[39m([34m18[39m)[33m;[39m
+    [90m158|[39m     [34massert[39m([34mowned[39m())[33m;[39m
+    [90m   |[39m     [31m^[39m
+    [90m159|[39m     [34mtravel[39m(to[33m,[39m[34m36[39m)[33m;[39m [34mstep[39m([34m16[39m)[33m;[39m
+    [90m160|[39m     assert(owned() && across() && isClosed(n.engine.lastInputs!.hands.…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[90m (4)[39m
+[2m   Start at [22m 05:58:06
+[2m   Duration [22m 7.20s[2m (transform 3.01s, setup 0ms, import 3.75s, tests 3.29s, environment 0ms)[22m
+
