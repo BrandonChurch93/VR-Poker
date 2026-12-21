@@ -1,0 +1,24 @@
+2026-12-20T22:27:18,008222499-07:00
+3951dcf5c745f6f0b6b1adb306f50587f3d40ad5
+05926c2dff0c5d802e1ed667d6e69dd44a8af192
+7081 ../observe.mjs
+b79b4b5d41a9e5f8259b85f9e5f636a97b661154d1e1e0a7891db78dde9168d0  ../observe.mjs
+observer commit b29f38c91f97b4f2896430e2d0557c2df997ea22
+14 keys, 15 hashes, 16 blobs verified
+{
+  sha256: '502c3ed4a46650452db43455cbb0b832e4811257d7407da7a9f4814c9d91b716',
+  files: 128,
+  bytes: 143864091
+}
+      Avail
+16297750528
+B15626 #1 135s estimate 270s hard; sample 150s from click maximum
+2026-12-20T22:27:18,824777775-07:00
+2026-12-20T22:30:07,855835664-07:00
+exit=0
+Clean after
+63eb56e74e6c614bd2b5c5d28cf590d264c586c9ec98d9281d4847786ff5f92a  ../evidence26/trace.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../evidence26/stderr.log
+34966 ../evidence26/trace.json
+    0 ../evidence26/stderr.log
+34966 total
