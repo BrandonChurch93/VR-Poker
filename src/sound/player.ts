@@ -31,6 +31,7 @@ import type { Manifest } from "./manifest";
 import { LIMITER_NAME, limiterSource, type LimiterOptions } from "./limiter";
 import { placeOf } from "./places";
 import { motorPlace, motorPlay } from "./clipper";
+import { activePressure } from "./pressurized";
 import { bindFlight } from "./flight";
 import { finiteMouth, speakerOfLine } from "./line-mouth";
 import { emberPlay } from "./ember";
@@ -1451,15 +1452,16 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       // file is on its way is; a piece of music the night has passed the end of is let go and not asked for.
       for (const [key, row] of [...givenUp]) {
         // A background completion after pageshow can go straight from failed
-        // to loaded between draws. A buzz needs more than an unclaimed key:
-        // the shop must still own this exact run at a valid purchased grip.
+        // to loaded between draws. For a tool the shop must still own
+        // this exact run at its current purchased grip.
         // Keep the ordinary loop seek and moving panner, without a new ask.
         const recovered = row.loop && row.kind === "sound" && key === row.id &&
-          (BED_IDS.has(row.id) || motorPlay(row)) &&
           !radioNoise(row) && loader.fileState(row.id, pieceIndexOf(row)) === "loaded" &&
           world.mode === "live" && !world.game?.over && !world.game?.view?.nightOver &&
           audio.state === "running" && canResumeBed?.() &&
-          (row.id !== "clip.buzz" || motorPlace(row.tick, world.tick, world.shop, world.things) !== null);
+          (BED_IDS.has(row.id) ||
+            (motorPlay(row) && motorPlace(row.tick, world.tick, world.shop, world.things) !== null) ||
+            activePressure(row, world));
         if (!recovered && !canCome(row)) continue;
         givenUp.delete(key);
         if (waiting.has(key) || keyed.has(key)) continue;
