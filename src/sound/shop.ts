@@ -11,18 +11,19 @@ export const shopPlayback = (ctx: Ctx) => (world: World, hook: ShopSoundHook, sp
   if ((hook.action ?? "play") !== "play" || (hook.kind ?? "sound") !== "sound" ||
       hook.loop || hook.key !== undefined || "take" in hook || "gain" in hook) return;
   const row = SOUND.get(id);
-  if (row?.group !== "shop" || row.loop || (row.kind !== "one" && row.kind !== "perf")) return;
+  const hand = row?.group === "hands" && row.kind === "perf" && !!hook.source;
+  if (!row || row.loop || (!hand && row.group !== "shop") || (row.kind !== "one" && row.kind !== "perf")) return;
   const ranked = rankedOf(id);
-  // Use the shipped book, not the planned count (rocket.launch kept only one).
   if (!ranked.length || (id !== "menu.tap" && ranked.length === 1)) return;
-  // Only an onset measured with the noise can supply force. As for menu.tap,
-  // absent a measurement use the whole book and the hook's nominal unity level.
-  const force = id !== "menu.tap" && speed !== undefined && Number.isFinite(speed) && speed >= 0
+  // Only measured shop noise supplies force. Hand contacts vary the piece alone:
+  // keep their original level and never draw from a level stream.
+  const force = !hand && id !== "menu.tap" && speed !== undefined && Number.isFinite(speed) && speed >= 0
     ? forceOfSpeed(id, speed) : undefined;
   const last = indexOf(world).lastPiece.get(id);
   const take = ranked.length === 1 ? ranked[0] : force === undefined
     ? ctx.random.stream(`sound.piece.${id}`).pick(ranked.filter(piece => piece !== last))
     : pieceOfForce(ranked, force, last, () => ctx.random.stream(`sound.piece.${id}`).next());
+  if (hand) return { take, gain: 1 };
   const spreadDb = (ctx.random.stream(`sound.level.${id}`).next() * 2 - 1) * TUNING.levelSpreadDb;
   const nominal = force === undefined ? 1 : gainOfForce(force);
   const gain = Math.min(1, nominal * gainOfDb(spreadDb + trimDbOf(id, ctx.config.mix)));
