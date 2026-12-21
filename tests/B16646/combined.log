@@ -1,0 +1,1798 @@
+Mon Dec 21 15:42:25 UTC 2026 free=14852734976 growth=1073741824
+2e602d67086cfc51983c3cb6ac78d2d198446e10 f7cad0d3da7551aebf0d761c7385950d7df31d36 Anchor the dartboard sound to the landing of the returned dart
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+## agent/joined-proof-B16646
+?? node_modules
+Mon Dec 21 15:42:29 UTC 2026 free=14401699840 growth=1073741824
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m8.666s
+user	0m27.096s
+sys	0m4.687s
+typecheck=0
+Requested 45 files
+present tests/B16613/draw-cap.test.ts
+present tests/B16617/handful.test.ts
+present tests/B16622/pot-floor.test.ts
+present tests/B16629/caught-ball.test.ts
+present tests/B16630/vince.test.ts
+present tests/B16606/quarter.test.ts
+present tests/B16590/ball-spatial.test.ts
+present tests/B16180/rocket-sound.test.ts
+present tests/B15337/quarter.test.ts
+present tests/held-stack-return/carry.test.ts
+present tests/floor-cash-visible/visible.test.ts
+present tests/stray-stack-deadline/deadline.test.ts
+present tests/dart-hearing/flight.test.ts
+present tests/shop.section7-joined.test.ts
+present tests/table.heldaward.test.ts
+present tests/hands.qa5-missing-money.test.ts
+present tests/sound.pottake.test.ts
+present tests/shop.things3d.test.ts
+present tests/shop.kept.test.ts
+present tests/shop.onecopy.test.ts
+present tests/shop.ballback.test.ts
+present tests/shop.ballback.listread.test.ts
+present tests/shop.ballhead.test.ts
+present tests/shop.ballplayed.test.ts
+present tests/table.ballback.test.ts
+present tests/shop.catch.test.ts
+present tests/shop.bounces.test.ts
+present tests/shop.stuck.test.ts
+present tests/shop.darts-live-gap.test.ts
+present tests/shop.dartserve.test.ts
+present tests/hands.mouse-dartboard.test.ts
+present tests/shop.rocketconfig.test.ts
+present tests/shop.rocketfire.test.ts
+present tests/shop.rocketflight.test.ts
+present tests/shop.rocketlow.test.ts
+present tests/shop.rocketrelease.test.ts
+present tests/shop.rocketseam.test.ts
+present tests/shop.rockettwo.test.ts
+present tests/table.rocket-bottle.test.ts
+present tests/shop.quarters-cap.test.ts
+present tests/quarter-reuse.test.ts
+present tests/table.quarter-flight.test.ts
+present tests/table.quarter-scoop.test.ts
+present tests/table.quarterthrow.test.ts
+present tests/room.surfaces.test.ts
+Mon Dec 21 15:42:38 UTC 2026 free=14401708032 growth=1073741824
+
+ RUN  v4.1.12 /home/user/workspace/joined46
+
+ ✓ |unit| tests/shop.quarters-cap.test.ts (32 tests) 129681ms
+     ✓ TWO ROLLS, HEAD AWAY: 18 loose, then 9, the second roll's; so at the next deal; two asks, two debits  8680ms
+     ✓ ONE ROLL, HEAD AWAY: 9 loose, none is sent away  3729ms
+     ✓ TWO ROLLS, HEAD AHEAD: no quarter the head sees goes  3985ms
+     ✓ ONE HELD: a first roll's quarter in the hand is kept, through the next deal; let go in view it stays while seen; unseen and at rest it goes  11058ms
+     ✓ A TOSS, HEAD AWAY (B11064): thrown unseen it is not named while it flies or rolls; at rest it goes, the oldest  4943ms
+     ✓ LET GO UNSEEN (B11064): let go over the felt with the head away, it falls, comes to rest, and goes on the tick after it was named  4317ms
+     ✓ TAKEN AS THE HEAD GOES (B11064): the pinch closes on the tick the head snaps away; it is in the hand, never named, and stays  5288ms
+     ✓ CONTROL: the head away in one tick; the nine oldest are named on N and gone on N+1, no hand names one  3540ms
+     ✓ ONE HAND ON N+1: its quarter is in the hand and the eight others go; let go unseen, it goes once it is at rest  3902ms
+     ✓ BOTH HANDS, A QUARTER EACH, BOTH ON N+1: both are in their hands, the seven others go, no hold of a thing gone  4780ms
+     ✓ BOTH HANDS ON ONE QUARTER, BOTH ON N+1: each hand has what it gets of the same closing in view  8345ms
+     ✓ THE LEFT CLOSES ON N, THE RIGHT ON N+1: the left's is not named at all, the right's stays in its hand  4294ms
+     ✓ THE HEAD BACK ON N+1: none is taken on a tick whose head sees where it lay; the head away again, they go  3710ms
+     ✓ DONNIE'S GATHERING IN VIEW: a quarter that hit him is named and taken while seen, his row names it, and no other quarter goes  4134ms
+     ✓ HIS AND THE CAP'S ON ONE TICK: the head away on the tick of his gathering and back on the next; his goes, the cap's eight stay while seen  4496ms
+     ✓ PENDING REACH: turning away before Donnie touches a hit clears only its neighbours, never the coin he is reaching for  4400ms
+     ✓ A FELT HIT IN HIS REACH, THE HEAD AWAY BEFORE HIS REACH: the cap does not take it before Donnie does; his row names it  4197ms
+     ✓ TAKEN UP AGAIN BEFORE HIS TOUCH: the player's again; Donnie gathers nothing; it stays in the hand; let go unseen it is the cap's  4578ms
+     ✓ HIS TOUCH AND THE PLAYER'S PINCH, IN VIEW, ON THE TICK HIS GATHERING NAMES IT (G): one of them has it; the hand never names a quarter that has left the room  4435ms
+     ✓ HIS TOUCH AND THE PLAYER'S PINCH, IN VIEW, ON THE TICK THE TABLE TAKES IT (G+1): one of them has it; the hand never names a quarter that has left the room  4225ms
+     ✓ HE IS AT A GESTURE OF HIS OWN WHEN IT COMES TO REST: no arm while he is busy; free, one whole approach; his one receipt names it  5063ms
+     ✓ A SECOND QUARTER HITS HIM WHILE HIS ARM IS ON ITS WAY, AND DROPS TO THE FLOOR: the arm is called off that tick; then one whole approach to the first; his one receipt names the first only  6982ms
+     ✓ OUT OF HIS REACH: a quarter that hit Donnie and is not his to gather; he gathers nothing; unseen at rest it is the cap's  4696ms
+     ✓ ON THE FLOOR: a quarter that hit Donnie and is not his to gather; he gathers nothing; unseen at rest it is the cap's  4415ms
+     ✓ A WHOLE HANDFUL ON N+1: the fist closing on the pile on N+1 takes what the same fist takes in view; the named ones it did not take go  7474ms
+stdout | tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (4a) Donnie: he gives it back when he has said his line (never before holdSeconds, never later than mostHoldSeconds); his throw reaches the place before the player's chest in flySeconds
+MEASURED Donnie's throw by the sum: from 0.45,1.03,0.14 at -0.83,2.61,1.02 m/s (2.92 m/s), its top 1.38 m over the floor, at 0, 0.98, 0.7 after 0.55 s
+
+stdout | tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws
+MEASURED the short roll behind the wall: from -0.36, -0.06 (298 mm from his hand) 220 mm at 0.80 m/s to -0.28, 0.15
+
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer
+MEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way
+MEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+MEASURED Donnie has it 241 ticks (4.02 s); his line of the catch: G3.08 from 1130 to 1342
+MEASURED Donnie's throw in the night: 33 ticks on the ball is at 0.00, 0.96, 0.70 (air), 23 mm from 0, 0.98, 0.7; it ends floor at -1.23, 0.03, 1.85
+
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach
+MEASURED a ball at Vince: hit Vince@1122 at -0.64, 0.88, 0.11 (he was "idle", cards none, carried nothing, hand handR -0.55, 0.79, 0.17); had by Vince from 1123 over -0.55, 0.79, 0.17; named 1122; away from 1123; back said @1171 from -0.18, 0.77, 0.02 at 0.81, 0.00, 0.68 m/s; in the air again 1172; events use.ball.catch.vince@1123; sounds catch.palm@1123; his lines G3.10@1135 to 1207; landed nowhere; ends table at 0.16, 0.77, 0.30
+MEASURED Vince's roll in the night: 112 things stand on the felt; set down at -0.18, 0.77, 0.02, 399 mm from his hand, at 1.06 m/s for 380 mm to 0.11, 0.26; it ends table at 0.16, 0.77, 0.30, 61 mm from there, 441 mm run; 8 things stood within 0.12 m of its way, moved: none
+
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before
+MEASURED a ball at Sal: hit Sal@1119 at 0.02, 0.88, -0.61 (he was "idle", cards none, carried nothing, hand none); had by no man; named never; away from -1; back said never; in the air again -1; events use.ball.hit.sal@1119; sounds hit.body@1119, ball.table@1125, ball.table@1138, ball.table@1148, ball.table@1156, ball.table@1161; his lines A1.10@998 to 1130; landed rail@1125, rail@1138, felt@1148, felt@1156, felt@1161; ends table at 0.03, 0.77, -0.46
+
+ ✓ |unit| tests/shop.ballback.test.ts (12 tests) 9445ms
+     ✓ (4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws  417ms
+     ✓ (4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer  3355ms
+     ✓ (5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way  2370ms
+     ✓ (6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach  1897ms
+     ✓ (7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before  1365ms
+stdout | tests/shop.section7-joined.test.ts > the string of firecrackers lit beside the player's own cards and money in a hand that is being played (kit/13-SHOP.md, section 5: "Cards and money near it jump"; section 7) > bought by the card's press, laid by the right hand between his row and his pile, lit: his real cards, stacks and roll jump, each is handed back by a man to its own place inside shop.returnSeconds of his taking it, the game's cards and pot are as they were, and the hand is played to its payout and the next deal
+MEASURED the string lit at (-0.132, 0.747, 0.372) on tick 1848, the hand at before_draw: 20 things lay within 0.25 m; 4 of the player's row cards, 12 of his stacks and 1 roll jumped more than 50 mm (the most 735.3 mm); other things that moved more than 50 mm: bought.1 (firecrackers, owner You, spot undefined) 68.5 mm, now 0.0 mm off, where away
+MEASURED the 17 jumped things of the player's all lay at their places again; the last 224 ticks (3.73 s) after the bang; shop.returnSeconds is 3 s, counted by the table from the man's taking each (its came_back row)
+MEASURED the hand played out: hand 1 ended on tick 5299 with Donnie $160, You $160, Vince $180, Sal $280; hand 2 lay dealt on tick 6491
+
+stdout | tests/shop.section7-joined.test.ts > ordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7) > the ball is caught by Donnie (use.ball.catch.donnie, once); each thrown thing of shop.alwaysComeBack lies at its own place again inside shop.returnSeconds of leaving the hand or of a man's taking it; the game's cards and pot change only by the game's own draw and moves, and the hand is played to its payout and the next deal
+MEASURED thrown off the table in hand 1:
+  the car keys (keys, You undefined), the hand at before_draw: the left hand held it 127 ticks and let it go on tick 1942, 1154.2 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 1981 (39 ticks after the let-go); it lies at (-0.390, 0.744, 0.200), 0.0 mm from where it lay, where table, at rest
+  the ranking card (ranking_card, You undefined), the hand at before_draw: the right hand held it 126 ticks and let it go on tick 2385, 1492.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2436 (51 ticks after the let-go); it lies at (0.000, 0.740, 0.161), 0.0 mm from where it lay, where table, at rest
+  the house card (house_card, You undefined), the hand at before_draw: the left hand held it 122 ticks and let it go on tick 2836, 1413.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2885 (49 ticks after the let-go); it lies at (0.005, 0.740, 0.286), 0.0 mm from where it lay, where table, at rest
+  the top stack of his own pile (stack.You.10, You pile), the hand at draw: the right hand held it 145 ticks and let it go on tick 3310, 2167.2 mm at the furthest from its place; the table's rows: landed on floor, left_table on floor, came_back on Donnie, landed on felt; at rest within 5 mm of its place from tick 3426 (116 ticks after the let-go, 80 after Donnie took it); it lies at (-0.328, 0.773, 0.286), 1.6 mm from where it lay, where table, at rest
+  the top stack of the pot (stack.Donnie.12, null pot), the hand at draw: the left hand held it 163 ticks and let it go on tick 3876, 1710.9 mm at the furthest from its place; the table's rows: activity on pot, hit on wall, landed on floor, left_table on floor, came_back on Vince, landed on felt; at rest within 5 mm of its place from tick 3981 (105 ticks after the let-go, 71 after Vince took it); it lies at (-0.035, 0.761, -0.072), 142.5 mm from where it lay, where table, at rest
+MEASURED the hand played out: hand 1 ended on tick 5533 with Donnie $160, You $170, Vince $180, Sal $280; hand 2 lay dealt on tick 6891
+
+stdout | tests/shop.section7-joined.test.ts > ordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7) > takes and returns all three things even with only half a second between returns and reaches
+MEASURED quick throw: keys (keys, You undefined), the hand at before_draw: the left hand held it 127 ticks and let it go on tick 1942, 1154.2 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 1981 (39 ticks after the let-go); it lies at (-0.390, 0.744, 0.200), 0.0 mm from where it lay, where table, at rest
+MEASURED quick throw: ranking_card (ranking_card, You undefined), the hand at before_draw: the right hand held it 126 ticks and let it go on tick 2192, 1492.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2243 (51 ticks after the let-go); it lies at (0.000, 0.740, 0.161), 0.0 mm from where it lay, where table, at rest
+MEASURED quick throw: house_card (house_card, You undefined), the hand at before_draw: the left hand held it 122 ticks and let it go on tick 2442, 1413.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2491 (49 ticks after the let-go); it lies at (0.005, 0.740, 0.286), 0.0 mm from where it lay, where table, at rest
+MEASURED the hand played out: hand 1 ended on tick 5345 with Donnie $160, You $170, Vince $180, Sal $280; hand 2 lay dealt on tick 6703
+
+stdout | tests/shop.section7-joined.test.ts > ordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7) > returns a house card shoved outside reach on the felt by an open hand, without charging for it
+{
+  outside: [33m235[39m,
+  returnedBy: [ [32m'Donnie'[39m ],
+  homeAgain: [33m296[39m,
+  ticks: [33m61[39m,
+  limit: [33m180[39m
+}
+MEASURED second return: ranking_card (ranking_card, You undefined), the hand at ante: the right hand held it 87 ticks and let it go on tick 384, 1482.3 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 435 (51 ticks after the let-go); it lies at (0.000, 0.740, 0.161), 0.0 mm from where it lay, where table, at rest
+MEASURED the hand played out: hand 1 ended on tick 4977 with Donnie $160, You $180, Vince $180, Sal $280; hand 2 lay dealt on tick 6335
+
+ ✓ |unit| tests/shop.section7-joined.test.ts (6 tests) 31130ms
+     ✓ bought by the card's press, laid by the right hand between his row and his pile, lit: his real cards, stacks and roll jump, each is handed back by a man to its own place inside shop.returnSeconds of his taking it, the game's cards and pot are as they were, and the hand is played to its payout and the next deal  8180ms
+     ✓ the ball is caught by Donnie (use.ball.catch.donnie, once); each thrown thing of shop.alwaysComeBack lies at its own place again inside shop.returnSeconds of leaving the hand or of a man's taking it; the game's cards and pot change only by the game's own draw and moves, and the hand is played to its payout and the next deal  9443ms
+     ✓ takes and returns all three things even with only half a second between returns and reaches  7277ms
+     ✓ returns a house card shoved outside reach on the felt by an open hand, without charging for it  6207ms
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > A. CONTROL, no hand: a pot of 3 pushed to Vince: all 3 are his on the tick and lie in his piles
+HELDAWARD A: sent 3; counts pot 3 to 0, Vince 20 to 23; at the end the three: stack.You.14 owner Vince pile lying true at (-323, 791, 85); stack.You.12 owner Vince pile lying true at (-325, 785, 89); stack.You.13 owner Vince pile lying true at (-413, 791, 29)
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > B. his left hand holds the top stack of the pot, 250 mm up, when the pot is pushed to Vince: the stack is not taken out of his hand while he holds it (a handoff or his own let go first)
+HELDAWARD B: the held stack stack.You.14 at the grip (-35, 993, -72); potTo sent 3; counts pot 3 to 0, Vince 20 to 23; ON THE TICK: held by left, where hand, on a way false, owner Vince, spot pile; in the 300 ticks after, the hand's input still naming it: ticks it is not in his hand 0 (first +-1), most from his grip 0 mm, ticks the counts are off 0; at the end held by left, where hand, owner Vince, spot pile, lying false at (-35, 993, -72); the hand's input says it holds stack.You.14
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > C. a payment still in the air to the heap when the pot is pushed (potLand) and caught by his hand in the air: after his let go it comes to its owner's pile
+HELDAWARD C: in the air +1: stack.You.14; potTo sent 3; counts pot 3 to 0, Vince 20 to 23; marked potLand true, owner Vince, spot pile; caught: held by left, where hand, potLand true, waits true; held 120 ticks: not in his hand 0, most from the grip 0 mm, counts off 0; 300 ticks after his let go: owner Vince, spot pile, lying true at (-323, 791, 85), 1 mm in the flat from the nearest lying stack of Vince's and 198 mm from the nearest of the player's own; potLand false, waits false; counts {"you":17,"win":23,"pot":0}
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > D. MEASURED: a stack of Vince's call that waits for his top up (potWait), caught by the player's hand in the air: it is the pot's by count in his hand and after; the next push of the pot takes it from where he let it go
+HELDAWARD D: top up of 5 brought (5), topping up true; a call of 2 took stack.Vince.19, stack.Vince.18, waiting 2; counts Vince 25 to 23, pot 0 to 2; in the air +8: stack.Vince.18; caught: held by left, where hand, waits false, owner null, spot pot; held 120 ticks: not in his hand 0, counts off 0, then waits false, owner null, spot pot; 400 ticks after his let go: owner null, spot pot, lying true at (35, 743, 59), waits false; counts {"you":20,"win":23,"pot":2}; the other of the call: stack.Vince.19 pot lying true at (-35, 743, -72); the pot pushed to Vince sent 2: counts {"you":20,"win":25,"pot":0}; at the end owner Vince, spot pile, lying true at (-413, 797, 29)
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > E. he lets the held stack go over the line, over the heap: it is Vince's by count on every tick (no bet of the player's, no piece of the pot), it comes to rest and goes on from there to Vince's pile; nothing waits after
+HELDAWARD E: stack.You.14 let go at (-35, 993, -72) after 60 ticks in the hand (not in his hand 0); lies +14, sent on +20; ticks counts off 0, ticks not Vince's by count 0; at the end lying true at (-323, 791, 85), 1 mm in the flat from the nearest of Vince's; waits false, potLand false, potHeld false, potGoes undefined
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > F. a payment of the pot on its way to Vince, taken out of the air by his hand: Vince's by count in the hand; after his let go over his own side it comes to rest and goes on to Vince's pile
+HELDAWARD F: potTo sent 3; stack.You.12 in the air +1, caught: held by left, where hand, owner Vince, potLand true, potHeld true; 60 ticks in the hand: not in his hand 0, counts off 0; let go at (100, 850, 300): lies +9, sent on +29; counts off 0, not Vince's 0; at the end lying true at (-325, 791, 89), 0 mm from the nearest of Vince's, 194 mm from the nearest of the player's; the other two: stack.You.14 Vince lying true potGoes undefined potThen undefined; stack.You.13 Vince lying true potGoes undefined potThen undefined
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > G. he lets the held stack go off the table: it is Vince's by count on every tick, waits for nothing on the floor, and is brought home to Vince's as a stray is
+HELDAWARD G: stack.You.14 let go at (200, 950, 1300); on the floor +29; counts off 0, not Vince's 0; 1500 ticks on: where table, lying true at (-325, 791, 88), 1 mm from the nearest of Vince's; waits false, potLand false
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > H. a new debt of Vince's while the player still holds it: Vince pays all he has, the held one last, and it is the pot's again in the hand with no wait left on it; the next pot, pushed to Vince, leaves it in the hand; after the let go it comes to Vince's pile once; a pot pushed after that moves nothing of it
+HELDAWARD H: Vince pays 23: sent 22, the held one among those sent false; counts Vince 23 to 0, pot 0 to 23; in the hand: held by left, where hand, owner null, spot pot, potWait undefined, potLand undefined, potHeld undefined, potThen undefined; 300 ticks: not in his hand 0, counts off 0; the pot of 23 to Vince sent 23: counts Vince 23, pot 0; 300 ticks: not in his hand 0, counts off 0; let go: lies +14, sent on +20, counts off 0, not Vince's 0; at the end lying true, 1 mm from the nearest of Vince's; a pot of 0 after: sent 0, most it moved 0.0 mm
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > I. CONSTRUCTED: a roll of the pot's in his hand when the pot is pushed to Vince: it stays in the hand, Vince's by count; after the let go it comes to rest and goes on to Vince's rolls
+HELDAWARD I: roll.You.0 in his hand; the pot of 5 to Vince sent 5: counts Vince 20 to 25, pot 0; 200 ticks: not in his hand 0, most from the grip 0 mm, counts off 0; let go: lies +15, sent on +21, counts off 0, not Vince's 0; at the end lying true at (-196, 767, 8), 70 mm from the nearest of Vince's 1 rolls
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > J. the pot comes to the player while he holds a piece of it: it is his in his hand on the tick, with no wait on it, and lies where he lays it
+HELDAWARD J: the pot of 3 to the player sent 3: counts the player 17 to 20, pot 0; on the tick left, hand, You, pile, undefined, undefined; 100 ticks: not in his hand 0, counts off 0; after his let go at (100, 780, 300): counts off 0; at the end owner You, lying true at (170, 743, 300), on a way ever after: false
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > K. a stack of Vince's call that waits for his top up, Donnie's by count since the pot was pushed (potThen), caught by the player's hand in the air: Donnie's in the hand; Donnie's ante crosses while it waits and takes another; after a later let go it comes to rest and goes on to Donnie's pile
+HELDAWARD K: the pot of 2 to Donnie sent 2: Donnie 20 to 22, pot 0; stack.Vince.18 owed: potThen Donnie, potFrom Vince, owner Donnie; caught: held by left, where hand, owner Donnie, waits true, potLand true; Donnie's ante took stack.Donnie.14 (the held one false): Donnie 21, pot 1; in the hand 180 ticks: not in his hand 0; then owner Donnie, waits true; let go at (100, 850, 300): lies +9, sent on +29; counts off 0; at the end owner Donnie, lying true at (332, 785, 73), 1 mm from the nearest of Donnie's; the other of the call: stack.Vince.19 Donnie lying true 0 mm from Donnie's
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > L. a stack of Vince's call that still waits for his top up, in the player's hand since the tick before the pot is pushed to Donnie: Donnie's by count on the tick, it stays in the hand; after a later let go it goes on to Donnie's pile
+HELDAWARD L: stack.Vince.18 grabbed: held by left, waits true, spot pot; the pot of 2 to Donnie sent 2: Donnie 20 to 22, pot 0; 180 ticks in the hand: not in his hand 0; owner Donnie, spot pile, waits true, potLand true; let go: lies +9, sent on +29; counts off 0; at the end owner Donnie, lying true at (332, 791, 73), 1 mm from the nearest of Donnie's
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > M. the same grab, the pot pushed back to Vince himself (the payer): his own by count on the tick, it stays in the hand; after a later let go it goes on to Vince's pile
+HELDAWARD M: the pot of 2 back to Vince sent 2: Vince 23 to 25, pot 0; 180 ticks in the hand: not in his hand 0; let go: lies +9, sent on +29; counts off 0; at the end owner Vince, lying true at (-413, 797, 29), 0 mm from the nearest of Vince's
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > N. a pot of 4 shared by Vince and Donnie on one tick (index.ts, pot_pushed: each his even share) while the player holds its top stack: 2 and 2 by count on the tick; the held one is the second winner's and stays in the hand; after the let go it goes on to Donnie's pile
+HELDAWARD N: shares of 2: sent Vince 2, Donnie 2; counts Vince 20 to 22, Donnie 20 to 22, pot 4 to 0; 300 ticks: not in his hand 0; in the hand owner Donnie, spot pile; let go: lies +14, sent on +20; counts off 0; at the end: stack.You.14 Donnie lying true 0 mm from its owner's or the other winner's; stack.You.12 Vince lying true 0 mm from its owner's or the other winner's; stack.You.13 Vince lying true 1 mm from its owner's or the other winner's; stack.You.10 Donnie lying true 1 mm from its owner's or the other winner's
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > O. a pot of 3 shared by two: one stack cannot be shared and stays in the middle: it is the one in his hand, the pot's by count with no wait on it; where he lays it it lies, the pot's; the next pot's push takes it
+HELDAWARD O: shares of 1: sent 1, 1; counts Vince 21, Donnie 21, pot 1; on the tick left, hand, null, pot, undefined, undefined, undefined; 300 ticks: not in his hand 0, counts off 0; laid: owner null, spot pot, lying true; the next pot of 1 to Vince sent 1: Vince 22, pot 0; at the end owner Vince, lying true, 1 mm from the nearest of Vince's
+
+stdout | tests/table.heldaward.test.ts > a piece of the pot in the player's hand when the pot is paid (B9092) > P. he throws the held stack (the hand lets go while it moves, 2.4 m/s toward his own side): it flies as any thrown thing; Vince's by count on every tick; wherever it comes to rest it ends on Vince's pile, and no mark is left
+HELDAWARD P: stack.You.14 let go at (-35, 993, 168) with the hand moving; farthest in free flight 1209 mm from there; on the floor +46; counts off 0, not Vince's 0; at the end where table, lying true at (-325, 791, 88), 1 mm from the nearest of Vince's
+
+ ✓ |unit| tests/table.heldaward.test.ts (16 tests) 2280ms
+     ✓ A. CONTROL, no hand: a pot of 3 pushed to Vince: all 3 are his on the tick and lie in his piles  428ms
+stdout | tests/shop.rocketflight.test.ts > the bottle rocket's flight as the shop draws it (B3662 (2)) > rough tier: the drawn rocket is at its highest on the tick of the pop in rocket.launch, launch + 107 (1.777 s, the sound's owner's measure), and nowhere else as high
+MEASURED rough: launch on tick 917, the pop on tick 1024; the model is drawn on 181 of 181 ticks; its middle is highest, 1.668 m, on tick 1024 (launch + 107); ticks as high as that: 1
+
+stdout | tests/shop.rocketflight.test.ts > the bottle rocket's flight as the shop draws it (B3662 (2)) > film tier: the drawn rocket is at its highest on the tick of the pop in rocket.launch, launch + 107 (1.777 s, the sound's owner's measure), and nowhere else as high
+MEASURED film: launch on tick 917, the pop on tick 1024; the model is drawn on 181 of 181 ticks; its middle is highest, 1.668 m, on tick 1024 (launch + 107); ticks as high as that: 1
+
+stdout | tests/shop.rocketflight.test.ts > the bottle rocket's flight as the shop draws it (B3662 (2)) > rough tier: in a take of the gag use.bottle_rocket.launch, between the launch and the end of rocket.skitter's 3 s, the rocket's model is drawn farther from where the thing lies than the rocket's own length
+MEASURED rough: launch on tick 917, read to tick 1097; the model is drawn on 181 of 181 ticks; farthest from where the thing lies: 2.039 m on tick 1097, drawn at (0.929, 0.020, -1.596), the thing at (0.180, 0.760, 0.150); the rocket's length 0.28 m
+
+stdout | tests/shop.rocketflight.test.ts > the bottle rocket's flight as the shop draws it (B3662 (2)) > film tier: in a take of the gag use.bottle_rocket.launch, between the launch and the end of rocket.skitter's 3 s, the rocket's model is drawn farther from where the thing lies than the rocket's own length
+MEASURED film: launch on tick 917, read to tick 1097; the model is drawn on 181 of 181 ticks; farthest from where the thing lies: 2.039 m on tick 1097, drawn at (0.929, 0.020, -1.596), the thing at (0.180, 0.760, 0.150); the rocket's length 0.28 m
+
+stdout | tests/shop.rocketflight.test.ts > the bottle rocket's path keeps clear of every man's head (B3774 (3)) > in a take of the gag use.bottle_rocket.launch, from the launch to the flight's end, the rocket's solid is never nearer than 0.15 m to the head of Sal, of Vince or of Donnie as drawn
+MEASURED launch on tick 917, read to tick 1097; the least clear distance from the rocket's solid to a head as drawn: Sal 350.1 mm on tick 988 (launch + 71); Vince 974.8 mm on tick 917 (launch + 0); Donnie 404.0 mm on tick 946 (launch + 29); the bar 150 mm
+
+stdout | tests/shop.rocketflight.test.ts > the bottle rocket's path keeps clear of the room (B3785 (2), B3812 (2)) > in a take of the gag use.bottle_rocket.launch, from the launch to the flight's end, the rocket's solid is never nearer than 0.10 m to the lamp's shade, its chain, its pull cord, the fan's ring, the ceiling, a wall or a big solid of the room, and it ends before the bead curtain's plane
+MEASURED launch on tick 917, read to tick 1097; the least clear distance from the rocket's solid: the back wall 255.1 mm on tick 1097 (launch + 180); the lamp's shade 361.3 mm on tick 979 (launch + 62); the lamp's pull cord 524.1 mm on tick 917 (launch + 0); the lamp's chain 680.5 mm on tick 977 (launch + 60); the ceiling 868.8 mm on tick 1033 (launch + 116); the fan's ring 924.8 mm on tick 1010 (launch + 93); the left wall 1454.2 mm on tick 922 (launch + 5); the right wall 1496.0 mm on tick 1097 (launch + 180); the outside wall 1690.0 mm on tick 917 (launch + 0); the nearest three of the room's 21 big solids: kegs.right.1 977.0 mm on tick 1080; crates.right.2.1 1021.0 mm on tick 1097; kegs.back.right.3 1049.6 mm on tick 966; the big solids it comes under 100 mm of: none; it lands with its middle at (0.929, 0.020, -1.596), its solid 255.1 mm before the bead curtain's plane at the nearest; the bar 100 mm
+
+stdout | tests/shop.rocketflight.test.ts > the bottle rocket never goes under the table's top (B3834 (2)) > in a take of the gag use.bottle_rocket.launch, from the launch to the flight's end, no point of the rocket's solid that is over the felt or the rail is under that top
+MEASURED launch on tick 917, read to tick 1097; the rocket is over the table to tick 977; its solid's lowest point over the table's top: 0.0 mm on tick 917 (launch + 0), over the felt; ticks on which a point of it is under the top: 0
+
+stdout | tests/shop.rocketflight.test.ts > the bottle rocket launched from the floor never goes under the table's top > in a night that has the flare on the felt, a rocket bought, served to the floor and the launch pressed there: from the press to a flight's length after it no point of the rocket's solid that is over the felt or the rail is under that top
+MEASURED the rocket lay floor at 0.352, 0.020, 0.860; the launch pressed on tick 2023, read to tick 2203; ticks on which the shop says a launched rocket: 0; ticks with a point of its solid under the table's top while over the table: 0; no point of it is over the table on any tick
+
+stdout | tests/shop.rocketflight.test.ts > a launch pressed on a bottle rocket that does not lie on the felt (B4028 (1)) > in a night that has the flare on the felt, a rocket bought and served to the floor: the press raises no launch and no sound, and the rocket stays where it lay
+MEASURED the rocket lay floor at 0.352, 0.020, 0.860; the launch pressed on tick 2023; ticks on which the shop says a launched rocket: 0; the rocket's sounds: none; at tick 2283 the rocket floor, 0.0 mm from where it lay
+
+ ✓ |unit| tests/shop.rocketflight.test.ts (10 tests) 26402ms
+     ✓ rough tier: the drawn rocket is at its highest on the tick of the pop in rocket.launch, launch + 107 (1.777 s, the sound's owner's measure), and nowhere else as high  3382ms
+     ✓ film tier: the drawn rocket is at its highest on the tick of the pop in rocket.launch, launch + 107 (1.777 s, the sound's owner's measure), and nowhere else as high  2512ms
+     ✓ rough tier: in a take of the gag use.bottle_rocket.launch, between the launch and the end of rocket.skitter's 3 s, the rocket's model is drawn farther from where the thing lies than the rocket's own length  2300ms
+     ✓ film tier: in a take of the gag use.bottle_rocket.launch, between the launch and the end of rocket.skitter's 3 s, the rocket's model is drawn farther from where the thing lies than the rocket's own length  2253ms
+     ✓ in a take of the gag use.bottle_rocket.launch, from the launch to the flight's end, the rocket's solid is never nearer than 0.15 m to the head of Sal, of Vince or of Donnie as drawn  2393ms
+     ✓ in a take of the gag use.bottle_rocket.launch, from the launch to the flight's end, the rocket's solid is never nearer than 0.10 m to the lamp's shade, its chain, its pull cord, the fan's ring, the ceiling, a wall or a big solid of the room, and it ends before the bead curtain's plane  2262ms
+     ✓ in a take of the gag use.bottle_rocket.launch, from the launch to the flight's end, no point of the rocket's solid that is over the felt or the rail is under that top  2086ms
+     ✓ in a take of the gag use.bottle_rocket.launch, from launch + 2 to launch + 36 (ticks 352 to 386), the rocket's axis turns no more than 10.0 degrees from one tick to the next  2086ms
+     ✓ in a night that has the flare on the felt, a rocket bought, served to the floor and the launch pressed there: from the press to a flight's length after it no point of the rocket's solid that is over the felt or the rail is under that top  3750ms
+     ✓ in a night that has the flare on the felt, a rocket bought and served to the floor: the press raises no launch and no sound, and the rocket stays where it lay  3373ms
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > with no launch, the left hand's own take does hold the rocket on the felt (the takes of these rows are real ones)
+MEASURED the rocket bought alone is served table at (0.180, 0.760, 0.150); with no launch the left hand's take holds it from 41 ticks after its step, on 659 of 700 ticks
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 10 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing
+MEASURED the take given 31 ticks before the launch's press, to close 10 ticks after it; the flight launch + 0 to launch + 180; ticks of the flight on which a hand holds the rocket's thing: 0; ticks held in all 0 of 700; at the end the thing's row away at (0.182, 0.760, 0.148), the left hand holds null
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 30 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing
+MEASURED the take given 11 ticks before the launch's press, to close 30 ticks after it; the flight launch + 0 to launch + 180; ticks of the flight on which a hand holds the rocket's thing: 0; ticks held in all 0 of 700; at the end the thing's row away at (0.180, 0.760, 0.150), the left hand holds null
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 50 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing
+MEASURED the take given 9 ticks after the launch's press, to close 50 ticks after it; the flight launch + 0 to launch + 180; ticks of the flight on which a hand holds the rocket's thing: 0; ticks held in all 0 of 700; at the end the thing's row away at (0.180, 0.760, 0.150), the left hand holds null
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > with no hand: from the launch on the rocket is drawn on every tick, and from the flight's end on it moves 0 mm from one tick to the next
+MEASURED the flight's end at launch + 180, the rocket drawn there at (0.929, 0.020, -1.596); from launch + 1 to launch + 500: ticks with no rocket drawn 0; the farthest from the shop's path 0.000 mm (launch + 85); the farthest from where the night with no hand draws it 0.0 mm; from the flight's end on the greatest move from one tick to the next 0.0 mm
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 10 ticks after the launch's press: the drawn rocket jumps 0 mm at the flight's end (it is drawn on the shop's path from where it lay at the launch, and then lies still; where the hand had not moved it before the launch, that is where the night with no hand draws it)
+MEASURED the flight's end at launch + 180, the rocket drawn there at (0.927, 0.020, -1.599); from launch + 1 to launch + 500: ticks with no rocket drawn 0; the farthest from the shop's path 0.000 mm (launch + 127); the farthest from where the night with no hand draws it 3.5 mm (launch + 180); from the flight's end on the greatest move from one tick to the next 0.0 mm; by the launch the hand's reach had moved the rocket 2.6 mm on the felt from where the night with no hand has it
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 30 ticks after the launch's press: the drawn rocket jumps 0 mm at the flight's end (it is drawn on the shop's path from where it lay at the launch, and then lies still; where the hand had not moved it before the launch, that is where the night with no hand draws it)
+MEASURED the flight's end at launch + 180, the rocket drawn there at (0.929, 0.020, -1.596); from launch + 1 to launch + 500: ticks with no rocket drawn 0; the farthest from the shop's path 0.000 mm (launch + 85); the farthest from where the night with no hand draws it 0.0 mm; from the flight's end on the greatest move from one tick to the next 0.0 mm; by the launch the hand's reach had moved the rocket 0.0 mm on the felt from where the night with no hand has it
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 50 ticks after the launch's press: the drawn rocket jumps 0 mm at the flight's end (it is drawn on the shop's path from where it lay at the launch, and then lies still; where the hand had not moved it before the launch, that is where the night with no hand draws it)
+MEASURED the flight's end at launch + 180, the rocket drawn there at (0.929, 0.020, -1.596); from launch + 1 to launch + 500: ticks with no rocket drawn 0; the farthest from the shop's path 0.000 mm (launch + 85); the farthest from where the night with no hand draws it 0.0 mm; from the flight's end on the greatest move from one tick to the next 0.0 mm; by the launch the hand's reach had moved the rocket 0.0 mm on the felt from where the night with no hand has it
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take given 240 ticks after the launch's press, when the flight is over: no hand holds the rocket's thing, and the drawn rocket moves 0 mm
+MEASURED the take given 240 ticks after the launch's press; ticks on which a hand holds the rocket's thing: 0; the flight's end at launch + 180, the rocket drawn there at (0.929, 0.020, -1.596); from launch + 1 to launch + 500: ticks with no rocket drawn 0; the farthest from the shop's path 0.000 mm (launch + 85); the farthest from where the night with no hand draws it 0.0 mm; from the flight's end on the greatest move from one tick to the next 0.0 mm; at the end the thing's row away at (0.180, 0.760, 0.150)
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > the shop's words on the launch's step: on the first step the shop says the rocket, world.shop.gone names its order and world.shop.usedUp names its thing; on every other step usedUp is absent
+MEASURED the shop first says the rocket on step 200 (launch + 1); steps on which world.shop.gone names bought.1 or world.shop.usedUp is there: step 200: gone true, usedUp ["bought.1"]
+
+stdout | tests/shop.rocketseam.test.ts > the bottle rocket launched from the hand, held to the lit lighter in the other (B4070 (1)) > the launch is heard and said by the shop, from where the hand held the rocket
+MEASURED the rocket launched from the hand: the shop heard use.bottle_rocket.launch, use.bottle_rocket.spent; the launch on tick 1344, the flight's end on 1524, from (0.277, 0.799, 0.198); a hand holds the rocket's thing on 0 of the flight's 180 ticks; ticks with no rocket drawn 0; the drawn rocket farthest from the shop's path 0.0 mm at launch + 79; from the flight's end on its greatest move in one tick 0.0 mm at launch + -1
+
+stdout | tests/shop.rocketseam.test.ts > the bottle rocket launched from the hand, held to the lit lighter in the other (B4070 (1)) > from the launch on, on no tick are two bottle rockets drawn (the one in the hand and the one that flies)
+MEASURED ticks from the launch on with more than one bottle rocket drawn by the shop's scene: 0; the first four: tick 1345 (launch + 1): 1 drawn, the thing away, heldBy no hand, the right hand holds nothing; tick 1346 (launch + 2): 1 drawn, the thing away, heldBy no hand, the right hand holds nothing; tick 1347 (launch + 3): 1 drawn, the thing away, heldBy no hand, the right hand holds nothing; tick 1348 (launch + 4): 1 drawn, the thing away, heldBy no hand, the right hand holds nothing
+
+stdout | tests/shop.rocketseam.test.ts > the bottle rocket launched from the hand, held to the lit lighter in the other (B4070 (1)) > on the first step the shop says the rocket launched from the hand, world.shop.gone names its order and world.shop.usedUp names its thing; on every other step usedUp is absent
+MEASURED the shop first says the rocket with the world at tick 1345; steps on which world.shop.gone names bought.1 or world.shop.usedUp is there: tick 1345: gone true, usedUp ["bought.1"]
+
+stdout | tests/shop.rocketseam.test.ts > the drawer's list with the launched rocket put into it (B4028 (2)) > with as many bought things in the room as the shop draws at the most and the rocket's row away, the list is not longer than MAX_DRAWN_THINGS and the rocket is in it on its path
+MEASURED the room has 48 bought things and the rocket's row away; the list before the rocket 48, after 48, against MAX_DRAWN_THINGS 48; the rocket put in: true; in the list: yes
+
+ ✓ |unit| tests/shop.rocketseam.test.ts (17 tests) 12440ms
+     ✓ a take timed to close on the rocket's felt place 10 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing  2256ms
+     ✓ a take timed to close on the rocket's felt place 30 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing  1879ms
+     ✓ a take timed to close on the rocket's felt place 50 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing  1446ms
+     ✓ with no hand: from the launch on the rocket is drawn on every tick, and from the flight's end on it moves 0 mm from one tick to the next  1448ms
+     ✓ a take given 240 ticks after the launch's press, when the flight is over: no hand holds the rocket's thing, and the drawn rocket moves 0 mm  1341ms
+     ✓ the launch is heard and said by the shop, from where the hand held the rocket  4060ms
+stdout | tests/shop.things3d.test.ts > the shop's models at the pose of their things > a model is as long as its kind's longest side, stands with its foot on the box's foot, and how far it reaches past the box is measured
+The shop's models against the boxes of their kinds, MEASURED:
+lighter: model 0.068 x 0.069 x 0.013 m, kind 0.068 x 0.069 x 0.013 m, past the box by 0.0, 0.0, 0.0 mm
+whiskey_bottle: model 0.092 x 0.280 x 0.092 m, kind 0.092 x 0.280 x 0.092 m, past the box by 0.0, 0.0, 0.0 mm
+glass: model 0.078 x 0.085 x 0.078 m, kind 0.078 x 0.085 x 0.078 m, past the box by 0.0, 0.0, 0.0 mm
+beer_bottle: model 0.060 x 0.230 x 0.060 m, kind 0.060 x 0.230 x 0.060 m, past the box by 0.0, 0.0, 0.0 mm
+die: model 0.016 x 0.016 x 0.016 m, kind 0.016 x 0.016 x 0.016 m, past the box by 0.0, 0.0, 0.0 mm
+peanut_bowl: model 0.128 x 0.050 x 0.128 m, kind 0.128 x 0.050 x 0.128 m, past the box by 0.0, 0.0, 0.0 mm
+dart: model 0.017 x 0.017 x 0.140 m, kind 0.012 x 0.012 x 0.140 m, past the box by 5.0, 5.0, 0.0 mm
+ball: model 0.060 x 0.060 x 0.060 m, kind 0.060 x 0.060 x 0.060 m, past the box by 0.0, 0.0, 0.0 mm
+quarters: model 0.070 x 0.024 x 0.024 m, kind 0.070 x 0.024 x 0.024 m, past the box by 0.0, 0.0, 0.0 mm
+camera: model 0.120 x 0.095 x 0.134 m, kind 0.120 x 0.095 x 0.134 m, past the box by 0.1, 0.5, 0.0 mm
+boombox: model 0.450 x 0.298 x 0.164 m, kind 0.450 x 0.298 x 0.164 m, past the box by 0.0, 0.0, 0.2 mm
+hairspray: model 0.055 x 0.175 x 0.056 m, kind 0.055 x 0.175 x 0.055 m, past the box by 0.1, 0.0, 0.7 mm
+flare: model 0.200 x 0.038 x 0.039 m, kind 0.200 x 0.038 x 0.038 m, past the box by 0.0, 0.0, 0.6 mm
+firecrackers: model 0.089 x 0.014 x 0.150 m, kind 0.089 x 0.014 x 0.150 m, past the box by 0.0, 0.0, 0.0 mm
+bottle_rocket: model 0.280 x 0.040 x 0.040 m, kind 0.280 x 0.040 x 0.040 m, past the box by 0.0, 0.0, 0.0 mm
+extinguisher: model 0.125 x 0.380 x 0.090 m, kind 0.130 x 0.380 x 0.130 m, past the box by 0.0, 0.0, 0.0 mm
+clippers: model 0.064 x 0.033 x 0.170 m, kind 0.064 x 0.033 x 0.170 m, past the box by 0.4, 0.0, 0.0 mm
+tonic: model 0.064 x 0.160 x 0.052 m, kind 0.064 x 0.160 x 0.052 m, past the box by 0.0, 0.0, 0.1 mm
+
+stdout | tests/shop.things3d.test.ts > the shop's models at the pose of their things > each kind's model is its kind's box within 1.0 mm on every side, on both tiers; the dart and the extinguisher are their own measures (the dart's flights 22 from tip to tip in its own frame, its box across no more than 22), and never further past their kind's box than the old box was short
+The shop's models against the boxes of their kinds on every side, MEASURED:
+rough lighter: drawn 68.4 x 69.4 x 13.0 mm, box 68.4 x 69.4 x 13.0 mm, off by 0.0, 0.0, -0.0 mm
+rough whiskey_bottle: drawn 92.0 x 280.0 x 92.0 mm, box 92.0 x 280.0 x 92.0 mm, off by 0.0, 0.0, 0.0 mm
+rough glass: drawn 78.0 x 85.0 x 78.0 mm, box 78.0 x 85.0 x 78.0 mm, off by 0.0, -0.0, 0.0 mm
+rough beer_bottle: drawn 60.0 x 230.0 x 60.0 mm, box 60.0 x 230.0 x 60.0 mm, off by -0.0, -0.0, -0.0 mm
+rough die: drawn 16.0 x 16.0 x 16.0 mm, box 16.0 x 16.0 x 16.0 mm, off by 0.0, -0.0, 0.0 mm
+rough peanut_bowl: drawn 128.0 x 50.0 x 128.0 mm, box 128.0 x 50.0 x 128.0 mm, off by 0.0, 0.0, 0.0 mm
+rough dart: drawn 17.0 x 17.0 x 140.0 mm, box 12.0 x 12.0 x 140.0 mm, off by 5.0, 5.0, 0.0 mm
+rough dart: flights from tip to tip in its own frame 22.00 and 22.00 mm
+rough ball: drawn 60.0 x 60.0 x 60.0 mm, box 60.0 x 60.0 x 60.0 mm, off by -0.0, -0.0, 0.0 mm
+rough quarters: drawn 70.0 x 24.3 x 24.3 mm, box 70.0 x 24.3 x 24.3 mm, off by 0.0, -0.0, -0.0 mm
+rough camera: drawn 120.1 x 95.5 x 134.0 mm, box 120.0 x 95.0 x 134.0 mm, off by 0.1, 0.5, 0.0 mm
+rough boombox: drawn 450.0 x 298.0 x 164.2 mm, box 450.0 x 298.0 x 164.0 mm, off by -0.0, -0.0, 0.2 mm
+rough hairspray: drawn 55.1 x 175.0 x 55.7 mm, box 55.0 x 175.0 x 55.0 mm, off by 0.1, -0.0, 0.7 mm
+rough flare: drawn 200.0 x 38.0 x 38.6 mm, box 200.0 x 38.0 x 38.0 mm, off by 0.0, 0.0, 0.6 mm
+rough firecrackers: drawn 88.6 x 14.3 x 150.0 mm, box 89.0 x 14.3 x 150.0 mm, off by -0.4, -0.0, 0.0 mm
+rough bottle_rocket: drawn 280.0 x 40.0 x 40.0 mm, box 280.0 x 40.0 x 40.0 mm, off by 0.0, 0.0, 0.0 mm
+rough extinguisher: drawn 125.0 x 380.0 x 90.0 mm, box 130.0 x 380.0 x 130.0 mm, off by -5.0, 0.0, -40.0 mm
+rough clippers: drawn 64.4 x 33.0 x 170.0 mm, box 64.0 x 33.0 x 170.0 mm, off by 0.4, 0.0, 0.0 mm
+rough tonic: drawn 63.7 x 160.0 x 52.1 mm, box 64.0 x 160.0 x 52.0 mm, off by -0.3, 0.0, 0.1 mm
+film lighter: drawn 68.4 x 69.4 x 13.0 mm, box 68.4 x 69.4 x 13.0 mm, off by 0.0, 0.0, -0.0 mm
+film whiskey_bottle: drawn 92.0 x 280.0 x 92.0 mm, box 92.0 x 280.0 x 92.0 mm, off by 0.0, 0.0, 0.0 mm
+film glass: drawn 78.0 x 85.0 x 78.0 mm, box 78.0 x 85.0 x 78.0 mm, off by 0.0, -0.0, 0.0 mm
+film beer_bottle: drawn 60.0 x 230.0 x 60.0 mm, box 60.0 x 230.0 x 60.0 mm, off by -0.0, -0.0, -0.0 mm
+film die: drawn 16.0 x 16.0 x 16.0 mm, box 16.0 x 16.0 x 16.0 mm, off by 0.0, -0.0, 0.0 mm
+film peanut_bowl: drawn 128.0 x 50.0 x 128.0 mm, box 128.0 x 50.0 x 128.0 mm, off by 0.0, 0.0, 0.0 mm
+film dart: drawn 17.0 x 17.0 x 140.0 mm, box 12.0 x 12.0 x 140.0 mm, off by 5.0, 5.0, 0.0 mm
+film dart: flights from tip to tip in its own frame 22.00 and 22.00 mm
+film ball: drawn 60.0 x 60.0 x 60.0 mm, box 60.0 x 60.0 x 60.0 mm, off by -0.0, -0.0, 0.0 mm
+film quarters: drawn 70.0 x 24.3 x 24.3 mm, box 70.0 x 24.3 x 24.3 mm, off by 0.0, -0.0, -0.0 mm
+film camera: drawn 120.1 x 95.5 x 134.0 mm, box 120.0 x 95.0 x 134.0 mm, off by 0.1, 0.5, 0.0 mm
+film boombox: drawn 450.0 x 298.0 x 164.2 mm, box 450.0 x 298.0 x 164.0 mm, off by -0.0, -0.0, 0.2 mm
+film hairspray: drawn 55.1 x 175.0 x 55.7 mm, box 55.0 x 175.0 x 55.0 mm, off by 0.1, -0.0, 0.7 mm
+film flare: drawn 200.0 x 38.0 x 38.6 mm, box 200.0 x 38.0 x 38.0 mm, off by 0.0, 0.0, 0.6 mm
+film firecrackers: drawn 88.6 x 14.3 x 150.0 mm, box 89.0 x 14.3 x 150.0 mm, off by -0.4, -0.0, 0.0 mm
+film bottle_rocket: drawn 280.0 x 40.0 x 40.0 mm, box 280.0 x 40.0 x 40.0 mm, off by 0.0, 0.0, 0.0 mm
+film extinguisher: drawn 125.0 x 380.0 x 90.0 mm, box 130.0 x 380.0 x 130.0 mm, off by -5.0, 0.0, -40.0 mm
+film clippers: drawn 64.4 x 33.0 x 170.0 mm, box 64.0 x 33.0 x 170.0 mm, off by 0.4, 0.0, 0.0 mm
+film tonic: drawn 63.7 x 160.0 x 52.1 mm, box 64.0 x 160.0 x 52.0 mm, off by -0.3, 0.0, 0.1 mm
+
+ ✓ |unit| tests/shop.things3d.test.ts (12 tests) 254ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (1) Sal takes a price, five cards in his left: hit +153
+MEASURED (1) Sal takes a price, five cards in his left: hit +153
+  the toss asked on 1756, his take 1756 to 2056; the hit on 1909 (+153): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@1909[Sal]
+  events: use.darts.hit.sal@1908; the shop's temper of Sal: 0, steps 1909: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 0.0 mm (tick 1928), sal_hold_R 44.8 mm (tick 1936); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 48.3 mm (tick 1824); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], G3.04@1984[Sal, G3.m03], B1.04@2178[Sal, B1.m02], G3.07@2296[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (2) Sal takes a price, five cards in his left: the toss 110 ticks later
+MEASURED (2) Sal takes a price, five cards in his left: the toss 110 ticks later
+  the toss asked on 1866, his take 1756 to 2056; the hit on 2019 (+263): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2019[Sal]
+  events: use.darts.hit.sal@2018; the shop's temper of Sal: 0, steps 2019: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 39.5 mm (tick 2056); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (3) control: Sal idle, five cards in his left: his right hand catches
+MEASURED (3) control: Sal idle, five cards in his left: his right hand catches
+  the toss asked on 1752; the hit on 1905: his action "turn to the player" since 1792 to 1936, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@1906[Sal]
+  events: use.darts.hit.sal@1905; the shop's temper of Sal: 0, steps 1906: 0 to 1
+  the dart: held by Sal on 60 ticks from 1906 (side R; nearest sal_hold_L 285.9 mm, sal_hold_R 93.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 44 of the 60 held ticks, first on 1922; the nearer hold 258.9 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 2.4 mm (tick 1920), sal_hold_R 33.0 mm (tick 1910); over all 573 ticks read: sal_hold_L 18.0 mm (tick 2280), sal_hold_R 33.0 mm (tick 1910); not drawn on 0 ticks
+  his acts: 1753 "idle", 1792 "turn to the player", 1908 "answer use.darts.hit.sal", 2016 "idle"; his answer to the dart on 108 ticks from 1908; his fan when the take ended -1
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], G3.04@1984[Sal, G3.m03], B1.04@2178[Sal, B1.m02]
+  paid: bought ["darts"]; the shop's spends []; touches of his take 0 (); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (4) control: Sal takes a price, no card in his left: his left hand catches
+MEASURED (4) control: Sal takes a price, no card in his left: his left hand catches
+  the toss asked on 1084, his take 1084 to 1384; the hit on 1237 (+153): his action "take the money" since 1084 to 1384, his cards "none", his fan 0, carried [], left free true, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@1238[Sal]
+  events: use.darts.hit.sal@1237; the shop's temper of Sal: 0, steps 1238: 0 to 1
+  the dart: held by Sal on 60 ticks from 1238 (side L; nearest sal_hold_L 104.3 mm, sal_hold_R 236.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 48 of the 60 held ticks, first on 1250; the nearer hold 259.8 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 40.6 mm (tick 1242), sal_hold_R 44.8 mm (tick 1264); over all 573 ticks read: sal_hold_L 45.8 mm (tick 1612), sal_hold_R 103.5 mm (tick 1088); not drawn on 0 ticks
+  his acts: 1081 "idle", 1084 "take the money", 1384 "idle", 1436 "deal"; his answer to the dart on 0 ticks; his fan when the take ended 0
+  lines started: G3.04@1239[Sal, G3.m03]
+  paid: bought ["darts"]; the shop's spends [1082:ball:1:house]; touches of his take 1 (1204:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (5) control: Vince idle: he catches it and it stands in the bull
+MEASURED (5) control: Vince idle: he catches it and it stands in the bull
+  the toss asked on 1752; the hit on 1908: his action "turn to the player" since 1792 to 1936, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@1909[Vince], darts.board@1945[dart]
+  events: use.darts.hit.vince@1908; the shop's temper of Vince: 0, steps 1909: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 1 (by Vince); still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 2.9 mm (tick 1924), sal_hold_R 5.1 mm (tick 1916); over all 576 ticks read: sal_hold_L 21.3 mm (tick 2112), sal_hold_R 21.7 mm (tick 2112); not drawn on 0 ticks
+  his acts: 1753 "idle", 1792 "turn to the player", 1936 "idle"; his answer to the dart on 0 ticks; his fan when the take ended -1
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], G3.05@1984[Vince, G3.m04], D1.105@2074[Sal, D1.m11], B1.06@2167[Sal, B1.m02]
+  paid: bought ["darts"]; the shop's spends []; touches of his take 0 (); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (6) Sal takes a price, five cards: the hit on the take's last tick but one
+MEASURED (6) Sal takes a price, five cards: the hit on the take's last tick but one
+  the toss asked on 1901, his take 1756 to 2056; the hit on 2054 (+298): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2054[Sal]
+  events: use.darts.hit.sal@2053; the shop's temper of Sal: 0, steps 2054: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 39.5 mm (tick 2056); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (7) Sal takes a price, five cards: the hit on the take's last tick
+MEASURED (7) Sal takes a price, five cards: the hit on the take's last tick
+  the toss asked on 1902, his take 1756 to 2056; the hit on 2055 (+299): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2055[Sal]
+  events: use.darts.hit.sal@2054; the shop's temper of Sal: 0, steps 2055: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 39.5 mm (tick 2056); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins
+MEASURED (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins
+  the toss asked on 1903, his take 1756 to 2056; the hit on 2056 (+300): his action "idle" since 2056 to 2072, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "reaching_under" after it
+  sounds: darts.bounce@2056[Sal]
+  events: use.darts.hit.sal@2055; the shop's temper of Sal: 0, steps 2056: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 2.7 mm (tick 2066); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (9) Sal has taken a price, the reach under begun, his body not yet in the serve
+MEASURED (9) Sal has taken a price, the reach under begun, his body not yet in the serve
+  the toss asked on 1904, his take 1756 to 2056; the hit on 2057 (+301): his action "idle" since 2056 to 2072, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "reaching_under" before this tick's step and "reaching_under" after it
+  sounds: darts.bounce@2057[Sal]
+  events: use.darts.hit.sal@2056; the shop's temper of Sal: 0, steps 2057: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 2.7 mm (tick 2066); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (10) Sal serves, the reach under
+MEASURED (10) Sal serves, the reach under
+  the toss asked on 1911, his take 1756 to 2056; the hit on 2064 (+308): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "reaching_under" before this tick's step and "reaching_under" after it
+  sounds: darts.bounce@2064[Sal]
+  events: use.darts.hit.sal@2063; the shop's temper of Sal: 0, steps 2064: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 2.7 mm (tick 2066); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (11) Sal serves, the slide's last tick but one
+MEASURED (11) Sal serves, the slide's last tick but one
+  the toss asked on 2129, his take 1756 to 2056; the hit on 2283 (+527): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "sliding" before this tick's step and "sliding" after it
+  sounds: darts.bounce@2283[Sal], darts.bounce@2304[floor]
+  events: use.darts.hit.sal@2282; the shop's temper of Sal: 0, steps 2283: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "floor", asleep true, 794.8 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 29.5 mm (tick 2304), sal_hold_R 5.8 mm (tick 2304); over all 574 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 47.3 mm (tick 2684); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home
+MEASURED (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home
+  the toss asked on 2130, his take 1756 to 2056; the hit on 2284 (+528): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "sliding" before this tick's step and "none" after it
+  sounds: darts.bounce@2284[Sal], darts.bounce@2305[floor]
+  events: use.darts.hit.sal@2283; the shop's temper of Sal: 0, steps 2284: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "floor", asleep true, 795.6 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 29.5 mm (tick 2304), sal_hold_R 5.8 mm (tick 2304); over all 574 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 47.3 mm (tick 2684); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (13) his body still in the serve, the shop's serve over, his hand not home
+MEASURED (13) his body still in the serve, the shop's serve over, his hand not home
+  the toss asked on 2142, his take 1756 to 2056; the hit on 2296 (+540): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2296[Sal], darts.bounce@2318[floor]
+  events: use.darts.hit.sal@2295; the shop's temper of Sal: 0, steps 2296: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "floor", asleep true, 813.5 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 29.5 mm (tick 2304), sal_hold_R 5.8 mm (tick 2304); over all 574 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 47.3 mm (tick 2684); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (14) control: after the serve, idle: his right hand catches
+MEASURED (14) control: after the serve, idle: his right hand catches
+  the toss asked on 2203, his take 1756 to 2056; the hit on 2356 (+600): his action "idle" since 2344 to 2360, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@2357[Sal]
+  events: use.darts.hit.sal@2356; the shop's temper of Sal: 0, steps 2357: 0 to 1
+  the dart: held by Sal on 60 ticks from 2357 (side R; nearest sal_hold_L 287.5 mm, sal_hold_R 93.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 44 of the 60 held ticks, first on 2373; the nearer hold 263.8 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 0.8 mm (tick 2384), sal_hold_R 35.0 mm (tick 2361); over all 573 ticks read: sal_hold_L 136.5 mm (tick 2206), sal_hold_R 131.4 mm (tick 2206); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2360 "answer use.darts.hit.sal", 2468 "idle", 2676 "call", 2728 "idle"; his answer to the dart on 108 ticks from 2360; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (15) his body still in the serve, the last tick the serve's plan has his hand out
+MEASURED (15) his body still in the serve, the last tick the serve's plan has his hand out
+  the toss asked on 2189, his take 1756 to 2056; the hit on 2342 (+586): his action "serve" since 2060 to 2344, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2342[Sal]
+  events: use.darts.hit.sal@2341; the shop's temper of Sal: 0, steps 2342: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 7.6 mm (tick 2343), sal_hold_R 1.3 mm (tick 2343); over all 573 ticks read: sal_hold_L 136.5 mm (tick 2206), sal_hold_R 131.4 mm (tick 2206); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call", 2728 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches
+MEASURED (16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches
+  the toss asked on 2190, his take 1756 to 2056; the hit on 2343 (+587): his action "serve" since 2060 to 2344, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@2344[Sal]
+  events: use.darts.hit.sal@2343; the shop's temper of Sal: 0, steps 2344: 0 to 1
+  the dart: held by Sal on 60 ticks from 2344 (side R; nearest sal_hold_L 287.3 mm, sal_hold_R 93.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 44 of the 60 held ticks, first on 2360; the nearer hold 263.9 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 0.8 mm (tick 2388), sal_hold_R 35.1 mm (tick 2348); over all 573 ticks read: sal_hold_L 136.5 mm (tick 2206), sal_hold_R 131.4 mm (tick 2206); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2348 "answer use.darts.hit.sal", 2456 "idle", 2676 "call", 2728 "idle"; his answer to the dart on 108 ticks from 2348; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts (28 tests) 88645ms
+     ✓ (1) Sal takes a price, five cards in his left: hit +153  7389ms
+     ✓ (2) Sal takes a price, five cards in his left: the toss 110 ticks later  6145ms
+     ✓ (3) control: Sal idle, five cards in his left: his right hand catches  5814ms
+     ✓ (4) control: Sal takes a price, no card in his left: his left hand catches  4185ms
+     ✓ (5) control: Vince idle: he catches it and it stands in the bull  5181ms
+     ✓ (6) Sal takes a price, five cards: the hit on the take's last tick but one  5324ms
+     ✓ (7) Sal takes a price, five cards: the hit on the take's last tick  5382ms
+     ✓ (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins  5437ms
+     ✓ (9) Sal has taken a price, the reach under begun, his body not yet in the serve  5223ms
+     ✓ (10) Sal serves, the reach under  5130ms
+     ✓ (11) Sal serves, the slide's last tick but one  5612ms
+     ✓ (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home  5525ms
+     ✓ (13) his body still in the serve, the shop's serve over, his hand not home  5348ms
+     ✓ (14) control: after the serve, idle: his right hand catches  5470ms
+     ✓ (15) his body still in the serve, the last tick the serve's plan has his hand out  5792ms
+     ✓ (16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches  5683ms
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (2) the real night, the table as it is: the dart is named in world.shop.usedUp once, on the tick its middle goes through the dartboard's face; the shop holds to what the table then does
+MEASURED: named at tick 48; the dartboard's face is at z -1.970, the room's back wall at z -2.000. THE TABLE'S OWN ROW: hit on "wall" at tick 48, 9.06 m/s, at -0.419 1.717 -1.994: 0.024 m behind the board's face
+MEASURED the table of this tree: a dart named in world.shop.usedUp alone is taken away: the dart sticks
+
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (3) with the table's half played by the test's hand: stuck in the dartboard on the tick after, its point deepM behind the board's face and on the board, kept; darts.board is asked for once; the drawer's list has it at that pose
+MEASURED stuck: middle -0.404 1.716 -1.909, point -0.416 1.716 -1.978 (the board's face at z -1.970, its middle -0.465 1.750 -1.985): 60 mm from the bull
+
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (4) with the table's half played by the test's hand: one in the board and one in the plaster, each with its own sound; a lob is not asked; nor a dart in a hand; nor one going out from behind the face; nor a glance
+MEASURED the lob (1.9 m/s at the board): not asked; it is floor at -0.45 0.01 -1.96
+
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (6) the bullseye, with the table's half played by the test's hand: a dart stuck within the board's painted outer bull raises use.darts.bull once, on the tick it sticks; one elsewhere in the board raises none; the share is the room's own
+MEASURED the bull: the point stands 5.2 mm from the board's middle (the bull's radius 19.7 mm); events [{"event":"use.darts.bull","tick":35,"moment":"G3.m02"}]
+
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (7) thrown by the player's own hand in the real night: the dart leaves the hand point first at over 6 m/s, comes to the dartboard's face and is named ONCE; with the table's half played by the test's hand it sticks in the board with the roll it flew with, and the other two of the order stay
+MEASURED the hand's throw: let go at 6.68 m/s, v -0.74 2.71 -6.06, its point toward -0.26 0.05 -0.96; named in world.shop.usedUp on tick(s) 1244; the table of this tree left it away
+MEASURED stuck by the hand's throw: point -0.530 1.752 -1.978, 65 mm from the board's middle (radius 252 mm); turned 13.5 degrees as it stuck, its point by 13.5
+
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (8) a crate, on the real table with nothing played by the test: a dart thrown low into the side of the crate at the player's left is hit there by the table's own row, named, taken away and stands in the crate; darts.wall is asked for once
+MEASURED a dart at the crate's side (9 m/s from 0.1 0.25 0.8): the table's rows hit on "crate" at tick 34, 8.99 m/s, at -0.426 0.248 0.800; named bought.7@34; stuck bought.7 in crate at -0.370 0.250 0.800; sounds darts.wall@35
+
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (9) the rail, on the real table with nothing played by the test: a dart thrown down into the rail at 6 m/s is named by the table's own row (landed on rail), taken away and stands in the rail point down; one let fall from 0.3 m over the rail (2.4 m/s) is not asked and lies there
+MEASURED a dart thrown down into the rail (6 m/s): named bought.7@35; stuck bought.7 in rail at 0.300 0.814 0.470, its point at y 0.744; sounds darts.wall@36; the one let fall is table on "rail" at -0.300 0.758 0.470; the rail's top is at y 0.752. (The top of the crate at the player's left is not played: MEASURED, a dart thrown down over it at -0.7 0.8 hits the beer case that stands on it, the table's row "hit on beer_case", and falls.)
+
+ ✓ |unit| tests/shop.stuck.test.ts (9 tests) 6016ms
+     ✓ (2) the real night, the table as it is: the dart is named in world.shop.usedUp once, on the tick its middle goes through the dartboard's face; the shop holds to what the table then does  758ms
+     ✓ (7) thrown by the player's own hand in the real night: the dart leaves the hand point first at over 6 m/s, comes to the dartboard's face and is named ONCE; with the table's half played by the test's hand it sticks in the board with the roll it flew with, and the other two of the order stay  4321ms
+ ✓ |unit| tests/room.surfaces.test.ts (7 tests) 4053ms
+     ✓ wires all layout-derived geometry, bounds, and wall-prop contact AO uniforms identically across rough and film  630ms
+     ✓ drives lampLevel to 0 at ?lamp=0, adds zero extra draw calls to room.walls, and disposes cleanly  3033ms
+     ✓ drives lampLevel to 0 at ?lamp=0, preserves strict room mesh count, and disposes cleanly  377ms
+stdout | tests/shop.catch.test.ts > the catch by its own steps (sticksStep; no night) > (3) Vince: caught, held holdSeconds, then in the air flySeconds on the straight way from where he caught it, and it stands in the bull with its point in the face
+MEASURED Vince's throw: from -0.95, 1.25, -0.35 to the board 1.70 m in 12 ticks (8.5 m/s); held 24 ticks; hit to board 37 ticks (0.62 s; his line G3.05 lands "a beat", 0.75 s, after the hit)
+
+stdout | tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (4) the table AS IT IS (from the table's 519fbec2f8): the dart is named once and taken away, use.darts.hit.<man> once, and the catch is heard (catch.palm)
+MEASURED the table as it is, a dart at Sal: hit on Sal@1100; named on 1100; events use.darts.hit.sal@1101; sounds catch.palm@1101; the dart ended "away"
+MEASURED the table as it is, a dart at Vince: hit on Vince@1103; named on 1103; events use.darts.hit.vince@1104; sounds catch.palm@1104, darts.board@1140; the dart ended "away"
+
+stdout | tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (5) the table's half played: Sal catches it (catch.palm on the tick after the hit, use.darts.hit.sal once, no darts.bounce off him, the dart gone and not drawn again)
+MEASURED the table's half played, a dart at Sal: hit@1100; named on 1100; events use.darts.hit.sal@1101; sounds catch.palm@1101
+
+stdout | tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (6) the table's half played: Vince catches it and throws it into the bull (catch.palm, then darts.board when it stands; no use.darts.bull; drawn on its way and in the board)
+MEASURED the table's half played, a dart at Vince: hit@1103; named on 1103; events use.darts.hit.vince@1104; sounds catch.palm@1104, darts.board@1140; rows seen@1128 from tick 1128 stands 1140; drawn on 300 ticks from 1128
+MEASURED Vince's throw in the night: caught 2.21 m from where it stands; hit 1103, in the board 1140: 0.62 s
+
+ ✓ |unit| tests/shop.catch.test.ts (6 tests) 7605ms
+     ✓ (4) the table AS IT IS (from the table's 519fbec2f8): the dart is named once and taken away, use.darts.hit.<man> once, and the catch is heard (catch.palm)  4448ms
+     ✓ (5) the table's half played: Sal catches it (catch.palm on the tick after the hit, use.darts.hit.sal once, no darts.bounce off him, the dart gone and not drawn again)  1623ms
+     ✓ (6) the table's half played: Vince catches it and throws it into the bull (catch.palm, then darts.board when it stands; no use.darts.bull; drawn on its way and in the board)  1524ms
+stdout | tests/table.quarterthrow.test.ts > a loose quarter out of the cracked roll, thrown at Donnie with the hands' unit in the joined night > set A: the roll is bought, taken, struck on the rail; each quarter in reach is pinched up and thrown: the hit on Donnie and where it lies after
+QUARTER 1: Buy pressed on tick 3884; the roll bought.1 lies at [0.2,0.752,0.11] from tick 4836 (+952)
+QUARTER 2: struck on tick 5073 at [0.182,0.752,0.548], 1.50 m/s; the wrist then [0.23,0.845,0.606]
+QUARTER 3: 9 quarters made on tick 5074 (+1 after the strike), the roll away; they lie: made.1 table [0.181,0.753,0.541]; made.1.2 table [0.188,0.755,0.537]; made.1.3 table [0.194,0.753,0.533]; made.1.4 table [0.201,0.755,0.53]; made.1.5 table [0.208,0.756,0.526]; made.1.6 table [0.215,0.753,0.522]; made.1.7 table [0.222,0.755,0.518]; made.1.8 table [0.228,0.753,0.515]; made.1.9 table [0.235,0.755,0.511]
+QUARTER THROW A: level at his chest, 2.0: made.1 from [0.181,0.753,0.541]; free on tick 5360 at [0.359,1.024,0.513] v [1.354,-0.163,-1.469] (2.00 m/s); rows hit on Donnie +15 1.97, landed on floor +27 4.39, hit on table +30 0.41, landed on floor +37 0.83, left_table on floor +37 0.29; lies floor at [0.57,0.001,0.26] from tick 5408 (+48); from Donnie's seat level 0.387 m, height over the felt -0.739 m; nearest hand of his 0.905 m (handL [0.497,0.865,0], handR [0.743,0.905,0.043], action lean back)
+QUARTER THROW A: level at his chest, 3.0: made.1.2 from [0.188,0.755,0.537]; free on tick 5654 at [0.37,1.024,0.501] v [2.032,-0.163,-2.204] (3.00 m/s); rows hit on Donnie +10 2.97, hit on table +19 0.77, landed on floor +27 4.39, landed on floor +37 0.83, left_table on floor +37 0.39; lies floor at [0.557,0.001,0.384] from tick 5704 (+50); from Donnie's seat level 0.487 m, height over the felt -0.739 m; nearest hand of his 0.895 m (handL [0.497,0.865,0], handR [0.385,0.796,0.011], action call)
+QUARTER THROW A: up at his head, 3.0: made.1.3 from [0.194,0.753,0.533]; free on tick 5950 at [0.368,0.992,0.504] v [1.886,0.953,-2.046] (2.94 m/s); rows hit on Donnie +11 2.76, hit on table +21 0.72, landed on floor +34 4.42, landed on floor +44 0.83, left_table on floor +44 0.37; lies floor at [0.551,0.001,0.421] from tick 6007 (+57); from Donnie's seat level 0.520 m, height over the felt -0.739 m; nearest hand of his 0.963 m (handL [0.497,0.865,0], handR [0.497,0.885,-0.05], action ask for cards)
+QUARTER THROW A: low over the felt, 1.5: made.1.4 from [0.201,0.753,0.53]; free on tick 6253 at [0.306,0.875,0.422] v [1.163,-0.059,-0.94] (1.50 m/s); rows landed on rail +9 1.52, hit on Donnie +22 1.06, landed on floor +39 3.77, left_table on floor +39 0.76, landed on floor +48 0.72; lies floor at [0.595,0.001,0.177] from tick 6309 (+56); from Donnie's seat level 0.316 m, height over the felt -0.739 m; nearest hand of his 0.887 m (handL [0.497,0.865,0], handR [0.722,0.847,-0.322], action lean back)
+QUARTER THROW A: a lob, 2.5: made.1.5 from [0.208,0.755,0.526]; free on tick 6555 at [0.313,1.045,0.464] v [1.593,1.125,-1.43] (2.42 m/s); rows hit on Donnie +14 2.12, hit on table +24 0.55, landed on floor +36 4.57, landed on floor +47 0.88, left_table on floor +49 0.19; lies floor at [0.594,0.001,0.301] from tick 6612 (+57); from Donnie's seat level 0.400 m, height over the felt -0.739 m; nearest hand of his 0.920 m (handL [0.497,0.865,0], handR [0.65,0.79,-0.171], action lean back)
+QUARTER THROW A: level at his chest, 4.5: made.1.6 from [0.215,0.753,0.522]; free on tick 6858 at [0.387,1.024,0.483] v [3.047,-0.163,-3.306] (4.50 m/s); rows hit on Donnie +6 4.47, landed on rail +13 2.26; lies table at [0.432,0.753,0.332] from tick 6896 (+38); from Donnie's seat level 0.539 m, height over the felt 0.013 m; nearest hand of his 0.356 m (handL [0.497,0.865,0], handR [0.584,0.798,-0.199], action lean back)
+QUARTER FATE A made.1: 5115 table owner You [0.181,0.753,0.541] (Donnie idle) -> 5251 hand held right owner You [0.181,0.757,0.541] (Donnie drum the rail) -> 5360 air owner You [0.359,1.024,0.513] (Donnie idle) -> 5397 floor owner You [0.571,0.001,0.245] (Donnie lean back) -> 5398 air owner You [0.571,0.002,0.249] (Donnie lean back) -> 5399 floor owner You [0.57,0.001,0.253] (Donnie lean back)
+QUARTER FATE A made.1.2: 5409 table owner You [0.188,0.755,0.537] (Donnie lean back) -> 5545 hand held right owner You [0.188,0.757,0.537] (Donnie idle) -> 5654 air owner You [0.37,1.024,0.501] (Donnie idle) -> 5691 floor owner You [0.56,0.001,0.356] (Donnie call) -> 5692 air owner You [0.56,0.002,0.362] (Donnie call) -> 5693 floor owner You [0.559,0.001,0.368] (Donnie call)
+QUARTER FATE A made.1.3: 5705 table owner You [0.194,0.753,0.533] (Donnie call) -> 5841 hand held right owner You [0.194,0.757,0.533] (Donnie idle) -> 5950 air owner You [0.368,0.992,0.504] (Donnie idle) -> 5994 floor owner You [0.554,0.003,0.393] (Donnie ask for cards) -> 5995 air owner You [0.554,0.003,0.399] (Donnie ask for cards) -> 5997 floor owner You [0.553,0.001,0.409] (Donnie ask for cards)
+QUARTER FATE A made.1.4: 6008 table owner You [0.201,0.753,0.53] (Donnie ask for cards) -> 6144 hand held right owner You [0.201,0.757,0.529] (Donnie idle) -> 6253 air owner You [0.306,0.875,0.422] (Donnie sip) -> 6262 table owner You [0.48,0.753,0.282] (Donnie sip) -> 6263 air owner You [0.495,0.756,0.269] (Donnie sip) -> 6266 table owner You [0.541,0.753,0.232] (Donnie sip) -> 6268 air owner You [0.569,0.753,0.209] (Donnie sip) -> 6292 floor owner You [0.593,0.001,0.155] (Donnie lean back) -> 6293 air owner You [0.593,0.011,0.157] (Donnie lean back) -> 6301 floor owner You [0.595,0.001,0.173] (Donnie lean back) -> 6302 air owner You [0.595,0.001,0.175] (Donnie lean back) -> 6303 floor owner You [0.595,0.001,0.176] (Donnie lean back)
+QUARTER FATE A made.1.5: 6310 table owner You [0.208,0.755,0.526] (Donnie lean back) -> 6446 hand held right owner You [0.208,0.757,0.526] (Donnie idle) -> 6555 air owner You [0.313,1.045,0.464] (Donnie idle) -> 6604 floor owner You [0.593,0.001,0.296] (Donnie lean back)
+QUARTER FATE A made.1.6: 6613 table owner You [0.215,0.753,0.522] (Donnie lean back) -> 6749 hand held right owner You [0.215,0.757,0.522] (Donnie idle) -> 6858 air owner You [0.387,1.024,0.483] (Donnie idle) -> 6872 table owner You [0.545,0.753,0.222] (Donnie lean back) -> 6961 away owner You [0.432,0.753,0.332] (Donnie lean back)
+QUARTER SPENT A: 4264 {"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"quarters","tick":4264,"hand":1}
+QUARTER: shop rows since: usedUp null; quarters away made.1.6
+
+stdout | tests/table.quarterthrow.test.ts > a loose quarter out of the cracked roll, thrown at Donnie with the hands' unit in the joined night > set B: the roll is bought, taken, struck on the rail; each quarter in reach is pinched up and thrown: the hit on Donnie and where it lies after
+QUARTER 1: Buy pressed on tick 3884; the roll bought.1 lies at [0.2,0.752,0.11] from tick 4836 (+952)
+QUARTER 2: struck on tick 5051 at [0.182,0.752,0.548], 1.50 m/s; the wrist then [0.23,0.845,0.606]
+QUARTER 3: 9 quarters made on tick 5052 (+1 after the strike), the roll away; they lie: made.1 table [0.181,0.753,0.541]; made.1.2 table [0.188,0.755,0.537]; made.1.3 table [0.194,0.753,0.533]; made.1.4 table [0.201,0.755,0.53]; made.1.5 table [0.208,0.756,0.526]; made.1.6 table [0.215,0.753,0.522]; made.1.7 table [0.222,0.755,0.518]; made.1.8 table [0.228,0.753,0.515]; made.1.9 table [0.235,0.755,0.511]
+QUARTER THROW B: level at his chest, 3.5: made.1 from [0.181,0.753,0.541]; free on tick 5316 at [0.376,1.024,0.495] v [2.37,-0.163,-2.571] (3.50 m/s); rows hit on Donnie +8 3.47, hit on table +17 0.90, landed on floor +27 4.39, landed on floor +37 0.83, left_table on floor +37 0.45; lies floor at [0.55,0.001,0.448] from tick 5367 (+51); from Donnie's seat level 0.543 m, height over the felt -0.739 m; nearest hand of his 0.975 m (handL [0.497,0.865,0], handR [0.737,0.879,0.038], action lean back)
+QUARTER THROW B: level at his chest, 4.0: made.1.2 from [0.188,0.755,0.537]; free on tick 5591 at [0.382,1.024,0.489] v [2.709,-0.163,-2.939] (4.00 m/s); rows hit on Donnie +7 3.97, hit on table +14 1.04, landed on floor +27 4.39, landed on floor +37 0.83, left_table on floor +37 0.49; lies floor at [0.55,0.001,0.506] from tick 5643 (+52); from Donnie's seat level 0.592 m, height over the felt -0.739 m; nearest hand of his 1.003 m (handL [0.497,0.865,0], handR [0.769,0.81,-0.352], action lean back)
+QUARTER THROW B: level at his chest, 5.0: made.1.3 from [0.194,0.753,0.533]; free on tick 5867 at [0.393,1.024,0.476] v [3.386,-0.163,-3.673] (5.00 m/s); rows hit on Donnie +6 4.97, landed on rail +13 2.26, landed on rail +19 0.45, landed on felt +22 0.48; lies table at [0.34,0.741,0.315] from tick 5907 (+40); from Donnie's seat level 0.605 m, height over the felt 0.001 m; nearest hand of his 0.373 m (handL [0.497,0.865,0], handR [0.653,0.81,-0.171], action lean back)
+QUARTER THROW B: level at his chest, 6.0: made.1.4 from [0.201,0.753,0.53]; free on tick 6131 at [0.404,1.024,0.464] v [4.063,-0.163,-4.408] (6.00 m/s); rows hit on Donnie +5 5.97, landed on rail +13 2.26, landed on felt +20 0.61; lies table at [0.289,0.741,0.402] from tick 6173 (+42); from Donnie's seat level 0.696 m, height over the felt 0.001 m; nearest hand of his 0.470 m (handL [0.497,0.865,0], handR [0.761,0.849,-0.345], action lean back)
+QUARTER THROW B: up at his head, 4.5: made.1.5 from [0.208,0.755,0.526]; free on tick 6397 at [0.384,1.001,0.486] v [2.828,1.512,-3.068] (4.44 m/s); rows hit on Donnie +9 4.14, landed on felt +26 2.70, landed on felt +33 0.52; lies table at [0.042,0.741,-0.087] from tick 6453 (+56); from Donnie's seat level 0.820 m, height over the felt 0.001 m; nearest hand of his 0.480 m (handL [0.497,0.865,0], handR [0.65,0.79,-0.171], action lean back)
+QUARTER THROW B: up at his head, 6.0: made.1.6 from [0.215,0.753,0.522]; free on tick 6677 at [0.399,1.011,0.469] v [3.771,2.07,-4.091] (5.94 m/s); rows hit on Donnie +6 5.54, hit on whiskey_bottle +24 1.76, landed on felt +40 2.50, landed on felt +46 0.48; lies table at [-0.467,0.741,0.076] from tick 6747 (+70); from Donnie's seat level 1.327 m, height over the felt 0.001 m; nearest hand of his 0.975 m (handL [0.497,0.865,0], handR [0.769,0.81,-0.352], action lean back)
+QUARTER THROW B: from nearer the middle, level, 3.0: made.1.7 from [0.222,0.755,0.518]; free on tick 6971 at [0.281,1.024,0.266] v [2.687,-0.163,-1.328] (3.00 m/s); rows hit on Donnie +9 2.98, landed on rail +13 2.26, landed on rail +19 0.45, landed on felt +24 0.49; lies table at [0.466,0.741,0.102] from tick 7007 (+36); from Donnie's seat level 0.404 m, height over the felt 0.001 m; nearest hand of his 0.164 m (handL [0.497,0.865,0], handR [0.55,0.79,-0.171], action lean back)
+QUARTER THROW B: from nearer the middle, level, 4.5: made.1.8 from [0.228,0.753,0.515]; free on tick 7231 at [0.304,1.024,0.254] v [4.031,-0.163,-1.992] (4.50 m/s); rows hit on Donnie +6 4.48, landed on felt +14 2.34, landed on felt +36 0.49; lies table at [0.294,0.741,0.113] from tick 7274 (+43); from Donnie's seat level 0.574 m, height over the felt 0.001 m; nearest hand of his 0.263 m (handL [0.497,0.865,0], handR [0.737,0.879,0.038], action lean back)
+QUARTER THROW B: level at his chest again, 4.5: made.1.9 from [0.235,0.753,0.511]; free on tick 7498 at [0.387,1.024,0.483] v [3.047,-0.163,-3.306] (4.50 m/s); rows hit on Donnie +6 4.47, landed on rail +13 2.26; lies table at [0.432,0.753,0.332] from tick 7536 (+38); from Donnie's seat level 0.539 m, height over the felt 0.013 m; nearest hand of his 0.356 m (handL [0.497,0.865,0], handR [0.584,0.798,-0.199], action lean back)
+QUARTER FATE B made.1: 5093 table owner You [0.181,0.753,0.541] (Donnie idle) -> 5207 hand held right owner You [0.181,0.757,0.541] (Donnie drum the rail) -> 5316 air owner You [0.376,1.024,0.495] (Donnie idle) -> 5353 floor owner You [0.554,0.001,0.412] (Donnie lean back) -> 5354 air owner You [0.553,0.002,0.419] (Donnie lean back) -> 5355 floor owner You [0.552,0.001,0.425] (Donnie lean back)
+QUARTER FATE B made.1.2: 5368 table owner You [0.188,0.755,0.537] (Donnie lean back) -> 5482 hand held right owner You [0.188,0.757,0.537] (Donnie idle) -> 5591 air owner You [0.382,1.024,0.489] (Donnie idle) -> 5628 floor owner You [0.554,0.001,0.461] (Donnie lean back) -> 5629 air owner You [0.553,0.002,0.469] (Donnie lean back) -> 5630 floor owner You [0.552,0.001,0.477] (Donnie lean back)
+QUARTER FATE B made.1.3: 5644 table owner You [0.194,0.753,0.533] (Donnie lean back) -> 5758 hand held right owner You [0.194,0.757,0.533] (Donnie call) -> 5867 air owner You [0.393,1.024,0.476] (Donnie idle) -> 5880 table owner You [0.535,0.753,0.226] (Donnie lean back) -> 5881 air owner You [0.519,0.758,0.233] (Donnie lean back) -> 5889 table owner You [0.405,0.741,0.285] (Donnie lean back) -> 5970 away owner You [0.34,0.741,0.315] (Donnie lean back)
+QUARTER FATE B made.1.4: 5908 table owner You [0.201,0.753,0.53] (Donnie lean back) -> 6022 hand held right owner You [0.201,0.757,0.529] (Donnie ask for cards) -> 6131 air owner You [0.404,1.024,0.464] (Donnie idle) -> 6144 table owner You [0.479,0.753,0.248] (Donnie lean back) -> 6145 air owner You [0.46,0.758,0.257] (Donnie lean back) -> 6152 table owner You [0.334,0.741,0.313] (Donnie lean back) -> 6233 away owner You [0.289,0.741,0.402] (Donnie lean back)
+QUARTER FATE B made.1.5: 6174 table owner You [0.208,0.755,0.526] (Donnie lean back) -> 6288 hand held right owner You [0.208,0.757,0.526] (Donnie idle) -> 6397 air owner You [0.384,1.001,0.486] (Donnie idle) -> 6431 table owner You [0.177,0.741,-0.064] (Donnie lean back) -> 6507 away owner You [0.042,0.741,-0.087] (Donnie lean back)
+QUARTER FATE B made.1.6: 6454 table owner You [0.215,0.753,0.522] (Donnie lean back) -> 6568 hand held right owner You [0.215,0.757,0.522] (Donnie eat a peanut) -> 6677 air owner You [0.399,1.011,0.469] (Donnie idle) -> 6724 table owner You [-0.321,0.741,0.074] (Donnie lean back)
+QUARTER FATE B made.1.7: 6748 table owner You [0.222,0.755,0.518] (Donnie lean back) -> 6862 hand held right owner You [0.222,0.757,0.518] (Donnie idle) -> 6971 air owner You [0.281,1.024,0.266] (Donnie idle) -> 6984 table owner You [0.581,0.753,0.092] (Donnie lean back) -> 6985 air owner You [0.57,0.758,0.093] (Donnie lean back) -> 6991 table owner You [0.512,0.753,0.098] (Donnie lean back) -> 6992 air owner You [0.505,0.753,0.099] (Donnie lean back) -> 6995 table owner You [0.485,0.741,0.1] (Donnie lean back) -> 7204 away owner You [0.466,0.741,0.102] (Donnie idle)
+QUARTER FATE B made.1.8: 7008 table owner You [0.228,0.753,0.515] (Donnie lean back) -> 7122 hand held right owner You [0.228,0.757,0.514] (Donnie push a bet) -> 7231 air owner You [0.304,1.024,0.254] (Donnie idle) -> 7248 table owner You [0.428,0.753,0.102] (Donnie lean back) -> 7252 air owner You [0.377,0.753,0.106] (Donnie lean back) -> 7254 table owner You [0.355,0.753,0.108] (Donnie lean back) -> 7264 air owner You [0.298,0.753,0.112] (Donnie lean back) -> 7267 table owner You [0.295,0.741,0.112] (Donnie lean back) -> 7334 away owner You [0.294,0.741,0.113] (Donnie lean back)
+QUARTER FATE B made.1.9: 7275 table owner You [0.235,0.753,0.511] (Donnie lean back) -> 7389 hand held right owner You [0.235,0.757,0.511] (Donnie idle) -> 7498 air owner You [0.387,1.024,0.483] (Donnie eat a peanut) -> 7512 table owner You [0.545,0.753,0.222] (Donnie lean back) -> 7601 away owner You [0.432,0.753,0.332] (Donnie lean back)
+QUARTER SPENT B: 4264 {"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"quarters","tick":4264,"hand":1}
+QUARTER: shop rows since: usedUp null; quarters away made.1.3,made.1.4,made.1.5,made.1.7,made.1.8,made.1.9
+MEASURED interrupted coin reach {
+  first: [33m7012[39m,
+  due: [33m7076[39m,
+  cut: [33m7048[39m,
+  share: [33m0.5[39m,
+  since: [33m7139[39m,
+  touch: [33m7203[39m,
+  taken: [33m7204[39m
+}
+
+stdout | tests/table.quarterthrow.test.ts > a loose quarter out of the cracked roll, thrown at Donnie with the hands' unit in the joined night > set B: the roll is bought, taken, struck on the rail; each quarter in reach is pinched up and thrown: the hit on Donnie and where it lies after
+MEASURED G3.12 rough {
+  hit: [33m6980[39m,
+  since: [33m7139[39m,
+  touch: [33m7203[39m,
+  taken: [33m7204[39m,
+  approach: [33m24[39m,
+  back: [33m15[39m,
+  low: [33m0.003874880764724753[39m,
+  worst: [33m58.853256260822555[39m,
+  worstTick: [33m7096[39m,
+  gap: [33m0.0029998807755812667[39m,
+  coin: [ [33m0.46582425731204824[39m, [33m0.740875[39m, [33m0.10202582538762595[39m ],
+  pad: [ [33m0.4658243283478077[39m, [33m0.7438748807647247[39m, [33m0.10202558025465942[39m ]
+}
+
+stdout | tests/table.quarterthrow.test.ts > a loose quarter out of the cracked roll, thrown at Donnie with the hands' unit in the joined night > set B: the roll is bought, taken, struck on the rail; each quarter in reach is pinched up and thrown: the hit on Donnie and where it lies after
+MEASURED G3.12 film {
+  hit: [33m6980[39m,
+  since: [33m7139[39m,
+  touch: [33m7203[39m,
+  taken: [33m7204[39m,
+  approach: [33m24[39m,
+  back: [33m15[39m,
+  low: [33m0.003874880764724642[39m,
+  worst: [33m58.85764503951617[39m,
+  worstTick: [33m7096[39m,
+  gap: [33m0.0029998807755811556[39m,
+  coin: [ [33m0.46582425731204824[39m, [33m0.740875[39m, [33m0.10202582538762595[39m ],
+  pad: [ [33m0.4658243283478075[39m, [33m0.7438748807647246[39m, [33m0.10202558025465955[39m ]
+}
+
+ ✓ |unit| tests/table.quarterthrow.test.ts (2 tests) 16722ms
+     ✓ set A: the roll is bought, taken, struck on the rail; each quarter in reach is pinched up and thrown: the hit on Donnie and where it lies after  7802ms
+     ✓ set B: the roll is bought, taken, struck on the rail; each quarter in reach is pinched up and thrown: the hit on Donnie and where it lies after  8919ms
+stdout | tests/shop.rocketlow.test.ts > a bottle rocket held to the lit lighter with both hands beside the seat under the table's top > a rocket held to the flame beside the seat under the table's top is not launched there; brought back in the flame it launches, and from the launch to the flight's end no point of the rocket's solid that is over the felt or the rail is under that top
+MEASURED with the left wrist led to (0.300, 0.300, 0.900): lit true, the lighter at (0.391, 0.220, 0.850), the rocket bought.1 at (0.163, 0.206, 0.736); THE STAY, the world at ticks 1445 to 1504, the rocket at (0.260, 0.233, 0.785) then (0.260, 0.233, 0.785): launches heard 0, ticks the shop says a launched rocket 0, ticks the right hand does not hold the rocket 0, ticks the rocket is not in the flame 0; AFTER IT: launches heard in all 1; the shop first says a launched rocket with the world at tick 1548: the thing bought.1, since 1547, until 1727, from (0.272, 0.760, 0.371) (the top there: felt at 0.740 m); ticks of the flight read: 180; ticks with a point of the solid that is over the felt or the rail under the top: 0; the lowest -0.0 mm on tick 1548 over the felt
+
+stdout | tests/shop.rocketlow.test.ts > a bottle rocket held to the lit lighter with both hands above the table's top behind the seat > a rocket held to the flame above the table's top behind the seat is not launched there; brought back in the flame it launches, and from the launch to the flight's end no point of the rocket's solid that is over the felt or the rail is under that top
+MEASURED with the left wrist led to (0.100, 0.950, 1.600): lit true, the lighter at (0.191, 0.870, 1.550), the rocket bought.1 at (-0.037, 0.856, 1.436); THE STAY, the world at ticks 1445 to 1504, the rocket at (0.060, 0.883, 1.485) then (0.060, 0.883, 1.485): launches heard 0, ticks the shop says a launched rocket 0, ticks the right hand does not hold the rocket 0, ticks the rocket is not in the flame 0; AFTER IT: launches heard in all 1; the shop first says a launched rocket with the world at tick 1515: the thing bought.1, since 1514, until 1694, from (0.100, 0.868, 1.249) (the top there: floor at 0.000 m); ticks of the flight read: 180; ticks with a point of the solid that is over the felt or the rail under the top: 0; the lowest 45.0 mm on tick 1674 over the rail
+
+stdout | tests/shop.rocketlow.test.ts > a bottle rocket held to the lit lighter with both hands beside the table at the rail's height > a rocket held to the flame beside the table at the rail's height is not launched there; brought back in the flame it launches, and from the launch to the flight's end no point of the rocket's solid that is over the felt or the rail is under that top
+MEASURED with the left wrist led to (0.600, 0.800, 0.750): lit true, the lighter at (0.691, 0.775, 0.700), the rocket bought.1 at (0.463, 0.706, 0.586); THE STAY, the world at ticks 1446 to 1505, the rocket at (0.566, 0.760, 0.638) then (0.566, 0.760, 0.638): launches heard 0, ticks the shop says a launched rocket 0, ticks the right hand does not hold the rocket 0, ticks the rocket is not in the flame 0; AFTER IT: launches heard in all 1; the shop first says a launched rocket with the world at tick 1517: the thing bought.1, since 1516, until 1696, from (0.509, 0.773, 0.550) (the top there: floor at 0.000 m); ticks of the flight read: 180; ticks with a point of the solid that is over the felt or the rail under the top: 0; the lowest 0.5 mm on tick 1537 over the rail
+
+ ✓ |unit| tests/shop.rocketlow.test.ts (3 tests) 16366ms
+     ✓ a rocket held to the flame beside the seat under the table's top is not launched there; brought back in the flame it launches, and from the launch to the flight's end no point of the rocket's solid that is over the felt or the rail is under that top  5841ms
+     ✓ a rocket held to the flame above the table's top behind the seat is not launched there; brought back in the flame it launches, and from the launch to the flight's end no point of the rocket's solid that is over the felt or the rail is under that top  6052ms
+     ✓ a rocket held to the flame beside the table at the rail's height is not launched there; brought back in the flame it launches, and from the launch to the flight's end no point of the rocket's solid that is over the felt or the rail is under that top  4471ms
+stdout | tests/hands.mouse-dartboard.test.ts > in-game mouse play of the pub dartboard from the seat (B9187) > aiming at the bullseye and letting go flies through the room, sticks in the bull, sounds darts.board and raises use.darts.bull
+bullseye throw: left right at tick +47, speed 7.92 m/s, flight 21 ticks, stuck at +69, miss 7.1 mm, wristMost 0.560 m, uses use.darts.bull
+
+stdout | tests/hands.mouse-dartboard.test.ts > in-game mouse play of the pub dartboard from the seat (B9187) > aiming off-center on the dartboard lands near that aimed spot without forcing a bullseye
+off-center throw: left right at tick +46, speed 7.97 m/s, flight 21 ticks, miss 6.8 mm, bull=false, uses 
+
+stdout | tests/hands.mouse-dartboard.test.ts > in-game mouse play of the pub dartboard from the seat (B9187) > an aimed press and let go on the board from a latched grip uses the same event path and sticks on the board
+latched press/release throw: left right at tick +46, speed 7.76 m/s, flight 21 ticks, miss 13.8 mm
+
+ ✓ |unit| tests/hands.mouse-dartboard.test.ts (36 tests) 115294ms
+     ✓ aiming at the bullseye and letting go flies through the room, sticks in the bull, sounds darts.board and raises use.darts.bull  5160ms
+     ✓ aiming off-center on the dartboard lands near that aimed spot without forcing a bullseye  3412ms
+     ✓ an aimed press and let go on the board from a latched grip uses the same event path and sticks on the board  3179ms
+     ✓ pointer on Sal still throws the dart at Sal with existing man-throw speed, and pointer on the felt lays it down  6130ms
+     ✓ dart sticks in exposed plaster left of rim, not in the board or a man  3180ms
+     ✓ dart sticks in exposed plaster above rim, not in the board or a man  3034ms
+     ✓ dart sticks in exposed plaster right of rim, not in the board or a man  3052ms
+     ✓ dart sticks in exposed plaster below rim, not in the board or a man  3001ms
+     ✓ dart sticks in exposed plaster above the crate, not in the board or a man  2808ms
+     ✓ dart sticks in exposed plaster over the board, not in the board or a man  2880ms
+     ✓ dart sticks in exposed plaster between Sal and the board, not in the board or a man  2854ms
+     ✓ ball bounces off plaster above the crate and travels back toward the seat  3215ms
+     ✓ ball bounces off plaster above the board and travels back toward the seat  3322ms
+     ✓ ball bounces off plaster beside Sal and travels back toward the seat  3137ms
+     ✓ darts: reaches the exposed wall at (2, 1.1) without clipping a man or overextending the arm  3130ms
+     ✓ darts: reaches the exposed wall at (2.3, 1.1) without clipping a man or overextending the arm  3116ms
+     ✓ darts: reaches the exposed wall at (-0.465, 2.45) without clipping a man or overextending the arm  2791ms
+     ✓ darts: reaches the exposed wall at (0.77, 2.5) without clipping a man or overextending the arm  3106ms
+     ✓ darts: a left-hand throw on a 4:3 screen hits the same patch over the board  3038ms
+     ✓ darts: aiming at Sal still uses the short throw  2951ms
+     ✓ darts: aiming at Vince still uses the short throw  3142ms
+     ✓ darts: aiming at Donnie still uses the short throw  3393ms
+     ✓ darts: a quiet release over the crate does not throw through to the plaster  2894ms
+     ✓ darts: a quiet release over the doorway does not throw through to the plaster  3209ms
+     ✓ darts: a quiet release over the felt does not throw through to the plaster  2971ms
+     ✓ ball: reaches the exposed wall at (2, 1.1) without clipping a man or overextending the arm  3250ms
+     ✓ ball: reaches the exposed wall at (2.3, 1.1) without clipping a man or overextending the arm  3208ms
+     ✓ ball: reaches the exposed wall at (-0.465, 2.45) without clipping a man or overextending the arm  3071ms
+     ✓ ball: reaches the exposed wall at (0.77, 2.5) without clipping a man or overextending the arm  3138ms
+     ✓ ball: a left-hand throw on a 4:3 screen hits the same patch over the board  3039ms
+     ✓ ball: aiming at Sal still uses the short throw  2945ms
+     ✓ ball: aiming at Vince still uses the short throw  2781ms
+     ✓ ball: aiming at Donnie still uses the short throw  3062ms
+     ✓ ball: a quiet release over the crate does not throw through to the plaster  2910ms
+     ✓ ball: a quiet release over the doorway does not throw through to the plaster  2968ms
+     ✓ ball: a quiet release over the felt does not throw through to the plaster  2773ms
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > on the step before the launch's the right hand holds the rocket by its own take; at the end of the launch's own step it holds nothing and the thing is away, in no hand, still
+MEASURED the launch's step is tick 1344: at the end of the step before, the right hand holds bought.1, grip one, gripBlend 1, the thing hand, heldBy right; at the end of the launch's step the right hand holds null, grip none, gripBlend 0, the thing away, heldBy null, v [0,0,0], w [0,0,0]; from the launch's step on a hand holds it on 0 of 384 steps
+
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > at the end of the launch's own step the hand's memory says the let-go: what it held, on that tick, and nothing of the hold is left in it
+MEASURED the right hand's memory at the end of the step before the launch's: lastHeld null, letGoAt -1, stage 0, thing a pose, thingInHand a pose; at the end of the launch's step (tick 1344): lastHeld bought.1, letGoAt 1344, stage 0, stageSince 1344, thing null, thingInHand null, thingFrom null, twoStage false, wrapped false, levelHeld false
+
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > the same night with no launch is the same night to the step before the launch's: the right hand and its whole memory differ in nothing but the hand's number for the solids around it
+MEASURED at the end of the step before the launch's (tick 1344 and 1344) the right hand and its memory differ between the night with the launch and the night with none in 0 places; in the night with none the hand holds bought.1 and the shop says no launch (the step is the one given)
+
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > against the player's own let-go on the tick after: only the release times and contact geometry differ; 60 ticks on Donnie ducks only in the launch night
+MEASURED the shop's let-go on tick 1344 against the player's own on tick 1345: at the end of tick 1345 the right hand and its memory differ in 2 places: more.stageSince: 1344 against 1345; more.letGoAt: 1344 against 1345; 60 ticks on in 3 places: more.stageSince: 1344 against 1345; more.letGoAt: 1344 against 1345; more.seen.solids: 299.0180641294543 against 326.75101602852635
+MEASURED contact geometry at +60, launch and manual release { sum: [33m192.9578567228496[39m, headY: [33m0.5181802115319318[39m, dip: [32m'G4.18'[39m } { sum: [33m220.69080862192175[39m, headY: [33m1.2647661741027683[39m, dip: [90mundefined[39m }
+
+ ❯ |unit| tests/shop.rocketrelease.test.ts (5 tests | 2 failed) 10433ms
+     ✓ on the step before the launch's the right hand holds the rocket by its own take; at the end of the launch's own step it holds nothing and the thing is away, in no hand, still  4505ms
+     ✓ at the end of the launch's own step the hand's memory says the let-go: what it held, on that tick, and nothing of the hold is left in it 1ms
+     ✓ the same night with no launch is the same night to the step before the launch's: the right hand and its whole memory differ in nothing but the hand's number for the solids around it  3076ms
+     × against the player's own let-go on the tick after: only the release times and contact geometry differ; 60 ticks on Donnie ducks only in the launch night 10ms
+     × with matched surroundings, opening by hand one tick apart changes only the two release times 60 ticks on 2839ms
+stdout | tests/B15337/quarter.test.ts > one paid quarter on Sal while his hands deal
+ROLL {"orderId":"bought.1","served":876,"rollHeld":101,"rail":1233,"crack":[{"tick":1233,"by":"strike","what":"quarters.crack_roll"}],"made":1234,"inventory":[{"id":"made.1","from":"bought.1","made":"made.1","p":[0.1809,0.75287,0.54084],"where":"table"},{"id":"made.1.2","from":"bought.1","made":"made.1","p":[0.18768,0.75462,0.53709],"where":"table"},{"id":"made.1.3","from":"bought.1","made":"made.1","p":[0.19446,0.75287,0.53333],"where":"table"},{"id":"made.1.4","from":"bought.1","made":"made.1","p":[0.20124,0.75462,0.52957],"where":"table"},{"id":"made.1.5","from":"bought.1","made":"made.1","p":[0.20802,0.75637,0.52582],"where":"table"},{"id":"made.1.6","from":"bought.1","made":"made.1","p":[0.21481,0.75287,0.52206],"where":"table"},{"id":"made.1.7","from":"bought.1","made":"made.1","p":[0.22159,0.75462,0.5183],"where":"table"},{"id":"made.1.8","from":"bought.1","made":"made.1","p":[0.22837,0.75287,0.51455],"where":"table"},{"id":"made.1.9","from":"bought.1","made":"made.1","p":[0.23515,0.75462,0.51079],"where":"table"}]}
+CONTACT {"tick":1804,"hit":1804,"since":1580,"action":"deal","startled":1804,"held":null,"where":"air","data":{"rest":0,"on":"rail","made":"made.1","from":"bought.1","path":false,"tip":false,"quarterAt":1790,"atRail":false,"headX":-0.12042127844937812,"headZ":-0.9927228796077069,"lastHitTick":1804,"lastHitOn":"Sal"},"from":{"rest":0,"on":"felt","bought":"bought.1","item":"quarters","orderN":0,"orderOf":1,"stepX":0,"stepZ":0,"path":false,"pathT0":797,"pathFly":62,"pathSlide":17,"fromX":0.19101825004738598,"fromY":0.85215,"fromZ":-0.5248183287089299,"landX":0.19900970159724773,"landZ":0.04000700528571802,"toX":0.2,"toZ":0.11,"arc":0.08778582378026077,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":"","tip":false,"atRail":true,"struckAt":1233}}
+CONTACT {"tick":1805,"hit":1804,"since":1580,"action":"deal","startled":1804,"held":null,"where":"air","data":{"rest":0,"on":"rail","made":"made.1","from":"bought.1","path":false,"tip":false,"quarterAt":1790,"atRail":false,"headX":-0.12042127844937812,"headZ":-0.9927228796077069,"lastHitTick":1804,"lastHitOn":"Sal"},"from":{"rest":0,"on":"felt","bought":"bought.1","item":"quarters","orderN":0,"orderOf":1,"stepX":0,"stepZ":0,"path":false,"pathT0":797,"pathFly":62,"pathSlide":17,"fromX":0.19101825004738598,"fromY":0.85215,"fromZ":-0.5248183287089299,"landX":0.19900970159724773,"landZ":0.04000700528571802,"toX":0.2,"toZ":0.11,"arc":0.08778582378026077,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":"","tip":false,"atRail":true,"struckAt":1233},"cue":1804}
+B15337 {"item":"quarters","phase":"before_draw","man":"Sal","side":"right","take":1577,"started":1729,"buyTick":292,"served":876,"uid":"made.1.5","held":77,"release":1790,"at":1790,"lastHeld":[[0.146621,1.0755797,0.4549299]],"initial":[{"man":"Sal","minM":0.85436},{"man":"Vince","minM":0.87159},{"man":"Donnie","minM":0.61141}],"maxReach":0.5415947531325527,"maxSpeed":4.557903488762288,"releaseWrist":[0.18056,1.1031422,0.4772329],"contactWrist":[0.21,1.06,0.66],"openHand":true,"rail":1233,"orderId":"bought.1","made":1234,"crack":[{"tick":1233,"by":"strike","what":"quarters.crack_roll"}],"stamp":1790,"journey":[[1577,"table",[0.20802,0.75637,0.52582]],[1713,"hand",[0.20802,0.75658,0.52556]],[1790,"air",[0.13757,1.08397,0.38028]],[1817,"table",[-0.01864,0.74087,-0.41447]]],"coinCount":{"made":9,"gathered":0,"inGlass":0},"releaseStage":"before_draw","impactStage":"before_draw","trace":[{"tick":1790,"p":[[0.13757,1.08397,0.38028]],"v":[[-0.54321,0.46275,-4.47809]],"free":true,"minGapM":0.58161},{"tick":1791,"p":[[0.12852,1.08964,0.30569]],"v":[[-0.54276,0.29925,-4.47436]],"free":true,"minGapM":0.55787},{"tick":1792,"p":[[0.11948,1.09259,0.23117]],"v":[[-0.54231,0.13575,-4.47063]],"free":true,"minGapM":0.54075},{"tick":1793,"p":[[0.11044,1.0928,0.1567]],"v":[[-0.54185,-0.02773,-4.4669]],"free":true,"minGapM":0.53067},{"tick":1794,"p":[[0.10142,1.0903,0.0823]],"v":[[-0.5414,-0.19098,-4.46318]],"free":true,"minGapM":0.47942},{"tick":1795,"p":[[0.0924,1.08508,0.00796]],"v":[[-0.54095,-0.35395,-4.45946]],"free":true,"minGapM":0.40566},{"tick":1796,"p":[[0.08339,1.07715,-0.06632]],"v":[[-0.5405,-0.51666,-4.45575]],"free":true,"minGapM":0.33283},{"tick":1797,"p":[[0.07439,1.06651,-0.14053]],"v":[[-0.54005,-0.67909,-4.45204]],"free":true,"minGapM":0.2613},{"tick":1798,"p":[[0.06539,1.05316,-0.21469]],"v":[[-0.5396,-0.84126,-4.44833]],"free":true,"minGapM":0.19184},{"tick":1799,"p":[[0.05641,1.03712,-0.28878]],"v":[[-0.53915,-1.00315,-4.44462]],"free":true,"minGapM":0.12559},{"tick":1800,"p":[[0.04743,1.01838,-0.36281]],"v":[[-0.5387,-1.16478,-4.44092]],"free":true,"minGapM":0.06549},{"tick":1801,"p":[[0.03845,0.99695,-0.43678]],"v":[[-0.53825,-1.32613,-4.43722]],"free":true,"minGapM":0.01584},{"tick":1802,"p":[[0.02949,0.97283,-0.51069]],"v":[[-0.5378,-1.48722,-4.43352]],"free":true,"minGapM":-0.01607},{"tick":1803,"p":[[0.02053,0.94603,-0.58453]],"v":[[-0.53736,-1.64804,-4.42983]],"free":true,"minGapM":-0.02278}],"landing":[[0.01399,0.91656,-0.62107]],"first":{"tick":1804,"stage":"before_draw","hand":1,"what":"hit","id":"made.1.5","on":"Sal","at":[0.01498,0.92661,-0.62733],"speed":4.45858},"bodyHits":[{"tick":1804,"stage":"before_draw","hand":1,"what":"hit","id":"made.1.5","on":"Sal","at":[0.01498,0.92661,-0.62733],"speed":4.45858}],"heard":[{"tick":1804,"by":"throw","what":"quarters.throw_at_man"}],"sent":[{"event":"use.quarters.hit.sal","man":"Sal","moment":null,"raisedTick":1804,"dispatchedTick":1804,"givenTick":1805}],"told":[{"kind":"thing_done","name":"use.quarters.hit.sal","man":"Sal","happenedTick":1804,"tick":1805,"hand":1}],"action":{"event":"use.quarters.hit.sal","name":"answer","since":1960},"temper":{"Sal":0,"Vince":0,"Donnie":0},"changes":[{"tick":1804,"levels":{"Sal":1,"Vince":0,"Donnie":0}}],"paid":[{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"quarters","tick":344,"hand":1}],"ledger":true,"money":true,"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":4772,"hand":1},"winners":["You"],"pushed":5378,"end":5516,"dollars":{"Donnie":160,"You":310,"Vince":160,"Sal":160},"checks":5517}
+POSE {"tier":"rough","rows":[[1805,0,0,true],[1806,0,0,true],[1807,0,0,true],[1808,2.99789,2.99789,true],[1809,2.99789,2.99789,true],[1810,2.99789,2.99789,true],[1811,2.99789,2.99789,true],[1812,4.16366,4.16366,true],[1813,4.16366,4.16366,true],[1814,4.16366,4.16366,true],[1815,4.16366,4.16366,true],[1816,2.29007,2.29007,true],[1817,2.29007,2.29007,true],[1818,2.29007,2.29007,true],[1819,2.29007,2.29007,true],[1820,0.74949,0.74949,true],[1821,0.74949,0.74949,true],[1822,0.74949,0.74949,true],[1823,0.74949,0.74949,true],[1824,0,0,true],[1825,0,0,true]]}
+{"proxy":"rough","hit":1804,"samples":21,"active":[1808,1809,1810,1811,1812,1813,1814,1815,1816,1817,1818,1819,1820,1821,1822,1823],"peak":{"drawnDeg":4.16366,"proxyDeg":4.16366,"localErrorDeg":0,"centerMM":0.04621,"mouthMM":0.0438,"cigarMM":1.49427,"turnDeg":0.00069,"centerErrorMM":0.00035,"mouthErrorMM":0.0002,"cigarErrorMM":0.10982,"nextRead":0},"atMouth":21,"unchangedRadii":true}
+POSE {"tier":"film","rows":[[1805,0,0,true],[1806,0,0,true],[1807,0,0,true],[1808,2.99789,2.99789,true],[1809,2.99789,2.99789,true],[1810,2.99789,2.99789,true],[1811,2.99789,2.99789,true],[1812,4.16366,4.16366,true],[1813,4.16366,4.16366,true],[1814,4.16366,4.16366,true],[1815,4.16366,4.16366,true],[1816,2.29007,2.29007,true],[1817,2.29007,2.29007,true],[1818,2.29007,2.29007,true],[1819,2.29007,2.29007,true],[1820,0.74949,0.74949,true],[1821,0.74949,0.74949,true],[1822,0.74949,0.74949,true],[1823,0.74949,0.74949,true],[1824,0,0,true],[1825,0,0,true]]}
+{"proxy":"film","hit":1804,"samples":21,"active":[1808,1809,1810,1811,1812,1813,1814,1815,1816,1817,1818,1819,1820,1821,1822,1823],"peak":{"drawnDeg":4.16366,"proxyDeg":4.16366,"localErrorDeg":0,"centerMM":0.04621,"mouthMM":0.0438,"cigarMM":1.49427,"turnDeg":0.00069,"centerErrorMM":0.00035,"mouthErrorMM":0.0002,"cigarErrorMM":0.10982,"nextRead":0},"atMouth":21,"unchangedRadii":true}
+CONTROL_PASS {"hit":1804,"since":1580,"answers":[1960],"poses":[[2.99789,4.16366,2.29007,0.74949,0],[2.99789,4.16366,2.29007,0.74949,0]],"audit":"84c7b633f220c289b0c42d3a9394640ebfec999e25f7e2453dee2941208e12c9"}
+
+ ✓ |unit| tests/B15337/quarter.test.ts (1 test) 7643ms
+   ✓ one paid quarter on Sal while his hands deal  7597ms
+stdout | tests/table.quarter-scoop.test.ts > one tracked hand: pinch on the same pair of loose quarters
+{
+  mode: [32m'pinch'[39m,
+  most: [33m1[39m,
+  got: [ [32m'made.1.2'[39m ],
+  released: [ [32m'made.1.2'[39m ],
+  releaseTicks: [ [33m5474[39m ],
+  foreign: [],
+  other: [
+    [ [32m'made.1'[39m, [32m'table'[39m ],
+    [ [32m'made.1.3'[39m, [32m'table'[39m ],
+    [ [32m'made.1.4'[39m, [32m'table'[39m ],
+    [ [32m'made.1.5'[39m, [32m'table'[39m ],
+    [ [32m'made.1.6'[39m, [32m'table'[39m ],
+    [ [32m'made.1.7'[39m, [32m'table'[39m ],
+    [ [32m'made.1.8'[39m, [32m'table'[39m ],
+    [ [32m'made.1.9'[39m, [32m'table'[39m ]
+  ]
+}
+
+stdout | tests/table.quarter-scoop.test.ts > one tracked hand: fist on the same pair of loose quarters
+{
+  mode: [32m'fist'[39m,
+  most: [33m7[39m,
+  got: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  released: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  releaseTicks: [ [33m5474[39m ],
+  foreign: [],
+  other: [ [ [32m'made.1.8'[39m, [32m'table'[39m ], [ [32m'made.1.9'[39m, [32m'table'[39m ] ]
+}
+
+stdout | tests/table.quarter-scoop.test.ts > two controller groups: second release +0 ticks
+groups [ [32m'made.1.6'[39m, [32m'made.1.2'[39m ] [ [32m'made.1.5'[39m, [32m'made.1.6'[39m, [32m'made.1.7'[39m, [32m'made.1.8'[39m, [32m'made.1.9'[39m ] [ [32m'made.1'[39m, [32m'made.1.2'[39m, [32m'made.1.3'[39m, [32m'made.1.4'[39m ]
+joint [33m5587[39m [
+  [32m'made.1'[39m,   [32m'made.1.2'[39m,
+  [32m'made.1.3'[39m, [32m'made.1.4'[39m,
+  [32m'made.1.5'[39m, [32m'made.1.6'[39m,
+  [32m'made.1.7'[39m, [32m'made.1.8'[39m,
+  [32m'made.1.9'[39m
+] [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5604[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m ]
+checked through [33m9311[39m [33m10139[39m [33m10424[39m [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5604[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m ]
+
+stdout | tests/table.quarter-scoop.test.ts > two controller groups: second release +83 ticks
+groups [ [32m'made.1.6'[39m, [32m'made.1.2'[39m ] [ [32m'made.1.5'[39m, [32m'made.1.6'[39m, [32m'made.1.7'[39m, [32m'made.1.8'[39m, [32m'made.1.9'[39m ] [ [32m'made.1'[39m, [32m'made.1.2'[39m, [32m'made.1.3'[39m, [32m'made.1.4'[39m ]
+joint [33m5587[39m [
+  [32m'made.1'[39m,   [32m'made.1.2'[39m,
+  [32m'made.1.3'[39m, [32m'made.1.4'[39m,
+  [32m'made.1.5'[39m, [32m'made.1.6'[39m,
+  [32m'made.1.7'[39m, [32m'made.1.8'[39m,
+  [32m'made.1.9'[39m
+] [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5687[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m ]
+checked through [33m9311[39m [33m10139[39m [33m10424[39m [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5687[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m ]
+
+stdout | tests/table.quarter-scoop.test.ts > two controller groups: second release +84 ticks
+groups [ [32m'made.1.6'[39m, [32m'made.1.2'[39m ] [ [32m'made.1.5'[39m, [32m'made.1.6'[39m, [32m'made.1.7'[39m, [32m'made.1.8'[39m, [32m'made.1.9'[39m ] [ [32m'made.1'[39m, [32m'made.1.2'[39m, [32m'made.1.3'[39m, [32m'made.1.4'[39m ]
+joint [33m5587[39m [
+  [32m'made.1'[39m,   [32m'made.1.2'[39m,
+  [32m'made.1.3'[39m, [32m'made.1.4'[39m,
+  [32m'made.1.5'[39m, [32m'made.1.6'[39m,
+  [32m'made.1.7'[39m, [32m'made.1.8'[39m,
+  [32m'made.1.9'[39m
+] [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5688[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m, [32m'use.quarters.hit.donnie'[39m ]
+checked through [33m9311[39m [33m10139[39m [33m10424[39m [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5688[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m, [32m'use.quarters.hit.donnie'[39m ]
+
+stdout | tests/table.quarter-scoop.test.ts > controller regrips the primary in flight while other coins still reach Donnie
+regrab before [33m5479[39m made.1.2 [ [33m0.3620218754820971[39m, [33m1.023538220360243[39m, [33m0.5100847091198418[39m ] [ [33m1.523734951820404[39m, [33m-0.16329568177083334[39m, [33m-1.6529669411502215[39m ] [ [33m0.3620218754820971[39m, [33m1.025288220360243[39m, [33m0.5100847091198418[39m ] [ [33m0.379621[39m, [33m1.0427047[39m, [33m0.6346399[39m ]
+regrab after [33m5480[39m made.1.2 [ [33m0.3614309[39m, [33m1.0235857[39m, [33m0.5107258[39m ]
+after regrab [
+  [32m'made.1:Donnie:5492'[39m,
+  [32m'made.1.3:Donnie:5492'[39m,
+  [32m'made.1.4:Donnie:5492'[39m,
+  [32m'made.1.5:Donnie:5492'[39m,
+  [32m'made.1.6:Donnie:5492'[39m,
+  [32m'made.1.7:Donnie:5492'[39m
+] [ { tick: [33m5492[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m } ] [ [32m'use.quarters.hit.donnie'[39m ]
+checked through [33m9255[39m [33m10083[39m [33m10368[39m [ { tick: [33m5492[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m } ] [ [32m'use.quarters.hit.donnie'[39m ]
+
+stdout | tests/table.quarter-scoop.test.ts > controller quarters: hit
+{
+  mode: [32m'hit'[39m,
+  held: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  primary: [32m'made.1.2'[39m,
+  left: [1mnull[22m
+}
+{
+  mode: [32m'hit'[39m,
+  hits: [
+    [32m'made.1:Donnie:5492'[39m,
+    [32m'made.1.2:Donnie:5492'[39m,
+    [32m'made.1.3:Donnie:5492'[39m,
+    [32m'made.1.4:Donnie:5492'[39m,
+    [32m'made.1.5:Donnie:5492'[39m,
+    [32m'made.1.6:Donnie:5492'[39m,
+    [32m'made.1.7:Donnie:5492'[39m
+  ],
+  answers: [ [32m'use.quarters.hit.donnie'[39m ],
+  landed: [
+    [32m'made.1:floor:5506'[39m,
+    [32m'made.1.2:floor:5506'[39m,
+    [32m'made.1.3:floor:5506'[39m,
+    [32m'made.1.4:floor:5506'[39m,
+    [32m'made.1.5:floor:5506'[39m,
+    [32m'made.1.6:floor:5506'[39m,
+    [32m'made.1.7:floor:5506'[39m,
+    [32m'made.1:floor:5516'[39m,
+    [32m'made.1.2:floor:5516'[39m,
+    [32m'made.1.3:floor:5516'[39m
+  ],
+  released: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  tick: [ [33m5479[39m ]
+}
+
+stdout | tests/table.quarter-scoop.test.ts > controller quarters: miss
+{
+  mode: [32m'miss'[39m,
+  held: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  primary: [32m'made.1.2'[39m,
+  left: [1mnull[22m
+}
+{
+  mode: [32m'miss'[39m,
+  hits: [],
+  answers: [],
+  landed: [
+    [32m'made.1:floor:5496'[39m,
+    [32m'made.1.2:floor:5496'[39m,
+    [32m'made.1.3:floor:5496'[39m,
+    [32m'made.1.4:floor:5496'[39m,
+    [32m'made.1.5:floor:5496'[39m,
+    [32m'made.1.6:floor:5496'[39m,
+    [32m'made.1.7:floor:5496'[39m,
+    [32m'made.1:floor:5506'[39m,
+    [32m'made.1.2:floor:5506'[39m,
+    [32m'made.1.3:floor:5506'[39m
+  ],
+  released: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  tick: [ [33m5469[39m ]
+}
+
+stdout | tests/table.quarter-scoop.test.ts > controller quarters: loss
+{
+  mode: [32m'loss'[39m,
+  held: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  primary: [32m'made.1.2'[39m,
+  left: [1mnull[22m
+}
+{
+  mode: [32m'loss'[39m,
+  hits: [],
+  answers: [],
+  landed: [
+    [32m'made.1:floor:5506'[39m,
+    [32m'made.1.2:floor:5506'[39m,
+    [32m'made.1.3:floor:5506'[39m,
+    [32m'made.1.4:floor:5506'[39m,
+    [32m'made.1.5:floor:5506'[39m,
+    [32m'made.1.6:floor:5506'[39m,
+    [32m'made.1.7:floor:5506'[39m,
+    [32m'made.1:floor:5516'[39m,
+    [32m'made.1.2:floor:5516'[39m,
+    [32m'made.1.3:floor:5516'[39m
+  ],
+  released: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  tick: [ [33m5479[39m ]
+}
+
+stdout | tests/table.quarter-scoop.test.ts > controller quarters: trigger
+{
+  mode: [32m'trigger'[39m,
+  held: [ [32m'made.1.2'[39m ],
+  primary: [32m'made.1.2'[39m,
+  left: [1mnull[22m
+}
+{
+  mode: [32m'trigger'[39m,
+  hits: [ [32m'made.1.2:Donnie:5492'[39m ],
+  answers: [ [32m'use.quarters.hit.donnie'[39m ],
+  landed: [ [32m'made.1.2:floor:5506'[39m, [32m'made.1.2:floor:5516'[39m ],
+  released: [ [32m'made.1.2'[39m ],
+  tick: [ [33m5479[39m ]
+}
+
+stdout | tests/table.quarter-scoop.test.ts > controller quarters: deal
+{
+  mode: [32m'deal'[39m,
+  held: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  primary: [32m'made.1.2'[39m,
+  left: [1mnull[22m
+}
+{
+  ended: [33m9219[39m,
+  dealt: [33m10047[39m,
+  tick: [33m10332[39m,
+  held: [
+    [32m'right'[39m, [32m'right'[39m,
+    [32m'right'[39m, [32m'right'[39m,
+    [32m'right'[39m, [32m'right'[39m,
+    [32m'right'[39m
+  ]
+}
+{
+  mode: [32m'deal'[39m,
+  hits: [
+    [32m'made.1:Donnie:10355'[39m,
+    [32m'made.1.2:Donnie:10355'[39m,
+    [32m'made.1.3:Donnie:10355'[39m,
+    [32m'made.1.4:Donnie:10355'[39m,
+    [32m'made.1.5:Donnie:10355'[39m,
+    [32m'made.1.6:Donnie:10355'[39m,
+    [32m'made.1.7:Donnie:10355'[39m
+  ],
+  answers: [ [32m'use.quarters.hit.donnie'[39m ],
+  landed: [
+    [32m'made.1:floor:10369'[39m,
+    [32m'made.1.2:floor:10369'[39m,
+    [32m'made.1.3:floor:10369'[39m,
+    [32m'made.1.4:floor:10369'[39m,
+    [32m'made.1.5:floor:10369'[39m,
+    [32m'made.1.6:floor:10369'[39m,
+    [32m'made.1.7:floor:10369'[39m,
+    [32m'made.1:floor:10379'[39m,
+    [32m'made.1.2:floor:10379'[39m,
+    [32m'made.1.3:floor:10379'[39m
+  ],
+  released: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  tick: [ [33m10342[39m ]
+}
+
+stdout | tests/table.quarter-scoop.test.ts > controller quarters: both
+{
+  mode: [32m'both'[39m,
+  held: [ [32m'made.1'[39m, [32m'made.1.3'[39m, [32m'made.1.4'[39m, [32m'made.1.5'[39m, [32m'made.1.6'[39m ],
+  primary: [32m'made.1'[39m,
+  left: [32m'made.1.2'[39m
+}
+
+ ✓ |unit| tests/table.quarter-scoop.test.ts (12 tests) 77338ms
+   ✓ one tracked hand: pinch on the same pair of loose quarters  4987ms
+   ✓ one tracked hand: fist on the same pair of loose quarters  3475ms
+   ✓ two controller groups: second release +0 ticks  10609ms
+   ✓ two controller groups: second release +83 ticks  9808ms
+   ✓ two controller groups: second release +84 ticks  9351ms
+   ✓ controller regrips the primary in flight while other coins still reach Donnie  13997ms
+   ✓ controller quarters: hit  2958ms
+   ✓ controller quarters: miss  2890ms
+   ✓ controller quarters: loss  3050ms
+   ✓ controller quarters: trigger  2917ms
+   ✓ controller quarters: deal  10616ms
+   ✓ controller quarters: both  2675ms
+stdout | tests/shop.rocketfire.test.ts > the bottle rocket's motor (src/shop/things.ts, WORKING_END.bottle_rocket) > the place the fire starts is the back of the red tube of the model as drawn, standing or turned, within 2 mm, and the fire goes back along the stick
+MEASURED the motor's place by the kind's box is 1.20 mm from the back of the tube of the model as drawn
+MEASURED the motor's place by the kind's box is 1.20 mm from the back of the tube of the model as drawn
+
+stdout | tests/shop.rocketfire.test.ts > the launched rocket's fire, pop and smoke, played through the game by its gag (use.bottle_rocket.launch) > on every tick from the one after the launch to the one before the pop a fire burns at the motor of the rocket as it is on the shop's path, behind it, and it adds its light
+MEASURED the launch on tick 917, the pop on tick 1024 (launch + 107), the flight's end on 1097
+
+stdout | tests/shop.rocketfire.test.ts > the launched rocket's fire, pop and smoke, played through the game by its gag (use.bottle_rocket.launch) > from the pop on no fire burns; the pop's light is there on its tick, at the rocket's place then, and gone 0.12 s after; its puff hangs and is gone 1.5 s after
+MEASURED the pop's light on ticks pop + 0 to pop + 7; its puff on pop + 0 to pop + 89
+
+stdout | tests/shop.rocketfire.test.ts > the launched rocket's fire, pop and smoke, played through the game by its gag (use.bottle_rocket.launch) > the rocket's pieces are never more than the room given them in the drawn shape (4 and the trail's puffs), and every one is finite, of a size above 0 and an alpha from 0 to 1
+MEASURED the most pieces of the rocket's on one tick: 10; the drawn shape holds 113 of all uses
+
+ ✓ |unit| tests/shop.rocketfire.test.ts (7 tests) 2238ms
+     ✓ before the launch and on its tick nothing of the rocket's is shown  2053ms
+stdout | tests/shop.darts-live-gap.test.ts > buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again
+MEASURED {
+  shots: [
+    { id: [32m'bought.1'[39m, tick: [33m2937[39m, speed: [33m3.1439249864899805[39m },
+    { id: [32m'bought.1.2'[39m, tick: [33m3393[39m, speed: [33m2.9347440309072526[39m },
+    { id: [32m'bought.1.3'[39m, tick: [33m3805[39m, speed: [33m2.416204370310121[39m },
+    { id: [32m'bought.2'[39m, tick: [33m5160[39m, speed: [33m7.922148592919263[39m },
+    { id: [32m'bought.2.2'[39m, tick: [33m5572[39m, speed: [33m1.1221924463589095[39m },
+    { id: [32m'bought.3'[39m, tick: [33m11756[39m, speed: [33m2.3614204801794982[39m }
+  ],
+  contact: [
+    {
+      id: [32m'bought.1'[39m,
+      what: [32m'hit'[39m,
+      on: [32m'Sal'[39m,
+      speed: [33m2.424492759214355[39m,
+      tick: [33m2959[39m
+    },
+    {
+      id: [32m'bought.1.2'[39m,
+      what: [32m'hit'[39m,
+      on: [32m'Vince'[39m,
+      speed: [33m2.6708334154077473[39m,
+      tick: [33m3408[39m
+    },
+    {
+      id: [32m'bought.1.3'[39m,
+      what: [32m'hit'[39m,
+      on: [32m'Donnie'[39m,
+      speed: [33m2.2369091797230665[39m,
+      tick: [33m3816[39m
+    },
+    {
+      id: [32m'bought.1.3'[39m,
+      what: [32m'landed'[39m,
+      on: [32m'floor'[39m,
+      speed: [33m4.501560000000002[39m,
+      tick: [33m3838[39m
+    },
+    {
+      id: [32m'bought.1.3'[39m,
+      what: [32m'left_table'[39m,
+      on: [32m'floor'[39m,
+      speed: [33m0.44359489206899255[39m,
+      tick: [33m3841[39m
+    },
+    {
+      id: [32m'bought.2'[39m,
+      what: [32m'hit'[39m,
+      on: [32m'wall'[39m,
+      speed: [33m7.238018732239235[39m,
+      tick: [33m5181[39m
+    },
+    {
+      id: [32m'bought.2.2'[39m,
+      what: [32m'landed'[39m,
+      on: [32m'rail'[39m,
+      speed: [33m2.1509549999999997[39m,
+      tick: [33m5581[39m
+    },
+    {
+      id: [32m'bought.2.2'[39m,
+      what: [32m'landed'[39m,
+      on: [32m'floor'[39m,
+      speed: [33m3.84225[39m,
+      tick: [33m5610[39m
+    },
+    {
+      id: [32m'bought.2.2'[39m,
+      what: [32m'left_table'[39m,
+      on: [32m'floor'[39m,
+      speed: [33m0.3377948311173281[39m,
+      tick: [33m5612[39m
+    },
+    {
+      id: [32m'bought.3'[39m,
+      what: [32m'landed'[39m,
+      on: [32m'rail'[39m,
+      speed: [33m3.083054975[39m,
+      tick: [33m11761[39m
+    }
+  ],
+  seen: [33m40[39m,
+  mixed: [33m12[39m,
+  swept: [ [ [32m'bought.2.2'[39m, [33m8767[39m ], [ [32m'bought.1.3'[39m, [33m8783[39m ] ],
+  antes: [33m2[39m,
+  paid: [33m3[39m
+}
+
+stdout | tests/shop.darts-live-gap.test.ts > re-grab a floor dart and throw it into the bull; a fast throw sticks in the rail
+MEASURED recovery {
+  shots: [
+    { id: [32m'bought.1'[39m, tick: [33m2956[39m, speed: [33m1.3828547417328658[39m },
+    { id: [32m'bought.1'[39m, tick: [33m3597[39m, speed: [33m7.922162250105043[39m },
+    { id: [32m'bought.1.2'[39m, tick: [33m4013[39m, speed: [33m2.3614207356883328[39m }
+  ],
+  contact: [
+    {
+      id: [32m'bought.1'[39m,
+      what: [32m'landed'[39m,
+      on: [32m'floor'[39m,
+      speed: [33m4.4128453750000025[39m,
+      tick: [33m2979[39m
+    },
+    {
+      id: [32m'bought.1'[39m,
+      what: [32m'left_table'[39m,
+      on: [32m'floor'[39m,
+      speed: [33m0.9263213081640712[39m,
+      tick: [33m2982[39m
+    },
+    {
+      id: [32m'bought.1'[39m,
+      what: [32m'hit'[39m,
+      on: [32m'wall'[39m,
+      speed: [33m7.238033477368285[39m,
+      tick: [33m3618[39m
+    },
+    {
+      id: [32m'bought.1.2'[39m,
+      what: [32m'landed'[39m,
+      on: [32m'rail'[39m,
+      speed: [33m3.08305475[39m,
+      tick: [33m4018[39m
+    }
+  ]
+}
+
+ ✓ |unit| tests/shop.darts-live-gap.test.ts (2 tests) 38401ms
+   ✓ buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again  29040ms
+   ✓ re-grab a floor dart and throw it into the bull; a fast throw sticks in the rail  9360ms
+stdout | tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > film: each of the eighteen bought, lying, turned in the air, and put away
+MEASURED one copy, film: 18 things of the menu, 54 frames, worst distance of a model's middle from its thing's place 0.0000 mm
+
+stdout | tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > rough: each of the eighteen bought, lying, turned in the air, and put away
+MEASURED one copy, rough: 18 things of the menu, 54 frames, worst distance of a model's middle from its thing's place 0.0000 mm
+
+ ✓ |unit| tests/shop.onecopy.test.ts (4 tests) 4781ms
+     ✓ film: each of the eighteen bought, lying, turned in the air, and put away  3096ms
+     ✓ rough: each of the eighteen bought, lying, turned in the air, and put away  689ms
+     ✓ the shop and the table read `data.bought` with the same words: a thing is drawn by the one or by the other, never by both and never by neither  487ms
+     ✓ with the shop's scene taken down the table draws the bought things itself, and with it up again it does not  506ms
+stdout | tests/table.rocket-bottle.test.ts > a stick lowered through the whiskey mouth settles without a snap and can be picked up
+whiskey {
+  at: [ [33m0.33[39m, [33m1.02[39m, [33m0.199[39m ],
+  q: [ [33m0[39m, [33m0[39m, [33m0.7071067811865475[39m, [33m0.7071067811865476[39m ],
+  mouth: [ [33m0.328[39m, [33m1.02[39m, [33m0.199[39m ],
+  fuse: [ [33m0.33[39m, [33m1.02504[39m, [33m0.199[39m ]
+}
+
+stdout | tests/table.rocket-bottle.test.ts > a stick lowered through the beer mouth settles without a snap and can be picked up
+beer {
+  at: [ [33m-0.088[39m, [33m0.97[39m, [33m0.18[39m ],
+  q: [ [33m0[39m, [33m0[39m, [33m0.7071067811865475[39m, [33m0.7071067811865476[39m ],
+  mouth: [ [33m-0.09[39m, [33m0.97[39m, [33m0.18[39m ],
+  fuse: [ [33m-0.088[39m, [33m0.97504[39m, [33m0.18[39m ]
+}
+
+ ✓ |unit| tests/table.rocket-bottle.test.ts (50 tests) 1580ms
+   ✓ rocketMouth: read-only aim before insertion, not during descent (beer)  382ms
+stdout | tests/shop.rocketconfig.test.ts > the guard on a launch from the hand, in a shop whose clock is not the default's (B6063 (5)) > the shop's system with a clock of 120 ticks a second: a rocket held in the lit lighter's flame where the flight of that clock's length (360 ticks) goes under the table's top is not heard as a launch on any step of a second; moved, still in the flame, to where the flight of 360 ticks stays over the top, it is heard on that step
+MEASURED the shop's clock 120 ticks a second, its flight 360 ticks (the default's 180); the first start (0.05, 0.75, 1.05): ticks under the top 1 of 360 (of the default's 180: 0), launches heard there on 0 of 120 steps; the second start (0.05, 0.90, 1.05): ticks under the top 0 of 360 (of the default's 180: 0), heard there on the one step: [bottle_rocket.launch]
+
+stdout | tests/shop.rocketconfig.test.ts > the guard on a launch from the hand, in a shop whose clock is not the default's (B6063 (5)) > the shop's system with a clock of 30 ticks a second: a rocket held in the lit lighter's flame where the flight of that clock's length (90 ticks) goes under the table's top is not heard as a launch on any step of a second; moved, still in the flame, to where the flight of 90 ticks stays over the top, it is heard on that step
+MEASURED the shop's clock 30 ticks a second, its flight 90 ticks (the default's 180); the first start (0.40, 0.30, 0.90): ticks under the top 12 of 90 (of the default's 180: 25), launches heard there on 0 of 30 steps; the second start (-0.25, 0.70, 1.05): ticks under the top 0 of 90 (of the default's 180: 1), heard there on the one step: [bottle_rocket.launch]
+
+ ✓ |unit| tests/shop.rocketconfig.test.ts (2 tests) 293ms
+stdout | tests/B16617/handful.test.ts > physical handful: miss
+released [33m1736[39m [
+  [ [32m'made.1'[39m, [32m'made.1'[39m, [33m1736[39m ],
+  [ [32m'made.1.2'[39m, [32m'made.1'[39m, [33m1736[39m ],
+  [ [32m'made.1.3'[39m, [32m'made.1'[39m, [33m1736[39m ],
+  [ [32m'made.1.4'[39m, [32m'made.1'[39m, [33m1736[39m ],
+  [ [32m'made.1.5'[39m, [32m'made.1'[39m, [33m1736[39m ],
+  [ [32m'made.1.6'[39m, [32m'made.1'[39m, [33m1736[39m ]
+]
+miss {"landings":[{"what":"landed","id":"made.1","at":[0.11775,0.740875,0.3225],"speed":0.6515522627940272,"on":"felt","tick":1739},{"what":"landed","id":"made.1.2","at":[0.11778687419562563,0.740875,0.3227589040114764],"speed":0.6515522627940272,"on":"felt","tick":1739},{"what":"landed","id":"made.1.3","at":[0.11782374839125125,0.740875,0.32301780802295277],"speed":0.6515522627940272,"on":"felt","tick":1739},{"what":"landed","id":"made.1.4","at":[0.11786062258687688,0.740875,0.3232767120344292],"speed":0.6515522627940272,"on":"felt","tick":1739}],"hits":[],"plays":[{"tick":1290,"action":"play","id":"coins.scatter","kind":"sound","at":[0.3701435055776949,0.752,0.4126421186445352],"source":"table","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1739,"action":"play","id":"coins.scatter","kind":"sound","at":[0.11775,0.740875,0.3225],"source":null,"gain":0.246102,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16617/handful.test.ts > physical handful: Donnie
+released [33m1745[39m [
+  [ [32m'made.1'[39m, [32m'made.1'[39m, [33m1745[39m ],
+  [ [32m'made.1.2'[39m, [32m'made.1'[39m, [33m1745[39m ],
+  [ [32m'made.1.3'[39m, [32m'made.1'[39m, [33m1745[39m ],
+  [ [32m'made.1.4'[39m, [32m'made.1'[39m, [33m1745[39m ],
+  [ [32m'made.1.5'[39m, [32m'made.1'[39m, [33m1745[39m ],
+  [ [32m'made.1.6'[39m, [32m'made.1'[39m, [33m1745[39m ]
+]
+Donnie {"landings":[{"what":"landed","id":"made.1","at":[0.5663995573365448,0.000875,0.3178303103806256],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1.2","at":[0.5668983053648415,0.000875,0.3182858722623459],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1.3","at":[0.5673965050117298,0.000875,0.31874002243880656],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1.4","at":[0.5663998756188421,0.000875,0.3208544123954868],"speed":4.516870576803463,"on":"floor","tick":1778},{"what":"landed","id":"made.1.5","at":[0.5669015137171349,0.000875,0.3213098702823147],"speed":4.516870576803463,"on":"floor","tick":1778},{"what":"landed","id":"made.1.6","at":[0.5674025972855695,0.000875,0.3217639181899725],"speed":4.516870576803463,"on":"floor","tick":1778},{"what":"landed","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"landed","id":"made.1.2","at":[0.5165950755616506,0.000875,0.37360838838735033],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"landed","id":"made.1.3","at":[0.5172453846664988,0.000875,0.37420115523097214],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"landed","id":"made.1.4","at":[0.5128570926823298,0.0033316839820487906,0.380394237328828],"speed":0.8906797481015168,"on":"floor","tick":1789},{"what":"landed","id":"made.1.5","at":[0.5135212923331419,0.0033316839820487906,0.38099718426937246],"speed":0.8906797481015168,"on":"floor","tick":1789},{"what":"landed","id":"made.1.6","at":[0.5141847728022457,0.0033316839820487906,0.38159824784587965],"speed":0.8906797481015168,"on":"floor","tick":1789}],"hits":["made.1","made.1.2","made.1.3","made.1.4","made.1.5","made.1.6"],"plays":[{"tick":1290,"action":"play","id":"coins.scatter","kind":"sound","at":[0.3701435055776949,0.752,0.4126421186445352],"source":"table","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16617/handful.test.ts (14 tests) 11710ms
+   ✓ physical handful: miss  6474ms
+   ✓ physical handful: Donnie  5196ms
+stdout | tests/held-stack-return/carry.test.ts > right carries cash outside +84 ticks
+{
+  hand: [32m'right'[39m,
+  extra: [33m84[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m-1[39m,
+  freeTicks: [33m0[39m,
+  heldTicks: [33m138[39m,
+  exit: [33m1419[39m,
+  release: [33m1557[39m,
+  floor: [33m1584[39m,
+  pickup: [33m1593[39m,
+  flight: [33m1634[39m,
+  stable: [33m1673[39m,
+  peak: [33m0.04999999900000025[39m,
+  airborne: [33m24[39m,
+  sliding: [33m15[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > left carries cash outside +225 ticks
+{
+  hand: [32m'left'[39m,
+  extra: [33m225[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m-1[39m,
+  freeTicks: [33m0[39m,
+  heldTicks: [33m277[39m,
+  exit: [33m1383[39m,
+  release: [33m1660[39m,
+  floor: [33m1687[39m,
+  pickup: [33m1694[39m,
+  flight: [33m1735[39m,
+  stable: [33m1764[39m,
+  peak: [33m0.04999999900000043[39m,
+  airborne: [33m13[39m,
+  sliding: [33m16[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > right carries cash outside +225 ticks, comes inside and goes out again
+{
+  hand: [32m'right'[39m,
+  extra: [33m225[39m,
+  back: [33mtrue[39m,
+  gapAt: [33m-1[39m,
+  freeTicks: [33m0[39m,
+  heldTicks: [33m54[39m,
+  exit: [33m1726[39m,
+  release: [33m1780[39m,
+  floor: [33m1807[39m,
+  pickup: [33m1816[39m,
+  flight: [33m1864[39m,
+  stable: [33m1906[39m,
+  peak: [33m0.04937060623601539[39m,
+  airborne: [33m26[39m,
+  sliding: [33m16[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > right carries cash outside +5 ticks
+{
+  hand: [32m'right'[39m,
+  extra: [33m5[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m-1[39m,
+  freeTicks: [33m0[39m,
+  heldTicks: [33m59[39m,
+  exit: [33m1419[39m,
+  release: [33m1478[39m,
+  floor: [33m1505[39m,
+  pickup: [33m1514[39m,
+  flight: [33m1557[39m,
+  stable: [33m1599[39m,
+  peak: [33m0.04999999900000025[39m,
+  airborne: [33m26[39m,
+  sliding: [33m16[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > right carries cash outside +215 ticks, catches it after a 1-tick release
+{
+  hand: [32m'right'[39m,
+  extra: [33m215[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m1442[39m,
+  freeTicks: [33m1[39m,
+  heldTicks: [33m269[39m,
+  exit: [33m1419[39m,
+  release: [33m1689[39m,
+  floor: [33m1716[39m,
+  pickup: [33m1725[39m,
+  flight: [33m1766[39m,
+  stable: [33m1805[39m,
+  peak: [33m0.04999999900000025[39m,
+  airborne: [33m24[39m,
+  sliding: [33m15[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > right carries cash outside +215 ticks, catches it after a 7-tick release
+{
+  hand: [32m'right'[39m,
+  extra: [33m215[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m1447[39m,
+  freeTicks: [33m7[39m,
+  heldTicks: [33m269[39m,
+  exit: [33m1419[39m,
+  release: [33m1695[39m,
+  floor: [33m1722[39m,
+  pickup: [33m1731[39m,
+  flight: [33m1772[39m,
+  stable: [33m1811[39m,
+  peak: [33m0.04999999900000025[39m,
+  airborne: [33m24[39m,
+  sliding: [33m15[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > left carries cash outside +215 ticks, catches it after a 1-tick release
+{
+  hand: [32m'left'[39m,
+  extra: [33m215[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m1405[39m,
+  freeTicks: [33m1[39m,
+  heldTicks: [33m267[39m,
+  exit: [33m1383[39m,
+  release: [33m1651[39m,
+  floor: [33m1678[39m,
+  pickup: [33m1685[39m,
+  flight: [33m1726[39m,
+  stable: [33m1755[39m,
+  peak: [33m0.04999999900000043[39m,
+  airborne: [33m13[39m,
+  sliding: [33m16[39m
+}
+
+stdout | tests/held-stack-return/carry.test.ts > left carries cash outside +215 ticks, catches it after a 7-tick release
+{
+  hand: [32m'left'[39m,
+  extra: [33m215[39m,
+  back: [33mfalse[39m,
+  gapAt: [33m1410[39m,
+  freeTicks: [33m7[39m,
+  heldTicks: [33m267[39m,
+  exit: [33m1383[39m,
+  release: [33m1657[39m,
+  floor: [33m1684[39m,
+  pickup: [33m1691[39m,
+  flight: [33m1732[39m,
+  stable: [33m1761[39m,
+  peak: [33m0.04999999900000043[39m,
+  airborne: [33m13[39m,
+  sliding: [33m16[39m
+}
+
+ ✓ |unit| tests/held-stack-return/carry.test.ts (8 tests) 22146ms
+   ✓ right carries cash outside +84 ticks  3934ms
+   ✓ left carries cash outside +225 ticks  2959ms
+   ✓ right carries cash outside +225 ticks, comes inside and goes out again  2899ms
+   ✓ right carries cash outside +5 ticks  2100ms
+   ✓ right carries cash outside +215 ticks, catches it after a 1-tick release  2752ms
+   ✓ right carries cash outside +215 ticks, catches it after a 7-tick release  2672ms
+   ✓ left carries cash outside +215 ticks, catches it after a 1-tick release  2371ms
+   ✓ left carries cash outside +215 ticks, catches it after a 7-tick release  2416ms
+stdout | tests/B16606/quarter.test.ts > mouse: glass
+glass released [33m1755[39m made.1 [33m1755[39m [90mundefined[39m [33m1755[39m [90mundefined[39m
+glass {"rows":[{"what":"landed","id":"made.1","at":[0.2251161,0.825,0.3249523],"speed":0.6515522627940272,"on":"glass.You","tick":1758}],"sounds":[{"tick":1758,"action":"play","id":"coins.single","kind":"sound","at":[0.2251161,0.825,0.3249523],"source":null,"gain":0.246102,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.2251161,0.8508241257503218,0.3249523],"on":"rail"}
+
+stdout | tests/B16606/quarter.test.ts > mouse: felt
+felt released [33m1736[39m made.1 [33m1736[39m [90mundefined[39m [33m1736[39m [90mundefined[39m
+felt {"rows":[{"what":"landed","id":"made.1","at":[0.11775,0.740875,0.3225],"speed":0.6515522627940272,"on":"felt","tick":1739}],"sounds":[{"tick":1739,"action":"play","id":"coins.single","kind":"sound","at":[0.11775,0.740875,0.3225],"source":null,"gain":0.246102,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.11775,0.740875,0.3225],"on":"felt"}
+
+stdout | tests/B16606/quarter.test.ts > mouse: Donnie
+Donnie released [33m1745[39m made.1 [33m1745[39m [90mundefined[39m [33m1745[39m [90mundefined[39m
+Donnie {"rows":[{"what":"hit","id":"made.1","at":[0.700348360408557,1.0018343512343109,0.171329758983408],"speed":2.185892575563944,"on":"Donnie","tick":1756},{"what":"landed","id":"made.1","at":[0.5663995573365448,0.000875,0.3178303103806256],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"left_table","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.3782894398184289,"on":"floor","tick":1788}],"sounds":[{"tick":1756,"action":"play","id":"coins.single","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.4978943896959233,0.000875,0.3927547934871627],"on":"floor"}
+
+stdout | tests/B16606/quarter.test.ts > mouse: handful
+handful released [33m1745[39m made.1 [33m1745[39m [90mundefined[39m [33m1745[39m made.1
+handful {"rows":[{"what":"hit","id":"made.1","at":[0.700348360408557,1.0018343512343109,0.171329758983408],"speed":2.185892575563944,"on":"Donnie","tick":1756},{"what":"landed","id":"made.1","at":[0.5663995573365448,0.000875,0.3178303103806256],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"left_table","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.3782894398184289,"on":"floor","tick":1788}],"sounds":[{"tick":1756,"action":"play","id":"coins.single","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.4978943896959233,0.000875,0.3927547934871627],"on":"floor"}
+
+stdout | tests/B16606/quarter.test.ts > physical releases: one sound at first felt or wood contact; no stream draw or immediate repeat
+drop quarter.0 [{"what":"landed","id":"quarter.0","at":[0.05,0.740875,0.3],"speed":1.8615619031322101,"on":"felt","tick":15},{"what":"landed","id":"quarter.0","at":[0.05,0.740875,0.3],"speed":0.36260536625957446,"on":"felt","tick":19}] felt
+drop quarter.1 [{"what":"landed","id":"quarter.1","at":[1.6,0.000875,0.3],"speed":4.158439922660579,"on":"floor","tick":120},{"what":"landed","id":"quarter.1","at":[1.6,0.000875,0.3],"speed":0.7996922828753626,"on":"floor","tick":130}] floor
+drop quarter.2 [{"what":"landed","id":"quarter.2","at":[0.05,0.740875,0.3],"speed":1.8615619031322101,"on":"felt","tick":197},{"what":"landed","id":"quarter.2","at":[0.05,0.740875,0.3],"speed":0.36260536625957446,"on":"felt","tick":201}] felt
+drop quarter.3 [{"what":"landed","id":"quarter.3","at":[1.6,0.002625,0.3],"speed":4.158439922660579,"on":"floor","tick":302},{"what":"landed","id":"quarter.3","at":[1.6,0.002625,0.3],"speed":0.7996922828753626,"on":"floor","tick":312}] floor
+
+ ✓ |unit| tests/B16606/quarter.test.ts (6 tests) 19897ms
+   ✓ mouse: glass  6717ms
+   ✓ mouse: felt  4301ms
+   ✓ mouse: Donnie  4451ms
+   ✓ mouse: handful  4275ms
+stdout | tests/shop.ballplayed.test.ts > shop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once > a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): one row of the table's, his startle on that tick, hit.body once and no catch, use.ball.hit.donnie once, no line of his for it, his temper one step; the cards and the money as in the same night with no throw
+MEASURED a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): hit 1981 ("sip"); startledAt 1981; F1.42 acted 71 ticks from 1981; sounds hit.body@1981; events use.ball.hit.donnie; his lines none; temper 0 to 1 (no throw: 0 to 0); money Donnie 19, You 19, Vince 19, Sal 19, pot 3; 0 happenings of the game's (no throw: 0)
+
+stdout | tests/shop.ballplayed.test.ts > shop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once > a catch (the throw 120 ticks after the ball lies: he is at rest): one row of the table's, his startle on that tick, catch.palm once and no hit.body, use.ball.catch.donnie once, one line of G3.m07, his temper not moved; the cards and the money as in the same night with no throw
+MEASURED a catch (the throw 120 ticks after the ball lies: he is at rest): hit 1101 ("idle"); startledAt 1101; F1.42 acted 71 ticks from 1101; sounds catch.palm@1102; events use.ball.catch.donnie; his lines G3.m07 G3.08@1130; temper 0 to 0 (no throw: 0 to 0); money Donnie 19, You 19, Vince 19, Sal 19, pot 3; 2 happenings of the game's (no throw: 2)
+
+ ✓ |unit| tests/shop.ballplayed.test.ts (2 tests) 9355ms
+     ✓ a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): one row of the table's, his startle on that tick, hit.body once and no catch, use.ball.hit.donnie once, no line of his for it, his temper one step; the cards and the money as in the same night with no throw  6065ms
+     ✓ a catch (the throw 120 ticks after the ball lies: he is at rest): one row of the table's, his startle on that tick, catch.palm once and no hit.body, use.ball.catch.donnie once, one line of G3.m07, his temper not moved; the cards and the money as in the same night with no throw  3289ms
+stdout | tests/hands.qa5-missing-money.test.ts > Vince by mouse
+{"target":"Vince","mode":"mouse","reach":false,"id":"stack.Vince.13","start":[-0.32489420075993986,0.779,0.08965834179660305],"end":[-0.32489420075993986,0.779,0.08965834179660305],"arm":0.5599990591200935,"peak":0.360449357993727,"held":0,"moved":0,"saw":true,"rows":["677 grabbed stack.Vince.13 Vince "],"facts":["677 678 hands.grab.money.vince"],"lines":["677 678 Vince B9.07"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Vince","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > Donnie by mouse
+{"target":"Donnie","mode":"mouse","reach":false,"id":"stack.Donnie.12","start":[0.3313631127293806,0.779,0.07189436166622454],"end":[0.3313631127293806,0.779,0.07189436166622454],"arm":0.5599990391444346,"peak":0.37814362346601843,"held":0,"moved":0,"saw":true,"rows":["665 grabbed stack.Donnie.12 Donnie "],"facts":["665 666 hands.grab.money.donnie"],"lines":["665 666 Donnie B9.11"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Donnie","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > Sal by mouse
+{"target":"Sal","mode":"mouse","reach":false,"id":"stack.Sal.13","start":[-0.26020579924006015,0.779,-0.28244165820339695],"end":[-0.26020579924006015,0.779,-0.28244165820339695],"arm":0.559999125059263,"peak":0.4500000247554881,"held":0,"moved":0,"saw":true,"rows":["668 grabbed stack.Sal.13 Sal "],"facts":["668 669 hands.grab.money.sal"],"lines":["668 669 Sal B9.09"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Sal","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > pot by mouse
+{"target":"pot","mode":"mouse","reach":false,"id":"stack.Vince.14","start":[0.03457,0.743,0.05918],"end":[0.03457,0.743,0.05918],"arm":0.5599990597889786,"peak":0.40694777919862146,"held":201,"moved":0.3150836337784096,"saw":false,"rows":["648 activity stack.Vince.14 pot pot.take"],"facts":["648 648 money.take.pot"],"lines":["648 648 Sal B9.01"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":null,"spot":"pot","skipped":[]}
+RECOVERY mouse {"trace":[["gripped",648,[0.03457,0.743,0.05918],null,"pot","hand","right",[20,19,19,19,3]],["out",737,[0.07903,0.7848,0.10182],null,"pot","hand","right",[20,19,19,19,3]],["released",849,[0.17698,0.743,0.3008],null,"pot","table",null,[20,19,19,19,3]],["returned",879,[0.04574,0.9091,0.07808],null,"pot","air",null,[20,19,19,19,3]],["before ante",1222,[0.03457,0.743,0.05918],null,"pot","table",null,[20,19,19,19,3]],["paid",1479,[0.03457,0.743,0.05918],null,"pot","table",null,[19,19,19,19,4]],["next prompt",2295,[0.03457,0.743,0.05918],null,"pot","table",null,[19,19,19,19,4]]],"returned":true,"paid":1,"pending":{"actor":"You","what":"turn"},"cash":[19,19,19,19,4]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > Vince by scripted
+{"target":"Vince","mode":"scripted","reach":false,"id":"stack.Vince.13","start":[-0.32489420075993986,0.779,0.08965834179660305],"end":[-0.32919344713439,0.779,0.08136233954182545],"arm":0.7493229543371538,"peak":1.1102230246251565e-16,"held":0,"moved":0.009343830734741397,"saw":true,"rows":["552 grabbed stack.Vince.13 Vince "],"facts":["552 553 hands.grab.money.vince","697 698 buy.card"],"lines":["552 553 Vince B9.07"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Vince","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > Donnie by scripted
+{"target":"Donnie","mode":"scripted","reach":false,"id":"stack.Donnie.12","start":[0.3313631127293806,0.779,0.07189436166622454],"end":[0.3367818217075796,0.779,0.06563953702408602],"arm":0.7669503672482203,"peak":1.1102230246251565e-16,"held":0,"moved":0.008275580843319533,"saw":true,"rows":["554 grabbed stack.Donnie.12 Donnie "],"facts":["554 555 hands.grab.money.donnie","686 686 glass.over"],"lines":["554 555 Donnie B9.11"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Donnie","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > Sal by scripted
+{"target":"Sal","mode":"scripted","reach":false,"id":"stack.Sal.13","start":[-0.26020579924006015,0.779,-0.28244165820339695],"end":[-0.2611140797518476,0.779,-0.2920129953981464],"arm":1.100833916457051,"peak":1.1102230246251565e-16,"held":0,"moved":0.009614336648135801,"saw":true,"rows":["576 grabbed stack.Sal.13 Sal "],"facts":["576 577 hands.grab.money.sal","712 713 buy.card"],"lines":["576 577 Sal B9.09"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":"Sal","spot":"pile","skipped":[]}
+
+stdout | tests/hands.qa5-missing-money.test.ts > pot by scripted
+{"target":"pot","mode":"scripted","reach":false,"id":"stack.Vince.14","start":[0.03457,0.743,0.05918],"end":[0.03457,0.743,0.05918],"arm":0.792188944625744,"peak":1.1102230246251565e-16,"held":147,"moved":0.31440586855649666,"saw":false,"rows":["550 activity stack.Vince.14 pot pot.take"],"facts":["550 550 money.take.pot"],"lines":["550 550 Sal B9.01"],"before":[5,20,19,19,19,3],"after":[5,20,19,19,19,3],"cash":[20,19,19,19,3],"owner":null,"spot":"pot","skipped":[]}
+RECOVERY scripted {"trace":[["gripped",550,[0.034,0.743,0.05165],null,"pot","hand","right",[20,19,19,19,3]],["out",679,[0.06976,0.82784,0.12688],null,"pot","hand","right",[20,19,19,19,3]],["released",697,[0.1,0.744,0.3],null,"pot","table",null,[20,19,19,19,3]],["returned",735,[0.04558,0.9091,0.07793],null,"pot","air",null,[20,19,19,19,3]],["before ante",1065,[0.03457,0.743,0.05918],null,"pot","table",null,[20,19,19,19,3]],["paid",1252,[0.03457,0.743,0.05918],null,"pot","table",null,[19,19,19,19,4]],["next prompt",2068,[0.03457,0.743,0.05918],null,"pot","table",null,[19,19,19,19,4]]],"returned":true,"paid":1,"pending":{"actor":"You","what":"turn"},"cash":[19,19,19,19,4]}
+
+ ✓ |unit| tests/hands.qa5-missing-money.test.ts (8 tests) 18873ms
+   ✓ Vince by mouse  2908ms
+   ✓ Donnie by mouse  2126ms
+   ✓ Sal by mouse  1744ms
+   ✓ pot by mouse  5260ms
+   ✓ Vince by scripted  1289ms
+   ✓ Donnie by scripted  1670ms
+   ✓ Sal by scripted  1233ms
+   ✓ pot by scripted  2603ms
+stdout | tests/shop.rockettwo.test.ts > two bottle rockets in the room, the first held to the lit lighter in the other hand > the rocket the shop says launched from the hand is the one the hand held to the flame
+MEASURED the shop heard use.bottle_rocket.launch; the first rocket bought.1, the second bought.2 at rest table at (0.180, 0.760, 0.150); the shop first says a launched rocket with the world at tick 2106: the thing bought.1, since 2105, from (0.277, 0.799, 0.198); going into that step the right hand held bought.1 and at its end the first rocket is at (0.277, 0.799, 0.198)
+
+ ✓ |unit| tests/shop.rockettwo.test.ts (1 test) 5120ms
+     ✓ the rocket the shop says launched from the hand is the one the hand held to the flame  5119ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts (5 tests) 11790ms
+   ✓ rough: the same ten is drawn once at every physical pose from floor through launch and rest  3871ms
+   ✓ rough: a seek to release needs no prior draw; unstamped top-ups stay hidden  551ms
+   ✓ film: the same ten is drawn once at every physical pose from floor through launch and rest  4831ms
+   ✓ film: a seek to release needs no prior draw; unstamped top-ups stay hidden  2500ms
+stdout | tests/B16622/pot-floor.test.ts > returns the same unawarded pot ten, visible through pickup and home within §7 from first exit
+{"id":"stack.Donnie.14","before":"[5,{\"actor\":\"You\",\"what\":\"ante\"},30,3,[200,20],[190,19],[190,19],[190,19]]","crossings":[{"tick":504,"x":-0.03519,"z":-0.07208,"reach":false,"rail":false},{"tick":560,"x":-0.0362463,"z":-0.0797713,"reach":false,"rail":false},{"tick":622,"x":0.0349617,"z":-0.0233582,"reach":true,"rail":false},{"tick":647,"x":0.5021812,"z":0.3453296,"reach":true,"rail":true},{"tick":670,"x":0.9342004,"z":0.7163711,"reach":false,"rail":true},{"tick":781,"x":0.8279649966409772,"z":0.35546371009162847,"reach":true,"rail":true},{"tick":788,"x":0.5800719067580663,"z":0.12808265210355163,"reach":true,"rail":false},{"tick":791,"x":0.5241255205740625,"z":0.041822906809323074,"reach":false,"rail":false}],"firstOutside":560,"railExit":647,"stamp":647,"stampErrors":[],"freeFlight":27,"exit":647,"release":712,"floor":739,"pickup":748,"flight":796,"stable":827,"takes":1,"returns":1,"elapsed":180,"limit":180,"maxStep":0.049285749354241015,"missing":0}
+
+ ✓ |unit| tests/B16622/pot-floor.test.ts (1 test) 3004ms
+   ✓ returns the same unawarded pot ten, visible through pickup and home within §7 from first exit  3003ms
+stdout | tests/sound.pottake.test.ts > a piece of the pot taken by the player's hand > a stack (night.later, seed 1987): one row of the table's on the tick the hand has it, one play of money.handle on that tick at that place, and no other placed one
+MEASURED: stack stack.Donnie.14 asked for tick 223, in the hand tick 274 (0.85 s); pot.take row tick 274 at [-0.036,0.743,-0.082]; money.handle tick 274, gain 0.34, take 1
+
+ ✓ |unit| tests/sound.pottake.test.ts (4 tests) 114543ms
+     ✓ a stack (night.later, seed 1987): one row of the table's on the tick the hand has it, one play of money.handle on that tick at that place, and no other placed one  1683ms
+     ✓ leaves staked keys in the pot without sounding a pickup when the right hand tries to take them  58420ms
+     ✓ the same hand taking the loose keys before the stake sounds one keys.handle at pickup, not a pot grab  54434ms
+ ✓ |unit| tests/table.quarter-flight.test.ts (7 tests) 12ms
+ ✓ |unit| tests/table.ballback.test.ts (2 tests) 379ms
+     ✓ a ball that is away, named with a place and a speed, is in the air there on that step, going that way, with no spin, awake, in no hand, the player's; it flies on and comes to lie on the table  349ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says
+MEASURED the ball let fall 0.3 m on the felt: the table's rows: hit on dice.0 at 2.37, landed on felt at 0.57, landed on felt at 0.39; sounds: G3.07@838, ball.table@850, ball.table@855, fan.tick@879, hit.body@917, fan.tick@959, A1.10@998
+
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall beside the table: ball.floor is asked for
+MEASURED the ball let fall beside the table: the table's rows: landed on floor at 4.33, landed on floor at 3.21, landed on floor at 2.42, landed on floor at 1.78, landed on floor at 1.28, landed on floor at 0.92, left_table on floor at 0.69, landed on floor at 0.62, landed on floor at 0.44; sounds: G3.07@838, ball.floor@854, fan.tick@879, ball.floor@893, hit.body@917, ball.floor@923, ball.floor@945, fan.tick@959, ball.floor@961, ball.floor@972, ball.floor@980, ball.floor@986, A1.10@998, fan.tick@1039
+
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > a dart let fall beside the table: darts.bounce is asked for
+MEASURED a dart let fall beside the table: the table's rows: landed on floor at 4.41, left_table on floor at 0.22; sounds: G3.01@838, darts.bounce@854, fan.tick@879, cloth.satin@906, chair.creak@912, darts.bounce@917, fan.tick@959, fan.tick@1039, A1.10@1042
+
+ ✓ |unit| tests/shop.bounces.test.ts (6 tests) 3098ms
+     ✓ the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says  1543ms
+     ✓ the ball let fall beside the table: ball.floor is asked for  898ms
+     ✓ a dart let fall beside the table: darts.bounce is asked for  650ms
+stdout | tests/B16613/draw-cap.test.ts > keeps a paid lighter and a new slide after 44 visible singles, then resumes ordinary table order
+paid paths bought.5 bought.6 selected [
+  [32m'bought.1'[39m, [32m'bought.2'[39m, [32m'bought.3'[39m, [32m'bought.4'[39m,
+  [32m'made.1'[39m,   [32m'made.2'[39m,   [32m'made.3'[39m,   [32m'made.4'[39m,
+  [32m'made.5'[39m,   [32m'made.6'[39m,   [32m'made.7'[39m,   [32m'made.8'[39m,
+  [32m'made.9'[39m,   [32m'made.10'[39m,  [32m'made.11'[39m,  [32m'made.12'[39m,
+  [32m'made.13'[39m,  [32m'made.14'[39m,  [32m'made.15'[39m,  [32m'made.16'[39m,
+  [32m'made.17'[39m,  [32m'made.18'[39m,  [32m'made.19'[39m,  [32m'made.20'[39m,
+  [32m'made.21'[39m,  [32m'made.22'[39m,  [32m'made.23'[39m,  [32m'made.24'[39m,
+  [32m'made.25'[39m,  [32m'made.26'[39m,  [32m'made.27'[39m,  [32m'made.28'[39m,
+  [32m'made.29'[39m,  [32m'made.30'[39m,  [32m'made.31'[39m,  [32m'made.32'[39m,
+  [32m'made.33'[39m,  [32m'made.34'[39m,  [32m'made.35'[39m,  [32m'made.36'[39m,
+  [32m'made.37'[39m,  [32m'made.38'[39m,  [32m'made.39'[39m,  [32m'made.40'[39m,
+  [32m'made.41'[39m,  [32m'made.42'[39m,  [32m'bought.5'[39m, [32m'bought.6'[39m
+]
+
+ ✓ |unit| tests/B16613/draw-cap.test.ts (5 tests) 103ms
+ ✓ |unit| tests/B16629/caught-ball.test.ts (4 tests) 71ms
+ ✓ |unit| tests/B16590/ball-spatial.test.ts (6 tests) 9111ms
+   ✓ Donnie uncaught ball: physical point survives capture and live playback real  3096ms
+   ✓ Sal uncaught ball: physical point survives capture and live playback real  1497ms
+   ✓ Sal uncaught ball: physical point survives capture and live playback head  1177ms
+   ✓ a delayed catch keeps the original seat and no bounce  1099ms
+   ✓ a nonfinite contact falls back to the seat  1121ms
+   ✓ a press after the physical head hit never inherits its point  1118ms
+stdout | tests/shop.ballhead.test.ts > the ball off Sal's head > (2) a place on the head's top, and one a ball's radius and 20 mm over it, are on his head; 40 mm further out, and his chest, are not; a world with no drawn head has none
+MEASURED Sal's head as drawn, tick 30: middle -0.004 1.218 -0.707, half sizes 164 243 182 mm; on the head out to 303 mm over its middle
+
+ ✓ |unit| tests/shop.ballhead.test.ts (4 tests) 618ms
+     ✓ (1) the ball's radius here is the table's kind's; Sal's head is written as drawn on tick 30  522ms
+stdout | tests/shop.kept.test.ts > keptAt(row, tick) > goes without a jump: no tick's step is over 25 mm, the first and the last step of each leg are the smallest, and it is on the straight line of its leg
+MEASURE the kept thing's largest step 18.8 mm a tick (1.13 m/s)
+
+ ✓ |unit| tests/shop.kept.test.ts (5 tests) 8ms
+stdout | tests/quarter-reuse.test.ts > throws six with Shift, drops and retakes a single quarter, then survives cancel without paying the ante
+{"trace":[[1185,"buy.quarters"],[1975,["made.1","made.1.2","made.1.3","made.1.4","made.1.5","made.1.6"]],[2071,"made.1","Donnie"],[2071,"made.1.2","Donnie"],[2071,"made.1.3","Donnie"],[2071,"made.1.4","Donnie"],[2071,"made.1.5","Donnie"],[2071,"made.1.6","Donnie"],[2072,"use.quarters.hit.donnie"],[2335,[]],[2563,["made.1.7"]],[2718,[]],[2955,["made.1.7"]],[3078,["made.1.7"]],[3113,["made.1.7"]],[3211,"made.1.7","Donnie"],[3212,"use.quarters.hit.donnie"],[3500,[]]],"money":[190,19,19,3,3,5,"You","ante"]}
+
+ ✓ |unit| tests/quarter-reuse.test.ts (1 test) 11155ms
+   ✓ throws six with Shift, drops and retakes a single quarter, then survives cancel without paying the ante  11154ms
+ ✓ |unit| tests/dart-hearing/flight.test.ts (23 tests) 18ms
+stdout | tests/shop.ballback.listread.test.ts > the ball at Donnie in the page's night (the list read) > he has it in his hand until he has said his line of the catch, which waits for Sal's lines; then he throws it
+MEASURED (the list read) caught 1125, given back 1480; the lines begun: Sal A1.10 1085 to 1225; Donnie G3.08 1225 to 1479
+MEASURED he has it 355 ticks (5.92 s); G3.08 began 100 ticks after the catch
+
+ ✓ |unit| tests/shop.ballback.listread.test.ts (1 test) 2874ms
+     ✓ he has it in his hand until he has said his line of the catch, which waits for Sal's lines; then he throws it  2872ms
+stdout | tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: right toward 1.4, 0.9
+{
+  hand: [32m'right'[39m,
+  x: [33m1.4[39m,
+  z: [33m0.9[39m,
+  exit: [33m1419[39m,
+  floor: [33m1500[39m,
+  pickup: [33m1509[39m,
+  flight: [33m1557[39m,
+  stable: [33m1599[39m,
+  elapsed: [33m180[39m,
+  limit: [33m180[39m
+}
+
+stdout | tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: left toward -1.4, 1.1
+{
+  hand: [32m'left'[39m,
+  x: [33m-1.4[39m,
+  z: [33m1.1[39m,
+  exit: [33m1383[39m,
+  floor: [33m1462[39m,
+  pickup: [33m1469[39m,
+  flight: [33m1534[39m,
+  stable: [33m1563[39m,
+  elapsed: [33m180[39m,
+  limit: [33m180[39m
+}
+
+stdout | tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: right toward 0.6, -1.1
+{
+  hand: [32m'right'[39m,
+  x: [33m0.6[39m,
+  z: [33m-1.1[39m,
+  exit: [33m1408[39m,
+  floor: [33m1497[39m,
+  pickup: [33m1506[39m,
+  flight: [33m1547[39m,
+  stable: [33m1588[39m,
+  elapsed: [33m180[39m,
+  limit: [33m180[39m
+}
+
+ ✓ |unit| tests/stray-stack-deadline/deadline.test.ts (3 tests) 7719ms
+   ✓ returns loose $10 within §7 from first exit: right toward 1.4, 0.9  3466ms
+   ✓ returns loose $10 within §7 from first exit: left toward -1.4, 1.1  2154ms
+   ✓ returns loose $10 within §7 from first exit: right toward 0.6, -1.1  2059ms
+ ✓ |unit| tests/B16180/rocket-sound.test.ts (5 tests) 12ms
+stdout | tests/B16630/vince.test.ts > Vince's return sounds once where it stands, not where he caught it
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"id":"bought.1","retired":[-0.6615370031776489,0.860240675,0.11451650344008206],"landed":{"id":"bought.1","p":[-0.46963379919145304,1.730583272563528,-1.913240514705097],"q":[-0.9556854205904031,0.21072057684825296,0,0.20557775989557803],"on":"dartboard","tick":1163,"by":"Vince","from":[-0.6615370031776489,0.860240675,0.11451650344008206],"fromTick":1151},"board":[{"tick":1163,"action":"play","id":"darts.board","kind":"sound","at":[-0.46963379919145304,1.730583272563528,-1.913240514705097],"source":"dart","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16630/vince.test.ts (1 test) 2920ms
+   ✓ Vince's return sounds once where it stands, not where he caught it  2919ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > against the player's own let-go on the tick after: only the release times and contact geometry differ; 60 ticks on Donnie ducks only in the launch night
+AssertionError: expected { pinch: 1, …(4) } to match object { solids: 192.9578567228496 }
+(4 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "solids": 192.9578567228496,[39m
+[31m+   "solids": 299.0180641294543,[39m
+[2m  }[22m
+
+ ❯ tests/shop.rocketrelease.test.ts:247:56
+    245|     expect(b.geometry!.dip).toBeUndefined();
+    246|     expect(a.geometry!.headY).toBeLessThan(b.geometry!.headY!);
+    247|     for (const g of [a, b]) expect(g.later!.more.seen).toMatchObject({…
+       |                                                        ^
+    248|     expect(a.after!.more.letGoAt).toBe(a.launch);
+    249|     expect(a.after!.more.stageSince).toBe(a.launch);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > with matched surroundings, opening by hand one tick apart changes only the two release times 60 ticks on
+AssertionError: expected { pinch: 1, …(4) } to match object { solids: 220.69080862192175 }
+(4 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "solids": 220.69080862192175,[39m
+[31m+   "solids": 326.75101602852635,[39m
+[2m  }[22m
+
+ ❯ tests/shop.rocketrelease.test.ts:261:56
+    259|     expect(b.after!.hand.holds).toBeNull();
+    260|     expect(a.geometry).toEqual(b.geometry);
+    261|     for (const g of [a, b]) expect(g.later!.more.seen).toMatchObject({…
+       |                                                        ^
+    262|     const late = [...differences(a.later!.hand, b.later!.hand, "hand",…
+    263|     expect(names(late).sort()).toEqual(["more.letGoAt", "more.stageSin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 44 passed (45)
+      Tests  2 failed | 399 passed (401)
+   Start at  15:42:40
+   Duration  908.62s (transform 5.71s, setup 0ms, import 37.44s, tests 863.58s, environment 4ms)
+
+
+real	15m11.305s
+user	20m1.130s
+sys	0m21.931s
+vitest=1
+## agent/joined-proof-B16646
+?? node_modules
+?? tests/B16646/
+
+real	15m24.318s
+user	20m30.599s
+sys	0m28.252s
+exit=1

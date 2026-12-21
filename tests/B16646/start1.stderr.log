@@ -1,0 +1,8 @@
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch                lead/join-b16640 -> FETCH_HEAD
+Preparing worktree (new branch 'agent/joined-proof-B16646')
+bash: -c: line 14: syntax error near unexpected token `('
+
+real	0m0.815s
+user	0m0.085s
+sys	0m0.050s
