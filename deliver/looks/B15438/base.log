@@ -1,0 +1,174 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/sal15438[39m
+
+[90mstdout[2m | tests/B15438/patches.test.ts[2m > [22m[2mrough: existing scalp coordinates and separate paid-tool passes under two turns
+[22m[39m{"tier":"rough","matrix":[1.549999952316284,-2.5596627682006323e-12,-3.496303073446949e-12,0,2.5596667797486705e-12,1.5500004291528007,0.0000014104426537264736,0,3.496228914018351e-12,-0.0000014104136906722964,1.5499686002724906,0,3.7753076047419464e-13,0.2757498025894165,0.14487071001052854,1],"total":848,"firm":733,"mismatches":0,"examples":[],"chosen":[{"i":3554,"x":0.0014768849359825253,"at":[0.004309877225908723,0.23518347147861354,0.04528374749969215],"estimate":0.001490243371554015,"hair":true},{"i":3761,"x":-0.05471276119351387,"at":[-0.08130987301167733,0.21027921263359575,-0.01368281198781552],"estimate":-0.05374830516882408,"hair":true},{"i":1919,"x":0.05405474826693535,"at":[0.08316573710259287,0.19550558559051825,0.056405811661301264],"estimate":0.05236499167909217,"hair":true}]}
+
+[90mstdout[2m | tests/B15438/patches.test.ts[2m > [22m[2mrough: existing scalp coordinates and separate paid-tool passes under two turns
+[22m[39m{"tier":"rough","turn":-1.22,"seen":["use.clippers.newhair.sal","use.clippers.skin.sal","use.clippers.skin.sal","use.clippers.skin.sal"],"masks":[1,1,1],"cuts":["play","stop"],"motor":["play"],"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":true,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"dollars":120}
+{"tier":"rough","turn":1.22,"seen":["use.clippers.newhair.sal","use.clippers.skin.sal","use.clippers.skin.sal","use.clippers.skin.sal"],"masks":[1,1,1],"cuts":["play","stop"],"motor":["play"],"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":true,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"dollars":120}
+
+[90mstdout[2m | tests/B15438/patches.test.ts[2m > [22m[2mfilm: existing scalp coordinates and separate paid-tool passes under two turns
+[22m[39m{"tier":"film","matrix":[1.549999952316284,-2.5596627682006323e-12,-3.496303073446949e-12,0,2.5596667797486705e-12,1.5500004291528007,0.0000014104426537264736,0,3.496228914018351e-12,-0.0000014104136906722964,1.5499686002724906,0,3.7753076047419464e-13,0.2757498025894165,0.14487071001052854,1],"total":13169,"firm":11630,"mismatches":0,"examples":[],"chosen":[{"i":9278,"x":0.0003953639534302056,"at":[0.0026187633013014236,0.2427039136918209,-0.006715128266116352],"estimate":0.0003992021298718861,"hair":true},{"i":7562,"x":-0.05455157533288002,"at":[-0.08079319312059496,0.20669447706855315,0.033618521332271306],"estimate":-0.053414963303609654,"hair":true},{"i":8616,"x":0.05520633980631828,"at":[0.0869597663837656,0.20589189329,0.006750471055084556],"estimate":0.05481275250565522,"hair":true}]}
+
+[90mstdout[2m | tests/B15438/patches.test.ts[2m > [22m[2mfilm: existing scalp coordinates and separate paid-tool passes under two turns
+[22m[39m{"tier":"film","turn":-1.22,"seen":["use.clippers.newhair.sal","use.clippers.skin.sal","use.clippers.skin.sal","use.clippers.skin.sal"],"masks":[1,1,1],"cuts":["play","stop"],"motor":["play"],"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":true,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"dollars":120}
+{"tier":"film","turn":1.22,"seen":["use.clippers.newhair.sal","use.clippers.skin.sal","use.clippers.skin.sal","use.clippers.skin.sal"],"masks":[1,1,1],"cuts":["play","stop"],"motor":["play"],"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":true,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"dollars":120}
+
+ [31m×[39m tests/B15438/patches.test.ts[2m > [22mrough: existing scalp coordinates and separate paid-tool passes under two turns[33m 538[2mms[22m[39m
+[31m   → expected [ 'use.clippers.newhair.sal', …(3) ] to deeply equal [ 'use.clippers.newhair.sal', …(3) ][39m
+[31m   → expected [ 1, 1, 1 ] to deeply equal [ 1, 3, 7 ][39m
+[31m   → expected [ 'play', 'stop' ] to deeply equal [ Array(6) ][39m
+[31m   → expected 1 to be 2 // Object.is equality[39m
+[31m   → expected [ 'use.clippers.newhair.sal', …(3) ] to deeply equal [ 'use.clippers.newhair.sal', …(3) ][39m
+[31m   → expected [ 1, 1, 1 ] to deeply equal [ 4, 6, 7 ][39m
+[31m   → expected [ 'play', 'stop' ] to deeply equal [ Array(6) ][39m
+[31m   → expected 1 to be 2 // Object.is equality[39m
+ [31m×[39m tests/B15438/patches.test.ts[2m > [22mfilm: existing scalp coordinates and separate paid-tool passes under two turns[33m 681[2mms[22m[39m
+[31m   → expected [ 'use.clippers.newhair.sal', …(3) ] to deeply equal [ 'use.clippers.newhair.sal', …(3) ][39m
+[31m   → expected [ 1, 1, 1 ] to deeply equal [ 1, 3, 7 ][39m
+[31m   → expected [ 'play', 'stop' ] to deeply equal [ Array(6) ][39m
+[31m   → expected 1 to be 2 // Object.is equality[39m
+[31m   → expected [ 'use.clippers.newhair.sal', …(3) ] to deeply equal [ 'use.clippers.newhair.sal', …(3) ][39m
+[31m   → expected [ 1, 1, 1 ] to deeply equal [ 4, 6, 7 ][39m
+[31m   → expected [ 'play', 'stop' ] to deeply equal [ Array(6) ][39m
+[31m   → expected 1 to be 2 // Object.is equality[39m
+ [32m✓[39m tests/B15438/patches.test.ts[2m > [22mgeneric script retains centre semantics without any extra keys[32m 6[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mrough: existing scalp coordinates and separate paid-tool passes under two turns
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mrough: existing scalp coordinates and separate paid-tool passes under two turns
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mfilm: existing scalp coordinates and separate paid-tool passes under two turns
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mfilm: existing scalp coordinates and separate paid-tool passes under two turns
+[31m[1mAssertionError[22m: expected [ 'use.clippers.newhair.sal', …(3) ] to deeply equal [ 'use.clippers.newhair.sal', …(3) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "use.clippers.newhair.sal",[22m
+[32m-   "use.clippers.newhair.sal",[39m
+[32m-   "use.clippers.newhair.sal",[39m
+[31m+   "use.clippers.skin.sal",[39m
+[31m+   "use.clippers.skin.sal",[39m
+[2m    "use.clippers.skin.sal",[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15438/patches.test.ts:[2m133:25[22m[39m
+    [90m131|[39m       [35mconst[39m masks [33m=[39m snapshots[33m.[39m[34mmap[39m(mask)[33m;[39m
+    [90m132|[39m       console.log(JSON.stringify({tier,turn,seen,masks,cuts,motor, hai…
+    [90m133|[39m       expect[33m.[39m[34msoft[39m(seen)[33m.[39m[34mtoEqual[39m([cut[33m,[39mcut[33m,[39mcut[33m,[39mskin])[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m134|[39m       expect[33m.[39m[34msoft[39m(masks)[33m.[39m[34mtoEqual[39m(turn[33m<[39m[34m0[39m [33m?[39m [[34m1[39m[33m,[39m[34m3[39m[33m,[39m[34m7[39m] [33m:[39m [[34m4[39m[33m,[39m[34m6[39m[33m,[39m[34m7[39m])[33m;[39m
+    [90m135|[39m       expect.soft(cuts).toEqual(["play","stop","play","stop","play","s…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mrough: existing scalp coordinates and separate paid-tool passes under two turns
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mfilm: existing scalp coordinates and separate paid-tool passes under two turns
+[31m[1mAssertionError[22m: expected [ 1, 1, 1 ] to deeply equal [ 1, 3, 7 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    1,[22m
+[32m-   3,[39m
+[32m-   7,[39m
+[31m+   1,[39m
+[31m+   1,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15438/patches.test.ts:[2m134:26[22m[39m
+    [90m132|[39m       console.log(JSON.stringify({tier,turn,seen,masks,cuts,motor, hai…
+    [90m133|[39m       expect[33m.[39m[34msoft[39m(seen)[33m.[39m[34mtoEqual[39m([cut[33m,[39mcut[33m,[39mcut[33m,[39mskin])[33m;[39m
+    [90m134|[39m       expect[33m.[39m[34msoft[39m(masks)[33m.[39m[34mtoEqual[39m(turn[33m<[39m[34m0[39m [33m?[39m [[34m1[39m[33m,[39m[34m3[39m[33m,[39m[34m7[39m] [33m:[39m [[34m4[39m[33m,[39m[34m6[39m[33m,[39m[34m7[39m])[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m135|[39m       expect.soft(cuts).toEqual(["play","stop","play","stop","play","s…
+    [90m136|[39m       [34mexpect[39m(motor)[33m.[39m[34mtoEqual[39m([[32m"play"[39m])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mrough: existing scalp coordinates and separate paid-tool passes under two turns
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mrough: existing scalp coordinates and separate paid-tool passes under two turns
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mfilm: existing scalp coordinates and separate paid-tool passes under two turns
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mfilm: existing scalp coordinates and separate paid-tool passes under two turns
+[31m[1mAssertionError[22m: expected [ 'play', 'stop' ] to deeply equal [ Array(6) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "play",[22m
+[2m    "stop",[22m
+[32m-   "play",[39m
+[32m-   "stop",[39m
+[32m-   "play",[39m
+[32m-   "stop",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15438/patches.test.ts:[2m135:25[22m[39m
+    [90m133|[39m       expect[33m.[39m[34msoft[39m(seen)[33m.[39m[34mtoEqual[39m([cut[33m,[39mcut[33m,[39mcut[33m,[39mskin])[33m;[39m
+    [90m134|[39m       expect[33m.[39m[34msoft[39m(masks)[33m.[39m[34mtoEqual[39m(turn[33m<[39m[34m0[39m [33m?[39m [[34m1[39m[33m,[39m[34m3[39m[33m,[39m[34m7[39m] [33m:[39m [[34m4[39m[33m,[39m[34m6[39m[33m,[39m[34m7[39m])[33m;[39m
+    [90m135|[39m       expect.soft(cuts).toEqual(["play","stop","play","stop","play","s…
+    [90m   |[39m                         [31m^[39m
+    [90m136|[39m       [34mexpect[39m(motor)[33m.[39m[34mtoEqual[39m([[32m"play"[39m])[33m;[39m
+    [90m137|[39m       [34mexpect[39m(e[33m.[39mrecovery[33m.[39mroom[33m.[39mclippersRunning)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mrough: existing scalp coordinates and separate paid-tool passes under two turns
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mrough: existing scalp coordinates and separate paid-tool passes under two turns
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mfilm: existing scalp coordinates and separate paid-tool passes under two turns
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mfilm: existing scalp coordinates and separate paid-tool passes under two turns
+[31m[1mAssertionError[22m: expected 1 to be 2 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/B15438/patches.test.ts:[2m142:38[22m[39m
+    [90m140|[39m       [34mexpect[39m(e[33m.[39m[34monShuffleStart[39m())[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m141|[39m       [34mstep[39m(negative)[33m;[39m
+    [90m142|[39m       expect[33m.[39m[34msoft[39m([34mmask[39m(w[33m.[39mshop[33m.[39mhair))[33m.[39m[34mtoBe[39m([34m2[39m)[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m143|[39m       [34mexpect[39m([34mevents[39m()[33m.[39m[34mat[39m([33m-[39m[34m1[39m))[33m.[39m[34mtoBe[39m(cut)[33m;[39m
+    [90m144|[39m       expect[33m.[39m[34msoft[39m(snapshots[33m.[39m[34mmap[39m(mask))[33m.[39m[34mtoEqual[39m(masks)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mrough: existing scalp coordinates and separate paid-tool passes under two turns
+[41m[1m FAIL [22m[49m tests/B15438/patches.test.ts[2m > [22mfilm: existing scalp coordinates and separate paid-tool passes under two turns
+[31m[1mAssertionError[22m: expected [ 1, 1, 1 ] to deeply equal [ 4, 6, 7 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   4,[39m
+[32m-   6,[39m
+[32m-   7,[39m
+[31m+   1,[39m
+[31m+   1,[39m
+[31m+   1,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15438/patches.test.ts:[2m134:26[22m[39m
+    [90m132|[39m       console.log(JSON.stringify({tier,turn,seen,masks,cuts,motor, hai…
+    [90m133|[39m       expect[33m.[39m[34msoft[39m(seen)[33m.[39m[34mtoEqual[39m([cut[33m,[39mcut[33m,[39mcut[33m,[39mskin])[33m;[39m
+    [90m134|[39m       expect[33m.[39m[34msoft[39m(masks)[33m.[39m[34mtoEqual[39m(turn[33m<[39m[34m0[39m [33m?[39m [[34m1[39m[33m,[39m[34m3[39m[33m,[39m[34m7[39m] [33m:[39m [[34m4[39m[33m,[39m[34m6[39m[33m,[39m[34m7[39m])[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m135|[39m       expect.soft(cuts).toEqual(["play","stop","play","stop","play","s…
+    [90m136|[39m       [34mexpect[39m(motor)[33m.[39m[34mtoEqual[39m([[32m"play"[39m])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 04:00:36
+[2m   Duration [22m 4.74s[2m (transform 2.67s, setup 0ms, import 3.35s, tests 1.23s, environment 0ms)[22m
+
