@@ -7,6 +7,34 @@ import { gesturePlan } from "./gesture-plan.mjs";
 const { liveGestures } = await fromSrc("sound", "wordless.ts");
 const { recordedVetoes } = await fromSrc("sound", "wordless-reservation.ts");
 const { firstSpeech } = await fromSrc("talk", "system.ts");
+const { finiteMouth } = await fromSrc("sound","line-mouth.ts");
+// Sal alone defaults to a stepped pose; his live system explicitly reads
+// the smooth slice (src/scenes/sal/index.ts). Preserve the other defaults.
+const pose = (man,draw) => man==="Sal" && typeof draw==="function"
+  ? (state,tick,cfg) => draw(state,tick,cfg,{stepped:false}) : draw;
+const heads = new Map();
+for (const man of ["Sal","Donnie","Vince"]) {
+  const { headDrawnAt } = await fromSrc("scenes",man.toLowerCase(),"built","headdrawn.ts");
+  heads.set(man,pose(man,headDrawnAt));
+}
+
+// For a private worldAt -> live reader adapter only. The built head is a
+// non-enumerable live getter, not recorded geometry. Use the same per-man
+// sums and published tick as gesturePlan. Never borrow a stand-in mouth,
+// another man's head or a supplied headDrawn property from the file.
+export function receiptMen(state,cfg,owners) {
+  const men = {...state.men};
+  for (const [man,draw] of heads) {
+    const seat = men[man] = {...men[man]};
+    delete seat.headDrawn;
+    if (!owners.has(man)) continue;
+    try {
+      const head = draw(state,state.tick,cfg);
+      if (finiteMouth(head?.mouth)) Object.defineProperty(seat,"headDrawn",{value:head});
+    } catch { /* A missing pose cannot enable playback. */ }
+  }
+  return men;
+}
 const hash = text => createHash("sha256").update(text).digest("hex");
 const takeHash = take => hash(JSON.stringify(take) + "\n");
 const fileOf = (list, id) => list.items[id]?.pieces?.[0]?.file;
@@ -133,7 +161,8 @@ export function receiptPlan(options,text,pin) {
   const {take,cfg,list} = options;
   const receipt = open(take,cfg,text,pin);
   if (!receipt) return [];
-  return gesturePlan({...options,take:receipt.view,scope:"table",missedDraws:undefined})
+  const drawnHead = {...options.drawnHead,Sal:pose("Sal",options.drawnHead?.Sal)};
+  return gesturePlan({...options,drawnHead,take:receipt.view,scope:"table",missedDraws:undefined})
     .filter(v => receipt.allows(take.startTick + v.startTick + 1,v.row.id,list));
 }
 

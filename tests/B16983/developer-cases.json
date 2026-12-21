@@ -1,0 +1,66 @@
+{
+  "status": "Private developer tests only. These witnesses do not approve any asset or trigger.",
+  "capsule": "3d498807de2804e46ef36fd91e0f5bd281cce008853f35d2d4565eae081d0e6f",
+  "witnesses": [
+    {
+      "id": "F1.10",
+      "cut": "0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e",
+      "man": "Sal",
+      "role": "wordless",
+      "preset": "night.first",
+      "seed": 877,
+      "draw": 14481,
+      "receiptPin": "dd052cce5831e39fbca73b4c8ebeada30d4d91130f5d940334f9ed2dae37b403",
+      "frames": 36960,
+      "finish": "EOF"
+    },
+    {
+      "id": "F1.11",
+      "cut": "687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002",
+      "man": "Sal",
+      "role": "wordless",
+      "preset": "night.later",
+      "seed": 5,
+      "draw": 8492,
+      "receiptPin": "89b87ef428bdbc800604512d55aa63fd7faf118ddcf1cbd4e51ca586b7f1784f",
+      "frames": 41280,
+      "finish": "EOF"
+    },
+    {
+      "id": "F1.43",
+      "cut": "a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74",
+      "man": "Donnie",
+      "role": "wordless",
+      "preset": "night.first",
+      "seed": 96,
+      "draw": 14483,
+      "receiptPin": "026118fb410776acc0ffd82f64808da183a300e8b11dc71e07c104cec1a0cf8a",
+      "frames": 30240,
+      "finish": "EOF"
+    },
+    {
+      "id": "F1.14",
+      "cut": "80a0c96e8025f6c64797e49f66929972c426d75bec13c188b49fe9afd43fcb83",
+      "man": "Sal",
+      "role": "wordless",
+      "preset": "night.first",
+      "seed": 877,
+      "draw": 4528,
+      "receiptPin": "4f336a9073459ad3a81a66f2623e4bc9daa07cb33a99baaf9e5a9442a1f20b7c",
+      "frames": 57600,
+      "finish": "act ended after first burst"
+    },
+    {
+      "id": "F1.12",
+      "cut": "5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3",
+      "man": "Sal",
+      "role": "breath-only",
+      "preset": "night.later",
+      "seed": 5,
+      "draw": 9124,
+      "receiptPin": "780607f8959869a6fe65d17da4be8522cf803cbea6016759b42b9c62b07e704b",
+      "frames": 57600,
+      "finish": "act ended after first burst"
+    }
+  ]
+}

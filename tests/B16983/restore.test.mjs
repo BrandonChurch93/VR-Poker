@@ -23,7 +23,7 @@ import { TUNING } from "../../src/sound/tuning";
 import { firstSpeech } from "../../src/talk/system";
 import { decode } from "../../pipeline/sound/lib/files.mjs";
 import { publicSound } from "../../tools/lib/gesture-plan.mjs";
-import { recordTriggers, receiptReader, receiptPlan } from "../../tools/lib/gesture-receipt.mjs";
+import { recordTriggers, receiptReader, receiptPlan, receiptMen } from "../../tools/lib/gesture-receipt.mjs";
 
 // The test worker alone loads the verified visual aliases. Select private
 // sound candidates explicitly, except inside the offline verifier's call.
@@ -44,6 +44,8 @@ const problems = [], lines = new Map(), data = new Map(), buffers = new Map();
 const check = (ok, what) => { if (!ok) problems.push(what); };
 const equal = (a,b) => JSON.stringify(a) === JSON.stringify(b);
 const codecs = ["opus","mp3"];
+const previous = readFileSync("tests/B16977/missing-head.ndjson","utf8").trim().split("\n").map(JSON.parse);
+assert.equal(hash(readFileSync("tests/B16977/missing-head.ndjson")),"b5c6b7ada963fdecf15218d72250d96f560b628fbe76f5ae2bb214c1b3fbad2c");
 const spoken = ["B1.09","B6.01","A2.07","A6.45","A6.48","A9.07","A11.07","E1.03"];
 // B16913/B16936 observations select test intervals only. Nothing below
 // passes a future line, interruption, or anticipated result to a reader.
@@ -153,6 +155,7 @@ async function sink(codec,gate) {
           [codec,id,w.tick,"not first sample"]);
         const pans = audio.made.filter(n=>n instanceof FakePanner && node.reaches(n));
         check(pans.length===1 && pans[0].reaches(audio.destination),[codec,id,w.tick,"position"]);
+        issued.at(-1).at = pans[0]?.at;
       }
     }
   }, result() {
@@ -200,21 +203,40 @@ async function replay(take,receipt,codec,id) {
   const active=await sink(codec,receiptReader(options,text,pin));
   const cold=await sink(codec,receiptReader({...options,loaded:()=>false},text,pin));
   const stock=await sink(codec,undefined);
+  const absent=await sink(codec,receiptReader(options,text,pin));
+  const wrong=await sink(codec,receiptReader(options,text,pin));
   const log=[], w={}, mouth=[null,null], man=data.get(id).man;
+  const owner=new Set([man]), other=new Set([man==="Sal"?"Donnie":"Sal"]);
+  const unavailable={}, foreign={};
   const missing=new Map(lines);
   missing.delete(data.get(id).alias);
   const before=hash(worldTakeText(take));
   for (let t=0;t<=take.ticks;t++) {
     const state=worldAt(take,t);
     while(log.length<state.sound.events.length) log.push(state.sound.events[log.length]);
-    Object.assign(w,state,{mode:"live",sound:{events:log}});
+    const view = {mode:"live",sound:{events:log}};
+    Object.assign(w,state,view,{men:receiptMen(state,cfg,owner)});
+    Object.assign(unavailable,state,view);
+    Object.assign(foreign,state,view,{men:receiptMen(state,cfg,other)});
+    if(t===5) {
+      assert.ok(w.men[man].headDrawn?.mouth);
+      assert.ok(!unavailable.men[man].headDrawn&&!foreign.men[man].headDrawn);
+      assert.ok(foreign.men[[...other][0]].headDrawn?.mouth);
+    }
     if(t) {
       w.tick--;
       active.gate?.step(w);
       cold.gate?.step(w);
       w.tick++;
+      for(const [s,world] of [[absent,unavailable],[wrong,foreign]]) {
+        world.tick--;
+        s.gate?.step(world);
+        world.tick++;
+      }
     }
     for(const s of [stock,active,cold]) s.draw(w);
+    absent.draw(unavailable);
+    wrong.draw(foreign);
     if (t<5 || t>78 || codec!=="opus") continue;
     for(const stepped of [false,true]) {
       const face=faceAt({man,world:w,tick:w.tick,config:cfg,stepped});
@@ -226,6 +248,9 @@ async function replay(take,receipt,codec,id) {
     }
   }
   const a=active.result(), c=cold.result(), b=stock.result();
+  for (const n of [absent.result(),wrong.result()]) {
+    check(!n.hits.length && equal(n.dry,b.dry) && equal(n.words,b.words),[codec,id,"head control"]);
+  }
   check(!c.hits.length && !b.hits.length && equal(c.dry,b.dry),[codec,id,"negative starts or duck"]);
   check(equal(a.words,b.words)&&equal(c.words,b.words),[codec,id,"changed words",a.words,b.words]);
   const sets=codec==="opus"?list.sets:{first:list.sets.second,second:list.sets.first};
@@ -243,7 +268,7 @@ async function replay(take,receipt,codec,id) {
       }},text,pin);
   } finally { selection.offline=undefined; }
   check(hash(worldTakeText(take))===before,[id,codec,"take changed"]);
-  return {...a,mouth,baseline:b.dry,planned:planned.map(v=>[v.row.id,take.startTick+v.startTick+1,
+  return {...a,mouth,baseline:b.dry,planAt:planned[0]?.row.at,planned:planned.map(v=>[v.row.id,take.startTick+v.startTick+1,
     v.endTick===null?null:take.startTick+v.endTick+1,v.releaseFrames??0])};
 }
 
@@ -256,6 +281,11 @@ function measure(info,recorded,r,codec) {
   check(starts.length===count&&original.hits.length===count&&r.hits.length===count&&
     (!count||starts[0][0]===onset&&starts[0][1]===id&&t===onset&&node?.buffer.id===id),[...label,"starts",starts]);
   check(equal(original.words,r.words)&&equal(original.dry,r.dry),[...label,"record/replay schedule"]);
+  if(count) {
+    const at=original.hits[0]?.at;
+    const near=p=>at&&p&&p.length===3&&p.every((x,i)=>Math.abs(x-at[i])<1e-8);
+    check(near(r.hits[0]?.at)&&near(r.planAt),[...label,"panner",at,r.hits[0]?.at,r.planAt]);
+  }
   const stopped=node?.stopped;
   const elapsed=node?Math.min(frames(seconds),stopped==null?Infinity:frames(stopped-node.started.when)):0;
   const tail=stopped==null?0:frames(stopped-ticks(stopped)/60);
@@ -266,7 +296,13 @@ function measure(info,recorded,r,codec) {
   const down=Math.round(1e6*Math.pow(10,-cfg.mix.voiceOverRestMinDb/20));
   const handoff=onset+Math.ceil(full/800);
   const downAt=r.dry.filter(([tick,v])=>tick>=onset&&tick<handoff&&v===down);
-  check(downAt.length===count&&(!count||downAt[0][0]===onset),[...label,"duck",r.dry,r.baseline]);
+  // A preceding line can leave the bus already ducked on the previous
+  // draw. In that case a second down-ramp would itself be a duplicate.
+  const held = r.baseline.filter(([tick])=>tick<onset).at(-1)?.[1]===down;
+  const expectedDown = count&&!held?1:0;
+  check(downAt.length===expectedDown&&(!expectedDown||downAt[0][0]===onset)&&
+    (!count||r.dry.filter(([tick])=>tick<=onset).at(-1)?.[1]===down)&&
+    !r.dry.some(([tick,v])=>tick>=onset&&tick<handoff&&v!==down),[...label,"duck",r.dry,r.baseline]);
   if(!count) check(equal(r.dry,r.baseline),[...label,"veto duck"]);
   const overlap={};
   if (word) {
@@ -290,10 +326,10 @@ function measure(info,recorded,r,codec) {
   } else check(tail===0,[...label,"non-speech tail"]);
   const whole=full>=frames(burst[1]);
   if(whole&&codec==="opus") check(r.mouth.every(v=>v!==null&&v*800<full),[...label,"face",r.mouth]);
-  return {codec,full,tail,whole,duck:r.dry,stock:r.baseline,plan:r.planned,overlap};
+  return {codec,full,tail,whole,duck:r.dry,stock:r.baseline,plan:r.planned,at:r.hits[0]?.at,overlap};
 }
 
-it.skipIf(!process.env.B16977_ROOT)("B16977: dual-codec replay of five real gesture identities",async()=>{
+it.skipIf(!process.env.B16977_ROOT)("B16983: recover only the recorded speaker's derived head on both codecs",async()=>{
   await prepare();
   let completed=0;
   for(const [preset,seed,rows] of cases) {
@@ -303,18 +339,21 @@ it.skipIf(!process.env.B16977_ROOT)("B16977: dual-codec replay of five real gest
       try {
         const end=onset+Math.max(85,(delay??0)+5);
         const saved=await record(engine,onset,end);
+        const prior=previous.find(r=>r.seed===seed&&r.onset===onset);
+        assert.equal(saved.receipt.pin,prior.pin,"different live window or trigger evidence");
         const report={seed,onset,id,queue:saved.queue,pin:saved.receipt.pin};
         for(const codec of codecs) {
           const actual=await replay(saved.take,saved.receipt,codec,id);
           if(codec==="opus") report.mouth=actual.mouth;
           report[codec]=measure(info,saved,actual,codec);
+          check(equal(report[codec].plan,prior[codec].plan),[seed,onset,codec,"plan changed"]);
         }
-        console.log("DUAL77 "+JSON.stringify(report));
+        console.log("RESTORE83 "+JSON.stringify(report));
         completed++;
       } catch(e) { problems.push([seed,onset,id,String(e),e.stack?.split("\n").slice(0,4)]); }
     }
   }
-  console.log("CHECK77 "+JSON.stringify({completed,problems}));
+  console.log("CHECK83 "+JSON.stringify({completed,problems}));
   assert.deepEqual(allowedGestures(list),[]);
   assert.deepEqual(problems,[]);
   assert.equal(completed,12);
