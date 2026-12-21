@@ -1,0 +1,55 @@
+Mon Dec 21 03:22:15 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 7489064960 18638737408  29% /
+               total        used        free      shared  buff/cache   available
+Mem:      8343830528   654684160  7529152512      823296   408399872  7689146368
+Swap:              0           0           0
+prep_PGID= 4636
+e81f0da73b5a07b8015e124b4c3e63c38ba238c3
+c090a69ad1d312dec61ebeb7e6fa9be58c4710d4
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+15
+HEAD is now at e81f0da B16169: regenerate both stock played indexes on AE with keys shake
+/*
+!/*/
+/src/
+/config/
+/script/*.json
+/sound/sounds.json
+/parts/PARTS.json
+/tools/
+/public/
+/audio/FORMAT.json
+/pipeline/blender/donnie/body.json
+/pipeline/blender/sal/body.json
+/pipeline/blender/sal/sal.json
+/pipeline/blender/vince/body.json
+/pipeline/heads/vince/presets.json
+3897
+v20.20.2
+10.8.2
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8213131264 17914671104  32% /
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 6s
+vr-poker@0.0.0 /home/user/workspace/af
++-- @iwsdk/core@1.1.0
++-- @types/node@20.19.43
++-- iwer@2.9.2
++-- playwright-core@1.65.2
++-- three@npm:super-three@0.185.0
++-- tsx@4.23.15
++-- typescript@7.0.2
++-- vite@8.4.1
+`-- vitest@4.1.12
+
+external copy verified
+Mon Dec 21 03:22:42 MST 2026
+
+real	0m27.281s
+user	0m12.675s
+sys	0m7.206s
