@@ -1,0 +1,15 @@
+B16599 start 2/3 npm run sound:played est 30s cap 60s floor 5 GiB growth 128 MiB
+Mon Dec 21 15:30:17 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11420745728 14707056640  44% /
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 89 rows, 89 played today by a line of the code, 0 planned (RULED by the lead), 0 UNKNOWN, 29 writer calls with no id read, 563 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 0 rows name more than one): . By phase: . Plan entries 0: RULED 0, PROPOSED 0, UNKNOWN 0; faults 0.
+exit 0
+ M src/sound/PLAYED.md
+Mon Dec 21 15:30:19 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11420758016 14707044352  44% /

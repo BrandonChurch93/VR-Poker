@@ -1,0 +1,39 @@
+B16599 start 1/3 setup est 90s cap 180s floor 5 GiB growth 1 GiB
+Mon Dec 21 15:30:13 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11243720704 14884081664  44% /
+Preparing worktree (detached HEAD 64bcf7c10)
+HEAD is now at 64bcf7c10 B16616: Sound a released quarter once at its first landing
+64bcf7c103cbdcbdee651bc2f995cb88c736fc29
+55e25e96d5bc76cbc19c1e26f371f73f78238614
+src
+700
+config
+2
+kit
+350
+script
+7
+public/audio
+3163
+sound/sounds.json
+1
+cdf5299ffba7632173b12d8060b66f7c1a7dedbc1896eed484c842b9ee6018f1  src/sound/testing/played.mjs
+c7a23372bbc61f3aa77ff5ca9f0bd6649d0e4a4898ce6cf92b51740202c341c3  src/sound/testing/playedshop.mjs
+9f6aaaa607e2652fdfa5e34de28547a53a1bf981e510f4e4382cd352bbb9bb4d  src/sound/testing/shophooks.mjs
+84e88ca9df6cd6293e028c1d775219d3fc1302bcd03d7d8bf4a3eb396add1c1e  src/sound/plan.json
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+0ac71e65ca3d234d09186f967b5179ec38845978f09a324cf26c0f2f6a9db51b  kit/03-METHOD.md
+fc6f686fcce2e2984da7edfe368dc1a4b0daafd7bdc5d2a92692c8f330006150  kit/08-BUILD-ORDER.md
+57e8009b6d0696c6d1f1a55929f30cabf53a048ebfa7d1a70cd657167581dd96  script/moments.json
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+34320dda5bf603acd3dd7060a9f9bdd593492c7ce166cf024078943b25c9754c  sound/sounds.json
+5951a6110857a9ddf35b460f0d117797f912508d9dc046eafc7533726eda5297  src/sound/PLAYED.md
+51d3ff2e0a055787e52644d8b35e6b9980921f4d90e6f170bf8d9b67b0967c9f  src/sound/PLAYED-SHOP-MUSIC.md
+    "sound:played": "node src/sound/testing/played.mjs",
+v20.20.2
+10.8.2
+Mon Dec 21 15:30:16 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11420745728 14707056640  44% /
