@@ -49,6 +49,8 @@ export interface HairState {
   salShufflePending: boolean;
   /** Donnie's mullet hair. */
   donnieMulletCut: boolean;
+  /** ShopHair bits; omitted on an unlocated full cut. */
+  donnieMulletMask?: number;
   /** Donnie's mustache (feeds talk condition donnie_mustache=whole). */
   donnieMustacheWhole: boolean;
   /** Vince's slicked hair. */

@@ -51,6 +51,8 @@ export interface ShopMemorySnapshot {
   readonly decks?: { focus: number; doors: readonly (Hinge & { boughtAt: number })[] };
   readonly hair: {
     readonly salBald: boolean;
+    /** Same night only. A full legacy cut is saved as 7. */
+    readonly donnieMulletMask?: number;
     readonly donnieMustacheWhole: boolean;
   };
   readonly nextOrderSeq: number;
@@ -260,8 +262,15 @@ export const sanitizeShopMemory = (
   }
 
   const rawHair = isPlainRecord(raw.hair) ? raw.hair : null;
+  // Old two-field saves contain no cut. A world hair snapshot can also
+  // carry an explicit boolean; only literal true means a legacy haircut.
+  const cut = rawHair?.donnieMulletCut;
+  const bits = rawHair?.donnieMulletMask;
+  const mask = (cut === undefined || cut === true) && typeof bits === "number" && Number.isInteger(bits) && bits >= 1 && bits <= 7
+    ? bits : cut === true ? 7 : undefined;
   const hair = {
     salBald: rawHair && typeof rawHair.salBald === "boolean" ? rawHair.salBald : true,
+    ...(mask !== undefined ? { donnieMulletMask: mask } : {}),
     donnieMustacheWhole:
       rawHair && typeof rawHair.donnieMustacheWhole === "boolean"
         ? rawHair.donnieMustacheWhole
