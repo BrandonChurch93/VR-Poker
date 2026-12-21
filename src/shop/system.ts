@@ -8,7 +8,8 @@
 // The game says `thing_done`; it is in `world.game.happenings` on tick N + 1, where a man's scene reads it as it
 // reads every other happening, it is in the night's transcript, and the talk hears it there through its own
 // hook. The shop tells the talk nothing itself and calls no code of the game: one event, one happening, one moment.
-import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
+import { clockNumbers, config as defaultConfig, type ShowcaseConfig } from "../core/config";
+import { clearDartReach, dartReach, stepDartReach } from "./dartApproach";
 import { isVinceMiss, markVinceMiss } from "../core/dart-miss";
 import { carryPat } from "../core/pat-contact";
 import { placeBallImpact, placeImpact } from "./impact-at";
@@ -1023,6 +1024,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       delete world.shop.clipperCut;
       noiseMemory = newNoiseMemory();
       stickMemory = newStickMemory();
+      clearDartReach(world.shop);
       delete world.shop.salDartBounces;
       delete world.shop.vinceDartBounces;
       coinMemory = newCoinMemory();
@@ -1094,6 +1096,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           workMemory.cuttingVoices.clear();
           workMemory.clipKept.clear();
           engine.onNewNight();
+          clearDartReach(world.shop);
           crackerFlights.clear();
           flameOwner = undefined;
           coinMemory = newCoinMemory();
@@ -1349,6 +1352,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // The darts (src/shop/stuck.ts): one that hit hard and straight is asked of the table; one the table has set away is stuck.
       const darts = sticksStep(world, safeTick, engine.config.clock.tickHz, stickMemory);
+      if (gate.nightOver) clearDartReach(world.shop);
+      else if (crackerFlights.size || dartReach(world.shop)) {
+        stepDartReach(world, safeTick, clockNumbers(engine.config), crackerFlights, engine.buying.looseItems,
+          stickMemory, vinceDartReserved(world, safeTick + 1, engine.config.clock.tickHz, stickMemory, ballMemory));
+      }
       if (darts.ask.length > 0 || darts.stuck.length > 0) engine.dartsOfTick(darts.ask, darts.stuck, STICK.most, !gate.nightOver);
       engine.dartsHeldOfTick(stickMemory.held);
       const donnie = world.men.Donnie;
