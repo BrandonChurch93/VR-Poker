@@ -8,6 +8,8 @@ Volume 3 starts at Status 1021. [Volume 2: Status 931 to 1020](journal/PROGRESS-
 
 ## Status
 
+Status 1106, Dec 20, 9:43 PM MT. Decision needed: None. MEASURED private AJ on a Tesla T4: traded two, called $20, won $100, $270 on hand two, accepted Leave. Watchdog before lobby. Private keys timing 7/7 and queue 2/2, not public. AD unchanged. UNKNOWN physical Quest. STATED gameplay first. Working Looks 3330 and 3331 from the same guest visit and earlier Preview 01 attached.
+
 Status 1105, Dec 20, 9:24 PM MT. Decision needed: None. MEASURED signed out on the existing AD page: seated, W then H worked, about a minute for Help on the sandbox machine. Embedded tracking denied. UNKNOWN a physical Quest 3. Early Space kept five without the player deciding. One managed T4 started the AG keys and second-night route. STATED gameplay first, polish paused. Attached Working Looks 3326 to 3329 and the older Preview 01.
 
 Status 1104, Dec 20, 9:12 PM MT. Decision needed: None. MEASURED a private copy of AD on a Tesla T4 traded two cards, won $100 and made the next ante prompt with $270. Cash plus pot stayed at $800 on all 35 observations. AD uploaded once to the existing page. UNKNOWN guest access on the new upload and real Quest 3. The private Vince fix passed seven checks for cutting both sides and growing the hair back. STATED gameplay first. Working Looks 3322 to 3325 and the older Preview 01 attached. No request to the former manager.
@@ -194,7 +196,7 @@ Status 1019, Dec 20, 2026, 5:51 AM MT. Decision needed: None. Working Looks 3031
 - Review stop 3 (Phase 7, holds `BUILD COMPLETE`): not reached
 - Quality check: not reached
 - Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. Every status is delivered in the chat. It notifies Brandon's phone or the web only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1), and never between 9:00 PM and 7:00 AM MT unless Brandon has written in this chat within the last hour (the manager's call, Dec 1, 9:22 PM MT). What was held is notified once with the first status after 7:00 AM MT. Its prompt was edited to say so at 9:24 PM MT (MEASURED: saved).
-- Held notifications (quiet hours): 1104 (Dec 20, 9:12 PM MT, AD uploaded once, T4 won $100, private Vince 7/7; no decision). Quiet run suppression confirmed.
+- Held notifications (quiet hours): 1104 (Dec 20, 9:12 PM MT, AD uploaded once, T4 won $100, private Vince 7/7; no decision); 1105 (9:24 PM, signed-out AD Sit and Help, tracking denied); 1106 (9:43 PM, private AJ T4 payout and Leave; lobby not proven). Quiet run suppression confirmed. No decisions.
 - Dec 19, 7:00 AM MT. Status 892, morning recap for 845 through 891, delivered directly once. T8 on desktop; private full-night event equality and 39 cash and wager checks; one $20 call into hand two; delayed bets, hand reach and VR re-entry still open. No new audio charges or decision. Prior individual notes retained in f16222b8b. The earlier wake-up had been suppressed and the overlapping wake-up did not start, so one consolidated in-app notice was used. Do not send again.
 - Dec 18, 7:06 AM MT. First morning notice, Status 771, delivered directly without suppression. Recap 721 through 770: signed-out S, play across visits, a free card recovery, paid replacements and loss of hand tracking, stakes and refunds, glass and cash interference, playback after a browser interruption, whole-hand picture packets. Individual notices remain in 32a8d3ff3 and their dated entries. No decision or new approval.
 - Dec 17, 7:06 AM MT. First morning status 653 delivered directly without suppressing the notification. It carried the overnight 598 through 652 roll-up: Build O signed out, controller draws and the keys both ways, restarts, camera, refunds and waits over 90 seconds, cassette, drink, broken glass and its paid replacement, Table Tests 28 to 35. No new approval, no manager.
@@ -230,6 +232,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 1106. VR Poker - Working Look 3330 - Loading the room as a guest - 1240x350 (226c52a07791) and 3331 - Finger on the watch - 1240x666 (880943a86329). Two distinct crops [B15533](https://github.com/BrandonChurch93/VR-Poker/tree/048d9729bb5c1c10080825c463d3d5cdee4b36f4/deliver/looks/B15533); same AD guest. Older 167s Preview 01 reattached, not the new T4.
 
 - Status 1105. VR Poker - Working Look 3326 - Sitting down as a guest (c0160c1359d8), 3327 - Raising the watch (6b894fbdc610), 3328 - Donnie makes introductions (3c7cef237767), 3329 - How to play on the wrist (9b42ed72671a). Four original 1240x666 game crops from [one signed-out AD visit](https://github.com/BrandonChurch93/VR-Poker/blob/a4534106da95ca116910e0d523059f7045d0485f/deliver/looks/B15462/guest.md); file names, time sequence and checksums verified. VR Poker - Preview 01 - One Whole Hand - 1280x720 is the previous 167 s recording, 6a5c812fd63a. No new frozen preview.
 
@@ -405,13 +409,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 20, 2026, 9:25 PM MT
+- Tick: Dec 20, 2026, 9:43 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 344 h 56 min (open); phase 4 344 h 56 min (open); phase 5 344 h 56 min (open); phase 6 120 h 11 min (open); phase 7 120 h 11 min (open).
-- Last status: Dec 20, 2026, 9:25 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 345 h 14 min (open); phase 4 345 h 14 min (open); phase 5 345 h 14 min (open); phase 6 120 h 29 min (open); phase 7 120 h 29 min (open).
+- Last status: Dec 20, 2026, 9:43 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -655,6 +659,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- Dec 20, 9:44 PM MT. B15538 integrate exact keys deadline and queued purchase fixes on AL, keep evidence separate. B15539 final bottle authoring rejected; no adoption. B15540 independent review recommends original B15518 #3/3 on 1ba5c2af4 only. B15541 prepare occupied Vince hand seam fixture only, no flight or spent deal route. B15534 reserve normal-speed lobby and second seat time, one final T4 pending. No release until shader gate. No main product or sound edits.
 
 - Dec 20, 9:25 PM MT. B15462 guest evidence: do not extrapolate one slow sandbox to a real headset. B15470/73 join both-hand foam priority and the desktop key guide. B15471 narrow test timeout is not clipping evidence. B15472 run one 1989 GPU night without modifying the player. B15475 lifted grips do not clear pickup. B15476 test AG player and shaders. B15478/80 hold an open guide on inside clicks after scrolling, B15486 verify AH. B15483/88/90 retain real strike and lift while refusing a keyboard decision born on the previous turn. B15485/89 restore the blocked-preview notice on leaving. B15487/91 investigate overflow by a full glass before changing reactions. B15492 scoped types, B15493 check fresh answers, B15494 timing triage. Test branches in the existing public repository do not release the player.
 
@@ -1028,6 +1034,8 @@ His words, with the date and where they came from: this chat, or the manager quo
 - Dec 15, 2026, 9:12 PM MT, Brandon in this chat: "I’m not sure why you stopped, I’ve switched you to Astra. If you were still working on quality, let’s pause that for just a moment. Let’s build the rest of the game. Once everything’s built, we’ll come back for a quality round. Go ahead and start now and don’t stop until you’re finished" This resumes the build. No cosmetic pass now.
 
 ## Probe results
+
+- [B15505 #2](https://github.com/BrandonChurch93/VR-Poker/blob/575d5ee5b89745185e3e4f258c1dce9fa63ea542/tests/B15505b/cancel.log) T4 AJ 1987, $100 paid at 8236, $800 total, ante 8768, left 9920. Timeout, not a demonstrated freeze. [Keys 7/7](https://github.com/BrandonChurch93/VR-Poker/blob/7604f025ebc62ac1378cbe33a9f8e7f882f3ca60/deliver/looks/B15524/third/raw.log), [shop 2/2](https://github.com/BrandonChurch93/VR-Poker/blob/b98d0d5286a3e122280062e97d4f6c4149a13d35/tests/B15517/verified.txt). [AK shader #2](https://github.com/BrandonChurch93/VR-Poker/blob/cf5b11f86263d42a67bd03f47ec3631ac2e58866/deliver/looks/B15511/README.md) rough passed, film 360.036s timeout, no build. [B15518 #2](https://github.com/BrandonChurch93/VR-Poker/blob/f507feecf4683a4cb8b91a3941e39e2403502eab/tests/B15518/short-red2.log) $10 left for $20 call, A no move.
 
 - Dec 20, 9:25 PM MT. [Guest](https://github.com/BrandonChurch93/VR-Poker/blob/a4534106da95ca116910e0d523059f7045d0485f/deliver/looks/B15462/guest.md) index-BfZUcXty.js HTTP 200, decoded size 1,011,031; 101 resources with none at 400 or above at seating, remote full SHA unknown. H 9:16:55, Help visible by 9:17:57. [AG shader and player](https://github.com/BrandonChurch93/VR-Poker/blob/ab07f0b2be6c6ffd6024e2ad8318a0c759655a3d/deliver/looks/B15476/README.md) 128 files, 143,858,620 B. [B15471](https://github.com/BrandonChurch93/VR-Poker/blob/961ae382bfa2d884713c59445cc74c1c6a693379/deliver/looks/B15471/README.md) Home timed out waiting on six stable frames. [B15488](https://github.com/BrandonChurch93/VR-Poker/blob/5e0a5755fa05444741918a89659e405868db9374/deliver/looks/B15488/receipt.md) Space down 1752 (Donnie step 17), draw 1753 (You step 18), contact 1771, lift 1773 and immediate zero swap before D. Log SHA-256 3d5c5a70c7b5427549a1fd4af32006be9414b320e006ca32fb73531a92a65533. [B15489](https://github.com/BrandonChurch93/VR-Poker/blob/b3734816bb12c47443d3b7145cb3fda54e884723/deliver/looks/B15489/README.md) simulated lobby before 2/3, after 3/3 in 486 ms.
 
@@ -1623,6 +1631,8 @@ none
 
 ## Running jobs
 
+- Dec 20, 9:44 PM MT. B15516 #1 AK IWER 9:41:03 to 10:05:03 hard. B15518 #3 approved 45/90s; B15505 #2 ended, B15534 edits only. B15539 final 4.424s rejected reported, no new bake. No lead renderer.
+
 - Dec 20, 9:25 PM MT. B15472 AG at 9:24:11 MT, one T4 2 CPU 8192 MiB retries zero, app ap-eZ209lfJPacDGTVOWS1Dr9 call fc-01MABDFJD08P6PK5Y7ZSRGWY7R, 14/28 min absolute stop 9:52:11, same-call retrieval only. Operator reports ANGLE Tesla T4, tick 17, night one $800. AH stock shader command 94016 from 9:23:20 MT 290/580 s; rough 142/71, film pending then build 70/140 s. B15478 3/3 conditional only 30/60 s. B15488 1/3 red job 55093. 2/3 allowed at ef4a52abe, 30/60 s once, then B15492 tsc 25/50 s. No heavy local starts.
 
 - Dec 20, 9:12 PM MT. B15428 one Tesla T4, ap-OjzLblTPhhWEikDCVODQE1 fc-01MABC39YXMZT70B77BV7PYNQ8, 4/8 minutes, finished, private vr-poker-b15428:/B15428. B15453 one stock shader job 69751 finished. B15457 one same-page upload done. B15464 staging 73291 exited 0, checked. B15465 one joined Vitest (B15458 third and last, B15459 first) done. B15466 author 8/16 min then one pre-fix 60/120 s. B15467 stock generator write and check once each 10/20 s. No heavy work on lead: /, /run and /dev/shm have no free space. Journal in B15302 volatile window until 10:05 PM MT.
@@ -1853,6 +1863,8 @@ none
 [Earlier running jobs: Volume 2](journal/PROGRESS-0931-1020.md#running-jobs). [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 20, 9:44 PM MT. Lead plus nine. player_release_operator 10:16, current_guest_verifier 10:34, bottle_contact_engineer 10:45, ad_guest_referee 11:15, joined_player_operator and table_reactions_engineer 11:21, immersive_visit_operator, shop_consequences_engineer and night_flow_engineer 11:35 PM MT. No vacancies.
 
 - Dec 20, 9:25 PM MT. Lead plus nine counted. Released lighter_response_engineer, grip_fit_engineer, gate_resolution_referee counted through 9:30. player_release_operator until 10:16 B15472, current_guest_verifier until 10:34 B15490/93, bottle_contact_engineer until 10:45 B15488/92, ad_guest_referee until 11:15 B15462/89/94, joined_player_operator and table_reactions_engineer until 11:21 B15486/78 and B15487/91 respectively. All times MT.
 
@@ -2146,6 +2158,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 20, 9:44 PM MT. Status 1106 clock and journal only atop c8bacafcbfc0f123816d722a35c7f4acd04dd231. Separate AJ a0e05049, AK ba3be675, AL 11b6e0a7, [AM](https://github.com/BrandonChurch93/VR-Poker/commit/07407f1fb72edb3dec3e65ab376cb0af391e1955) tree 6c25de769dbfb4a28097a34f36cf35c9d8f8ad16, four changed paths over AL, 223 over G, not public.
+
 - Dec 20, 9:25 PM MT. Status 1105 journal and clock only on 6986cb97a228fa24f48360e60b92ab42038d137a. Separate [AG](https://github.com/BrandonChurch93/VR-Poker/commit/b76266d0e0f7c9e1aca1bae0874e3f1ea79e6ae9) tree 1f34f68f88d228af6add8cd7377660cedb902945, [AH](https://github.com/BrandonChurch93/VR-Poker/commit/a74a4a7feb5c946f3f558fd5283a8678fd3dd327) tree daaf4e38a24ac5a753b9e7bd296d35c7e4af3985. [B15489](https://github.com/BrandonChurch93/VR-Poker/commit/4690f3e4947bd5f7c5c04bfcba641950bc93915d) and [B15490](https://github.com/BrandonChurch93/VR-Poker/commit/ef4a52abe056a6f9cf28ca7075f4608a816ebd39) separate test branches. No release or Sal on main.
 
 - Dec 20, 9:12 PM MT. Status 1104 journal and clock only on 1f27782b602b53610c7a77045175e81dc18619f5. Separate [AE](https://github.com/BrandonChurch93/VR-Poker/commit/0d151e14f4068a1ed7418c2f42554db691d41bd9), tree 92f603f51e3eef69aa4ccbba73d50b4443f6b49f and [AF](https://github.com/BrandonChurch93/VR-Poker/commit/8c0f9aebf34931224f45c88b812848aa4442d165), lead/join-b15464, tree fee2de05832d371e1e3254080fbba82a96d37bea, parents AE, 5a30cffe6 and 2f62fb542. No Sal on main. AD only at existing address.
@@ -2354,6 +2368,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 2](journal/PROGRESS-0931-1020.md#push-log). [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 20, 9:44 PM MT. Status 1106 in chat. Verified reference copy and both guest pictures, reviewed raw T4, shop, keys and shader results. No external notification. Keep building. ElevenLabs held, 25,407 of 25,000, 407 over.
 
 - Dec 20, 9:25 PM MT. Status 1105 delivered directly. External approved copy 15/15. Signed-out entry and warning evidence reviewed, early Space failure reproduced. Continue whole-night GPU and separate dialogue-free input and reaction fixes. Quiet hours: no external notification. ElevenLabs unchanged 25,407 of 25,000, 407 over.
 
