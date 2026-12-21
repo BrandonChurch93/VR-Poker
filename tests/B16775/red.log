@@ -1,0 +1,111 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/joint[39m
+
+[90mstdout[2m | tests/B16775/reply.test.ts[2m > [22m[2mthe late held last word finishes before the reply's first, within one tick of need
+[22m[39m{
+  end: [33m2.4290000000000003[39m,
+  first: [33m2.1919999999999997[39m,
+  gapSeconds: [33m-0.23700000000000054[39m,
+  a: { when: [33m0.8[39m, offset: [33m0[39m },
+  b: { when: [33m2.05[39m, offset: [33m0[39m }
+}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mthe late held last word finishes before the reply's first, within one tick of need[32m 127[2mms[22m[39m
+[31m   → expected 2.1919999999999997 to be greater than or equal to 2.428999999[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"hold":0}[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"hold":16}[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"unchecked":true}[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"noWords":true}[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"different":true}[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"cue":true}[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"cut":true}[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"loop":true}[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"stop":"hard"}[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"stop":"word"}[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"due":80}[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mleaves a noncandidate unchanged: {"seek":2}[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mdoes not reopen a sight-only caption[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22msame-speaker tail remains the existing wait[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22muses the audio clock, not a stale lag left over after a stall[32m 1[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22ma target decoded 6 ticks later consumes the gap, never seeks[32m 2[2mms[22m[39m
+[31m   → expected 2.15 to be greater than or equal to 2.2869999990000003[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22ma target decoded 24 ticks later consumes the gap, never seeks[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22man expired target is not revived[32m 2[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mthe scheduled reply is cancelled before first sample: stop[32m 3[2mms[22m[39m
+[31m   → expected 2.1166666666666667 to be less than 2.05[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mthe scheduled reply is cancelled before first sample: replace[32m 2[2mms[22m[39m
+[31m   → expected 2.1166666666666667 to be less than 2.05[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mthe scheduled reply is cancelled before first sample: silent[32m 3[2mms[22m[39m
+[31m   → expected null not to be null[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mthe scheduled reply is cancelled before first sample: leave[32m 2[2mms[22m[39m
+[31m   → expected 2.0999999999999996 to be less than 2.05[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mthe late held last word finishes before the reply's first, within one tick of need
+[31m[1mAssertionError[22m: expected 2.1919999999999997 to be greater than or equal to 2.428999999[39m
+[36m [2m❯[22m tests/B16775/reply.test.ts:[2m74:17[22m[39m
+    [90m 72|[39m   [35mconst[39m first [33m=[39m b[33m.[39mstarted[33m![39m[33m.[39mwhen [33m+[39m items[vince][33m.[39mtiming[33m![39m[33m.[39mwords[[34m0[39m][33m.[39mstart[33m;[39m
+    [90m 73|[39m   console.log({ end, first, gapSeconds: first-end, a: a.started, b: b.…
+    [90m 74|[39m   [34mexpect[39m(first)[33m.[39m[34mtoBeGreaterThanOrEqual[39m(end [33m-[39m [34m1e-9[39m)[33m;[39m
+    [90m   |[39m                 [31m^[39m
+    [90m 75|[39m   [34mexpect[39m(first [33m-[39m end)[33m.[39m[34mtoBeLessThan[39m([34m1[39m [33m/[39m hz)[33m;[39m
+    [90m 76|[39m   expect([a.started!.offset, b.started!.offset, a.stopped, b.stopped])…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22ma target decoded 6 ticks later consumes the gap, never seeks
+[31m[1mAssertionError[22m: expected 2.15 to be greater than or equal to 2.2869999990000003[39m
+[36m [2m❯[22m tests/B16775/reply.test.ts:[2m106:18[22m[39m
+    [90m104|[39m   [34mexpect[39m(b[33m.[39moffset)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m105|[39m   [35mconst[39m earliest [33m=[39m [33mMath[39m[33m.[39m[34mmax[39m((gap[33m+[39mtargetHold)[33m/[39mhz[33m,[39m [34m48[39m[33m/[39mhz [33m+[39m [34m1.629[39m [33m-[39m [34m.142[39m)[33m;[39m
+    [90m106|[39m   [34mexpect[39m(b[33m.[39mwhen)[33m.[39m[34mtoBeGreaterThanOrEqual[39m(earliest [33m-[39m [34m1e-9[39m)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m107|[39m   [34mexpect[39m(b[33m.[39mwhen [33m-[39m earliest)[33m.[39m[34mtoBeLessThan[39m([34m1[39m[33m/[39mhz)[33m;[39m
+    [90m108|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mthe scheduled reply is cancelled before first sample: stop
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mthe scheduled reply is cancelled before first sample: replace
+[31m[1mAssertionError[22m: expected 2.1166666666666667 to be less than 2.05[39m
+[36m [2m❯[22m tests/B16775/reply.test.ts:[2m124:24[22m[39m
+    [90m122|[39m   }
+    [90m123|[39m   [34mexpect[39m(old[33m.[39mstopped)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m124|[39m   [34mexpect[39m(old[33m.[39mstopped[33m![39m)[33m.[39m[34mtoBeLessThan[39m(old[33m.[39mstarted[33m![39m[33m.[39mwhen)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m125|[39m   if (how === "replace") expect(audio.starts[2].started!.when).toBe((g…
+    [90m126|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mthe scheduled reply is cancelled before first sample: silent
+[31m[1mAssertionError[22m: expected null not to be null[39m
+[36m [2m❯[22m tests/B16775/reply.test.ts:[2m123:27[22m[39m
+    [90m121|[39m     [34msync[39m(gap[33m+[39m[34m1[39m)[33m;[39m
+    [90m122|[39m   }
+    [90m123|[39m   [34mexpect[39m(old[33m.[39mstopped)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m124|[39m   [34mexpect[39m(old[33m.[39mstopped[33m![39m)[33m.[39m[34mtoBeLessThan[39m(old[33m.[39mstarted[33m![39m[33m.[39mwhen)[33m;[39m
+    [90m125|[39m   if (how === "replace") expect(audio.starts[2].started!.when).toBe((g…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16775/reply.test.ts[2m > [22mthe scheduled reply is cancelled before first sample: leave
+[31m[1mAssertionError[22m: expected 2.0999999999999996 to be less than 2.05[39m
+[36m [2m❯[22m tests/B16775/reply.test.ts:[2m124:24[22m[39m
+    [90m122|[39m   }
+    [90m123|[39m   [34mexpect[39m(old[33m.[39mstopped)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m124|[39m   [34mexpect[39m(old[33m.[39mstopped[33m![39m)[33m.[39m[34mtoBeLessThan[39m(old[33m.[39mstarted[33m![39m[33m.[39mwhen)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m125|[39m   if (how === "replace") expect(audio.starts[2].started!.when).toBe((g…
+    [90m126|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m17 passed[39m[22m[90m (23)[39m
+[2m   Start at [22m 10:10:01
+[2m   Duration [22m 3.00s[2m (transform 2.07s, setup 0ms, import 2.65s, tests 171ms, environment 0ms)[22m
+

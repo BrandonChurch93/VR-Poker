@@ -1,0 +1,268 @@
+
+ RUN  v4.1.12 /home/user/workspace/joint
+
+stdout | tests/talk.heldword-suspend.test.ts > THE CLOCK COMES BACK, the same man's next line on the stop row: the held voice says its word out, the next line starts as its level begins to fall, once, from its first sample
+RECEIPT suspended, the clock comes back, the same man's next line: runs 597; wrong 0
+
+ ✓ |unit| tests/talk.heldword-suspend.test.ts > THE CLOCK COMES BACK, the same man's next line on the stop row: the held voice says its word out, the next line starts as its level begins to fall, once, from its first sample 3181ms
+stdout | tests/talk.heldword-suspend.test.ts > THE CLOCK NEVER COMES BACK, the same man's next line: nothing of the held word is cut and nothing new has sounded; the night goes on and nothing waits for a tick
+RECEIPT suspended, the clock never comes back, the same man's next line: runs 597; wrong 0
+
+ ✓ |unit| tests/talk.heldword-suspend.test.ts > THE CLOCK NEVER COMES BACK, the same man's next line: nothing of the held word is cut and nothing new has sounded; the night goes on and nothing waits for a tick 2714ms
+stdout | tests/talk.heldword-suspend.test.ts > ANOTHER MAN SPEAKS while the clock stands (in the wait, and once the next line is put off; the clock comes back, and never): his line is started in the frame its row is read and is never stopped
+RECEIPT suspended, another man speaks meanwhile: runs 2388; wrong 0
+
+ ✓ |unit| tests/talk.heldword-suspend.test.ts > ANOTHER MAN SPEAKS while the clock stands (in the wait, and once the next line is put off; the clock comes back, and never): his line is started in the frame its row is read and is never stopped 10970ms
+stdout | tests/talk.heldword-suspend.test.ts > A STOP ROW FOR THE NEXT LINE while the clock stands (in the wait, and once it is put off): the next line never sounds, and the held voice still says its word out when the clock comes back
+RECEIPT suspended, the next line stopped meanwhile: runs 1194; wrong 0; runs in which a source set for a later time was taken back before it sounded: 597
+
+ ✓ |unit| tests/talk.heldword-suspend.test.ts > A STOP ROW FOR THE NEXT LINE while the clock stands (in the wait, and once it is put off): the next line never sounds, and the held voice still says its word out when the clock comes back 5502ms
+stdout | tests/talk.heldword-suspend.test.ts > THE LOG REPLACED, AND STAND UP THEN A NEW NIGHT, while the next line is put off: the key is free (the same man's new line starts in the frame its row is read), the line put off never sounds, the held voice is ended there
+RECEIPT suspended, the log replaced / stand up and a new night, the next line put off: runs 1194; wrong 0; runs in which a source set for a later time was taken back before it sounded: 1194
+
+ ✓ |unit| tests/talk.heldword-suspend.test.ts > THE LOG REPLACED, AND STAND UP THEN A NEW NIGHT, while the next line is put off: the key is free (the same man's new line starts in the frame its row is read), the line put off never sounds, the held voice is ended there 5516ms
+stdout | tests/talk.heldword-suspend.test.ts > OUT OF STEP BY A PART OF A TICK (the audio clock a part of a tick ahead of the night, and behind it): the held voice's fall begins at its word's end in the file to the part of a tick, and the same man's next line never starts before it
+RECEIPT out of step by a part of a tick: runs 4776; wrong 0; in step, the same man's next line starts at the most 0.37000000000000455 ticks after the fall begins
+
+ ✓ |unit| tests/talk.heldword-suspend.test.ts > OUT OF STEP BY A PART OF A TICK (the audio clock a part of a tick ahead of the night, and behind it): the held voice's fall begins at its word's end in the file to the part of a tick, and the same man's next line never starts before it 19908ms
+stdout | tests/talk.heldword-suspend.test.ts > THE CLOCK STOOD BEFORE THE STOP ROW WAS READ (the voice short of where the night takes it to be), another man's line on the stop row: the held voice goes on no further than the end of the word it is really saying
+RECEIPT the clock stood before the read, another man beside: lines 596, runs 1154; wrong 0; the longest a held voice went on after its stop row was read: 26 ticks [D1.157, the clock stood 45 ticks]
+
+ ✓ |unit| tests/talk.heldword-suspend.test.ts > THE CLOCK STOOD BEFORE THE STOP ROW WAS READ (the voice short of where the night takes it to be), another man's line on the stop row: the held voice goes on no further than the end of the word it is really saying 5013ms
+stdout | tests/talk.heldword-suspend.test.ts > A SECOND STOP ROW FOR THE HELD LINE while the clock stands (marked and with no mark; in the wait, and once the next line is put off): the held voice goes on no further than its word's end, nothing of it comes back, and the next line, where it sounds, starts once, from its first sample, no sooner than the fall begins
+RECEIPT suspended, a second stop row for the held line: runs 2388; wrong 0; [the held line is stopped again, marked, in the wait: held voice ended at once 0, at its word's end 597; the next line sounded 0, never sounded 597] [the held line is stopped again, marked, put off: held voice ended at once 0, at its word's end 597; the next line sounded 597, never sounded 0] [the held line is stopped again, no mark, in the wait: held voice ended at once 597, at its word's end 0; the next line sounded 0, never sounded 597] [the held line is stopped again, no mark, put off: held voice ended at once 0, at its word's end 597; the next line sounded 597, never sounded 0]
+
+ ✓ |unit| tests/talk.heldword-suspend.test.ts > A SECOND STOP ROW FOR THE HELD LINE while the clock stands (marked and with no mark; in the wait, and once the next line is put off): the held voice goes on no further than its word's end, nothing of it comes back, and the next line, where it sounds, starts once, from its first sample, no sooner than the fall begins 10858ms
+stdout | tests/talk.heldword-suspend.test.ts > THE CLOCK STOOD BEFORE THE READ, the same man's next line; and THE CLOCK STANDS ON BOTH SIDES OF THE READ (same man, other man): the held voice ends at the end of the word it is really saying, the same man's next line starts once, from its first sample, no sooner than the fall begins, another man's line in the frame its row is read
+RECEIPT the clock stood before the read (same man), and on both sides (same man, other man): lines 596, runs 6519; wrong 0; runs in which the voice stands inside a word when the row is read (it goes on to that word's end; in the others it ends at once): 1410, of them inside an earlier word than the night's: 1410; runs in which the same man's next line starts after the read, as the fall begins: 940
+
+ ✓ |unit| tests/talk.heldword-suspend.test.ts > THE CLOCK STOOD BEFORE THE READ, the same man's next line; and THE CLOCK STANDS ON BOTH SIDES OF THE READ (same man, other man): the held voice ends at the end of the word it is really saying, the same man's next line starts once, from its first sample, no sooner than the fall begins, another man's line in the frame its row is read 32908ms
+stdout | tests/talk.heldword-suspend.test.ts > A FORCED INTERRUPTION (the one stop row, no mark) with the clocks in step, the clock standing after the read, and standing on both sides: the held voice is ended where it stands when the row is read; the same man's next line sounds once, from its first sample, no sooner; another man's line in the frame its row is read
+RECEIPT a forced interruption (one stop row, no mark), in step, the clock standing after the read, and on both sides: runs 3580; wrong 0
+
+ ✓ |unit| tests/talk.heldword-suspend.test.ts > A FORCED INTERRUPTION (the one stop row, no mark) with the clocks in step, the clock standing after the read, and standing on both sides: the held voice is ended where it stands when the row is read; the same man's next line sounds once, from its first sample, no sooner; another man's line in the frame its row is read 15875ms
+stdout | tests/talk.heldword-stall.test.ts > REAL TIMING, another man's line on the stop row: the held voice's level begins to fall at the end of the word it is really saying, in step and out of step; he starts in the frame his row is read
+RECEIPT stall, real timing, another man beside: lines 597; the night owes at most 4 ticks a frame (clock.maxCatchUpTicks)
+  0. in step: runs 597; the fall begins off the end of the word in 0
+  1. a long frame after the read (the shortest frame that drops a tick): runs 597; the fall begins off the end of the word in 0
+  2. a long frame after the read (longer than the rest of the word): runs 597; the fall begins off the end of the word in 0
+  3. a long frame at the read (the shortest frame that drops a tick): runs 597; the fall begins off the end of the word in 0
+  4. the audio clock stands after the read (longer than the rest of the word): runs 597; the fall begins off the end of the word in 0
+  runs in which the voice stands at or past the stop row's own place when the row is read (ended in that frame, as a voice that was not held): 0; runs in which the held voice was never ended and ran to its file's end: 0
+
+ ✓ |unit| tests/talk.heldword-stall.test.ts > REAL TIMING, another man's line on the stop row: the held voice's level begins to fall at the end of the word it is really saying, in step and out of step; he starts in the frame his row is read 13101ms
+stdout | tests/talk.heldword-stall.test.ts > REAL TIMING, the same man's next line on the stop row: it never starts before the held voice's level begins to fall, and the fall is never later than the word's end, in step and out of step
+RECEIPT stall, real timing, the same man's next line: runs 2985; wrong 0; the longest wait of the next line past the fall's beginning 61 ticks of the audio clock; while the audio clock stood, the next line's start on its own tick ended the held voice before its word's end in 0 runs
+
+ ✓ |unit| tests/talk.heldword-stall.test.ts > REAL TIMING, the same man's next line on the stop row: it never starts before the held voice's level begins to fall, and the fall is never later than the word's end, in step and out of step 12811ms
+stdout | tests/talk.heldword-stall.test.ts > NO TIMINGS (the loader hands the player none): the held voice is ended in the frame its stop row is read, in step and out of step, and the other man starts in that frame
+RECEIPT stall, no timings: runs 2985; every held voice ended in the frame its stop row was read
+
+ ✓ |unit| tests/talk.heldword-stall.test.ts > NO TIMINGS (the loader hands the player none): the held voice is ended in the frame its stop row is read, in step and out of step, and the other man starts in that frame 12639ms
+stdout | tests/talk.heldword-stall.test.ts > REAL TIMING, an unrelated man's line sounding through it all: it is never stopped, and the held voice ends with its word as without him
+RECEIPT stall, an unrelated man sounding through: runs 2985; his voice never stopped; the held voice's fall began at the end of its word in all
+
+ ✓ |unit| tests/talk.heldword-stall.test.ts > REAL TIMING, an unrelated man's line sounding through it all: it is never stopped, and the held voice ends with its word as without him 13082ms
+stdout | tests/talk.heldword-stall.test.ts > the log replaced, and the player stood up, one frame after the stop row while the held word still sounds: the held voice ends then, and nothing of it later
+RECEIPT stall, the log replaced one frame after the stop row: 597 runs, the held voice ended in that frame at the latest and did not sound again; stood up one frame after: 597 runs, ended with the master's close at the latest
+
+ ✓ |unit| tests/talk.heldword-stall.test.ts > the log replaced, and the player stood up, one frame after the stop row while the held word still sounds: the held voice ends then, and nothing of it later 4558ms
+stdout | tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > the same man's next line, written on the stop row's tick: it starts at its first sample as the old voice's ramp begins, held or not
+MEASURED the same man's next line:
+held 0: the old voice started on 0, its ramp runs 94..98 (94 ticks into its file); the next line started on 94, 0 ticks into its file, 0 tick(s) after its row was read; both sounding 4 ticks, the old one falling all of that time
+held 2: the old voice started on 2, its ramp runs 96..100 (94 ticks into its file); the next line started on 96, 0 ticks into its file, 2 tick(s) after its row was read; both sounding 4 ticks, the old one falling all of that time
+held 6: the old voice started on 6, its ramp runs 100..104 (94 ticks into its file); the next line started on 100, 0 ticks into its file, 6 tick(s) after its row was read; both sounding 4 ticks, the old one falling all of that time
+held 30: the old voice started on 30, its ramp runs 94..98 (64 ticks into its file); the next line started on 94, 0 ticks into its file, 0 tick(s) after its row was read; both sounding 4 ticks, the old one falling all of that time
+held 26: the old voice started on 26, its ramp runs 106..110 (80 ticks into its file); the next line started on 106, 0 ticks into its file, 12 tick(s) after its row was read; both sounding 4 ticks, the old one falling all of that time
+
+ ✓ |unit| tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > the same man's next line, written on the stop row's tick: it starts at its first sample as the old voice's ramp begins, held or not 149ms
+stdout | tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > another man's line, written on the stop row's tick: it starts on its own tick, and the held voice goes on beside it for the rest of the word it is saying and no more, then the ramp
+MEASURED another man's line (what is left of the cost: the two at full level together for the rest of one word):
+held 0: the other man's line started on 94 (its row read on 94), 0 ticks into its file; the held voice stood at its level 0 tick(s) beside it and then fell for 4
+held 2: the other man's line started on 94 (its row read on 94), 0 ticks into its file; the held voice stood at its level 2 tick(s) beside it and then fell for 4
+held 6: the other man's line started on 94 (its row read on 94), 0 ticks into its file; the held voice stood at its level 6 tick(s) beside it and then fell for 4
+held 30: the other man's line started on 94 (its row read on 94), 0 ticks into its file; the held voice stood at its level 0 tick(s) beside it and then fell for 4
+held 26: the other man's line started on 94 (its row read on 94), 0 ticks into its file; the held voice stood at its level 12 tick(s) beside it and then fell for 4
+
+stdout | tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > a stop row with no mark (a dropped line, a line stopped at once) is NOT delayed for a held voice: it ends on the row's tick and the next speech starts on its own tick, with no spill
+MEASURED a stop row with no mark:
+same man, held 0: the old voice's ramp runs 94..98 of the night (94 ticks into its file); the next line started on 94, 0 ticks into its file; the old one beside it at its level 0 tick(s)
+same man, held 2: the old voice's ramp runs 94..98 of the night (92 ticks into its file); the next line started on 94, 0 ticks into its file; the old one beside it at its level 0 tick(s)
+same man, held 6: the old voice's ramp runs 94..98 of the night (88 ticks into its file); the next line started on 94, 0 ticks into its file; the old one beside it at its level 0 tick(s)
+same man, held 30: the old voice's ramp runs 94..98 of the night (64 ticks into its file); the next line started on 94, 0 ticks into its file; the old one beside it at its level 0 tick(s)
+other man, held 0: the old voice's ramp runs 94..98 of the night (94 ticks into its file); the next line started on 94, 0 ticks into its file; the old one beside it at its level 0 tick(s)
+other man, held 2: the old voice's ramp runs 94..98 of the night (92 ticks into its file); the next line started on 94, 0 ticks into its file; the old one beside it at its level 0 tick(s)
+other man, held 6: the old voice's ramp runs 94..98 of the night (88 ticks into its file); the next line started on 94, 0 ticks into its file; the old one beside it at its level 0 tick(s)
+other man, held 30: the old voice's ramp runs 94..98 of the night (64 ticks into its file); the next line started on 94, 0 ticks into its file; the old one beside it at its level 0 tick(s)
+
+stdout | tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > a hard stop while the marked stop waits: a stop row with no mark ends the held voice at once, and nothing is ended later
+MEASURED hard stop 5 ticks after a marked stop (held 26, its word ends 12 ticks on): the ramp runs 99..103 of the night; sounding []
+
+stdout | tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > a cancelled start: the same man's next line, waiting behind the held word, is stopped before it starts: it never starts, and the held word still ends at its own place
+MEASURED next line stopped 10 ticks into its wait (held 26, its word ends 12 ticks on): voices started 1; the held voice's ramp runs 106..110 of the night (80 ticks into its file); stats waiting for a line 0, for a file 0; sounding []
+
+stdout | tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > a silent start: a line the talk started silent has no voice, and its marked stop row starts and ends nothing
+MEASURED silent start then a marked stop: voices started 1 (the next line on 94, 0 ticks into its file); stats skipped 1
+
+stdout | tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > leaving and coming back while the marked stop waits: the new log silences the held voice at once, and nothing is ended later
+MEASURED a new log 5 ticks after a marked stop (held 26, its stop was due on 106): the held voice is stopped on 99 of the night; sounding []
+
+stdout | tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > never started: a line still held when its stop row is read does not start when its decode lands later
+MEASURED still held on its stop row, decode landing 10 ticks after: voices started 0; stats started 0, waiting for a file 0, skipped 0, late 0; sounding []
+
+stdout | tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > the file is not on the site: the line does not sound, its stop row does nothing, and the man's next line starts on its own tick
+MEASURED no file for D4.05 (state at the start 'waiting'): voices started 1 (the next line on 94); stats skipped 0, late 0
+
+stdout | tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > standing up while a held voice's stop is waiting: the voice ends with the master's short fade, at once, and nothing is ended later
+MEASURED stood up on 99 with the held voice's stop (held 26) waiting for 106: the voice is stopped on 102 (50 ms after standing up; stopFadeSeconds 50 ms); sounding []
+
+ ✓ |unit| tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > another man's line, written on the stop row's tick: it starts on its own tick, and the held voice goes on beside it for the rest of the word it is saying and no more, then the ramp 19ms
+ ✓ |unit| tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > a stop row with no mark (a dropped line, a line stopped at once) is NOT delayed for a held voice: it ends on the row's tick and the next speech starts on its own tick, with no spill 37ms
+ ✓ |unit| tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > a hard stop while the marked stop waits: a stop row with no mark ends the held voice at once, and nothing is ended later 5ms
+ ✓ |unit| tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > a cancelled start: the same man's next line, waiting behind the held word, is stopped before it starts: it never starts, and the held word still ends at its own place 7ms
+ ✓ |unit| tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > a silent start: a line the talk started silent has no voice, and its marked stop row starts and ends nothing 4ms
+ ✓ |unit| tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > leaving and coming back while the marked stop waits: the new log silences the held voice at once, and nothing is ended later 7ms
+ ✓ |unit| tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > never started: a line still held when its stop row is read does not start when its decode lands later 7ms
+ ✓ |unit| tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > the file is not on the site: the line does not sound, its stop row does nothing, and the man's next line starts on its own tick 5ms
+ ✓ |unit| tests/talk.heldcut-controls.test.ts > the held-stop trial: follow-up timing, overlap, the line that never started, the missing file, standing up > standing up while a held voice's stop is waiting: the voice ends with the master's short fade, at once, and nothing is ended later 6ms
+stdout | tests/talk.wordcut-late.test.ts > a held word's cut: the stop row read late > read late by fewer ticks than the rest of the held voice's word: the voice is still ended at that word's end, not later
+MEASURED the stop row read late, less than the rest of the word:
+held 6, the stop row read 1 tick(s) late: the ramp begins on 100, 94 ticks into the file (the voice's word ends by 94; the stop is 94)
+held 6, the stop row read 3 tick(s) late: the ramp begins on 100, 94 ticks into the file (the voice's word ends by 94; the stop is 94)
+held 6, the stop row read 5 tick(s) late: the ramp begins on 100, 94 ticks into the file (the voice's word ends by 94; the stop is 94)
+held 26, the stop row read 1 tick(s) late: the ramp begins on 106, 80 ticks into the file (the voice's word ends by 80; the stop is 94)
+held 26, the stop row read 6 tick(s) late: the ramp begins on 106, 80 ticks into the file (the voice's word ends by 80; the stop is 94)
+held 26, the stop row read 11 tick(s) late: the ramp begins on 106, 80 ticks into the file (the voice's word ends by 80; the stop is 94)
+
+ ✓ |unit| tests/talk.wordcut-late.test.ts > a held word's cut: the stop row read late > read late by fewer ticks than the rest of the held voice's word: the voice is still ended at that word's end, not later 152ms
+stdout | tests/talk.wordcut-late.test.ts > a held word's cut: the stop row read late > read late by the rest of its word or more (a voice between two words: by any number of ticks): the voice is ended on the tick the row is read, as an unheld voice is
+MEASURED the stop row read late, the rest of the word or more:
+held 6, read 6 late: the ramp begins on 100 (read on 100), 94 ticks into the file; not held, read 6 late: on 100
+held 6, read 9 late: the ramp begins on 103 (read on 103), 97 ticks into the file; not held, read 9 late: on 103
+held 30, read 1 late: the ramp begins on 95 (read on 95), 65 ticks into the file; not held, read 1 late: on 95
+held 30, read 12 late: the ramp begins on 106 (read on 106), 76 ticks into the file; not held, read 12 late: on 106
+held 30, read 29 late: the ramp begins on 123 (read on 123), 93 ticks into the file; not held, read 29 late: on 123
+held 30, read 30 late: the ramp begins on 124 (read on 124), 94 ticks into the file; not held, read 30 late: on 124
+held 30, read 45 late: the ramp begins on 139 (read on 139), 109 ticks into the file; not held, read 45 late: on 139
+
+stdout | tests/talk.wordcut-late.test.ts > a held word's cut: the stop row read late > the stop row and the same man's next line read in one late batch: the old voice at its word's end, the next line as it ends, no later
+MEASURED one late batch with the stop row and the next line:
+held 6, both rows read 2 late (on 96): the old ramp begins on 100, 94 ticks into its file; the next line starts on 100, 0 ticks into its file
+held 30, both rows read 10 late (on 104): the old ramp begins on 104, 74 ticks into its file; the next line starts on 104, 0 ticks into its file
+held 6, both rows read 6 late (on 100): the old ramp begins on 100, 94 ticks into its file; the next line starts on 100, 0 ticks into its file
+held 30, both rows read 40 late (on 134): the old ramp begins on 134, 104 ticks into its file; the next line starts on 134, 40 ticks into its file
+held 26, both rows read 3 late (on 97): the old ramp begins on 106, 80 ticks into its file; the next line starts on 106, 0 ticks into its file
+
+stdout | tests/talk.wordcut-late.test.ts > a held word's cut: the same man's next line comes a tick or more after the stop row > it starts when the held word's ramp begins, or on its own tick where that is later: never before, never past
+MEASURED the same man's next line after the stop row:
+held 6, the next row 0 tick(s) after the stop row: the old ramp begins on 100 (94 into its file); the next line starts on 100 (its own tick 94), 0 into its file, waited 6
+held 6, the next row 1 tick(s) after the stop row: the old ramp begins on 100 (94 into its file); the next line starts on 100 (its own tick 95), 0 into its file, waited 5
+held 6, the next row 3 tick(s) after the stop row: the old ramp begins on 100 (94 into its file); the next line starts on 100 (its own tick 97), 0 into its file, waited 3
+held 6, the next row 5 tick(s) after the stop row: the old ramp begins on 100 (94 into its file); the next line starts on 100 (its own tick 99), 0 into its file, waited 1
+held 6, the next row 6 tick(s) after the stop row: the old ramp begins on 100 (94 into its file); the next line starts on 100 (its own tick 100), 0 into its file, waited 0
+held 6, the next row 8 tick(s) after the stop row: the old ramp begins on 100 (94 into its file); the next line starts on 102 (its own tick 102), 0 into its file, waited 0
+held 6, the next row 15 tick(s) after the stop row: the old ramp begins on 100 (94 into its file); the next line starts on 109 (its own tick 109), 0 into its file, waited 0
+held 30, the next row 0 tick(s) after the stop row: the old ramp begins on 94 (64 into its file); the next line starts on 94 (its own tick 94), 0 into its file, waited 0
+held 30, the next row 1 tick(s) after the stop row: the old ramp begins on 94 (64 into its file); the next line starts on 95 (its own tick 95), 0 into its file, waited 0
+held 30, the next row 3 tick(s) after the stop row: the old ramp begins on 94 (64 into its file); the next line starts on 97 (its own tick 97), 0 into its file, waited 0
+held 30, the next row 29 tick(s) after the stop row: the old ramp begins on 94 (64 into its file); the next line starts on 123 (its own tick 123), 0 into its file, waited 0
+held 30, the next row 30 tick(s) after the stop row: the old ramp begins on 94 (64 into its file); the next line starts on 124 (its own tick 124), 0 into its file, waited 0
+held 30, the next row 32 tick(s) after the stop row: the old ramp begins on 94 (64 into its file); the next line starts on 126 (its own tick 126), 0 into its file, waited 0
+held 30, the next row 39 tick(s) after the stop row: the old ramp begins on 94 (64 into its file); the next line starts on 133 (its own tick 133), 0 into its file, waited 0
+held 26, the next row 0 tick(s) after the stop row: the old ramp begins on 106 (80 into its file); the next line starts on 106 (its own tick 94), 0 into its file, waited 12
+held 26, the next row 1 tick(s) after the stop row: the old ramp begins on 106 (80 into its file); the next line starts on 106 (its own tick 95), 0 into its file, waited 11
+held 26, the next row 3 tick(s) after the stop row: the old ramp begins on 106 (80 into its file); the next line starts on 106 (its own tick 97), 0 into its file, waited 9
+held 26, the next row 25 tick(s) after the stop row: the old ramp begins on 106 (80 into its file); the next line starts on 119 (its own tick 119), 0 into its file, waited 0
+held 26, the next row 26 tick(s) after the stop row: the old ramp begins on 106 (80 into its file); the next line starts on 120 (its own tick 120), 0 into its file, waited 0
+held 26, the next row 28 tick(s) after the stop row: the old ramp begins on 106 (80 into its file); the next line starts on 122 (its own tick 122), 0 into its file, waited 0
+held 26, the next row 35 tick(s) after the stop row: the old ramp begins on 106 (80 into its file); the next line starts on 129 (its own tick 129), 0 into its file, waited 0
+
+ ✓ |unit| tests/talk.wordcut-late.test.ts > a held word's cut: the stop row read late > read late by the rest of its word or more (a voice between two words: by any number of ticks): the voice is ended on the tick the row is read, as an unheld voice is 60ms
+ ✓ |unit| tests/talk.wordcut-late.test.ts > a held word's cut: the stop row read late > the stop row and the same man's next line read in one late batch: the old voice at its word's end, the next line as it ends, no later 29ms
+ ✓ |unit| tests/talk.wordcut-late.test.ts > a held word's cut: the same man's next line comes a tick or more after the stop row > it starts when the held word's ramp begins, or on its own tick where that is later: never before, never past 98ms
+stdout | tests/talk.wordcut-late.test.ts > a held word's cut: nothing stale is brought back > a line whose play row and stop row are read in one late batch is ended at once, marked or not, and the two are the same
+MEASURED play row and stop row in one batch (read on 94): marked [{"when":94,"offset":94,"stopped":98}]; not marked [{"when":94,"offset":94,"stopped":98}]
+
+stdout | tests/talk.wordcut-late.test.ts > a held word's cut: nothing stale is brought back > the page stands still past the late end: the voice's level falls at its word's end all the same, and the next line starts on the first step after with no wait
+MEASURED a stall of 40 ticks after the stop row (held 26, its word ends 12 ticks on): the old ramp begins on 106; the next line starts on 135
+
+ ✓ |unit| tests/talk.wordcut-late.test.ts > a held word's cut: the same man's next line comes a tick or more after the stop row > not held: the next line starts on its own tick whatever the gap (the control) 11ms
+ ✓ |unit| tests/talk.wordcut-late.test.ts > a held word's cut: the same man's next line comes a tick or more after the stop row > an unmarked stop of a held voice: ended on the row's tick, and the next line a tick or more after starts on its own tick 9ms
+ ✓ |unit| tests/talk.wordcut-late.test.ts > a held word's cut: nothing stale is brought back > a line whose play row and stop row are read in one late batch is ended at once, marked or not, and the two are the same 7ms
+ ✓ |unit| tests/talk.wordcut-late.test.ts > a held word's cut: nothing stale is brought back > the same batch with the file not decoded: the line never starts, marked or not 19ms
+ ✓ |unit| tests/talk.wordcut-late.test.ts > a held word's cut: nothing stale is brought back > the page stands still past the late end: the voice's level falls at its word's end all the same, and the next line starts on the first step after with no wait 5ms
+stdout | tests/talk.heldcut.test.ts > a voice held for its decode and then stopped by the talk's stop row (measure only) > not held: the ramp begins on the talk's stop tick in the file, 'like' whole
+MEASURED D4.05 not held: the talk's stop 94 ticks in; the ramp runs 94.00..98.00 ticks of the file; the last whole word 'like', cut inside no word
+
+ ✓ |unit| tests/talk.heldcut.test.ts > a voice held for its decode and then stopped by the talk's stop row (measure only) > not held: the ramp begins on the talk's stop tick in the file, 'like' whole 133ms
+stdout | tests/talk.heldcut.test.ts > a voice held for its decode and then stopped by the talk's stop row (measure only) > held 1, 2, 6 and 30 ticks: the voice is ended at the end of the word it is saying when the stop row is read, inside no word and never past the talk's stop place
+MEASURED D4.05, the talk's stop 94 ticks in (the end of 'like'):
+held 1 tick(s) (17 ms): the voice is 93 ticks into its file when the stop row is read, the word it is saying ends by 94; the ramp runs 94.00..98.00 ticks of the file (the talk's stop is 94); the last whole word 'like'; the ramp begins inside no word; it goes on 1.00 tick(s) after the row is read
+held 2 tick(s) (33 ms): the voice is 92 ticks into its file when the stop row is read, the word it is saying ends by 94; the ramp runs 94.00..98.00 ticks of the file (the talk's stop is 94); the last whole word 'like'; the ramp begins inside no word; it goes on 2.00 tick(s) after the row is read
+held 6 tick(s) (100 ms): the voice is 88 ticks into its file when the stop row is read, the word it is saying ends by 94; the ramp runs 94.00..98.00 ticks of the file (the talk's stop is 94); the last whole word 'like'; the ramp begins inside no word; it goes on 6.00 tick(s) after the row is read
+held 30 tick(s) (500 ms): the voice is 64 ticks into its file when the stop row is read, the word it is saying ends by 64; the ramp runs 64.00..68.00 ticks of the file (the talk's stop is 94); the last whole word 'doesn't'; the ramp begins inside no word; it goes on 0.00 tick(s) after the row is read
+
+stdout | tests/talk.heldcut.test.ts > a voice held for its decode and then stopped by the talk's stop row (measure only) > still held when the stop row comes: the voice never starts, and is counted neither skipped nor late
+MEASURED D4.05 still held on the stop tick: started false; stats started 0, waiting for a file 0, skipped 0, late 0
+
+ ✓ |unit| tests/talk.heldcut.test.ts > a voice held for its decode and then stopped by the talk's stop row (measure only) > held 1, 2, 6 and 30 ticks: the voice is ended at the end of the word it is saying when the stop row is read, inside no word and never past the talk's stop place 18ms
+ ✓ |unit| tests/talk.heldcut.test.ts > a voice held for its decode and then stopped by the talk's stop row (measure only) > still held when the stop row comes: the voice never starts, and is counted neither skipped nor late 3ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > THE TICK: the newer line starts on the tick the older one ends by the night; the older one's file lands on that tick: it is not started, the newer runs untouched, and it is counted late 141ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: the older one's file lands 30 ticks after the newer started: not started, counted late once, the newer untouched 9ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: a held line with nothing newer under its key starts once at its own first sample when its file lands 9ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: the same key only: another man's line starting lets a held line be; both are started, neither ended 8ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: the newer line held too: it takes the key, and when both files land it alone starts, once, at its first sample 8ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT, THE TAIL: the older one's file lands one tick before the newer row: it starts at its first sample, and the newer waits by its lag and then starts 10ms
+ ✓ |unit| tests/talk.heldunheard.test.ts > a held line that leaves its wait unheard is counted, and the count changes nothing that plays > its stop row comes while its file is on its way: counted once, named, and never started when the file lands 132ms
+stdout | tests/talk.heldunheard.test.ts > a held line that leaves its wait unheard is counted, and the count changes nothing that plays > MEASURE: the man's next line is here and starts while the first is still held, no stop row written; then the first one's file lands
+MEASURED first line held, the next (file here) said on tick 30, the first one's file landing on tick 40: starts after the second row 1, starts in the end 1, started 1, heldUnheard 0, rows []; stops written none
+
+ ✓ |unit| tests/talk.heldunheard.test.ts > a held line that leaves its wait unheard is counted, and the count changes nothing that plays > its file lands while it is held: not counted, and it starts once, at its own first sample 6ms
+ ✓ |unit| tests/talk.heldunheard.test.ts > a held line that leaves its wait unheard is counted, and the count changes nothing that plays > the man's next line comes while the first is still held, its own file on its way too: the first is counted, the second starts once 3ms
+ ✓ |unit| tests/talk.heldunheard.test.ts > a held line that leaves its wait unheard is counted, and the count changes nothing that plays > MEASURE: the man's next line is here and starts while the first is still held, no stop row written; then the first one's file lands 4ms
+stdout | tests/B16775/reply.test.ts > the late held last word finishes before the reply's first, within one tick of need
+{
+  end: 2.4290000000000003,
+  first: 2.4419999999999997,
+  gapSeconds: 0.012999999999999456,
+  a: { when: 0.8, offset: 0 },
+  b: { when: 2.3, offset: 0 }
+}
+
+ ✓ |unit| tests/B16775/reply.test.ts > the late held last word finishes before the reply's first, within one tick of need 123ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"hold":0} 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"hold":16} 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"unchecked":true} 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"noWords":true} 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"different":true} 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"cue":true} 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"cut":true} 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"loop":true} 2ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"stop":"hard"} 2ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"stop":"word"} 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"due":80} 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > leaves a noncandidate unchanged: {"seek":2} 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > does not reopen a sight-only caption 2ms
+ ✓ |unit| tests/B16775/reply.test.ts > same-speaker tail remains the existing wait 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > uses the audio clock, not a stale lag left over after a stall 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > a target decoded 6 ticks later consumes the gap, never seeks 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > a target decoded 24 ticks later consumes the gap, never seeks 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > an expired target is not revived 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > the scheduled reply is cancelled before first sample: stop 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > the scheduled reply is cancelled before first sample: replace 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > the scheduled reply is cancelled before first sample: silent 1ms
+ ✓ |unit| tests/B16775/reply.test.ts > the scheduled reply is cancelled before first sample: leave 1ms
+stdout | tests/talk.wordrest.test.ts > on every tick of every timed line the player's rest of the word is the talk's end of the word, less the place
+RECEIPT word rest: lines with checked word times 597; ticks asked 82258; of them inside a word 44065; the longest rest of a word 60 ticks; the two differ on 0 []; times the talk has and the player's list has not 0 []; the other way 0 []
+
+ ✓ |unit| tests/talk.wordrest.test.ts > on every tick of every timed line the player's rest of the word is the talk's end of the word, less the place 27ms
+ ✓ |unit| tests/talk.wordrest.test.ts > no checked times, times that did not pass, no words, or a row not played at the file's own rate: no rest, the voice is ended on the row's tick 1ms
+
+ Test Files  9 passed (9)
+      Tests  72 passed (72)
+   Start at  10:10:41
+   Duration  178.86s (transform 2.41s, setup 0ms, import 7.16s, tests 170.23s, environment 1ms)
+
+vitest=0
+tests/B16775/reply.test.ts(56,45): error TS2322: Type 'boolean' is not assignable to type 'true'.
+tsc=1
