@@ -1,0 +1,103 @@
+
+> vr-poker@0.0.0 test
+> vitest run --project=unit tests/B16476/paired-cut.test.ts tests/B16480/stale-shot.test.ts tests/B16483/cut-track.test.ts tests/B16485/origin.test.ts tests/B16491/peanut-cut.test.ts tests/clippers-dual/voices.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/B16493[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/clippers-dual/voices.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 174[2mms[22m[39m
+[90mstdout[2m | tests/B16483/cut-track.test.ts[2m > [22m[2mleft first; off keeps one shipped cut on the surviving seat
+[22m[39m{"first":"left","exit":"off","shares":[0,0,-0.5955585734296994,-0.5955585759287308],"pcm":"253f907e989500b6b40d825c351e1e32a2be28c3cded08cc0e9a344910a1cae1","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+[90mstdout[2m | tests/B16480/stale-shot.test.ts[2m > [22m[2mdoes not thaw an expired paid string under the later live table
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/B16476/paired-cut.test.ts[2m > [22m[2mleft starts; off leaves only the surviving cutter audible
+[22m[39m{"first":"left","how":"off","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0]}
+
+[90mstdout[2m | tests/B16476/paired-cut.test.ts[2m > [22m[2mleft starts; lost leaves only the surviving cutter audible
+[22m[39m{"first":"left","how":"lost","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0]}
+
+[90mstdout[2m | tests/B16483/cut-track.test.ts[2m > [22m[2mleft first; lost keeps one shipped cut on the surviving seat
+[22m[39m{"first":"left","exit":"lost","shares":[0,0,-0.5955585734296994,-0.5955585759287308],"pcm":"253f907e989500b6b40d825c351e1e32a2be28c3cded08cc0e9a344910a1cae1","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+[90mstdout[2m | tests/B16476/paired-cut.test.ts[2m > [22m[2mleft starts; drop leaves only the surviving cutter audible
+[22m[39m{"first":"left","how":"drop","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0]}
+
+[90mstdout[2m | tests/B16476/paired-cut.test.ts[2m > [22m[2mleft starts; other off leaves only the surviving cutter audible
+[22m[39m{"first":"left","how":"other off","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[0,0.74,-0.39999999999999997]}
+
+[90mstdout[2m | tests/B16476/paired-cut.test.ts[2m > [22m[2mright starts; off leaves only the surviving cutter audible
+[22m[39m{"first":"right","how":"off","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[0,0.74,-0.39999999999999997]}
+
+[90mstdout[2m | tests/B16476/paired-cut.test.ts[2m > [22m[2mright starts; lost leaves only the surviving cutter audible
+[22m[39m{"first":"right","how":"lost","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[0,0.74,-0.39999999999999997]}
+
+[90mstdout[2m | tests/B16476/paired-cut.test.ts[2m > [22m[2mright starts; drop leaves only the surviving cutter audible
+[22m[39m{"first":"right","how":"drop","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[0,0.74,-0.39999999999999997]}
+
+[90mstdout[2m | tests/B16476/paired-cut.test.ts[2m > [22m[2mright starts; other off leaves only the surviving cutter audible
+[22m[39m{"first":"right","how":"other off","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16476/paired-cut.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1684[2mms[22m[39m
+   [33m[2m✓[22m[39m left starts; lost leaves only the surviving cutter audible [33m 1168[2mms[22m[39m
+[90mstdout[2m | tests/B16483/cut-track.test.ts[2m > [22m[2mleft first; drop keeps one shipped cut on the surviving seat
+[22m[39m{"first":"left","exit":"drop","shares":[0,0,-0.5955585734296994,-0.5955585759287308],"pcm":"253f907e989500b6b40d825c351e1e32a2be28c3cded08cc0e9a344910a1cae1","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+[90mstdout[2m | tests/B16483/cut-track.test.ts[2m > [22m[2mleft first; opposite keeps one shipped cut on the surviving seat
+[22m[39m{"first":"left","exit":"opposite","shares":[0,0,0,0],"pcm":"405d46e8a3716b0b5bc30ae267e379da92bb417455dabb48a2201fc7575a9f58","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+[90mstdout[2m | tests/B16483/cut-track.test.ts[2m > [22m[2mright first; off keeps one shipped cut on the surviving seat
+[22m[39m{"first":"right","exit":"off","shares":[-0.5955585761437053,-0.595558575235453,0,0],"pcm":"fc4f90437f8ca74d168827f13d6f1576a0c5a54c43492e6db3927029ea2533cc","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+[90mstdout[2m | tests/B16483/cut-track.test.ts[2m > [22m[2mright first; lost keeps one shipped cut on the surviving seat
+[22m[39m{"first":"right","exit":"lost","shares":[-0.5955585761437053,-0.595558575235453,0,0],"pcm":"fc4f90437f8ca74d168827f13d6f1576a0c5a54c43492e6db3927029ea2533cc","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+[90mstdout[2m | tests/B16483/cut-track.test.ts[2m > [22m[2mright first; drop keeps one shipped cut on the surviving seat
+[22m[39m{"first":"right","exit":"drop","shares":[-0.5955585761437053,-0.595558575235453,0,0],"pcm":"fc4f90437f8ca74d168827f13d6f1576a0c5a54c43492e6db3927029ea2533cc","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+[90mstdout[2m | tests/B16483/cut-track.test.ts[2m > [22m[2mright first; opposite keeps one shipped cut on the surviving seat
+[22m[39m{"first":"right","exit":"opposite","shares":[-0.5955585758319424,-0.5955585760961968,-0.5955585734024041,-0.5955585785714185],"pcm":"4018a706c9b75c083178262a24deac355774350d33a5ae28e3d407567b75e77f","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+[90mstdout[2m | tests/B16480/stale-shot.test.ts[2m > [22m[2mdoes not thaw an expired paid string under the later live table
+[22m[39mSHOT80 {"tick":940,"take":0,"live":{"tick":944,"audio":16.733333333333665,"state":"suspended","stopped":null,"connected":true,"starts":1},"justBefore":{"tick":1180,"audio":16.733333333333665,"state":"suspended","stopped":null,"connected":true,"starts":1},"atEnd":{"tick":1181,"audio":16.733333333333665,"state":"suspended","stopped":16.733333333333665,"connected":false,"starts":1},"beforeRetry":{"tick":1211,"audio":16.733333333333665,"state":"suspended","stopped":16.733333333333665,"connected":false,"starts":1},"beforeDraw":{"tick":1211,"audio":16.733333333333665,"state":"running","stopped":16.733333333333665,"connected":false,"starts":1}}
+
+[90mstdout[2m | tests/B16485/origin.test.ts[2m > [22m[2mscript cut only, simultaneous join
+[22m[39m{"label":"script cut only, simultaneous join","start":1201,"end":1207,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":true,"donnieMustacheWhole":false,"vinceHairCut":false,"donnieMulletMask":1},"owner":null,"after":null,"heard":[0.39999999999999997,0.74,0],"expected":[0.39999999999999997,0.74,0],"hooks":[{"id":"clip.cut","tick":1201,"source":"Donnie","key":"clip.cut","loop":true},{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.buzz","tick":1201,"source":"thing:bought.1","key":"clip.buzz","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+[90mstdout[2m | tests/B16485/origin.test.ts[2m > [22m[2mscript motor and cut, simultaneous join
+[22m[39m{"label":"script motor and cut, simultaneous join","start":1201,"end":1207,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":true,"donnieMustacheWhole":false,"vinceHairCut":false,"donnieMulletMask":1},"owner":null,"after":null,"heard":[0.39999999999999997,0.74,0],"expected":[0.39999999999999997,0.74,0],"hooks":[{"id":"clip.on","tick":1201,"source":"clippers"},{"id":"clip.buzz","tick":1201,"source":"clippers","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Donnie","key":"clip.cut","loop":true},{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+[90mstdout[2m | tests/B16485/origin.test.ts[2m > [22m[2mscript motor and cut, next tick join
+[22m[39m{"label":"script motor and cut, next tick join","start":1201,"end":1208,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":true,"donnieMustacheWhole":false,"vinceHairCut":false,"donnieMulletMask":1},"owner":null,"after":null,"heard":[0.39999999999999997,0.74,0],"expected":[0.39999999999999997,0.74,0],"hooks":[{"id":"clip.on","tick":1201,"source":"clippers"},{"id":"clip.buzz","tick":1201,"source":"clippers","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Donnie","key":"clip.cut","loop":true},{"id":"clip.on","tick":1202,"source":"thing:bought.1"},{"id":"clip.on","tick":1204,"source":"thing:bought.2"},{"id":"clip.off","tick":1206,"source":"thing:bought.1"},{"id":"clip.off","tick":1208,"source":"thing:bought.2"},{"id":"clip.cut","tick":1208,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1208,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+[90mstdout[2m | tests/B16485/origin.test.ts[2m > [22m[2mscript motor, physical cut
+[22m[39m{"label":"script motor, physical cut","start":1201,"end":1207,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":true,"donnieMustacheWhole":true,"vinceHairCut":false,"donnieMulletMask":1},"owner":{"thing":"bought.1","man":"Donnie","since":1201},"after":{"thing":"bought.2","man":"Vince","since":1201},"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0],"hooks":[{"id":"clip.on","tick":1201,"source":"clippers"},{"id":"clip.buzz","tick":1201,"source":"clippers","key":"clip.buzz","loop":true},{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.cut","tick":1201,"source":"Donnie","key":"clip.cut","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+[90mstdout[2m | tests/B16485/origin.test.ts[2m > [22m[2mphysical motor and cut
+[22m[39m{"label":"physical motor and cut","start":1201,"end":1207,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":true,"donnieMustacheWhole":true,"vinceHairCut":false,"donnieMulletMask":1},"owner":{"thing":"bought.1","man":"Donnie","since":1201},"after":{"thing":"bought.2","man":"Vince","since":1201},"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0],"hooks":[{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.buzz","tick":1201,"source":"thing:bought.1","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Donnie","key":"clip.cut","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16485/origin.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 340[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16483/cut-track.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 3841[2mms[22m[39m
+   [33m[2m✓[22m[39m left first; off keeps one shipped cut on the surviving seat [33m 468[2mms[22m[39m
+   [33m[2m✓[22m[39m left first; lost keeps one shipped cut on the surviving seat [33m 1371[2mms[22m[39m
+   [33m[2m✓[22m[39m left first; drop keeps one shipped cut on the surviving seat [33m 307[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps direct and legacy plays static and never follows a stop or a stray set [33m 336[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 4308[2mms[22m[39m
+   [33m[2m✓[22m[39m does not thaw an expired paid string under the later live table [33m 3505[2mms[22m[39m
+[90mstdout[2m | tests/B16491/peanut-cut.test.ts[2m > [22m[2mDonnie peanut reply: same tick
+[22m[39m{"when":"same tick","start":1201,"change":1205,"end":1207,"owner":{"thing":"bought.1","man":"Sal","since":1201},"after":{"thing":"bought.2","man":"Vince","since":1201},"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0],"hooks":[{"id":"peanut.land","tick":1201,"source":"Donnie"},{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.buzz","tick":1201,"source":"thing:bought.1","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Sal","key":"clip.cut","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+[90mstdout[2m | tests/B16491/peanut-cut.test.ts[2m > [22m[2mDonnie peanut reply: previous tick
+[22m[39m{"when":"previous tick","start":1201,"change":1205,"end":1207,"owner":{"thing":"bought.1","man":"Sal","since":1201},"after":{"thing":"bought.2","man":"Vince","since":1201},"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0],"hooks":[{"id":"peanut.land","tick":1200,"source":"Donnie"},{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.buzz","tick":1201,"source":"thing:bought.1","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Sal","key":"clip.cut","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+[90mstdout[2m | tests/B16491/peanut-cut.test.ts[2m > [22m[2mDonnie peanut reply: none
+[22m[39m{"when":"none","start":1201,"change":1205,"end":1207,"owner":{"thing":"bought.1","man":"Sal","since":1201},"after":{"thing":"bought.2","man":"Vince","since":1201},"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0],"hooks":[{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.buzz","tick":1201,"source":"thing:bought.1","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Sal","key":"clip.cut","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16491/peanut-cut.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 214[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m56 passed[39m[22m[90m (56)[39m
+[2m   Start at [22m 14:53:27
+[2m   Duration [22m 8.65s[2m (transform 7.82s, setup 0ms, import 12.97s, tests 10.56s, environment 1ms)[22m
+
