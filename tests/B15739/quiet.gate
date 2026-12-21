@@ -1,0 +1,18 @@
+2026-12-20T23:18:26,653234883-07:00
+c31d7f700b3cbfa4b333f2b67dd00f4744f7fcb5
+b3aefeb287f0893810ae66bdec5430b1719d3050
+14 keys, 15 hashes, 16 blobs verified
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+26542583f40edb08c0f2e0e94d8dc9980ca6dd57b7709e2a46772243ec5f8a8b  tsconfig.json
+c862591b4d248ad4efe3b0fbcab3100a0a72d45e2ac84b1039ae1fafa4cad40a  tests/B15737/quiet.test.ts
+0a57784901b8fc502ab37659e1c23db27648bedf33948b91041e094f123d458f  src/faces/wordless.ts
+      Avail
+10417704960
+BD quiet start 3, estimate 10s cap 20s
+timeout -s KILL 20 npm test -- --maxWorkers=1 tests/B15737/quiet.test.ts
+2026-12-20T23:18:29,077145150-07:00
+2026-12-20T23:18:34,397665531-07:00
+exit=0
+      Avail
+10417700864

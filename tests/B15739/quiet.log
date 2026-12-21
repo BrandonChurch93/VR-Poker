@@ -1,0 +1,12 @@
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15737/quiet.test.ts
+
+
+ RUN  v4.1.12 [checkout]
+
+ ✓  unit  tests/B15737/quiet.test.ts (5 tests) 34ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  23:18:31
+   Duration  2.92s (transform 2.15s, setup 0ms, import 2.72s, tests 34ms, environment 0ms)
