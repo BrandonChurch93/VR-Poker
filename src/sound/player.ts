@@ -1604,6 +1604,14 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         } else if (v.panner && (v.row.id === "rocket.launch" || v.row.id === "rocket.skitter")) {
           const at = flights.get(v.row)?.(world.tick, world.shop);
           if (at) place(v.panner, at);
+        } else if (v.panner && v.row.id === "clip.cut" && v.row.loop && keyed.get("clip.cut") === v) {
+          // Keep the original event and audio clock. Only the live voice of
+          // this play follows a change of seat, never an earlier fade tail.
+          const cut = world.shop.clipperCut;
+          if (cut && cut.since === v.row.tick) {
+            const at = placeOf("seat:" + cut.man, world, config);
+            if (at) place(v.panner, at);
+          }
         } else if (v.panner && motorPlay(v.row)) {
           // A stopped voice in the loose fade tail must never follow a restart.
           if (keyed.get("clip.buzz") !== v) continue;

@@ -1194,6 +1194,9 @@ export interface ShopSlice {
   /** One hand-started clip.buzz. "since" is the absolute play tick, unchanged
    * across owner transfers. Absent for anonymous plays, stops and older takes. */
   clipperMotor?: { thing: string; since: number };
+  /** The shared cutting loop can outlive the first blade's contact. The
+   * motor may still be on that blade, so its owner is not the cut owner. */
+  clipperCut?: { thing: string; man: ManName; since: number };
   /** The active nozzle, even when the first sound row is older than the effects log. */
   sprayStream?: { thing: string | null; since: number };
   /** Last time Sal found no stack to fine tonight. A silent look, not a debt. */

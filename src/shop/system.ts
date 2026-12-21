@@ -1018,6 +1018,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       workMemory = newWorkMemory();
       motorPairs.clear();
       delete world.shop.clipperMotor;
+      delete world.shop.clipperCut;
       noiseMemory = newNoiseMemory();
       stickMemory = newStickMemory();
       delete world.shop.salDartBounces;
@@ -1086,6 +1087,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           workMemory.buzzing.clear();
           motorPairs.clear();
           delete world.shop.clipperMotor;
+          delete world.shop.clipperCut;
           workMemory.cutting.clear();
           workMemory.cuttingVoices.clear();
           workMemory.clipKept.clear();
@@ -1477,8 +1479,21 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // Private hooks still have exact order names. World audio rows keep
       // their original generic source and the single shared play/stop.
       let motor = world.shop.clipperMotor;
+      let cut = world.shop.clipperCut;
       for (let i = firstHook; i < soundCursor; i++) {
         const hook = engine.sounds[i]!;
+        if (hook.id === "clip.cut" && hook.key === "clip.cut") {
+          cut = undefined;
+          if (hook.loop && (hook.action ?? "play") === "play" && hook.tick === safeTick) {
+            for (const thing of workMemory.cuttingVoices) {
+              const man = workMemory.clipKept.get(thing)?.heard?.man;
+              if (man && man === hook.source) {
+                cut = { thing, man, since: hook.tick };
+                break;
+              }
+            }
+          }
+        }
         if (hook.id !== "clip.on" && hook.id !== "clip.buzz") continue;
         const id = hook.source?.startsWith(THING_SOURCE) ? hook.source.slice(THING_SOURCE.length) : "";
         if (hook.id === "clip.on") {
@@ -1498,6 +1513,17 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       }
       if (motor) world.shop.clipperMotor = motor;
       else if (world.shop.clipperMotor) delete world.shop.clipperMotor;
+      // Only accepted cuts enter cuttingVoices. Keep the first contact while
+      // it lasts, even if the other pair starts cutting or the Set reorders.
+      if (cut) {
+        const contacts = workMemory.cuttingVoices;
+        const thing = contacts.has(cut.thing) ? cut.thing : contacts.values().next().value;
+        const man = thing && workMemory.clipKept.get(thing)?.heard?.man;
+        if (!thing || !man) cut = undefined;
+        else if (thing !== cut.thing || man !== cut.man) cut = { thing, man, since: cut.since };
+      }
+      if (cut) world.shop.clipperCut = cut;
+      else if (world.shop.clipperCut) delete world.shop.clipperCut;
       stepMountedImpact(world, safeTick, engine.config.clock.tickHz);
       stepHeldImpact(world, safeTick, engine.config.clock.tickHz, ignition);
       // The visible blast starts and ends on the just-published tick (engine.step advanced it).
