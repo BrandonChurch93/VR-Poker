@@ -1,0 +1,19 @@
+0.213 Tesla T4, 620.70.10
+4.999 {'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'lost': False, 'version': 'WebGL 2.0 (OpenGL ES 3.0 Chromium)', 'glsl': 'WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)', 'failed': None}
+30.096 seated tick=28 help=False holds=None,None cash=200 pot=0
+31.908 ['ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 28, {'calls': 150, 'triangles': 327886, 'points': 0, 'lines': 0, 'samples': 1, 'geometries': 79, 'textures': 128, 'programs': 131, 'perSample': {'calls': 148, 'triangles': 327882}, 'built': None}, {'webgl': 'enabled'}]
+33.080 First stereo unit passed
+90.184 ante tick=3619 help=False holds=None,None cash=200 pot=30
+91.900 IWER gesture pick
+92.665 picked tick=3764 help=False holds=stack.You.14,None cash=200 pot=30
+94.559 IWER gesture pay
+96.771 paid tick=4006 help=False holds=None,None cash=190 pot=40
+115.384 dealt tick=5119 help=False holds=None,None cash=190 pot=40
+117.453 IWER gesture fan
+118.882 fan tick=5325 help=False holds=None,fan.You cash=190 pot=40
+120.733 IWER gesture fold
+123.768 folded tick=5613 help=False holds=None,None cash=190 pot=40
+165.545 pot tick=8084 help=False holds=None,None cash=190 pot=160
+180.664 second-ante tick=8980 help=False holds=None,None cash=190 pot=30
+182.832 Observed event gaps (not inferred): 8
+183.615 Second ante request verified; no second payment
