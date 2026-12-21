@@ -1,0 +1,86 @@
+15
+free=9151787008
+
+ RUN  v4.1.12 <repo>
+
+stdout | tests/B16242/refund.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16242/refund.test.ts > one handling at the first visible refund hold, not the empty grab or the release
+{"take":4140,"leave":4340,"back":{"tick":4341,"hand":"Sal","to":"You","things":["stack.You.10","stack.You.12","stack.You.4","stack.You.6","stack.You.8"],"stacks":5},"since":4344,"grab":4360,"contacts":[["stack.You.10",{"tick":4373,"p":[-0.1461432666474923,0.7629999999999999,-0.012946924931824436],"release":4387}],["stack.You.12",{"tick":4373,"p":[-0.1461432666474923,0.7689999999999999,-0.012946924931824436],"release":4387}],["stack.You.4",{"tick":4373,"p":[-0.1461432666474923,0.7749999999999999,-0.012946924931824436],"release":4387}],["stack.You.6",{"tick":4373,"p":[-0.1461432666474923,0.7809999999999999,-0.012946924931824436],"release":4387}],["stack.You.8",{"tick":4373,"p":[-0.1461432666474923,0.7869999999999999,-0.012946924931824436],"release":4387}]],"lying":4401,"end":4502,"rows":[{"tick":4360,"action":"play","id":"money.handle","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.326772,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ × |unit| tests/B16242/refund.test.ts > one handling at the first visible refund hold, not the empty grab or the release 6622ms
+   → expected [ [ 'play', 4360, …(2) ] ] to deeply equal [ [ 'play', 4373, [ …(3) ], false ] ]
+ ✓ |unit| tests/B16242/refund.test.ts > normal change keeps its grab 2ms
+ × |unit| tests/B16242/refund.test.ts > no return, no handling 2ms
+   → expected [ [ 116, 'seat:Sal' ] ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16242/refund.test.ts > one handling at the first visible refund hold, not the empty grab or the release
+AssertionError: expected [ [ 'play', 4360, …(2) ] ] to deeply equal [ [ 'play', 4373, [ …(3) ], false ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "play",
+-     4373,
++     4360,
+      [
+-       -0.1461432666474923,
+-       0.7629999999999999,
+-       -0.012946924931824436,
++       0,
++       0.74,
++       -0.39999999999999997,
+      ],
+      false,
+    ],
+  ]
+
+ ❯ tests/B16242/refund.test.ts:70:61
+     68|     expect(lying).toBeGreaterThan(first.release);
+     69|     expect(w.tick).toBeGreaterThan(lying + 100);
+     70|     expect(rows.map(e => [e.action, e.tick, e.at, e.loop])).toEqual([[…
+       |                                                             ^
+     71|   } finally { off(); seated.leave(); }
+     72| }, 100_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/B16242/refund.test.ts > no return, no handling
+AssertionError: expected [ [ 116, 'seat:Sal' ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     116,
++     "seat:Sal",
++   ],
++ ]
+
+ ❯ tests/B16242/refund.test.ts:84:6
+     82|   for (w.tick = 100; w.tick < 152; w.tick++) system.step(w, stillInput…
+     83|   expect(w.sound.events.filter(e => e.id === "money.handle").map(e => …
+     84|     .toEqual(refund ? [] : [[116, "seat:Sal"]]);
+       |      ^
+     85| });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  10:54:44
+   Duration  11.24s (transform 3.48s, setup 0ms, import 4.39s, tests 6.67s, environment 0ms)
+
+
+real	0m13.753s
+user	0m17.652s
+sys	0m1.699s

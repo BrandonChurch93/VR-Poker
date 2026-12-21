@@ -1,0 +1,95 @@
+15
+free=9151696896
+sound:played: src/sound/PLAYED.md written: 89 rows, 89 played today by a line of the code, 0 planned (RULED by the lead), 0 UNKNOWN, 28 writer calls with no id read, 549 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 0 rows name more than one): . By phase: . Plan entries 0: RULED 0, PROPOSED 0, UNKNOWN 0; faults 0.
+15
+free=9151692800
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md written: 49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 549 files read.
+15
+free=9151692800
+
+ RUN  v4.1.12 <repo>
+
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the game's own is 89 rows of the list, and every one of them is in the table once 8ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 3ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) 1270ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) 1231ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 1312ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 1ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's 1324ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 1ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault 1279ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > a road that is no longer in the code is a failure of the tool, not a silence 1ms
+ ✓ |unit| tests/men.refund.test.ts > men.refund: the giver's rows for a price handed back, from made moves alone > a refund is answered only for his gesture for it; a roll's piece never for that gesture 5ms
+ ✓ |unit| tests/men.refund.test.ts > men.refund: the giver's rows for a price handed back, from made moves alone > he reads a price to hand back only while it stands in his hand, its way not ended, with no action written 1ms
+stdout | tests/men.refund.test.ts > men.refund: a price paid and given back on the leave (night.first live, seed 1987, boombox pressed on 4000) > he is free on the leave: he begins one gesture on his next steps and hands the price back
+MEN REFUND free seed 1987: take 4140 (5 stacks), leave +200, owedBack said 4341, stamp first 4341, 5 stacks; he was in "idle" 4320 to 4336. His asking in his inbox from -1, missing on 0 ticks before he began; "break a roll" ["refund"] begun 4344 (3 ticks after the action he was in, 3 after the price was given back); args off on 0 ticks, busy not null on 0. HAND CONTACT: touch 4373 let go 4387 (since +29 / +43), 75 stack ticks in his hand, nearest bone at the most 34.1 mm (stack.You.10 tick 4387 middle_3_R), over 60 mm on 0; seen with no hand of his at them before the let go: 0 stack ticks; after the let go to lying: 70 stack ticks; all lying 4402. ARM (his sleeve): wrist's longest step 39.8 mm (tick 4353); wrist from shoulder 0.9765 of the two bones at the most (bar 0.999); upper arm 295.000 to 295.000 mm, forearm 250.000 to 250.000 mm. THE TABLE had no wait to do: stamp written 4345 with "break a roll".
+
+ ✓ |unit| tests/men.refund.test.ts > men.refund: a price paid and given back on the leave (night.first live, seed 1987, boombox pressed on 4000) > he is free on the leave: he begins one gesture on his next steps and hands the price back 6149ms
+stdout | tests/men.refund.test.ts > men.refund: a price paid and given back on the leave (night.first live, seed 1987, boombox pressed on 4000) > he stands in his take on the leave: the take is whole, his asking stands while the price waits; handed back where the table waited
+MEN REFUND in the take seed 1987: take 4140 (5 stacks), leave +61, owedBack said 4261, stamp first 4261, 5 stacks; he was in "take the money" 4020 to 4320. His asking in his inbox from 4264, missing on 0 ticks before he began; "break a roll" ["refund"] begun 4320 (0 ticks after the action he was in, 59 after the price was given back); args off on 0 ticks, busy not null on 0. HAND CONTACT: touch 4349 let go 4363 (since +29 / +43), 75 stack ticks in his hand, nearest bone at the most 33.4 mm (stack.You.10 tick 4363 middle_3_R), over 60 mm on 0; seen with no hand of his at them before the let go: 0 stack ticks; after the let go to lying: 70 stack ticks; all lying 4378. ARM (his sleeve): wrist's longest step 41.7 mm (tick 4320); wrist from shoulder 0.9794 of the two bones at the most (bar 0.999); upper arm 295.000 to 295.000 mm, forearm 250.000 to 250.000 mm. THE TABLE WAITED for his gesture: stamp written 4321 with "break a roll".
+
+ ✓ |unit| tests/men.refund.test.ts > men.refund: a price paid and given back on the leave (night.first live, seed 1987, boombox pressed on 4000) > he stands in his take on the leave: the take is whole, his asking stands while the price waits; handed back where the table waited 5349ms
+stdout | tests/men.refund.test.ts > men.refund: a price paid and given back on the leave (night.first live, seed 1987, boombox pressed on 4000) > he is busy in an ordinary break on the leave (made): that break is whole and no refund's; handed back after it where the table waited
+MEN REFUND in an ordinary break seed 1987: take 4140 (5 stacks), leave +200, owedBack said 4341, stamp first 4341, 5 stacks; he was in "idle" 4320 to 4336; MADE busy in an ordinary "break a roll" 4334 to 4386. His asking in his inbox from 4344, missing on 0 ticks before he began; "break a roll" ["refund"] begun 4388 (2 ticks after the action he was in, 47 after the price was given back); args off on 0 ticks, busy not null on 0. HAND CONTACT: touch 4417 let go 4431 (since +29 / +43), 75 stack ticks in his hand, nearest bone at the most 36.7 mm (stack.You.10 tick 4431 middle_3_R), over 60 mm on 0; seen with no hand of his at them before the let go: 0 stack ticks; after the let go to lying: 70 stack ticks; all lying 4446. ARM (his sleeve): wrist's longest step 39.7 mm (tick 4397); wrist from shoulder 0.9705 of the two bones at the most (bar 0.999); upper arm 295.000 to 295.000 mm, forearm 250.000 to 250.000 mm. THE TABLE WAITED for his gesture: stamp written 4389 with "break a roll"; the ordinary break cut -1, its args changed on 0 ticks, the giver answered a refund for it on 0.
+
+ ✓ |unit| tests/men.refund.test.ts > men.refund: a price paid and given back on the leave (night.first live, seed 1987, boombox pressed on 4000) > he is busy in an ordinary break on the leave (made): that break is whole and no refund's; handed back after it where the table waited 4942ms
+stdout | tests/sound.finetaken.test.ts > the fine taken > in the gag temper.sal.3: money.handle plays where the table says a stack was taken, and nowhere else
+MEASURED (the gag temper.sal.3): the fine said on tick 545; "take the money" from tick 676 to 976; the table keeps the money owed: true; its rows of a take on 796 (money.fine); money.handle played on 796
+
+ ✓ |unit| tests/sound.finetaken.test.ts > the fine taken > by the rule: both cues are money.handle; the mark sounds only where the table keeps no money owed 5ms
+ ✓ |unit| tests/sound.finetaken.test.ts > the fine taken > a row as the table writes it: one play at where the stack lay, on that tick; no row, no play; the mark adds none 22ms
+ ✓ |unit| tests/sound.finetaken.test.ts > the fine taken > in the gag temper.sal.3: money.handle plays where the table says a stack was taken, and nowhere else 2598ms
+stdout | tests/sound.finetaken.test.ts > the fine and the price with Sal's seated giver (B8306) > one physical receipt and one money.handle per fine or price, on its tick and at its place
+MEASURED with Sal's seated giver, the fine (the gag temper.sal.3): money spent on 545; Sal's "take the money" from 676; take rows on 796 (money.fine); money.handle played on 796; stacks still owed 0
+MEASURED the fine (the gag temper.sal.3): the take 676 to 976; the receipt 796 (money.fine), 120 ticks in; other sounds of money in the take: none
+MEASURED with Sal's seated giver, a price (night.later, seed 1987, shop.buy:lighter pressed on tick 30): money spent on 32; Sal's "take the money" from 36; take rows on 156 (money.price); money.handle played on 156; stacks still owed 0
+MEASURED a price (night.later, seed 1987, shop.buy:lighter pressed on tick 30): the take 36 to 336; the receipt 156 (money.price), 120 ticks in; other sounds of money in the take: none
+
+ ✓ |unit| tests/sound.finetaken.test.ts > the fine and the price with Sal's seated giver (B8306) > one physical receipt and one money.handle per fine or price, on its tick and at its place 6265ms
+stdout | tests/sound.finetaken.test.ts > the fine and the price with Sal's seated giver (B8306) > (5) a first fine, a second and five more in one night (night.later, seed 1987, Sal slapped nine times): each fine spent is one take row and one play of money.handle on it
+MEASURED nine slaps of Sal on 60, 300, 540, 1300, 1540, 1780, 2500, 2740, 2980: fines spent on 542, 1302, 2408, 2712, 3144, 3500, 3976; his takes from 676, 2108, 2412, 2844, 3200, 3676, 4060; receipts on 796, 2228, 2532, 2964, 3320, 3796, 4180; money.handle on 796, 2228, 2532, 2964, 3320, 3796, 4180; stacks still owed 0
+
+ ✓ |unit| tests/sound.finetaken.test.ts > the fine and the price with Sal's seated giver (B8306) > (5) a first fine, a second and five more in one night (night.later, seed 1987, Sal slapped nine times): each fine spent is one take row and one play of money.handle on it 7393ms
+stdout | tests/sound.moremarks.test.ts > five more actions of the men and the keys matched > in two played nights (seeds 2 and 5, to their ends) each such mark and each keys_matched is one play on its tick at its seat
+MEASURED: seed 2, ended tick 66601: {"stacksBack":0,"roll":1,"nudge":5,"ante":4,"cuffs":20,"keys":0}; first ticks take stacks back none, break a roll 63328, nudge 18090, call the ante 8172, shoot 7341, keys matched none; held silent by the rule: 28; 2353 plays in the night
+MEASURED: seed 5, ended tick 93463: {"stacksBack":2,"roll":1,"nudge":3,"ante":6,"cuffs":17,"keys":3}; first ticks take stacks back 30434, break a roll 21952, nudge 11778, call the ante 9832, shoot 8561, keys matched 47516; held silent by the rule: 37; 3335 plays in the night
+
+ ✓ |unit| tests/sound.moremarks.test.ts > five more actions of the men and the keys matched > by the rule: the five rows stand last in MARK_SOUNDS, each on a sound of the list; a man's stacks against the keys are money pushed at his seat 3ms
+ ✓ |unit| tests/sound.moremarks.test.ts > five more actions of the men and the keys matched > in two played nights (seeds 2 and 5, to their ends) each such mark and each keys_matched is one play on its tick at its seat 164297ms
+stdout | tests/B16242/refund.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16242/refund.test.ts > one handling at the first visible refund hold, not the empty grab or the release
+{"take":4140,"leave":4340,"back":{"tick":4341,"hand":"Sal","to":"You","things":["stack.You.10","stack.You.12","stack.You.4","stack.You.6","stack.You.8"],"stacks":5},"since":4344,"grab":4360,"contacts":[["stack.You.10",{"tick":4373,"p":[-0.1461432666474923,0.7629999999999999,-0.012946924931824436],"release":4387}],["stack.You.12",{"tick":4373,"p":[-0.1461432666474923,0.7689999999999999,-0.012946924931824436],"release":4387}],["stack.You.4",{"tick":4373,"p":[-0.1461432666474923,0.7749999999999999,-0.012946924931824436],"release":4387}],["stack.You.6",{"tick":4373,"p":[-0.1461432666474923,0.7809999999999999,-0.012946924931824436],"release":4387}],["stack.You.8",{"tick":4373,"p":[-0.1461432666474923,0.7869999999999999,-0.012946924931824436],"release":4387}]],"lying":4401,"end":4502,"rows":[{"tick":4373,"action":"play","id":"money.handle","kind":"sound","at":[-0.1461432666474923,0.7629999999999999,-0.012946924931824436],"source":null,"gain":0.326772,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16242/refund.test.ts > one handling at the first visible refund hold, not the empty grab or the release 6571ms
+ ✓ |unit| tests/B16242/refund.test.ts > normal change keeps its grab 2ms
+ ✓ |unit| tests/B16242/refund.test.ts > no return, no handling 1ms
+ ✓ |unit| tests/B16242/cut.test.ts > a refund cut a tick before contact stays silent 15ms
+
+ Test Files  6 passed (6)
+      Tests  33 passed (33)
+   Start at  10:55:29
+   Duration  220.72s (transform 4.02s, setup 0ms, import 7.94s, tests 211.76s, environment 1ms)
+
+vitest=0
+15
+free=9151676416
+sound:played: src/sound/PLAYED.md is what the tool writes now (89 rows, 89 played today, 0 planned (RULED), 0 UNKNOWN; 549 files read).
+played=0
+15
+free=9151676416
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md is what the tool writes now (49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 549 files read).
+shop_music=0
+
+real	3m51.638s
+user	4m32.440s
+sys	0m6.254s
