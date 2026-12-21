@@ -1,0 +1,54 @@
+Mon Dec 21 03:25:38 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8675774464 17452027904  34% /
+prep_PGID= 6281
+05715a6692cdd1bdd87539dad0bbc3156bfc9887
+50ffd7563bc808ea76a05ad76a4a5c136582f5a8
+fffec78379fea5477cce471036f6b5d3d8c29512
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+15
+HEAD is now at 05715a6 B16174 Refresh generated sound placement indexes after contact changes
+/*
+!/*/
+/src/
+/config/
+/script/
+/sound/
+/parts/PARTS.json
+/tools/
+/public/
+/audio/FORMAT.json
+/kit/*.md
+/kit/notes/third_reader/backed22.ts
+3897
+311fe9aedbe1735f976057892739a223459a5644
+841b22884a039c2b6c726156057367c02434f6a5
+v20.20.2
+10.8.2
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9417043968 16710758400  37% /
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 5s
+vr-poker@0.0.0 /home/user/workspace/ag
++-- @iwsdk/core@1.1.0
++-- @types/node@20.19.43
++-- iwer@2.9.2
++-- playwright-core@1.65.2
++-- three@npm:super-three@0.185.0
++-- tsx@4.23.15
++-- typescript@7.0.2
++-- vite@8.4.1
+`-- vitest@4.1.12
+
+external copy verified
+b5693d0f2d8727a929d324430bdfaa3cd83185f8470f7f1558ae2e348377e7a4  src/sound/PLAYED-SHOP-MUSIC.md
+d1a0442e0390d57fc0906c32770494b978cf7d23bd291b75de558e3d9edc5d04  src/sound/PLAYED.md
+Mon Dec 21 03:26:03 MST 2026
+
+real	0m25.572s
+user	0m11.180s
+sys	0m6.194s

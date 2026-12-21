@@ -1,0 +1,24 @@
+05715a6692cdd1bdd87539dad0bbc3156bfc9887
+50ffd7563bc808ea76a05ad76a4a5c136582f5a8
+clean-before
+Mon Dec 21 03:26:08 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9783463936 16344338432  38% /
+PGID= 6646
++ exec npm run sound:played -- --check
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --check
+
+sound:played: src/sound/PLAYED.md is what the tool writes now (89 rows, 89 played today, 0 planned (RULED), 0 UNKNOWN; 549 files read).
+
+real	0m1.606s
+user	0m1.523s
+sys	0m0.126s
+exit=0
+Mon Dec 21 03:26:10 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9783459840 16344342528  38% /
+b5693d0f2d8727a929d324430bdfaa3cd83185f8470f7f1558ae2e348377e7a4  src/sound/PLAYED-SHOP-MUSIC.md
+d1a0442e0390d57fc0906c32770494b978cf7d23bd291b75de558e3d9edc5d04  src/sound/PLAYED.md
+clean-after
