@@ -1,0 +1,256 @@
+{
+  "attempt": 1,
+  "outcome": "FAIL",
+  "exitCode": 1,
+  "observerCommit": "258a9113efcedf571c89720b6d1c61abf269e33e",
+  "journalSHA256": "ea21b68a19562c7b76cf633b5960194927d40efe9af88dac15ac30669e0dfa3d",
+  "reason": "Observer line 201 required Donnie E1.01 before the alternate probe was sent. The first observed E1.01 followed the send. The later browser completion callback does not meet the server overlap rule.",
+  "scope": "External witness only. Inconclusive about actual playback, decode, internal callers or a product defect. The frozen state route does not capture images or audio.",
+  "limitsSeconds": {
+    "draw": 90,
+    "visitor": 145,
+    "clickTail": 40,
+    "outer": 180,
+    "probeDelay": 6
+  },
+  "before": {
+    "phase": "before",
+    "pin": {
+      "commit": "7efaebf1373340255014d140fe6ee6024e8f548a",
+      "tree": "bd0e3047e1373d19a6a1603e89b6f0ca9b558141",
+      "index": "44e25c552c8776879978f669ad1a9ed8294829d21747dd06260ab2cf165bc2ca",
+      "siteHash": "8f19222ae2f6e1d764757b0aed11df08baabfd42415bc87d6a7a6ff9ef447f56",
+      "manifest": "7c8de0c6c62be6606320ecfd1b4cb3cb4fa16c8607f6681b339e0592c6f50b91",
+      "files": 128,
+      "bytes": 143878981
+    },
+    "pinSha256": "1d4928a3855c3c21cbb4507b02c804c9988bb49d62b425626e37e32b18b59ca2",
+    "free": 13217988608
+  },
+  "observer": {
+    "driver": "a0cfc2505d857579f54b31247bfcfcf3d09f58dc1b483e6fddaa7e79664289e6",
+    "runner": "b7c14ad91d5c2e1156cf82938e71c13062c4986a46f178133cd399047161dad4",
+    "node": "v20.20.2",
+    "free": 13217984512
+  },
+  "browser": {
+    "browser": "159.0.8154.6",
+    "free": 13216948224
+  },
+  "visit": {
+    "opening": 20.90289299999995,
+    "draw": 9237.527205999999,
+    "click": 11308.229162,
+    "seated": 17759.965539,
+    "gapMs": 1669.7424429999992,
+    "done": 23849.124910000002,
+    "pass": false,
+    "failure": {
+      "name": "AssertionError",
+      "line": "201"
+    },
+    "witness": {
+      "E1.01": {
+        "at": 17834.339494,
+        "tick": 0,
+        "world": 8,
+        "time": 17795,
+        "speaking": [
+          "E1.01",
+          "Donnie",
+          0,
+          239,
+          false
+        ],
+        "caption": [
+          "E1.01",
+          "Donnie",
+          6,
+          73,
+          true,
+          true
+        ]
+      },
+      "E1.02": {
+        "at": 21866.182492,
+        "tick": 251,
+        "world": 254,
+        "time": 21826.599999999627,
+        "speaking": [
+          "E1.02",
+          "Sal",
+          251,
+          315,
+          false
+        ],
+        "caption": [
+          "E1.02",
+          "Sal",
+          253,
+          315,
+          true,
+          true
+        ]
+      }
+    },
+    "last": {
+      "tick": 362,
+      "rows": [
+        [
+          "E1.01",
+          0,
+          "Donnie.mouth",
+          "line:Donnie",
+          false
+        ],
+        [
+          "E1.02",
+          251,
+          "Sal.mouth",
+          "line:Sal",
+          false
+        ],
+        [
+          "E1.03",
+          360,
+          "Donnie.mouth",
+          "line:Donnie",
+          false
+        ]
+      ],
+      "time": 23798.099999999627
+    },
+    "requests": [
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "at": 1461.213244,
+        "sent": 9338.697223,
+        "status": 503,
+        "bytes": 0,
+        "end": 9339.025661
+      },
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "at": 9529.810353,
+        "sent": 9529.822454000001,
+        "status": 503,
+        "bytes": 0,
+        "end": 9530.242891000002
+      },
+      {
+        "p": "packs/audio-9.86bea1c7.bin",
+        "at": 9587.456699999999,
+        "sent": 15587.689937,
+        "status": 200,
+        "bytes": 2800692,
+        "end": 15590.370129000003
+      },
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "at": 11199.564897,
+        "sent": 11199.568134000001,
+        "status": 200,
+        "bytes": 1096754,
+        "end": 11201.094034000002
+      }
+    ],
+    "network": [
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "observedStart": 1462.0266619999998,
+        "status": 503,
+        "headersAt": 9405.480689,
+        "observedEnd": 9480.305907999998,
+        "timing": {
+          "startTime": 1797836860214.2332,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.1,
+          "responseStart": 7879.768,
+          "responseEnd": 7880.403
+        },
+        "finishEpochMs": 1797836868094.6362
+      },
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "observedStart": 9406.228542,
+        "status": 503,
+        "headersAt": 9570.584852,
+        "observedEnd": 9600.724173999999,
+        "timing": {
+          "startTime": 1797836868283.958,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.256,
+          "responseStart": 1.399,
+          "responseEnd": 125.515
+        },
+        "finishEpochMs": 1797836868409.473
+      },
+      {
+        "p": "packs/audio-9.86bea1c7.bin",
+        "observedStart": 9589.891736000001,
+        "status": 200,
+        "headersAt": 17808.954137,
+        "observedEnd": 17864.435779,
+        "timing": {
+          "startTime": 1797836868328.764,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.606,
+          "responseStart": 6014.161,
+          "responseEnd": 8263.23
+        },
+        "finishEpochMs": 1797836876591.994
+      },
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "observedStart": 11179.110147,
+        "status": 200,
+        "headersAt": 11225.004017,
+        "observedEnd": 11249.616242,
+        "timing": {
+          "startTime": 1797836869953.873,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.252,
+          "responseStart": 1.051,
+          "responseEnd": 23.027
+        },
+        "finishEpochMs": 1797836869976.9001
+      }
+    ],
+    "errors": []
+  },
+  "after": {
+    "phase": "after",
+    "pin": {
+      "commit": "7efaebf1373340255014d140fe6ee6024e8f548a",
+      "tree": "bd0e3047e1373d19a6a1603e89b6f0ca9b558141",
+      "index": "44e25c552c8776879978f669ad1a9ed8294829d21747dd06260ab2cf165bc2ca",
+      "siteHash": "8f19222ae2f6e1d764757b0aed11df08baabfd42415bc87d6a7a6ff9ef447f56",
+      "manifest": "7c8de0c6c62be6606320ecfd1b4cb3cb4fa16c8607f6681b339e0592c6f50b91",
+      "files": 128,
+      "bytes": 143878981
+    },
+    "pinSha256": "1d4928a3855c3c21cbb4507b02c804c9988bb49d62b425626e37e32b18b59ca2",
+    "free": 13217579008
+  },
+  "completion": {
+    "complete": false,
+    "name": "AssertionError",
+    "line": "53"
+  }
+}
