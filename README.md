@@ -135,9 +135,10 @@ Switching browser tabs does not leave the table. It interrupts a pickup or watch
 
 ### In a headset
 
-Widening the game pane can reveal desktop controls but cannot grant tracking permission. No signed-out Quest Browser launch or physical Quest 3 session has been verified.
+- **Shared viewer:** In the [December 21, 2026 signed-out desktop visit](https://github.com/BrandonChurch93/VR-Poker/blob/ece125c695cdc192602645909ab0de0f0b6452e0/tests/B16206/guest.md), the outer viewer blocked headset tracking. Widening the pane can reveal desktop controls but cannot grant permission.
+- **Quest Browser:** Open the game as a top-level page only on an existing, trusted private HTTPS site that the headset can reach and that allows `xr-spatial-tracking`. Your PC’s loopback address won’t work. If that site is unavailable, tracking is blocked or a certificate warning appears, stop. Don’t bypass the restriction or warning.
 
-These controls are for a standalone HTTPS game page that allows `xr-spatial-tracking`. Sit where you want to play, face forward and press **Sit down**. If immersive mode starts, the game places the table using your head position and the direction you face. You can use tracked hands or controllers when available.
+Physical Quest 3 play remains unverified. Sit where you want to play, face forward and press **Sit down**. If immersive mode starts, the game places the table using your head position and the direction you face. You can use tracked hands or controllers when available.
 
 For Help, turn the back of your left wrist toward your eyes and bring it within 60 cm. Tap the dial once with your right index finger, then lift straight off it. Wait for Help to unfold fully.
 
