@@ -1,0 +1,17 @@
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B15762/return.test.ts > does not start the same loose tap twice on a frozen return
+same row table.fingertap 100 return 107 starts [ [ 1, 0, true ] ]
+
+ ✓ |unit| tests/B15762/return.test.ts > does not start the same loose tap twice on a frozen return 135ms
+ ✓ |unit| tests/B15762/return.test.ts > plays distinct same-id same-tick taps; uninterrupted frames do not duplicate them 4ms
+ ✓ |unit| tests/B15762/return.test.ts > a queued tap not yet drawn is eligible on return, as is a new tap afterwards 3ms
+ ✓ |unit| tests/B15762/return.test.ts > a source scheduled on a frozen external clock has not begun playing 3ms
+ ✓ |unit| tests/B15762/return.test.ts > rebuilds the loop and resumes the spoken line from its own clock 4ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  06:28:00
+   Duration  2.65s (transform 1.84s, setup 0ms, import 2.34s, tests 150ms, environment 0ms)
+
