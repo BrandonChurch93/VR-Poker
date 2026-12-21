@@ -21,6 +21,7 @@ import { fanAimIn } from "../scenes/table/fanhold";
 import { carriedGlassOf } from "../scenes/table/glasshold";
 import { rocketMouth } from "../scenes/table/rocket-bottle";
 import { glassArms } from "./glass-arms";
+import { WRAP_GRIPS } from "./grips";
 import { notYetThere } from "../scenes/table/notyet";
 import { isLeavingPrice } from "../scenes/table/owed";
 import { workingEnd } from "../shop/things";
@@ -454,10 +455,10 @@ export const realTablePort = (): TablePort => {
   // roll, staked keys and money still on its way are not available to either.
   const unavailable = (world: Readonly<World>, t: Thing): boolean =>
     t.data?.broken === true || isBrokenRoll(t) || table.collectedCash(t) || stakedKeys(world, t) || notYetThere(world, t) || gatheredQuarter(world, t);
-  const grabbableBy = (world: Readonly<World>, hand: HandSide | null, intent?: "aim"): ThingShape[] => {
+  const grabbableBy = (world: Readonly<World>, hand: HandSide | null, intent?: "aim" | "wrap"): ThingShape[] => {
     const other: HandSide | null = hand === null ? null : hand === "left" ? "right" : "left";
     const out: ThingShape[] = [];
-    const fan = fanShape(world);
+    const fan = intent === "wrap" ? null : fanShape(world);
     if (fan && fan.where === "table") out.push(fan);
     // B9872: only a settled fifth card beside a held four is a separate target.
     // Do not expose the rest of a deal, a discarded card or a second fan.
@@ -467,6 +468,8 @@ export const realTablePort = (): TablePort => {
       fan?.where === "hand" && fan.count === 4 && view?.seats.You.inHand && !view.seats.You.folded &&
       (view.stage === "before_draw" || view.stage === "draw" || view.stage === "after_draw");
     for (const t of world.things.list) {
+      // Neither the synthetic fan nor individual cards can take a whole-hand grip.
+      if (intent === "wrap" && (!(t.kind in WRAP_GRIPS) || isFlat(t))) continue;
       if (mine(t) && (spotOf(t) === "row" || spotOf(t) === "fan")) {
         // a single card is pinched out of a fan the other hand holds; the row lying down is the fan above
         if (spotOf(t) === "fan" && side(t) !== null && (other === null || side(t) === other)) out.push(shapeOf(t));
@@ -480,6 +483,14 @@ export const realTablePort = (): TablePort => {
       }
     }
     return out;
+  };
+  const nearby = (world: Readonly<World>, point: Vec3, reach: number, hand: HandSide, intent?: "aim" | "wrap") => {
+    followShoves(world);
+    return exposedFirst(world, hand, point, grabbableBy(world, hand, intent)
+      .map((s) => ({ s, d: dist(point, s.p) - s.radius }))
+      .filter((x) => x.d <= reach)
+      .sort((a, b) => a.d - b.d || b.s.p[1] - a.s.p[1] || (a.s.id < b.s.id ? -1 : 1))
+      .map((x) => x.s), lainFor[hand]);
   };
   const port: TablePort = {
     layout: (): TableLayout => {
@@ -501,13 +512,10 @@ export const realTablePort = (): TablePort => {
       // the hand keeps it: it leaves that hand by the dealer's hand at it or by the player's own let go.
       return t && t.data?.broken !== true && t.where !== "away" && t.where !== "man" && (!isBrokenRoll(t) || t.heldBy !== null) && !stakedKeys(world, t) && !reclaimedHold(world, t) && !gatheredQuarter(world, t) ? seenShapeOf(world, t) : null;
     },
-    near: (world, point, reach, hand, intent) => {
-      followShoves(world);
-      return exposedFirst(world, hand, point, grabbableBy(world, hand, intent)
-        .map((s) => ({ s, d: dist(point, s.p) - s.radius }))
-        .filter((x) => x.d <= reach)
-        .sort((a, b) => a.d - b.d || b.s.p[1] - a.s.p[1] || (a.s.id < b.s.id ? -1 : 1))
-        .map((x) => x.s), lainFor[hand]);
+    near: nearby,
+    nearWrapped(world, point, reach, hand) {
+      if (this !== port || this.near !== nearby) return undefined;
+      return nearby(world, point, reach, hand, "wrap");
     },
     all: (world, intent) => grabbableBy(world, null, intent),
     settledOnTable: (world, id) => world.things.list.some(t => t.id === id && t.asleep && lies(t)),

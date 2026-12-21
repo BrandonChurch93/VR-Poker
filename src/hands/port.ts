@@ -110,6 +110,8 @@ export interface TablePort {
   settledDice?(world: Readonly<World>): ThingShape[] | undefined;
   /** What this hand can grab within `reach` of a point, nearest first. Things in the other hand are left out, except single cards of a fan it holds. */
   near(world: Readonly<World>, point: Vec3, reach: number, side: HandSide, intent?: "aim"): ThingShape[];
+  /** Equivalent to near(...).filter(isWrapped) for thumb preparation; undefined defers to near. */
+  nearWrapped?(world: Readonly<World>, point: Vec3, reach: number, side: HandSide): ThingShape[] | undefined;
   /**
    * What a MAN holds in his hand (the cards of his fan, his glass, his cigar): to be reached for and closed on, never
    * taken. Read only: the hands write nothing to these and name none of them as held. A port that does not say: none.
