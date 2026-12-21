@@ -1,0 +1,619 @@
+{
+  "base": "c69f231d063abafb53430f3dfd9cfc36d78a1c8b",
+  "head": "8ee5ac45274a1a4098ab3af4673ae042d7569fcb",
+  "tree": "431c8989cff2e90d3a0b0bbc21ba7850889cb489",
+  "node": "v20.20.2",
+  "free": 18123890688,
+  "identities": {
+    "public/audio/manifest.json": "48219cb8271a9cbd58860769acc8e16d03320886",
+    "src/sound/player.ts": "058c8beaec2cdc2e511491fca09a7de8ce0a4b5c",
+    "src/sound/system.ts": "65add41b0779802acbcf22bc53e6ea87ce6d7b97",
+    "src/talk/system.ts": "934e539124fbaedf8e79021b8afada31812b06de",
+    "src/talk/engine.ts": "7d3cd203a4a304f58631719f1df0bf86f501ad9c",
+    "src/shop/system.ts": "cb973631488a8edbaeed08f75cbf99e7ff806011",
+    "script/moments.json": "7c32903545f243a2d328db08936084c095736931",
+    "config/showcase.json": "b2077195d72d81baffd66a6463069b2027861456",
+    "audio/FORMAT.json": "32db6a0b515180eb46200ead3eaf40f857f2bd29",
+    "public/audio/opus/voice/D1.r03.ogg": "f4f39d7de580cce04e8e1ba7b3f0cce99c277b98",
+    "public/audio/mp3/voice/D1.r03.mp3": "0bbe47676f83c3f1072624f784cbffe688d45d2d",
+    "public/audio/opus/voice/D1.11.ogg": "1cc06cb2d32ed59c4b03cf154f71d086993cc212",
+    "public/audio/mp3/voice/D1.11.mp3": "89363e99bccc7bc67006a8840669a0d7b21bec44",
+    "public/audio/opus/voice/C14.07.ogg": "8528e45d533e55425c9787bb0b62c8dd8a7ba6f5",
+    "public/audio/mp3/voice/C14.07.mp3": "81e71c417fc9422159235f1573d17c930bde6cfb"
+  },
+  "routes": [
+    {
+      "spec": {
+        "id": "D1.r03",
+        "speaker": "Sal",
+        "action": 80,
+        "horizon": 150,
+        "marked": false
+      },
+      "free": 18123898880,
+      "faults": [],
+      "hz": 60,
+      "seed": 2,
+      "preset": "night.first",
+      "mode": "capture",
+      "autoplay": true,
+      "notes": [],
+      "from": 0,
+      "encounters": [
+        {
+          "hand": 1,
+          "line": {
+            "lineId": "D1.05",
+            "speaker": "Sal",
+            "what": "line",
+            "startTick": 3835,
+            "setOffTick": 3835,
+            "endTick": 4071,
+            "cutTick": null,
+            "momentId": "D1.m02"
+          }
+        },
+        {
+          "hand": 1,
+          "line": {
+            "lineId": "D1.06",
+            "speaker": "Vince",
+            "what": "line",
+            "startTick": 4083,
+            "setOffTick": 3835,
+            "endTick": 4144,
+            "cutTick": null,
+            "momentId": "D1.m02"
+          }
+        },
+        {
+          "hand": 1,
+          "line": {
+            "lineId": "D1.07",
+            "speaker": "Sal",
+            "what": "line",
+            "startTick": 4156,
+            "setOffTick": 3835,
+            "endTick": 4295,
+            "cutTick": null,
+            "momentId": "D1.m02"
+          }
+        },
+        {
+          "hand": 1,
+          "line": {
+            "lineId": "D1.r02",
+            "speaker": "Donnie",
+            "what": "cue",
+            "startTick": 4307,
+            "setOffTick": 3835,
+            "endTick": 4360,
+            "cutTick": null,
+            "momentId": "D1.m02"
+          }
+        },
+        {
+          "hand": 2,
+          "line": {
+            "lineId": "D1.99",
+            "speaker": "Donnie",
+            "what": "line",
+            "startTick": 8974,
+            "setOffTick": 8974,
+            "endTick": 9087,
+            "cutTick": null,
+            "momentId": "D1.m10"
+          }
+        },
+        {
+          "hand": 2,
+          "line": {
+            "lineId": "D1.100",
+            "speaker": "Sal",
+            "what": "line",
+            "startTick": 9099,
+            "setOffTick": 8974,
+            "endTick": 9178,
+            "cutTick": null,
+            "momentId": "D1.m10"
+          }
+        },
+        {
+          "hand": 3,
+          "line": {
+            "lineId": "D1.11",
+            "speaker": "Donnie",
+            "what": "line",
+            "startTick": 15609,
+            "setOffTick": 15609,
+            "endTick": 15801,
+            "cutTick": null,
+            "momentId": "D1.m04"
+          }
+        },
+        {
+          "hand": 3,
+          "line": {
+            "lineId": "D1.12",
+            "speaker": "Vince",
+            "what": "line",
+            "startTick": 15846,
+            "setOffTick": 15609,
+            "endTick": 15979,
+            "cutTick": null,
+            "momentId": "D1.m04"
+          }
+        },
+        {
+          "hand": 3,
+          "line": {
+            "lineId": "D1.r03",
+            "speaker": "Sal",
+            "what": "cue",
+            "startTick": 15991,
+            "setOffTick": 15609,
+            "endTick": 16128,
+            "cutTick": 16083,
+            "momentId": "D1.m04"
+          }
+        },
+        {
+          "hand": 3,
+          "line": {
+            "lineId": "C14.07",
+            "speaker": "Vince",
+            "what": "line",
+            "startTick": 16083,
+            "setOffTick": 16071,
+            "endTick": 16195,
+            "cutTick": null,
+            "momentId": "C14.m02"
+          }
+        }
+      ],
+      "presses": [
+        {
+          "tick": 16071,
+          "press": "shop.hands:{\"kind\":\"grab\",\"man\":\"Vince\",\"thing\":\"jacket\"}"
+        }
+      ],
+      "happenings": [
+        {
+          "kind": "thing_done",
+          "name": "hands.jacket.vince",
+          "man": "Vince",
+          "happenedTick": 16071,
+          "tick": 16072,
+          "hand": 3
+        }
+      ],
+      "rows": [
+        {
+          "i": 499,
+          "row": {
+            "tick": 15991,
+            "action": "play",
+            "id": "D1.r03",
+            "kind": "line",
+            "at": [
+              -0.0065,
+              1.1303,
+              -0.5329
+            ],
+            "source": "Sal.mouth",
+            "gain": 1,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Sal",
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          }
+        },
+        {
+          "i": 502,
+          "row": {
+            "tick": 16083,
+            "action": "stop",
+            "id": "D1.r03",
+            "kind": "line",
+            "at": null,
+            "source": null,
+            "gain": 0,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Sal",
+            "offsetTicks": 0,
+            "fadeTicks": 4
+          }
+        },
+        {
+          "i": 503,
+          "row": {
+            "tick": 16083,
+            "action": "play",
+            "id": "C14.07",
+            "kind": "line",
+            "at": [
+              -0.6556,
+              1.2607,
+              -0.0014
+            ],
+            "source": "Vince.mouth",
+            "gain": 1,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Vince",
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          }
+        }
+      ],
+      "timing": {
+        "D1.r03": 2.28,
+        "C14.07": 1.87
+      },
+      "target": {
+        "lineId": "D1.r03",
+        "speaker": "Sal",
+        "what": "cue",
+        "startTick": 15991,
+        "setOffTick": 15609,
+        "endTick": 16128,
+        "cutTick": 16083,
+        "momentId": "D1.m04"
+      },
+      "hand": 3,
+      "tick": 16141,
+      "ended": false,
+      "lastHand": 3,
+      "refused": [],
+      "dispatched": [
+        {
+          "event": "hands.jacket.vince",
+          "man": "Vince",
+          "moment": "C14.m02",
+          "raisedTick": 16071,
+          "dispatchedTick": 16071,
+          "givenTick": 16072
+        }
+      ],
+      "stop": {
+        "tick": 16083,
+        "action": "stop",
+        "id": "D1.r03",
+        "kind": "line",
+        "at": null,
+        "source": null,
+        "gain": 0,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "line:Sal",
+        "offsetTicks": 0,
+        "fadeTicks": 4
+      },
+      "lastUse": {
+        "i": 473,
+        "row": {
+          "tick": 15097,
+          "action": "play",
+          "id": "A1.06",
+          "kind": "line",
+          "at": [
+            -0.0065,
+            1.1303,
+            -0.5329
+          ],
+          "source": "Sal.mouth",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "line:Sal",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        }
+      },
+      "reuse": [],
+      "gameAgesAtHorizon": {
+        "old": 149,
+        "cut": 57,
+        "answer": 57
+      },
+      "ms": 11796.31862
+    },
+    {
+      "spec": {
+        "id": "D1.11",
+        "speaker": "Donnie",
+        "action": 130,
+        "horizon": 205,
+        "marked": true
+      },
+      "free": 18123898880,
+      "faults": [],
+      "hz": 60,
+      "seed": 2,
+      "preset": "night.first",
+      "mode": "capture",
+      "autoplay": true,
+      "notes": [],
+      "from": 0,
+      "encounters": [
+        {
+          "hand": 1,
+          "line": {
+            "lineId": "D1.05",
+            "speaker": "Sal",
+            "what": "line",
+            "startTick": 3835,
+            "setOffTick": 3835,
+            "endTick": 4071,
+            "cutTick": null,
+            "momentId": "D1.m02"
+          }
+        },
+        {
+          "hand": 1,
+          "line": {
+            "lineId": "D1.06",
+            "speaker": "Vince",
+            "what": "line",
+            "startTick": 4083,
+            "setOffTick": 3835,
+            "endTick": 4144,
+            "cutTick": null,
+            "momentId": "D1.m02"
+          }
+        },
+        {
+          "hand": 1,
+          "line": {
+            "lineId": "D1.07",
+            "speaker": "Sal",
+            "what": "line",
+            "startTick": 4156,
+            "setOffTick": 3835,
+            "endTick": 4295,
+            "cutTick": null,
+            "momentId": "D1.m02"
+          }
+        },
+        {
+          "hand": 1,
+          "line": {
+            "lineId": "D1.r02",
+            "speaker": "Donnie",
+            "what": "cue",
+            "startTick": 4307,
+            "setOffTick": 3835,
+            "endTick": 4360,
+            "cutTick": null,
+            "momentId": "D1.m02"
+          }
+        },
+        {
+          "hand": 2,
+          "line": {
+            "lineId": "D1.99",
+            "speaker": "Donnie",
+            "what": "line",
+            "startTick": 8974,
+            "setOffTick": 8974,
+            "endTick": 9087,
+            "cutTick": null,
+            "momentId": "D1.m10"
+          }
+        },
+        {
+          "hand": 2,
+          "line": {
+            "lineId": "D1.100",
+            "speaker": "Sal",
+            "what": "line",
+            "startTick": 9099,
+            "setOffTick": 8974,
+            "endTick": 9178,
+            "cutTick": null,
+            "momentId": "D1.m10"
+          }
+        },
+        {
+          "hand": 3,
+          "line": {
+            "lineId": "D1.11",
+            "speaker": "Donnie",
+            "what": "line",
+            "startTick": 15609,
+            "setOffTick": 15609,
+            "endTick": 15801,
+            "cutTick": 15769,
+            "momentId": "D1.m04"
+          }
+        },
+        {
+          "hand": 3,
+          "line": {
+            "lineId": "C14.07",
+            "speaker": "Vince",
+            "what": "line",
+            "startTick": 15769,
+            "setOffTick": 15739,
+            "endTick": 15881,
+            "cutTick": null,
+            "momentId": "C14.m02"
+          }
+        }
+      ],
+      "presses": [
+        {
+          "tick": 15739,
+          "press": "shop.hands:{\"kind\":\"grab\",\"man\":\"Vince\",\"thing\":\"jacket\"}"
+        }
+      ],
+      "happenings": [
+        {
+          "kind": "thing_done",
+          "name": "hands.jacket.vince",
+          "man": "Vince",
+          "happenedTick": 15739,
+          "tick": 15740,
+          "hand": 3
+        }
+      ],
+      "rows": [
+        {
+          "i": 489,
+          "row": {
+            "tick": 15609,
+            "action": "play",
+            "id": "D1.11",
+            "kind": "line",
+            "at": [
+              0.6654,
+              1.2062,
+              -0.0014
+            ],
+            "source": "Donnie.mouth",
+            "gain": 1,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Donnie",
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          }
+        },
+        {
+          "i": 495,
+          "row": {
+            "tick": 15769,
+            "action": "stop",
+            "id": "D1.11",
+            "kind": "line",
+            "at": null,
+            "source": null,
+            "gain": 0,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Donnie",
+            "offsetTicks": 0,
+            "fadeTicks": 4,
+            "atWord": true
+          }
+        },
+        {
+          "i": 496,
+          "row": {
+            "tick": 15769,
+            "action": "play",
+            "id": "C14.07",
+            "kind": "line",
+            "at": [
+              -0.6556,
+              1.2607,
+              -0.0014
+            ],
+            "source": "Vince.mouth",
+            "gain": 1,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Vince",
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          }
+        }
+      ],
+      "timing": {
+        "D1.11": 3.205,
+        "C14.07": 1.87
+      },
+      "target": {
+        "lineId": "D1.11",
+        "speaker": "Donnie",
+        "what": "line",
+        "startTick": 15609,
+        "setOffTick": 15609,
+        "endTick": 15801,
+        "cutTick": 15769,
+        "momentId": "D1.m04"
+      },
+      "hand": 3,
+      "tick": 15814,
+      "ended": false,
+      "lastHand": 3,
+      "refused": [],
+      "dispatched": [
+        {
+          "event": "hands.jacket.vince",
+          "man": "Vince",
+          "moment": "C14.m02",
+          "raisedTick": 15739,
+          "dispatchedTick": 15739,
+          "givenTick": 15740
+        }
+      ],
+      "stop": {
+        "tick": 15769,
+        "action": "stop",
+        "id": "D1.11",
+        "kind": "line",
+        "at": null,
+        "source": null,
+        "gain": 0,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "line:Donnie",
+        "offsetTicks": 0,
+        "fadeTicks": 4,
+        "atWord": true
+      },
+      "lastUse": {
+        "i": 465,
+        "row": {
+          "tick": 14804,
+          "action": "play",
+          "id": "B2.02",
+          "kind": "line",
+          "at": [
+            0.6654,
+            1.2062,
+            -0.0014
+          ],
+          "source": "Donnie.mouth",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "line:Donnie",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        }
+      },
+      "reuse": [],
+      "gameAgesAtHorizon": {
+        "old": 204,
+        "cut": 44,
+        "answer": 44
+      },
+      "ms": 9741.043151000002
+    }
+  ],
+  "list": {
+    "timed": "the list read",
+    "items": 772,
+    "lines": 657,
+    "linesTimed": 635,
+    "wordRows": 635,
+    "wordKept": 597,
+    "wordTimes": true,
+    "said": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."
+  },
+  "passed": true
+}
