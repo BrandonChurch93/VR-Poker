@@ -1,0 +1,71 @@
+Mon Dec 21 02:12:07 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19430109184 6697693184  75% /
+77744960e84f712b58a7f8d3af8bb9789b1d02b8
+f68a03791206c5a835b3e041dae07288944e29f9
+nice -n 19 node_modules/.bin/vitest run --project unit tests/held-bankroll/purchase.test.ts tests/shop.buying-fair.test.ts --maxWorkers=1 --reporter=verbose --no-color
+
+ RUN  v4.1.12 .
+
+stdout | tests/shop.buying-fair.test.ts > shop.buying-fair: the menu pressed all night does not stall the table (B8470) > THE ANTE GOES ON: all four seats pay, the pack is shuffled and the first card is dealt, with a press every 300 ticks
+MEASURED first card dealt on tick: no press 1542, one press 2094, a press every 300 ticks 1921 (limit 2700); 5 serves begun in 4200 ticks, the player at 120 dollars.
+
+stdout | tests/shop.buying-fair.test.ts > shop.buying-fair: the menu pressed all night does not stall the table (B8470) > NO SERVE BEGINS ON THE TICK HIS BODY COMES FREE IN FRONT OF A DUE STEP OF HIS: his step comes first, with a press every 300 ticks and with six things pressed from tick 30; no serve runs in a take
+MEASURED six things pressed every 30 ticks from 30: serves begun beer@31 (Sal:start_hand), dice@900 (You:ante), peanuts@2304 (Sal:open_round), darts@2894 (Vince:turn), ball@3540 (You:turn); touches 156: beer 1; 1024: dice 1; 2428: peanuts 1; 3016: darts 2; 3664: ball 1; first card 1921; the player at 120 dollars.
+
+stdout | tests/shop.buying-fair.test.ts > shop.buying-fair: the menu pressed all night does not stall the table (B8470) > REAL SERVICE AT A GAP: the first press is paid for at once, and serves begin inside the hand, in a wait for another seat and in the pause before a step of his
+MEASURED serves begun: beer@31 (Sal:start_hand), dice@900 (You:ante), peanuts@2304 (Sal:open_round), darts@2894 (Vince:turn), ball@3809 (You:turn).
+
+stdout | tests/shop.buying-fair.test.ts > shop.buying-fair: the first night, a thing bought while the game's own talk holds the first hand (B8527) > the first thing is served in the first gap of the talk that holds start_hand, the second after the first price is taken, and no serve runs in a take
+MEASURED night.first seed 1987: start_hand due from tick 120; beer pressed on 200 and 230; first gap 240; taking, paid, reach, down 241, 242, 897, 1125 and 1218, 1219, 1532, 1760; prices taken on 364, 1340; idle ticks from price to reach 1 and 1, from the first down to the second taking 1; the first hand started on 2078 (no press 2078).
+
+ ✓ |unit| tests/shop.buying-fair.test.ts > shop.buying-fair: the menu pressed all night does not stall the table (B8470) > THE ANTE GOES ON: all four seats pay, the pack is shuffled and the first card is dealt, with a press every 300 ticks 4ms
+ ✓ |unit| tests/shop.buying-fair.test.ts > shop.buying-fair: the menu pressed all night does not stall the table (B8470) > BUYING NEVER TAKES A TURN: the game's steps come in the unpressed night's order, through the player's second turn 1ms
+ ✓ |unit| tests/shop.buying-fair.test.ts > shop.buying-fair: the menu pressed all night does not stall the table (B8470) > NO SERVE BEGINS WHILE THE TABLE WAITS ON SAL: not with a step of his due and held by his own line, not with his body in a take, not with a price untaken 0ms
+ ✓ |unit| tests/shop.buying-fair.test.ts > shop.buying-fair: the menu pressed all night does not stall the table (B8470) > NO TAKE FOLLOWS A TAKE IN FRONT OF HIS STEP: between two takes of a price begun on a step of his, the game has stepped 0ms
+ ✓ |unit| tests/shop.buying-fair.test.ts > shop.buying-fair: the menu pressed all night does not stall the table (B8470) > NO SERVE BEGINS ON THE TICK HIS BODY COMES FREE IN FRONT OF A DUE STEP OF HIS: his step comes first, with a press every 300 ticks and with six things pressed from tick 30; no serve runs in a take 1ms
+ ✓ |unit| tests/shop.buying-fair.test.ts > shop.buying-fair: the menu pressed all night does not stall the table (B8470) > REAL SERVICE AT A GAP: the first press is paid for at once, and serves begin inside the hand, in a wait for another seat and in the pause before a step of his 0ms
+ ✓ |unit| tests/shop.buying-fair.test.ts > shop.buying-fair: the queue's own gate > an order waits, and does not age, while Sal takes money or the table waits on him; it begins on the tick both are over 4ms
+ ✓ |unit| tests/shop.buying-fair.test.ts > shop.buying-fair: the first night, a thing bought while the game's own talk holds the first hand (B8527) > the first thing is served in the first gap of the talk that holds start_hand, the second after the first price is taken, and no serve runs in a take 5985ms
+stdout | tests/held-bankroll/purchase.test.ts > last roll: control
+control {"first":3237,"debit":3367,"release":-1,"acrossAtRelease":false,"lost":-1,"ghost":-1,"earlyChange":-1,"take":3589,"handed":4296,"refund":0,"wager":0,"short":0,"extra":-1,"end":"kept_keys","dollars":0,"physical":0,"heldBy":null}
+
+ ✓ |unit| tests/held-bankroll/purchase.test.ts > last roll: control 13772ms
+stdout | tests/held-bankroll/purchase.test.ts > last roll: after
+after {"first":3237,"debit":3367,"release":-1,"acrossAtRelease":false,"lost":-1,"ghost":-1,"earlyChange":-1,"take":3589,"handed":4296,"refund":0,"wager":0,"short":0,"extra":-1,"end":"kept_keys","dollars":0,"physical":0,"heldBy":null}
+
+ ✓ |unit| tests/held-bankroll/purchase.test.ts > last roll: after 12138ms
+stdout | tests/held-bankroll/purchase.test.ts > last roll: felt
+felt {"first":3237,"debit":3367,"release":3527,"acrossAtRelease":false,"lost":-1,"ghost":-1,"earlyChange":-1,"take":3773,"handed":4480,"refund":0,"wager":0,"short":0,"extra":-1,"end":"kept_keys","dollars":0,"physical":0,"heldBy":null,"again":3548}
+
+ ✓ |unit| tests/held-bankroll/purchase.test.ts > last roll: felt 13862ms
+stdout | tests/held-bankroll/purchase.test.ts > last roll: line
+line {"first":3237,"debit":3367,"release":3577,"acrossAtRelease":true,"lost":-1,"ghost":-1,"earlyChange":-1,"take":3634,"handed":4480,"refund":0,"wager":0,"short":0,"extra":-1,"end":"kept_keys","dollars":0,"physical":0,"heldBy":null,"again":3598}
+
+ ✓ |unit| tests/held-bankroll/purchase.test.ts > last roll: line 13359ms
+stdout | tests/held-bankroll/purchase.test.ts > last roll: timeout
+timeout {"first":3237,"debit":3367,"release":-1,"acrossAtRelease":false,"lost":-1,"ghost":-1,"earlyChange":-1,"take":-1,"handed":-1,"refund":50,"wager":0,"short":0,"extra":-1,"end":"kept_keys","dollars":50,"physical":50,"heldBy":"left"}
+
+ ✓ |unit| tests/held-bankroll/purchase.test.ts > last roll: timeout 13185ms
+stdout | tests/held-bankroll/purchase.test.ts > last roll: leave
+leave {"first":3237,"debit":3367,"release":-1,"acrossAtRelease":false,"lost":-1,"ghost":-1,"earlyChange":-1,"take":-1,"handed":-1,"refund":50,"wager":0,"short":0,"extra":-1,"end":"left","dollars":50,"physical":50,"heldBy":"left"}
+
+ ✓ |unit| tests/held-bankroll/purchase.test.ts > last roll: leave 11481ms
+stdout | tests/held-bankroll/purchase.test.ts > last roll: change
+change {"first":3237,"debit":3367,"release":3527,"acrossAtRelease":false,"lost":-1,"ghost":-1,"earlyChange":-1,"take":3773,"handed":4680,"refund":0,"wager":0,"short":0,"extra":-1,"end":"","dollars":40,"physical":40,"heldBy":null,"again":3548}
+
+ ✓ |unit| tests/held-bankroll/purchase.test.ts > last roll: change 18234ms
+stdout | tests/held-bankroll/purchase.test.ts > last roll: ante
+ante {"first":4594,"debit":-1,"release":4874,"acrossAtRelease":true,"lost":-1,"ghost":-1,"earlyChange":-1,"take":-1,"handed":-1,"refund":0,"wager":10,"short":1,"extra":-1,"end":"","dollars":40,"physical":40,"heldBy":null}
+
+ ✓ |unit| tests/held-bankroll/purchase.test.ts > last roll: ante 12107ms
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  02:12:09
+   Duration  139.17s (transform 3.32s, setup 0ms, import 4.82s, tests 134.02s, environment 0ms)
+
+
+real	2m21.446s
+user	2m48.175s
+sys	0m3.831s
