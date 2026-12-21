@@ -1,0 +1,58 @@
+
+ RUN  v4.1.12 /home/user/workspace/cards-b15069
+
+stdout | tests/B15069/four-out.test.ts > at the draw, toss four off the side while keeping the fifth pinched, then exchange that fifth only
+{"list":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.","ids":["card.22","card.10","card.3","card.6","card.14"],"ledger":[800,40,190,190,190,190],"receipt":[{"id":"card.22","launch":2193,"edge":2193,"reach":2204,"exit":2193,"back":2215,"home":2249,"mm":0,"far":1.3457996425906185,"elapsed":56},{"id":"card.10","launch":2193,"edge":2193,"reach":2206,"exit":2193,"back":2214,"home":2246,"mm":0,"far":1.198582462349298,"elapsed":53},{"id":"card.3","launch":2193,"edge":2193,"reach":2205,"exit":2193,"back":2214,"home":2251,"mm":0,"far":1.2766938606303546,"elapsed":58},{"id":"card.6","launch":2193,"edge":2193,"reach":2208,"exit":2193,"back":2214,"home":2249,"mm":0,"far":1.167452122497014,"elapsed":56}],"limit":180,"tick":2275,"marks":{"draw":2061,"split":2162,"recovered":2275},"pending":{"actor":"You","what":"draw"},"crossed":[],"swaps":[],"cues":[],"speed":2.72591727680794,"maxLean":4.137931422990605e-46,"maxArm":0.4859012245302536,"hands":[null,"card.14"],"mine":[["card.22",0,"table","row",null,[-0.148,0.74015,0.418]],["card.10",1,"table","row",null,[-0.074,0.74015,0.418]],["card.3",2,"table","row",null,[0,0.74015,0.418]],["card.6",3,"table","row",null,[0.074,0.74015,0.418]],["card.14",4,"hand","loose","right",[-0.0025182051179275244,1.044584598401456,0.5197735037453404]]]}
+
+ ❯  unit  tests/B15069/four-out.test.ts (1 test | 1 failed) 8071ms
+   × at the draw, toss four off the side while keeping the fifth pinched, then exchange that fifth only 8070ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B15069/four-out.test.ts > at the draw, toss four off the side while keeping the fifth pinched, then exchange that fifth only
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    800,
++   60,
++   170,
+-   40,
+-   190,
+    190,
+    190,
+    190
+  ]
+
+- Expected
++ Received
+
+  [
+    800,
+-   40,
+-   190,
++   60,
++   170,
+    190,
+    190,
+    190,
+  ]
+
+ ❯ check tests/B15069/four-out.test.ts:151:26
+    149|   assert(!w.things.cardThrows?.length && !w.hands.left.holds && maxArm…
+    150|   reserve = false;
+    151|   check = () => { assert.deepEqual(money(), ledger); };
+       |                          ^
+    152|   play({ do: "put", hand: "right", at: [-0.07, 0.085] }, { do: "rest",…
+    153|   until(() => swaps.length === 1 && prompt("turn") && view().stage ===…
+ ❯ step tests/B15069/four-out.test.ts:79:5
+ ❯ until tests/B15069/four-out.test.ts:82:36
+ ❯ tests/B15069/four-out.test.ts:153:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  01:23:31
+   Duration  11.83s (transform 2.87s, setup 0ms, import 3.58s, tests 8.07s, environment 0ms)
