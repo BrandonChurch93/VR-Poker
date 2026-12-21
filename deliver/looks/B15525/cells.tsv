@@ -1,0 +1,379 @@
+item	man	requested	distinct_key	nominal	C_event	C_reply	C_gesture	paid_tier	paid_base	credited_stage	paid_end	paid_next	B15075_row	B15308_row	old_route	old_release	old_actual	old_dispatch	old_answer	old_receipt	new_receipt	additional_evidence	limit
+lighter	Sal	ante	lighter/Sal/ante	script-joined	use.lighter.flame.sal	started	-	activation	F	ante	5540	-	2	2	direct	-	ante	1071	action@1076	90	-	-	lean not proof of palm
+lighter	Sal	deal	lighter/Sal/deal	script-short	use.lighter.flame.sal	started	-	activation	F	deal	5540	-	3	3	direct	-	deal	1510	action@1892	90	-	-	lean not proof of palm
+lighter	Sal	before_draw	lighter/Sal/before_draw	script-joined	use.lighter.flame.sal	started	-	activation	F	before_draw	5540	-	4	4	direct	-	before_draw	1516	action@1892	90	-	-	lean not proof of palm
+lighter	Sal	draw	lighter/Sal/draw	script-joined	use.lighter.flame.sal	started	-	activation	F	draw	5860	-	5	5	direct	-	draw	2622	action@2624	90	-	-	lean not proof of palm
+lighter	Sal	after_draw	lighter/Sal/after_draw	script-joined	use.lighter.flame.sal	started	-	activation	F	after_draw	5980	-	6	6	direct	-	after_draw	3359	action@3436	90	-	-	lean not proof of palm
+lighter	Sal	showdown	lighter/Sal/showdown	script-short	use.lighter.flame.sal	started	-	activation	F	showdown	5628	-	7	7	direct	-	showdown	4272	action@4320	90	-	-	lean not proof of palm
+lighter	Sal	pot	lighter/Sal/pot	script-short	use.lighter.flame.sal	started	-	activation	F	pot	5800	-	8	8	direct	-	pot	4802	action@4804	90	-	-	lean not proof of palm
+lighter	Vince	ante	lighter/Vince/ante	script-joined	use.lighter.flame.vince	started	cue	activation	F	ante	5456	-	9	9	direct	-	ante	1076	action@1080	90	-	-	lean not proof of palm
+lighter	Vince	deal	lighter/Vince/deal	script-short	use.lighter.flame.vince	started	-	activation	F	deal	5456	-	10	10	direct	-	deal	1424	action@1428+palm_FAIL	90	B15222	Q palm@1816 full	3 spent; historical palm red retained
+lighter	Vince	before_draw	lighter/Vince/before_draw	script-joined	use.lighter.flame.vince	started	cue	activation	F	before_draw	5456	-	11	11	direct	-	before_draw	1430	action@1432+palm_FAIL	90	B15222	Q palm@1816 full	3 spent; historical palm red retained
+lighter	Vince	draw	lighter/Vince/draw	script-joined	use.lighter.flame.vince	started	cue	activation	F	draw	5668	-	12	12	direct	-	draw	2536	action@2540	90	-	-	lean not proof of palm
+lighter	Vince	after_draw	lighter/Vince/after_draw	script-joined	use.lighter.flame.vince	started	cue	activation	F	after_draw	5724	-	13	13	direct	-	after_draw	3273	action@3276	90	-	-	lean not proof of palm
+lighter	Vince	showdown	lighter/Vince/showdown	script-short	use.lighter.flame.vince	started	-	activation	F	showdown	5372	-	14	14	direct	-	showdown	4186	action@4188	90	-	-	lean not proof of palm
+lighter	Vince	pot	lighter/Vince/pot	script-short	use.lighter.flame.vince	started	-	activation	F	pot	5406	-	15	15	direct	-	pot	4716	action@4720	90	-	-	lean not proof of palm
+lighter	Donnie	ante	lighter/Donnie/ante	script-joined	use.lighter.flame.donnie	no_moment	cue	activation	F	ante	5540	-	16	16	direct	-	ante	1071	action@1076	90	-	-	lean not proof of palm
+lighter	Donnie	deal	lighter/Donnie/deal	script-short	use.lighter.flame.donnie	no_moment	-	activation	F	deal	5540	-	17	17	direct	-	deal	1510	action@1512+palm_FAIL	90	B15222	Q palm@1900 full	3 spent; historical palm red retained
+lighter	Donnie	before_draw	lighter/Donnie/before_draw	script-joined	use.lighter.flame.donnie	no_moment	cue	activation	F	before_draw	5540	-	18	18	direct	-	before_draw	1516	action@1520	90	-	-	lean not proof of palm
+lighter	Donnie	draw	lighter/Donnie/draw	script-joined	use.lighter.flame.donnie	no_moment	cue	activation	F	draw	5664	-	19	19	direct	-	draw	2622	action@2624	90	-	-	lean not proof of palm
+lighter	Donnie	after_draw	lighter/Donnie/after_draw	script-joined	use.lighter.flame.donnie	no_moment	cue	activation	F	after_draw	5720	-	20	20	direct	-	after_draw	3359	action@3364+palm_FAIL	90	B15222	Q palm@3364 full	3 spent; historical palm red retained
+lighter	Donnie	showdown	lighter/Donnie/showdown	script-short	use.lighter.flame.donnie	no_moment	-	activation	F	showdown	5768	-	21	21	direct	-	showdown	4272	action@4276+palm_FAIL	90	B15222	Q palm@4276 full	3 spent; historical palm red retained
+lighter	Donnie	pot	lighter/Donnie/pot	script-short	use.lighter.flame.donnie	no_moment	-	activation	F	pot	5540	-	22	22	direct	-	pot	4802	action@4804	90	-	-	lean not proof of palm
+whiskey_bottle	Sal	ante	whiskey_bottle/Sal/ante	script-joined	hands.drink.sal	started	-	spill-proximity	F	ante	6180	7438	23	23	spill_long	-	ante	1455	action@1460	86	-	-	proximity not jet
+whiskey_bottle	Sal	deal	whiskey_bottle/Sal/deal	script-short	hands.drink.sal	started	-	spill-proximity	F	deal	5880	7137	24	24	spill_long	-	deal	1784	action@2168	86	-	-	proximity not jet
+whiskey_bottle	Sal	before_draw	whiskey_bottle/Sal/before_draw	script-joined	hands.drink.sal	started	-	spill-proximity	F	before_draw	5880	7138	25	25	spill_long	-	before_draw	1785	action@2168	86	-	-	proximity not jet
+whiskey_bottle	Sal	draw	whiskey_bottle/Sal/draw	script-joined	hands.drink.sal	started	-	spill-proximity	F	draw	6056	7312	26	26	spill_long	-	draw	2891	action@2896	86	-	-	proximity not jet
+whiskey_bottle	Sal	after_draw	whiskey_bottle/Sal/after_draw	script-joined	hands.drink.sal	started	-	spill-proximity	F	after_draw	6136	7394	27	27	spill_long	-	after_draw	3628	action@3708	86	-	-	proximity not jet
+whiskey_bottle	Sal	showdown	whiskey_bottle/Sal/showdown	script-short	hands.drink.sal	started	-	spill-proximity	F	showdown	6136	7394	28	28	spill_long	-	showdown	4541	action@4596	86	-	-	proximity not jet
+whiskey_bottle	Sal	pot	whiskey_bottle/Sal/pot	script-short	hands.drink.sal	started	-	spill-proximity	F	pot	6148	7406	29	29	spill_long	-	pot	5071	action@5076	86	-	-	proximity not jet
+whiskey_bottle	Vince	ante	whiskey_bottle/Vince/ante	script-joined	hands.drink.vince	started	-	spill-proximity	F	ante	5904	7162	30	30	spill_long	-	ante	1455	-	86	-	-	proximity not jet
+whiskey_bottle	Vince	deal	whiskey_bottle/Vince/deal	script-short	hands.drink.vince	started	-	spill-proximity	F	deal	5816	7071	31	31	spill	-	deal	1784	-	86	-	-	proximity not jet
+whiskey_bottle	Vince	before_draw	whiskey_bottle/Vince/before_draw	script-joined	hands.drink.vince	started	-	spill-proximity	F	before_draw	5816	7071	32	32	spill	-	before_draw	1785	-	86	-	-	proximity not jet
+whiskey_bottle	Vince	draw	whiskey_bottle/Vince/draw	script-joined	hands.drink.vince	started	-	spill-proximity	F	draw	5816	7071	33	33	spill_long	-	draw	2891	-	86	-	-	proximity not jet
+whiskey_bottle	Vince	after_draw	whiskey_bottle/Vince/after_draw	script-joined	hands.drink.vince	started	-	spill-proximity	F	after_draw	5892	7149	34	34	spill_long	-	after_draw	3628	-	86	-	-	proximity not jet
+whiskey_bottle	Vince	showdown	whiskey_bottle/Vince/showdown	script-short	hands.drink.vince	started	-	spill-proximity	F	showdown	5892	7149	35	35	spill_long	-	showdown	4541	-	86	-	-	proximity not jet
+whiskey_bottle	Vince	pot	whiskey_bottle/Vince/pot	script-short	hands.drink.vince	started	-	spill-proximity	F	pot	5766	7086	36	36	spill_long	-	pot	5071	-	86	-	-	proximity not jet
+whiskey_bottle	Donnie	ante	whiskey_bottle/Donnie/ante	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	ante	5964	7219	37	37	spill	-	ante	1455	action@1460	86	-	-	proximity not jet
+whiskey_bottle	Donnie	deal	whiskey_bottle/Donnie/deal	script-short	hands.drink.donnie	started	-	spill-proximity	F	deal	5816	7071	38	38	spill	-	deal	1784	action@1788	86	-	-	proximity not jet
+whiskey_bottle	Donnie	before_draw	whiskey_bottle/Donnie/before_draw	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	before_draw	5816	7071	39	39	spill	-	before_draw	1785	action@1788	86	-	-	proximity not jet
+whiskey_bottle	Donnie	draw	whiskey_bottle/Donnie/draw	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	draw	6040	7295	40	40	spill	-	draw	2891	action@2896	86	-	-	proximity not jet
+whiskey_bottle	Donnie	after_draw	whiskey_bottle/Donnie/after_draw	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	after_draw	6096	7351	41	41	spill	-	after_draw	3628	action@3632	86	-	-	proximity not jet
+whiskey_bottle	Donnie	showdown	whiskey_bottle/Donnie/showdown	script-short	hands.drink.donnie	started	-	spill-proximity	F	showdown	6140	7396	42	42	spill	-	showdown	4541	action@4544	86	-	-	proximity not jet
+whiskey_bottle	Donnie	pot	whiskey_bottle/Donnie/pot	script-short	hands.drink.donnie	started	-	spill-proximity	F	pot	5656	7052	43	43	spill	-	pot	5071	action@5076	86	-	-	proximity not jet
+glass	Sal	ante	glass/Sal/ante	script-joined	hands.drink.sal	started	-	spill-proximity	F	ante	6200	7458	44	44	spill_long	-	ante	1464	line@1595	87	-	-	proximity not jet
+glass	Sal	deal	glass/Sal/deal	script-short	hands.drink.sal	started	-	spill-proximity	F	deal	5932	7189	45	45	spill_long	-	deal	1836	line@1956	87	-	-	proximity not jet
+glass	Sal	before_draw	glass/Sal/before_draw	script-joined	hands.drink.sal	started	-	spill-proximity	F	before_draw	5932	7190	46	46	spill_long	-	before_draw	1837	line@1957	87	-	-	proximity not jet
+glass	Sal	draw	glass/Sal/draw	script-joined	hands.drink.sal	started	-	spill-proximity	F	draw	6108	7364	47	47	spill_long	-	draw	2943	line@3063	87	-	-	proximity not jet
+glass	Sal	after_draw	glass/Sal/after_draw	script-joined	hands.drink.sal	started	-	spill-proximity	F	after_draw	6188	7446	48	48	spill_long	-	after_draw	3680	line@3930	87	-	-	proximity not jet
+glass	Sal	showdown	glass/Sal/showdown	script-short	hands.drink.sal	started	-	spill-proximity	F	showdown	6188	7446	49	49	spill_long	-	showdown	4593	line@4732	87	-	-	proximity not jet
+glass	Sal	pot	glass/Sal/pot	script-short	hands.drink.sal	started	-	spill-proximity	F	pot	6200	7458	50	50	spill_long	-	pot	5123	line@5568	87	-	-	proximity not jet
+glass	Vince	ante	glass/Vince/ante	script-joined	hands.drink.vince	started	-	spill-proximity	F	ante	5884	7141	51	51	spill_long	-	ante	1464	line@1595	87	-	-	proximity not jet
+glass	Vince	deal	glass/Vince/deal	script-short	hands.drink.vince	started	-	spill-proximity	F	deal	5868	7123	52	52	spill_long	-	deal	1836	line@1956	87	-	-	proximity not jet
+glass	Vince	before_draw	glass/Vince/before_draw	script-joined	hands.drink.vince	started	-	spill-proximity	F	before_draw	5868	7123	53	53	spill_long	-	before_draw	1837	line@1957	87	-	-	proximity not jet
+glass	Vince	draw	glass/Vince/draw	script-joined	hands.drink.vince	started	-	spill-proximity	F	draw	5868	7123	54	54	spill_long	-	draw	2943	line@3063	87	-	-	proximity not jet
+glass	Vince	after_draw	glass/Vince/after_draw	script-joined	hands.drink.vince	started	-	spill-proximity	F	after_draw	5944	7201	55	55	spill_long	-	after_draw	3680	line@3930	87	-	-	proximity not jet
+glass	Vince	showdown	glass/Vince/showdown	script-short	hands.drink.vince	started	-	spill-proximity	F	showdown	5944	7201	56	56	spill_long	-	showdown	4593	line@4732	87	-	-	proximity not jet
+glass	Vince	pot	glass/Vince/pot	script-short	hands.drink.vince	started	-	spill-proximity	F	pot	5818	7138	57	57	spill_long	-	pot	5123	line@5568	87	-	-	proximity not jet
+glass	Donnie	ante	glass/Donnie/ante	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	ante	6016	7271	58	58	spill	-	ante	1464	code+line@1595	87	-	-	proximity not jet
+glass	Donnie	deal	glass/Donnie/deal	script-short	hands.drink.donnie	started	-	spill-proximity	F	deal	5868	7123	59	59	spill	-	deal	1836	code+line@1837	87	-	-	proximity not jet
+glass	Donnie	before_draw	glass/Donnie/before_draw	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	before_draw	5868	7123	60	60	spill	-	before_draw	1837	code+line@1838	87	-	-	proximity not jet
+glass	Donnie	draw	glass/Donnie/draw	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	draw	6092	7347	61	61	spill	-	draw	2943	code+line@3044	87	-	-	proximity not jet
+glass	Donnie	after_draw	glass/Donnie/after_draw	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	after_draw	6148	7403	62	62	spill	-	after_draw	3680	code+line@3790	87	-	-	proximity not jet
+glass	Donnie	showdown	glass/Donnie/showdown	script-short	hands.drink.donnie	started	-	spill-proximity	F	showdown	6192	7448	63	63	spill	-	showdown	4593	code+line@4732	87	-	-	proximity not jet
+glass	Donnie	pot	glass/Donnie/pot	script-short	hands.drink.donnie	started	-	spill-proximity	F	pot	5708	7104	64	64	spill	-	pot	5123	code+line@5568	87	-	-	proximity not jet
+beer	Sal	ante	beer/Sal/ante	script-joined	hands.drink.sal	started	-	spill-proximity	F	ante	6172	7429	65	65	spill_long	-	ante	1446	-	67	-	-	proximity not jet
+beer	Sal	deal	beer/Sal/deal	script-short	hands.drink.sal	started	-	spill-proximity	F	deal	5900	7157	66	66	spill_long	-	deal	1804	-	67	-	-	proximity not jet
+beer	Sal	before_draw	beer/Sal/before_draw	script-joined	hands.drink.sal	started	-	spill-proximity	F	before_draw	5900	7158	67	67	spill_long	-	before_draw	1805	-	67	-	-	proximity not jet
+beer	Sal	draw	beer/Sal/draw	script-joined	hands.drink.sal	started	-	spill-proximity	F	draw	6076	7332	68	68	spill_long	-	draw	2911	-	67	-	-	proximity not jet
+beer	Sal	after_draw	beer/Sal/after_draw	script-joined	hands.drink.sal	started	-	spill-proximity	F	after_draw	6156	7414	69	69	spill_long	-	after_draw	3648	-	67	-	-	proximity not jet
+beer	Sal	showdown	beer/Sal/showdown	script-short	hands.drink.sal	started	-	spill-proximity	F	showdown	6156	7414	70	70	spill_long	-	showdown	4561	-	67	-	-	proximity not jet
+beer	Sal	pot	beer/Sal/pot	script-short	hands.drink.sal	started	-	spill-proximity	F	pot	6168	7426	71	71	spill_long	-	pot	5091	-	67	-	-	proximity not jet
+beer	Vince	ante	beer/Vince/ante	script-joined	hands.drink.vince	started	-	spill-proximity	F	ante	5896	7153	72	72	spill_long	-	ante	1446	-	67	-	-	proximity not jet
+beer	Vince	deal	beer/Vince/deal	script-short	hands.drink.vince	started	-	spill-proximity	F	deal	5836	7091	73	73	spill_long	-	deal	1804	-	67	-	-	proximity not jet
+beer	Vince	before_draw	beer/Vince/before_draw	script-joined	hands.drink.vince	started	-	spill-proximity	F	before_draw	5836	7091	74	74	spill_long	-	before_draw	1805	-	67	-	-	proximity not jet
+beer	Vince	draw	beer/Vince/draw	script-joined	hands.drink.vince	started	-	spill-proximity	F	draw	5836	7091	75	75	spill_long	-	draw	2911	-	67	-	-	proximity not jet
+beer	Vince	after_draw	beer/Vince/after_draw	script-joined	hands.drink.vince	started	-	spill-proximity	F	after_draw	5912	7169	76	76	spill_long	-	after_draw	3648	-	67	-	-	proximity not jet
+beer	Vince	showdown	beer/Vince/showdown	script-short	hands.drink.vince	started	-	spill-proximity	F	showdown	5912	7169	77	77	spill_long	-	showdown	4561	-	67	-	-	proximity not jet
+beer	Vince	pot	beer/Vince/pot	script-short	hands.drink.vince	started	-	spill-proximity	F	pot	5786	7106	78	78	spill_long	-	pot	5091	-	67	-	-	proximity not jet
+beer	Donnie	ante	beer/Donnie/ante	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	ante	5944	7202	79	79	spill	-	ante	1446	code	67	-	-	proximity not jet
+beer	Donnie	deal	beer/Donnie/deal	script-short	hands.drink.donnie	started	-	spill-proximity	F	deal	5836	7091	80	80	spill	-	deal	1804	code	67	-	-	proximity not jet
+beer	Donnie	before_draw	beer/Donnie/before_draw	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	before_draw	5836	7091	81	81	spill	-	before_draw	1805	code	67	-	-	proximity not jet
+beer	Donnie	draw	beer/Donnie/draw	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	draw	6060	7315	82	82	spill	-	draw	2911	code	67	-	-	proximity not jet
+beer	Donnie	after_draw	beer/Donnie/after_draw	script-joined	hands.drink.donnie	started	cue	spill-proximity	F	after_draw	6116	7371	83	83	spill	-	after_draw	3648	code	67	-	-	proximity not jet
+beer	Donnie	showdown	beer/Donnie/showdown	script-short	hands.drink.donnie	started	-	spill-proximity	F	showdown	6160	7416	84	84	spill	-	showdown	4561	code	67	-	-	proximity not jet
+beer	Donnie	pot	beer/Donnie/pot	script-short	hands.drink.donnie	started	-	spill-proximity	F	pot	5676	7072	85	85	spill	-	pot	5091	code	67	-	-	proximity not jet
+dice	Sal	ante	dice/Sal/ante	script-joined	hands.throw.sal	no_moment	-	projectile	F	ante	5708	-	86	86	air_hit	-	ante	1170	action@1172	62	-	-	start not immediate flinch
+dice	Sal	deal	dice/Sal/deal	script-short	hands.throw.sal	no_moment	-	projectile	F	deal	5364	-	87	87	air_hit	-	deal	1332	action@1716	65	-	-	start not immediate flinch
+dice	Sal	before_draw	dice/Sal/before_draw	script-joined	hands.throw.sal	no_moment	-	projectile	F	before_draw	5460	-	88	88	air_hit	-	before_draw	1506	action@1716	65	-	-	start not immediate flinch
+dice	Sal	draw	dice/Sal/draw	script-joined	hands.throw.sal	no_moment	-	projectile	F	draw	5564	-	89	89	air_hit	-	draw	2612	action@2616	65	-	-	start not immediate flinch
+dice	Sal	after_draw	dice/Sal/after_draw	script-joined	hands.throw.sal	no_moment	-	projectile	F	after_draw	5608	-	90	90	air_hit	-	after_draw	3349	action@3352	65	-	-	start not immediate flinch
+dice	Sal	showdown	dice/Sal/showdown	script-short	hands.throw.sal	no_moment	-	projectile	F	showdown	5204	-	91	91	air_hit	-	showdown	4262	action@4316	65	-	-	start not immediate flinch
+dice	Sal	pot	dice/Sal/pot	script-short	hands.throw.sal	no_moment	-	projectile	F	pot	5364	-	92	92	air_hit	-	pot	4792	action@4796	65	-	-	start not immediate flinch
+dice	Vince	ante	dice/Vince/ante	script-joined	hands.throw.vince	no_moment	cue	projectile	F	ante	5700	-	93	93	air_hit	-	ante	1170	action@1172	62	-	-	start not immediate flinch
+dice	Vince	deal	dice/Vince/deal	script-short	hands.throw.vince	no_moment	-	projectile	F	deal	5364	-	94	94	air_hit	-	deal	1332	action@1336	65	-	-	start not immediate flinch
+dice	Vince	before_draw	dice/Vince/before_draw	script-joined	hands.throw.vince	no_moment	cue	projectile	F	before_draw	5364	-	95	95	air_hit	-	before_draw	1506	action@1508	65	-	-	start not immediate flinch
+dice	Vince	draw	dice/Vince/draw	script-joined	hands.throw.vince	no_moment	cue	projectile	F	draw	5520	-	96	96	air_hit	-	draw	2612	action@2616	65	-	-	start not immediate flinch
+dice	Vince	after_draw	dice/Vince/after_draw	script-joined	hands.throw.vince	no_moment	-	projectile	F	after_draw	5452	-	97	97	air_hit	-	after_draw	3349	action@3352	65	-	-	start not immediate flinch
+dice	Vince	showdown	dice/Vince/showdown	script-short	hands.throw.vince	no_moment	-	projectile	F	showdown	5304	-	98	98	air_hit	-	showdown	4262	action@4264	65	-	-	start not immediate flinch
+dice	Vince	pot	dice/Vince/pot	script-short	hands.throw.vince	no_moment	-	projectile	F	pot	5364	-	99	99	air_hit	-	pot	4792	action@4796	65	-	-	start not immediate flinch
+dice	Donnie	ante	dice/Donnie/ante	script-joined	hands.throw.donnie	no_moment	cue	projectile	F	ante	5616	-	100	100	air_hit	-	ante	1165	action@1168	62	-	-	start not immediate flinch
+dice	Donnie	deal	dice/Donnie/deal	script-short	hands.throw.donnie	no_moment	-	projectile	F	deal	5364	-	101	101	air_hit	-	deal	1332	action@1336	65	-	-	start not immediate flinch
+dice	Donnie	before_draw	dice/Donnie/before_draw	script-joined	hands.throw.donnie	no_moment	cue	projectile	F	before_draw	5364	-	102	102	air_hit	-	before_draw	1501	action@1504	65	-	-	start not immediate flinch
+dice	Donnie	draw	dice/Donnie/draw	script-joined	hands.throw.donnie	no_moment	cue	projectile	F	draw	5464	-	103	103	air_hit	-	draw	2607	action@2612	65	-	-	start not immediate flinch
+dice	Donnie	after_draw	dice/Donnie/after_draw	script-joined	hands.throw.donnie	no_moment	cue	projectile	F	after_draw	5516	-	104	104	air_hit	-	after_draw	3344	action@3348	65	-	-	start not immediate flinch
+dice	Donnie	showdown	dice/Donnie/showdown	script-short	hands.throw.donnie	no_moment	-	projectile	F	showdown	5204	-	105	105	air_hit	-	showdown	4257	action@4324	65	-	-	start not immediate flinch
+dice	Donnie	pot	dice/Donnie/pot	script-short	hands.throw.donnie	no_moment	-	projectile	F	pot	5364	-	106	106	air_hit	-	pot	4787	action@4792	65	-	-	start not immediate flinch
+peanuts	Sal	ante	peanuts/Sal/ante	script-joined	hands.peanut.sal	started	-	projectile	F	ante	6028	-	107	107	air_hit	-	ante	1520	-	66	-	-	extraction reach not proven
+peanuts	Sal	deal	peanuts/Sal/deal	script-short	hands.peanut.sal	started	-	projectile	F	deal	5684	-	108	108	air_hit	-	deal	1654	-	66	-	-	extraction reach not proven
+peanuts	Sal	before_draw	peanuts/Sal/before_draw	script-joined	hands.peanut.sal	started	-	projectile	F	before_draw	5684	-	109	109	air_hit	-	before_draw	1822	-	66	-	-	extraction reach not proven
+peanuts	Sal	draw	peanuts/Sal/draw	script-joined	hands.peanut.sal	started	-	projectile	F	draw	5980	-	110	110	air_hit	-	draw	2928	-	66	-	-	extraction reach not proven
+peanuts	Sal	after_draw	peanuts/Sal/after_draw	script-joined	hands.peanut.sal	started	-	projectile	F	after_draw	5876	-	111	111	air_hit	-	after_draw	3665	-	66	-	-	extraction reach not proven
+peanuts	Sal	showdown	peanuts/Sal/showdown	script-short	hands.peanut.sal	started	-	projectile	F	showdown	5704	-	112	112	air_hit	-	showdown	4578	-	66	-	-	extraction reach not proven
+peanuts	Sal	pot	peanuts/Sal/pot	script-short	hands.peanut.sal	started	-	projectile	F	pot	5704	-	113	113	air_hit	-	pot	5108	-	66	-	-	extraction reach not proven
+peanuts	Vince	ante	peanuts/Vince/ante	script-joined	hands.peanut.vince	started	-	projectile	F	ante	5852	-	114	114	air_hit	-	ante	1520	-	66	-	-	extraction reach not proven
+peanuts	Vince	deal	peanuts/Vince/deal	script-short	hands.peanut.vince	started	-	projectile	F	deal	5684	-	115	115	air_hit	-	deal	1654	-	66	-	-	extraction reach not proven
+peanuts	Vince	before_draw	peanuts/Vince/before_draw	script-joined	hands.peanut.vince	started	-	projectile	F	before_draw	5684	-	116	116	air_hit	-	before_draw	1822	-	66	-	-	extraction reach not proven
+peanuts	Vince	draw	peanuts/Vince/draw	script-joined	hands.peanut.vince	started	-	projectile	F	draw	5840	-	117	117	air_hit	-	draw	2928	-	66	-	-	extraction reach not proven
+peanuts	Vince	after_draw	peanuts/Vince/after_draw	script-joined	hands.peanut.vince	started	-	projectile	F	after_draw	5684	-	118	118	air_hit	-	after_draw	3665	-	66	-	-	extraction reach not proven
+peanuts	Vince	showdown	peanuts/Vince/showdown	script-short	hands.peanut.vince	started	-	projectile	F	showdown	5524	-	119	119	air_hit	-	showdown	4578	-	66	-	-	extraction reach not proven
+peanuts	Vince	pot	peanuts/Vince/pot	script-short	hands.peanut.vince	started	-	projectile	F	pot	5524	-	120	120	air_hit	-	pot	5108	-	66	-	-	extraction reach not proven
+peanuts	Donnie	ante	peanuts/Donnie/ante	script-joined	hands.peanut.donnie	started	-	projectile	F	ante	5864	-	121	121	air_hit	-	ante	1520	-	66	-	-	extraction reach not proven
+peanuts	Donnie	deal	peanuts/Donnie/deal	script-short	hands.peanut.donnie	started	-	projectile	F	deal	5684	-	122	122	air_hit	-	deal	1654	-	66	-	-	extraction reach not proven
+peanuts	Donnie	before_draw	peanuts/Donnie/before_draw	script-joined	hands.peanut.donnie	started	-	projectile	F	before_draw	5684	-	123	123	air_hit	-	before_draw	1822	-	66	-	-	extraction reach not proven
+peanuts	Donnie	draw	peanuts/Donnie/draw	script-joined	hands.peanut.donnie	started	-	projectile	F	draw	5844	-	124	124	air_hit	-	draw	2928	-	66	-	-	extraction reach not proven
+peanuts	Donnie	after_draw	peanuts/Donnie/after_draw	script-joined	hands.peanut.donnie	started	-	projectile	F	after_draw	5880	-	125	125	air_hit	-	after_draw	3665	-	66	-	-	extraction reach not proven
+peanuts	Donnie	showdown	peanuts/Donnie/showdown	script-short	hands.peanut.donnie	started	-	projectile	F	showdown	5524	-	126	126	air_hit	-	showdown	4578	-	66	-	-	extraction reach not proven
+peanuts	Donnie	pot	peanuts/Donnie/pot	script-short	hands.peanut.donnie	started	-	projectile	F	pot	5524	-	127	127	air_hit	-	pot	5108	-	66	-	-	extraction reach not proven
+darts	Sal	ante	darts/Sal/ante	script-joined	use.darts.hit.sal	started	-	projectile	F	ante	5936	7191	128	128	air_caught	ante	ante	1196	line@1254	109	-	-	hit and line not catch motion
+darts	Sal	deal	darts/Sal/deal	script-short	use.darts.hit.sal	started	-	MISS	Q	-	-	-	129	129	air_caught_release_only	deal	before_draw	1668	line@1669	109	B15257	Q hit@1651 before_draw; 3 spent	missing deal; no retry
+darts	Sal	before_draw	darts/Sal/before_draw	script-joined	use.darts.hit.sal	started	-	projectile	F	before_draw	5680	6937	130	130	air_caught	before_draw	before_draw	1672	line@1673	109	-	-	hit and line not catch motion
+darts	Sal	draw	darts/Sal/draw	script-joined	use.darts.hit.sal	started	-	projectile	F	draw	5760	7018	131	131	air_caught	draw	draw	2778	line@2858	109	-	-	hit and line not catch motion
+darts	Sal	after_draw	darts/Sal/after_draw	script-joined	use.darts.hit.sal	started	-	projectile	F	after_draw	5876	7131	132	132	air_caught	after_draw	after_draw	3515	line@3604	109	-	-	hit and line not catch motion
+darts	Sal	showdown	darts/Sal/showdown	script-short	use.darts.hit.sal	started	-	projectile	F	showdown	5864	7119	133	133	air_caught	showdown	showdown	4429	line@4546	109	-	-	hit and line not catch motion
+darts	Sal	pot	darts/Sal/pot	script-short	use.darts.hit.sal	started	-	projectile	F	pot	5876	7131	134	134	air_caught	pot	pot	4960	line@5382	109	-	-	hit and line not catch motion
+darts	Vince	ante	darts/Vince/ante	script-joined	use.darts.hit.vince	started	-	projectile	F	ante	5680	6937	135	135	air_caught	ante	ante	1196	line@1254	109	-	-	hit and line not catch motion
+darts	Vince	deal	darts/Vince/deal	script-short	use.darts.hit.vince	started	-	projectile	Q	deal	5680	6937	136	136	air_caught_release_only	deal	before_draw	1668	line@1713	109	B15257	Q hit@1650 catch@1651 line@1696 end@5680 next@6937	palm not caught visually; 3 spent
+darts	Vince	before_draw	darts/Vince/before_draw	script-joined	use.darts.hit.vince	started	-	projectile	F	before_draw	5680	6937	137	137	air_caught	before_draw	before_draw	1672	line@1717	109	-	-	hit and line not catch motion
+darts	Vince	draw	darts/Vince/draw	script-joined	use.darts.hit.vince	started	-	projectile	F	draw	5680	6937	138	138	air_caught	draw	draw	2778	line@2858	109	-	-	hit and line not catch motion
+darts	Vince	after_draw	darts/Vince/after_draw	script-joined	use.darts.hit.vince	started	-	projectile	F	after_draw	5724	6982	139	139	air_caught	after_draw	after_draw	3516	line@3604	109	-	-	hit and line not catch motion
+darts	Vince	showdown	darts/Vince/showdown	script-short	use.darts.hit.vince	started	-	projectile	F	showdown	5760	7015	140	140	air_caught	showdown	showdown	4428	line@4546	109	-	-	hit and line not catch motion
+darts	Vince	pot	darts/Vince/pot	script-short	use.darts.hit.vince	started	-	projectile	F	pot	5632	6952	141	141	air_caught	pot	pot	4959	line@5382	109	-	-	hit and line not catch motion
+darts	Donnie	ante	darts/Donnie/ante	script-joined	use.darts.hit.donnie	started	-	projectile	F	ante	5664	6919	142	142	air_bounce	ante	ante	1196	line@1254	109	-	-	hit and line not catch motion
+darts	Donnie	deal	darts/Donnie/deal	script-short	use.darts.hit.donnie	started	-	projectile	Q	deal	5680	6937	143	143	air_bounce_release_only	deal	before_draw	1668	line@1669	109	B15257	Q hit@1650 bounce@1650 line@1651 end@5680 next@6937	lean@1651; 3 spent
+darts	Donnie	before_draw	darts/Donnie/before_draw	script-joined	use.darts.hit.donnie	started	-	projectile	F	before_draw	5680	6937	144	144	air_bounce	before_draw	before_draw	1672	line@1673	109	-	-	hit and line not catch motion
+darts	Donnie	draw	darts/Donnie/draw	script-joined	use.darts.hit.donnie	started	-	projectile	F	draw	5820	7076	145	145	air_bounce	draw	draw	2778	line@2858	109	-	-	hit and line not catch motion
+darts	Donnie	after_draw	darts/Donnie/after_draw	script-joined	use.darts.hit.donnie	started	-	projectile	F	after_draw	5876	7132	146	146	air_bounce	after_draw	after_draw	3515	line@3604	109	-	-	hit and line not catch motion
+darts	Donnie	showdown	darts/Donnie/showdown	script-short	use.darts.hit.donnie	started	-	projectile	F	showdown	5920	7177	147	147	air_bounce	showdown	showdown	4428	line@4546	109	-	-	hit and line not catch motion
+darts	Donnie	pot	darts/Donnie/pot	script-short	use.darts.hit.donnie	started	-	projectile	F	pot	5520	7102	148	148	air_bounce	pot	pot	4956	line@5382	109	-	-	hit and line not catch motion
+ball	Sal	ante	ball/Sal/ante	script-joined	use.ball.hit.sal	no_moment	-	projectile	F	ante	5600	-	149	149	air_hit	-	ante	1202	action@1240	70	-	-	hit not complete return
+ball	Sal	deal	ball/Sal/deal	script-short	use.ball.hit.sal	no_moment	-	projectile	F	deal	5328	-	150	150	air_head_pad	-	deal	1298	action@1680	70	-	-	extra 30 mm classification; subtype red retained
+ball	Sal	before_draw	ball/Sal/before_draw	script-joined	use.ball.hit.sal	no_moment	-	projectile	F	before_draw	5364	-	151	151	air_head_pad	-	before_draw	1504	action@1680	70	-	-	extra 30 mm classification; subtype red retained
+ball	Sal	draw	ball/Sal/draw	script-joined	use.ball.hit.sal	no_moment	-	projectile	F	draw	5328	-	152	152	air_hit	-	draw	2610	action@2692	70	-	-	hit not complete return
+ball	Sal	after_draw	ball/Sal/after_draw	script-joined	use.ball.hit.sal	no_moment	-	projectile	F	after_draw	5328	-	153	153	air_hit	-	after_draw	3347	action@3352	70	-	-	hit not complete return
+ball	Sal	showdown	ball/Sal/showdown	script-short	use.ball.hit.sal	no_moment	-	projectile	F	showdown	5336	-	154	154	air_hit	-	showdown	4260	action@4316	70	-	-	hit not complete return
+ball	Sal	pot	ball/Sal/pot	script-short	use.ball.hit.sal	no_moment	-	projectile	F	pot	5328	-	155	155	air_hit	-	pot	4790	action@4792	70	-	-	hit not complete return
+ball	Vince	ante	ball/Vince/ante	script-joined	use.ball.hit.vince	no_moment	cue	projectile	F	ante	5600	-	156	156	air_catch	-	ante	1202	action@1204	70	-	-	hit not complete return
+ball	Vince	deal	ball/Vince/deal	script-short	use.ball.hit.vince	no_moment	-	projectile	F	deal	5328	-	157	157	air_catch	-	deal	1299	action@1304	70	-	-	hit not complete return
+ball	Vince	before_draw	ball/Vince/before_draw	script-joined	use.ball.hit.vince	no_moment	cue	projectile	F	before_draw	5328	-	158	158	air_catch	-	before_draw	1504	action@1508	70	-	-	hit not complete return
+ball	Vince	draw	ball/Vince/draw	script-joined	use.ball.hit.vince	no_moment	cue	projectile	F	draw	5420	-	159	159	air_catch	-	draw	2610	action@2612	70	-	-	hit not complete return
+ball	Vince	after_draw	ball/Vince/after_draw	script-joined	use.ball.hit.vince	no_moment	-	projectile	F	after_draw	5408	-	160	160	air_catch	-	after_draw	3347	action@3352	70	-	-	hit not complete return
+ball	Vince	showdown	ball/Vince/showdown	script-short	use.ball.hit.vince	no_moment	-	projectile	F	showdown	5286	-	161	161	air_catch	-	showdown	4260	action@4264	70	-	-	hit not complete return
+ball	Vince	pot	ball/Vince/pot	script-short	use.ball.hit.vince	no_moment	-	projectile	F	pot	5280	-	162	162	air_catch	-	pot	4790	action@4792	70	-	-	hit not complete return
+ball	Donnie	ante	ball/Donnie/ante	script-joined	use.ball.hit.donnie	no_moment	cue	projectile	F	ante	5676	-	163	163	air_catch	-	ante	1195	action@1200	70	-	-	hit not complete return
+ball	Donnie	deal	ball/Donnie/deal	script-short	use.ball.hit.donnie	no_moment	-	projectile	F	deal	5328	-	164	164	air_catch	-	deal	1299	action@1304	70	-	-	hit not complete return
+ball	Donnie	before_draw	ball/Donnie/before_draw	script-joined	use.ball.hit.donnie	no_moment	cue	projectile	F	before_draw	5328	-	165	165	air_catch	-	before_draw	1497	action@1500	70	-	-	hit not complete return
+ball	Donnie	draw	ball/Donnie/draw	script-joined	use.ball.hit.donnie	no_moment	cue	projectile	F	draw	5528	-	166	166	air_catch	-	draw	2603	action@2708	70	-	-	hit not complete return
+ball	Donnie	after_draw	ball/Donnie/after_draw	script-joined	use.ball.hit.donnie	no_moment	cue	projectile	F	after_draw	5584	-	167	167	air_catch	-	after_draw	3340	action@3344	70	-	-	hit not complete return
+ball	Donnie	showdown	ball/Donnie/showdown	script-short	use.ball.hit.donnie	no_moment	-	projectile	F	showdown	5328	-	168	168	air_hit	-	showdown	4252	action@4288	70	-	-	hit not complete return
+ball	Donnie	pot	ball/Donnie/pot	script-short	use.ball.hit.donnie	no_moment	-	projectile	F	pot	5168	-	169	169	air_catch	-	pot	4783	action@4788	70	-	-	hit not complete return
+quarters	Sal	ante	quarters/Sal/ante	script-joined	use.quarters.hit.sal	no_moment	-	projectile	F	ante	5836	-	170	170	air_hit	-	ante	1502	action@1504	82	-	-	single coin not collection
+quarters	Sal	deal	quarters/Sal/deal	script-short	use.quarters.hit.sal	no_moment	-	projectile	F	deal	5608	-	171	171	air_hit	-	deal	1576	action@1960	82	-	-	single coin not collection
+quarters	Sal	before_draw	quarters/Sal/before_draw	script-joined	use.quarters.hit.sal	no_moment	-	projectile	F	before_draw	5608	-	172	172	air_hit	-	before_draw	1804	action@1960	82	-	-	single coin not collection
+quarters	Sal	draw	quarters/Sal/draw	script-joined	use.quarters.hit.sal	no_moment	-	projectile	F	draw	5608	-	173	173	air_hit	-	draw	2910	action@2992	82	-	-	single coin not collection
+quarters	Sal	after_draw	quarters/Sal/after_draw	script-joined	use.quarters.hit.sal	no_moment	-	projectile	F	after_draw	5608	-	174	174	air_hit	-	after_draw	3647	action@3652	82	-	-	single coin not collection
+quarters	Sal	showdown	quarters/Sal/showdown	script-short	use.quarters.hit.sal	no_moment	-	projectile	F	showdown	5636	-	175	175	air_hit	-	showdown	4560	action@4616	82	-	-	single coin not collection
+quarters	Sal	pot	quarters/Sal/pot	script-short	use.quarters.hit.sal	no_moment	-	projectile	F	pot	5608	-	176	176	air_hit	-	pot	5090	action@5092	82	-	-	single coin not collection
+quarters	Vince	ante	quarters/Vince/ante	script-joined	use.quarters.hit.vince	no_moment	cue	projectile	F	ante	5836	-	177	177	air_hit	-	ante	1502	action@1504	82	-	-	single coin not collection
+quarters	Vince	deal	quarters/Vince/deal	script-short	use.quarters.hit.vince	no_moment	-	projectile	F	deal	5608	-	178	178	air_hit	-	deal	1576	action@1580	82	-	-	single coin not collection
+quarters	Vince	before_draw	quarters/Vince/before_draw	script-joined	use.quarters.hit.vince	no_moment	cue	projectile	F	before_draw	5608	-	179	179	air_hit	-	before_draw	1804	action@1808	82	-	-	single coin not collection
+quarters	Vince	draw	quarters/Vince/draw	script-joined	use.quarters.hit.vince	no_moment	cue	projectile	F	draw	5608	-	180	180	air_hit	-	draw	2910	action@2912	82	-	-	single coin not collection
+quarters	Vince	after_draw	quarters/Vince/after_draw	script-joined	use.quarters.hit.vince	no_moment	-	projectile	F	after_draw	5608	-	181	181	air_hit	-	after_draw	3647	action@3652	82	-	-	single coin not collection
+quarters	Vince	showdown	quarters/Vince/showdown	script-short	use.quarters.hit.vince	no_moment	-	projectile	F	showdown	5636	-	182	182	air_hit	-	showdown	4560	action@4564	82	-	-	single coin not collection
+quarters	Vince	pot	quarters/Vince/pot	script-short	use.quarters.hit.vince	no_moment	-	projectile	F	pot	5608	-	183	183	air_hit	-	pot	5090	action@5092	82	-	-	single coin not collection
+quarters	Donnie	ante	quarters/Donnie/ante	script-joined	use.quarters.hit.donnie	started	-	projectile	F	ante	5836	-	184	184	air_hit	-	ante	1502	action@1504	82	-	-	single coin not collection
+quarters	Donnie	deal	quarters/Donnie/deal	script-short	use.quarters.hit.donnie	started	-	projectile	F	deal	5608	-	185	185	air_hit	-	deal	1576	action@1580	82	-	-	single coin not collection
+quarters	Donnie	before_draw	quarters/Donnie/before_draw	script-joined	use.quarters.hit.donnie	started	-	projectile	F	before_draw	5608	-	186	186	air_hit	-	before_draw	1804	action@1808	82	-	-	single coin not collection
+quarters	Donnie	draw	quarters/Donnie/draw	script-joined	use.quarters.hit.donnie	started	-	projectile	F	draw	5732	-	187	187	air_hit	-	draw	2910	action@2988	82	-	-	single coin not collection
+quarters	Donnie	after_draw	quarters/Donnie/after_draw	script-joined	use.quarters.hit.donnie	started	-	projectile	F	after_draw	5788	-	188	188	air_hit	-	after_draw	3647	action@3652	82	-	-	single coin not collection
+quarters	Donnie	showdown	quarters/Donnie/showdown	script-short	use.quarters.hit.donnie	started	-	projectile	F	showdown	5728	-	189	189	air_hit	-	showdown	4560	action@4564	82	-	-	single coin not collection
+quarters	Donnie	pot	quarters/Donnie/pot	script-short	use.quarters.hit.donnie	started	-	projectile	F	pot	5448	-	190	190	air_hit	-	pot	5090	action@5092	82	-	-	single coin not collection
+camera	Sal	ante	camera/Sal/ante	script-joined	use.camera.shot.sal	started	-	activation	F	ante	6172	7430	191	191	direct	-	ante	1422	-	54	-	-	flash not completed pose
+camera	Sal	deal	camera/Sal/deal	script-short	use.camera.shot.sal	started	-	activation	F	deal	5876	7132	192	192	direct	-	deal	1845	-	54	-	-	flash not completed pose
+camera	Sal	before_draw	camera/Sal/before_draw	script-joined	use.camera.shot.sal	started	-	activation	F	before_draw	5876	7132	193	193	direct	-	before_draw	1846	-	54	-	-	flash not completed pose
+camera	Sal	draw	camera/Sal/draw	script-joined	use.camera.shot.sal	started	-	activation	F	draw	6060	7317	194	194	direct	-	draw	2952	-	54	-	-	flash not completed pose
+camera	Sal	after_draw	camera/Sal/after_draw	script-joined	use.camera.shot.sal	started	-	activation	F	after_draw	6172	7430	195	195	direct	-	after_draw	3689	-	54	-	-	flash not completed pose
+camera	Sal	showdown	camera/Sal/showdown	script-short	use.camera.shot.sal	started	-	activation	F	showdown	6160	7418	196	196	direct	-	showdown	4602	-	54	-	-	flash not completed pose
+camera	Sal	pot	camera/Sal/pot	script-short	use.camera.shot.sal	started	-	activation	F	pot	6172	7430	197	197	direct	-	pot	5132	-	54	-	-	flash not completed pose
+camera	Vince	ante	camera/Vince/ante	script-joined	use.camera.shot.vince	started	cue	activation	F	ante	5876	7132	198	198	direct	-	ante	1422	-	54	-	-	flash not completed pose
+camera	Vince	deal	camera/Vince/deal	script-short	use.camera.shot.vince	started	-	activation	F	deal	5876	7132	199	199	direct	-	deal	1845	-	54	-	-	flash not completed pose
+camera	Vince	before_draw	camera/Vince/before_draw	script-joined	use.camera.shot.vince	started	cue	activation	F	before_draw	5876	7132	200	200	direct	-	before_draw	1846	-	54	-	-	flash not completed pose
+camera	Vince	draw	camera/Vince/draw	script-joined	use.camera.shot.vince	started	cue	activation	F	draw	5876	7132	201	201	direct	-	draw	2952	-	54	-	-	flash not completed pose
+camera	Vince	after_draw	camera/Vince/after_draw	script-joined	use.camera.shot.vince	started	-	activation	F	after_draw	5936	7193	202	202	direct	-	after_draw	3689	-	54	-	-	flash not completed pose
+camera	Vince	showdown	camera/Vince/showdown	script-short	use.camera.shot.vince	started	-	activation	F	showdown	5968	7226	203	203	direct	-	showdown	4602	-	54	-	-	flash not completed pose
+camera	Vince	pot	camera/Vince/pot	script-short	use.camera.shot.vince	started	-	activation	F	pot	5843	7163	204	204	direct	-	pot	5132	-	54	-	-	flash not completed pose
+camera	Donnie	ante	camera/Donnie/ante	script-joined	use.camera.shot.donnie	started	cue	activation	F	ante	5932	7190	205	205	direct	-	ante	1422	-	54	-	-	flash not completed pose
+camera	Donnie	deal	camera/Donnie/deal	script-short	use.camera.shot.donnie	started	-	activation	F	deal	5876	7132	206	206	direct	-	deal	1845	-	54	-	-	flash not completed pose
+camera	Donnie	before_draw	camera/Donnie/before_draw	script-joined	use.camera.shot.donnie	started	cue	activation	F	before_draw	5876	7132	207	207	direct	-	before_draw	1846	-	54	-	-	flash not completed pose
+camera	Donnie	draw	camera/Donnie/draw	script-joined	use.camera.shot.donnie	started	cue	activation	F	draw	6008	7266	208	208	direct	-	draw	2952	-	54	-	-	flash not completed pose
+camera	Donnie	after_draw	camera/Donnie/after_draw	script-joined	use.camera.shot.donnie	started	-	activation	F	after_draw	6064	7322	209	209	direct	-	after_draw	3689	-	54	-	-	flash not completed pose
+camera	Donnie	showdown	camera/Donnie/showdown	script-short	use.camera.shot.donnie	started	-	activation	F	showdown	6112	7367	210	210	direct	-	showdown	4602	-	54	-	-	flash not completed pose
+camera	Donnie	pot	camera/Donnie/pot	script-short	use.camera.shot.donnie	started	-	activation	F	pot	5716	7292	211	211	direct	-	pot	5132	-	54	B15245	Q snap@5992 gesture@5996 line@6103 end@6116 next@7731	flash not completed pose
+boombox	Sal	ante	boombox/room/ante	shared-script	na	na	na	shared-room	F	ante	5664	-	212	212	room_play	-	ante	1185	na	room88	-	-	shared play; not eject
+boombox	Sal	deal	boombox/room/deal	shared-script	na	na	na	shared-room	F	deal	5536	-	213	213	room_play	-	deal	1506	na	room88	-	-	shared play; not eject
+boombox	Sal	before_draw	boombox/room/before_draw	shared-script	na	na	na	shared-room	F	before_draw	5592	-	214	214	room_play	-	before_draw	1599	na	room88	-	-	shared play; not eject
+boombox	Sal	draw	boombox/room/draw	shared-script	na	na	na	shared-room	F	draw	5756	-	215	215	room_play	-	draw	2705	na	room88	-	-	shared play; not eject
+boombox	Sal	after_draw	boombox/room/after_draw	shared-script	na	na	na	shared-room	F	after_draw	5804	-	216	216	room_play	-	after_draw	3442	na	room88	-	-	shared play; not eject
+boombox	Sal	showdown	boombox/room/showdown	shared-script	na	na	na	shared-room	F	showdown	5859	-	217	217	room_play	-	showdown	4355	na	room88	-	-	shared play; not eject
+boombox	Sal	pot	boombox/room/pot	shared-script	na	na	na	shared-room	F	pot	5376	-	218	218	room_play	-	pot	4885	na	room88	-	-	shared play; not eject
+boombox	Vince	ante	boombox/room/ante	shared-script	na	na	na	shared-room	F	ante	5664	-	219	219	room_play	-	ante	1185	na	room88	-	-	shared play; not eject
+boombox	Vince	deal	boombox/room/deal	shared-script	na	na	na	shared-room	F	deal	5536	-	220	220	room_play	-	deal	1506	na	room88	-	-	shared play; not eject
+boombox	Vince	before_draw	boombox/room/before_draw	shared-script	na	na	na	shared-room	F	before_draw	5592	-	221	221	room_play	-	before_draw	1599	na	room88	-	-	shared play; not eject
+boombox	Vince	draw	boombox/room/draw	shared-script	na	na	na	shared-room	F	draw	5756	-	222	222	room_play	-	draw	2705	na	room88	-	-	shared play; not eject
+boombox	Vince	after_draw	boombox/room/after_draw	shared-script	na	na	na	shared-room	F	after_draw	5804	-	223	223	room_play	-	after_draw	3442	na	room88	-	-	shared play; not eject
+boombox	Vince	showdown	boombox/room/showdown	shared-script	na	na	na	shared-room	F	showdown	5859	-	224	224	room_play	-	showdown	4355	na	room88	-	-	shared play; not eject
+boombox	Vince	pot	boombox/room/pot	shared-script	na	na	na	shared-room	F	pot	5376	-	225	225	room_play	-	pot	4885	na	room88	-	-	shared play; not eject
+boombox	Donnie	ante	boombox/room/ante	shared-script	na	na	na	shared-room	F	ante	5664	-	226	226	room_play	-	ante	1185	na	room88	-	-	shared play; not eject
+boombox	Donnie	deal	boombox/room/deal	shared-script	na	na	na	shared-room	F	deal	5536	-	227	227	room_play	-	deal	1506	na	room88	-	-	shared play; not eject
+boombox	Donnie	before_draw	boombox/room/before_draw	shared-script	na	na	na	shared-room	F	before_draw	5592	-	228	228	room_play	-	before_draw	1599	na	room88	-	-	shared play; not eject
+boombox	Donnie	draw	boombox/room/draw	shared-script	na	na	na	shared-room	F	draw	5756	-	229	229	room_play	-	draw	2705	na	room88	-	-	shared play; not eject
+boombox	Donnie	after_draw	boombox/room/after_draw	shared-script	na	na	na	shared-room	F	after_draw	5804	-	230	230	room_play	-	after_draw	3442	na	room88	-	-	shared play; not eject
+boombox	Donnie	showdown	boombox/room/showdown	shared-script	na	na	na	shared-room	F	showdown	5859	-	231	231	room_play	-	showdown	4355	na	room88	-	-	shared play; not eject
+boombox	Donnie	pot	boombox/room/pot	shared-script	na	na	na	shared-room	F	pot	5376	-	232	232	room_play	-	pot	4885	na	room88	-	-	shared play; not eject
+hairspray	Sal	ante	hairspray/Sal/ante	script-joined	use.hairspray.spray.sal	started	-	activation	F	ante	5900	7157	233	233	direct	-	ante	1428	-	61	-	-	plain spray; not fire
+hairspray	Sal	deal	hairspray/Sal/deal	script-short	use.hairspray.spray.sal	started	-	activation	F	deal	5808	7065	234	234	direct	-	deal	1778	-	61	-	-	plain spray; not fire
+hairspray	Sal	before_draw	hairspray/Sal/before_draw	script-joined	use.hairspray.spray.sal	started	-	activation	F	before_draw	5808	7065	235	235	direct	-	before_draw	1779	-	61	-	-	plain spray; not fire
+hairspray	Sal	draw	hairspray/Sal/draw	script-joined	use.hairspray.spray.sal	started	-	activation	F	draw	5844	7102	236	236	direct	-	draw	2885	-	61	-	-	plain spray; not fire
+hairspray	Sal	after_draw	hairspray/Sal/after_draw	script-joined	use.hairspray.spray.sal	started	-	activation	F	after_draw	5960	7215	237	237	direct	-	after_draw	3622	-	61	-	-	plain spray; not fire
+hairspray	Sal	showdown	hairspray/Sal/showdown	script-short	use.hairspray.spray.sal	started	-	activation	F	showdown	5948	7203	238	238	direct	-	showdown	4535	-	61	-	-	plain spray; not fire
+hairspray	Sal	pot	hairspray/Sal/pot	script-short	use.hairspray.spray.sal	started	-	activation	F	pot	5960	7215	239	239	direct	-	pot	5065	-	61	-	-	plain spray; not fire
+hairspray	Vince	ante	hairspray/Vince/ante	script-joined	use.hairspray.spray.vince	no_moment	cue	activation	F	ante	5808	7065	240	240	direct	-	ante	1428	-	61	-	-	plain spray; not fire
+hairspray	Vince	deal	hairspray/Vince/deal	script-short	use.hairspray.spray.vince	no_moment	-	activation	F	deal	5808	7065	241	241	direct	-	deal	1778	-	61	-	-	plain spray; not fire
+hairspray	Vince	before_draw	hairspray/Vince/before_draw	script-joined	use.hairspray.spray.vince	no_moment	cue	activation	F	before_draw	5808	7065	242	242	direct	-	before_draw	1779	-	61	-	-	plain spray; not fire
+hairspray	Vince	draw	hairspray/Vince/draw	script-joined	use.hairspray.spray.vince	no_moment	-	activation	F	draw	5808	7065	243	243	direct	-	draw	2885	-	61	-	-	plain spray; not fire
+hairspray	Vince	after_draw	hairspray/Vince/after_draw	script-joined	use.hairspray.spray.vince	no_moment	cue	activation	F	after_draw	5808	7065	244	244	direct	-	after_draw	3622	-	61	-	-	plain spray; not fire
+hairspray	Vince	showdown	hairspray/Vince/showdown	script-short	use.hairspray.spray.vince	no_moment	-	activation	F	showdown	5808	7065	245	245	direct	-	showdown	4535	-	61	-	-	plain spray; not fire
+hairspray	Vince	pot	hairspray/Vince/pot	script-short	use.hairspray.spray.vince	no_moment	-	activation	F	pot	5808	7065	246	246	direct	-	pot	5065	-	61	-	-	plain spray; not fire
+hairspray	Donnie	ante	hairspray/Donnie/ante	script-joined	use.hairspray.spray.donnie	started	cue	activation	F	ante	5808	7065	247	247	direct	-	ante	1428	-	61	-	-	plain spray; not fire
+hairspray	Donnie	deal	hairspray/Donnie/deal	script-short	use.hairspray.spray.donnie	started	-	activation	F	deal	5808	7065	248	248	direct	-	deal	1778	-	61	-	-	plain spray; not fire
+hairspray	Donnie	before_draw	hairspray/Donnie/before_draw	script-joined	use.hairspray.spray.donnie	started	cue	activation	F	before_draw	5808	7065	249	249	direct	-	before_draw	1779	-	61	-	-	plain spray; not fire
+hairspray	Donnie	draw	hairspray/Donnie/draw	script-joined	use.hairspray.spray.donnie	started	cue	activation	F	draw	5944	7199	250	250	direct	-	draw	2885	-	61	-	-	plain spray; not fire
+hairspray	Donnie	after_draw	hairspray/Donnie/after_draw	script-joined	use.hairspray.spray.donnie	started	cue	activation	F	after_draw	6000	7255	251	251	direct	-	after_draw	3622	-	61	-	-	plain spray; not fire
+hairspray	Donnie	showdown	hairspray/Donnie/showdown	script-short	use.hairspray.spray.donnie	started	-	activation	F	showdown	6044	7300	252	252	direct	-	showdown	4535	-	61	-	-	plain spray; not fire
+hairspray	Donnie	pot	hairspray/Donnie/pot	script-short	use.hairspray.spray.donnie	started	-	activation	F	pot	5648	7225	253	253	direct	-	pot	5065	-	61	-	-	plain spray; not fire
+flare	Sal	ante	flare/room/ante	shared-script	na	na	na	shared-room	F	ante	6164	-	254	254	room_strike	-	ante	1362	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Sal	deal	flare/room/deal	shared-script	na	na	na	shared-room	F	deal	6012	-	255	255	room_strike	-	deal	1663	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Sal	before_draw	flare/room/before_draw	shared-script	na	na	na	shared-room	F	before_draw	6012	-	256	256	room_strike	-	before_draw	1664	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Sal	draw	flare/room/draw	shared-script	na	na	na	shared-room	F	draw	6272	-	257	257	room_strike	-	draw	2916	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Sal	after_draw	flare/room/after_draw	shared-script	na	na	na	shared-room	F	after_draw	6412	-	258	258	room_strike	-	after_draw	3670	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Sal	showdown	flare/room/showdown	shared-script	na	na	na	shared-room	F	showdown	6260	-	259	259	room_strike	-	showdown	4481	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Sal	pot	flare/room/pot	shared-script	na	na	na	shared-room	F	pot	5896	-	260	260	room_strike	-	pot	5005	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Vince	ante	flare/room/ante	shared-script	na	na	na	shared-room	F	ante	6164	-	261	261	room_strike	-	ante	1362	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Vince	deal	flare/room/deal	shared-script	na	na	na	shared-room	F	deal	6012	-	262	262	room_strike	-	deal	1663	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Vince	before_draw	flare/room/before_draw	shared-script	na	na	na	shared-room	F	before_draw	6012	-	263	263	room_strike	-	before_draw	1664	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Vince	draw	flare/room/draw	shared-script	na	na	na	shared-room	F	draw	6272	-	264	264	room_strike	-	draw	2916	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Vince	after_draw	flare/room/after_draw	shared-script	na	na	na	shared-room	F	after_draw	6412	-	265	265	room_strike	-	after_draw	3670	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Vince	showdown	flare/room/showdown	shared-script	na	na	na	shared-room	F	showdown	6260	-	266	266	room_strike	-	showdown	4481	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Vince	pot	flare/room/pot	shared-script	na	na	na	shared-room	F	pot	5896	-	267	267	room_strike	-	pot	5005	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Donnie	ante	flare/room/ante	shared-script	na	na	na	shared-room	F	ante	6164	-	268	268	room_strike	-	ante	1362	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Donnie	deal	flare/room/deal	shared-script	na	na	na	shared-room	F	deal	6012	-	269	269	room_strike	-	deal	1663	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Donnie	before_draw	flare/room/before_draw	shared-script	na	na	na	shared-room	F	before_draw	6012	-	270	270	room_strike	-	before_draw	1664	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Donnie	draw	flare/room/draw	shared-script	na	na	na	shared-room	F	draw	6272	-	271	271	room_strike	-	draw	2916	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Donnie	after_draw	flare/room/after_draw	shared-script	na	na	na	shared-room	F	after_draw	6412	-	272	272	room_strike	-	after_draw	3670	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Donnie	showdown	flare/room/showdown	shared-script	na	na	na	shared-room	F	showdown	6260	-	273	273	room_strike	-	showdown	4481	room_lines_3	room101	-	-	shared strike; not burnout
+flare	Donnie	pot	flare/room/pot	shared-script	na	na	na	shared-room	F	pot	5896	-	274	274	room_strike	-	pot	5005	room_lines_3	room101	-	-	shared strike; not burnout
+firecrackers	Sal	ante	firecrackers/Sal/ante	script-joined	use.firecrackers.single.sal	no_moment	-	projectile	J	ante	5684	-	275	275	pull_catch_air_hit	ante	ante	1288	action@1292	110	-	-	unlit single; not lit string
+firecrackers	Sal	deal	firecrackers/Sal/deal	script-short	use.firecrackers.single.sal	no_moment	-	projectile	J	deal	5548	-	276	276	pull_catch_air_hit	ante	deal	1517	action@1900	110	-	-	unlit single; not lit string
+firecrackers	Sal	before_draw	firecrackers/Sal/before_draw	script-joined	use.firecrackers.single.sal	no_moment	-	projectile	J	before_draw	5548	-	277	277	pull_catch_air_hit	before_draw	before_draw	1593	action@1900	110	-	-	unlit single; not lit string
+firecrackers	Sal	draw	firecrackers/Sal/draw	script-joined	use.firecrackers.single.sal	no_moment	-	projectile	J	draw	5548	-	278	278	pull_catch_air_hit	draw	draw	2699	action@2704	110	-	-	unlit single; not lit string
+firecrackers	Sal	after_draw	firecrackers/Sal/after_draw	script-joined	use.firecrackers.single.sal	no_moment	-	projectile	J	after_draw	5548	-	279	279	pull_catch_air_hit	after_draw	after_draw	3436	action@3444	110	-	-	unlit single; not lit string
+firecrackers	Sal	showdown	firecrackers/Sal/showdown	script-short	use.firecrackers.single.sal	no_moment	-	projectile	J	showdown	5548	-	280	280	pull_catch_air_hit	showdown	showdown	4349	action@4352	110	-	-	unlit single; not lit string
+firecrackers	Sal	pot	firecrackers/Sal/pot	script-short	use.firecrackers.single.sal	no_moment	-	projectile	J	pot	5548	-	281	281	pull_catch_air_hit	pot	pot	4879	action@4884	110	-	-	unlit single; not lit string
+firecrackers	Vince	ante	firecrackers/Vince/ante	script-joined	use.firecrackers.single.vince	no_moment	cue	projectile	J	ante	5684	-	282	282	pull_catch_air_hit	ante	ante	1288	action@1292	110	-	-	unlit single; not lit string
+firecrackers	Vince	deal	firecrackers/Vince/deal	script-short	use.firecrackers.single.vince	no_moment	-	projectile	J	deal	5548	-	283	283	pull_catch_air_hit	ante	deal	1517	action@1520	110	-	-	unlit single; not lit string
+firecrackers	Vince	before_draw	firecrackers/Vince/before_draw	script-joined	use.firecrackers.single.vince	no_moment	cue	projectile	J	before_draw	5548	-	284	284	pull_catch_air_hit	before_draw	before_draw	1593	action@1596	110	-	-	unlit single; not lit string
+firecrackers	Vince	draw	firecrackers/Vince/draw	script-joined	use.firecrackers.single.vince	no_moment	-	projectile	J	draw	5548	-	285	285	pull_catch_air_hit	draw	draw	2699	action@2704	110	-	-	unlit single; not lit string
+firecrackers	Vince	after_draw	firecrackers/Vince/after_draw	script-joined	use.firecrackers.single.vince	no_moment	-	projectile	J	after_draw	5548	-	286	286	pull_catch_air_hit	after_draw	after_draw	3436	action@3440	110	-	-	unlit single; not lit string
+firecrackers	Vince	showdown	firecrackers/Vince/showdown	script-short	use.firecrackers.single.vince	no_moment	-	projectile	J	showdown	5548	-	287	287	pull_catch_air_hit	showdown	showdown	4349	action@4352	110	-	-	unlit single; not lit string
+firecrackers	Vince	pot	firecrackers/Vince/pot	script-short	use.firecrackers.single.vince	no_moment	-	projectile	J	pot	5548	-	288	288	pull_catch_air_hit	pot	pot	4879	action@4884	110	-	-	unlit single; not lit string
+firecrackers	Donnie	ante	firecrackers/Donnie/ante	script-joined	use.firecrackers.single.donnie	no_moment	cue	projectile	J	ante	5684	-	289	289	pull_catch_air_hit	ante	ante	1288	action@1292	110	-	-	unlit single; not lit string
+firecrackers	Donnie	deal	firecrackers/Donnie/deal	script-short	use.firecrackers.single.donnie	no_moment	-	projectile	J	deal	5548	-	290	290	pull_catch_air_hit	ante	deal	1517	action@1520	110	-	-	unlit single; not lit string
+firecrackers	Donnie	before_draw	firecrackers/Donnie/before_draw	script-joined	use.firecrackers.single.donnie	no_moment	cue	projectile	J	before_draw	5548	-	291	291	pull_catch_air_hit	before_draw	before_draw	1593	action@1596	110	-	-	unlit single; not lit string
+firecrackers	Donnie	draw	firecrackers/Donnie/draw	script-joined	use.firecrackers.single.donnie	no_moment	cue	projectile	J	draw	5548	-	292	292	pull_catch_air_hit	draw	draw	2699	action@2704	110	-	-	unlit single; not lit string
+firecrackers	Donnie	after_draw	firecrackers/Donnie/after_draw	script-joined	use.firecrackers.single.donnie	no_moment	cue	projectile	J	after_draw	5548	-	293	293	pull_catch_air_hit	after_draw	after_draw	3436	action@3440	110	-	-	unlit single; not lit string
+firecrackers	Donnie	showdown	firecrackers/Donnie/showdown	script-short	use.firecrackers.single.donnie	no_moment	-	projectile	J	showdown	5548	-	294	294	pull_catch_air_hit	showdown	showdown	4349	action@4352	110	-	-	unlit single; not lit string
+firecrackers	Donnie	pot	firecrackers/Donnie/pot	script-short	use.firecrackers.single.donnie	no_moment	-	projectile	J	pot	5548	-	295	295	pull_catch_air_hit	pot	pot	4879	action@4884	110	-	-	unlit single; not lit string
+bottle_rocket	Sal	ante	bottle_rocket/room/ante	shared-script	na	na	na	shared-room	F	ante	6248	7606	296	296	room_launch	-	ante	1253	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	deal	bottle_rocket/room/deal	shared-script	na	na	na	shared-room	F	deal	6136	7494	297	297	room_launch	-	deal	1553	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	before_draw	bottle_rocket/room/before_draw	shared-script	na	na	na	shared-room	F	before_draw	6140	7498	298	298	room_launch	-	before_draw	1555	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	draw	bottle_rocket/room/draw	shared-script	na	na	na	shared-room	F	draw	6480	7838	299	299	room_launch	-	draw	2807	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	after_draw	bottle_rocket/room/after_draw	shared-script	na	na	na	shared-room	F	after_draw	6508	7866	300	300	room_launch	-	after_draw	3561	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	showdown	bottle_rocket/room/showdown	shared-script	na	na	na	shared-room	F	showdown	5964	7770	301	301	room_launch	-	showdown	4372	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	pot	bottle_rocket/room/pot	shared-script	na	na	na	shared-room	F	pot	5576	7251	302	302	room_launch	-	pot	4896	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	ante	bottle_rocket/room/ante	shared-script	na	na	na	shared-room	F	ante	6248	7606	303	303	room_launch	-	ante	1253	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	deal	bottle_rocket/room/deal	shared-script	na	na	na	shared-room	F	deal	6136	7494	304	304	room_launch	-	deal	1553	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	before_draw	bottle_rocket/room/before_draw	shared-script	na	na	na	shared-room	F	before_draw	6140	7498	305	305	room_launch	-	before_draw	1555	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	draw	bottle_rocket/room/draw	shared-script	na	na	na	shared-room	F	draw	6480	7838	306	306	room_launch	-	draw	2807	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	after_draw	bottle_rocket/room/after_draw	shared-script	na	na	na	shared-room	F	after_draw	6508	7866	307	307	room_launch	-	after_draw	3561	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	showdown	bottle_rocket/room/showdown	shared-script	na	na	na	shared-room	F	showdown	5964	7770	308	308	room_launch	-	showdown	4372	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	pot	bottle_rocket/room/pot	shared-script	na	na	na	shared-room	F	pot	5576	7251	309	309	room_launch	-	pot	4896	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	ante	bottle_rocket/room/ante	shared-script	na	na	na	shared-room	F	ante	6248	7606	310	310	room_launch	-	ante	1253	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	deal	bottle_rocket/room/deal	shared-script	na	na	na	shared-room	F	deal	6136	7494	311	311	room_launch	-	deal	1553	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	before_draw	bottle_rocket/room/before_draw	shared-script	na	na	na	shared-room	F	before_draw	6140	7498	312	312	room_launch	-	before_draw	1555	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	draw	bottle_rocket/room/draw	shared-script	na	na	na	shared-room	F	draw	6480	7838	313	313	room_launch	-	draw	2807	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	after_draw	bottle_rocket/room/after_draw	shared-script	na	na	na	shared-room	F	after_draw	6508	7866	314	314	room_launch	-	after_draw	3561	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	showdown	bottle_rocket/room/showdown	shared-script	na	na	na	shared-room	F	showdown	5964	7770	315	315	room_launch	-	showdown	4372	room_lines_3	room107	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	pot	bottle_rocket/room/pot	shared-script	na	na	na	shared-room	F	pot	5576	7251	316	316	room_launch	-	pot	4896	room_lines_3	room107	-	-	shared launch; not bottle or reset
+extinguisher	Sal	ante	extinguisher/Sal/ante	script-joined	use.extinguisher.blast.sal	started	-	activation	F	ante	5840	7098	317	317	direct	-	ante	1489	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Sal	deal	extinguisher/Sal/deal	stream	use.extinguisher.blast.sal	started	-	activation	F	deal	5824	7081	318	318	direct	-	deal	1794	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Sal	before_draw	extinguisher/Sal/before_draw	script-joined	use.extinguisher.blast.sal	started	-	activation	F	before_draw	5824	7081	319	319	direct	-	before_draw	1795	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Sal	draw	extinguisher/Sal/draw	script-joined	use.extinguisher.blast.sal	started	-	activation	F	draw	5896	7154	320	320	direct	-	draw	2901	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Sal	after_draw	extinguisher/Sal/after_draw	script-joined	use.extinguisher.blast.sal	started	-	activation	F	after_draw	5980	7236	321	321	direct	-	after_draw	3638	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Sal	showdown	extinguisher/Sal/showdown	stream	use.extinguisher.blast.sal	started	-	activation	F	showdown	5980	7236	322	322	direct	-	showdown	4551	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Sal	pot	extinguisher/Sal/pot	stream	use.extinguisher.blast.sal	started	-	activation	F	pot	5992	7248	323	323	direct	-	pot	5081	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Vince	ante	extinguisher/Vince/ante	script-joined	use.extinguisher.blast.vince	started	-	activation	F	ante	5824	7081	324	324	direct	-	ante	1489	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Vince	deal	extinguisher/Vince/deal	stream	use.extinguisher.blast.vince	started	-	activation	F	deal	5824	7081	325	325	direct	-	deal	1794	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Vince	before_draw	extinguisher/Vince/before_draw	script-joined	use.extinguisher.blast.vince	started	-	activation	F	before_draw	5824	7081	326	326	direct	-	before_draw	1795	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Vince	draw	extinguisher/Vince/draw	script-joined	use.extinguisher.blast.vince	started	-	activation	F	draw	5824	7081	327	327	direct	-	draw	2901	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Vince	after_draw	extinguisher/Vince/after_draw	script-joined	use.extinguisher.blast.vince	started	-	activation	F	after_draw	5904	7159	328	328	direct	-	after_draw	3638	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Vince	showdown	extinguisher/Vince/showdown	stream	use.extinguisher.blast.vince	started	-	activation	F	showdown	5904	7159	329	329	direct	-	showdown	4551	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Vince	pot	extinguisher/Vince/pot	stream	use.extinguisher.blast.vince	started	-	activation	F	pot	5776	7096	330	330	direct	-	pot	5081	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	ante	extinguisher/Donnie/ante	script-joined	use.extinguisher.blast.donnie	started	cue	activation	F	ante	5892	7149	331	331	direct	-	ante	1489	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	deal	extinguisher/Donnie/deal	stream	use.extinguisher.blast.donnie	started	-	activation	F	deal	5824	7081	332	332	direct	-	deal	1794	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	before_draw	extinguisher/Donnie/before_draw	script-joined	use.extinguisher.blast.donnie	started	cue	activation	F	before_draw	5824	7081	333	333	direct	-	before_draw	1795	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	draw	extinguisher/Donnie/draw	script-joined	use.extinguisher.blast.donnie	started	cue	activation	F	draw	5968	7225	334	334	direct	-	draw	2901	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	after_draw	extinguisher/Donnie/after_draw	script-joined	use.extinguisher.blast.donnie	started	cue	activation	F	after_draw	6024	7281	335	335	direct	-	after_draw	3638	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	showdown	extinguisher/Donnie/showdown	stream	use.extinguisher.blast.donnie	started	-	activation	F	showdown	6068	7326	336	336	direct	-	showdown	4551	-	64	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	pot	extinguisher/Donnie/pot	stream	use.extinguisher.blast.donnie	started	-	activation	F	pot	5664	7251	337	337	direct	-	pot	5081	-	64	-	-	frost; not all extinguishing targets
+clippers	Sal	ante	clippers/Sal/ante	script-joined	use.clippers.sides.sal	started	-	cut	F	ante	6004	7259	338	338	cut_long	-	ante	1448	action@1556+line@1544	108	-	-	long grip; not bilateral contact
+clippers	Sal	deal	clippers/Sal/deal	script-short	use.clippers.sides.sal	started	-	cut	F	deal	5816	7072	339	339	cut_long	-	deal	1785	gesture_FAIL+line@1831	108	B15120	gesture@2272 full	long grip; not bilateral contact
+clippers	Sal	before_draw	clippers/Sal/before_draw	script-joined	use.clippers.sides.sal	started	-	cut	F	before_draw	5816	7072	340	340	cut_long	-	before_draw	1786	gesture_FAIL+line@1831	108	B15120	gesture@2272 full	long grip; not bilateral contact
+clippers	Sal	draw	clippers/Sal/draw	script-joined	use.clippers.sides.sal	started	-	cut	F	draw	5888	7146	341	341	cut_long	-	draw	2892	action@3000+line@2993	108	-	-	long grip; not bilateral contact
+clippers	Sal	after_draw	clippers/Sal/after_draw	script-joined	use.clippers.sides.sal	started	-	cut	F	after_draw	6004	7259	342	342	cut_long	-	after_draw	3629	action@3816+line@3739	108	-	-	long grip; not bilateral contact
+clippers	Sal	showdown	clippers/Sal/showdown	script-short	use.clippers.sides.sal	started	-	cut	F	showdown	5992	7247	343	343	cut_long	-	showdown	4542	action@4732+line@4681	108	-	-	long grip; not bilateral contact
+clippers	Sal	pot	clippers/Sal/pot	script-short	use.clippers.sides.sal	started	-	cut	F	pot	6004	7259	344	344	cut_long	-	pot	5072	action@5520+line@5517	108	-	-	long grip; not bilateral contact
+clippers	Vince	ante	clippers/Vince/ante	script-joined	use.clippers.hair.vince	started	cue	cut	F	ante	5816	7072	345	345	cut_long	-	ante	1448	action@1452+line@1634	108	-	-	long grip; not bilateral contact
+clippers	Vince	deal	clippers/Vince/deal	script-short	use.clippers.hair.vince	started	-	cut	F	deal	5816	7072	346	346	cut_long	-	deal	1785	action@2156+line@1905	108	-	-	long grip; not bilateral contact
+clippers	Vince	before_draw	clippers/Vince/before_draw	script-joined	use.clippers.hair.vince	started	cue	cut	F	before_draw	5816	7072	347	347	cut_long	-	before_draw	1786	action@2156+line@1906	108	-	-	long grip; not bilateral contact
+clippers	Vince	draw	clippers/Vince/draw	script-joined	use.clippers.hair.vince	started	cue	cut	F	draw	5816	7072	348	348	cut_long	-	draw	2892	action@2896+line@3012	108	-	-	long grip; not bilateral contact
+clippers	Vince	after_draw	clippers/Vince/after_draw	script-joined	use.clippers.hair.vince	started	cue	cut	F	after_draw	5892	7150	349	349	cut_long	-	after_draw	3629	action@3632+line@3879	108	-	-	long grip; not bilateral contact
+clippers	Vince	showdown	clippers/Vince/showdown	script-short	use.clippers.hair.vince	started	-	cut	F	showdown	5892	7150	350	350	cut_long	-	showdown	4542	action@4544+line@4681	108	-	-	long grip; not bilateral contact
+clippers	Vince	pot	clippers/Vince/pot	script-short	use.clippers.hair.vince	started	-	cut	F	pot	5767	7087	351	351	cut_long	-	pot	5072	action@5076+line@5517	108	-	-	long grip; not bilateral contact
+clippers	Donnie	ante	clippers/Donnie/ante	script-joined	use.clippers.mullet.donnie	started	cue	cut	F	ante	5972	7227	352	352	cut_long	-	ante	1448	action@1452+line@1544	108	-	-	long grip; not bilateral contact
+clippers	Donnie	deal	clippers/Donnie/deal	script-short	use.clippers.mullet.donnie	started	-	cut	F	deal	5968	7226	353	353	cut_long	-	deal	1785	gesture_FAIL+line@1831	108	B15120	gesture@2292 full	long grip; not bilateral contact
+clippers	Donnie	before_draw	clippers/Donnie/before_draw	script-joined	use.clippers.mullet.donnie	started	-	cut	F	before_draw	5968	7226	354	354	cut_long	-	before_draw	1786	gesture_FAIL+line@1831	108	B15120	gesture@2292 full	long grip; not bilateral contact
+clippers	Donnie	draw	clippers/Donnie/draw	script-joined	use.clippers.mullet.donnie	started	cue	cut	F	draw	6344	7600	355	355	cut_long	-	draw	2892	action@2896+line@2993	108	-	-	long grip; not bilateral contact
+clippers	Donnie	after_draw	clippers/Donnie/after_draw	script-joined	use.clippers.mullet.donnie	started	-	cut	F	after_draw	6260	7518	356	356	cut_long	-	after_draw	3629	gesture_FAIL+line@3739	108	B15120+B15214	paid miss; synthetic gap only	HELD; paid stroke not proven
+clippers	Donnie	showdown	clippers/Donnie/showdown	script-short	use.clippers.mullet.donnie	started	-	cut	F	showdown	6372	7692	357	357	cut_long	-	showdown	4542	gesture_FAIL+line@4681	108	B15120	gesture@5036 full	long grip; not bilateral contact
+clippers	Donnie	pot	clippers/Donnie/pot	script-short	use.clippers.mullet.donnie	started	-	cut	F	pot	5656	7429	358	358	cut_long	-	pot	5072	action@5076+line@5517	108	-	-	long grip; not bilateral contact
+tonic	Sal	ante	tonic/Sal/ante	script-joined	use.tonic.grow.sal	started	-	activation	F	ante	6184	7439	359	359	direct	-	ante	1461	action@1464+line@1631	81	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	deal	tonic/Sal/deal	script-short	use.tonic.grow.sal	started	-	activation	F	deal	5904	7380	360	360	direct	-	deal	1872	action@2256+line@1884	81	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	before_draw	tonic/Sal/before_draw	script-joined	use.tonic.grow.sal	started	-	activation	F	before_draw	5904	7380	361	361	direct	-	before_draw	1873	action@2256+line@1885	81	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	draw	tonic/Sal/draw	script-joined	use.tonic.grow.sal	started	-	activation	F	draw	6232	7711	362	362	direct	-	draw	2979	action@2984+line@3080	81	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	after_draw	tonic/Sal/after_draw	script-joined	use.tonic.grow.sal	started	-	activation	F	after_draw	6256	7735	363	363	direct	-	after_draw	3716	action@3796+line@3826	81	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	showdown	tonic/Sal/showdown	script-short	use.tonic.grow.sal	started	-	activation	F	showdown	6008	7827	364	364	direct	-	showdown	4629	action@4684+line@4768	81	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	pot	tonic/Sal/pot	script-short	use.tonic.grow.sal	started	-	activation	F	pot	6020	7470	365	365	direct	-	pot	5159	action@5164+line@5604	81	-	-	G5.13; G5.15 voice not toss
+tonic	Vince	ante	tonic/Vince/ante	script-joined	use.tonic.nothing.vince	started	cue	activation	F	ante	5904	7159	366	366	direct	-	ante	1461	action@1464+line@1631	81	B14868	separate mouse repair before ante paid; not pot	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	deal	tonic/Vince/deal	script-short	use.tonic.nothing.vince	started	-	activation	F	deal	5904	7159	367	367	direct	-	deal	1872	line@1917	81	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	before_draw	tonic/Vince/before_draw	script-joined	use.tonic.nothing.vince	started	cue	activation	F	before_draw	5904	7159	368	368	direct	-	before_draw	1873	line@1918	81	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	draw	tonic/Vince/draw	script-joined	use.tonic.nothing.vince	started	cue	activation	F	draw	5904	7159	369	369	direct	-	draw	2979	action@2984+line@3080	81	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	after_draw	tonic/Vince/after_draw	script-joined	use.tonic.nothing.vince	started	cue	activation	F	after_draw	5948	7204	370	370	direct	-	after_draw	3716	line@3826	81	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	showdown	tonic/Vince/showdown	script-short	use.tonic.nothing.vince	started	-	activation	F	showdown	5980	7237	371	371	direct	-	showdown	4629	action@4632+line@4768	81	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	pot	tonic/Vince/pot	script-short	use.tonic.nothing.vince	started	-	activation	F	pot	5854	7174	372	372	direct	-	pot	5159	action@5164+line@5604	81	-	-	B15309 proposed; no G5.12 in B15081
+tonic	Donnie	ante	tonic/Donnie/ante	script-joined	use.tonic.nothing.donnie	started	cue	activation	F	ante	5936	7194	373	373	direct	-	ante	1461	action@1464+line@1631	81	B14868	separate mouse repair before ante paid; not pot	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	deal	tonic/Donnie/deal	script-short	use.tonic.nothing.donnie	started	-	activation	F	deal	5904	7159	374	374	direct	-	deal	1872	line@1884	81	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	before_draw	tonic/Donnie/before_draw	script-joined	use.tonic.nothing.donnie	started	-	activation	F	before_draw	5904	7159	375	375	direct	-	before_draw	1873	line@1885	81	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	draw	tonic/Donnie/draw	script-joined	use.tonic.nothing.donnie	started	cue	activation	F	draw	6012	7270	376	376	direct	-	draw	2979	line@3080	81	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	after_draw	tonic/Donnie/after_draw	script-joined	use.tonic.nothing.donnie	started	-	activation	F	after_draw	6068	7326	377	377	direct	-	after_draw	3716	line@3826	81	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	showdown	tonic/Donnie/showdown	script-short	use.tonic.nothing.donnie	started	-	activation	F	showdown	6116	7371	378	378	direct	-	showdown	4629	line@4768	81	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	pot	tonic/Donnie/pot	script-short	use.tonic.nothing.donnie	started	-	activation	F	pot	5744	7296	379	379	direct	-	pot	5159	line@5604	81	-	-	uncut reply only; no G5.11/12 regrowth

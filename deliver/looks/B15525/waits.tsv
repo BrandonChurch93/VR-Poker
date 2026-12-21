@@ -1,0 +1,624 @@
+run	seed	hz	event	tick	given	status	first_line	start	wait_ticks	overlap_kind_ticks
+short/lighter/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/lighter/dealSal-showdownVince-potDonnie	1060	60	buy.lighter	875	876	started	G2.01	887	12	-
+short/lighter/dealSal-showdownVince-potDonnie	1060	60	use.lighter.flame.sal	1424	1425	started	C9.03	1436	12	-
+short/lighter/dealSal-showdownVince-potDonnie	1060	60	use.lighter.flame.vince	4181	4182	started	C9.04	4320	139	A7.05:line@4192-4320
+short/lighter/dealSal-showdownVince-potDonnie	1060	60	use.lighter.flame.donnie	4789	4790	no moment	-	-	-	-
+short/lighter/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/lighter/dealVince-showdownDonnie-potSal	1060	60	buy.lighter	875	876	started	G2.01	887	12	-
+short/lighter/dealVince-showdownDonnie-potSal	1060	60	use.lighter.flame.vince	1424	1425	started	C9.04	1469	45	-
+short/lighter/dealVince-showdownDonnie-potSal	1060	60	use.lighter.flame.donnie	4181	4182	no moment	-	-	-	-
+short/lighter/dealVince-showdownDonnie-potSal	1060	60	use.lighter.flame.sal	4711	4712	started	C9.03	5156	445	A7.10:line@4755-4832;A13.01:line@4832-4921;A13.08:line@4966-5156
+short/lighter/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/lighter/dealDonnie-showdownSal-potVince	1060	60	buy.lighter	875	876	started	G2.01	887	12	-
+short/lighter/dealDonnie-showdownSal-potVince	1060	60	use.lighter.flame.donnie	1424	1425	no moment	-	-	-	-
+short/lighter/dealDonnie-showdownSal-potVince	1060	60	use.lighter.flame.sal	4181	4182	started	C9.03	4320	139	A7.05:line@4192-4320
+short/lighter/dealDonnie-showdownSal-potVince	1060	60	use.lighter.flame.vince	4959	4960	started	C9.04	5404	445	A7.10:line@5003-5080;A13.01:line@5080-5169;A13.08:line@5214-5404
+short/whiskey_bottle/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/whiskey_bottle/dealSal-showdownVince-potDonnie	1060	60	buy.whiskey_bottle	875	876	started	G2.02	887	12	-
+short/whiskey_bottle/dealSal-showdownVince-potDonnie	1060	60	hands.drink.sal	1342	1343	started	H1.10	1462	120	-
+short/whiskey_bottle/dealSal-showdownVince-potDonnie	1060	60	hands.drink.vince	4165	4166	started	H1.11	4304	139	A7.05:line@4176-4304
+short/whiskey_bottle/dealSal-showdownVince-potDonnie	1060	60	hands.drink.donnie	4773	4774	started	H1.12	5218	445	A7.10:line@4817-4894;A13.01:line@4894-4983;A13.08:line@5028-5218
+stream/deal/Vince	1060	60	buy.card	340	341	started	G1.01	352	12	-
+stream/deal/Vince	1060	60	buy.extinguisher	1231	1232	started	G4.21	1329	98	A1.11:line@1191-1329
+stream/deal/Vince	1060	60	use.extinguisher.blast.vince	1794	1795	started	G4.23	2132	338	G4.24:line@1887-2132
+stream/deal/Vince	1060	60	use.extinguisher.blast.sal	1849	1850	started	G4.22	2222	373	G4.24:line@1887-2132;G4.23:line@2132-2183
+stream/deal/Vince	1060	60	use.extinguisher.blast.donnie	1886	1887	started	G4.24	1887	1	-
+short/whiskey_bottle/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/whiskey_bottle/dealVince-showdownDonnie-potSal	1060	60	buy.whiskey_bottle	875	876	started	G2.02	887	12	-
+short/whiskey_bottle/dealVince-showdownDonnie-potSal	1060	60	hands.drink.vince	1342	1343	started	H1.11	1462	120	-
+short/whiskey_bottle/dealVince-showdownDonnie-potSal	1060	60	hands.drink.donnie	4099	4100	started	H1.12	4238	139	A7.05:line@4110-4238
+short/whiskey_bottle/dealVince-showdownDonnie-potSal	1060	60	hands.drink.sal	4954	4955	started	H1.10	5399	445	A7.10:line@4998-5075;A13.01:line@5075-5164;A13.08:line@5209-5399
+short/whiskey_bottle/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/whiskey_bottle/dealDonnie-showdownSal-potVince	1060	60	buy.whiskey_bottle	875	876	started	G2.02	887	12	-
+short/whiskey_bottle/dealDonnie-showdownSal-potVince	1060	60	hands.drink.donnie	1342	1343	started	H1.12	1343	1	-
+short/whiskey_bottle/dealDonnie-showdownSal-potVince	1060	60	hands.drink.sal	4099	4100	started	H1.10	4238	139	A7.05:line@4110-4238
+short/whiskey_bottle/dealDonnie-showdownSal-potVince	1060	60	hands.drink.vince	4952	4953	started	H1.11	5397	445	A7.10:line@4996-5073;A13.01:line@5073-5162;A13.08:line@5207-5397
+short/glass/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/glass/dealSal-showdownVince-potDonnie	1060	60	buy.glass	875	876	started	G2.03	887	12	-
+short/glass/dealSal-showdownVince-potDonnie	1060	60	hands.drink.sal	1394	1395	started	H1.10	1514	120	-
+short/glass/dealSal-showdownVince-potDonnie	1060	60	hands.drink.vince	4217	4218	started	H1.11	4356	139	A7.05:line@4228-4356
+short/glass/dealSal-showdownVince-potDonnie	1060	60	hands.drink.donnie	4825	4826	started	H1.12	5270	445	A7.10:line@4869-4946;A13.01:line@4946-5035;A13.08:line@5080-5270
+short/glass/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/glass/dealVince-showdownDonnie-potSal	1060	60	buy.glass	875	876	started	G2.03	887	12	-
+short/glass/dealVince-showdownDonnie-potSal	1060	60	hands.drink.vince	1394	1395	started	H1.11	1514	120	-
+short/glass/dealVince-showdownDonnie-potSal	1060	60	hands.drink.donnie	4151	4152	started	H1.12	4290	139	A7.05:line@4162-4290
+short/glass/dealVince-showdownDonnie-potSal	1060	60	hands.drink.sal	5006	5007	started	H1.10	5451	445	A7.10:line@5050-5127;A13.01:line@5127-5216;A13.08:line@5261-5451
+stream/deal/Sal	1060	60	buy.card	340	341	started	G1.01	352	12	-
+stream/deal/Sal	1060	60	buy.extinguisher	1231	1232	started	G4.21	1329	98	A1.11:line@1191-1329
+stream/deal/Sal	1060	60	use.extinguisher.blast.sal	1794	1795	started	G4.22	2137	343	G4.24:line@1892-2137
+stream/deal/Sal	1060	60	use.extinguisher.blast.vince	1849	1850	started	G4.23	2304	455	G4.24:line@1892-2137;G4.22:line@2137-2304
+stream/deal/Sal	1060	60	use.extinguisher.blast.donnie	1891	1892	started	G4.24	1892	1	-
+short/glass/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/glass/dealDonnie-showdownSal-potVince	1060	60	buy.glass	875	876	started	G2.03	887	12	-
+short/glass/dealDonnie-showdownSal-potVince	1060	60	hands.drink.donnie	1394	1395	started	H1.12	1395	1	-
+short/glass/dealDonnie-showdownSal-potVince	1060	60	hands.drink.sal	4151	4152	started	H1.10	4290	139	A7.05:line@4162-4290
+short/glass/dealDonnie-showdownSal-potVince	1060	60	hands.drink.vince	5004	5005	started	H1.11	5449	445	A7.10:line@5048-5125;A13.01:line@5125-5214;A13.08:line@5259-5449
+short/beer/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/beer/dealSal-showdownVince-potDonnie	1060	60	buy.beer	875	876	started	G2.04	887	12	-
+short/beer/dealSal-showdownVince-potDonnie	1060	60	hands.drink.sal	1362	1363	started	H1.10	1482	120	-
+short/beer/dealSal-showdownVince-potDonnie	1060	60	hands.drink.vince	4185	4186	started	H1.11	4324	139	A7.05:line@4196-4324
+short/beer/dealSal-showdownVince-potDonnie	1060	60	hands.drink.donnie	4793	4794	started	H1.12	5238	445	A7.10:line@4837-4914;A13.01:line@4914-5003;A13.08:line@5048-5238
+short/beer/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/beer/dealVince-showdownDonnie-potSal	1060	60	buy.beer	875	876	started	G2.04	887	12	-
+short/beer/dealVince-showdownDonnie-potSal	1060	60	hands.drink.vince	1362	1363	started	H1.11	1482	120	-
+short/beer/dealVince-showdownDonnie-potSal	1060	60	hands.drink.donnie	4119	4120	started	H1.12	4258	139	A7.05:line@4130-4258
+short/beer/dealVince-showdownDonnie-potSal	1060	60	hands.drink.sal	4974	4975	started	H1.10	5419	445	A7.10:line@5018-5095;A13.01:line@5095-5184;A13.08:line@5229-5419
+short/beer/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/beer/dealDonnie-showdownSal-potVince	1060	60	buy.beer	875	876	started	G2.04	887	12	-
+short/beer/dealDonnie-showdownSal-potVince	1060	60	hands.drink.donnie	1362	1363	started	H1.12	1363	1	-
+short/beer/dealDonnie-showdownSal-potVince	1060	60	hands.drink.sal	4119	4120	started	H1.10	4258	139	A7.05:line@4130-4258
+short/beer/dealDonnie-showdownSal-potVince	1060	60	hands.drink.vince	4972	4973	started	H1.11	5417	445	A7.10:line@5016-5093;A13.01:line@5093-5182;A13.08:line@5227-5417
+short/dice/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/dice/dealSal-showdownVince-potDonnie	1060	60	buy.dice	875	876	started	G2.06	887	12	-
+short/dice/dealSal-showdownVince-potDonnie	1060	60	hands.throw.sal	1332	1333	no moment	-	-	-	-
+short/dice/dealSal-showdownVince-potDonnie	1060	60	hands.throw.vince	4089	4090	no moment	-	-	-	-
+short/dice/dealSal-showdownVince-potDonnie	1060	60	hands.throw.donnie	4619	4620	no moment	-	-	-	-
+stream/deal/Donnie	1060	60	buy.card	340	341	started	G1.01	352	12	-
+stream/deal/Donnie	1060	60	buy.extinguisher	1231	1232	started	G4.21	1329	98	A1.11:line@1191-1329
+stream/deal/Donnie	1060	60	use.extinguisher.blast.donnie	1794	1795	started	G4.24	1795	1	-
+stream/deal/Donnie	1060	60	use.extinguisher.blast.sal	1840	1841	started	G4.22	2040	200	G4.24:line@1795-2040
+stream/deal/Donnie	1060	60	use.extinguisher.blast.vince	1855	1856	started	G4.23	2207	352	G4.24:line@1795-2040;G4.22:line@2040-2207
+short/dice/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/dice/dealVince-showdownDonnie-potSal	1060	60	buy.dice	875	876	started	G2.06	887	12	-
+short/dice/dealVince-showdownDonnie-potSal	1060	60	hands.throw.vince	1332	1333	no moment	-	-	-	-
+short/dice/dealVince-showdownDonnie-potSal	1060	60	hands.throw.donnie	4089	4090	no moment	-	-	-	-
+short/dice/dealVince-showdownDonnie-potSal	1060	60	hands.throw.sal	4619	4620	no moment	-	-	-	-
+short/dice/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/dice/dealDonnie-showdownSal-potVince	1060	60	buy.dice	875	876	started	G2.06	887	12	-
+short/dice/dealDonnie-showdownSal-potVince	1060	60	hands.throw.donnie	1332	1333	no moment	-	-	-	-
+short/dice/dealDonnie-showdownSal-potVince	1060	60	hands.throw.sal	4089	4090	no moment	-	-	-	-
+short/dice/dealDonnie-showdownSal-potVince	1060	60	hands.throw.vince	4619	4620	no moment	-	-	-	-
+short/peanuts/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/peanuts/dealSal-showdownVince-potDonnie	1060	60	buy.peanuts	875	876	started	G2.07	887	12	-
+short/peanuts/dealSal-showdownVince-potDonnie	1060	60	hands.peanut.sal	1196	1197	started	C6.03	1222	26	-
+short/peanuts/dealSal-showdownVince-potDonnie	1060	60	hands.peanut.vince	3953	3954	started	C6.07	4092	139	A7.05:line@3964-4092
+short/peanuts/dealSal-showdownVince-potDonnie	1060	60	hands.peanut.donnie	4626	4627	started	C6.11	5071	445	A7.10:line@4670-4747;A13.01:line@4747-4836;A13.08:line@4881-5071
+short/peanuts/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/peanuts/dealVince-showdownDonnie-potSal	1060	60	buy.peanuts	875	876	started	G2.07	887	12	-
+short/peanuts/dealVince-showdownDonnie-potSal	1060	60	hands.peanut.vince	1196	1197	started	C6.07	1316	120	-
+short/peanuts/dealVince-showdownDonnie-potSal	1060	60	hands.peanut.donnie	3953	3954	started	C6.11	4092	139	A7.05:line@3964-4092
+short/peanuts/dealVince-showdownDonnie-potSal	1060	60	hands.peanut.sal	4677	4678	started	C6.03	5122	445	A7.10:line@4721-4798;A13.01:line@4798-4887;A13.08:line@4932-5122
+stream/showdown/Vince	1060	60	buy.card	340	341	started	G1.01	352	12	-
+stream/showdown/Vince	1060	60	buy.extinguisher	1231	1232	started	G4.21	1329	98	A1.11:line@1191-1329
+stream/showdown/Vince	1060	60	use.extinguisher.blast.vince	4551	4552	started	G4.23	4935	384	A7.05:line@4562-4690;G4.24:line@4690-4935
+stream/showdown/Vince	1060	60	use.extinguisher.blast.sal	4578	4579	started	G4.22	5849	1271	A7.05:line@4562-4690;G4.24:line@4690-4935;G4.23:line@4935-4986;A9.11:line@5025-5081;A8.05:line@5115-5193;A9.09:line@5238-5281;A9.07:line@5328-5375;A7.10:line@5448-5525;A13.01:line@5525-5614;A13.08:line@5659-5849
+stream/showdown/Vince	1060	60	use.extinguisher.blast.donnie	4614	4615	started	G4.24	4690	76	A7.05:line@4562-4690
+short/peanuts/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/peanuts/dealDonnie-showdownSal-potVince	1060	60	buy.peanuts	875	876	started	G2.07	887	12	-
+short/peanuts/dealDonnie-showdownSal-potVince	1060	60	hands.peanut.donnie	1196	1197	started	C6.11	1222	26	-
+short/peanuts/dealDonnie-showdownSal-potVince	1060	60	hands.peanut.sal	3953	3954	started	C6.03	4092	139	A7.05:line@3964-4092
+short/peanuts/dealDonnie-showdownSal-potVince	1060	60	hands.peanut.vince	4652	4653	started	C6.07	5312	660	A7.10:line@4696-4773;A13.01:line@4773-4862;A13.08:line@4907-5097;C6.04:line@5097-5312
+short/darts/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/darts/dealSal-showdownVince-potDonnie	1060	60	buy.darts	875	876	started	G3.01	887	12	-
+short/darts/dealSal-showdownVince-potDonnie	1060	60	use.darts.hit.sal	1353	1354	started	G3.04	1354	1	-
+short/darts/dealSal-showdownVince-potDonnie	1060	60	use.darts.hit.vince	4110	4111	started	G3.05	4249	139	A7.05:line@4121-4249
+short/darts/dealSal-showdownVince-potDonnie	1060	60	use.darts.hit.donnie	4718	4719	started	G3.06	5163	445	A7.10:line@4762-4839;A13.01:line@4839-4928;A13.08:line@4973-5163
+short/darts/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/darts/dealVince-showdownDonnie-potSal	1060	60	buy.darts	875	876	started	G3.01	887	12	-
+short/darts/dealVince-showdownDonnie-potSal	1060	60	use.darts.hit.vince	1353	1354	started	G3.05	1398	45	-
+short/darts/dealVince-showdownDonnie-potSal	1060	60	use.darts.hit.donnie	4110	4111	started	G3.06	4249	139	A7.05:line@4121-4249
+short/darts/dealVince-showdownDonnie-potSal	1060	60	use.darts.hit.sal	4880	4881	started	G3.04	5325	445	A7.10:line@4924-5001;A13.01:line@5001-5090;A13.08:line@5135-5325
+short/darts/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/darts/dealDonnie-showdownSal-potVince	1060	60	buy.darts	875	876	started	G3.01	887	12	-
+short/darts/dealDonnie-showdownSal-potVince	1060	60	use.darts.hit.donnie	1353	1354	started	G3.06	1354	1	-
+short/darts/dealDonnie-showdownSal-potVince	1060	60	use.darts.hit.sal	4110	4111	started	G3.04	4249	139	A7.05:line@4121-4249
+short/darts/dealDonnie-showdownSal-potVince	1060	60	use.darts.hit.vince	4822	4823	started	G3.05	5267	445	A7.10:line@4866-4943;A13.01:line@4943-5032;A13.08:line@5077-5267
+stream/pot/Vince	1060	60	buy.card	340	341	started	G1.01	352	12	-
+stream/pot/Vince	1060	60	buy.extinguisher	1231	1232	started	G4.21	1329	98	A1.11:line@1191-1329
+stream/pot/Vince	1060	60	use.extinguisher.blast.vince	5687	5688	started	G4.23	6249	562	B2.02:line@5677-5810;G4.24:line@5810-6055;A1.06:line@6055-6249
+stream/pot/Vince	1060	60	use.extinguisher.blast.sal	5713	5714	started	G4.22	6339	626	B2.02:line@5677-5810;G4.24:line@5810-6055;A1.06:line@6055-6249;G4.23:line@6249-6300
+stream/pot/Vince	1060	60	use.extinguisher.blast.donnie	5750	5751	started	G4.24	5810	60	B2.02:line@5677-5810
+short/ball/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/ball/dealSal-showdownVince-potDonnie	1060	60	buy.ball	875	876	started	G3.07	887	12	-
+short/ball/dealSal-showdownVince-potDonnie	1060	60	use.ball.hit.sal	1177	1178	no moment	-	-	-	-
+short/ball/dealSal-showdownVince-potDonnie	1060	60	use.ball.hit.vince	3934	3935	no moment	-	-	-	-
+short/ball/dealSal-showdownVince-potDonnie	1060	60	use.ball.hit.donnie	4464	4465	no moment	-	-	-	-
+short/ball/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/ball/dealVince-showdownDonnie-potSal	1060	60	buy.ball	875	876	started	G3.07	887	12	-
+short/ball/dealVince-showdownDonnie-potSal	1060	60	use.ball.hit.vince	1177	1178	no moment	-	-	-	-
+short/ball/dealVince-showdownDonnie-potSal	1060	60	use.ball.hit.donnie	3934	3935	no moment	-	-	-	-
+short/ball/dealVince-showdownDonnie-potSal	1060	60	use.ball.hit.sal	4464	4465	no moment	-	-	-	-
+short/ball/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/ball/dealDonnie-showdownSal-potVince	1060	60	buy.ball	875	876	started	G3.07	887	12	-
+short/ball/dealDonnie-showdownSal-potVince	1060	60	use.ball.hit.donnie	1177	1178	no moment	-	-	-	-
+short/ball/dealDonnie-showdownSal-potVince	1060	60	use.ball.hit.sal	3934	3935	no moment	-	-	-	-
+short/ball/dealDonnie-showdownSal-potVince	1060	60	use.ball.hit.vince	4464	4465	no moment	-	-	-	-
+short/quarters/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/quarters/dealSal-showdownVince-potDonnie	1060	60	buy.quarters	875	876	started	G3.11	887	12	-
+short/quarters/dealSal-showdownVince-potDonnie	1060	60	use.quarters.hit.sal	1293	1294	no moment	-	-	-	-
+short/quarters/dealSal-showdownVince-potDonnie	1060	60	use.quarters.hit.vince	4050	4051	no moment	-	-	-	-
+short/quarters/dealSal-showdownVince-potDonnie	1060	60	use.quarters.hit.donnie	4580	4581	started	G3.12	5025	445	A7.10:line@4624-4701;A13.01:line@4701-4790;A13.08:line@4835-5025
+short/quarters/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/quarters/dealVince-showdownDonnie-potSal	1060	60	buy.quarters	875	876	started	G3.11	887	12	-
+short/quarters/dealVince-showdownDonnie-potSal	1060	60	use.quarters.hit.vince	1293	1294	no moment	-	-	-	-
+short/quarters/dealVince-showdownDonnie-potSal	1060	60	use.quarters.hit.donnie	4050	4051	started	G3.12	4189	139	A7.05:line@4061-4189
+short/quarters/dealVince-showdownDonnie-potSal	1060	60	use.quarters.hit.sal	4761	4762	no moment	-	-	-	-
+short/quarters/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/quarters/dealDonnie-showdownSal-potVince	1060	60	buy.quarters	875	876	started	G3.11	887	12	-
+short/quarters/dealDonnie-showdownSal-potVince	1060	60	use.quarters.hit.donnie	1293	1294	started	G3.12	1305	12	-
+short/quarters/dealDonnie-showdownSal-potVince	1060	60	use.quarters.hit.sal	4050	4051	no moment	-	-	-	-
+short/quarters/dealDonnie-showdownSal-potVince	1060	60	use.quarters.hit.vince	4580	4581	no moment	-	-	-	-
+short/camera/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/camera/dealSal-showdownVince-potDonnie	1060	60	buy.camera	875	876	started	G3.13	887	12	-
+short/camera/dealSal-showdownVince-potDonnie	1060	60	use.camera.shot.sal	1403	1404	started	G3.14	1415	12	-
+short/camera/dealSal-showdownVince-potDonnie	1060	60	use.camera.shot.vince	4160	4161	started	G3.15	4299	139	A7.05:line@4171-4299
+short/camera/dealSal-showdownVince-potDonnie	1060	60	use.camera.shot.donnie	4784	4785	started	G3.16	5229	445	A7.10:line@4828-4905;A13.01:line@4905-4994;A13.08:line@5039-5229
+short/camera/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/camera/dealVince-showdownDonnie-potSal	1060	60	buy.camera	875	876	started	G3.13	887	12	-
+short/camera/dealVince-showdownDonnie-potSal	1060	60	use.camera.shot.vince	1403	1404	started	G3.15	1448	45	-
+short/camera/dealVince-showdownDonnie-potSal	1060	60	use.camera.shot.donnie	4160	4161	started	G3.16	4299	139	A7.05:line@4171-4299
+short/camera/dealVince-showdownDonnie-potSal	1060	60	use.camera.shot.sal	4925	4926	started	G3.14	5370	445	A7.10:line@4969-5046;A13.01:line@5046-5135;A13.08:line@5180-5370
+short/camera/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/camera/dealDonnie-showdownSal-potVince	1060	60	buy.camera	875	876	started	G3.13	887	12	-
+short/camera/dealDonnie-showdownSal-potVince	1060	60	use.camera.shot.donnie	1403	1404	started	G3.16	1415	12	-
+short/camera/dealDonnie-showdownSal-potVince	1060	60	use.camera.shot.sal	4160	4161	started	G3.14	4299	139	A7.05:line@4171-4299
+short/camera/dealDonnie-showdownSal-potVince	1060	60	use.camera.shot.vince	4976	4977	started	G3.15	5421	445	A7.10:line@5020-5097;A13.01:line@5097-5186;A13.08:line@5231-5421
+short/boombox/ante-deal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/boombox/ante-deal	1060	60	buy.boombox	875	876	started	G3.17	876	1	-
+short/boombox/ante-deal	1060	60	use.boombox.play	876	877	started	G3.19	1168	292	G3.17:line@876-1078;A2.03:line@1078-1141
+short/boombox/ante-deal	1060	60	use.boombox.stop	1178	1179	started	G3.22	1370	192	G3.19:line@1168-1370
+short/boombox/deal-showdown	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/boombox/deal-showdown	1060	60	buy.boombox	875	876	started	G3.17	876	1	-
+short/boombox/deal-showdown	1060	60	use.boombox.play	1353	1354	started	G3.19	1365	12	-
+short/boombox/deal-showdown	1060	60	use.boombox.stop	4110	4111	started	G3.22	4249	139	A7.05:line@4121-4249
+short/boombox/showdown-pot	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/boombox/showdown-pot	1060	60	buy.boombox	875	876	started	G3.17	876	1	-
+short/boombox/showdown-pot	1060	60	use.boombox.play	4110	4111	started	G3.19	4249	139	A7.05:line@4121-4249
+short/boombox/showdown-pot	1060	60	use.boombox.stop	4842	4843	started	G3.22	5287	445	A7.10:line@4886-4963;A13.01:line@4963-5052;A13.08:line@5097-5287
+short/boombox/pot-pot	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/boombox/pot-pot	1060	60	buy.boombox	875	876	started	G3.17	876	1	-
+short/boombox/pot-pot	1060	60	use.boombox.play	4640	4641	started	G3.19	5085	445	A7.10:line@4684-4761;A13.01:line@4761-4850;A13.08:line@4895-5085
+short/boombox/pot-pot	1060	60	use.boombox.stop	5086	5087	started	G3.22	5287	201	G3.19:line@5085-5287
+short/hairspray/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/hairspray/dealSal-showdownVince-potDonnie	1060	60	buy.hairspray	875	876	started	G4.01	920	45	-
+short/hairspray/dealSal-showdownVince-potDonnie	1060	60	use.hairspray.spray.sal	1228	1229	started	G4.04	1250	22	-
+short/hairspray/dealSal-showdownVince-potDonnie	1060	60	use.hairspray.spray.vince	3985	3986	no moment	-	-	-	-
+short/hairspray/dealSal-showdownVince-potDonnie	1060	60	use.hairspray.spray.donnie	4515	4516	started	G4.03	4960	445	A7.10:line@4559-4636;A13.01:line@4636-4725;A13.08:line@4770-4960
+short/hairspray/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/hairspray/dealVince-showdownDonnie-potSal	1060	60	buy.hairspray	875	876	started	G4.01	920	45	-
+short/hairspray/dealVince-showdownDonnie-potSal	1060	60	use.hairspray.spray.vince	1228	1229	no moment	-	-	-	-
+short/hairspray/dealVince-showdownDonnie-potSal	1060	60	use.hairspray.spray.donnie	3985	3986	started	G4.03	4124	139	A7.05:line@3996-4124
+short/hairspray/dealVince-showdownDonnie-potSal	1060	60	use.hairspray.spray.sal	4750	4751	started	G4.04	5195	445	A7.10:line@4794-4871;A13.01:line@4871-4960;A13.08:line@5005-5195
+short/hairspray/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/hairspray/dealDonnie-showdownSal-potVince	1060	60	buy.hairspray	875	876	started	G4.01	920	45	-
+short/hairspray/dealDonnie-showdownSal-potVince	1060	60	use.hairspray.spray.donnie	1228	1229	started	G4.03	1250	22	-
+short/hairspray/dealDonnie-showdownSal-potVince	1060	60	use.hairspray.spray.sal	3985	3986	started	G4.04	4124	139	A7.05:line@3996-4124
+short/hairspray/dealDonnie-showdownSal-potVince	1060	60	use.hairspray.spray.vince	4653	4654	no moment	-	-	-	-
+short/flare/deal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/flare/deal	1060	60	buy.flare	875	876	no moment	-	-	-	-
+short/flare/deal	1060	60	use.flare.strike	1177	1178	started	G4.12	1178	1	-
+short/flare/showdown	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/flare/showdown	1060	60	buy.flare	875	876	no moment	-	-	-	-
+short/flare/showdown	1060	60	use.flare.strike	3934	3935	started	G4.12	4073	139	A7.05:line@3945-4073
+short/flare/pot	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/flare/pot	1060	60	buy.flare	875	876	no moment	-	-	-	-
+short/flare/pot	1060	60	use.flare.strike	4464	4465	started	G4.12	4909	445	A7.10:line@4508-4585;A13.01:line@4585-4674;A13.08:line@4719-4909
+short/firecrackers/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/firecrackers/dealSal-showdownVince-potDonnie	1060	60	buy.firecrackers	875	876	started	G4.15	887	12	-
+short/firecrackers/dealSal-showdownVince-potDonnie	1060	60	use.firecrackers.single.sal	1375	1376	no moment	-	-	-	-
+short/firecrackers/dealSal-showdownVince-potDonnie	1060	60	use.firecrackers.single.vince	4132	4133	no moment	-	-	-	-
+short/firecrackers/dealSal-showdownVince-potDonnie	1060	60	use.firecrackers.single.donnie	4662	4663	no moment	-	-	-	-
+short/firecrackers/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/firecrackers/dealVince-showdownDonnie-potSal	1060	60	buy.firecrackers	875	876	started	G4.15	887	12	-
+short/firecrackers/dealVince-showdownDonnie-potSal	1060	60	use.firecrackers.single.vince	1375	1376	no moment	-	-	-	-
+short/firecrackers/dealVince-showdownDonnie-potSal	1060	60	use.firecrackers.single.donnie	4132	4133	no moment	-	-	-	-
+short/firecrackers/dealVince-showdownDonnie-potSal	1060	60	use.firecrackers.single.sal	4662	4663	no moment	-	-	-	-
+short/firecrackers/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/firecrackers/dealDonnie-showdownSal-potVince	1060	60	buy.firecrackers	875	876	started	G4.15	887	12	-
+short/firecrackers/dealDonnie-showdownSal-potVince	1060	60	use.firecrackers.single.donnie	1375	1376	no moment	-	-	-	-
+short/firecrackers/dealDonnie-showdownSal-potVince	1060	60	use.firecrackers.single.sal	4132	4133	no moment	-	-	-	-
+short/firecrackers/dealDonnie-showdownSal-potVince	1060	60	use.firecrackers.single.vince	4662	4663	no moment	-	-	-	-
+short/bottle_rocket/deal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/bottle_rocket/deal	1060	60	buy.bottle_rocket	875	876	started	G4.15	887	12	-
+short/bottle_rocket/deal	1060	60	use.bottle_rocket.launch	1375	1376	started	G4.18	1376	1	-
+short/bottle_rocket/deal	1060	60	use.bottle_rocket.spent	1555	1556	started	G4.20	1866	311	G4.18:line@1376-1587;G4.19:line@1599-1866
+short/bottle_rocket/showdown	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/bottle_rocket/showdown	1060	60	buy.bottle_rocket	875	876	started	G4.15	887	12	-
+short/bottle_rocket/showdown	1060	60	use.bottle_rocket.launch	4132	4133	started	G4.18	4271	139	A7.05:line@4143-4271
+short/bottle_rocket/showdown	1060	60	use.bottle_rocket.spent	4312	4313	started	G4.20	5585	1273	G4.18:line@4271-4482;A9.11:line@4494-4550;A8.05:line@4584-4662;A9.09:line@4707-4750;A9.07:line@4797-4844;A7.10:line@4917-4994;A13.01:line@4994-5083;A13.08:line@5128-5318;G4.19:line@5318-5585
+short/bottle_rocket/pot	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/bottle_rocket/pot	1060	60	buy.bottle_rocket	875	876	started	G4.15	887	12	-
+short/bottle_rocket/pot	1060	60	use.bottle_rocket.launch	4662	4663	started	G4.18	5107	445	A7.10:line@4706-4783;A13.01:line@4783-4872;A13.08:line@4917-5107
+short/bottle_rocket/pot	1060	60	use.bottle_rocket.spent	4842	4843	started	G4.20	5597	755	A13.01:line@4783-4872;A13.08:line@4917-5107;G4.18:line@5107-5318;G4.19:line@5330-5597
+short/clippers/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/clippers/dealSal-showdownVince-potDonnie	1060	60	buy.clippers	875	876	started	G5.01	887	12	-
+short/clippers/dealSal-showdownVince-potDonnie	1060	60	use.clippers.sides.sal	1343	1344	started	G5.07	1389	46	G5.02:line@1192-1389
+short/clippers/dealSal-showdownVince-potDonnie	1060	60	use.clippers.hair.vince	4100	4101	started	G5.06	4239	139	A7.05:line@4111-4239
+short/clippers/dealSal-showdownVince-potDonnie	1060	60	use.clippers.mullet.donnie	4708	4709	started	G5.03	5153	445	A7.10:line@4752-4829;A13.01:line@4829-4918;A13.08:line@4963-5153
+short/clippers/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/clippers/dealVince-showdownDonnie-potSal	1060	60	buy.clippers	875	876	started	G5.01	887	12	-
+short/clippers/dealVince-showdownDonnie-potSal	1060	60	use.clippers.hair.vince	1343	1344	started	G5.06	1463	120	G5.02:line@1192-1389
+short/clippers/dealVince-showdownDonnie-potSal	1060	60	use.clippers.mullet.donnie	4100	4101	started	G5.03	4239	139	A7.05:line@4111-4239
+short/clippers/dealVince-showdownDonnie-potSal	1060	60	use.clippers.sides.sal	4881	4882	started	G5.07	5326	445	A7.10:line@4925-5002;A13.01:line@5002-5091;A13.08:line@5136-5326
+short/clippers/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/clippers/dealDonnie-showdownSal-potVince	1060	60	buy.clippers	875	876	started	G5.01	887	12	-
+short/clippers/dealDonnie-showdownSal-potVince	1060	60	use.clippers.mullet.donnie	1343	1344	started	G5.03	1389	46	G5.02:line@1192-1389
+short/clippers/dealDonnie-showdownSal-potVince	1060	60	use.clippers.sides.sal	4254	4255	started	G5.07	4393	139	A7.05:line@4265-4393
+short/clippers/dealDonnie-showdownSal-potVince	1060	60	use.clippers.hair.vince	4959	4960	started	G5.06	5404	445	A7.10:line@5003-5080;A13.01:line@5080-5169;A13.08:line@5214-5404
+short/tonic/dealSal-showdownVince-potDonnie	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/tonic/dealSal-showdownVince-potDonnie	1060	60	buy.tonic	875	876	started	G5.10	887	12	-
+short/tonic/dealSal-showdownVince-potDonnie	1060	60	use.tonic.grow.sal	1430	1431	started	G5.13	1442	12	-
+short/tonic/dealSal-showdownVince-potDonnie	1060	60	use.tonic.nothing.vince	4187	4188	started	G5.17	4326	139	A7.05:line@4198-4326
+short/tonic/dealSal-showdownVince-potDonnie	1060	60	use.tonic.nothing.donnie	4795	4796	started	G5.16	5240	445	A7.10:line@4839-4916;A13.01:line@4916-5005;A13.08:line@5050-5240
+short/tonic/dealSal-showdownVince-potDonnie	1060	60	use.tonic.shuffle	6136	6137	started	G5.15	6311	175	A2.07:line@6136-6311
+short/tonic/dealVince-showdownDonnie-potSal	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/tonic/dealVince-showdownDonnie-potSal	1060	60	buy.tonic	875	876	started	G5.10	887	12	-
+short/tonic/dealVince-showdownDonnie-potSal	1060	60	use.tonic.nothing.vince	1430	1431	started	G5.17	1475	45	-
+short/tonic/dealVince-showdownDonnie-potSal	1060	60	use.tonic.nothing.donnie	4187	4188	started	G5.16	4326	139	A7.05:line@4198-4326
+short/tonic/dealVince-showdownDonnie-potSal	1060	60	use.tonic.grow.sal	4929	4930	started	G5.13	5374	445	A7.10:line@4973-5050;A13.01:line@5050-5139;A13.08:line@5184-5374
+short/tonic/dealVince-showdownDonnie-potSal	1060	60	use.tonic.shuffle	6335	6336	started	G5.15	6398	63	B2.02:line@6265-6398
+short/tonic/dealDonnie-showdownSal-potVince	1060	60	buy.card	292	293	started	G1.01	304	12	-
+short/tonic/dealDonnie-showdownSal-potVince	1060	60	buy.tonic	875	876	started	G5.10	887	12	-
+short/tonic/dealDonnie-showdownSal-potVince	1060	60	use.tonic.nothing.donnie	1430	1431	started	G5.16	1442	12	-
+short/tonic/dealDonnie-showdownSal-potVince	1060	60	use.tonic.grow.sal	4187	4188	started	G5.13	4326	139	A7.05:line@4198-4326
+short/tonic/dealDonnie-showdownSal-potVince	1060	60	use.tonic.nothing.vince	4982	4983	started	G5.17	5684	702	A7.10:line@5026-5103;A13.01:line@5103-5192;A13.08:line@5237-5427;G5.r02:cue@5427-5473;G5.14:line@5518-5684
+short/tonic/dealDonnie-showdownSal-potVince	1060	60	use.tonic.shuffle	6189	6190	started	G5.15	6252	63	B2.02:line@6119-6252
+joined/lighter/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/lighter/ante	1987	60	buy.lighter	849	850	started	G2.01	861	12	-
+joined/lighter/ante	1987	60	use.lighter.flame.sal	1000	1001	started	C9.03	1297	297	G2.01:line@861-1157;A1.10:line@1157-1297
+joined/lighter/ante	1987	60	use.lighter.flame.vince	1186	1187	started	C9.04	1557	371	A1.10:line@1157-1297;C9.03:line@1297-1557
+joined/lighter/ante	1987	60	use.lighter.flame.donnie	1372	1373	no moment	-	-	-	-
+joined/lighter/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/lighter/before_draw	1987	60	buy.lighter	849	850	started	G2.01	992	143	A2.01:line@850-992
+joined/lighter/before_draw	1987	60	use.lighter.flame.sal	1350	1351	started	C9.03	1362	12	-
+joined/lighter/before_draw	1987	60	use.lighter.flame.vince	1536	1537	started	C9.04	1622	86	C9.03:line@1362-1622
+joined/lighter/before_draw	1987	60	use.lighter.flame.donnie	1722	1723	no moment	-	-	-	-
+joined/lighter/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/lighter/draw	1987	60	buy.lighter	849	850	started	G2.01	992	143	A2.01:line@850-992
+joined/lighter/draw	1987	60	use.lighter.flame.sal	2996	2997	started	C9.03	3037	41	A5.01:line@2947-3036
+joined/lighter/draw	1987	60	use.lighter.flame.vince	3182	3183	started	C9.04	3567	385	C9.03:line@3037-3297;A5.13:line@3297-3337;A5.05:line@3387-3476;A5.26:line@3477-3552
+joined/lighter/draw	1987	60	use.lighter.flame.donnie	3368	3369	no moment	-	-	-	-
+joined/lighter/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/lighter/after_draw	1987	60	buy.lighter	849	850	started	G2.01	992	143	A2.01:line@850-992
+joined/lighter/after_draw	1987	60	use.lighter.flame.sal	3818	3819	started	C9.03	3868	50	A5.22:line@3769-3868
+joined/lighter/after_draw	1987	60	use.lighter.flame.vince	4004	4005	started	C9.04	4128	124	C9.03:line@3868-4128
+joined/lighter/after_draw	1987	60	use.lighter.flame.donnie	4190	4191	no moment	-	-	-	-
+joined/whiskey_bottle/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/whiskey_bottle/ante	1987	60	buy.whiskey_bottle	849	850	started	G2.02	861	12	-
+joined/whiskey_bottle/ante	1987	60	hands.drink.sal	1000	1001	started	H1.10	1215	215	G2.02:line@861-1075;A1.10:line@1075-1215
+joined/whiskey_bottle/ante	1987	60	hands.drink.vince	1186	1187	started	H1.11	2017	831	A1.10:line@1075-1215;H1.10:line@1215-1550;H1.12:line@1550-1875;A2.01:line@1875-2017
+joined/whiskey_bottle/ante	1987	60	hands.drink.donnie	1372	1373	started	H1.12	1550	178	H1.10:line@1215-1550
+joined/whiskey_bottle/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/whiskey_bottle/before_draw	1987	60	buy.whiskey_bottle	849	850	started	G2.02	992	143	A2.01:line@850-992
+joined/whiskey_bottle/before_draw	1987	60	hands.drink.sal	1268	1269	started	H1.10	1388	120	-
+joined/whiskey_bottle/before_draw	1987	60	hands.drink.vince	1454	1455	started	H1.11	2048	594	H1.10:line@1388-1723;H1.12:line@1723-2048
+joined/whiskey_bottle/before_draw	1987	60	hands.drink.donnie	1640	1641	started	H1.12	1723	83	H1.10:line@1388-1723
+joined/whiskey_bottle/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/whiskey_bottle/draw	1987	60	buy.whiskey_bottle	849	850	started	G2.02	992	143	A2.01:line@850-992
+joined/whiskey_bottle/draw	1987	60	hands.drink.sal	2914	2915	started	H1.10	3034	120	A5.01:line@2865-2954
+joined/whiskey_bottle/draw	1987	60	hands.drink.vince	3100	3101	started	H1.11	4183	1083	H1.10:line@3034-3369;A5.13:line@3369-3409;A5.05:line@3459-3548;A5.26:line@3549-3624;A5.09:line@3669-3721;H1.12:line@3759-4084;A5.22:line@4084-4183
+joined/whiskey_bottle/draw	1987	60	hands.drink.donnie	3286	3287	started	H1.12	3759	473	H1.10:line@3034-3369;A5.13:line@3369-3409;A5.05:line@3459-3548;A5.26:line@3549-3624;A5.09:line@3669-3721
+joined/whiskey_bottle/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/whiskey_bottle/after_draw	1987	60	buy.whiskey_bottle	849	850	started	G2.02	992	143	A2.01:line@850-992
+joined/whiskey_bottle/after_draw	1987	60	hands.drink.sal	3736	3737	started	H1.10	3926	190	A5.22:line@3687-3786;A5.33:line@3831-3926
+joined/whiskey_bottle/after_draw	1987	60	hands.drink.vince	3922	3923	started	H1.11	5090	1168	A5.33:line@3831-3926;H1.10:line@3926-4261;A6.27:line@4261-4405;B1.13:line@4405-4469;H1.12:line@4495-4820;A6.73:line@4820-4894;A6.29:line@4910-4948;A7.01:line@5000-5056
+joined/whiskey_bottle/after_draw	1987	60	hands.drink.donnie	4108	4109	started	H1.12	4495	387	H1.10:line@3926-4261;A6.27:line@4261-4405;B1.13:line@4405-4469
+joined/glass/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/glass/ante	1987	60	buy.glass	849	850	started	G2.03	861	12	-
+joined/glass/ante	1987	60	hands.drink.sal	1000	1001	started	H1.10	1267	267	G2.03:line@861-1127;A1.10:line@1127-1267
+joined/glass/ante	1987	60	hands.drink.vince	1186	1187	started	H1.11	2069	883	A1.10:line@1127-1267;H1.10:line@1267-1602;H1.12:line@1602-1927;A2.01:line@1927-2069
+joined/glass/ante	1987	60	hands.drink.donnie	1372	1373	started	H1.12	1602	230	H1.10:line@1267-1602
+joined/glass/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/glass/before_draw	1987	60	buy.glass	849	850	started	G2.03	992	143	A2.01:line@850-992
+joined/glass/before_draw	1987	60	hands.drink.sal	1320	1321	started	H1.10	1440	120	-
+joined/glass/before_draw	1987	60	hands.drink.vince	1506	1507	started	H1.11	2100	594	H1.10:line@1440-1775;H1.12:line@1775-2100
+joined/glass/before_draw	1987	60	hands.drink.donnie	1692	1693	started	H1.12	1775	83	H1.10:line@1440-1775
+joined/glass/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/glass/draw	1987	60	buy.glass	849	850	started	G2.03	992	143	A2.01:line@850-992
+joined/glass/draw	1987	60	hands.drink.sal	2966	2967	started	H1.10	3086	120	A5.01:line@2917-3006
+joined/glass/draw	1987	60	hands.drink.vince	3152	3153	started	H1.11	4235	1083	H1.10:line@3086-3421;A5.13:line@3421-3461;A5.05:line@3511-3600;A5.26:line@3601-3676;A5.09:line@3721-3773;H1.12:line@3811-4136;A5.22:line@4136-4235
+joined/glass/draw	1987	60	hands.drink.donnie	3338	3339	started	H1.12	3811	473	H1.10:line@3086-3421;A5.13:line@3421-3461;A5.05:line@3511-3600;A5.26:line@3601-3676;A5.09:line@3721-3773
+joined/glass/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/glass/after_draw	1987	60	buy.glass	849	850	started	G2.03	992	143	A2.01:line@850-992
+joined/glass/after_draw	1987	60	hands.drink.sal	3788	3789	started	H1.10	3978	190	A5.22:line@3739-3838;A5.33:line@3883-3978
+joined/glass/after_draw	1987	60	hands.drink.vince	3974	3975	started	H1.11	5142	1168	A5.33:line@3883-3978;H1.10:line@3978-4313;A6.27:line@4313-4457;B1.13:line@4457-4521;H1.12:line@4547-4872;A6.73:line@4872-4946;A6.29:line@4962-5000;A7.01:line@5052-5108
+joined/glass/after_draw	1987	60	hands.drink.donnie	4160	4161	started	H1.12	4547	387	H1.10:line@3978-4313;A6.27:line@4313-4457;B1.13:line@4457-4521
+joined/beer/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/beer/ante	1987	60	buy.beer	849	850	started	G2.04	861	12	-
+joined/beer/ante	1987	60	hands.drink.sal	1000	1001	started	H1.10	1198	198	G2.04:line@861-1058;A1.10:line@1058-1198
+joined/beer/ante	1987	60	hands.drink.vince	1186	1187	started	H1.11	2000	814	A1.10:line@1058-1198;H1.10:line@1198-1533;H1.12:line@1533-1858;A2.01:line@1858-2000
+joined/beer/ante	1987	60	hands.drink.donnie	1372	1373	started	H1.12	1533	161	H1.10:line@1198-1533
+joined/beer/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/beer/before_draw	1987	60	buy.beer	849	850	started	G2.04	992	143	A2.01:line@850-992
+joined/beer/before_draw	1987	60	hands.drink.sal	1152	1153	started	H1.10	1272	120	G2.04:line@992-1189
+joined/beer/before_draw	1987	60	hands.drink.vince	1338	1339	started	H1.11	1932	594	H1.10:line@1272-1607;H1.12:line@1607-1932
+joined/beer/before_draw	1987	60	hands.drink.donnie	1524	1525	started	H1.12	1607	83	H1.10:line@1272-1607
+joined/beer/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/beer/draw	1987	60	buy.beer	849	850	started	G2.04	992	143	A2.01:line@850-992
+joined/beer/draw	1987	60	hands.drink.sal	2798	2799	started	H1.10	2918	120	A5.01:line@2749-2838
+joined/beer/draw	1987	60	hands.drink.vince	2984	2985	started	H1.11	4067	1083	H1.10:line@2918-3253;A5.13:line@3253-3293;A5.05:line@3343-3432;A5.26:line@3433-3508;A5.09:line@3553-3605;H1.12:line@3643-3968;A5.22:line@3968-4067
+joined/beer/draw	1987	60	hands.drink.donnie	3170	3171	started	H1.12	3643	473	H1.10:line@2918-3253;A5.13:line@3253-3293;A5.05:line@3343-3432;A5.26:line@3433-3508;A5.09:line@3553-3605
+joined/beer/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/beer/after_draw	1987	60	buy.beer	849	850	started	G2.04	992	143	A2.01:line@850-992
+joined/beer/after_draw	1987	60	hands.drink.sal	3620	3621	started	H1.10	3810	190	A5.22:line@3571-3670;A5.33:line@3715-3810
+joined/beer/after_draw	1987	60	hands.drink.vince	3806	3807	started	H1.11	4974	1168	A5.33:line@3715-3810;H1.10:line@3810-4145;A6.27:line@4145-4289;B1.13:line@4289-4353;H1.12:line@4379-4704;A6.73:line@4704-4778;A6.29:line@4794-4832;A7.01:line@4884-4940
+joined/beer/after_draw	1987	60	hands.drink.donnie	3992	3993	started	H1.12	4379	387	H1.10:line@3810-4145;A6.27:line@4145-4289;B1.13:line@4289-4353
+joined/dice/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/dice/ante	1987	60	buy.dice	849	850	started	G2.06	861	12	-
+joined/dice/ante	1987	60	hands.throw.sal	1000	1001	no moment	-	-	-	-
+joined/dice/ante	1987	60	hands.throw.vince	1186	1187	no moment	-	-	-	-
+joined/dice/ante	1987	60	hands.throw.donnie	1372	1373	no moment	-	-	-	-
+joined/dice/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/dice/before_draw	1987	60	buy.dice	849	850	started	G2.06	992	143	A2.01:line@850-992
+joined/dice/before_draw	1987	60	hands.throw.sal	1258	1259	no moment	-	-	-	-
+joined/dice/before_draw	1987	60	hands.throw.vince	1444	1445	no moment	-	-	-	-
+joined/dice/before_draw	1987	60	hands.throw.donnie	1630	1631	no moment	-	-	-	-
+joined/dice/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/dice/draw	1987	60	buy.dice	849	850	started	G2.06	992	143	A2.01:line@850-992
+joined/dice/draw	1987	60	hands.throw.sal	2904	2905	no moment	-	-	-	-
+joined/dice/draw	1987	60	hands.throw.vince	3090	3091	no moment	-	-	-	-
+joined/dice/draw	1987	60	hands.throw.donnie	3276	3277	no moment	-	-	-	-
+joined/dice/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/dice/after_draw	1987	60	buy.dice	849	850	started	G2.06	992	143	A2.01:line@850-992
+joined/dice/after_draw	1987	60	hands.throw.sal	3726	3727	no moment	-	-	-	-
+joined/dice/after_draw	1987	60	hands.throw.vince	3912	3913	no moment	-	-	-	-
+joined/dice/after_draw	1987	60	hands.throw.donnie	4098	4099	no moment	-	-	-	-
+joined/peanuts/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/peanuts/ante	1987	60	buy.peanuts	849	850	started	G2.07	861	12	-
+joined/peanuts/ante	1987	60	hands.peanut.sal	1000	1001	started	C6.03	1246	246	G2.07:line@861-1106;A1.10:line@1106-1246
+joined/peanuts/ante	1987	60	hands.peanut.vince	1186	1187	started	C6.07	1763	577	A1.10:line@1106-1246;C6.03:line@1246-1427;C6.11:line@1427-1621;A2.01:line@1621-1763
+joined/peanuts/ante	1987	60	hands.peanut.donnie	1372	1373	started	C6.11	1427	55	C6.03:line@1246-1427
+joined/peanuts/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/peanuts/before_draw	1987	60	buy.peanuts	849	850	started	G2.07	992	143	A2.01:line@850-992
+joined/peanuts/before_draw	1987	60	hands.peanut.sal	1152	1153	started	C6.03	1237	85	G2.07:line@992-1237
+joined/peanuts/before_draw	1987	60	hands.peanut.vince	1338	1339	started	C6.07	1839	501	C6.03:line@1237-1418;C6.04:line@1430-1645;C6.11:line@1645-1839
+joined/peanuts/before_draw	1987	60	hands.peanut.donnie	1524	1525	started	C6.11	1645	121	C6.04:line@1430-1645
+joined/peanuts/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/peanuts/draw	1987	60	buy.peanuts	849	850	started	G2.07	992	143	A2.01:line@850-992
+joined/peanuts/draw	1987	60	hands.peanut.sal	2798	2799	started	C6.03	2839	41	A5.01:line@2749-2838
+joined/peanuts/draw	1987	60	hands.peanut.vince	2984	2985	started	C6.07	3918	934	C6.03:line@2839-3020;A5.13:line@3020-3060;A5.05:line@3110-3199;C6.11:line@3200-3394;A5.26:line@3394-3469;A5.09:line@3514-3566;C6.04:line@3604-3819;A5.22:line@3819-3918
+joined/peanuts/draw	1987	60	hands.peanut.donnie	3170	3171	started	C6.11	3200	30	A5.05:line@3110-3199
+joined/peanuts/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/peanuts/after_draw	1987	60	buy.peanuts	849	850	started	G2.07	992	143	A2.01:line@850-992
+joined/peanuts/after_draw	1987	60	hands.peanut.sal	3620	3621	started	C6.03	3670	50	A5.22:line@3571-3670
+joined/peanuts/after_draw	1987	60	hands.peanut.vince	3806	3807	started	C6.07	4400	594	C6.03:line@3670-3851;A5.33:line@3896-3991;C6.04:line@3991-4206;C6.11:line@4206-4400
+joined/peanuts/after_draw	1987	60	hands.peanut.donnie	3992	3993	started	C6.11	4206	214	C6.04:line@3991-4206
+joined/darts/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/darts/ante	1987	60	buy.darts	849	850	started	G3.01	861	12	-
+joined/darts/ante	1987	60	use.darts.hit.sal	1000	1001	started	G3.04	1226	226	G3.01:line@861-1086;A1.10:line@1086-1226
+joined/darts/ante	1987	60	use.darts.hit.vince	1186	1187	started	G3.05	1802	616	A1.10:line@1086-1226;G3.04:line@1226-1420;G3.06:line@1420-1660;A2.01:line@1660-1802
+joined/darts/ante	1987	60	use.darts.hit.donnie	1372	1373	started	G3.06	1420	48	G3.04:line@1226-1420
+joined/darts/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/darts/before_draw	1987	60	buy.darts	849	850	started	G3.01	992	143	A2.01:line@850-992
+joined/darts/before_draw	1987	60	use.darts.hit.sal	1279	1280	started	G3.04	1280	1	-
+joined/darts/before_draw	1987	60	use.darts.hit.vince	1465	1466	started	G3.05	1510	45	G3.04:line@1280-1474
+joined/darts/before_draw	1987	60	use.darts.hit.donnie	1651	1652	started	G3.06	1652	1	-
+joined/darts/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/darts/draw	1987	60	buy.darts	849	850	started	G3.01	992	143	A2.01:line@850-992
+joined/darts/draw	1987	60	use.darts.hit.sal	2925	2926	started	G3.04	2966	41	A5.01:line@2876-2965
+joined/darts/draw	1987	60	use.darts.hit.vince	3111	3112	started	G3.05	3790	679	G3.04:line@2966-3160;A5.13:line@3160-3200;A5.05:line@3250-3339;G3.06:line@3340-3580;A5.26:line@3580-3655;A5.09:line@3700-3752
+joined/darts/draw	1987	60	use.darts.hit.donnie	3297	3298	started	G3.06	3340	43	A5.05:line@3250-3339
+joined/darts/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/darts/after_draw	1987	60	buy.darts	849	850	started	G3.01	992	143	A2.01:line@850-992
+joined/darts/after_draw	1987	60	use.darts.hit.sal	3747	3748	started	G3.04	3797	50	A5.22:line@3698-3797
+joined/darts/after_draw	1987	60	use.darts.hit.vince	3933	3934	started	G3.05	3991	58	G3.04:line@3797-3991
+joined/darts/after_draw	1987	60	use.darts.hit.donnie	4119	4120	started	G3.06	4176	57	A5.33:line@4081-4176
+joined/ball/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/ball/ante	1987	60	buy.ball	849	850	started	G3.07	861	12	-
+joined/ball/ante	1987	60	use.ball.hit.sal	1000	1001	no moment	-	-	-	-
+joined/ball/ante	1987	60	use.ball.hit.vince	1186	1187	no moment	-	-	-	-
+joined/ball/ante	1987	60	use.ball.hit.donnie	1372	1373	no moment	-	-	-	-
+joined/ball/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/ball/before_draw	1987	60	buy.ball	849	850	started	G3.07	992	143	A2.01:line@850-992
+joined/ball/before_draw	1987	60	use.ball.hit.sal	1152	1153	no moment	-	-	-	-
+joined/ball/before_draw	1987	60	use.ball.hit.vince	1338	1339	no moment	-	-	-	-
+joined/ball/before_draw	1987	60	use.ball.hit.donnie	1524	1525	no moment	-	-	-	-
+joined/ball/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/ball/draw	1987	60	buy.ball	849	850	started	G3.07	992	143	A2.01:line@850-992
+joined/ball/draw	1987	60	use.ball.hit.sal	2798	2799	no moment	-	-	-	-
+joined/ball/draw	1987	60	use.ball.hit.vince	2984	2985	no moment	-	-	-	-
+joined/ball/draw	1987	60	use.ball.hit.donnie	3170	3171	no moment	-	-	-	-
+joined/ball/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/ball/after_draw	1987	60	buy.ball	849	850	started	G3.07	992	143	A2.01:line@850-992
+joined/ball/after_draw	1987	60	use.ball.hit.sal	3620	3621	no moment	-	-	-	-
+joined/ball/after_draw	1987	60	use.ball.hit.vince	3806	3807	no moment	-	-	-	-
+joined/ball/after_draw	1987	60	use.ball.hit.donnie	3992	3993	no moment	-	-	-	-
+joined/quarters/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/quarters/ante	1987	60	buy.quarters	849	850	started	G3.11	861	12	-
+joined/quarters/ante	1987	60	use.quarters.hit.sal	1000	1001	no moment	-	-	-	-
+joined/quarters/ante	1987	60	use.quarters.hit.vince	1186	1187	no moment	-	-	-	-
+joined/quarters/ante	1987	60	use.quarters.hit.donnie	1372	1373	started	G3.12	1384	12	-
+joined/quarters/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/quarters/before_draw	1987	60	buy.quarters	849	850	started	G3.11	992	143	A2.01:line@850-992
+joined/quarters/before_draw	1987	60	use.quarters.hit.sal	1219	1220	no moment	-	-	-	-
+joined/quarters/before_draw	1987	60	use.quarters.hit.vince	1405	1406	no moment	-	-	-	-
+joined/quarters/before_draw	1987	60	use.quarters.hit.donnie	1591	1592	started	G3.12	1603	12	-
+joined/quarters/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/quarters/draw	1987	60	buy.quarters	849	850	started	G3.11	992	143	A2.01:line@850-992
+joined/quarters/draw	1987	60	use.quarters.hit.sal	2865	2866	no moment	-	-	-	-
+joined/quarters/draw	1987	60	use.quarters.hit.vince	3051	3052	no moment	-	-	-	-
+joined/quarters/draw	1987	60	use.quarters.hit.donnie	3237	3238	started	G3.12	3249	12	-
+joined/quarters/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/quarters/after_draw	1987	60	buy.quarters	849	850	started	G3.11	992	143	A2.01:line@850-992
+joined/quarters/after_draw	1987	60	use.quarters.hit.sal	3687	3688	no moment	-	-	-	-
+joined/quarters/after_draw	1987	60	use.quarters.hit.vince	3873	3874	no moment	-	-	-	-
+joined/quarters/after_draw	1987	60	use.quarters.hit.donnie	4059	4060	started	G3.12	4123	64	A3.10:line@4033-4089
+joined/camera/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/camera/ante	1987	60	buy.camera	849	850	started	G3.13	861	12	-
+joined/camera/ante	1987	60	use.camera.shot.sal	1000	1001	started	G3.14	1276	276	G3.13:line@861-1136;A1.10:line@1136-1276
+joined/camera/ante	1987	60	use.camera.shot.vince	1186	1187	started	G3.15	1574	388	A1.10:line@1136-1276;G3.14:line@1276-1574
+joined/camera/ante	1987	60	use.camera.shot.donnie	1372	1373	started	G3.16	1822	450	G3.14:line@1276-1574;G3.15:line@1574-1680;A2.01:line@1680-1822
+joined/camera/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/camera/before_draw	1987	60	buy.camera	849	850	started	G3.13	992	143	A2.01:line@850-992
+joined/camera/before_draw	1987	60	use.camera.shot.sal	1329	1330	started	G3.14	1341	12	-
+joined/camera/before_draw	1987	60	use.camera.shot.vince	1515	1516	started	G3.15	1639	124	G3.14:line@1341-1639
+joined/camera/before_draw	1987	60	use.camera.shot.donnie	1701	1702	started	G3.16	1745	44	G3.15:line@1639-1745
+joined/camera/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/camera/draw	1987	60	buy.camera	849	850	started	G3.13	992	143	A2.01:line@850-992
+joined/camera/draw	1987	60	use.camera.shot.sal	2975	2976	started	G3.14	3016	41	A5.01:line@2926-3015
+joined/camera/draw	1987	60	use.camera.shot.vince	3161	3162	started	G3.15	3715	554	G3.14:line@3016-3314;A5.13:line@3314-3354;A5.05:line@3404-3493;A5.26:line@3494-3569;A5.09:line@3625-3677
+joined/camera/draw	1987	60	use.camera.shot.donnie	3347	3348	started	G3.16	3920	573	A5.13:line@3314-3354;A5.05:line@3404-3493;A5.26:line@3494-3569;A5.09:line@3625-3677;G3.15:line@3715-3821;A5.22:line@3821-3920
+joined/camera/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/camera/after_draw	1987	60	buy.camera	849	850	started	G3.13	992	143	A2.01:line@850-992
+joined/camera/after_draw	1987	60	use.camera.shot.sal	3797	3798	started	G3.14	3847	50	A5.22:line@3748-3847
+joined/camera/after_draw	1987	60	use.camera.shot.vince	3983	3984	started	G3.15	4145	162	G3.14:line@3847-4145
+joined/camera/after_draw	1987	60	use.camera.shot.donnie	4169	4170	started	G3.16	4346	177	G3.15:line@4145-4251;A5.33:line@4251-4346
+joined/boombox/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/boombox/ante	1987	60	buy.boombox	849	850	started	G3.17	850	1	-
+joined/boombox/ante	1987	60	use.boombox.play	940	941	started	G3.19	1192	252	G3.17:line@850-1052;A1.10:line@1052-1192
+joined/boombox/ante	1987	60	use.boombox.stop	1420	1421	started	G3.22	1530	110	G3.20:line@1406-1530
+joined/boombox/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/boombox/before_draw	1987	60	buy.boombox	849	850	started	G3.17	850	1	-
+joined/boombox/before_draw	1987	60	use.boombox.play	1380	1381	started	G3.19	1392	12	-
+joined/boombox/before_draw	1987	60	use.boombox.stop	1860	1861	started	G3.22	1865	5	-
+joined/boombox/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/boombox/draw	1987	60	buy.boombox	849	850	started	G3.17	850	1	-
+joined/boombox/draw	1987	60	use.boombox.play	3026	3027	started	G3.19	3127	101	A5.01:line@3037-3126
+joined/boombox/draw	1987	60	use.boombox.stop	3506	3507	started	G3.22	3521	15	A5.05:line@3431-3520
+joined/boombox/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/boombox/after_draw	1987	60	buy.boombox	849	850	started	G3.17	850	1	-
+joined/boombox/after_draw	1987	60	use.boombox.play	3848	3849	started	G3.19	3958	110	A5.22:line@3859-3958
+joined/boombox/after_draw	1987	60	use.boombox.stop	4328	4329	started	G3.22	4613	285	G3.20:line@4255-4379;A6.27:line@4379-4523;A3.10:line@4523-4579
+joined/hairspray/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/hairspray/ante	1987	60	buy.hairspray	849	850	started	G4.01	894	45	-
+joined/hairspray/ante	1987	60	use.hairspray.spray.sal	1000	1001	started	G4.04	1184	184	G4.01:line@894-1044;A1.10:line@1044-1184
+joined/hairspray/ante	1987	60	use.hairspray.spray.vince	1186	1187	no moment	-	-	-	-
+joined/hairspray/ante	1987	60	use.hairspray.spray.donnie	1372	1373	started	G4.03	1384	12	-
+joined/hairspray/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/hairspray/before_draw	1987	60	buy.hairspray	849	850	started	G4.01	992	143	A2.01:line@850-992
+joined/hairspray/before_draw	1987	60	use.hairspray.spray.sal	1152	1153	started	G4.04	1223	71	G4.02:line@1133-1200
+joined/hairspray/before_draw	1987	60	use.hairspray.spray.vince	1338	1339	no moment	-	-	-	-
+joined/hairspray/before_draw	1987	60	use.hairspray.spray.donnie	1524	1525	started	G4.03	1536	12	-
+joined/hairspray/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/hairspray/draw	1987	60	buy.hairspray	849	850	started	G4.01	992	143	A2.01:line@850-992
+joined/hairspray/draw	1987	60	use.hairspray.spray.sal	2798	2799	started	G4.04	2839	41	A5.01:line@2749-2838
+joined/hairspray/draw	1987	60	use.hairspray.spray.vince	2984	2985	no moment	-	-	-	-
+joined/hairspray/draw	1987	60	use.hairspray.spray.donnie	3170	3171	started	G4.03	3182	12	-
+joined/hairspray/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/hairspray/after_draw	1987	60	buy.hairspray	849	850	started	G4.01	992	143	A2.01:line@850-992
+joined/hairspray/after_draw	1987	60	use.hairspray.spray.sal	3620	3621	started	G4.04	3670	50	A5.22:line@3571-3670
+joined/hairspray/after_draw	1987	60	use.hairspray.spray.vince	3806	3807	no moment	-	-	-	-
+joined/hairspray/after_draw	1987	60	use.hairspray.spray.donnie	3992	3993	started	G4.03	4206	214	A6.27:line@3972-4116;A3.10:line@4116-4172
+joined/flare/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/flare/ante	1987	60	buy.flare	849	850	no moment	-	-	-	-
+joined/flare/ante	1987	60	use.flare.strike	940	941	started	G4.12	941	1	-
+joined/flare/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/flare/before_draw	1987	60	buy.flare	849	850	no moment	-	-	-	-
+joined/flare/before_draw	1987	60	use.flare.strike	1092	1093	started	G4.12	1093	1	-
+joined/flare/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/flare/draw	1987	60	buy.flare	849	850	no moment	-	-	-	-
+joined/flare/draw	1987	60	use.flare.strike	2738	2739	started	G4.12	2839	101	A5.01:line@2749-2838
+joined/flare/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/flare/after_draw	1987	60	buy.flare	849	850	no moment	-	-	-	-
+joined/flare/after_draw	1987	60	use.flare.strike	3560	3561	started	G4.12	3670	110	A5.22:line@3571-3670
+joined/firecrackers/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/firecrackers/ante	1987	60	buy.firecrackers	849	850	started	G4.15	861	12	-
+joined/firecrackers/ante	1987	60	use.firecrackers.single.sal	1000	1001	no moment	-	-	-	-
+joined/firecrackers/ante	1987	60	use.firecrackers.single.vince	1186	1187	no moment	-	-	-	-
+joined/firecrackers/ante	1987	60	use.firecrackers.single.donnie	1372	1373	no moment	-	-	-	-
+joined/firecrackers/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/firecrackers/before_draw	1987	60	buy.firecrackers	849	850	started	G4.15	992	143	A2.01:line@850-992
+joined/firecrackers/before_draw	1987	60	use.firecrackers.single.sal	1301	1302	no moment	-	-	-	-
+joined/firecrackers/before_draw	1987	60	use.firecrackers.single.vince	1487	1488	no moment	-	-	-	-
+joined/firecrackers/before_draw	1987	60	use.firecrackers.single.donnie	1673	1674	no moment	-	-	-	-
+joined/firecrackers/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/firecrackers/draw	1987	60	buy.firecrackers	849	850	started	G4.15	992	143	A2.01:line@850-992
+joined/firecrackers/draw	1987	60	use.firecrackers.single.sal	2947	2948	no moment	-	-	-	-
+joined/firecrackers/draw	1987	60	use.firecrackers.single.vince	3133	3134	no moment	-	-	-	-
+joined/firecrackers/draw	1987	60	use.firecrackers.single.donnie	3319	3320	no moment	-	-	-	-
+joined/firecrackers/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/firecrackers/after_draw	1987	60	buy.firecrackers	849	850	started	G4.15	992	143	A2.01:line@850-992
+joined/firecrackers/after_draw	1987	60	use.firecrackers.single.sal	3769	3770	no moment	-	-	-	-
+joined/firecrackers/after_draw	1987	60	use.firecrackers.single.vince	3955	3956	no moment	-	-	-	-
+joined/firecrackers/after_draw	1987	60	use.firecrackers.single.donnie	4141	4142	no moment	-	-	-	-
+joined/bottle_rocket/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/bottle_rocket/ante	1987	60	buy.bottle_rocket	849	850	started	G4.15	861	12	-
+joined/bottle_rocket/ante	1987	60	use.bottle_rocket.launch	940	941	started	G4.18	1108	168	G4.15:line@861-1108
+joined/bottle_rocket/ante	1987	60	use.bottle_rocket.spent	1120	1121	started	G4.20	1728	608	G4.18:line@1108-1319;A2.01:line@1319-1461;G4.19:line@1461-1728
+joined/bottle_rocket/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/bottle_rocket/before_draw	1987	60	buy.bottle_rocket	849	850	started	G4.15	992	143	A2.01:line@850-992
+joined/bottle_rocket/before_draw	1987	60	use.bottle_rocket.launch	1241	1242	started	G4.18	1242	1	-
+joined/bottle_rocket/before_draw	1987	60	use.bottle_rocket.spent	1421	1422	started	G4.20	1732	311	G4.18:line@1242-1453;G4.19:line@1465-1732
+joined/bottle_rocket/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/bottle_rocket/draw	1987	60	buy.bottle_rocket	849	850	started	G4.15	992	143	A2.01:line@850-992
+joined/bottle_rocket/draw	1987	60	use.bottle_rocket.launch	2887	2888	started	G4.18	2988	101	A5.01:line@2898-2987
+joined/bottle_rocket/draw	1987	60	use.bottle_rocket.spent	3067	3068	started	G4.20	3868	801	G4.18:line@2988-3199;A5.13:line@3211-3251;A5.05:line@3301-3390;G4.19:line@3391-3658;A5.26:line@3658-3733;A5.09:line@3778-3830
+joined/bottle_rocket/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/bottle_rocket/after_draw	1987	60	buy.bottle_rocket	849	850	started	G4.15	992	143	A2.01:line@850-992
+joined/bottle_rocket/after_draw	1987	60	use.bottle_rocket.launch	3709	3710	started	G4.18	3819	110	A5.22:line@3720-3819
+joined/bottle_rocket/after_draw	1987	60	use.bottle_rocket.spent	3889	3890	started	G4.20	4716	827	G4.18:line@3819-4030;A5.33:line@4030-4125;G4.19:line@4125-4392;A6.27:line@4392-4536;A3.10:line@4536-4592;B1.13:line@4626-4690
+joined/extinguisher/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/extinguisher/ante	1987	60	buy.extinguisher	849	850	started	G4.21	861	12	-
+joined/extinguisher/ante	1987	60	use.extinguisher.blast.sal	1000	1001	started	G4.22	1225	225	G4.21:line@861-1085;A1.10:line@1085-1225
+joined/extinguisher/ante	1987	60	use.extinguisher.blast.vince	1186	1187	started	G4.23	1779	593	A1.10:line@1085-1225;G4.22:line@1225-1392;G4.24:line@1392-1637;A2.01:line@1637-1779
+joined/extinguisher/ante	1987	60	use.extinguisher.blast.donnie	1372	1373	started	G4.24	1392	20	G4.22:line@1225-1392
+joined/extinguisher/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/extinguisher/before_draw	1987	60	buy.extinguisher	849	850	started	G4.21	992	143	A2.01:line@850-992
+joined/extinguisher/before_draw	1987	60	use.extinguisher.blast.sal	1278	1279	started	G4.22	1398	120	-
+joined/extinguisher/before_draw	1987	60	use.extinguisher.blast.vince	1464	1465	started	G4.23	1584	120	G4.22:line@1398-1565
+joined/extinguisher/before_draw	1987	60	use.extinguisher.blast.donnie	1650	1651	started	G4.24	1674	24	-
+joined/extinguisher/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/extinguisher/draw	1987	60	buy.extinguisher	849	850	started	G4.21	992	143	A2.01:line@850-992
+joined/extinguisher/draw	1987	60	use.extinguisher.blast.sal	2924	2925	started	G4.22	3044	120	A5.01:line@2875-2964
+joined/extinguisher/draw	1987	60	use.extinguisher.blast.vince	3110	3111	started	G4.23	3919	809	G4.22:line@3044-3211;A5.13:line@3211-3251;A5.05:line@3301-3390;A5.26:line@3395-3470;G4.24:line@3485-3730;A5.09:line@3730-3782;A5.22:line@3820-3919
+joined/extinguisher/draw	1987	60	use.extinguisher.blast.donnie	3296	3297	started	G4.24	3485	189	A5.05:line@3301-3390;A5.26:line@3395-3470
+joined/extinguisher/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/extinguisher/after_draw	1987	60	buy.extinguisher	849	850	started	G4.21	992	143	A2.01:line@850-992
+joined/extinguisher/after_draw	1987	60	use.extinguisher.blast.sal	3746	3747	started	G4.22	3936	190	A5.22:line@3697-3796;A5.33:line@3841-3936
+joined/extinguisher/after_draw	1987	60	use.extinguisher.blast.vince	3932	3933	started	G4.23	4961	1029	A5.33:line@3841-3936;G4.22:line@3936-4103;A6.27:line@4103-4247;A3.10:line@4247-4303;G4.24:line@4337-4582;B1.13:line@4582-4646;A6.73:line@4691-4765;A6.29:line@4781-4819;A7.01:line@4871-4927
+joined/extinguisher/after_draw	1987	60	use.extinguisher.blast.donnie	4118	4119	started	G4.24	4337	219	A6.27:line@4103-4247;A3.10:line@4247-4303
+joined/clippers/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/clippers/ante	1987	60	buy.clippers	849	850	started	G5.01	861	12	-
+joined/clippers/ante	1987	60	use.clippers.sides.sal	1000	1001	started	G5.07	1216	216	G5.01:line@861-1076;A1.10:line@1076-1216
+joined/clippers/ante	1987	60	use.clippers.hair.vince	1186	1187	started	G5.06	2240	1054	A1.10:line@1076-1216;G5.07:line@1216-1403;G5.03:line@1403-1654;A2.01:line@1654-1796;G5.r01:cue@1796-1993;G5.04:line@2005-2240
+joined/clippers/ante	1987	60	use.clippers.mullet.donnie	1372	1373	started	G5.03	1403	31	G5.07:line@1216-1403
+joined/clippers/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/clippers/before_draw	1987	60	buy.clippers	849	850	started	G5.01	992	143	A2.01:line@850-992
+joined/clippers/before_draw	1987	60	use.clippers.sides.sal	1269	1270	started	G5.07	1416	147	G5.02:line@1219-1416
+joined/clippers/before_draw	1987	60	use.clippers.hair.vince	1455	1456	started	G5.06	1603	148	G5.07:line@1416-1603
+joined/clippers/before_draw	1987	60	use.clippers.mullet.donnie	1641	1642	started	G5.03	1693	52	G5.06:line@1603-1662
+joined/clippers/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/clippers/draw	1987	60	buy.clippers	849	850	started	G5.01	992	143	A2.01:line@850-992
+joined/clippers/draw	1987	60	use.clippers.sides.sal	2915	2916	started	G5.07	2956	41	A5.01:line@2866-2955
+joined/clippers/draw	1987	60	use.clippers.hair.vince	3101	3102	started	G5.06	4327	1226	G5.07:line@2956-3143;A5.13:line@3143-3183;A5.05:line@3233-3322;G5.03:line@3323-3574;A5.26:line@3574-3649;A5.09:line@3694-3746;G5.r01:cue@3784-3981;A5.22:line@3993-4092;G5.04:line@4092-4327
+joined/clippers/draw	1987	60	use.clippers.mullet.donnie	3287	3288	started	G5.03	3323	36	A5.05:line@3233-3322
+joined/clippers/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/clippers/after_draw	1987	60	buy.clippers	849	850	started	G5.01	992	143	A2.01:line@850-992
+joined/clippers/after_draw	1987	60	use.clippers.sides.sal	3737	3738	started	G5.07	3787	50	A5.22:line@3688-3787
+joined/clippers/after_draw	1987	60	use.clippers.hair.vince	3923	3924	started	G5.06	5403	1480	G5.07:line@3787-3974;A5.33:line@4019-4114;G5.03:line@4114-4365;A6.27:line@4377-4521;A3.10:line@4521-4577;G5.r01:cue@4611-4808;B1.13:line@4808-4872;G5.04:line@4898-5133;A6.73:line@5133-5207;A6.29:line@5223-5261;A7.01:line@5313-5369
+joined/clippers/after_draw	1987	60	use.clippers.mullet.donnie	4109	4110	started	G5.03	4114	5	A5.33:line@4019-4114
+joined/tonic/ante	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/tonic/ante	1987	60	buy.tonic	849	850	started	G5.10	861	12	-
+joined/tonic/ante	1987	60	use.tonic.grow.sal	1000	1001	started	G5.13	1303	303	G5.10:line@861-1163;A1.10:line@1163-1303
+joined/tonic/ante	1987	60	use.tonic.nothing.vince	1186	1187	started	G5.17	1979	793	A1.10:line@1163-1303;G5.13:line@1303-1580;A2.01:line@1580-1722;G5.r02:cue@1722-1768;G5.14:line@1813-1979
+joined/tonic/ante	1987	60	use.tonic.nothing.donnie	1372	1373	started	G5.16	2069	697	G5.13:line@1303-1580;A2.01:line@1580-1722;G5.r02:cue@1722-1768;G5.14:line@1813-1979;G5.17:line@1979-2055
+joined/tonic/ante	1987	60	use.tonic.shuffle	1580	1581	started	G5.15	2281	701	A2.01:line@1580-1722;G5.r02:cue@1722-1768;G5.14:line@1813-1979;G5.17:line@1979-2055;G5.16:line@2069-2281
+joined/tonic/before_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/tonic/before_draw	1987	60	buy.tonic	849	850	started	G5.10	992	143	A2.01:line@850-992
+joined/tonic/before_draw	1987	60	use.tonic.grow.sal	1356	1357	started	G5.13	1368	12	-
+joined/tonic/before_draw	1987	60	use.tonic.nothing.vince	1542	1543	started	G5.17	1914	372	G5.13:line@1368-1645;G5.r02:cue@1657-1703;G5.14:line@1748-1914
+joined/tonic/before_draw	1987	60	use.tonic.nothing.donnie	1728	1729	started	G5.16	2184	456	G5.14:line@1748-1914;G5.17:line@1914-1990;A6.08:line@2004-2044;A3.02:line@2094-2179
+joined/tonic/before_draw	1987	60	use.tonic.shuffle	6492	6493	started	G5.15	6583	91	D1.124:line@6493-6583
+joined/tonic/draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/tonic/draw	1987	60	buy.tonic	849	850	started	G5.10	992	143	A2.01:line@850-992
+joined/tonic/draw	1987	60	use.tonic.grow.sal	3002	3003	started	G5.13	3043	41	A5.01:line@2953-3042
+joined/tonic/draw	1987	60	use.tonic.nothing.vince	3188	3189	started	G5.17	4036	848	G5.13:line@3043-3320;A5.13:line@3320-3360;A5.05:line@3410-3499;A5.26:line@3500-3575;G5.r02:cue@3590-3636;A5.09:line@3681-3733;G5.14:line@3771-3937;A5.22:line@3937-4036
+joined/tonic/draw	1987	60	use.tonic.nothing.donnie	3374	3375	started	G5.16	4221	847	A5.05:line@3410-3499;A5.26:line@3500-3575;G5.r02:cue@3590-3636;A5.09:line@3681-3733;G5.14:line@3771-3937;A5.22:line@3937-4036;G5.17:line@4036-4112;A5.33:line@4126-4221
+joined/tonic/draw	1987	60	use.tonic.shuffle	6930	6931	started	G5.15	7035	105	D1.11:line@6931-7035
+joined/tonic/after_draw	1987	60	buy.card	30	31	started	G1.01	130	100	E3.04:line@12-130
+joined/tonic/after_draw	1987	60	buy.tonic	849	850	started	G5.10	992	143	A2.01:line@850-992
+joined/tonic/after_draw	1987	60	use.tonic.grow.sal	3824	3825	started	G5.13	3874	50	A5.22:line@3775-3874
+joined/tonic/after_draw	1987	60	use.tonic.nothing.vince	4010	4011	started	G5.17	4871	861	G5.13:line@3874-4151;A5.33:line@4196-4291;G5.r02:cue@4291-4337;A6.27:line@4381-4525;A3.10:line@4525-4581;G5.14:line@4615-4781;B1.13:line@4781-4845
+joined/tonic/after_draw	1987	60	use.tonic.nothing.donnie	4196	4197	started	G5.16	5262	1066	A5.33:line@4196-4291;G5.r02:cue@4291-4337;A6.27:line@4381-4525;A3.10:line@4525-4581;G5.14:line@4615-4781;B1.13:line@4781-4845;G5.17:line@4871-4947;A6.73:line@4992-5066;A6.29:line@5082-5120;A7.01:line@5172-5228
+joined/tonic/after_draw	1987	60	use.tonic.shuffle	7050	7051	started	G5.15	7155	105	D1.11:line@7051-7155
