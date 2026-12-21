@@ -5,12 +5,13 @@ import {readFileSync,lstatSync} from "node:fs";
 import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {checkLedger,parseCsv,measuredPrice} from "../../pipeline/sound/lib/ledger.mjs";
-import {partsPlan,partsMayBuy,PART_ROWS} from "../../pipeline/sound/lib/parts.mjs";
+import {partsPlan,partsMayBuy,PART_ROWS,partPrompt} from "../../pipeline/sound/lib/parts.mjs";
+import {checkBasics,checkOne} from "../../tools/lib/audiochecks.mjs";
 import {REST9} from "../../pipeline/sound/lib/rest.mjs";
 import {EMPTY_ASKS_MORE,isNoDescription,takeVerdict} from "../../pipeline/sound/lib/described.mjs";
 import {wavHeader} from "../../pipeline/sound/lib/files.mjs";
 
-const row="tape.load";
+const row="tape.load",keys=["T1","T2","T3","joined"];
 const held=["1ac8e516168fc74b6838fb074a1c363dfbb67ffa96f81eb79826fab30731b0cb",
   "b0fca33d3282099f38d9eb9fc175cd29a6c98a1ea508d9890775efce99423981"];
 const read=p=>readFileSync(new URL("../../"+p,import.meta.url));
@@ -32,7 +33,9 @@ export function snapshot(){
   assert(history.length===2&&history.every(r=>r.credits_charged==="33"&&r.note.includes("check not passed")));
   const guard=REST9.b4173.budget,reservedF141=7,first=units.reduce((n,u)=>n+u.cost,0);
   assert(guard===25999&&total+reservedF141+2*first<=guard,"reserve");
+  const old=historyPCM();
   return {status:"BLOCKED",snapshot:rows.length,total,cap:cfg.cap,guard,reservedF141,first,
+    rejectedWholeBytes:old.map(b=>b.length+44),
     afterFirst:total+reservedF141+first,afterOneRemakeEach:total+reservedF141+2*first,
     reasons:["No recorded cassette-specific M50 opening","No component buyer","Snapshot is not a live call clearance"]};
 }
@@ -65,6 +68,28 @@ export function describe(key,asks,seen=new Set()){
     automaticRemake:false};
 }
 
+function historyPCM(){
+  return ["take1","take1.remake"].map((tag,i)=>{
+    const b=read("audio/sfx/source/tape.load."+tag+".wav");
+    assert.equal(hash(b),held[i],"historical source");return b.subarray(44);
+  });
+}
+// The reviewer pins the report bytes inside the packet, not just an unbound 'pass'.
+export function bind(report,r,records){
+  const p=PART_ROWS[row].parts.find(p=>p.key===r.key);
+  const common="row key sha256 call measured";
+  assert(keys.includes(r.key)&&report.row===row&&report.key===r.key&&digest(report.sha256)&&
+    report.sha256===r.sha256&&report.call===r.call&&report.measured==="pass","unbound or failed measurement");
+  if(p){
+    exact(report,common+" model prompt prompt_influence seconds loop format");
+    assert(word(r.call)&&report.model==="eleven_text_to_sound_v3"&&report.prompt===partPrompt(p)&&
+      report.prompt_influence===.6&&report.seconds===1&&report.loop===false&&report.format==="pcm_48000","part settings");
+  }else{
+    exact(report,common+" parts");
+    assert(r.call===null&&records.length===4&&records.slice(0,3).every((x,i)=>x.key===keys[i]&&digest(x.sha256)),"join order");
+    assert.deepEqual(report.parts,records.slice(0,3).map(x=>x.sha256),"join source binding");
+  }
+}
 function local(dir,name,max){
   const f=join(dir,name),s=lstatSync(f);
   assert(s.isFile()&&s.size>0&&s.size<=max,"regular file required");
@@ -75,17 +100,15 @@ export function records(dir,pin){
   assert(digest(pin)&&pin===hash(bytes),"independent blind packet pin");
   const data=JSON.parse(bytes);exact(data,"row reviewer question records");
   assert(data.row===row&&word(data.reviewer)&&data.question==="What do you hear?"&&Array.isArray(data.records));
-  const keys=[...PART_ROWS[row].parts.map(p=>p.key),"joined"];
   assert.deepEqual(data.records.map(r=>r.key),keys,"ordered parts and whole");
   const ids=new Set(),sources=new Set(),calls=new Set();
-  const old=["take1","take1.remake"].map((tag,i)=>{
-    const b=read("audio/sfx/source/tape.load."+tag+".wav");
-    assert.equal(hash(b),held[i],"historical source");return b.subarray(44);
-  });
+  const old=historyPCM(),checks=JSON.parse(read("config/showcase.json")).elevenlabs.checks;
   return data.records.map(r=>{
     exact(r,"key sha256 measuredReportSha256 call asks");
     const whole=r.key==="joined";
-    assert(digest(r.measuredReportSha256)&&hash(local(dir,r.key+".report",1048576))===r.measuredReportSha256,"measurement report");
+    const report=local(dir,r.key+".report",1048576);
+    assert(digest(r.measuredReportSha256)&&hash(report)===r.measuredReportSha256,"measurement report");
+    bind(JSON.parse(report),r,data.records);
     assert(whole?r.call===null:word(r.call)&&!calls.has(r.call),"call identity");calls.add(r.call);
     const wav=local(dir,r.key+".wav",576044),pcm=wav.subarray(44),channels=wav.readUInt16LE(22);
     assert([1,2].includes(channels)&&wav.subarray(0,44).equals(wavHeader(pcm.length,48000,channels)),"PCM16/48k");
@@ -93,6 +116,12 @@ export function records(dir,pin){
     assert(Number.isInteger(frames)&&(whole?frames>0&&frames<=144000:frames>=43200&&frames<=52800),"M66 length");
     assert(digest(r.sha256)&&r.sha256===hash(wav)&&!sources.has(r.sha256)&&!old.some(b=>b.includes(pcm)),"duplicate, old or unbound source");
     sources.add(r.sha256);
+    // M66 tests the joined length only against the maximum, not 3 s +/- 10%.
+    for(let c=0;c<channels;c++){
+      const s=Float32Array.from({length:frames},(_,i)=>pcm.readInt16LE(2*(channels*i+c))/32768);
+      for(const m of [...checkBasics(s,48000,{seconds:whole?frames/48000:1},checks),...checkOne(s,48000,checks)])
+        assert(m.pass,r.key+": "+m.detail);
+    }
     return describe(r.key,r.asks,ids);
   });
 }
