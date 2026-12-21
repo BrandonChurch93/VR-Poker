@@ -1,0 +1,174 @@
+{
+  "receipt": {
+    "status": "offline candidates only; listening unknown",
+    "inputs": {
+      "manifest": "82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f",
+      "index": "ab995fc2100743b8c85b0f2ce7a1514c5687f112136f7e306dbee6dd45a4b8c8",
+      "selected": [
+        {
+          "id": "F1.42",
+          "wav": "31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095",
+          "json": "a9b27242717b48570e4f77f05c213089fb4f30dbbcf35502f3a8251a1c5ede96"
+        }
+      ]
+    },
+    "proposals": [
+      {
+        "id": "F1.42",
+        "cut": "31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095",
+        "man": "Donnie",
+        "role": "wordless"
+      }
+    ],
+    "output": {
+      "audio/voice/cuts/levelled/F1.42.wav": "8711da5f7c31ee4166d3c6ac8cd50ed6da4bc3000777023b8c1f8118ec77050a",
+      "public/audio/manifest.json": "038203f35de745bdc2e4e839aaac457ecc090a56b8a8290ec37a39bd4e8c7d52",
+      "public/audio/mp3/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.json": "865cd9fab306c74acd23d4d44ebe9b71326268d1daf27d086da3ed4b2ad79a49",
+      "public/audio/mp3/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.mp3": "7f0ff51276e8ceb11e2d07ae4beccdd0b6e06d7aa5b49e40041bc2f111eb7da4",
+      "public/audio/opus/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.json": "865cd9fab306c74acd23d4d44ebe9b71326268d1daf27d086da3ed4b2ad79a49",
+      "public/audio/opus/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.ogg": "9ac9a5ccadc46b98eafdbb55a223413120dc59aaf6c9fc573e54890235cf8a7e",
+      "public/faces/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.json": "5592a303217ea6d636890fe2af6361e61905a681a43a81066e2e9f2fa8a5bec5",
+      "public/faces/index.json": "49bf82f4655d4131e75cb4c6fe59106490e4e06c4e1c7bbbe49cc718ca15b13a",
+      "review/F1.42.json": "65708bc2fa98a6106ecd86b1c9c8826c13ca73550a08553da1c5ed29231697ef"
+    },
+    "readings": [
+      {
+        "id": "F1.42",
+        "codec": "opus",
+        "seconds": 0.64,
+        "frames": 39,
+        "sound": {
+          "from": 0.03,
+          "to": 0.52
+        },
+        "lufs": -16.8,
+        "peakDb": -1.14764,
+        "gainDb": -2.1999999999999993,
+        "adjustedDb": -3.34764
+      },
+      {
+        "id": "F1.42",
+        "codec": "mp3",
+        "seconds": 0.64,
+        "frames": 39,
+        "sound": {
+          "from": 0.03,
+          "to": 0.52
+        },
+        "lufs": -17.1,
+        "peakDb": -1.74919,
+        "gainDb": -2.1999999999999993,
+        "adjustedDb": -3.94919
+      }
+    ]
+  },
+  "item": {
+    "kind": "line",
+    "pieces": [
+      {
+        "file": "voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095",
+        "seconds": 0.64,
+        "loop": null,
+        "lufs": -16.8,
+        "peakDb": -1.1,
+        "index": 0,
+        "id": "F1.42",
+        "take": 1,
+        "source": "audio/voice/cuts/levelled/F1.42.wav"
+      }
+    ],
+    "timing": {
+      "passed": true,
+      "state": "no words",
+      "by": "nothing to time",
+      "sound": {
+        "from": 0.03,
+        "to": 0.52
+      },
+      "firstWordAfterSound": null,
+      "words": []
+    }
+  },
+  "voice": {
+    "id": "F1.42",
+    "piece": "F1.42",
+    "speaker": "Donnie",
+    "kind": "sound",
+    "source": "audio/voice/cuts/levelled/F1.42.wav",
+    "gainDb": -0.4,
+    "seconds": 0.64,
+    "timing": {
+      "passed": true,
+      "state": "no words",
+      "by": "nothing to time",
+      "why": "the row has no spoken word",
+      "toleranceSeconds": 0.1,
+      "sound": {
+        "from": 0.03,
+        "to": 0.52
+      },
+      "firstWordAfterSound": null,
+      "words": []
+    },
+    "files": {
+      "opus": {
+        "file": "public/audio/opus/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.ogg",
+        "bytes": 5696,
+        "sha256": "9ac9a5ccadc46b98",
+        "seconds": 0.64,
+        "channels": 1,
+        "rate": 48000,
+        "peakDb": -1.1,
+        "readBack": {
+          "pass": true,
+          "lines": [
+            "PASS: the shipped file decodes: 30720 samples at 48000 Hz",
+            "PASS: the shipped file's length: 0.640 s on disk against 0.640 s of its source (off by 0.000 s; allowed 0.03 s)",
+            "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+          ]
+        },
+        "lufs": -16.8,
+        "timing": "public/audio/opus/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.json"
+      },
+      "mp3": {
+        "file": "public/audio/mp3/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.mp3",
+        "bytes": 5588,
+        "sha256": "7f0ff51276e8ceb1",
+        "seconds": 0.64,
+        "channels": 1,
+        "rate": 48000,
+        "peakDb": -1.7,
+        "readBack": {
+          "pass": true,
+          "lines": [
+            "PASS: the shipped file decodes: 30720 samples at 48000 Hz",
+            "PASS: the shipped file's length: 0.640 s on disk against 0.640 s of its source (off by 0.000 s; allowed 0.03 s)",
+            "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+          ]
+        },
+        "lufs": -17.1,
+        "timing": "public/audio/mp3/voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095.json"
+      }
+    },
+    "listenFirst": [
+      "Wordless gesture F1.42: review the named cut; listening unknown."
+    ]
+  },
+  "face": {
+    "man": "Donnie",
+    "silent": false,
+    "seconds": 0.64,
+    "bytes": 1145,
+    "checked": false
+  },
+  "listenFirst": {
+    "row": "F1.42",
+    "id": "F1.42",
+    "piece": "F1.42",
+    "order": "a wordless gesture for review: listening unknown",
+    "why": [
+      "Wordless gesture F1.42: review the named cut; listening unknown."
+    ]
+  },
+  "position": 127
+}

@@ -15,6 +15,19 @@ const read = file => {
   return readFileSync(file);
 };
 
+// Provenance only, never selection. The exception is this exact transformation,
+// not any other level change or another take bearing the same script id.
+export function gestureBakeIdentity({ id, cut }, soundSha, gainDb, timingSha) {
+  if (id === "F1.42" && cut === "31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095") {
+    assert.equal(gainDb, -.4);
+    assert.equal(soundSha, "8711da5f7c31ee4166d3c6ac8cd50ed6da4bc3000777023b8c1f8118ec77050a");
+    assert.equal(timingSha, "865cd9fab306c74acd23d4d44ebe9b71326268d1daf27d086da3ed4b2ad79a49");
+    return soundSha;
+  }
+  assert.equal(soundSha, cut, id + ": unbound levelled bake");
+  return undefined;
+}
+
 export function gesturePcm({ id, cut, man }, piece, fact, base, limit, cutsDir) {
   assert.match(id, /^F1\.\d\d$/);
   assert.match(cut, /^[a-f0-9]{64}$/);

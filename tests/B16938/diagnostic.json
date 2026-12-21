@@ -1,0 +1,32 @@
+[
+  {
+    "id": "F1.10",
+    "wav": "0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e",
+    "json": "880e82b2223cf96bc8832c1c482ea2f2cd5903c29c40162f7474b272b2831e02"
+  },
+  {
+    "id": "F1.11",
+    "wav": "687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002",
+    "json": "5d8bc3bd78ffe93d215f3c28fc0b74114f3ac5e2abe8bb862da0546da55059c6"
+  },
+  {
+    "id": "F1.12",
+    "wav": "5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3",
+    "json": "cd8af42c3dbba06176c3cc1cb16fe91987ede8b1643960e66e8457b4e65e30e4"
+  },
+  {
+    "id": "F1.14",
+    "wav": "80a0c96e8025f6c64797e49f66929972c426d75bec13c188b49fe9afd43fcb83",
+    "json": "46a8bc97f7e37ffea7bff032571264c3d7d2ab542806eef35818646394b77350"
+  },
+  {
+    "id": "F1.36",
+    "wav": "351596ebc6eda64f077bd13a2e125a6452b6a1a625a1f4323ab9cbdb1a36f46d",
+    "json": "7d80822b0fff88dd953709be3fdb44bc91cc79b22efaf21a5d20c5586e20e583"
+  },
+  {
+    "id": "F1.43",
+    "wav": "a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74",
+    "json": "cb32bef2a32073a23754ba827166f34f2e3132dc919271713c9ef190e57c7529"
+  }
+]
