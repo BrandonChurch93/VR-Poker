@@ -1,0 +1,75 @@
+422c0ea0717595c7977ece14ab27a03f416688ef
+7fbe6158e96ea0d1d08c6478b780e93d81332d40
+timeout 180 node_modules/.bin/vitest run --project unit tests/B16382/loop-return.test.ts tests/livesound.broughtback.test.ts tests/talk.bed-wake.test.ts --reporter verbose --no-color
+Mon Dec 21 12:47:10 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8548098048 17579704320  33% /
+
+ RUN  v4.1.12 /home/user/workspace/voice
+
+stdout | tests/B16382/loop-return.test.ts > active room bed, retry before draw: one phase-correct start
+before draw state, asks, starts, phase, required loaded [33m4[39m [33m1[39m [33m4.083333333333334[39m [33m4.083333333333334[39m
+
+stdout | tests/B16382/loop-return.test.ts > active room bed, retry hidden: one phase-correct start
+hidden state, asks, starts, phase, required loaded [33m4[39m [33m1[39m [33m4.083333333333334[39m [33m4.083333333333334[39m
+
+stdout | tests/B16382/loop-return.test.ts > active room bed, retry player first: one phase-correct start
+player first state, asks, starts, phase, required loaded [33m4[39m [33m1[39m [33m4.083333333333334[39m [33m4.083333333333334[39m
+
+stdout | tests/livesound.broughtback.test.ts > B11545: the player when the page is brought back > STOPPED: a stop row came for the given-up loop before the pageshow: it is not held again, not asked for by the player and not started
+STOPPED: bed waiting, asks 3, starts 0, waitingForFile 0
+
+ ✓ |unit| tests/B16382/loop-return.test.ts > active room bed, retry before draw: one phase-correct start 161ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > active room bed, retry hidden: one phase-correct start 26ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > active room bed, retry player first: one phase-correct start 25ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after stop 12ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after replace 7ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after stand 7ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after new log 4ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after shutdown 6ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after reset 4ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after night over 4ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > loaded between draws never replays a skipped fan.tick 6ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > loaded between draws never replays a skipped A2.01 6ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the player when the page is brought back > THE MEND: a loop given up and not stopped is held again after the pageshow, asked once more and started once; the pageshow itself asks nothing 167ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the player when the page is brought back > STOPPED: a stop row came for the given-up loop before the pageshow: it is not held again, not asked for by the player and not started 68ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the player when the page is brought back > THE KEY TAKEN: another row took the given-up loop's key and has ended: the loop is not held again and not started 15ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the player when the page is brought back > PAST ITS END: a piece of music given up, the page brought back when the night is past the piece's end: not asked for by the player, not started 8ms
+stdout | tests/talk.bed-wake.test.ts > B12949, part 1: the beds' pack refused five times, whole at the sixth request > every bed is loaded and started once; the sixth request is the last; the bed that was given up is read from the pack in hand
+B12949 five then whole {"start":"ready","set":"first","beds":["loaded","loaded","loaded","loaded"],"bedPack":["0.02 404","0.02 404","1.03 404","5.05 404","10.05 404","15.05 whole"],"apartPack":1,"deal":"loaded","tick":"loaded","bedsStarted":4,"ticksStarted":0,"failed":0,"without":["bed.room_tone"],"undecoded":0,"requests":12}
+
+stdout | tests/livesound.broughtback.test.ts > B11545 MEASURE: the first request after the page went for good (prints what is) > the pack manifest of a base never asked before, and a file of the loader never asked before
+FIRST REQUEST after a pagehide that does not keep the page: pack manifest of a base never asked: 0 request(s); a piece of music never asked (asks before 0), wanted after: 0 ask(s), its file waiting
+
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the player when the page is brought back > IN ITS LENGTH: the same piece, the page brought back while the night is inside it: asked once more and started once, at the place the night has come to 30ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the player when the page is brought back > A NEW NIGHT: the night with the given-up loop is over and a new one began (stopped or not): a pageshow in the new night starts nothing of the old 15ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the player when the page is brought back > LEFT AND BACK: the player stood up, the page was brought back, the player sat down: the log is read again and the loop starts once, not twice 7ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the loader when the page is brought back > WENT FOR GOOD: after a pagehide that does not keep the page a pageshow gives nothing: no ask, the file stays given up 4ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the loader when the page is brought back > IN FLIGHT: a pageshow while the file's last ask is on its way gives no second budget; the failure that lands after it stays until the next pageshow 11ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the loader when the page is brought back > MIXED, the site's word last: two failed asks and then the site says it has not the file: never asked again, pageshow or not 12ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the loader when the page is brought back > MIXED, the site's word after the bring-back: three failed asks, a pageshow, and the site then says it has not the file: one ask more and never another 4ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545: the loader when the page is brought back > AFTER A RESET: the pack caches cleared: the old page's loader is given nothing by a pageshow; a page made after it is 12ms
+ ✓ |unit| tests/livesound.broughtback.test.ts > B11545 MEASURE: the first request after the page went for good (prints what is) > the pack manifest of a base never asked before, and a file of the loader never asked before 31ms
+ ✓ |unit| tests/talk.bed-wake.test.ts > B12949, part 1: the beds' pack refused five times, whole at the sixth request > every bed is loaded and started once; the sixth request is the last; the bed that was given up is read from the pack in hand 411ms
+stdout | tests/talk.bed-wake.test.ts > B12949, part 1: the beds' pack refused five times, whole at the sixth request > a bed that does not decode: taken up or not, it is told once, never started, never asked for again
+B12949 no decode {"start":"ready","set":"first","beds":["undecodable","undecodable","undecodable","undecodable"],"bedPack":["0.02 404","0.02 404","1.03 404","5.05 404","10.05 404","15.05 whole"],"apartPack":1,"deal":"loaded","tick":"loaded","bedsStarted":0,"ticksStarted":0,"failed":0,"without":["bed.room_tone"],"undecoded":4,"requests":12}
+
+stdout | tests/talk.bed-wake.test.ts > B12949, part 1: the beds' pack refused five times, whole at the sixth request > the page is left for good while the sixth request is on its way: its answer takes nothing up and starts nothing
+B12949 left {"start":"ready","set":"first","beds":["failed","waiting","waiting","waiting"],"bedPack":["0.02 404","0.02 404","1.03 404","5.05 404","10.05 404","15.05 whole"],"apartPack":1,"deal":"loaded","tick":"waiting","bedsStarted":0,"ticksStarted":0,"failed":1,"without":["bed.room_tone"],"undecoded":0,"requests":12}
+
+ ✓ |unit| tests/talk.bed-wake.test.ts > B12949, part 1: the beds' pack refused five times, whole at the sixth request > a bed that does not decode: taken up or not, it is told once, never started, never asked for again 144ms
+ ✓ |unit| tests/talk.bed-wake.test.ts > B12949, part 1: the beds' pack refused five times, whole at the sixth request > the page is left for good while the sixth request is on its way: its answer takes nothing up and starts nothing 74ms
+ ✓ |unit| tests/talk.bed-wake.test.ts > B12949, part 2: the loader alone > a file of the same pack lands: the file given up is taken up once and asked again; a second landing in that pack takes it up no more 3ms
+ ✓ |unit| tests/talk.bed-wake.test.ts > B12949, part 2: the loader alone > the look in the list throws: the file that came is loaded all the same, nothing is taken up, nothing is thrown 2ms
+ ✓ |unit| tests/talk.bed-wake.test.ts > B12949, part 2: the loader alone > the look in the list does not answer: the file that came is loaded without it; the loader is let go meanwhile, and its late answer takes nothing up 1ms
+ ✓ |unit| tests/talk.bed-wake.test.ts > B12949, part 2: the loader alone > the file that lands is in another pack: nothing is taken up 1ms
+ ✓ |unit| tests/talk.bed-wake.test.ts > B12949, part 2: the loader alone > a site with no packs (no two files are known to be apart): nothing is taken up 3ms
+ ✓ |unit| tests/talk.bed-wake.test.ts > B12949, part 2: the loader alone > a loader let go (the page left, the packs cleared) before the file lands: nothing is taken up 1ms
+
+ Test Files  3 passed (3)
+      Tests  34 passed (34)
+   Start at  12:47:12
+   Duration  3.54s (transform 6.01s, setup 0ms, import 8.17s, tests 1.30s, environment 0ms)
+
+exit 0
+Mon Dec 21 12:47:16 UTC 2026
