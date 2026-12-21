@@ -1,0 +1,82 @@
+Free bytes: 11730903040
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 --no-file-parallelism tests/room.shaders.test.ts tests/B16173/contact.test.ts tests/shop.wetglass.test.ts
+
+
+ RUN  v4.1.12 <repo>
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts (2 tests) 211037ms
+     ✓ compiles and links every rough room program with walls and a developed photo drawn  30470ms
+     ✓ compiles and links every film room program with walls and a developed photo drawn  180564ms
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Sal: full glass 316 hit Sal fast, 316 spill Sal 0.50 -> hands.drink.sal (liquid.thrown); dry glass 467 hit Sal fast -> hands.throw.sal (hit.body)
+
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Vince: full glass 518 hit Vince fast, 518 spill Vince 0.50 -> hands.drink.vince (liquid.thrown); dry glass 668 hit Vince fast -> hands.throw.vince (hit.body)
+
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Donnie: full glass 318 hit Donnie fast, 318 spill Donnie 0.50 -> hands.drink.donnie (liquid.thrown); dry glass 467 hit Donnie fast -> hands.throw.donnie (hit.body)
+
+ ✓ |unit| tests/shop.wetglass.test.ts (5 tests) 4414ms
+     ✓ Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink  1621ms
+     ✓ Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink  1060ms
+     ✓ Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink  788ms
+     ✓ Vince at tick 300: one drink, then a floor break; the same shards cannot be picked up  482ms
+     ✓ a glass never filled, thrown at Sal: hands.throw once, no drink, no spill  460ms
+stdout | tests/B16173/contact.test.ts > glass fill 0.5: one sound at the actual table hit, on that tick
+physical glass 0.5 {
+  tick: 316,
+  at: [ -0.0026332311677545895, 1.2158317121914348, -0.3873841400883208 ]
+} liquid.thrown
+
+stdout | tests/B16173/contact.test.ts > glass fill 0: one sound at the actual table hit, on that tick
+physical glass 0 {
+  tick: 316,
+  at: [ -0.0026332311677545895, 1.2158317121914348, -0.3873841400883208 ]
+} hit.body
+
+stdout | tests/B16173/contact.test.ts > a tracked hand resting on Donnie's drawn crown: sound at the real wrist
+tracked wrist 70 hair.ruffle [ 0.8560720723337465, 1.4841171900508594, 0.004159244838073284 ]
+
+stdout | tests/B16173/contact.test.ts > Sal, tonic false: retain the final crown sample on retreat
+brush 32 hit.head_pat {
+  first: [ -0.013487793519170843, 1.4794602874706517, -0.6774769168256138 ],
+  last: [ 0.006512189043530338, 1.4794602874706517, -0.6775033268927988 ],
+  away: [ 0.006512189043530338, 1.8794602874706516, -0.6775033268927988 ]
+}
+
+stdout | tests/B16173/contact.test.ts > Sal, tonic true: retain the final crown sample on retreat
+brush 32 hair.ruffle {
+  first: [ -0.013487793519170843, 1.4794602874706517, -0.6774769168256138 ],
+  last: [ 0.006512189043530338, 1.4794602874706517, -0.6775033268927988 ],
+  away: [ 0.006512189043530338, 1.8794602874706516, -0.6775033268927988 ]
+}
+
+stdout | tests/B16173/contact.test.ts > unlocated press and nonfinite glass hit both retain the named seat
+seat fallback 30 31 [ 0, 0.74, -0.39999999999999997 ]
+
+ ✓ |unit| tests/B16173/contact.test.ts (6 tests) 2104ms
+   ✓ glass fill 0.5: one sound at the actual table hit, on that tick  1099ms
+   ✓ glass fill 0: one sound at the actual table hit, on that tick  491ms
+   ✓ a tracked hand resting on Donnie's drawn crown: sound at the real wrist  402ms
+
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  10:32:24
+   Duration  229.51s (transform 6.47s, setup 0ms, import 11.43s, tests 217.56s, environment 0ms)
+
+
+real	3m52.135s
+user	0m36.396s
+sys	0m5.225s
