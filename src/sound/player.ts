@@ -37,7 +37,7 @@ import { activeFlame } from "./flame";
 import { activeFlare } from "./flare-burn";
 import { activePour, FLAME_KEY, POUR_KEY } from "./things";
 import { bindFlight } from "./flight";
-import { finiteMouth, speakerOfLine } from "./line-mouth";
+import { finiteMouth, ownerOfGesture, speakerOfLine } from "./line-mouth";
 import { emberPlay } from "./ember";
 import { cigarTipForDraw } from "../scenes/sal/built";
 import { roomEars } from "./room";
@@ -67,18 +67,20 @@ const changedRow = (play: SoundEvent, change: SoundEvent): SoundEvent => {
 
 // A draw sees the completed step. The man caches this read; neither the stand-in mouth nor
 // the prediction for the next step belongs here. A missing read must not move an active panner.
-const lineMouth = (row: SoundEvent, world: Readonly<World>): Vec3 | null => {
+const lineMouth = (row: SoundEvent, world: Readonly<World>, privateGesture = false): Vec3 | null => {
   if (emberPlay(row)) {
     const tip = cigarTipForDraw(world);
     return finiteMouth(tip) ? tip : row.at;
   }
-  const man = speakerOfLine(row);
+  const man = privateGesture ? ownerOfGesture(row) : speakerOfLine(row);
   const p = man && world.men?.[man]?.headDrawn?.mouth;
   return finiteMouth(p) ? p : null;
 };
 
 type DrawnFans = ReadonlyMap<SoundEvent, Vec3>;
 interface Voice {
+  // A set replaces row, so a detached position cannot regain the private mouth.
+  gesture?: { reader: NonNullable<LiveGestures>; row: SoundEvent };
   /** Already placed from this pickup's displayed cards. Hold that panner
    * through a skipped picture or the tail, never lend it to another voice. */
   sawFan?: boolean;
@@ -1790,7 +1792,8 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         } else if (v.panner && v.row.kind === "line") {
           // Keep following through a held word, not through its released fade or replacement.
           if (v.row.key === null || keyed.get(v.row.key) !== v) continue;
-          const at = lineMouth(v.row, world);
+          const attached = world.mode === "live" && v.gesture?.row === v.row && v.gesture.reader === gestures;
+          const at = lineMouth(v.row, world, attached);
           if (at) place(v.panner, at);
         } else if (v.panner) followDelivery(v.row, world, v.panner);
       }
@@ -1802,9 +1805,12 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         if (busy) gestures.stop();
         else if (gesture?.key && !keyed.has(gesture.key) && begin(gesture, world, 0)) {
           const key = gesture.key, v = keyed.get(key);
-          if (v?.row === gesture) gestures.attach(gesture, () => {
-            if (keyed.get(key) === v) { end(v, 0); drop(v); }
-          });
+          if (v?.row === gesture) {
+            v.gesture = { reader: gestures, row: gesture };
+            gestures.attach(gesture, () => {
+              if (keyed.get(key) === v) { end(v, 0); drop(v); }
+            });
+          }
         }
       }
       // In any stretch with a voice, the table's sounds stand at least mix.voiceOverRestMinDb under it.

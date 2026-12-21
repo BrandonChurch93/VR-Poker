@@ -1,0 +1,7 @@
+# B16798 — private gesture follow
+
+Base 0fccac00ec4e171909edb92ce905c5602b2c88be. One test-only F1.43 witness with an injected metadata acceptance and the real liveGestures reader feeds createPlayer on successive draws. FakeAudio exposes the connected panner, not a hypothetical source calculation. No sample data, headset, browser or listening claim. No production acceptance or change to logs, capture or visual cues.
+
+On the unmodified base with only follow.test.ts added, eight controls passed and movement failed: the connected node stayed at [0.2,1.1,-0.4] for all six readings. After the change, the same node moves to [0.31,1.16,-0.42], holds through missing, NaN, infinite and sparse readings, then moves to [0.27,1.09,-0.38]. Pause disconnects it. No restart. A separate explicit placement stays detached. Logged lookalikes, unrelated keys, mismatched and missing sources do not track. Speech matching remains separate.
+
+Three starts: detached verification and setup; red; green. Strict tsc --noEmit succeeded on both. Vitest unit project, verbose reporter: red only tests/B16798/follow.test.ts; green also tests/B16401/wordless.test.ts, tests/B16409/slack.test.ts and the finite placement matcher in tests/B16312/mouth.test.ts. Five other B16312 cases excluded to avoid the restricted seed and night. Green: 76 selected passed, five skipped. No existing test edits. Logs omit terminal color and local workspace prefix.

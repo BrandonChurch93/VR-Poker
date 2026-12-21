@@ -1,0 +1,94 @@
+
+ RUN  v4.1.12 .
+
+stdout | tests/B16798/follow.test.ts > moves the same attached private panner; gaps hold, recovery follows, pause detaches
+{"initial":[0.2,1.1,-0.4],"positions":[[0.2,1.1,-0.4],[0.2,1.1,-0.4],[0.2,1.1,-0.4],[0.2,1.1,-0.4],[0.2,1.1,-0.4],[0.2,1.1,-0.4]],"detached":[0.2,1.1,-0.4],"connected":false}
+
+ ×  unit  tests/B16798/follow.test.ts > moves the same attached private panner; gaps hold, recovery follows, pause detaches 147ms
+   → expected [ [ 0.2, 1.1, -0.4 ], …(5) ] to deeply equal [ [ 0.31, 1.16, -0.42 ], …(5) ]
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"source":"Sal.mouth"} 4ms
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"source":null} 4ms
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"source":"Donnie.mouth.extra"} 3ms
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"key":"gesture:Donnie.extra"} 5ms
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"key":"gesture:Sal"} 6ms
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"key":"room:Donnie"} 2ms
+ ✓  unit  tests/B16798/follow.test.ts > a logged lookalike is not the private offer 4ms
+ ✓  unit  tests/B16798/follow.test.ts > an explicit set detaches the private place 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16798/follow.test.ts > moves the same attached private panner; gaps hold, recovery follows, pause detaches
+AssertionError: expected [ [ 0.2, 1.1, -0.4 ], …(5) ] to deeply equal [ [ 0.31, 1.16, -0.42 ], …(5) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     0.31,
+-     1.16,
+-     -0.42,
++     0.2,
++     1.1,
++     -0.4,
+    ],
+    [
+-     0.31,
+-     1.16,
+-     -0.42,
++     0.2,
++     1.1,
++     -0.4,
+    ],
+    [
+-     0.31,
+-     1.16,
+-     -0.42,
++     0.2,
++     1.1,
++     -0.4,
+    ],
+    [
+-     0.31,
+-     1.16,
+-     -0.42,
++     0.2,
++     1.1,
++     -0.4,
+    ],
+    [
+-     0.31,
+-     1.16,
+-     -0.42,
++     0.2,
++     1.1,
++     -0.4,
+    ],
+    [
+-     0.27,
+-     1.09,
+-     -0.38,
++     0.2,
++     1.1,
++     -0.4,
+    ],
+  ]
+
+ ❯ tests/B16798/follow.test.ts:85:21
+     83|   const detached = f.next(initial);
+     84|   console.log(JSON.stringify({ initial, positions, detached, connected…
+     85|   expect(positions).toEqual([moved, moved, moved, moved, moved, last]);
+       |                     ^
+     86|   expect(detached).toEqual(last);
+     87|   expect(f.connected()).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  10:24:13
+   Duration  3.23s (transform 2.25s, setup 0ms, import 2.89s, tests 180ms, environment 0ms)
+
+vitest=1
+tsc=0
