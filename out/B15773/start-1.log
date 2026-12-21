@@ -1,0 +1,42 @@
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 --retry=0 tests/B15773/donnie-pour.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b15677[39m
+
+[90mstdout[2m | tests/B15773/donnie-pour.test.ts[2m > [22m[2mno rail knock when Donnie's own voiced pour response has stopped his fingers
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"pour":false,"since":4092,"until":4160,"marks":[4100,4109,4118,4127,4136,4144],"input":null,"pours":[],"lines":[],"voices":[],"loaded":true,"samples":[{"t":4100,"post":4101,"atT":true,"atNext":true,"action":"drum the rail","origin":4092,"line":null,"face":null},{"t":4109,"post":4110,"atT":true,"atNext":true,"action":"drum the rail","origin":4092,"line":null,"face":null},{"t":4118,"post":4119,"atT":true,"atNext":true,"action":"drum the rail","origin":4092,"line":null,"face":null},{"t":4127,"post":4128,"atT":true,"atNext":true,"action":"drum the rail","origin":4092,"line":null,"face":null},{"t":4136,"post":4137,"atT":true,"atNext":true,"action":"drum the rail","origin":4092,"line":null,"face":null},{"t":4144,"post":4145,"atT":true,"atNext":true,"action":"drum the rail","origin":4092,"line":null,"face":null}],"taps":[4100,4109,4118,4127,4136,4144]}
+{"pour":true,"since":4092,"until":4160,"marks":[4100,4109,4118,4127,4136,4144],"input":4101,"pours":[4101],"lines":[4130],"voices":[4130],"loaded":true,"samples":[{"t":4100,"post":4101,"atT":true,"atNext":true,"action":"drum the rail","origin":4092,"line":null,"face":null},{"t":4109,"post":4110,"atT":false,"atNext":false,"action":"sip","origin":4104,"line":null,"face":null},{"t":4118,"post":4119,"atT":false,"atNext":false,"action":"sip","origin":4104,"line":null,"face":null},{"t":4127,"post":4128,"atT":false,"atNext":false,"action":"sip","origin":4104,"line":null,"face":null},{"t":4136,"post":4137,"atT":false,"atNext":false,"action":"idle","origin":4132,"line":"C2.12","face":"C2.12"},{"t":4144,"post":4145,"atT":false,"atNext":false,"action":"idle","origin":4132,"line":"C2.12","face":"C2.12"}],"taps":[4100]}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15773/donnie-pour.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 7863[2mms[22m[39m
+[31m   [31m×[31m no rail knock when Donnie's own voiced pour response has stopped his fingers[39m[33m 7862[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15773/donnie-pour.test.ts[2m > [22mno rail knock when Donnie's own voiced pour response has stopped his fingers
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15773/donnie-pour.test.ts:[2m60:51[22m[39m
+    [90m 58|[39m   [34mexpect[39m(b[33m.[39mlines[[34m0[39m][33m![39m)[33m.[39m[34mtoBeGreaterThanOrEqual[39m(b[33m.[39minput[33m![39m)[33m;[39m
+    [90m 59|[39m   expect(b.samples.some(s => s.t >= b.lines[0]! && s.action === "drum …
+    [90m 60|[39m     s[33m.[39morigin [33m===[39m b[33m.[39msince [33m&&[39m [33m![39ms[33m.[39matT [33m&&[39m [33m![39ms[33m.[39matNext))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                                   [31m^[39m
+    [90m 61|[39m   [34mexpect[39m(b[33m.[39mtaps)[33m.[39m[34mtoEqual[39m(b[33m.[39msamples[33m.[39m[34mfilter[39m(s [33m=>[39m s[33m.[39matT)[33m.[39m[34mmap[39m(s [33m=>[39m s[33m.[39mt))[33m;[39m
+    [90m 62|[39m }[33m,[39m [34m45_000[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 06:32:51
+[2m   Duration [22m 11.90s[2m (transform 3.05s, setup 0ms, import 3.81s, tests 7.86s, environment 0ms)[22m
+
