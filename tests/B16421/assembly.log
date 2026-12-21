@@ -1,0 +1,61 @@
+Mon Dec 21 13:28:29 UTC 2026
+X.part00: OK
+X.part01: OK
+X.part02: OK
+stage.part00: OK
+stage.part01: OK
+stage.part02: OK
+AI.tsv: OK
+X.tsv: OK
+stage.tsv: OK
+B16204-X.tar.gz: OK
+B16204-stage.tar.gz: OK
+free 16021540864 bytes, reserve 5368709120, projected 2147483648
+rollback/old {"files":166,"bytes":161271145,"largest":8276780,"site":"ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512","inventory":"739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df"}
+rollback/X {"files":128,"bytes":143885373,"largest":8276780,"site":"0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d","inventory":"5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f"}
+{
+  "stamp": {
+    "lobbyStill": true,
+    "made": "Dec 21, 2026, 6:28 AM MT",
+    "commit": "cece056a0cf90915b5db718778a6035ee3182cf6",
+    "changes": "",
+    "index": "6082a140d4bb98b4c9a3108a5ac857ea9dc1b5deb965a57784c117f4e34d0615",
+    "embedded": true
+  },
+  "pristine": {
+    "files": 131,
+    "bytes": 143944557,
+    "largest": 8276780,
+    "site": "c8a7aa10527ef9e29a5030b0f65b725f16256920c3fb4df1c6de81f2ad884fc9",
+    "inventory": "2b3e8c928399ac44b42a8dbf650f50cf0735e6eaa35908b8e4d3eda15f351ab6"
+  },
+  "stage": {
+    "files": 212,
+    "bytes": 167095191,
+    "largest": 8276780,
+    "site": "7599d27db9aa7f9973d9e600701377ac9c2a0497b4995767d79245c67b98aab8",
+    "inventory": "205d6cdde0a19b139d482e618c723c7e87f9822d38623e449dde380aafa650c1"
+  },
+  "rollback": {
+    "files": 166,
+    "bytes": 161271145,
+    "largest": 8276780,
+    "site": "ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512",
+    "inventory": "739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df"
+  },
+  "X": {
+    "files": 128,
+    "bytes": 143885373,
+    "largest": 8276780,
+    "site": "0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d",
+    "inventory": "5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f"
+  },
+  "index": "assets/index-CaPWXlub.js\t1071684\t7a684717320bcc9b9af798dacd83f13c9b055d7ae09511dc5d491e6042139247",
+  "retained": 81,
+  "extra": 23150634,
+  "members": 3162,
+  "memberInventory": "356de1b8b4d1ac1274677a51fa1c119e98d6068eb43ffdff76f94e0537bb4fce",
+  "packs": 21,
+  "packedBytes": 93489495
+}
+Mon Dec 21 13:28:38 UTC 2026

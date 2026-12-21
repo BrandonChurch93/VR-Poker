@@ -1,0 +1,27 @@
+Mon Dec 21 13:27:24 UTC 2026
+cece056a0cf90915b5db718778a6035ee3182cf6 7ae22a67a48c0a6f40cfacb523113a6811a54023 52cfee69ec9ae9fd7a29951c972dccd6995f1fd0
+src/scenes/table/draw.ts
+tests/B16417/catch-draw.test.ts
+tests/B16417/green.log
+tests/B16417/red.log
+tests/B16417/setup.log
+tests/B16417/validation.md
+copy manifest 2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+15/15 hashes verified
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+tests TypeScript count 2114, tracked 2114
+  "include": ["src", "tools", "tests", "vite.config.ts"]
+v20.20.2
+10.8.2
+free 16636010496 bytes, reserve 5368709120, projected 2147483648
+
+added 123 packages in 6s
+free 16175726592 bytes, reserve 5368709120, projected 1073741824
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck passed
+Mon Dec 21 13:27:49 UTC 2026

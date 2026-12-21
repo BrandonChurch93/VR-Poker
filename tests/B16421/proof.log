@@ -1,0 +1,91 @@
+Mon Dec 21 13:28:41 UTC 2026
+free 15549624320 bytes, reserve 5368709120, projected 1073741824
+PASS  the site has files: 212 files, index.html among them
+PASS  the whole site: 167.10 MB of budgets.site.totalMb 400 MB
+PASS  the largest file: packs/audio-12.59ccbcad.bin, 8.28 MB of budgets.site.largestFileMb 10 MB
+PASS  the two limits on one file are the same number: budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10
+PASS  no shipped file over the hosted limit: none over repo.hostedFileMaxMb 10 MB
+PASS  the first load: 32 files, 7.52 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.6 s)
+NOTE  asked for until the game said it was ready: 104 files, 70594718 bytes (70.59 MB), 9.5 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.
+PASS  index.html asks only for relative paths: every src and href is relative
+PASS  no outside call and no missing file: 104 files asked for, all from the site itself
+PASS  the headset permission xr-spatial-tracking, where the build is served as its own page: allowed; the game is the top page; navigator.xr present; secure context true
+PASS  embedded pack integrity: 3817 pack-only members, with the face index and both decoder probes also checked on disk
+PASS  the sound that ships: the manifest, two sets, the start's decode file in each: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site
+PASS  the music's credit lines are in the build: 10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address
+PASS  no file of the build says "supplied by Brandon Church": 147 text files read, none holds the words
+PASS  the deploy settings leave the headset permission alone: vercel.json sets no Permissions-Policy header
+NOTE  the headset permission xr-spatial-tracking at the live address: not asked in this run (give --live); tools/signedout.mjs asks it after every publish
+Hostcheck: PASS, 14 of 14 lines. Record: <work>/log/stage-host.json
+Mon Dec 21 13:29:00 UTC 2026
+free 15549599744 bytes, reserve 5368709120, projected 1073741824
+e6da6e849a470c59f6c44b9406b679be3b62db49a63f04a551cbc6afb455bb16  B16421-stage.tar.gz
+068ef2c1f318e3c2f750bdb69081ab881c9ea1614b31ffbea378fefdc829ed4c  rollback/B16204-stage.tar.gz
+b7b130e87ca5f811332b5bbc7c05d60cfec91f95cf19df6bd0a2779e06a7b012  rollback/B16204-X.tar.gz
+137837812 B16421-stage.tar.gz
+free 15411761152 bytes, reserve 5368709120, projected 1073741824
+rollback/old {"files":166,"bytes":161271145,"largest":8276780,"site":"ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512","inventory":"739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df"}
+rollback/X {"files":128,"bytes":143885373,"largest":8276780,"site":"0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d","inventory":"5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f"}
+pristine 14/14 7524522 70594718
+stage 14/14 7524522 70594718
+stage {"files":212,"bytes":167095191,"largest":8276780,"site":"7599d27db9aa7f9973d9e600701377ac9c2a0497b4995767d79245c67b98aab8","inventory":"205d6cdde0a19b139d482e618c723c7e87f9822d38623e449dde380aafa650c1"}
+{
+  "stamp": {
+    "lobbyStill": true,
+    "made": "Dec 21, 2026, 6:28 AM MT",
+    "commit": "cece056a0cf90915b5db718778a6035ee3182cf6",
+    "changes": "",
+    "index": "6082a140d4bb98b4c9a3108a5ac857ea9dc1b5deb965a57784c117f4e34d0615",
+    "embedded": true
+  },
+  "pristine": {
+    "files": 131,
+    "bytes": 143944557,
+    "largest": 8276780,
+    "site": "c8a7aa10527ef9e29a5030b0f65b725f16256920c3fb4df1c6de81f2ad884fc9",
+    "inventory": "2b3e8c928399ac44b42a8dbf650f50cf0735e6eaa35908b8e4d3eda15f351ab6"
+  },
+  "stage": {
+    "files": 212,
+    "bytes": 167095191,
+    "largest": 8276780,
+    "site": "7599d27db9aa7f9973d9e600701377ac9c2a0497b4995767d79245c67b98aab8",
+    "inventory": "205d6cdde0a19b139d482e618c723c7e87f9822d38623e449dde380aafa650c1"
+  },
+  "rollback": {
+    "files": 166,
+    "bytes": 161271145,
+    "largest": 8276780,
+    "site": "ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512",
+    "inventory": "739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df"
+  },
+  "X": {
+    "files": 128,
+    "bytes": 143885373,
+    "largest": 8276780,
+    "site": "0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d",
+    "inventory": "5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f"
+  },
+  "index": "assets/index-CaPWXlub.js\t1071684\t7a684717320bcc9b9af798dacd83f13c9b055d7ae09511dc5d491e6042139247",
+  "retained": 81,
+  "extra": 23150634,
+  "members": 3162,
+  "memberInventory": "356de1b8b4d1ac1274677a51fa1c119e98d6068eb43ffdff76f94e0537bb4fce",
+  "packs": 21,
+  "packedBytes": 93489495
+}
+B16421-stage.tar.gz: OK
+rollback/B16204-stage.tar.gz: OK
+rollback/B16204-X.tar.gz: OK
+X.part00: OK
+X.part01: OK
+X.part02: OK
+stage.part00: OK
+stage.part01: OK
+stage.part02: OK
+AI.tsv: OK
+X.tsv: OK
+stage.tsv: OK
+B16204-X.tar.gz: OK
+B16204-stage.tar.gz: OK
+Mon Dec 21 13:29:16 UTC 2026
