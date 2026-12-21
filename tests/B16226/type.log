@@ -1,0 +1,13 @@
+Mon Dec 21 03:46:41 MST 2026
+82160db32a8b74b526bdd7f6acd37e6b9ce98ea97a329c1626575cf6ebe27f0c  tests/B16226/ear-recovery.test.ts
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19213770752 6914031616  74% /
+src/scenes/men/gesture.ts(117,66): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+src/scenes/men/gesture.ts(168,59): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+src/scenes/men/gesture.ts(247,71): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+
+real	0m1.606s
+user	0m3.942s
+sys	0m0.606s
+Mon Dec 21 03:46:42 MST 2026
+exit 1
