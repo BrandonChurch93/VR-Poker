@@ -1,0 +1,28 @@
+2026-12-21T06:20:34,983575752+00:00
+3834959744e711d583483571ea83e6ac2db21f19
+a84b49096d3da5fde478247b5baf52b9acbe864b
+c31d7f700b3cbfa4b333f2b67dd00f4744f7fcb5
+5778a1f37b7ab3e607683621b959444f0ba1ff6f3fc99ac912aba76d1c708752  tests/B15746/restore.test.ts
+3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c  public/audio/opus/voice/E1.01.ogg
+9cb9e01171e6a2638bf67d0d4dffc5188980932555a486c50970295e65def5d2  public/audio/opus/voice/E1.02.ogg
+refs=15
+free=5793763328
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15746/restore.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15661[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15746/restore.test.ts[2m > [22mowned pause, refused wake: no expired Donnie and only current Sal at 15 ticks late[32m 179[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15746/restore.test.ts[2m > [22mowned pause, refused wake: no expired Donnie and only current Sal at 30 ticks late[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15746/restore.test.ts[2m > [22mowned pause preserves a live voice and its clock ownership[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15746/restore.test.ts[2m > [22mexternal pause preserves a live voice and its clock ownership[32m 40[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 06:20:38
+[2m   Duration [22m 4.54s[2m (transform 3.32s, setup 0ms, import 3.98s, tests 291ms, environment 0ms)[22m
+
+2026-12-21T06:20:43,167642225+00:00
+exit=0
