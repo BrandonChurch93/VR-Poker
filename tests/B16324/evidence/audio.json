@@ -1,0 +1,619 @@
+{
+  "sha": "e941aa3db14593a135a22e379e7d273d4bbd10a6149a41477026cff3a48c8e80",
+  "browser": "159.0.8154.6",
+  "results": [
+    {
+      "id": "E1.19",
+      "count": 114,
+      "first": 2398,
+      "last": 2511,
+      "commandGapMm": 0,
+      "nativeGapMm": 3.4472353841955026,
+      "nativeWithinOneMicron": 113,
+      "fixedGapMm": 154.79268473264895,
+      "mouthTravelMm": 151.586497358745,
+      "centerTravelMm": 95.90967536143002,
+      "turnDeg": 48.466638376675945,
+      "listenerDeg": 8.861084992800787
+    },
+    {
+      "id": "E1.20",
+      "count": 139,
+      "first": 2523,
+      "last": 2661,
+      "commandGapMm": 0,
+      "nativeGapMm": 1.2128062182635428,
+      "nativeWithinOneMicron": 137,
+      "fixedGapMm": 140.5830565403393,
+      "mouthTravelMm": 98.54067857684804,
+      "centerTravelMm": 80.35970141431332,
+      "turnDeg": 49.34261051012995,
+      "listenerDeg": 54.91966178235997
+    },
+    {
+      "id": "E1.21",
+      "count": 123,
+      "first": 2673,
+      "last": 2795,
+      "commandGapMm": 0,
+      "nativeGapMm": 0.00006157433096515615,
+      "nativeWithinOneMicron": 123,
+      "fixedGapMm": 112.29539607756708,
+      "mouthTravelMm": 128.48571205007642,
+      "centerTravelMm": 123.67943360692206,
+      "turnDeg": 21.22758405230472,
+      "listenerDeg": 18.850342619693322
+    }
+  ],
+  "stats": {
+    "running": true,
+    "started": 3,
+    "playing": 1,
+    "waitingForFile": 0,
+    "waitingForLine": 0,
+    "notLoaded": 0,
+    "late": 0,
+    "unknown": 0,
+    "noLevel": 0,
+    "skipped": [],
+    "lateRows": [],
+    "heldUnheard": 0,
+    "unheardRows": [],
+    "heldByPeak": 1,
+    "guardHolds": 0,
+    "guardHeldSeconds": 0,
+    "guardDeepestDb": 0,
+    "guardUnseenSeconds": 0.08533333333333333,
+    "guardWatched": true,
+    "limiter": "late",
+    "limiterWhy": "it loaded after \"Sit down\""
+  },
+  "rate": 48000,
+  "starts": [
+    {
+      "id": "E1.19",
+      "tick": 2398,
+      "now": 0.20266666666666666,
+      "args": [
+        0.20266666666666666,
+        0
+      ],
+      "frames": 90240,
+      "channels": 1,
+      "ended": 2.082666666666667
+    },
+    {
+      "id": "E1.20",
+      "tick": 2523,
+      "now": 2.2773333333333334,
+      "args": [
+        2.2773333333333334,
+        0
+      ],
+      "frames": 110400,
+      "channels": 1,
+      "ended": 4.576
+    },
+    {
+      "id": "E1.21",
+      "tick": 2673,
+      "now": 4.770666666666667,
+      "args": [
+        4.770666666666667,
+        0
+      ],
+      "frames": 97920,
+      "channels": 1,
+      "ended": 6.808
+    }
+  ],
+  "events": [
+    {
+      "tick": 2397,
+      "action": "play",
+      "id": "E1.19",
+      "kind": "line",
+      "at": [
+        -0.6556,
+        1.2607,
+        -0.0014
+      ],
+      "source": "Vince.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Vince",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 2522,
+      "action": "play",
+      "id": "E1.20",
+      "kind": "line",
+      "at": [
+        0.6654,
+        1.2062,
+        -0.0014
+      ],
+      "source": "Donnie.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Donnie",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 2672,
+      "action": "play",
+      "id": "E1.21",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    }
+  ],
+  "match": true,
+  "captions": [
+    {
+      "id": "E1.19",
+      "start": 2397,
+      "end": 2510,
+      "text": "And don't touch the pot.",
+      "parts": [
+        {
+          "from": 0,
+          "to": 24,
+          "rows": [
+            [
+              0,
+              24
+            ]
+          ],
+          "startTick": 2403,
+          "endTick": 2510
+        }
+      ]
+    },
+    {
+      "id": "E1.20",
+      "start": 2522,
+      "end": 2660,
+      "text": "Yeah, the last guy touched the pot.",
+      "parts": [
+        {
+          "from": 0,
+          "to": 35,
+          "rows": [
+            [
+              0,
+              18
+            ],
+            [
+              19,
+              35
+            ]
+          ],
+          "startTick": 2528,
+          "endTick": 2660
+        }
+      ]
+    },
+    {
+      "id": "E1.21",
+      "start": 2672,
+      "end": 2794,
+      "text": "We don't talk about the last guy.",
+      "parts": [
+        {
+          "from": 0,
+          "to": 33,
+          "rows": [
+            [
+              0,
+              13
+            ],
+            [
+              14,
+              33
+            ]
+          ],
+          "startTick": 2674,
+          "endTick": 2794
+        }
+      ]
+    }
+  ],
+  "seenUI": [
+    {
+      "tick": 2397,
+      "on": true,
+      "rows": []
+    },
+    {
+      "tick": 2404,
+      "on": true,
+      "rows": [
+        {
+          "lineId": "E1.19",
+          "speaker": "Vince",
+          "text": "And don't touch the pot.",
+          "fromTick": 2403,
+          "toTick": 2510,
+          "place": {
+            "p": [
+              -0.7459587481863176,
+              0.8952766428712693,
+              0.49569185344777195
+            ],
+            "q": [
+              0.049485620567123384,
+              0.3578475480561938,
+              -0.01899473857311271,
+              0.9322743724965283
+            ],
+            "widthM": 0.5107671929215789,
+            "heightM": 0.13230161044087832,
+            "atEdge": false,
+            "sinceTick": 2403
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2511,
+      "on": true,
+      "rows": []
+    },
+    {
+      "tick": 2529,
+      "on": true,
+      "rows": [
+        {
+          "lineId": "E1.20",
+          "speaker": "Donnie",
+          "text": "Yeah, the last guy\ntouched the pot.",
+          "fromTick": 2528,
+          "toTick": 2660,
+          "place": {
+            "p": [
+              0.016152465088936047,
+              1.5051738284574685,
+              0.07039033256828398
+            ],
+            "q": [
+              0.041911768069949874,
+              0.03348002075985745,
+              -0.0014052314935212344,
+              0.9985592206933047
+            ],
+            "widthM": 0.4407152841779814,
+            "heightM": 0.11415639581144464,
+            "atEdge": false,
+            "sinceTick": 2528
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2551,
+      "on": true,
+      "rows": [
+        {
+          "lineId": "E1.20",
+          "speaker": "Donnie",
+          "text": "Yeah, the last guy\ntouched the pot.",
+          "fromTick": 2528,
+          "toTick": 2660,
+          "place": {
+            "p": [
+              0.8442319004088474,
+              1.0253444776350695,
+              0.7015091707319981
+            ],
+            "q": [
+              0.02779078499272897,
+              -0.3361539758493155,
+              0.009924083795892212,
+              0.9413446177415569
+            ],
+            "widthM": 0.48626621514807705,
+            "heightM": 0.12595523803925823,
+            "atEdge": false,
+            "sinceTick": 2550
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2661,
+      "on": true,
+      "rows": []
+    },
+    {
+      "tick": 2675,
+      "on": true,
+      "rows": [
+        {
+          "lineId": "E1.21",
+          "speaker": "Sal",
+          "text": "We don't talk\nabout the last guy.",
+          "fromTick": 2674,
+          "toTick": 2794,
+          "place": {
+            "p": [
+              0.6702732969280789,
+              0.8618739272321632,
+              0.4095209579212159
+            ],
+            "q": [
+              0.01357511280260997,
+              -0.13034992920129548,
+              0.001784912531804074,
+              0.9913735049701842
+            ],
+            "widthM": 0.5238924994769204,
+            "heightM": 0.13570139652515897,
+            "atEdge": false,
+            "sinceTick": 2674
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2676,
+      "on": true,
+      "rows": [
+        {
+          "lineId": "E1.21",
+          "speaker": "Sal",
+          "text": "We don't talk\nabout the last guy.",
+          "fromTick": 2674,
+          "toTick": 2794,
+          "place": {
+            "p": [
+              0.6637556944249959,
+              0.8898041655892652,
+              0.3823901202647064
+            ],
+            "q": [
+              0.012992452566948786,
+              -0.11477856830813704,
+              0.0015013063508518888,
+              0.993304999742109
+            ],
+            "widthM": 0.5168948403174874,
+            "heightM": 0.1338888259667138,
+            "atEdge": false,
+            "sinceTick": 2675
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2677,
+      "on": true,
+      "rows": [
+        {
+          "lineId": "E1.21",
+          "speaker": "Sal",
+          "text": "We don't talk\nabout the last guy.",
+          "fromTick": 2674,
+          "toTick": 2794,
+          "place": {
+            "p": [
+              0.6470194087034989,
+              0.8886809102347866,
+              0.36226458711026
+            ],
+            "q": [
+              0.012263795390137637,
+              -0.09918499396735597,
+              0.001222505945022261,
+              0.9949926842814165
+            ],
+            "widthM": 0.5168948403174874,
+            "heightM": 0.1338888259667138,
+            "atEdge": false,
+            "sinceTick": 2676
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2678,
+      "on": true,
+      "rows": [
+        {
+          "lineId": "E1.21",
+          "speaker": "Sal",
+          "text": "We don't talk\nabout the last guy.",
+          "fromTick": 2674,
+          "toTick": 2794,
+          "place": {
+            "p": [
+              0.5337761875696793,
+              0.8608611913878057,
+              0.36006335922064314
+            ],
+            "q": [
+              0.011534174972895323,
+              -0.08356702334497024,
+              0.0009673252466001525,
+              0.9964349350052032
+            ],
+            "widthM": 0.4879687983827433,
+            "heightM": 0.1263962501226059,
+            "atEdge": false,
+            "sinceTick": 2677
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2679,
+      "on": true,
+      "rows": [
+        {
+          "lineId": "E1.21",
+          "speaker": "Sal",
+          "text": "We don't talk\nabout the last guy.",
+          "fromTick": 2674,
+          "toTick": 2794,
+          "place": {
+            "p": [
+              0.6144291218525871,
+              0.896290622882169,
+              0.32125088886709874
+            ],
+            "q": [
+              0.010804840709058766,
+              -0.067928455465667,
+              0.0007356987062417624,
+              0.9976314144526096
+            ],
+            "widthM": 0.5145867814183673,
+            "heightM": 0.13329098038544354,
+            "atEdge": false,
+            "sinceTick": 2678
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2680,
+      "on": true,
+      "rows": [
+        {
+          "lineId": "E1.21",
+          "speaker": "Sal",
+          "text": "We don't talk\nabout the last guy.",
+          "fromTick": 2674,
+          "toTick": 2794,
+          "place": {
+            "p": [
+              0.6341231170734336,
+              0.8755007602861193,
+              0.26427645583113124
+            ],
+            "q": [
+              0.010077107696534781,
+              -0.0522731269663131,
+              0.000527510022987631,
+              0.998581841328397
+            ],
+            "widthM": 0.5476837435030193,
+            "heightM": 0.1418639299506918,
+            "atEdge": false,
+            "sinceTick": 2679
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2681,
+      "on": true,
+      "rows": [
+        {
+          "lineId": "E1.21",
+          "speaker": "Sal",
+          "text": "We don't talk\nabout the last guy.",
+          "fromTick": 2674,
+          "toTick": 2794,
+          "place": {
+            "p": [
+              0.6137075099274057,
+              0.8737279186287737,
+              0.2454269101400265
+            ],
+            "q": [
+              0.008982223298643427,
+              -0.036626022007119986,
+              0.0003292173068610448,
+              0.9992886198654081
+            ],
+            "widthM": 0.5476837435030193,
+            "heightM": 0.1418639299506918,
+            "atEdge": false,
+            "sinceTick": 2680
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2682,
+      "on": true,
+      "rows": [
+        {
+          "lineId": "E1.21",
+          "speaker": "Sal",
+          "text": "We don't talk\nabout the last guy.",
+          "fromTick": 2674,
+          "toTick": 2794,
+          "place": {
+            "p": [
+              -0.5501424873677407,
+              0.9270608395655933,
+              0.16897074813203383
+            ],
+            "q": [
+              0.00789087209613245,
+              -0.02096967483306293,
+              0.00016551057207221692,
+              0.9997489582296191
+            ],
+            "widthM": 0.5363631295970256,
+            "heightM": 0.13893160486854364,
+            "atEdge": false,
+            "sinceTick": 2681
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2795,
+      "on": true,
+      "rows": []
+    }
+  ],
+  "mismatches": {
+    "head": [],
+    "men": [],
+    "events": []
+  },
+  "nodes": [
+    {
+      "type": "PannerNode",
+      "model": "HRTF",
+      "writes": 0
+    },
+    {
+      "type": "PannerNode",
+      "model": "HRTF",
+      "writes": 345
+    },
+    {
+      "type": "PannerNode",
+      "model": "HRTF",
+      "writes": 420
+    },
+    {
+      "type": "PannerNode",
+      "model": "HRTF",
+      "writes": 372
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "pictures": [
+    {
+      "frame": 203,
+      "tick": 2484,
+      "view": "vince.close",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body /assets/men/sal-body, head /assets/men/sal-head",
+          "set": "rough"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body /assets/men/vince-body, head /assets/men/vince-head",
+          "set": "rough"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body /assets/men/donnie-body, head /assets/men/donnie-head",
+          "set": "rough"
+        }
+      },
+      "sceneTier": "rough",
+      "format": {
+        "width": 1280,
+        "height": 720
+      },
+      "mouths": [
+        {
+          "man": "Sal",
+          "jawOpen": 0
+        },
+        {
+          "man": "Vince",
+          "jawOpen": 0.047058823529411764
+        },
+        {
+          "man": "Donnie",
+          "jawOpen": 0
+        }
+      ],
+      "plates": 0,
+      "hashes": {
+        "commit": "046997a",
+        "config": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+        "look": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+      }
+    },
+    {
+      "frame": 281,
+      "tick": 2640,
+      "view": "donnie.close",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body /assets/men/sal-body, head /assets/men/sal-head",
+          "set": "rough"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body /assets/men/vince-body, head /assets/men/vince-head",
+          "set": "rough"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body /assets/men/donnie-body, head /assets/men/donnie-head",
+          "set": "rough"
+        }
+      },
+      "sceneTier": "rough",
+      "format": {
+        "width": 1280,
+        "height": 720
+      },
+      "mouths": [
+        {
+          "man": "Sal",
+          "jawOpen": 0
+        },
+        {
+          "man": "Vince",
+          "jawOpen": 0
+        },
+        {
+          "man": "Donnie",
+          "jawOpen": 0.04376470588235294
+        }
+      ],
+      "plates": 0,
+      "hashes": {
+        "commit": "046997a",
+        "config": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+        "look": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+      }
+    },
+    {
+      "frame": 348,
+      "tick": 2774,
+      "view": "sal.close",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body /assets/men/sal-body, head /assets/men/sal-head",
+          "set": "rough"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body /assets/men/vince-body, head /assets/men/vince-head",
+          "set": "rough"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body /assets/men/donnie-body, head /assets/men/donnie-head",
+          "set": "rough"
+        }
+      },
+      "sceneTier": "rough",
+      "format": {
+        "width": 1280,
+        "height": 720
+      },
+      "mouths": [
+        {
+          "man": "Sal",
+          "jawOpen": 0.026745098039215685
+        },
+        {
+          "man": "Vince",
+          "jawOpen": 0
+        },
+        {
+          "man": "Donnie",
+          "jawOpen": 0
+        }
+      ],
+      "plates": 0,
+      "hashes": {
+        "commit": "046997a",
+        "config": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+        "look": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+      }
+    }
+  ],
+  "missing": [],
+  "errors": []
+}
