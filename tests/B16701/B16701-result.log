@@ -1,0 +1,8 @@
+#2 estimate 90s stop 180s 5GiB+0.5GiB
+2026-12-21T09:07:03,285969454-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15553728512 10574073856  60% /
+warning: lazy fetching disabled; some objects may not be available
+fatal: could not fetch 089e206b091301ac051681b91239a9b2a89361f6 from promisor remote
+2026-12-21T09:07:03,498278878-07:00
+exit=128
