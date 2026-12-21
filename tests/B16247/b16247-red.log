@@ -1,0 +1,101 @@
+2026-12-21T10:58:28,296280925+00:00
+28bb16bc012fdd550357caf4f9c0fcd3bc96e60f
+6c1ea999fc4bfa47a6fd595ccda4d9cf00e68314
+accfef8dd2bd2278f72bc5fe124e4951116e7448c36944228cd9307ea9f28286  tests/B16247/slide.test.ts
+15
+17311789056
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16247/slide.test.ts --maxWorkers=1
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/hc[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m8 failed[39m[2m)[22m[33m 2018[2mms[22m[39m
+[31m   [31m×[31m one live paid flare slide follows its first off-axis pose and the whole delivery, not Sal[39m[33m 1967[2mms[22m[39m
+   [32m✓[39m does not follow an unrelated or ended order: bowl[32m 11[2mms[22m[39m
+   [32m✓[39m does not follow an unrelated or ended order: stale[32m 4[2mms[22m[39m
+[31m   [31m×[31m does not follow an unrelated or ended order: cancel[39m[32m 6[2mms[22m[39m
+[31m   [31m×[31m does not follow an unrelated or ended order: replace[39m[32m 5[2mms[22m[39m
+[31m   [31m×[31m does not follow an unrelated or ended order: missing[39m[32m 5[2mms[22m[39m
+[31m   [31m×[31m does not follow an unrelated or ended order: taken[39m[32m 4[2mms[22m[39m
+[31m   [31m×[31m does not follow an unrelated or ended order: away[39m[32m 4[2mms[22m[39m
+[31m   [31m×[31m does not follow an unrelated or ended order: over[39m[32m 5[2mms[22m[39m
+[31m   [31m×[31m does not follow an unrelated or ended order: delivered[39m[32m 5[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 8 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mone live paid flare slide follows its first off-axis pose and the whole delivery, not Sal
+[31m[1mAssertionError[22m: Expected values to be strictly equal:
+
+2 !== 1
+[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m pan tests/B16247/slide.test.ts:[2m38:12[22m[39m
+    [90m 36|[39m   [35mfunction[39m [34mpan[39m() {
+    [90m 37|[39m     const p = audio.made.slice(before).filter((n): n is FakePanner => …
+    [90m 38|[39m     assert[33m.[39m[34mequal[39m(p[33m.[39mlength[33m,[39m [34m1[39m)[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m 39|[39m     [35mreturn[39m p[[34m0[39m][33m;[39m
+    [90m 40|[39m   }
+[90m [2m❯[22m tests/B16247/slide.test.ts:[2m66:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: cancel
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: replace
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: missing
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: taken
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: away
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: over
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: delivered
+[31m[1mAssertionError[22m: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   0,
++   0.74,
++   -0.4
+-   0.21,
+-   0.9,
+-   -0.45
+  ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0.21,[39m
+[32m-   0.9,[39m
+[32m-   -0.45,[39m
+[31m+   0,[39m
+[31m+   0.74,[39m
+[31m+   -0.4,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16247/slide.test.ts:[2m105:15[22m[39m
+    [90m103|[39m   [35mconst[39m voice [33m=[39m [34mpan[39m()[33m;[39m
+    [90m104|[39m   if (reason === "bowl" || reason === "stale") assert.deepEqual(voice.…
+    [90m105|[39m   [35melse[39m assert[33m.[39m[34mdeepEqual[39m(voice[33m.[39mat[33m,[39m t[33m.[39mp)[33m;[39m
+    [90m   |[39m               [31m^[39m
+    [90m106|[39m   [35mif[39m (reason [33m===[39m [32m"delivered"[39m) {
+    [90m107|[39m     w[33m.[39mshop[33m.[39mserve [33m=[39m [35mnull[39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 10:58:30
+[2m   Duration [22m 6.02s[2m (transform 3.05s, setup 0ms, import 3.83s, tests 2.02s, environment 0ms)[22m
+
+
+real	0m8.722s
+user	0m10.318s
+sys	0m1.564s

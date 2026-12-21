@@ -1,0 +1,89 @@
+f8423833aeb1bcf69e2f742e9cd9583608870e6b59837c06d39aef851bf1cdf7  tests/B16247/slide.test.ts
+0eb58b8c833ac77771b16eea400b6926eaf6c3a72b9cc4925cd3cefe53aa41bc  src/sound/player.ts
+2026-12-21T10:59:12,569996415+00:00
+490deccc03b7671f543b9fce8e9478d128af7cd9
+65c0738b38d7204564ac196824ae7f84cc157d98
+15
+17311641600
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 89 rows, 89 played today by a line of the code, 0 planned (RULED by the lead), 0 UNKNOWN, 28 writer calls with no id read, 549 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 0 rows name more than one): . By phase: . Plan entries 0: RULED 0, PROPOSED 0, UNKNOWN 0; faults 0.
+
+real	0m1.561s
+user	0m1.530s
+sys	0m0.119s
+2026-12-21T10:59:14,389130488+00:00
+490deccc03b7671f543b9fce8e9478d128af7cd9
+65c0738b38d7204564ac196824ae7f84cc157d98
+15
+17311641600
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md written: 49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 549 files read.
+
+real	0m2.335s
+user	0m2.608s
+sys	0m0.127s
+ src/sound/PLAYED-SHOP-MUSIC.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+c798b2f6879c51a2ea032e700aec439348602fa9afe06056725c7db547d03bef  src/sound/PLAYED-SHOP-MUSIC.md
+5a7c14744558950c3c7cd6cb3545ef502d1f05e62cf0e22c673b249dc79ef63d  src/sound/PLAYED.md
+2026-12-21T10:59:17,045644609+00:00
+490deccc03b7671f543b9fce8e9478d128af7cd9
+65c0738b38d7204564ac196824ae7f84cc157d98
+15
+17311641600
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16247/slide.test.ts tests/shop.serve.test.ts tests/livesound.player.test.ts tests/livesound.played.test.ts tests/livesound.playedshop.test.ts --maxWorkers=1
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/hc[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts [2m([22m[2m44 tests[22m[2m)[22m[33m 1263[2mms[22m[39m
+     [33m[2m✓[22m[39m plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57) [33m 333[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.played.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 6482[2mms[22m[39m
+     [33m[2m✓[22m[39m the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) [33m 1331[2mms[22m[39m
+     [33m[2m✓[22m[39m every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) [33m 1245[2mms[22m[39m
+     [33m[2m✓[22m[39m B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both [33m 1292[2mms[22m[39m
+     [33m[2m✓[22m[39m B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's [33m 1340[2mms[22m[39m
+     [33m[2m✓[22m[39m B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault [33m 1241[2mms[22m[39m
+[90mstdout[2m | tests/shop.serve.test.ts[2m > [22m[2mthe serve[2m > [22m[2min a night a bought flare is taken through paying, reaching under and sliding by the world, each sound at its phase's first tick, and it is among the bought things from the tick the slide ends
+[22m[39mMEASURED shop.flare: the price due 515 ticks; reach from 547, its clock stood 52 ticks, slide 748, bought 827
+
+[90mstdout[2m | tests/shop.serve.test.ts[2m > [22m[2mthe serve in the world (B357)[2m > [22m[2mthe three are bought before the old 30 seconds and three takes of a price are over
+[22m[39mMEASURED night.later, three bought on 30, 31, 32: the third is bought after 2021 ticks (bar 2700)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.serve.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 13793[2mms[22m[39m
+     [33m[2m✓[22m[39m in a night a bought flare is taken through paying, reaching under and sliding by the world, each sound at its phase's first tick, and it is among the bought things from the tick the slide ends [33m 1174[2mms[22m[39m
+     [33m[2m✓[22m[39m a take cut in each of the three live phases gives the same serve back, with the orders that wait and the things bought [33m 9996[2mms[22m[39m
+     [33m[2m✓[22m[39m an order keeps one name from the Buy tap to the thing bought; the orders that wait are in the world, oldest first; no order is in two places [33m 2601[2mms[22m[39m
+[90mstdout[2m | tests/B16247/slide.test.ts[2m > [22m[2mone live paid flare slide follows its first off-axis pose and the whole delivery, not Sal
+[22m[39m{"uid":"bought.1","since":748,"row":{"tick":747,"action":"play","id":"shop.slide","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"first":{"tick":749,"point":[0.19101825004738598,0.859,-0.5248183287089299],"heard":[0.19101825004738598,0.859,-0.5248183287089299]},"middle":{"tick":788,"point":[0.22434126941649526,0.8839135722898864,-0.13791535532779936],"heard":[0.22434126941649526,0.8839135722898864,-0.13791535532779936]},"last":{"tick":828,"point":[0.25,0.759,0.16],"heard":[0.25,0.759,0.16]},"wrong":0}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2199[2mms[22m[39m
+   [33m[2m✓[22m[39m one live paid flare slide follows its first off-axis pose and the whole delivery, not Sal [33m 2159[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.playedshop.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2140[2mms[22m[39m
+     [33m[2m✓[22m[39m is what the tool writes now [33m 2123[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m88 passed[39m[22m[90m (88)[39m
+[2m   Start at [22m 10:59:19
+[2m   Duration [22m 35.76s[2m (transform 3.43s, setup 0ms, import 9.01s, tests 25.88s, environment 0ms)[22m
+
+
+real	0m38.146s
+user	0m47.678s
+sys	0m2.864s
+## agent/b16247-slide
+ M src/sound/PLAYED-SHOP-MUSIC.md
+2026-12-21T10:59:55,595383856+00:00
+
+real	0m43.100s
+user	0m52.597s
+sys	0m3.312s
