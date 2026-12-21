@@ -29,6 +29,7 @@ import {
   type RaisedShopEvent,
   type ShopCategory,
   type ShopItemId,
+  type ShopSoundHook,
 } from "./catalog";
 import {
   HOUSE_CARD_NAV_DIRECTIONS,
@@ -1143,7 +1144,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // A press above can start the shared voice on the very man a hand
       // clips this tick. Only a play emitted by the hand has a moving owner.
-      let handCut: { index: number; thing: string } | undefined;
+      // Keep the hook itself: exchanging a peanut landing for a reply
+      // before sync can move this play to an earlier slot.
+      let handCut: { hook: ShopSoundHook; thing: string } | undefined;
       // What the player's hands threw at a man (src/shop/hears.ts): the table's own row "hit" on a man's name, of
       // a thing a hand let go. It is given to the engine as the press of that use or hand would have been.
       if (!gate.nightOver) {
@@ -1260,7 +1263,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
               if (use.kind === "cut" && workMemory.cuttingVoices.has(uid)) {
                 for (let index = from; index < engine.sounds.length; index++) {
                   const hook = engine.sounds[index]!;
-                  if (hook.id === "clip.cut" && hook.loop) handCut = { index, thing: uid };
+                  if (hook.id === "clip.cut" && hook.loop) handCut = { hook, thing: uid };
                 }
               }
             } else {
@@ -1494,7 +1497,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         const hook = engine.sounds[i]!;
         if (hook.id === "clip.cut" && hook.key === "clip.cut") {
           cut = undefined;
-          if (handCut?.index === i && (hook.action ?? "play") === "play" && hook.tick === safeTick) {
+          if (handCut?.hook === hook && (hook.action ?? "play") === "play" && hook.tick === safeTick) {
             const thing = handCut.thing;
             const man = workMemory.clipKept.get(thing)?.heard?.man;
             if (man && man === hook.source) cut = { thing, man, since: hook.tick };
