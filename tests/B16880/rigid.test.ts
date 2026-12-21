@@ -41,7 +41,7 @@ it("paid stock stroke keeps metal in the fingers through table carry",async()=>{
   const presses:string[]=[],spent:number[]=[];
   let sound=0,peakStep=0,peakFit=0,peakLag=0;
   let previous:Vec3|undefined;
-  const plays:string[]=[], steps:object[]=[];
+  const plays:string[]=[], steps:object[]=[], cutTicks:number[]=[], responseTicks:number[]=[];
   let firstCut:object|null=null;
   let stage="pickup",last="",settled=0,coherent=0,motor=0,near=0,offGate=0,onGate=0,painted=0,real=0;
   let maxLean=0,maxArm=0,minRatio=10,minGap=10,maxShift=0,maxDepth=0,minBox=10;
@@ -122,7 +122,7 @@ it("paid stock stroke keeps metal in the fingers through table carry",async()=>{
       hit?"paint":skin?"skin only":"teeth outside";
     veto[why]=(veto[why]??0)+1;
     const row={stage,x,y,reason,why,on,at,oldHair,gate,center,body,nearest,best,radial,boxM,skin,hit,shift,depth,L,arm,fit,joint,
-      wrist:h.wrist,tool:t.p,q:t.q,head:d.p,hq:d.q,half:d.halfM,grip,local,before,after,hair:w.shop.hair};
+      wrist:h.wrist,source:inputHand.wrist,lag:dist(h.wrist.p,inputHand.wrist.p),tool:t.p,q:t.q,head:d.p,hq:d.q,half:d.halfM,grip,local,before,after,hair:w.shop.hair};
     if(at&&reason==="ok"){
       near++;
       if(on){onGate++;if(oldHair)painted++;if(why==="paint")real++;}
@@ -157,6 +157,8 @@ it("paid stock stroke keeps metal in the fingers through table carry",async()=>{
       engine.step(1); observe();
       while(sound<w.sound.events.length){
         const o=w.sound.events[sound++];
+        if(o.action==="play" && o.id==="clip.cut")cutTicks.push(o.tick);
+        if(o.action==="play" && o.id==="G5.03")responseTicks.push(o.tick);
         if(o.action==="play" && /^(clip\.|G5\.)/.test(o.id))plays.push(o.id);
         if(/^(clip\.|tonic\.|G5\.)/.test(o.id))log("sound",{o});
       }
@@ -309,7 +311,10 @@ it("paid stock stroke keeps metal in the fingers through table carry",async()=>{
     assert.equal(events()[0].givenTick,events()[0].raisedTick+1);
     assert.equal(w.shop.hair.donnieMulletMask,1);
     assert(w.shop.hair.donnieMustacheWhole);
-    assert.deepEqual(plays.filter(id=>id!=="G5.02"),["clip.on","clip.buzz","clip.cut","G5.03","G5.r01","clip.off"]);
+    // G5.m01 is the two-line exchange for the purchase; G5.m02 follows the cut.
+    assert.deepEqual(plays,["G5.01","G5.02","clip.on","clip.buzz","clip.cut","G5.03","G5.r01","clip.off"]);
+    assert.deepEqual(cutTicks,[events()[0].raisedTick]);
+    assert.deepEqual(responseTicks,[events()[0].givenTick]);
     assert(firstVeto && firstCut && firstPaint && real>1);
     assert.equal(unsafe,0,"finger penetration exceeds unchanged limit");
     assert(strokeShift<=1e-5 && peakFit<=1e-5 && peakStep<=2.2/60+.000003);
@@ -319,6 +324,10 @@ it("paid stock stroke keeps metal in the fingers through table carry",async()=>{
     button("up",210);
     assert(!c.heldBy && !w.hands.right.holds && !w.hands.more.right.thingInHand);
     assert.equal(events().length,1);
+    assert.equal(cutTicks.length,1);
+    assert.equal(responseTicks.length,1);
+    assert.equal(unsafe,0);
+    assert(maxShift<=1e-5);
     log("release",pose());
   }finally{
     log("summary",summary());

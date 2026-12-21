@@ -1233,9 +1233,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       for (let i = 0; i < 8; i++) {
         const center = tidy3(add(tidy3(p), lever));
         const clear = port.clearClippers(world, heldShape, center);
-        if (dist(center, clear) <= CATCH_UP_ROOM_M && dist(p, shoulder) <= arm && dist(p, curWristP) <= step) {
-          if (i) kept = { ...kept, p, moved: true };
-          break;
+        if (dist(center, clear) <= CATCH_UP_ROOM_M) {
+          if (!i && !m.blocked) break; // No table obstruction or previous collision lag.
+          if (dist(p, shoulder) <= arm && dist(p, curWristP) <= step) {
+            if (i) kept = { ...kept, p, moved: true };
+            break;
+          }
         }
         const next = within(within(add(p, sub(clear, center)), shoulder, arm), curWristP, step);
         p = keepOut(next, offsets, layout.feltY, layout.tableRadius, solids, rail).p;
@@ -1608,7 +1611,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       let allSkipped = true;
       const dice = port.settledOnTable ? (port.settledDice?.(world) ?? port.all(world, "aim").filter(t =>
         t.kind === "die" && t.where === "table" && port.settledOnTable!(world, t.id))) : [];
-      const desktop = inputs.desktopFovYDegrees !== undefined && inputs.stereoView === undefined && !more.bodyWithHead;
+      const fov = inputs.desktopFovYDegrees;
+      const desktop = fov !== undefined && fov > 0 && fov < 180 && inputs.stereoView === undefined &&
+        inputs.headsetField === undefined && !inputs.xrViewerGap && !more.bodyWithHead;
       for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx, dice, inputs.xrWatchBlocked, desktop)) allSkipped = false;
       // the place named is written on the tick the hand let the thing go; named on any other tick (nothing held, the
       // thing still held, another thing taken, or a place that is no pair of numbers on the table) it is dropped and

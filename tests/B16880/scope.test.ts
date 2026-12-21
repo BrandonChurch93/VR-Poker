@@ -9,7 +9,7 @@ import { carryPose } from "../../src/hands/poses";
 import { bodied } from "../../src/hands/reach";
 import { handsSystem } from "../../src/hands/system";
 
-function sample(kind:string, xr:boolean, installed:boolean) {
+function sample(kind:string, xr:boolean, installed:boolean, desktop=true) {
   const w=emptyWorld(config,880,"live");
   const ctx={config,clock:clockNumbers(),random:createRandom(880)};
   const table=fakeTable(config);
@@ -24,7 +24,7 @@ function sample(kind:string, xr:boolean, installed:boolean) {
   let settled=0;
   for(let tick=0;tick<90;tick++){
     const input=stillInputs(tick,config);
-    input.desktopFovYDegrees=70;
+    if(desktop)input.desktopFovYDegrees=70;
     const hand=input.hands.right;
     if(xr)bodied(hand);
     hand.wrist={p:[pose.p[0],pose.p[1]+Math.min(.09,Math.max(0,tick-45)*.004),pose.p[2]],q:pose.q};
@@ -44,6 +44,11 @@ function sample(kind:string, xr:boolean, installed:boolean) {
   assert(settled>10 && !w.hands.right.holds);
   return {frames,calls,settled};
 }
+it("no preview on a source without desktop projection",()=>{
+  const plain=sample("clippers",false,false,false),checked=sample("clippers",false,true,false);
+  assert.equal(checked.calls,0);
+  assert.deepEqual(checked.frames,plain.frames);
+});
 for(const [kind,xr] of [["glass",false],["tonic",false],["keys",false],["clippers",true],["clippers",false]] as const){
   it(kind+" "+(xr?"bodied":"desktop")+" scope, including opening and release",()=>{
     const plain=sample(kind,xr,false), checked=sample(kind,xr,true);
