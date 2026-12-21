@@ -44,15 +44,19 @@ function surface(model: THREE.Object3D, die: Thing) {
 
 function contacts(die: Thing, half: number[], points: { at: Vec3; skin: number; tip: boolean }[][]) {
   let deepest = -Infinity;
+  let worst = { finger: -1, tip: false, center: [0, 0, 0] as Vec3, radius: 0 };
   const gaps: number[] = [];
   for (const [finger, chain] of points.entries()) for (const p of chain) {
     const d = toLocal(die, p.at).map((x, i) => Math.abs(x) - half[i]);
     const signed = Math.hypot(...d.map(x => Math.max(0, x))) + Math.min(0, Math.max(...d));
     const gap = 1000 * (signed - p.skin);
-    deepest = Math.max(deepest, -gap);
+    if (-gap > deepest) {
+      deepest = -gap;
+      worst = { finger, tip: p.tip, center: p.at, radius: p.skin };
+    }
     if (p.tip) gaps[finger] = gap;
   }
-  return { deepest, thumb: gaps[0], index: gaps[1] };
+  return { deepest, thumb: gaps[0], index: gaps[1], worst };
 }
 
 // A single order per route. Only head samples, emulated controllers and the
@@ -135,6 +139,13 @@ for (const side of HAND_SIDES) it("served dice stay together through a controlle
           const c = contacts(die, surface(model, die), points);
           const row = stats[j];
           if (!carrying) {
+            // Keep the empty-hand contact record separate from the held-grip
+            // rule. w.tick is the post-step state; the input was w.tick - 1.
+            if (c.deepest > 0) console.log("FREE_CONTACT", JSON.stringify({
+              side, tier, tick: w.tick, inputTick: w.tick - 1, phase: held ? "withdrawal" : "approach",
+              id: die.id, asleep: die.asleep, where: die.where, p: die.p, q: die.q,
+              wrist: h.wrist, pinch: h.pinch, curl: h.curl, ...c,
+            }));
             if (held) row.after = Math.max(row.after, c.deepest);
             else row.before = Math.max(row.before, c.deepest);
             continue;
