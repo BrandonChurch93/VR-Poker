@@ -16,7 +16,7 @@ import { makeManSystem } from "../../src/scenes/sal/puppet/system";
 import type { Acceptance } from "../../src/sound/gesture-approval";
 import type { Manifest } from "../../src/sound/manifest";
 import { createPlayer } from "../../src/sound/player";
-import { FakeAudio, FakeBuffer } from "../../src/sound/testing/fake-audio";
+import { FakeAudio, FakeBuffer, FakeGain } from "../../src/sound/testing/fake-audio";
 import { liveGestures } from "../../src/sound/wordless";
 
 const cuts = vi.hoisted(() => ({
@@ -114,7 +114,16 @@ async function run(id: Id, p: ReturnType<typeof pair>, mode: "live" | "capture" 
     if (age === 76) seek = structuredClone(w);
     trace.push(out);
     player?.sync(w, g);
-    if (audio) expect(audio.starts[0]?.reaches(audio.destination) ?? false, "source at " + age).toBe(active);
+    if (audio) {
+      const fading = age === when && (cut === "Sal" || cut === "Donnie") && age < seconds * 60;
+      expect(audio.starts[0]?.reaches(audio.destination) ?? false, "source at " + age).toBe(active || fading);
+      if (fading) {
+        const node = audio.starts[0]!, end = audio.currentTime + .005;
+        expect(player!.sounding()).not.toContain("gesture:Donnie");
+        expect(node.stopped).toBe(end);
+        expect((node.outputs[0] as FakeGain).gain.calls.at(-1)).toEqual({ kind: "ramp", value: 0, time: end });
+      }
+    }
     audio?.advance(1 / 60);
   }
   expect(audio?.starts.length ?? 0).toBe(mode === "live" ? 1 : 0);

@@ -906,6 +906,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     loose.add(v);
   };
   const drop = (v: Voice) => {
+    if (v.gesture) v.source.onended = null;
     v.gesture?.release?.();
     rememberLoose(v, audio.currentTime);
     loose.delete(v);
@@ -1569,7 +1570,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   /** Ends everything that sounds, `after` seconds from now. */
   const silence = (after = 0) => {
     for (const v of [...keyed.values(), ...loose]) {
-      v.gesture?.release?.();
+      if (v.gesture) { end(v, 0); drop(v); continue; }
       const now = audio.currentTime;
       rememberLoose(v, now);
       // A still-frozen shot remains eligible on return. Don't leave an
@@ -1836,13 +1837,22 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       if (gestures) {
         const busy = [...keyed.values(), ...loose].some(v => v.bus === "voice" && !v.row.key?.startsWith("gesture:")) ||
           [...waiting.values()].some(r => r.kind === "line");
-        if (busy) gestures.stop();
+        if (busy) gestures.stop(true);
         else if (gesture?.key && !keyed.has(gesture.key) &&
             gestures.matchesFile(gesture, loader.pieces(gesture.id)[0]?.file) && begin(gesture, world, 0)) {
           const key = gesture.key, v = keyed.get(key);
           if (v?.row === gesture && v.panner && v.source.buffer) {
-            const release = gestures.attach(gesture, () => {
-              if (keyed.get(key) === v) { end(v, 0); drop(v); }
+            const release = gestures.attach(gesture, fade => {
+              if (keyed.get(key) !== v && !loose.has(v)) return;
+              const now = audio.currentTime;
+              // Speech takes the seat immediately. Ramp only the old feed,
+              // never a future start, never across a pause or beyond EOF.
+              const seconds = fade && audio.state === "running" && now > v.startedAt
+                ? Math.max(0, Math.min(.005, v.endsAt - now)) : 0;
+              end(v, seconds);
+              if (!seconds) { drop(v); return; }
+              v.source.onended = () => { if (loose.has(v)) drop(v); };
+              return true;
             });
             v.gesture = { reader: gestures, row: gesture, release };
           }

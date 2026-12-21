@@ -13,7 +13,7 @@ import { loadPerformance } from "../../src/faces/store";
 import type { Performance } from "../../src/faces/types";
 import { type Manifest } from "../../src/sound/manifest";
 import { createPlayer } from "../../src/sound/player";
-import { FakeAudio, FakePanner } from "../../src/sound/testing/fake-audio";
+import { FakeAudio, FakeGain, FakePanner } from "../../src/sound/testing/fake-audio";
 import { liveGestures, type Acceptance } from "../../src/sound/wordless";
 
 // B16830: only this test module opts into the two synthetic cuts.
@@ -217,7 +217,7 @@ it.each(["pause", "stop", "blur", "stand", "expiry", "new act", "speech", "captu
     if (reason === "stand") player.standUp();
     if (reason === "expiry") audio.advance(.41);
     if (reason === "new act") w.men.Donnie.witness = { id, since: first + 1 };
-    if (reason === "speech") w.men.Donnie.faceLineId = "D2.r04";
+    if (reason === "speech") { audio.advance(.04); w.men.Donnie.faceLineId = "D2.r04"; }
     if (reason === "capture") w.mode = "capture";
     if (reason === "new log") w.sound.events = [];
     if (reason === "detach") player.sync(w);
@@ -226,7 +226,47 @@ it.each(["pause", "stop", "blur", "stand", "expiry", "new act", "speech", "captu
     else expect(out.shapes.jawOpen).toBe(.4);
     player.sync(w, g);
     expect(draw().out).toEqual(out);
+    if (reason === "speech") {
+      const node = audio.starts[0]!, end = audio.currentTime + .005;
+      expect(player.sounding()).not.toContain("gesture:Donnie");
+      expect(node.reaches(audio.destination)).toBe(true);
+      expect(node.stopped).toBe(end);
+      expect((node.outputs[0] as FakeGain).gain.calls.at(-1)).toEqual({ kind: "ramp", value: 0, time: end });
+      audio.advance(.005);
+      player.sync(w, g);
+    }
     if (reason !== "stand") expect(audio.starts[0]!.reaches(audio.destination)).toBe(false);
+    expect(audio.starts).toHaveLength(1);
+  });
+
+it.each(["pause", "stand", "leave", "detach", "expired", "ended"])(
+  "B16860 retires a between-draw speech cut without retaining audio on %s", async action => {
+    const { w, audio, player, g } = await setup();
+    const node = audio.starts[0]!;
+    audio.advance(.1);
+    w.talk.speaking = [{ speaker: "Sal", lineId: "A1.01", what: "line", startTick: w.tick,
+      endTick: w.tick + 1, cutTick: null, momentId: null }];
+    g.step(w);
+    w.talk.speaking = [];
+    w.tick++;
+    player.sync(w, g);
+    expect(player.sounding()).toEqual([]);
+    expect(node.stopped).toBe(audio.currentTime + .005);
+    expect(node.reaches(audio.destination)).toBe(true);
+    audio.advance(.002);
+    player.sync(w, g);
+    expect(node.reaches(audio.destination)).toBe(true);
+    if (action === "pause") g.pause();
+    if (action === "stand") player.standUp();
+    if (action === "leave") {
+      w.game.happenings = [{ kind: "player_left", tick: w.tick, hand: 1, dollars: 20, midHand: true }];
+      player.sync(w, g);
+    }
+    if (action === "detach") player.sync(w);
+    if (action === "expired") { audio.advance(.004); player.sync(w, g); }
+    if (action === "ended") { audio.advance(.004); node.onended!.call(null as never, null as never); }
+    expect(node.reaches(audio.destination)).toBe(false);
+    expect(player.stats().playing).toBe(0);
     expect(audio.starts).toHaveLength(1);
   });
 

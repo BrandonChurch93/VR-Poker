@@ -20,21 +20,30 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
   let previous: SoundEvent[] | undefined;
   let frontier = -1, publishedHit: number | null | undefined, hit = -1;
   let offered: { act: Gesture; row: SoundEvent; alias: string } | undefined;
-  let live: { act: Gesture; cancel: () => void; interrupted?: boolean } | undefined;
-  const stop = () => {
+  type Owner = { act: Gesture; cancel: (fade: boolean) => boolean | void; interrupted?: boolean };
+  let live: Owner | undefined, left = false;
+  // A retired key owns no cue. Keep only its hard-stop handle until the
+  // scheduled source ends, so hiding the page cannot freeze a release.
+  const retiring = new Set<Owner>();
+  const stop = (fade = false) => {
     offered = undefined;
     const old = live;
     live = undefined;
-    old?.cancel();
+    if (old && old.cancel(fade)) retiring.add(old);
   };
-  const pause = () => { previous = undefined; frontier = hit = -1; stop(); };
+  const pause = () => {
+    previous = undefined; frontier = hit = -1; left = false;
+    stop();
+    for (const owner of retiring) owner.cancel(false);
+    retiring.clear();
+  };
   // Sound steps after men, before the engine publishes tick+1. Record
   // continuity only; never sample, start or retire a voice between draws.
   function step(w: Readonly<World>) {
     // Catch-up can step through a whole short reply without drawing it.
     // Latch against this attachment only; still retire it on a draw.
-    if (live && (w.talk.started.length || w.talk.speaking.length || sirenStartTick(w) !== null ||
-        w.game.happenings.some(e => e.kind === "player_left"))) live.interrupted = true;
+    if ((live || retiring.size) && w.game.happenings.some(e => e.kind === "player_left")) left = true;
+    if (live && (w.talk.started.length || w.talk.speaking.length || sirenStartTick(w) !== null)) live.interrupted = true;
     if (previous !== w.sound.events || w.tick !== frontier || w.mode !== "live" ||
         w.ui.screen !== "seated" || !w.game.started || w.game.over || w.game.view?.nightOver ||
         w.game.happenings.some(e => e.kind === "player_left")) {
@@ -63,13 +72,13 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
     previous = log;
     if (last !== undefined && t < last) { pause(); return; }
     seen.set(log, t);
-    if (w.talk.speaking.length || w.talk.started.length || sirenStartTick(w) !== null ||
-        w.game.happenings.some(e => e.kind === "player_left")) { stop(); return; }
+    if (left || w.game.happenings.some(e => e.kind === "player_left")) { pause(); return; }
+    if (w.talk.speaking.length || w.talk.started.length || sirenStartTick(w) !== null) { stop(true); return; }
     if (live) {
       const { id, man, since } = live.act;
       if (!live.interrupted && !w.men[man].lineId && !w.men[man].faceLineId &&
           gesturesAt(w, man, c).some(g => g.id === id && g.since === since)) return;
-      stop();
+      stop(!!(live.interrupted || w.men[man].lineId || w.men[man].faceLineId));
     }
     // First draw, skipped ticks, a seek, a resumed draw or a second draw
     // of this same tick are not onset evidence. A readiness miss is final.
@@ -94,7 +103,7 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
   }
   const matchesFile = (row: SoundEvent, file?: string) =>
     offered?.row === row && file === "voice/" + offered.alias;
-  return { read, step, pause, stop, matchesFile, attach(row: SoundEvent, cancel: () => void) {
+  return { read, step, pause, stop, matchesFile, attach(row: SoundEvent, cancel: Owner["cancel"]) {
     if (offered?.row !== row) return;
     const { act } = offered;
     offered = undefined;
@@ -104,6 +113,7 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
     // the player, or clearing a replacement attached to the same seat.
     return () => {
       if (live === owner) live = undefined;
+      retiring.delete(owner);
     };
   } };
 }
