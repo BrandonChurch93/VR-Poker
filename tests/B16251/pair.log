@@ -1,0 +1,92 @@
+hashes=15
+free=8294309888
+
+ RUN  v4.1.12 <repo>
+
+stdout | tests/B16251/fold-price.test.ts > X then hairspray, both at home
+before X {"crossed":false,"step":10120,"data":{"fold":10120,"prompt":22,"x":"shortcut:5:1:1:22:turn:x","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"past":[],"pot":12,"spent":150,"refusals":[]}}
+after X {"crossed":false,"step":10121,"data":{"input":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"events":[{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":10120,"hand":1},{"kind":"turn_started","seat":"Sal","round":"after_draw","toCallStacks":2,"toCallDollars":20,"mayCheck":false,"mayBet":false,"mayRaise":true,"raisesLeft":2,"playersFirstTurnFacingABet":false,"tick":10120,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"past":[],"credit":0,"pot":12,"pending":{"actor":"Sal","what":"turn"}}}
+Buy {"crossed":false,"step":10122,"data":{"buy":10121,"queue":[{"orderId":"order_4","uid":"bought.4","itemId":"hairspray","orderedAtTick":10121,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":10121,"behindTicks":1,"clockTick":10122}],"spent":150,"held":[],"events":[]}}
+transition 10122 {"uid":"bought.4","phase":"queued","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10293 {"uid":"bought.4","phase":"taking_payment","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+debit {"crossed":false,"step":10295,"data":{"tick":10294,"events":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10121}],"priceDue":"bought.4","pot":12}}
+transition 10294 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10295 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10296 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,["stack.You.3","stack.You.1"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10416 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10596 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10693 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10742 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10842 {"uid":"bought.4","phase":"sliding","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10921 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 10962 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"push_pot"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 11352 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 11499 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"start_hand"},"stage":"none","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+next prompt {"crossed":false,"step":11620,"data":{"tick":11619,"pending":{"actor":"You","what":"stake_keys"},"hand":2,"stakeAvailable":true,"bank":0,"cash":[],"gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"held":[],"delivered":10921}}
+transition 11619 {"uid":"bought.4","phase":"delivered","pending":{"actor":"You","what":"stake_keys"},"stage":"keys_offer","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 12819 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_night"},"stage":"over","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 13059 {"uid":"bought.4","phase":"delivered","pending":null,"stage":"over","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":13059}
+outcome {"crossed":false,"step":13240,"data":{"fold":10120,"buy":10121,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"takes":[{"tick":10416,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.3","stack.You.1"],"at":[-0.27051485931198826,0.749,0.34695548978831914],"left":0}],"next":11619,"serve":10693,"delivered":10921,"receipts":[{"uid":"bought.4","item":"hairspray","tick":10922}],"physical":[["bought.4","hairspray","table"]],"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":13059,"hand":2}],"bank":0,"total":800,"spent":170,"returned":0,"givenBack":[],"cash":[],"held":[],"past":[],"queue":[],"referee":[],"milestones":[{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":190,"Sal":130},"tick":11499,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":11619,"hand":2},{"kind":"keys_kept","tick":12819,"hand":2}]}}
+
+ ✓  unit  tests/B16251/fold-price.test.ts > X then hairspray, both at home 29310ms
+stdout | tests/B16251/fold-price.test.ts > X then hairspray, settled short
+before X {"crossed":true,"step":10120,"data":{"fold":10120,"prompt":22,"x":"shortcut:5:1:1:22:turn:x","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.767,0.06618523289958117],null,true,"pile"]],"past":["stack.You.3"],"pot":12,"spent":150,"refusals":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9774,"hand":1}]}}
+after X {"crossed":true,"step":10121,"data":{"input":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"events":[{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":10120,"hand":1},{"kind":"turn_started","seat":"Sal","round":"after_draw","toCallStacks":2,"toCallDollars":20,"mayCheck":false,"mayBet":false,"mayRaise":true,"raisesLeft":2,"playersFirstTurnFacingABet":false,"tick":10120,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.767,0.06618523289958117],null,true,"pile"]],"past":["stack.You.3"],"credit":0,"pot":12,"pending":{"actor":"Sal","what":"turn"}}}
+Buy {"crossed":true,"step":10122,"data":{"buy":10121,"queue":[{"orderId":"order_4","uid":"bought.4","itemId":"hairspray","orderedAtTick":10121,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":10121,"behindTicks":1,"clockTick":10122}],"spent":150,"held":[],"events":[]}}
+transition 10122 {"uid":"bought.4","phase":"queued","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 10293 {"uid":"bought.4","phase":"taking_payment","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+debit {"crossed":true,"step":10295,"data":{"tick":10294,"events":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.767,0.06618523289958117],null,true,"pile"]],"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10121}],"priceDue":"bought.4","pot":12}}
+transition 10294 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 10295 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 10296 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,["stack.You.1"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 10416 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 10596 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 10742 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 10962 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Sal","what":"push_pot"},"stage":"pot","bank":0,"own":["stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 11352 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":["stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 11353 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":["stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 11363 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":["stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 11492 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Sal","what":"start_hand"},"stage":"none","bank":0,"own":["stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+next prompt {"crossed":true,"step":11613,"data":{"tick":11612,"pending":{"actor":"You","what":"stake_keys"},"hand":2,"stakeAvailable":true,"bank":0,"cash":[["stack.You.3",[-0.06328853556743977,0.743,0.06618523289958117],null,true,"pile"]],"owed":{"n":4,"to":"house","hand":"Sal","kind":"purchase","what":"hairspray","stacks":1,"since":10295,"spent":10294,"aim":null,"take":null,"usedAct":10296,"takes":1,"noHand":0},"gate":{"owed":false,"room":false,"priceOwed":true,"busy":false,"rollBroken":false},"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"delivered":-1}}
+transition 11612 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"You","what":"stake_keys"},"stage":"keys_offer","bank":0,"own":["stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 12812 {"uid":"bought.4","phase":"taking_payment","debt":[4,1,null],"pending":{"actor":"Sal","what":"end_night"},"stage":"over","bank":20,"own":["stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 12813 {"uid":"bought.4","phase":"taking_payment","pending":{"actor":"Sal","what":"end_night"},"stage":"over","bank":20,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":-1}
+transition 13052 {"uid":"bought.4","phase":"taking_payment","pending":null,"stage":"over","bank":20,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"],"serve":-1,"delivered":-1,"ended":13052}
+outcome {"crossed":true,"step":13233,"data":{"fold":10120,"buy":10121,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"takes":[{"tick":10416,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":1}],"next":11612,"serve":-1,"delivered":-1,"receipts":[],"physical":[],"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":20,"givenBack":20,"tick":13052,"hand":2}],"bank":20,"total":800,"spent":170,"returned":20,"givenBack":[{"uid":"bought.4","item":"hairspray","stacks":2,"dollars":20,"tick":12813,"phase":"taking_payment"}],"cash":[["stack.You.1",[-0.3293364503662102,0.743,0.284050283140596],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.743,0.06618523289958117],null,true,"pile"]],"held":[],"past":["stack.You.3"],"queue":[],"referee":[],"milestones":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9774,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":190,"Sal":130},"tick":11492,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":11612,"hand":2},{"kind":"keys_kept","tick":12812,"hand":2}]}}
+
+ ×  unit  tests/B16251/fold-price.test.ts > X then hairspray, settled short 29961ms
+   → both free tens must pay after X: expected [ 'stack.You.1' ] to deeply equal [ 'stack.You.1', 'stack.You.3' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16251/fold-price.test.ts > X then hairspray, settled short
+AssertionError: both free tens must pay after X: expected [ 'stack.You.1' ] to deeply equal [ 'stack.You.1', 'stack.You.3' ]
+
+- Expected
++ Received
+
+  [
+    "stack.You.1",
+-   "stack.You.3",
+  ]
+
+ ❯ tests/B16251/fold-price.test.ts:171:82
+    169|   for (const s of before.order) expect(worthOf(moneyOf(w.things, s)), …
+    170|   expect(worthOf(potOf(w.things))).toBe(view().potStacks);
+    171|   expect(takes.flatMap(t => t.things).sort(), "both free tens must pay…
+       |                                                                                  ^
+    172|   for (const t of takes) expect(t).toMatchObject({ kind: "purchase", h…
+    173|   expect(takes.at(-1)?.left).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  11:03:30
+   Duration  63.63s (transform 3.34s, setup 0ms, import 4.17s, tests 59.27s, environment 0ms)
+
+
+real	1m6.614s
+user	1m21.237s
+sys	0m2.715s
