@@ -78,6 +78,8 @@ interface Phase {
   then?: Mode;
   /** Last phase of a normal put-down, naming the only grip W may wait out. */
   putDownEnd?: string;
+  /** Start of the dial tap, stamped only on its two withdrawal phases. */
+  dialReturnFrom?: number;
   /** Support a displaced opener through the empty hand's rise and withdrawal. */
   openerLean?: Vec3;
   /** The rest of a roll's reach, only on the way across. */
@@ -239,6 +241,8 @@ interface State {
   /** Start tick of the empty left wrist's return from reading the dial. */
   watchDownAt?: number;
   watchWaits?: boolean;
+  /** W after a Help close belongs only to that return and that game step. */
+  lowerAfterClose?: { close: number; step: number };
   /**
    * A press of the help key that came while the watch was up and the pressing hand not yet free (still on its way
    * to or from the watch, or the watch not yet raised): it is made on the first tick the hand is free. One key
@@ -6125,9 +6129,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const wrist: Pose = { p: s.left.p, q: s.left.q };
     const ready = authoredPressPose(c, wrist, item, 0.05, true);
     const over = authoredPressPose(c, wrist, item, 0.05);
+    const dial = item === "watch" ? { dialReturnFrom: s.tick } : {};
     return [
-      { to: over, ticks: ticks(0.18), lift: 0.003 },
-      { to: ready, ticks: reachTicks(over.p, ready.p), then: "free" },
+      { ...dial, to: over, ticks: ticks(0.18), lift: 0.003 },
+      { ...dial, to: ready, ticks: reachTicks(over.p, ready.p), then: "free" },
     ];
   };
 
@@ -6254,6 +6259,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     s.left.mode = "watch";
     s.active = "right";
     s.lent = null;
+  };
+  const lowerWatch = () => {
+    s.watchUp = false;
+    s.watchDownAt = s.tick;
+    s.left.mode = "free";
+  };
+  const closedDial = (world: Readonly<World>) => {
+    const watch = world.hands.more.watch;
+    return s.tick === world.tick && world.ui.screen === "seated" && !world.game.over && !world.game.view?.nightOver &&
+      s.watchUp && s.watchAway && world.ui.watchUp && !world.ui.helpOpen && watch.helpAt === world.ui.helpSince &&
+      !watch.touching && !watch.waitForClear && !s.button && !s.looking && !s.watchKey && !s.pad && !s.seatReturn &&
+      s.left.mode === "watch" && !s.left.line.length && !s.right.stroke && !s.right.sendTo &&
+      s.left.holds === null && s.right.holds === null && world.hands.left.holds === null && world.hands.right.holds === null;
   };
   // Only a committed put-down may finish on behalf of W, never a grab,
   // latched grip, tool stroke or unrelated reach.
@@ -6400,6 +6418,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return shape;
   };
   const take = (world: Readonly<World>, event: MouseEvent) => {
+    // A second W cancels the pending toggle. Key-up is part of the first
+    // tap; blur/hidden sends cancel even when no mouse button is down.
+    if (s.lowerAfterClose) {
+      if (event.type === "key" && event.down && mouseTakesKey(world, event.code, !!event.focused)) {
+        delete s.lowerAfterClose;
+        if (doOf(event.code) === "watch") return;
+      } else if (event.type === "cancel" || event.type === "down" || event.type === "wheel" ||
+          (event.type === "move" && (event.x !== s.x || event.y !== s.y))) delete s.lowerAfterClose;
+    }
     if (s.dialLift) {
       if (event.type === "cancel") delete s.dialLift;
       else if (event.type === "wheel" || (event.type === "key" && event.down)) dropLift();
@@ -6981,10 +7008,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           const carrying = (r.mode === "carry" || r.mode === "latched") &&
             r.holds !== null && world.hands.right.holds === r.holds &&
             !r.stroke && !r.sendTo && !r.tipping && !r.squeeze && r.tip === 0;
-          if (r.line.length > 0 || (r.mode !== "free" && !carrying)) return;
-          s.watchUp = false;
-          s.watchDownAt = s.tick;
-          s.left.mode = "free";
+          const from = r.line[0]?.dialReturnFrom;
+          if (from !== undefined && from <= world.ui.helpSince && closedDial(world))
+            s.lowerAfterClose = { close: world.ui.helpSince, step: world.game.stepNumber };
+          else if (!r.line.length && (r.mode === "free" || carrying)) lowerWatch();
         } else if (s.left.holds === null && s.left.line.length === 0 && s.right.line.length === 0 && s.right.holds === null) {
           raiseWatch();
           if (!s.dialLift && freeLift(world)) s.dialLift = "rising";
@@ -8121,6 +8148,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         else if (s.watchWaits && !s.left.line.length && !s.right.line.length) {
           delete s.watchWaits;
           raiseWatch();
+        }
+      }
+      // Consume at the first free tick, never shorten or replace the tap's line.
+      if (s.lowerAfterClose) {
+        const { close, step } = s.lowerAfterClose;
+        if (!closedDial(world) || world.ui.helpSince !== close || world.game.stepNumber !== step ||
+            (s.right.line.length && s.right.line[0]?.dialReturnFrom === undefined)) delete s.lowerAfterClose;
+        else if (!s.right.line.length) {
+          delete s.lowerAfterClose;
+          if (s.right.mode === "free") lowerWatch();
         }
       }
       // a help press that waited for the hand: made now that the watch is up and the hand is free
