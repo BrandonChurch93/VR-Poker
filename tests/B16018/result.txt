@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 /home/user/workspace/grunt
+
+stdout | tests/B16018/priority.test.ts > one resident lane: paid, shuffle, gesture; no preemption or new gesture on leave
+{"order":["G3.07","A2.01","F1.45","E9.03"],"ordinary":4,"withheld":["G2.02","F1.20"],"extraRequests":0}
+
+ ✓ |unit| tests/B16018/priority.test.ts (1 test) 987ms
+   ✓ one resident lane: paid, shuffle, gesture; no preemption or new gesture on leave  986ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:03:29
+   Duration  4.34s (transform 2.49s, setup 0ms, import 3.16s, tests 987ms, environment 0ms)
+
+wall 6.758929212000112 pgid 2328 status 0
+group gone
