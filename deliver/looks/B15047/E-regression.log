@@ -1,0 +1,422 @@
+Mon Dec 21 01:02:36 UTC 2026
+cffc38bfc16d8275e5797dab0b920258e7bda684
+4d4db48b828002d92b10d843e447f7f2405b56ec
+## agent/e-join-b15047
+b2ec93cb3f9e03e8e8ca795a50a95beb0db807b0 src/shop/laststep.ts
+6a22041e966e860cb05effce66f0dd650bb17bb1 tests/B15034/paid-shards.test.ts
+8620a371c869cb1eee458ab07e81998bd133f418 tests/shop.vincekeeps.test.ts
+73eb0cab7e94330777c34ec6ab858da5a00f6f14 tests/shop.wetglass.test.ts
+0c5f18d2c679240f6cd13178987084e65a49f4bd tests/shop.laststep.test.ts
+d0261d944e75b6e1c1aa4081a73f68eabfe477e8 tests/shop.temper.test.ts
+dae8e3a59ad84def43ce0a0c4850d7a3b7419e7b tests/shop.tracking-return.test.ts
+be8ff68bdb82f552f04fa71bbee152f0beca4cff tests/shop.closed-return.test.ts
+be2050ef5fbaaba1e1c13a5c3c9e318c9774fecd tests/table.glass-return.test.ts
+f6e89c2ba96d7d2e39954144033890d8678a6b60 tests/shop.broken-cap.test.ts
+a1c5322b6b773b82e24580c7d799b0eb5644e000 tests/table.shards-tidy-mouse.test.ts
+be7c362a14865863b86505d07cb2ca37b492d71d tests/shop.paid-bottle-after-check.test.ts
+2dfa9c6e24dc5b6149ac019b7091357be8b15b90 tests/table.breaks.test.ts
+c10057bb1156b5a61aa74e7d596682290daf551a tests/shop.finewallet.test.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8730173440 17397628928  34% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=2 --reporter=verbose tests/B15034/paid-shards.test.ts tests/shop.vincekeeps.test.ts tests/shop.wetglass.test.ts tests/shop.laststep.test.ts tests/shop.temper.test.ts tests/shop.tracking-return.test.ts tests/shop.closed-return.test.ts tests/table.glass-return.test.ts tests/shop.broken-cap.test.ts tests/table.shards-tidy-mouse.test.ts tests/shop.paid-bottle-after-check.test.ts tests/table.breaks.test.ts tests/shop.finewallet.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > keeps glass.You broken and non-solid while watched, then tidies offscreen in a later gap (B10256) 521ms
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > keeps whiskey_bottle broken and non-solid while watched, then tidies offscreen in a later gap (B10256) 99ms
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > uses the lower edge of a real desktop view for the whole cluster and every pour (B11182) 18ms
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a man's own glass still comes back empty; each impact uses the fill then left (B10190) 121ms
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the player's glass dropped beside the table: one smash on landing, empty, no spill, pickup or free return
+[breaks] the glass: landed on the floor at 3.84 m/s on tick 28, glass.smash on that tick at (-0.300, 0.043, 1.300)
+
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the glass let fall 50 mm onto the felt, and thrown at 3 m/s down onto the felt, does not break; thrown down at 6 m/s it does (the felt is soft: 4.5 m/s)
+[breaks] the glass onto the felt, thrown down at 0 m/s: 0 glass.smash
+[breaks] the glass onto the felt, thrown down at 3 m/s: 0 glass.smash
+[breaks] the glass onto the felt, thrown down at 6 m/s: 1 glass.smash at 6.08 m/s on felt
+
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the player's glass dropped beside the table: one smash on landing, empty, no spill, pickup or free return 59ms
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the glass let fall 50 mm onto the felt, and thrown at 3 m/s down onto the felt, does not break; thrown down at 6 m/s it does (the felt is soft: 4.5 m/s) 86ms
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the whiskey bottle thrown at the wall at 6 m/s: one bottle.smash on the wall; no free refill
+[breaks] the whiskey bottle: bottle.smash at 5.97 m/s on wall on tick 17
+
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a bought beer dropped on the floor: one beer.smash, no return, even eviction waits for safe cleanup
+[breaks] the bought beer: beer.smash at 4.01 m/s on floor; away true
+
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > only the paid glass arrives, through the normal shop slide
+the order bought.1 of glass on tick 31; kept from it the price is being taken 2, he takes money owed him 327, the table waits on him 357, a level-1 line is said 72; ticks with nothing named: 546; his reach from 547, stood 52, his slide from 748, the bought row on 827, lying on 828; debits [{"tick":31,"stacks":1,"to":"house","what":"glass"}], the game's [{"tick":32,"stacks":1,"to":"house","what":"glass"}]; the player's money $200 from 1, $190 from 32
+incoming offers before delivery: 78
+{
+  item: 'glass',
+  held: 885,
+  lifted: 0.13403720000000008,
+  down: 1003,
+  sound: 'glass.down_felt',
+  ticks: [ 1002 ]
+}
+
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the whiskey bottle thrown at the wall at 6 m/s: one bottle.smash on the wall; no free refill 65ms
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a bought beer dropped on the floor: one beer.smash, no return, even eviction waits for safe cleanup 35ms
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > only the paid glass arrives, through the normal shop slide 2796ms
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > only the paid whiskey_bottle arrives, through the normal shop slide
+the order bought.1 of whiskey_bottle on tick 31; kept from it the price is being taken 2, he takes money owed him 327, the table waits on him 357, a level-1 line is said 72; ticks with nothing named: 546; his reach from 547, stood 52, his slide from 748, the bought row on 827, lying on 828; debits [{"tick":31,"stacks":2,"to":"house","what":"whiskey_bottle"}], the game's [{"tick":32,"stacks":2,"to":"house","what":"whiskey_bottle"}]; the player's money $200 from 1, $180 from 32
+incoming offers before delivery: 78
+{
+  item: 'whiskey_bottle',
+  held: 893,
+  lifted: 0.31999999999999995,
+  down: 1012,
+  sound: 'bottle.down',
+  ticks: [ 1011 ]
+}
+
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > only the paid whiskey_bottle arrives, through the normal shop slide 2356ms
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a bill dropped on settled shards follows the same path as on clear felt 79ms
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a die dropped on settled shards follows the same path as on clear felt 66ms
+ ✓  unit  tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a stack of bills thrown at the glass at 5 m/s breaks nothing 63ms
+ ✓  unit  tests/shop.finewallet.test.ts > shop.finewallet: the engine, its wallet the game's view (B8563) > THE STEP IT IS ASKED: the wallet is still the view, the fine is asked once, and what may be spent is less by the fine; THE NEXT: the view has it, nothing is taken twice 3ms
+ ✓  unit  tests/shop.finewallet.test.ts > shop.finewallet: the engine, its wallet the game's view (B8563) > THE GAME REFUSES OR NEVER STEPS (an interruption): the view is as it was, and so are the wallet and what may be spent; nothing is held apart 0ms
+ ✓  unit  tests/shop.finewallet.test.ts > shop.finewallet: the engine, its wallet the game's view (B8563) > A ROLL TO BREAK: no loose stack and one roll; the wallet stays no stack and one roll, one fine is asked with no roll named (the game breaks it), and what may be spent is the roll less the fine 1ms
+ ✓  unit  tests/shop.finewallet.test.ts > shop.finewallet: the engine, its wallet the game's view (B8563) > THE BARE FELT: no stack and no roll before him, 200 dollars in the pot: no fine is asked, the pot is not touched, the wallet is the view 0ms
+ ✓  unit  tests/shop.finewallet.test.ts > shop.finewallet: the engine, its wallet the game's view (B8563) > TOO LITTLE FOR BOTH, AN ORDER OF THE SAME STEP: one stack, a beer ordered, then the fine: the fine is asked, the beer's price is not (buy.short), and the wallet is still the view's one stack 3ms
+ ✓  unit  tests/shop.finewallet.test.ts > shop.finewallet: the engine, its wallet the game's view (B8563) > ENOUGH FOR BOTH, AN ORDER OF THE SAME STEP: the fine's stacks and one more: the fine and the beer's price are both asked, in that order, once each, and the wallet is still the view 1ms
+ ✓  unit  tests/shop.finewallet.test.ts > shop.finewallet: the engine, its wallet the game's view (B8563) > A SHOP THAT STANDS ALONE takes the fine at once, as before: ten stacks are nine on the step it is asked; no loose stack and a roll are the roll's change 1ms
+stdout | tests/shop.finewallet.test.ts > shop.finewallet: a night with the game, Sal's third step (B8563) > ALL THREE TICKS: asked (the wallet is the view, what may be spent is less by the fine), counted by the game on the next step with the stamp of the asking's tick (the wallet is the view, once less), the row of the fine on the third; on no tick of the night does the wallet differ from the view
+MEASURED night.later seed 93, his third step on tick 140: the fine asked on tick 846 (wallet 200, view 200, may spend 190); counted on 847 (wallet 190, view 190); the row on 848.
+
+stdout | tests/shop.finewallet.test.ts > shop.finewallet: a night with the game, Sal's third step (B8563) > ONE FINE, ONE ANSWER, ON THE MATCHING TAKE: the game counts one fine in the night, and temper.sal.3 is said once, on the tick his hand has the last stack of that very spend
+MEASURED the take of the fine spent on 846: his hand has it and temper.sal.3 is said on tick 993.
+
+stdout | tests/shop.finewallet.test.ts > shop.finewallet: a night with the game, Sal's third step (B8563) > INTERRUPTED BEFORE THE GAME COUNTS IT: the player leaves on the step the spend comes to the game: no fine is counted, none is said, no row, and the wallet is the view on every tick
+MEASURED the leave on the step after tick 846: spends refused by the game 0; the player's dollars 200 before and 200 after.
+
+ ✓  unit  tests/shop.finewallet.test.ts > shop.finewallet: a night with the game, Sal's third step (B8563) > ALL THREE TICKS: asked (the wallet is the view, what may be spent is less by the fine), counted by the game on the next step with the stamp of the asking's tick (the wallet is the view, once less), the row of the fine on the third; on no tick of the night does the wallet differ from the view 2ms
+ ✓  unit  tests/shop.finewallet.test.ts > shop.finewallet: a night with the game, Sal's third step (B8563) > ONE FINE, ONE ANSWER, ON THE MATCHING TAKE: the game counts one fine in the night, and temper.sal.3 is said once, on the tick his hand has the last stack of that very spend 1ms
+ ✓  unit  tests/shop.finewallet.test.ts > shop.finewallet: a night with the game, Sal's third step (B8563) > INTERRUPTED BEFORE THE GAME COUNTS IT: the player leaves on the step the spend comes to the game: no fine is counted, none is said, no row, and the wallet is the view on every tick 568ms
+ ✓  unit  tests/shop.finewallet.test.ts > shop.finewallet: a night with the game, Sal's third step (B8563) > INTERRUPTED AFTER THE GAME COUNTED IT: the player leaves on the next step: the fine is counted once and stays counted, no second is asked, none is said without the take, and the wallet is the view on every tick 492ms
+stdout | tests/shop.vincekeeps.test.ts > Vince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6) > three sprays at Vince raise temper.vince.3 on the third, and on that tick the can is named: world.shop.taken, gone and usedUp, for one tick
+MEASURE the take: tick 1955; away from tick 1956; hand_ended tick 5825; back tick 5825; at rest tick 5852 at (-0.151, 0.828, 0.044) on table
+
+ ✓  unit  tests/shop.vincekeeps.test.ts > Vince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6) > three sprays at Vince raise temper.vince.3 on the third, and on that tick the can is named: world.shop.taken, gone and usedUp, for one tick 8ms
+ ✓  unit  tests/shop.vincekeeps.test.ts > Vince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6) > the table takes it out of his hand on its next step: the thing is away, the left hand holds nothing, and the shop takes no use of it while Vince has it 1ms
+ ✓  unit  tests/shop.vincekeeps.test.ts > Vince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6) > on the tick the game ends the hand it is given back: world.shop.back for one tick from his hand, the row of world.shop.kept gone, the mark off; it comes to lie on the felt 1ms
+ ✓  unit  tests/shop.vincekeeps.test.ts > Vince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6) > played again from the start the same ticks are read (a clean replay), and a new night has nothing of it 11662ms
+ ✓  unit  tests/shop.vincekeeps.test.ts > what he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night) > an order of three darts, one of them stuck in the board (away): the two in the room are taken, the stuck one is not; they are given back 12 ticks apart 6ms
+ ✓  unit  tests/shop.vincekeeps.test.ts > what he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night) > the hand ends on the tick after the take, before the table has set it away: it is given back once it is away, not lost 1ms
+ ✓  unit  tests/shop.vincekeeps.test.ts > what he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night) > a thing the table never set away is not given back: its row is dropped after the hand's end and nothing is said 0ms
+ ✓  unit  tests/shop.vincekeeps.test.ts > what he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night) > an order with nothing in the room, and a world where his system writes no hand: nothing is taken; a thing given back with no hand comes down over the felt before the player 0ms
+stdout | tests/shop.paid-bottle-after-check.test.ts > what he paid for stands after his check > the paid whiskey bottle laid before him by his left arm is on the table, whole, after the hand
+BR START: card $200, seat $200, pot $30 (3 stacks), his money at rest 16 things 20 units, past the line none; stage ante, turn null, to call 0, pending You/ante, step 5, hand 1, tick 253; active right
+BR 1 HIS ANTE: ante -> {"do":"push_stacks","stacks":1} (try 1); card $200, seat $200, pot $30 (3 stacks), his money at rest 16 things 20 units, past the line none; stage ante, turn null, to call 0, pending You/ante, step 5, hand 1, tick 253
+BR     his money short of the line: roll.You.0 5u (-0.165, 0.767, 0.292); stack.You.14 1u (-0.330, 0.785, 0.286); stack.You.12 1u (-0.330, 0.779, 0.284); stack.You.13 1u (-0.270, 0.779, 0.346); stack.You.10 1u (-0.329, 0.773, 0.285); stack.You.11 1u (-0.270, 0.773, 0.346); stack.You.8 1u (-0.328, 0.767, 0.285); stack.You.9 1u (-0.269, 0.767, 0.344); stack.You.6 1u (-0.328, 0.761, 0.286); stack.You.7 1u (-0.270, 0.761, 0.345); stack.You.4 1u (-0.327, 0.755, 0.284); stack.You.5 1u (-0.272, 0.755, 0.346); stack.You.2 1u (-0.327, 0.749, 0.283); stack.You.3 1u (-0.271, 0.749, 0.347); stack.You.0 1u (-0.330, 0.743, 0.285); stack.You.1 1u (-0.269, 0.743, 0.346)
+BR     picks stack.You.14; gathered first short of the line: none
+BR     t314 grab stack.You.14: the left hand has stack.You.14
+BR     t431 put stack.You.14 with the pointer over (0.000, 0.090): air at (-0.007, 0.773, 0.092), 0.092 m from the middle (line 0.16); moves so far 0
+BR 1 HIS ANTE:   read by the game: 505:{"do":"push_stacks","stacks":1}; step 5 -> 6; things not money moved over 1 mm: none
+BR 1 HIS ANTE: REACHED in 252 ticks; happenings since: ante_paid
+BR 1 HIS ANTE:   card $190, seat $190, pot $40 (4 stacks), his money at rest 15 things 19 units, past the line none; stage ante, turn null, to call 0, pending Sal/shuffle, step 6, hand 1, tick 505
+BR 2a TO THE LEFT RAIL (left): PRESS on whiskey_bottle at (0.328, 0.880, 0.199), the pointer's hand left (plain took nothing and moved nothing; again with E held): wrists R (0.140, 0.863, 0.520) L (0.275, 0.850, 0.102); taken 49 ticks after the button by the right hand; another thing in a hand: none; the table's push rule on it first met never (0 ticks); it moved 0.0 mm before the hold
+BR 2a TO THE LEFT RAIL (left):   the hand's plan on the tick after the button up: right: (-0.140, 0.980, 0.135) in 14 -> (-0.140, 0.809, 0.135) in 12 -> stay in 3 -> (-0.140, 0.809, 0.135) in 6 -> (-0.140, 0.859, 0.135) in 8 -> (-0.140, 0.859, 0.135) in 5
+BR 2a TO THE LEFT RAIL (left): LET GO with the pointer over (-0.23, 0.5), held at (-0.271, 1.053, 0.384) [pointer put over the place 1 times, 0.0000 of the picture off it; E let go after the take]: it lies table at (-0.236, 0.880, 0.093), 407 mm from that place, 0.253 m from the table's middle, upright 1.000, broken false, asleep true; hands L null R null; other things moved over 1 mm: card.1 card 346.9 mm to table (-0.260, 0.741, -0.110); card.3 card 785.5 mm to table (0.000, 0.740, 0.418); card.6 card 791.5 mm to table (0.074, 0.740, 0.418); card.7 card 363.5 mm to table (-0.260, 0.740, -0.088); card.8 card 284.6 mm to man (0.015, 1.006, -0.466); card.9 card 1.5 mm to table (-0.027, 0.741, -0.367); card.10 card 786.4 mm to table (-0.074, 0.740, 0.418); card.11 card 1.8 mm to table (-0.027, 0.742, -0.367); card.12 card 1.8 mm to table (-0.027, 0.742, -0.367); card.13 card 1.8 mm to table (-0.027, 0.742, -0.367); card.14 card 804.3 mm to table (0.148, 0.740, 0.418); card.15 card 668.0 mm to man (0.457, 1.002, 0.015); card.16 card 2.4 mm to table (-0.027, 0.743, -0.367); card.17 card 2.4 mm to table (-0.027, 0.743, -0.367); card.18 card 2.4 mm to table (-0.027, 0.743, -0.367); card.19 card 279.5 mm to man (-0.015, 1.006, -0.467); card.20 card 2.7 mm to table (-0.027, 0.743, -0.367); card.21 card 2.7 mm to table (-0.027, 0.744, -0.367); card.22 card 794.3 mm to table (-0.148, 0.740, 0.418); card.23 card 644.8 mm to man (0.461, 0.999, -0.029); card.24 card 3.3 mm to table (-0.027, 0.744, -0.367); card.25 card 3.3 mm to table (-0.027, 0.744, -0.367); card.26 card 675.0 mm to man (0.459, 0.998, 0.029); card.27 card 3.6 mm to table (-0.027, 0.745, -0.367); card.28 card 3.6 mm to table (-0.027, 0.745, -0.367); card.29 card 278.3 mm to man (0.000, 1.007, -0.466); card.30 card 658.3 mm to man (0.457, 1.003, -0.000); card.31 card 277.4 mm to man (0.029, 1.002, -0.468); card.32 card 331.0 mm to table (-0.260, 0.741, -0.132); card.33 card 4.8 mm to table (-0.027, 0.745, -0.367); card.34 card 4.8 mm to table (-0.027, 0.746, -0.367); card.35 card 4.8 mm to table (-0.027, 0.746, -0.367); card.36 card 4.8 mm to table (-0.027, 0.746, -0.367); card.37 card 4.8 mm to table (-0.027, 0.746, -0.367); card.38 card 4.8 mm to table (-0.027, 0.747, -0.367); card.39 card 4.8 mm to table (-0.027, 0.747, -0.367); card.40 card 4.8 mm to table (-0.027, 0.747, -0.367); card.41 card 4.8 mm to table (-0.027, 0.748, -0.367); card.42 card 380.9 mm to table (-0.260, 0.740, -0.066); card.43 card 5.1 mm to table (-0.027, 0.748, -0.367); card.44 card 269.8 mm to man (-0.029, 1.003, -0.470); card.45 card 5.4 mm to table (-0.027, 0.748, -0.367); card.46 card 5.4 mm to table (-0.027, 0.749, -0.367); card.47 card 5.4 mm to table (-0.027, 0.749, -0.367); card.48 card 648.6 mm to man (0.458, 1.002, -0.015); card.49 card 5.7 mm to table (-0.027, 0.749, -0.367); card.50 card 316.0 mm to table (-0.260, 0.741, -0.154); card.51 card 6.0 mm to table (-0.027, 0.749, -0.367); the table's rows on it: 1164:activity; moves read by the game: 1164:{"do":"thing","name":"bottle.pickup","man":null,"happenedTick":1163}
+BR 2a TO THE LEFT RAIL (left):   before: card $190, seat $190, pot $40 (4 stacks), his money at rest 15 things 19 units, past the line none; stage ante, turn null, to call 0, pending Sal/deal, step 7, hand 1, tick 575
+BR 2a TO THE LEFT RAIL (left):   after:  card $190, seat $190, pot $40 (4 stacks), his money at rest 15 things 19 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 1569
+BR 2b RECOVERED (right): PRESS on whiskey_bottle at (-0.236, 0.880, 0.093), the pointer's hand right (plain took nothing and moved nothing; again with E held): wrists R (-0.165, 0.850, 0.004) L (-0.140, 0.825, 0.520); taken 43 ticks after the button by the right hand; another thing in a hand: none; the table's push rule on it first met never (0 ticks); it moved 0.0 mm before the hold
+BR 2b RECOVERED (right):   the hand's plan on the tick after the button up: right: (0.351, 0.809, 0.331) in 12 -> stay in 3 -> (0.351, 0.809, 0.331) in 6 -> (0.351, 0.862, 0.331) in 8 -> (0.351, 0.862, 0.361) in 5
+BR 2b RECOVERED (right): LET GO with the pointer over (0.3, 0.24), held at (0.300, 0.910, 0.240) [pointer put over the place 1 times, 0.0000 of the picture off it; E let go after the take]: it lies table at (0.300, 0.880, 0.240), 0 mm from that place, 0.384 m from the table's middle, upright 1.000, broken false, asleep true; hands L null R null; other things moved over 1 mm: none; the table's rows on it: 2222:activity; moves read by the game: 2064:{"do":"thing","name":"lean.cards","man":"Vince","happenedTick":2063} 2222:{"do":"thing","name":"bottle.pickup","man":null,"happenedTick":2221}
+BR 2b RECOVERED (right):   before: card $190, seat $190, pot $40 (4 stacks), his money at rest 15 things 19 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 1639
+BR 2b RECOVERED (right):   after:  card $190, seat $190, pot $40 (4 stacks), his money at rest 15 things 19 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 2613
+BR 2c TO THE LEFT RAIL (right): PRESS on whiskey_bottle at (0.300, 0.880, 0.240), the pointer's hand right (plain took nothing and moved nothing; again with E held): wrists R (0.407, 0.854, 0.210) L (-0.140, 0.825, 0.520); taken 43 ticks after the button by the right hand; another thing in a hand: none; the table's push rule on it first met never (0 ticks); it moved 0.0 mm before the hold
+BR 2c TO THE LEFT RAIL (right):   the hand's plan on the tick after the button up: right: (-0.140, 0.980, 0.135) in 14 -> (-0.140, 0.809, 0.135) in 12 -> stay in 3 -> (-0.140, 0.809, 0.135) in 6 -> (-0.140, 0.859, 0.135) in 8 -> (-0.140, 0.859, 0.135) in 5
+BR 2c TO THE LEFT RAIL (right): LET GO with the pointer over (-0.23, 0.5), held at (-0.271, 1.053, 0.384) [pointer put over the place 1 times, 0.0000 of the picture off it; E let go after the take]: it lies table at (-0.236, 0.880, 0.093), 407 mm from that place, 0.253 m from the table's middle, upright 1.000, broken false, asleep true; hands L null R null; other things moved over 1 mm: none; the table's rows on it: 3266:activity; moves read by the game: 3266:{"do":"thing","name":"bottle.pickup","man":null,"happenedTick":3265}
+BR 2c TO THE LEFT RAIL (right):   before: card $190, seat $190, pot $40 (4 stacks), his money at rest 15 things 19 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 2683
+BR 2c TO THE LEFT RAIL (right):   after:  card $190, seat $190, pot $40 (4 stacks), his money at rest 15 things 19 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 3671
+BR 2d RECOVERED (left): PRESS on whiskey_bottle at (-0.236, 0.880, 0.093), the pointer's hand left (plain took nothing and moved nothing; again with E held): wrists R (0.140, 0.863, 0.520) L (-0.341, 0.870, 0.053); taken 43 ticks after the button by the left hand; another thing in a hand: none; the table's push rule on it first met never (0 ticks); it moved 0.0 mm before the hold
+BR 2d RECOVERED (left):   the hand's plan on the tick after the button up: left: (0.199, 0.809, 0.267) in 12 -> stay in 3 -> (0.199, 0.809, 0.267) in 6 -> (0.199, 0.862, 0.267) in 8 -> (0.199, 0.862, 0.267) in 5
+BR 2d RECOVERED (left): LET GO with the pointer over (0.3, 0.24), held at (0.300, 0.910, 0.240) [pointer put over the place 1 times, 0.0000 of the picture off it; E let go after the take]: it lies table at (0.300, 0.880, 0.240), 0 mm from that place, 0.384 m from the table's middle, upright 1.000, broken false, asleep true; hands L null R null; other things moved over 1 mm: none; the table's rows on it: 4336:activity; moves read by the game: 4336:{"do":"thing","name":"bottle.pickup","man":null,"happenedTick":4335}
+BR 2d RECOVERED (left):   before: card $190, seat $190, pot $40 (4 stacks), his money at rest 15 things 19 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 3753
+BR 2d RECOVERED (left):   after:  card $190, seat $190, pot $40 (4 stacks), his money at rest 15 things 19 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 4727
+BR 3 BREAK: E and a press: taken 43 ticks after the button; swept right over 10 ticks and let go at (0.532, 0.998, 0.215) going 1.36 m/s on the tick after; at rest shards at (1.122, 0.140, 0.531), broken true
+BR t5621 ORDERS none -> whiskey_bottle; card $170
+BR t5924 ORDERS whiskey_bottle -> none; card $170
+BR t6074 bought.1 whiskey_bottle: made -> air path=true held=null asleep=false at (0.191, 0.980, -0.525)
+BR t6153 bought.1 whiskey_bottle: air path=true held=null asleep=false -> table path=false held=null asleep=true at (0.220, 0.880, 0.130)
+BR 4 BOUGHT: BOUGHT whiskey_bottle ($20): the card $190 to $170; the game's seat $190 to $170; tag 0, tile 24, Buy 24, Back 24 ticks; orders whiskey_bottle; tick 5823
+BR 4 BOUGHT BAR met: a hand holds the house card after the press, F and Tab: true (asked true)
+BR 4 BOUGHT BAR met: whiskey_bottle: the tag (0) and the tile (24) pick it and take no dollar: ["detail","whiskey_bottle",190] (asked ["detail","whiskey_bottle",190])
+BR 4 BOUGHT BAR met: whiskey_bottle: the press on Buy (24 ticks after the button) takes its price of $20 from the card's dollars, no more and no less: 20 (asked 20)
+BR 4 BOUGHT BAR met: the card put down: no hand holds a thing and the card lies on the table: [null,null,"table"] (asked [null,null,"table"])
+BR 4 BOUGHT BAR met: no press named shop.buy:<item> among the hands' presses (each order is the card's own Buy): [] (asked [])
+BR t6926 bought.1 whiskey_bottle: table path=false held=null asleep=true -> hand path=false held=right asleep=false at (0.220, 0.880, 0.130)
+BR 5a NEW ONE MOVED: PRESS on bought.1 at (0.220, 0.880, 0.130), the pointer's hand right (plain took nothing and moved nothing; again with E held): wrists R (0.324, 0.863, 0.088) L (-0.140, 0.825, 0.520); taken 43 ticks after the button by the right hand; another thing in a hand: none; the table's push rule on it first met never (0 ticks); it moved 0.0 mm before the hold
+BR t7207 bought.1 whiskey_bottle: hand path=false held=right asleep=false -> air path=true held=null asleep=false at (-0.249, 1.031, 0.457)
+BR t7224 bought.1 whiskey_bottle: air path=true held=null asleep=false -> table path=false held=null asleep=true at (0.152, 0.880, 0.298)
+BR 5a NEW ONE MOVED:   the hand's plan on the tick after the button up: none
+BR 5a NEW ONE MOVED: LET GO with the pointer over (-0.23, 0.5), held at (-0.254, 1.031, 0.459) [pointer put over the place 1 times, 0.0000 of the picture off it; E let go after the take]: it lies table at (0.152, 0.880, 0.298), 432 mm from that place, 0.334 m from the table's middle, upright 1.000, broken false, asleep true; hands L null R null; other things moved over 1 mm: none; the table's rows on it: 6926:activity,6978:activity; moves read by the game: 6926:{"do":"thing","name":"bottle.pickup","man":null,"happenedTick":6925}
+BR 5a NEW ONE MOVED:   before: card $170, seat $170, pot $40 (4 stacks), his money at rest 13 things 17 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 6343
+BR 5a NEW ONE MOVED:   after:  card $170, seat $170, pot $40 (4 stacks), his money at rest 13 things 17 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 7314
+BR t7979 bought.1 whiskey_bottle: table path=false held=null asleep=true -> hand path=false held=left asleep=false at (0.152, 0.880, 0.298)
+BR 5b NEW ONE RECOVERED: PRESS on bought.1 at (0.152, 0.880, 0.298), the pointer's hand left (plain took nothing and moved nothing; again with E held): wrists R (0.139, 0.860, 0.525) L (0.087, 0.850, 0.208); taken 43 ticks after the button by the left hand; another thing in a hand: none; the table's push rule on it first met never (0 ticks); it moved 0.0 mm before the hold
+BR t8275 bought.1 whiskey_bottle: hand path=false held=left asleep=false -> table path=false held=null asleep=false at (-0.046, 0.881, 0.339)
+BR t8293 bought.1 whiskey_bottle: table path=false held=null asleep=false -> table path=false held=null asleep=true at (-0.046, 0.880, 0.398)
+BR 5b NEW ONE RECOVERED:   the hand's plan on the tick after the button up: left: (-0.130, 0.809, 0.401) in 12 -> stay in 3 -> (-0.130, 0.809, 0.401) in 6 -> (-0.130, 0.859, 0.401) in 8 -> (-0.130, 0.859, 0.401) in 5
+BR 5b NEW ONE RECOVERED: LET GO with the pointer over (0.3, 0.24), held at (0.180, 0.910, 0.433) [pointer put over the place 1 times, 0.0000 of the picture off it; E let go after the take]: it lies table at (-0.046, 0.880, 0.398), 381 mm from that place, 0.401 m from the table's middle, upright 1.000, broken false, asleep true; hands L null R null; other things moved over 1 mm: none; the table's rows on it: 7979:activity; moves read by the game: 7979:{"do":"thing","name":"bottle.pickup","man":null,"happenedTick":7978}
+BR 5b NEW ONE RECOVERED:   before: card $170, seat $170, pot $40 (4 stacks), his money at rest 13 things 17 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 7396
+BR 5b NEW ONE RECOVERED:   after:  card $170, seat $170, pot $40 (4 stacks), his money at rest 13 things 17 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 8383
+BR 6 THE HAND: turn -> {"do":"knock"} (try 1); card $170, seat $170, pot $40 (4 stacks), his money at rest 13 things 17 units, past the line none; stage before_draw, turn You, to call 0, pending You/turn, step 11, hand 1, tick 8383
+BR 6 THE HAND:   read by the game: 8423:{"do":"knock"}; step 11 -> 12; things not money moved over 1 mm: none
+BR 6 THE HAND: draw -> {"do":"knock"} (try 1); card $170, seat $170, pot $40 (4 stacks), his money at rest 13 things 17 units, past the line none; stage draw, turn You, to call 0, pending You/draw, step 16, hand 1, tick 9053
+BR 6 THE HAND:   read by the game: 9093:{"do":"knock"}; step 16 -> 17; things not money moved over 1 mm: none
+BR 6 THE HAND: turn -> {"do":"push_stacks","stacks":2} (try 1); card $170, seat $170, pot $60 (6 stacks), his money at rest 13 things 17 units, past the line none; stage after_draw, turn You, to call 2, pending You/turn, step 21, hand 1, tick 9786
+BR     his money short of the line: roll.You.0 5u (-0.165, 0.767, 0.292); stack.You.13 1u (-0.270, 0.779, 0.346); stack.You.11 1u (-0.270, 0.773, 0.346); stack.You.8 1u (-0.328, 0.767, 0.285); stack.You.9 1u (-0.269, 0.767, 0.344); stack.You.6 1u (-0.328, 0.761, 0.286); stack.You.7 1u (-0.270, 0.761, 0.345); stack.You.4 1u (-0.327, 0.755, 0.284); stack.You.5 1u (-0.272, 0.755, 0.346); stack.You.2 1u (-0.327, 0.749, 0.283); stack.You.3 1u (-0.271, 0.749, 0.347); stack.You.0 1u (-0.330, 0.743, 0.285); stack.You.1 1u (-0.269, 0.743, 0.346)
+BR     picks stack.You.13,stack.You.11; gathered first short of the line: stack.You.13
+BR     t9847 grab stack.You.13: the left hand has stack.You.13
+BR     t9977 put stack.You.13 with the pointer over (-0.120, 0.235): air at (-0.261, 0.795, 0.337), 0.426 m from the middle (line 0.16); moves so far 16
+BR     t10038 grab stack.You.11: the left hand has stack.You.13
+BR     t10168 put stack.You.13 with the pointer over (0.000, 0.090): table at (-0.005, 0.755, 0.060), 0.060 m from the middle (line 0.16); moves so far 16
+BR     t10229 grab stack.You.13: the left hand has stack.You.13
+BR     t10359 put stack.You.13 with the pointer over (-0.050, 0.090): table at (-0.061, 0.755, 0.068), 0.091 m from the middle (line 0.16); moves so far 16
+BR 6 THE HAND:   read by the game: 10436:{"do":"push_stacks","stacks":1}; step 21 -> 21; things not money moved over 1 mm: none
+BR 6 THE HAND: turn -> {"do":"push_stacks","stacks":2} (try 2); card $170, seat $170, pot $60 (6 stacks), his money at rest 13 things 17 units, past the line stack.You.13; stage after_draw, turn You, to call 2, pending You/turn, step 21, hand 1, tick 10581
+BR     his money short of the line: roll.You.0 5u (-0.165, 0.767, 0.292); stack.You.11 1u (-0.270, 0.773, 0.346); stack.You.8 1u (-0.328, 0.767, 0.285); stack.You.9 1u (-0.269, 0.767, 0.344); stack.You.6 1u (-0.328, 0.761, 0.286); stack.You.7 1u (-0.270, 0.761, 0.345); stack.You.4 1u (-0.327, 0.755, 0.284); stack.You.5 1u (-0.272, 0.755, 0.346); stack.You.2 1u (-0.327, 0.749, 0.283); stack.You.3 1u (-0.271, 0.749, 0.347); stack.You.0 1u (-0.330, 0.743, 0.285); stack.You.1 1u (-0.269, 0.743, 0.346)
+BR     picks stack.You.11,stack.You.8; gathered first short of the line: stack.You.11
+BR     t10642 grab stack.You.11: the left hand has stack.You.11
+BR     t10772 put stack.You.11 with the pointer over (-0.120, 0.235): table at (-0.274, 0.773, 0.266), 0.382 m from the middle (line 0.16); moves so far 17
+BR     t10833 grab stack.You.8: the left hand has stack.You.8
+BR     t10963 put stack.You.8 with the pointer over (0.000, 0.090): table at (-0.008, 0.761, 0.060), 0.060 m from the middle (line 0.16); moves so far 17
+BR     t11024 grab stack.You.11: the left hand has stack.You.11
+BR     t11154 put stack.You.11 with the pointer over (0.050, 0.090): table at (0.048, 0.767, 0.063), 0.079 m from the middle (line 0.16); moves so far 17
+BR 6 THE HAND:   read by the game: 11231:{"do":"push_stacks","stacks":2}; step 21 -> 22; things not money moved over 1 mm: none
+BR 6 THE HAND: show -> {"do":"show"} (try 1); card $150, seat $150, pot $120 (12 stacks), his money at rest 11 things 15 units, past the line none; stage showdown, turn You, to call 0, pending You/show, step 26, hand 1, tick 11773
+BR t11791 bought.1 whiskey_bottle: table path=false held=null asleep=true -> table path=false held=null asleep=false at (-0.049, 0.880, 0.398)
+BR t11802 bought.1 whiskey_bottle: table path=false held=null asleep=false -> table path=false held=null asleep=true at (-0.052, 0.880, 0.398)
+BR     grab fan.You: not on his picture (0.00,-1.06); the look dragged, on it now: true
+BR t11946 bought.1 whiskey_bottle: table path=false held=null asleep=true -> table path=false held=null asleep=false at (-0.052, 0.880, 0.398)
+BR     t11946 grab fan.You: the left hand has fan.You
+BR t11952 bought.1 whiskey_bottle: table path=false held=null asleep=false -> table path=false held=null asleep=true at (-0.052, 0.880, 0.398)
+BR 6 THE HAND:   read by the game: 12050:{"do":"show_cards_to","men":["Vince","Sal"]} 12053:{"do":"show"}; step 26 -> 27; things not money moved over 1 mm: bought.1 whiskey_bottle 5.6 mm to table (-0.052, 0.880, 0.398)
+BR 6 THE HAND: REACHED in 4890 ticks; happenings since: move, turn_started, line_said, betting_round_ended, draw_started, draw_turn_started, cards_swapped, betting_round_started, move_refused, nudge_due, thing_done:stare.start, thing_done:stare.end, showdown_started, hand_shown:pair of fives, cards_seen, hand_shown:seven high, hand_shown:pair of tens, hand_shown:pair of nines, pot_ended, pot_pushed, hand_ended
+BR 6 THE HAND:   card $150, seat $150, pot $0 (0 stacks), his money at rest 11 things 15 units, past the line none; stage none, turn null, to call 0, pending Sal/start_hand, step 32, hand 1, tick 13273
+BR 7 THE NEXT ANTE: ante -> {"do":"push_stacks","stacks":1} (try 1); card $150, seat $150, pot $30 (3 stacks), his money at rest 11 things 15 units, past the line none; stage ante, turn null, to call 0, pending You/ante, step 36, hand 2, tick 13529
+BR     his money short of the line: roll.You.0 5u (-0.165, 0.767, 0.292); stack.You.13 1u (-0.328, 0.767, 0.284); stack.You.9 1u (-0.269, 0.767, 0.344); stack.You.6 1u (-0.328, 0.761, 0.286); stack.You.7 1u (-0.270, 0.761, 0.345); stack.You.4 1u (-0.327, 0.755, 0.284); stack.You.5 1u (-0.272, 0.755, 0.346); stack.You.2 1u (-0.327, 0.749, 0.283); stack.You.3 1u (-0.271, 0.749, 0.347); stack.You.0 1u (-0.330, 0.743, 0.285); stack.You.1 1u (-0.269, 0.743, 0.346)
+BR     picks stack.You.13; gathered first short of the line: none
+BR     t13590 grab stack.You.13: the left hand has stack.You.13
+BR     t13708 put stack.You.13 with the pointer over (0.000, 0.090): air at (-0.012, 0.773, 0.122), 0.123 m from the middle (line 0.16); moves so far 22
+BR 7 THE NEXT ANTE:   read by the game: 13783:{"do":"push_stacks","stacks":1}; step 36 -> 37; things not money moved over 1 mm: none
+BR 7 THE NEXT ANTE: REACHED in 810 ticks; happenings since: hand_started, ante_called, line_said, ante_paid, shuffle_started, deal_started
+BR 7 THE NEXT ANTE:   card $140, seat $140, pot $40 (4 stacks), his money at rest 10 things 14 units, past the line none; stage deal, turn null, to call 0, pending Sal/finish_deal, step 39, hand 2, tick 14083
+BR END: card $140, seat $140, pot $40 (4 stacks), his money at rest 10 things 14 units, past the line none; stage deal, turn null, to call 0, pending Sal/finish_deal, step 39, hand 2, tick 14083; the card $190 to $140, the seat $190 to $140; happenings that name him: 0
+
+ ✓  unit  tests/shop.paid-bottle-after-check.test.ts > what he paid for stands after his check > the paid whiskey bottle laid before him by his left arm is on the table, whole, after the hand 37607ms
+ ✓  unit  tests/shop.temper.test.ts > shop.temper — escalating hands-on-men reaction state machine > walks Sal from 0 -> 1 -> 2 -> 3 (fines 1 stack) and cools back down to 0 9ms
+ ✓  unit  tests/shop.temper.test.ts > shop.temper — escalating hands-on-men reaction state machine > Sal lets fine go on bare felt when player has too little non-pot money (even with pot money) and does not raise temper.sal.3 1ms
+ ✓  unit  tests/shop.temper.test.ts > shop.temper — escalating hands-on-men reaction state machine > Vince confiscates a held non-alwaysComeBack item at step 3 until hand ends, and dodges/blocks otherwise 5ms
+ ✓  unit  tests/shop.temper.test.ts > shop.temper — escalating hands-on-men reaction state machine > Donnie answers back lightly at step 3 (returns slap/pat on bare hand or throws peanut otherwise) without moving view or injuring 18ms
+ ✓  unit  tests/shop.temper.test.ts > shop.temper — escalating hands-on-men reaction state machine > deduplicates identical events within talk.betweenCausesSeconds and ignores temper 0 events for cooling 1ms
+stdout | tests/table.glass-return.test.ts > miss: Donnie puts back only his glass, without buying a drink
+{
+  label: 'miss',
+  reach: 0,
+  carried: 0,
+  peak: 0,
+  owners: [],
+  at: [ 0.398, 0.7825, -0.143 ],
+  fill: 0.5,
+  nearby: [
+    [ 'glass.Donnie', 0.398, 0.7825, -0.143 ],
+    [ 'peanut_bowl', 0.4424803911271017, 0.765, -0.263 ],
+    [ 'card.50', 0.255, 0.7404499999999999, -0.11699999999999999 ],
+    [ 'card.51', 0.255, 0.74015, -0.139 ],
+    [ 'roll.Donnie.0', 0.462, 0.767, -0.019 ]
+  ],
+  pending: 'Sal',
+  due: 120,
+  business: 1511
+}
+
+ ✓  unit  tests/table.glass-return.test.ts > miss: Donnie puts back only his glass, without buying a drink 1401ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > never fines the bare felt or takes the pot 4ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > waits for the incident's own line and Sal's hands, then sends just one silent look 2ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > no reply after a refused debit, even with a later receipt 1ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > no reply after a purchase debit, even with a later receipt 1ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > no reply after a thrown debit, even with a later receipt 1ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > no reply after a late debit, even with a later receipt 0ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > ignores stale, partial, unrelated, empty and duplicate receipts, including another fine 1ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: protected 1ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: dropped 1ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: wrong order 1ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: wrong object 0ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: not taken 0ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: hand ended 0ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: caught 1ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > two pats still come back twice, even when the last words have already been spoken 1ms
+ ✓  unit  tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > one named peanut, not two, and no answer before its release 0ms
+stdout | tests/table.glass-return.test.ts > tip: Donnie puts back only his glass, without buying a drink
+{
+  label: 'tip',
+  reach: 40,
+  carried: 18,
+  peak: 0.02403884850525545,
+  owners: [ 'Donnie' ],
+  at: [ 0.4534327719506772, 0.7825, -0.1200389940580946 ],
+  fill: 0,
+  nearby: [
+    [ 'glass.Donnie', 0.4534327719506772, 0.7825, -0.1200389940580946 ],
+    [ 'peanut_bowl', 0.33768841969612867, 0.765, -0.143 ],
+    [ 'card.50', 0.255, 0.7404499999999999, -0.11699999999999999 ],
+    [ 'card.51', 0.255, 0.74015, -0.139 ],
+    [ 'roll.Donnie.0', 0.462, 0.767, -0.019 ]
+  ],
+  pending: 'Sal',
+  due: 120,
+  business: 1511
+}
+
+ ✓  unit  tests/table.glass-return.test.ts > tip: Donnie puts back only his glass, without buying a drink 936ms
+stdout | tests/table.glass-return.test.ts > break: Donnie puts back only his glass, without buying a drink
+{
+  label: 'break',
+  reach: 40,
+  carried: 19,
+  peak: 0.047731267890981366,
+  owners: [ 'Donnie' ],
+  at: [ 0.37503899405809465, 0.7825, -0.08756722804932279 ],
+  fill: 0,
+  nearby: [
+    [
+      'glass.Donnie',
+      0.37503899405809465,
+      0.7825,
+      -0.08756722804932279
+    ],
+    [ 'peanut_bowl', 0.4604920736712557, 0.765, -0.1568830297396903 ],
+    [ 'card.50', 0.255, 0.7404499999999999, -0.11699999999999999 ],
+    [ 'card.51', 0.255, 0.74015, -0.139 ]
+  ],
+  pending: 'Sal',
+  due: 120,
+  business: 1511
+}
+
+ ✓  unit  tests/table.glass-return.test.ts > break: Donnie puts back only his glass, without buying a drink 831ms
+ ✓  unit  tests/table.glass-return.test.ts > leaves a glass on the keys' spot through the drop and retrieves it exactly once afterward 107ms
+stdout | tests/table.glass-return.test.ts > Sal keeps the same exterior contact through a fall in any direction
+{
+  man: 'Sal',
+  maxStep: 0.024129727044653944,
+  slip: 1.2908327298137364e-16
+}
+
+ ✓  unit  tests/table.glass-return.test.ts > a blocked hand can span the hand boundary; a displacement alone does not spill or refill 92ms
+ ✓  unit  tests/table.glass-return.test.ts > Sal keeps the same exterior contact through a fall in any direction 54ms
+stdout | tests/table.glass-return.test.ts > Vince keeps the same exterior contact through a fall in any direction
+{
+  man: 'Vince',
+  maxStep: 0.024129727044653944,
+  slip: 1.2860374565861366e-16
+}
+
+stdout | tests/table.glass-return.test.ts > Donnie keeps the same exterior contact through a fall in any direction
+{
+  man: 'Donnie',
+  maxStep: 0.024129727044653944,
+  slip: 1.2415397860140698e-16
+}
+
+ ✓  unit  tests/table.glass-return.test.ts > Vince keeps the same exterior contact through a fall in any direction 47ms
+ ✓  unit  tests/table.glass-return.test.ts > Donnie keeps the same exterior contact through a fall in any direction 29ms
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Sal: full glass 316 hit Sal fast, 316 spill Sal 0.50 -> hands.drink.sal (liquid.thrown); dry glass 467 hit Sal fast -> hands.throw.sal (hit.body)
+
+ ✓  unit  tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 1463ms
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Vince: full glass 518 hit Vince fast, 518 spill Vince 0.50 -> hands.drink.vince (liquid.thrown); dry glass 668 hit Vince fast -> hands.throw.vince (hit.body)
+
+ ✓  unit  tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 795ms
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Donnie: full glass 318 hit Donnie fast, 318 spill Donnie 0.50 -> hands.drink.donnie (liquid.thrown); dry glass 467 hit Donnie fast -> hands.throw.donnie (hit.body)
+
+ ✓  unit  tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 545ms
+ ✓  unit  tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince at tick 300: one drink, then a floor break; the same shards cannot be picked up 352ms
+ ✓  unit  tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > a glass never filled, thrown at Sal: hands.throw once, no drink, no spill 274ms
+ ✓  unit  tests/shop.broken-cap.test.ts > broken orders count until the table sweeps them (B12335) > neither a new order nor a paid one can evict pieces; an intact order can still go 3ms
+ ✓  unit  tests/shop.broken-cap.test.ts > broken orders count until the table sweeps them (B12335) > an order placed during a hand waits unpaid for cleanup, then buys one lighter 29212ms
+stdout | tests/table.shards-tidy-mouse.test.ts > desktop whiskey on the floor, two more deals > clears pieces below the picture between hands, before the next deal
+B11182 {
+  watch: false,
+  smashes: [ 319 ],
+  start: [ 0.6214489205435177, -1.7599312692058493 ],
+  after: [ 0.6214489205435177, -1.7599312692058493 ],
+  deals: [ 6171, 11283 ],
+  gaps: 240,
+  seen: 0,
+  away: 4815,
+  where: 'away'
+}
+
+ ✓  unit  tests/table.shards-tidy-mouse.test.ts > desktop whiskey on the floor, two more deals > clears pieces below the picture between hands, before the next deal 26844ms
+stdout | tests/table.shards-tidy-mouse.test.ts > desktop whiskey on the floor, two more deals > leaves the pieces in place when the player looks down
+B11182 {
+  watch: true,
+  smashes: [ 319 ],
+  start: [ 0.6214489205435177, -1.7599312692058493 ],
+  after: [ 0.4124388835288385, -0.5863111681198201 ],
+  deals: [ 6171, 11283 ],
+  gaps: 240,
+  seen: 240,
+  away: -1,
+  where: 'shards'
+}
+
+ ✓  unit  tests/table.shards-tidy-mouse.test.ts > desktop whiskey on the floor, two more deals > leaves the pieces in place when the player looks down 13942ms
+ ×  unit  tests/shop.broken-cap.test.ts > broken orders count until the table sweeps them (B12335) > an expired order costs nothing and cannot revive after cleanup or a new press 25574ms
+   → expected 'BUY' to be 'ORDERED' // Object.is equality
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: back early on every clock phase 73ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: moving at contact on every clock phase 42ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: just seated on every clock phase 33ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: held lean on every clock phase 27ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: back early on every clock phase 30ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: moving at contact on every clock phase 30ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: just seated on every clock phase 27ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: held lean on every clock phase 23ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > uses the same bounded fallback for the hand and sound after a bad head sample 1ms
+stdout | tests/B15034/paid-shards.test.ts > Vince cannot confiscate a smashed order; it survives a watched payout and clears out of view at the next
+WATCHED true true {"tick":7953,"pending":{"actor":"You","what":"turn"},"spent":["beer"],"trace":[[1293,"shards",[2.433392748355938,0.03,0.13787446462280667]]],"ends":[6625],"missing":-1,"swept":-1,"gap":120,"where":"shards","events":["buy.card","buy.beer","hands.drink.donnie","hands.drink.vince","hands.drink.vince","temper.vince.2","hands.drink.vince"],"refused":[]}
+UNSEEN {"tick":10916,"pending":{"actor":"Sal","what":"start_hand"},"spent":["beer"],"trace":[[1293,"shards",[2.433392748355938,0.03,0.13787446462280667]],[10914,"none","away"]],"ends":[6625,10913],"missing":-1,"swept":10914,"gap":120,"where":"away","events":["buy.card","buy.beer","hands.drink.donnie","hands.drink.vince","hands.drink.vince","temper.vince.2","hands.drink.vince"],"refused":[]}
+
+ ✓  unit  tests/B15034/paid-shards.test.ts > Vince cannot confiscate a smashed order; it survives a watched payout and clears out of view at the next 10597ms
+ ✓  unit  tests/shop.closed-return.test.ts > chain: no grab on tracking return until open and a fresh squeeze 2134ms
+ ✓  unit  tests/shop.closed-return.test.ts > toothpick: no grab on tracking return until open and a fresh squeeze 443ms
+ ✓  unit  tests/shop.closed-return.test.ts > jacket: no grab on tracking return until open and a fresh squeeze 337ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/shop.broken-cap.test.ts > broken orders count until the table sweeps them (B12335) > an expired order costs nothing and cannot revive after cleanup or a new press
+AssertionError: expected 'BUY' to be 'ORDERED' // Object.is equality
+
+Expected: "ORDERED"
+Received: "BUY"
+
+ ❯ Object.order tests/shop.broken-cap.test.ts:85:30
+     83|     presses.push("shop.buy:lighter");
+     84|     play(3);
+     85|     expect(plate("lighter")).toBe("ORDERED");
+       |                              ^
+     86|     expect(play(20000, () => plate("lighter") !== "ORDERED" && lighter…
+     87|     expect(most, "bought objects, including the pieces").toBeLessThanO…
+ ❯ tests/shop.broken-cap.test.ts:152:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  1 failed | 84 passed (85)
+   Start at  01:02:39
+   Duration  103.44s (transform 5.49s, setup 0ms, import 28.36s, tests 175.11s, environment 1ms)
+
+Mon Dec 21 01:04:23 UTC 2026
+## agent/e-join-b15047
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8729993216 17397809152  34% /
+rc=1

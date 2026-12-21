@@ -1,0 +1,33 @@
+Mon Dec 21 01:05:39 UTC 2026
+cffc38bfc16d8275e5797dab0b920258e7bda684
+4d4db48b828002d92b10d843e447f7f2405b56ec
+## agent/e-join-b15047
+e4a379a76f34921af75bbc252fe741db46405a81 tests/buy-again/funded-expiry.test.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8731099136 17396703232  34% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 --reporter=verbose tests/buy-again/funded-expiry.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/buy-again/funded-expiry.test.ts > only a fresh paid order can deliver after eight broken beers block a lighter
+Before expiry only: refused moves [
+  '3259:knock_facing_a_bet',
+  '3638:out_of_turn',
+  '10362:too_many_cards'
+]
+
+ ✓  unit  tests/buy-again/funded-expiry.test.ts > only a fresh paid order can deliver after eight broken beers block a lighter 29430ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:05:42
+   Duration  33.37s (transform 3.01s, setup 0ms, import 3.78s, tests 29.43s, environment 0ms)
+
+Mon Dec 21 01:06:15 UTC 2026
+## agent/e-join-b15047
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8731082752 17396719616  34% /
+rc=0
