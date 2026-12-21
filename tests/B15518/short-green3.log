@@ -1,0 +1,20 @@
+
+> vr-poker@0.0.0 test
+> vitest run --project unit --maxWorkers=1 tests/B15518/short-after-price.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/night-flow
+
+stdout | tests/B15518/short-after-price.test.ts > a fresh A can confirm the last settled stack after Sal takes the other for a purchase
+B15518 transfer {"tick":11556,"paid":1,"refunds":[{"seat":"Donnie","stacks":1,"dollars":10}],"id":"stack.You.3","destinations":["Donnie"],"pot":12,"seats":[["Donnie",16],["You",0],["Vince",19],["Sal",17]]}
+B15518 {"offer":"stack.You.3","receipt":[{"tick":10968,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"quarters","spent":10844,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":0}],"at":11556,"moves":[{"do":"push_stacks","stacks":0}],"confirmed":true,"after":{"actor":"Sal","what":"turn"}}
+B15518 completion [{"kind":"move","seat":"You","round":"after_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":true,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":11556,"hand":1}]
+
+ ✓ |unit| tests/B15518/short-after-price.test.ts (2 tests) 25754ms
+   ✓ a fresh A can confirm the last settled stack after Sal takes the other for a purchase  25734ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  04:43:43
+   Duration  29.74s (transform 3.06s, setup 0ms, import 3.82s, tests 25.75s, environment 0ms)
+
