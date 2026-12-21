@@ -1,0 +1,682 @@
+{
+  "purpose": "Isolated line, not a game take. Both use the current offline mixer, facing -Z.",
+  "product": "c929271d399d4525e66ba2418a896f3c59b856ce",
+  "tree": "467c50a594affc3647277cbc05dcf42147b7e47d",
+  "observer": "3d721c307d8b7c5a8b5a3d9221185908d6f09d20",
+  "observerTree": "a9d75ab79b63bf087cbd6d56b631c6e2b65ed535",
+  "diff": [
+    "tests/B16227/listen.mjs"
+  ],
+  "node": "v20.20.2",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "native": {
+    "sha256": "7dbc7c6a83a4ab8b4e8c14bfa93c07dde82101aee23795de41d0de4b713301d2",
+    "count": 8980,
+    "xyzRangeM": [
+      [
+        0,
+        0
+      ],
+      [
+        1.2,
+        1.2
+      ],
+      [
+        0.8999999999999999,
+        0.9
+      ]
+    ]
+  },
+  "scripted": {
+    "sha256": "e941aa3db14593a135a22e379e7d273d4bbd10a6149a41477026cff3a48c8e80",
+    "seed": 1987,
+    "startTick": 2078,
+    "origin": 1668,
+    "hz": 60,
+    "row": {
+      "tick": 3746,
+      "action": "play",
+      "id": "D4.05",
+      "kind": "line",
+      "at": [
+        0.6654,
+        1.2062,
+        -0.0014
+      ],
+      "source": "Donnie.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Donnie",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    "talk": {
+      "lineId": "D4.05",
+      "speaker": "Donnie",
+      "what": "line",
+      "startTick": 3746,
+      "setOffTick": 3734,
+      "endTick": 3889,
+      "cutTick": null,
+      "momentId": "D4.m01"
+    },
+    "headSlices": 7857,
+    "lineXyzRangeM": [
+      [
+        0.000004,
+        0.122535
+      ],
+      [
+        1.154809,
+        1.199996
+      ],
+      [
+        0.899982,
+        0.915125
+      ]
+    ],
+    "lineDistinctP": 100
+  },
+  "caption": "I heard he doesn't even like Florida.",
+  "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+      "from": 0.03,
+      "to": 2.26
+    },
+    "firstWordAfterSound": 0.09,
+    "words": [
+      {
+        "w": "I",
+        "start": 0.12,
+        "end": 0.28
+      },
+      {
+        "w": "heard",
+        "start": 0.36,
+        "end": 0.6
+      },
+      {
+        "w": "he",
+        "start": 0.68,
+        "end": 0.76
+      },
+      {
+        "w": "doesn't",
+        "start": 0.84,
+        "end": 1
+      },
+      {
+        "w": "even",
+        "start": 1.08,
+        "end": 1.32
+      },
+      {
+        "w": "like",
+        "start": 1.4,
+        "end": 1.56
+      },
+      {
+        "w": "Florida.",
+        "start": 1.64,
+        "end": 2.12
+      }
+    ]
+  },
+  "piece": {
+    "file": "voice/D4.05",
+    "seconds": 2.38,
+    "loop": null,
+    "lufs": -20.2,
+    "peakDb": -2.3,
+    "index": 0,
+    "id": "D4.05",
+    "take": 1,
+    "source": "audio/voice/cuts/D4.05.wav"
+  },
+  "source": "public/audio/opus/voice/D4.05.ogg",
+  "blob": "df62c34ceb7aa7cc66f829e709a815b669073ebe",
+  "sourceSha256": "d92461864d45e96b4d1071d81800f756aef4f50507e6a4f16c221c00de3b92e9",
+  "isolate": {
+    "event": {
+      "tick": 0,
+      "action": "play",
+      "id": "D4.05",
+      "kind": "line",
+      "at": [
+        0.6654,
+        1.2062,
+        -0.0014
+      ],
+      "source": "Donnie.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Donnie",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    "ticks": 233,
+    "roomSeconds": 0.5,
+    "rate": 48000,
+    "wordMetric": "10 log10(sum R^2 / sum L^2), signed dB, final PCM16, including room"
+  },
+  "outputs": {
+    "fixed": {
+      "freeBytes": 17428275200,
+      "file": "VR-Poker-D4.05-fixed.wav",
+      "bytes": 745644,
+      "sha256": "ceb27ceaefcbcc2c486379b4794db9b53c5bc665ab4e3eb89fbc8123afcb401e",
+      "used": {
+        "file": "public/audio/opus/voice/D4.05.ogg",
+        "sha256": "d92461864d45e96b4d1071d81800f756aef4f50507e6a4f16c221c00de3b92e9",
+        "by": "the list's shipped file",
+        "road": "shipped",
+        "why": "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 2.38,
+        "seconds": 2.38
+      },
+      "played": {
+        "tick": 0,
+        "id": "D4.05",
+        "kind": "line",
+        "class": "voice",
+        "take": 0,
+        "key": "line:Donnie",
+        "turnedUnderAVoice": false,
+        "seconds": 2.38,
+        "fileGainDb": 1.2,
+        "gain": 1,
+        "distanceM": 1.12,
+        "placedDb": 1.55
+      },
+      "stats": {
+        "rate": 48000,
+        "samples": 186400,
+        "seconds": 3.8833333333333333,
+        "events": 1,
+        "played": 1,
+        "skipped": 0,
+        "silent": false,
+        "beforeProgram": {
+          "lufs": -17.49,
+          "truePeakDb": 0.07
+        },
+        "programGainDb": -1.08,
+        "heldByPeak": true,
+        "lufs": -18.57,
+        "truePeakDb": -1.01,
+        "highest": {
+          "seconds": 0.9856,
+          "side": "right",
+          "sampleDb": -1.01,
+          "voicesDb": -1.01,
+          "restDb": null,
+          "byAVoice": true,
+          "voices": [
+            {
+              "tick": 0,
+              "id": "D4.05",
+              "ownHighestDb": -1.04,
+              "ownHighestAtSeconds": 0.9856,
+              "itsOwnHighestIsThisSample": true
+            }
+          ],
+          "others": [],
+          "voicesAloneTruePeakDb": -1.01,
+          "note": "MEASURED on the mix after its one gain: the sample furthest from zero (not the true peak, which is read between samples), the voices' part and everything else's part of that one sample, the rows that sound at it (a row sounds to the end of its file, its last silence included; for a voice, its own highest sample before the room and when it is), and the true peak of the voices mixed alone at the same gain."
+        },
+        "room": {
+          "on": true,
+          "kind": "two ears (M36, kit/addenda/010)",
+          "earSamples": 48000,
+          "feed": "each sound before its place and before its fall with distance; the plain sounds after their turn under a voice",
+          "back": "the two ears added at 1, the same wherever the sound is; no send"
+        },
+        "place": {
+          "placed": {
+            "placedDb": 1.55,
+            "trims": [
+              {
+                "place": "the radio's shelf",
+                "db": -1.07
+              },
+              {
+                "place": "the fan",
+                "db": -4.53
+              },
+              {
+                "place": "the neon",
+                "db": -2.78
+              }
+            ],
+            "words": "a gain on every placed row, both ears alike, after the room is fed; the split between the ears is equal power (M40 (b))"
+          },
+          "noPlace": {
+            "how": "page",
+            "words": "no place in the take: the file's two channels folded to their mean, at 1 a side (the fold M40 (a) allows)",
+            "rows": 0,
+            "foldUnderThePage": {
+              "db": -0.15,
+              "on": "bed.room_tone, the one row of the take review.hand that has no place",
+              "words": "MEASURED on its shipped file (Dec 2, 2026): the two ears together, plain energy, the mean of the two channels at 1 a side less the two channels each at 1 (they correlate 0.93). In loudness (BS.1770, two channels) the fold reads 0.12 dB under. The manager's own rough figure was 0.15 dB (M40 (a))."
+            }
+          }
+        },
+        "voiceOverRestDb": "no other sound under the voices",
+        "voiceOverPlainDb": "no plain sound under the voices",
+        "voiceBlocks": {
+          "count": 24,
+          "blockSeconds": 0.4,
+          "stepSeconds": 0.1,
+          "atOrOverDb": 10,
+          "shareOverRest": 1,
+          "shareOverPlain": 1,
+          "lowestOverRest": {
+            "db": null,
+            "fromSeconds": 0
+          },
+          "insideLines": {
+            "count": 20,
+            "shareOverRest": 1,
+            "shareOverPlain": 1
+          },
+          "note": "MEASURED: a block counts where the voices in it are over -70 LUFS (the same blocks as voiceOverRestDb); for each, the voices' K-weighted energy over the other's in the same block. insideLines counts only the blocks that lie wholly between a line's first and last instant."
+        },
+        "lines": [
+          {
+            "tick": 0,
+            "id": "D4.05",
+            "fromSeconds": 0,
+            "toSeconds": 2.38,
+            "overRestDb": null,
+            "overPlainDb": null,
+            "blocks": 20,
+            "blocksAtOrOver": 20,
+            "lowestBlock": {
+              "db": null,
+              "fromSeconds": 0
+            }
+          }
+        ],
+        "duck": {
+          "on": true,
+          "depthDb": 10,
+          "rampSeconds": 0.08,
+          "rowsTurned": 0,
+          "lines": 1,
+          "stretches": 1,
+          "secondsDown": 2.46,
+          "instants": "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)"
+        },
+        "levels": {
+          "line|D4.05|0": {
+            "class": "voice",
+            "fileLufs": -20.2,
+            "measure": null,
+            "lufsFrom": "listed",
+            "targetLufs": -19,
+            "gainDb": 1.2,
+            "filePeakDb": -2.3,
+            "peakFrom": "listed",
+            "heldByItsPeakDb": 0
+          }
+        }
+      },
+      "pcm": {
+        "samplePeakDbFS": [
+          -10.4597,
+          -1.01027
+        ],
+        "truePeakDbTP": -1.01027,
+        "lufs": -18.57248,
+        "words": [
+          {
+            "w": "I",
+            "start": 0.12,
+            "end": 0.28,
+            "rightOverLeftDb": 9.49696
+          },
+          {
+            "w": "heard",
+            "start": 0.36,
+            "end": 0.6,
+            "rightOverLeftDb": 9.55772
+          },
+          {
+            "w": "he",
+            "start": 0.68,
+            "end": 0.76,
+            "rightOverLeftDb": 8.99008
+          },
+          {
+            "w": "doesn't",
+            "start": 0.84,
+            "end": 1,
+            "rightOverLeftDb": 9.41541
+          },
+          {
+            "w": "even",
+            "start": 1.08,
+            "end": 1.32,
+            "rightOverLeftDb": 9.16019
+          },
+          {
+            "w": "like",
+            "start": 1.4,
+            "end": 1.56,
+            "rightOverLeftDb": 9.53542
+          },
+          {
+            "w": "Florida.",
+            "start": 1.64,
+            "end": 2.12,
+            "rightOverLeftDb": 9.32159
+          }
+        ]
+      }
+    },
+    "recorded": {
+      "freeBytes": 17427525632,
+      "file": "VR-Poker-D4.05-recorded.wav",
+      "bytes": 745644,
+      "sha256": "b68db290faae6abb45370e8e1b9f203c69b2df797632b7133bd62f38b208832c",
+      "used": {
+        "file": "public/audio/opus/voice/D4.05.ogg",
+        "sha256": "d92461864d45e96b4d1071d81800f756aef4f50507e6a4f16c221c00de3b92e9",
+        "by": "the list's shipped file",
+        "road": "shipped",
+        "why": "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 2.38,
+        "seconds": 2.38
+      },
+      "played": {
+        "tick": 0,
+        "id": "D4.05",
+        "kind": "line",
+        "class": "voice",
+        "take": 0,
+        "key": "line:Donnie",
+        "turnedUnderAVoice": false,
+        "seconds": 2.38,
+        "fileGainDb": 1.2,
+        "gain": 1,
+        "distanceM": 1.12,
+        "placedDb": 1.55
+      },
+      "stats": {
+        "rate": 48000,
+        "samples": 186400,
+        "seconds": 3.8833333333333333,
+        "events": 1,
+        "played": 1,
+        "skipped": 0,
+        "silent": false,
+        "beforeProgram": {
+          "lufs": -17.49,
+          "truePeakDb": 0
+        },
+        "programGainDb": -1.01,
+        "heldByPeak": true,
+        "lufs": -18.49,
+        "truePeakDb": -1.01,
+        "highest": {
+          "seconds": 0.9856,
+          "side": "right",
+          "sampleDb": -1.01,
+          "voicesDb": -1.01,
+          "restDb": null,
+          "byAVoice": true,
+          "voices": [
+            {
+              "tick": 0,
+              "id": "D4.05",
+              "ownHighestDb": -1.04,
+              "ownHighestAtSeconds": 0.9856,
+              "itsOwnHighestIsThisSample": true
+            }
+          ],
+          "others": [],
+          "voicesAloneTruePeakDb": -1.01,
+          "note": "MEASURED on the mix after its one gain: the sample furthest from zero (not the true peak, which is read between samples), the voices' part and everything else's part of that one sample, the rows that sound at it (a row sounds to the end of its file, its last silence included; for a voice, its own highest sample before the room and when it is), and the true peak of the voices mixed alone at the same gain."
+        },
+        "room": {
+          "on": true,
+          "kind": "two ears (M36, kit/addenda/010)",
+          "earSamples": 48000,
+          "feed": "each sound before its place and before its fall with distance; the plain sounds after their turn under a voice",
+          "back": "the two ears added at 1, the same wherever the sound is; no send"
+        },
+        "place": {
+          "placed": {
+            "placedDb": 1.55,
+            "trims": [
+              {
+                "place": "the radio's shelf",
+                "db": -1.07
+              },
+              {
+                "place": "the fan",
+                "db": -4.53
+              },
+              {
+                "place": "the neon",
+                "db": -2.78
+              }
+            ],
+            "words": "a gain on every placed row, both ears alike, after the room is fed; the split between the ears is equal power (M40 (b))"
+          },
+          "noPlace": {
+            "how": "page",
+            "words": "no place in the take: the file's two channels folded to their mean, at 1 a side (the fold M40 (a) allows)",
+            "rows": 0,
+            "foldUnderThePage": {
+              "db": -0.15,
+              "on": "bed.room_tone, the one row of the take review.hand that has no place",
+              "words": "MEASURED on its shipped file (Dec 2, 2026): the two ears together, plain energy, the mean of the two channels at 1 a side less the two channels each at 1 (they correlate 0.93). In loudness (BS.1770, two channels) the fold reads 0.12 dB under. The manager's own rough figure was 0.15 dB (M40 (a))."
+            }
+          }
+        },
+        "voiceOverRestDb": "no other sound under the voices",
+        "voiceOverPlainDb": "no plain sound under the voices",
+        "voiceBlocks": {
+          "count": 24,
+          "blockSeconds": 0.4,
+          "stepSeconds": 0.1,
+          "atOrOverDb": 10,
+          "shareOverRest": 1,
+          "shareOverPlain": 1,
+          "lowestOverRest": {
+            "db": null,
+            "fromSeconds": 0
+          },
+          "insideLines": {
+            "count": 20,
+            "shareOverRest": 1,
+            "shareOverPlain": 1
+          },
+          "note": "MEASURED: a block counts where the voices in it are over -70 LUFS (the same blocks as voiceOverRestDb); for each, the voices' K-weighted energy over the other's in the same block. insideLines counts only the blocks that lie wholly between a line's first and last instant."
+        },
+        "lines": [
+          {
+            "tick": 0,
+            "id": "D4.05",
+            "fromSeconds": 0,
+            "toSeconds": 2.38,
+            "overRestDb": null,
+            "overPlainDb": null,
+            "blocks": 20,
+            "blocksAtOrOver": 20,
+            "lowestBlock": {
+              "db": null,
+              "fromSeconds": 0
+            }
+          }
+        ],
+        "duck": {
+          "on": true,
+          "depthDb": 10,
+          "rampSeconds": 0.08,
+          "rowsTurned": 0,
+          "lines": 1,
+          "stretches": 1,
+          "secondsDown": 2.46,
+          "instants": "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)"
+        },
+        "levels": {
+          "line|D4.05|0": {
+            "class": "voice",
+            "fileLufs": -20.2,
+            "measure": null,
+            "lufsFrom": "listed",
+            "targetLufs": -19,
+            "gainDb": 1.2,
+            "filePeakDb": -2.3,
+            "peakFrom": "listed",
+            "heldByItsPeakDb": 0
+          }
+        }
+      },
+      "pcm": {
+        "samplePeakDbFS": [
+          -9.7563,
+          -1.01027
+        ],
+        "truePeakDbTP": -1.01027,
+        "lufs": -18.49496,
+        "words": [
+          {
+            "w": "I",
+            "start": 0.12,
+            "end": 0.28,
+            "rightOverLeftDb": 9.49701
+          },
+          {
+            "w": "heard",
+            "start": 0.36,
+            "end": 0.6,
+            "rightOverLeftDb": 9.55773
+          },
+          {
+            "w": "he",
+            "start": 0.68,
+            "end": 0.76,
+            "rightOverLeftDb": 8.98923
+          },
+          {
+            "w": "doesn't",
+            "start": 0.84,
+            "end": 1,
+            "rightOverLeftDb": 8.88298
+          },
+          {
+            "w": "even",
+            "start": 1.08,
+            "end": 1.32,
+            "rightOverLeftDb": 7.89657
+          },
+          {
+            "w": "like",
+            "start": 1.4,
+            "end": 1.56,
+            "rightOverLeftDb": 7.97033
+          },
+          {
+            "w": "Florida.",
+            "start": 1.64,
+            "end": 2.12,
+            "rightOverLeftDb": 7.62121
+          }
+        ]
+      }
+    }
+  },
+  "wordChanges": [
+    {
+      "w": "I",
+      "start": 0.12,
+      "end": 0.28,
+      "deltaDb": 0.00005,
+      "headAtWordM": [
+        0.000004,
+        1.199996,
+        0.899996
+      ]
+    },
+    {
+      "w": "heard",
+      "start": 0.36,
+      "end": 0.6,
+      "deltaDb": 0.00001,
+      "headAtWordM": [
+        0.000004,
+        1.199996,
+        0.899996
+      ]
+    },
+    {
+      "w": "he",
+      "start": 0.68,
+      "end": 0.76,
+      "deltaDb": -0.00085,
+      "headAtWordM": [
+        0.000004,
+        1.199996,
+        0.899996
+      ]
+    },
+    {
+      "w": "doesn't",
+      "start": 0.84,
+      "end": 1,
+      "deltaDb": -0.53243,
+      "headAtWordM": [
+        0.004696,
+        1.198622,
+        0.900033
+      ]
+    },
+    {
+      "w": "even",
+      "start": 1.08,
+      "end": 1.32,
+      "deltaDb": -1.26362,
+      "headAtWordM": [
+        0.072233,
+        1.182052,
+        0.905784
+      ]
+    },
+    {
+      "w": "like",
+      "start": 1.4,
+      "end": 1.56,
+      "deltaDb": -1.56509,
+      "headAtWordM": [
+        0.104204,
+        1.17564,
+        0.912501
+      ]
+    },
+    {
+      "w": "Florida.",
+      "start": 1.64,
+      "end": 2.12,
+      "deltaDb": -1.70038,
+      "headAtWordM": [
+        0.122527,
+        1.159369,
+        0.915125
+      ]
+    }
+  ]
+}
