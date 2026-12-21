@@ -32,11 +32,12 @@ export function glassArms(world: Readonly<World>, side: HandSide, carrying = fal
           a[2] + (elbow[2] - a[2]) * u], radius });
       }
     };
-    // clay-pose gives the current wrist the lean; built gives the preceding
-    // wrists withHead as well. Cover the eased sleeve's two limiting lines.
+    // Keep the previous clearance envelope. Both live XR sleeves now follow
+    // the head, even the uneased left; do not remove the seated line.
     const pose = lean ? { ...wrist, lean } : wrist;
     line(armEnd(which, pose, undefined, 0).elbow);
-    if (lean && SLEEVE.easedSides.includes(which))
+    if (lean && (SLEEVE.easedSides.includes(which) ||
+        (world.hands.more?.bodyWithHead && lean.some(v => v !== 0))))
       line(armEnd(which, { ...pose, withHead: true }, undefined, 0).elbow);
     // The releasing fingers are in intentional contact. The idle hand isn't.
     if (which !== side) {

@@ -130,6 +130,13 @@ export const headLean = (world: Readonly<World>, c: ShowcaseConfig = config): Ve
  * it of the world: a real body's hands; left out, none).
  */
 export type ArmPose = Pose & { lean?: Vec3; withHead?: boolean };
+/** Keep an XR wrist in its original frame, but solve its arm under this world's head.
+ * Desktop and take callers retain their own lean policies. Never mark the input pose. */
+export const xrArmPose = (world: Readonly<World>, wrist: Pose, c: ShowcaseConfig = config): ArmPose => {
+  if (!world.hands.more?.bodyWithHead) return wrist;
+  const lean = headLean(world, c);
+  return lean ? { ...wrist, lean, withHead: true } : wrist;
+};
 const NO_LEAN: Vec3 = [0, 0, 0];
 const leanOf = (wrist: ArmPose): Vec3 => ((REACH.on || BODY.withHead || wrist.withHead === true) && wrist.lean && wrist.lean.length === 3 && wrist.lean.every(Number.isFinite) ? wrist.lean : NO_LEAN);
 

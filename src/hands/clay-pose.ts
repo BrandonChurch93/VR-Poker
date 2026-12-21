@@ -677,7 +677,7 @@ function splitForearm(rig: ClayHandRig): void {
 export function poseClayHand(
   rig: ClayHandRig,
   side: HandSide,
-  wrist: Pose,
+  wrist: ArmPose,
   pinch: number,
   curl: FiveFingers,
   /** 0 to 1: the thumb carried over into its hold round a thing across the palm (skeleton.ts, HAND.thumbAround). */
@@ -710,9 +710,11 @@ export function poseClayHand(
     const whole = !!forearm && Array.isArray(forearm.p) && Array.isArray(forearm.q) && forearm.p.length === 3 && forearm.q.length === 4 && forearm.p.every(Number.isFinite) && forearm.q.every(Number.isFinite);
     // a forearm given is the whole sleeve's line, straight to its end, as a study asks for it; left out, the sleeve is
     // aimed at the solved elbow and the upper-arm piece is turned there toward the shoulder (ruling B732, 3)
-    // (the head's lean, when the wrist carries one: ./reach.ts, on its flag)
-    const lean = (wrist as ArmPose | undefined)?.lean;
-    const arm = whole ? null : armAimDrawn(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]], lean }, before);
+    // Sanitizing the current root must preserve the same per-world lean marker as its history.
+    const arm = whole ? null : armAimDrawn(side, {
+      p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]],
+      lean: wrist?.lean, withHead: wrist?.withHead,
+    }, before);
     if (arm) forearm = arm.forearm;
     const put = (part: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 } | undefined, pose: Pose | undefined) => {
       if (!part) return;

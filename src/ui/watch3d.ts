@@ -1,10 +1,10 @@
 // Physical 1980s brushed-steel & aged-brass wristwatch case, dial, hands and crown
 // on the back of the left wrist (table.words.watch; B569 / B594: one watch, one strap).
 // The hands' file owns the strap and the named seat (WATCH_SEAT, watchSeat in src/hands/watch-seat.ts);
-// this module draws NO strap and seats the case back flush at watchSeat(world.hands.left.wrist).
+// this module draws NO strap and seats the case back flush at watchSeat(watchWrist(world)).
 import * as THREE from "three";
 import type { Ctx, FrameInfo, Stage, World } from "../core/world";
-import { WATCH_SEAT, watchSeat } from "../hands/watch-seat";
+import { WATCH_SEAT, watchSeat, watchWrist } from "../hands/watch-seat";
 import { watchDialTime, watchFaceCard, watchFaceLume } from "./cards";
 import { helpOnWrist } from "./help";
 
@@ -209,7 +209,7 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     const darkShare = 1 - lampLevel;
     dialMat.emissive.setHex(darkShare > 0.001 ? 0xffffff : 0x000000);
     dialMat.emissiveIntensity = WATCH_LUME_FLOOR * darkShare;
-    const seat = watchSeat(world.hands.left.wrist, ctx.config);
+    const seat = watchSeat(watchWrist(world, ctx.config), ctx.config);
     seatQ.fromArray(seat.q);
     group.quaternion.copy(seatQ).multiply(onWrist);
     group.position.fromArray(seat.p);

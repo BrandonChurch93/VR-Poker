@@ -25,7 +25,7 @@ import { handsTuning } from "../hands/tuning";
 import { helpOnWrist, helpSheetAt } from "./help";
 import { captionRows, handNamePlate } from "./system";
 import { CARD_DARK_FLOOR, CARD_DARK_TINT, captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
-import { watchSeat } from "../hands/watch-seat";
+import { watchSeat, watchWrist } from "../hands/watch-seat";
 import { buildWatch3D } from "./watch3d";
 import { decodePngRgba, registerPortraitLoader } from "./portraits-defer";
 
@@ -520,7 +520,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     if (roughLit) {
       // B690 (2)(a): One watch at every pose — always draw ui.watch on WATCH_SEAT.
       const watchVisible = true;
-      const seat = watchSeat(world.hands.left.wrist, ctx.config);
+      const seat = watchSeat(watchWrist(world, ctx.config), ctx.config);
       wristTurn.fromArray(seat.q);
       watchQuat.copy(wristTurn).multiply(onWrist);
       watchPos.fromArray(seat.p);
