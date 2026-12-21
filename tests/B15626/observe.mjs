@@ -1,8 +1,8 @@
 // Standalone evidence only. Run from a separate, clean AS checkout with an
-// existing standalone dist: node /path/to/observe.mjs AS_SITE_SHA256
+// existing build:play: node /path/to/observe.mjs AS_SITE_SHA256
 // SHA is tools/lib/frozen.mjs siteHash(dist). No build fallback or retry.
 import { execFileSync } from "node:child_process";
-import { statfsSync } from "node:fs";
+import { readFileSync, statfsSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -10,8 +10,8 @@ const root = process.cwd();
 const commit = "3951dcf5c745f6f0b6b1adb306f50587f3d40ad5";
 const tree = "05926c2dff0c5d802e1ed667d6e69dd44a8af192";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
-const expected = process.argv[2];
-if (process.argv.length !== 3 || !/^[a-f0-9]{64}$/.test(expected)) throw Error("Supply verified AS site SHA256");
+const expected = "502c3ed4a46650452db43455cbb0b832e4811257d7407da7a9f4814c9d91b716";
+if (process.argv.length !== 3 || process.argv[2] !== expected) throw Error("Supply verified AS player SHA256");
 if (git("rev-parse", "HEAD") !== commit || git("rev-parse", "HEAD^{tree}") !== tree ||
     git("status", "--porcelain", "--untracked-files=all")) throw Error("Not clean AS");
 const { bavail, bsize } = statfsSync(root);
@@ -21,11 +21,21 @@ const { distOfTree } = await lib("diststamp");
 const { missingParts } = await lib("builtsite");
 const { siteHash, serveDirs } = await lib("frozen");
 const { launch } = await lib("browser");
-const dist = resolve("dist");
-const mark = distOfTree({ root });
-if (!mark.ok || mark.tree.changes || missingParts(dist).length) throw Error(mark.why || "Incomplete or dirty standalone dist");
+const reportDir = resolve("out/work/play");
+const dist = resolve(reportDir, "site");
+const stampPath = resolve(reportDir, "dist.stamp.json");
+const mark = distOfTree({ root, distDir: dist, stampPath, embedded: true });
+if (!mark.ok || mark.tree.changes || mark.stamp.lobbyStill !== true || missingParts(dist).length)
+  throw Error(mark.why || "Incomplete or dirty player");
+// Both embedded variants set stamp.embedded. Distinguish the smaller shared
+// player via its successful build report, then check the actual site bytes.
+const report = JSON.parse(readFileSync(resolve(reportDir, "build.json"), "utf8"));
+if (report.play !== true || report.embedded !== true || report.commit !== commit ||
+    !Array.isArray(report.fails) || report.fails.length || report.files !== 128 ||
+    report.totalBytes !== 143864091) throw Error("Not the AS player release");
 const site = siteHash(dist);
-if (site.sha256 !== expected) throw Error("AS site digest mismatch");
+if (site.sha256 !== expected || site.files !== report.files || site.bytes !== report.totalBytes)
+  throw Error("AS player digest or inventory mismatch");
 
 // Installed after ready, so the existing engine listener precedes our rAF.
 // Snapshot scalar values, not references to mutable World. Neither wrapper
