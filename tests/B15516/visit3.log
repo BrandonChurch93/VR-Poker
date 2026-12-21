@@ -1,0 +1,23 @@
+Mon Dec 21 06:31:14 UTC 2026
+6f41247347c286c4c7c52d9982a9a8d2aa16b744
+Filesystem     1G-blocks  Used Available Use% Mounted on
+/dev/root            25G    8G       17G  32% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace[39m
+
+[90mstdout[2m | tests/B15516/closed-return.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/B15516/closed-return.test.ts[2m > [22m[2mends XR with a ten across, returns closed, pays only on a fresh physical release
+[22m[39m{"requests":2,"ended":1,"checked":6194,"split":4888,"release":5372,"freed":5372,"read":5392,"readTicks":72,"paid":5464,"pushes":[3888,5464],"antes":[3888],"moves":["Donnie:bet:10","You:call:10","Vince:fold:0","Sal:raise:20","Donnie:call:10"],"turns":[[4686,1,2,true],[5953,1,1,false]],"lost":[4888],"marks":[["held stack.You.14",3795,{"actor":"You","what":"ante"},[190,200,190,190,30],null],[4686,"Donnie","bet",1,[180,190,190,190,50]],["held stack.You.13",4888,{"actor":"You","what":"turn"},[180,190,190,190,50],"stack.You.13"],["session break",4889,{"actor":"You","what":"turn"},[180,190,190,190,50],null],["still unpaid",5129,{"actor":"You","what":"turn"},[180,190,190,190,50],null],["held stack.You.13",5372,{"actor":"You","what":"turn"},[180,190,190,190,50],"stack.You.13"],[5464,"You","call",1,[180,180,190,190,60]],[5645,"Vince","fold",0,[180,180,190,190,60]],[5764,"Sal","raise",2,[180,180,190,170,80]],[5953,"Donnie","call",1,[170,180,190,170,90]],["new price still unpaid",6194,{"actor":"You","what":"turn"},[170,180,190,170,90],null]],"tick":6194,"pending":{"actor":"You","what":"turn"},"holds":[null,null]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15516/closed-return.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 10785[2mms[22m[39m
+   [33m[2m✓[22m[39m ends XR with a ten across, returns closed, pays only on a fresh physical release [33m 10749[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 06:31:16
+[2m   Duration [22m 14.57s[2m (transform 2.90s, setup 0ms, import 3.63s, tests 10.79s, environment 0ms)[22m
+
+Mon Dec 21 06:31:30 UTC 2026
+exit=0
