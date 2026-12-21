@@ -12,6 +12,7 @@
 // Money is counted in whole stacks. After every step the game adds up all the money there is and
 // throws if a stack was made or lost anywhere but where the rules say (a man topping up).
 import { createRandom, type Random } from "../core/random";
+import { isVinceMiss, markVinceMiss } from "../core/dart-miss";
 import { kindOfScore, nameOfScore, scoreHand, shuffledDeck, strengthOfScore, tieRanksOfScore, kindIndexOfScore } from "./cards";
 import type {
   Card,
@@ -998,7 +999,7 @@ export class Game {
           kind: "thing_done", name: input.name, man: input.man,
           ...(typeof input.happenedTick === "number" ? { happenedTick: input.happenedTick } : {}),
           ...(input.answerTo ? { answerTo: input.answerTo } : {}),
-        });
+        }, input);
         return true;
       case "pour_for":
         this.seats[input.man].plainUntilHand = this.handNumber + this.n.pourTellHands;
@@ -1291,8 +1292,9 @@ export class Game {
     return Math.max(0, seat.plainUntilHand - this.handNumber + (this.stage === "none" ? 0 : 1));
   }
 
-  private emit(body: EventBody): void {
+  private emit(body: EventBody, thing?: Extract<PlayerInput, { do: "thing" }>): void {
     const event = { ...body, tick: this.tick, hand: this.handNumber } as GameEvent;
+    if (thing && isVinceMiss(thing)) markVinceMiss(event);
     this.version++;
     this.events.push(event);
     this.onEvent?.(event, this);

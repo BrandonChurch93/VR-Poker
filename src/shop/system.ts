@@ -9,6 +9,7 @@
 // reads every other happening, it is in the night's transcript, and the talk hears it there through its own
 // hook. The shop tells the talk nothing itself and calls no code of the game: one event, one happening, one moment.
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
+import { isVinceMiss, markVinceMiss } from "../core/dart-miss";
 import { CLEARING, dealsCards } from "../core/dealerwork";
 import type { Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
 import type { ManName, TableView } from "../game/events";
@@ -547,6 +548,19 @@ const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null
   engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named, mounted);
 };
 
+// Keep the contact, sound, temper and any warning. A debounced bounce
+// raises no contact of its own and must never mark a preceding catch.
+const vinceMiss = (engine: ShopEngine, id?: string): void => {
+  const action: ItemUseAction = { item: "darts", kind: "throw_at_man", man: "Vince" };
+  markVinceMiss(action);
+  const start = engine.raisedEvents.length;
+  giveUse(engine, action, id, id);
+  for (let i = start; i < engine.raisedEvents.length; i++) {
+    const row = engine.raisedEvents[i];
+    if (row.event === "use.darts.hit.vince") markVinceMiss(row);
+  }
+};
+
 /** The rocket a launch is said for: the newest one bought tonight (as src/shop/engine.ts says it to the world). */
 const newestRocket = (engine: ShopEngine): string | null => {
   let uid: string | null = null;
@@ -903,6 +917,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         dispatchedTick: tick,
         givenTick: null,
       };
+      if (isVinceMiss(ev)) markVinceMiss(record);
       dispatched.push(record);
       options.onEventDispatched?.(record);
     }
@@ -937,8 +952,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         const e = dispatched[givenCursor];
         // The tick of the use travels with it (the lead's ruling B429, point 2 (a)): the game says it on
         // `thing_done`, and the talk counts the wait before the answer's first line from it, not from this tick.
-        moves.splice(at++, 0, { do: "thing", name: e.event, man: e.man, happenedTick: e.dispatchedTick,
-          ...(e.answerTo ? { answerTo: e.answerTo } : {}) });
+        const move = { do: "thing" as const, name: e.event, man: e.man, happenedTick: e.dispatchedTick,
+          ...(e.answerTo ? { answerTo: e.answerTo } : {}) };
+        if (isVinceMiss(e)) markVinceMiss(move);
+        moves.splice(at++, 0, move);
         e.givenTick = tick;
       }
     },
@@ -1307,14 +1324,17 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // The catches asked on the tick before: the use of the dart at the man, caught (catch.palm) or not (darts.bounce).
       if (!gate.nightOver) {
         for (const c of darts.caught) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName, caught: true });
-        for (const c of darts.missed) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName });
+        for (const c of darts.missed) {
+          if (c.man === "Vince") vinceMiss(engine);
+          else giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName });
+        }
         // Same clock as a failed catch. No table request, held dart or
         // board credit. Never substitute a different order for this one.
         if (vinceHits) for (const b of vinceHits) {
           if (b.hit + 1 !== safeTick) continue;
           const order = orderUidOfThing(b.id);
           if (order && world.things.list.some(t => t.id === b.id && t.kind === "dart" && t.data.bought === order))
-            giveUse(engine, { item: "darts", kind: "throw_at_man", man: "Vince" }, b.id, b.id);
+            vinceMiss(engine, b.id);
         }
         // Same clock and use as a missed catch, without ever naming this id
         // to the table for removal. A debounced hit has no body event to skip.

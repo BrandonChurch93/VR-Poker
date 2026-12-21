@@ -1,6 +1,7 @@
 // Actions and physics/state rules for all 18 shop items and hands-on-men interactions
 // (kit/13-SHOP.md, sections 5 & 6; kit/addenda/001-shop-lines.md, section 4).
 import { config, type ShowcaseConfig } from "../core/config";
+import { isVinceMiss } from "../core/dart-miss";
 import type { ManName } from "../game/events";
 import { doorShare } from "./boomdoor";
 import { isManName, manKey, secondsToTicks, type ShopSoundHook } from "./catalog";
@@ -366,7 +367,8 @@ export const applyItemUseAction = (
       sounds.push({ id: action.caught ? "catch.palm" : "darts.bounce", tick, source: action.man });
       notes.push("dart_never_sticks_in_man");
       return {
-        events: [{ event: `use.darts.hit.${manKey(action.man)}` }],
+        // Only the physical miss lacks its own line for temper rule 6.
+        events: [{ event: `use.darts.hit.${manKey(action.man)}`, ...(isVinceMiss(action) ? { momentNeedsTrue: false } : {}) }],
         sounds,
         notes,
       };

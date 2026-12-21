@@ -480,6 +480,7 @@ const shopRows = (): TriggerRow[] => {
     if (moment === "G3.m03")
       // Line G3.04 answers line G3.01 and is never said before it (addendum 001, section 4).
       return row(moment, on, `${words}. On a night when line G3.01 has not been said he catches it without a word`, (c) => (c.said("G3.01") ? true : { silent: true }));
+    if (moment === "G3.m04") return row(moment, on, words, (c) => !c.h.vinceDartMiss);
     return row(moment, on, words);
   });
 };

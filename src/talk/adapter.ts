@@ -3,6 +3,7 @@
 // It decides nothing. Everything that chooses a line is in the engine.
 import type { GameEvent, HookLine, NightHookObject, SeatName, TableView as GameView } from "../game/events";
 import type { ShowcaseConfig } from "../core/config";
+import { isVinceMiss } from "../core/dart-miss";
 import { LINE, SHOP_EVENT } from "./data";
 import { createTalk, type Talk, type TalkNote, type TalkOptions, type TalkPicks } from "./engine";
 import { TABLE_KINDS, type Happening, type HandKind, type Man, type Said, type Seat, type TableView, type TalkMemory } from "./facts";
@@ -254,7 +255,9 @@ export const talkForANight = (options: NightTalkOptions): NightTalk => {
           (e.kind === "money_spent" && v.round && v.turn === "You" && v.seats.You.stacks === 0)) {
         talk.spentAllIn(tick);
       }
-      return lines(talk.hook(tick, toHappenings(e, v, { stackValue }, unknownNames).map((h) => ({ ...h, tick }))));
+      const missed = e.kind === "thing_done" && e.name === "use.darts.hit.vince" && isVinceMiss(e);
+      return lines(talk.hook(tick, toHappenings(e, v, { stackValue }, unknownNames).map((h) =>
+        missed ? { ...h, tick, vinceDartMiss: true as const } : { ...h, tick })));
     },
     step: (tick, v) => {
       view = v;

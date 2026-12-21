@@ -105,6 +105,8 @@ export interface Happening {
    * and `Said.setOffTick` names it. Left out, the thing happened on `tick`.
    */
   happenedTick?: number;
+  /** Only inside the talk: preserve the cause but do not plan a return for a bounce. */
+  vinceDartMiss?: true;
   answerTo?: { readonly event: string; readonly tick: number };
   kind: TableKind | ShopKind;
   who?: Seat;
