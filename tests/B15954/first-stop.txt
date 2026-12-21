@@ -1,0 +1,14 @@
+Sanitized first inventory guard output; absolute stack paths omitted.
+2026-12-21T08:19:11.676492307Z
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'a9fbcc9'
+- 'a9fbcc94274ea34879e24688003976a44f2c963a'
+Node.js v20.20.2
+real 0m0.505s
+user 0m0.343s
+sys 0m0.136s
+exit 1
+Original guard SHA-256 39661da5345e267c10d29e482d557f6bb6eb94e71915e628656d247e39f74bd4
+Corrected guard SHA-256 dda981267add272740b27ca1e75ed1297aec387c81d4bc3ded5a798a600992b5

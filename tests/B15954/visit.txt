@@ -1,0 +1,7 @@
+2026-12-21T08:19:42.033777168Z
+Sent packs/audio-index.9d6773ca.json 152870 of 152870 bytes
+Sent packs/audio-1.a97f341f.bin 1096754 of 1096754 bytes
+Seated clean {"seed":1987,"mode":"live","autoplay":false,"lines":[["Donnie","E1.01"]],"requests":{"packs/audio-index.9d6773ca.json":["default"],"packs/audio-1.a97f341f.bin":["default"]},"starts":[{"duration":3.99,"offset":0,"sha256":"3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c"}]}
+PASS {"commit":"a9fbcc9","fault":"clean","line":"E1.01","length":37096,"duration":3.99,"offset":0,"sha256":"3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c","errors":[],"missing":[]}
+2026-12-21T08:19:59.052832011Z
+visit_exit=0
