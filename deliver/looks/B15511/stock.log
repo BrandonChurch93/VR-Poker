@@ -1,0 +1,33 @@
+Mon Dec 21 04:35:29 UTC 2026
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/root       25793428 8991024  16524408  36% /
+
+ RUN  v4.1.12 <AK>
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   browser  tests/room.shaders.test.ts [ tests/room.shaders.test.ts ]
+Error: Cannot find module './shop.printpicture.rows' imported from <AK>/tests/room.shaders.test.ts
+ ❯ tests/room.shaders.test.ts:5:1
+      3| import { describe, expect, it } from "vitest";
+      4| import { config } from "../src/core/config";
+      5| import { DEVELOP, PER, PRESET, SNAP, T0, frameOf, load, type Pictures …
+       | ^
+      6| // @ts-expect-error plain JavaScript helper command
+      7| import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  04:35:32
+   Duration  277ms (transform 47ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+
+real	0m3.337s
+user	0m2.175s
+sys	0m0.464s

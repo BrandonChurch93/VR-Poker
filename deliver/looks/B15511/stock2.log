@@ -1,0 +1,44 @@
+15/15 verified
+Mon Dec 21 04:35:57 UTC 2026
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/root       25793428 8991268  16524164  36% /
+
+ RUN  v4.1.12 <AK>
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn 55404ms
+ ×  browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn 360036ms
+   → Test timed out in 360000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+Error: Test timed out in 360000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/room.shaders.test.ts:162:5
+    160|   // its own deadline so a slow first boot never eats the other's test…
+    161|   for (const tier of ["rough", "film"] as Tier[]) {
+    162|     it(`compiles and links every ${tier} room program with walls and a…
+       |     ^
+    163|       const r = await checkTier(tier);
+    164|       console.log(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  04:36:01
+   Duration  426.28s (transform 4.85s, setup 0ms, import 10.52s, tests 415.44s, environment 0ms)
+
+
+real	7m10.240s
+user	0m18.207s
+sys	0m3.745s
