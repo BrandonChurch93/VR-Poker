@@ -1,0 +1,24 @@
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+ ↓ |unit| tests/faces.laugh-sound.test.ts > B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence gate > resolves shipped vs planned-only laugh rows directly from public/audio/manifest.json
+ ↓ |unit| tests/faces.laugh-sound.test.ts > B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence gate > a reactive laugh cue with a line due inside the lockout gives a pleased smile and speaks no row
+ ↓ |unit| tests/faces.laugh-sound.test.ts > B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence gate > a reactive laugh cue alone gives exactly one shipped row and his next line waits for its end
+ ↓ |unit| tests/faces.laugh-sound.test.ts > B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence gate > Sal and Donnie never play the same laugh row twice running; a man with 0 shipped laugh rows smiles instead
+ ✓ |unit| tests/faces.laugh-sound.test.ts > B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence gate > B8049: Vince smiles with his silent F1.17 act instead of borrowing Sal's Pride's once-only D2.r04 736ms
+ ↓ |unit| tests/faces.laugh-sound.test.ts > B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence gate > Vince would use a dedicated laugh exactly once if available, never the story cue
+ ↓ |unit| tests/faces.laugh-sound.test.ts > B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence gate > B679 (2): every cue row in script/lines.json (and D2.106) plays its file or sound_id file, and does nothing in silence
+ ✓ |unit| tests/B17000/clocks.test.ts > B17000 existing clocks; no activation > no approved gesture reader or load request for the supplied manifest 30ms
+ ✓ |unit| tests/B17000/clocks.test.ts > B17000 existing clocks; no activation > F1.17 belongs only to Vince's current pleased lean and is not a private gesture 2ms
+ ✓ |unit| tests/B17000/clocks.test.ts > B17000 existing clocks; no activation > F1.21 is the shown losing hand, not the winner's strength or a private holding 6ms
+ ✓ |unit| tests/B17000/clocks.test.ts > B17000 existing clocks; no activation > F1.28 after settling, never on a stopped or recently stopped toothpick, busy hand or hit 3ms
+ ✓ |unit| tests/B17000/clocks.test.ts > B17000 existing clocks; no activation > F1.30 lowering, not lift or glass return, variant 1 2ms
+ ✓ |unit| tests/B17000/clocks.test.ts > B17000 existing clocks; no activation > F1.30 lowering, not lift or glass return, variant 2 1ms
+ ✓ |unit| tests/B17000/clocks.test.ts > B17000 existing clocks; no activation > F1.30 lowering, not lift or glass return, variant 3 1ms
+ ✓ |unit| tests/B17000/clocks.test.ts > B17000 existing clocks; no activation > F1.15 uses at most 72 ticks, stops with shuffle and releases after speech or hit 1ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed | 6 skipped (15)
+   Start at  19:49:50
+   Duration  5.70s (transform 3.24s, setup 0ms, import 4.59s, tests 785ms, environment 0ms)
+
