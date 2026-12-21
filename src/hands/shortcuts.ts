@@ -51,6 +51,15 @@ export const pokerKeys = () => {
   return { press, marks, clear };
 };
 
+// Only the exact zero-addition move made by this key on this tick confirms
+// an offer. No field on a scripted move:<json> can stand in for the key.
+const confirmations = new WeakMap<PlayerInput, { world: Readonly<World>; tick: number; press: string }>();
+
+export const confirmsOffer = (world: World, move: PlayerInput, presses: readonly string[]): boolean => {
+  const key = confirmations.get(move);
+  return key?.world === world && key.tick === world.tick && presses.includes(key.press);
+};
+
 /** The game still judges legality (including too many cards). Never queue a key for another turn. */
 export const readShortcut = (w: Readonly<World>, press: string, ante: number): PlayerInput | null => {
   const id = prompt(w);
@@ -73,5 +82,13 @@ export const readShortcut = (w: Readonly<World>, press: string, ante: number): P
   } else return null;
   if (w.hands.more.reader.unsettledStacks) return null;
   const stacks = Math.min(total, v.seats.You.stacks) - v.player.stacksPastTheLine;
+  // Sal may have taken the last unoffered stack since a too-few refusal.
+  const bank = v.seats.You.stacks;
+  if (what === "turn" && stacks === 0 && bank > 0 && bank === v.player.stacksPastTheLine &&
+      bank === w.hands.more.reader.toldStacks) {
+    const move: PlayerInput = { do: "push_stacks", stacks: 0 };
+    confirmations.set(move, { world: w, tick: w.tick, press });
+    return move;
+  }
   return stacks > 0 ? { do: "push_stacks", stacks } : null;
 };

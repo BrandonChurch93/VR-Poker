@@ -207,6 +207,7 @@ export class Game {
   private allInBefore = false;
   private pastLine = 0;
   private unsettledShort = 0;
+  private confirmShort: PlayerInput | null = null;
   private hasKeys = true;
   private keysInMiddle = false;
   private seenBy: ManName[] = [];
@@ -345,8 +346,9 @@ export class Game {
 
   /** The physical share temporarily missing from the felt. A simultaneous
    * named push can still pay in full, but cannot cash that share in. */
-  shortInMotion(stacks: number): void {
+  shortInMotion(stacks: number, confirm: PlayerInput | null = null): void {
     this.unsettledShort = Number.isInteger(stacks) && stacks > 0 ? Math.min(this.pastLine, stacks) : 0;
+    this.confirmShort = confirm;
   }
 
   /** The hands withdrew this much of a short offer before it was paid.
@@ -1092,7 +1094,10 @@ export class Game {
       return true;
     }
     if (input.do !== "push_stacks") return this.refuse(input, "not_now");
-    if (!Number.isInteger(input.stacks) || input.stacks <= 0) return this.refuse(input, "not_now");
+    const confirmed = input === this.confirmShort && input.stacks === 0 && this.unsettledShort === 0 &&
+      this.pastLine > 0 && this.pastLine === you.stacks;
+    this.confirmShort = null;
+    if (!confirmed && (!Number.isInteger(input.stacks) || input.stacks <= 0)) return this.refuse(input, "not_now");
     // What crossed the line is counted when the move commits; stacks already lying there count too.
     const total = Math.min(this.pastLine - this.unsettledShort + input.stacks, you.stacks);
     const raiseOpen = toCall > 0 && round.raises < this.n.maxRaisesPerRound;
