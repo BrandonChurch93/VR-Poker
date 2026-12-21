@@ -47,6 +47,7 @@ import { LINE, MOMENT_OF_ENTRY, REPLIES } from "../talk/data";
 import type { BufferLike } from "./audio-types";
 import { SOUND } from "./book";
 import { allowedGestures, matches, type Acceptance } from "./gesture-approval";
+import { bindPrivateList, privateAudio, privateList, type PrivateAudio } from "./gesture-private";
 import { lineSecondsFrom, lineTimingFrom, readManifest, SET_NAMES, urlOfFile, urlOfProbe, type Manifest, type Piece, type SetName } from "./manifest";
 import { TUNING } from "./tuning";
 
@@ -105,6 +106,7 @@ export interface LoaderOptions {
   decodedLineBytesPerSecond?: number;
   /** Optional isolated list, as for liveGestures. The page always uses the shared register. */
   gestureCuts?: readonly Acceptance[];
+  onPrivatePair?: (pair: PrivateAudio) => void;
 }
 
 /**
@@ -477,6 +479,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   // One speculative attempt per accepted cut per loader. These lines
   // borrow unused capacity only and must yield before ordinary admission.
   let prospects: Acceptance[] = [];
+  let checkPair = false, checkingPair = false;
   const borrowed = new Set<string>();
   const yieldSpace = (bytes: number) => {
     for (const key of borrowed) {
@@ -654,6 +657,10 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     }
     const read = readManifest(raw);
     manifest = read.manifest;
+    if (options.onPrivatePair && !options.gestureCuts) {
+      bindPrivateList(manifest, raw);
+      checkPair = !!privateList(manifest);
+    }
     for (const p of read.problems) log(`${manifestUrl}: ${p}`);
 
     const probes: SoundStart["probes"] = [];
@@ -755,7 +762,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
 
   const settle = () => {
     // B11697: a loader let go waits for no file left in its queue: nothing will come to them.
-    if (running === 0 && demanding === 0 && inFlight.size === 0 && decoding.size === 0 &&
+    if (!checkingPair && running === 0 && demanding === 0 && inFlight.size === 0 && decoding.size === 0 &&
         !recovering && askingAgain !== welcomeRetry && (!queue.length || !begun || deps.letGo?.() === true)) {
       const waiters = idleWaiters;
       idleWaiters = [];
@@ -1196,14 +1203,26 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
 
   const fileState = (id: string, piece = 0): FileState => state.get(keyOf(id, piece)) ?? "absent";
 
-  // Only the live, post-sync idle gap. No fetch, want, hold, timer or
-  // continuation. A later draw may try the next cut, never this one again.
+  // Only the live, post-sync idle gap. B16991 checks the extra evidence
+  // once after the queue drains. No demand, hold or button dependency.
   const triedReplies = new Set<string>();
   const readSlack = (speaking: readonly SpokenLine[], tick: number) => {
     const rate = options.decodedLineBytesPerSecond;
     if (!begun || !result?.set || !rate || !Number.isFinite(rate) || rate <= 0 || !Number.isFinite(lineBudget) ||
         buttonLeft || queue.length || running || demanding || inFlight.size || decoding.size ||
         again.length || askingAgain !== null || recovering || readingResident || deps.letGo?.()) return;
+    if (checkPair) {
+      checkPair = false;
+      checkingPair = true;
+      const base = manifestUrl.slice(0, manifestUrl.lastIndexOf("/") + 1);
+      void privateAudio(manifest, result.set, base, id => raw.get(keyOf(id, 0))?.bytes,
+        url => deps.letGo?.() ? Promise.resolve(null) : deps.fetchBytes(url)).then(pair => {
+        if (!pair || pair.cuts.length !== 2 || deps.letGo?.()) return;
+        options.onPrivatePair?.(pair);
+        prospects = pair.cuts.slice();
+      }).catch(() => { /* absent evidence: ordinary silent acts */ })
+        .finally(() => { checkingPair = false; settle(); });
+    }
     for (const a of prospects) {
       const key = keyOf(a.id, 0);
       if (state.get(key) !== "fetched" || wantedAt.has(key) || !matches(manifest, a)) continue;
@@ -1320,7 +1339,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     // order, including promotions; don't pass an incomplete pack to cherry-pick
     // later options. No want/hold or makeRoom: overflow remains fetched only.
     readBlockedPrefix(live: boolean, speaking: readonly SpokenLine[] = [], tick = 0) {
-      if (live && (prospects.length || speaking.length)) readSlack(speaking, tick);
+      if (live && (checkPair || prospects.length || speaking.length)) readSlack(speaking, tick);
       if (!live || !begun || buttonLeft || !prefixLeft || !result?.set || !options.packedReady ||
           effectWaits !== TUNING.loaderParallel || running !== effectWaits || deps.letGo?.()) {
         blockedSince = null;

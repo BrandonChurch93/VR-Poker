@@ -3,8 +3,11 @@
 // read, is kept as null: it then plays with a resting mouth (CONTRACT, section 5).
 import { giveActFile } from "./acts";
 import { gestureOwners } from "./gesture-cue";
-import { installGesturePairs } from "./gesture-pulse";
+import { installGesturePairs, rememberPulse } from "./gesture-pulse";
+import { bindPrivateList, exactPulse, privateFaces, privateList } from "../sound/gesture-private";
 import { sound } from "../sound";
+import { speechReserved } from "../sound/wordless-reservation";
+import { sirenStartTick } from "../talk/system";
 import { loadRank } from "../sound/loader";
 import { getFacesLaterPack, getFacesPack, needsPacks } from "../core/packs";
 import { readManifest, setFolder, type Manifest, type SetName } from "../sound/manifest";
@@ -53,7 +56,10 @@ const fetchManifestOnce = (manifestUrl: string): Promise<Manifest | null> => {
     try {
       const res = await fetch(manifestUrl);
       if (!res.ok) return null;
-      return readManifest(await res.json()).manifest;
+      const raw = await res.json();
+      const { manifest } = readManifest(raw);
+      bindPrivateList(manifest, raw);
+      return manifest;
     } catch {
       return null;
     }
@@ -259,7 +265,9 @@ export const beginDeferredFaces = (): Promise<void> => {
       failButton();
       return;
     }
-    installGesturePairs(held);
+    const bound = await boundPulseList(url, held);
+    if (held !== deferredHeld) return;
+    installGesturePairs(held, bound);
     finishButton();
     await loadNightOnce(loadNightBatch);
   })();
@@ -321,7 +329,10 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
           perf.frames !== Math.round(perf.seconds * perf.hz) + 1) return null;
       // B16823's offline checker supplies both explicitly to inspect the
       // corresponding sidecar. It is never part of drawing this row.
-      if (!options?.manifest || !options.set) return perf;
+      if (!options?.manifest || !options.set) {
+        if (privateFaces.some(a => a.alias === id) && await exactPulse(id, raw)) rememberPulse(perf);
+        return perf;
+      }
     }
     giveActFile(perf);
     if (perf.silent) return perf;
@@ -380,9 +391,18 @@ export const loadPerformances = async (options: {
   if ("manifest" in options) perfOpts.manifest = options.manifest;
   if ("set" in options) perfOpts.set = options.set;
   await Promise.all([...new Set(options.ids)].map(async (id) => held.set(id, await loadPerformance(options.url, id, perfOpts))));
-  installGesturePairs(held);
+  installGesturePairs(held, await boundPulseList(options.url, held, perfOpts));
   return {
     get: (id) => (id ? (held.get(id) ?? null) : null),
     missing: [...held.entries()].filter(([, p]) => p === null).map(([id]) => id),
   };
 };
+
+// No candidate alias, no extra request. One list, independent of probe
+// and decoder outcomes, even on an audio-free page.
+async function boundPulseList(url: string, held: Map<string, Performance | null>, options?: LoadPerformanceOptions) {
+  if (!privateFaces.some(a => held.get(a.alias))) return;
+  const { manifest } = await resolveManifestAndSet(url, options);
+  return manifest && await privateList(manifest)
+    ? { list: manifest, reserve: speechReserved, siren: sirenStartTick } : undefined;
+}

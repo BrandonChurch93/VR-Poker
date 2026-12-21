@@ -23,7 +23,8 @@ import { clockNumbers, config as theConfig } from "../core/config";
 import type { AudioPackNotice } from "../core/packs";
 import { canFetchLooseAudio, fetchPackedAudio, getWatchedAudioTransfers, getWatchedListTransfers, hasPackedOpening, hasSeparateAudioPack, isPackedAudioReady, isPurchaseAudioReady, onPageBroughtBack, packListStills, packListStoodStill, packsGeneration, pageShutDown, probeStandsForNoPacks, watchAudioPackStalls, watchListStalls, watchPageShutdown } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
-import { gesturePairReady } from "../faces/gesture-pulse";
+import { gesturePairReady, privatePairsReady } from "../faces/gesture-pulse";
+import { bindPrivateList } from "./gesture-private";
 import type { AudioLike } from "./audio-types";
 import { isMenuReply, paidLead, purchaseReader } from "./purchases";
 import { createLoader, MANIFEST_URL, PackedAudioUnavailable, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
@@ -118,7 +119,9 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     listing = (async () => {
       try {
         const bytes = await (deps.fetchBytes ?? browserFetch)(options.manifestUrl ?? MANIFEST_URL);
-        list = bytes ? readManifest(JSON.parse(new TextDecoder().decode(bytes))).manifest : null;
+        const raw = bytes ? JSON.parse(new TextDecoder().decode(bytes)) : null;
+        list = bytes ? readManifest(raw).manifest : null;
+        if (list) bindPrivateList(list, raw);
       } catch {
         list = null;
       }
@@ -195,6 +198,12 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         },
         {
           manifestUrl: options.manifestUrl,
+          onPrivatePair: pair => {
+            if (!loader || letGo()) return;
+            gestures = liveGestures(loader.manifest(), c,
+              id => !letGo() && pair.current() && privatePairsReady() && loader?.isLineLoaded(id) === true,
+              pair.cuts, pair.windows, "table", true);
+          },
           packedOpening: deps.fetchBytes ? undefined : hasPackedOpening,
           purchaseReady: deps.fetchBytes ? undefined : isPurchaseAudioReady,
           packedReady: deps.fetchBytes ? undefined : isPackedAudioReady,
