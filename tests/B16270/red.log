@@ -1,0 +1,115 @@
+Mon Dec 21 04:17:05 MST 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19309801472 6818000896  74% /
+e2095c1760c6cdb02aae696baff10afb05942719c1d270bbcb5e806d2c63c977  tests/B16270/flow.test.ts
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19309854720 6817947648  74% /
+
+ RUN  v4.1.12 /home/user/workspace/lean
+
+stdout | tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade
+pour.stream R-L shares 3,8,14,20,29,36 [
+  -0.7849573932882208,
+  -0.784957394698892,
+  0.7733003310251064,
+  0.7733003348901282,
+  0.7733003326871772,
+  0.7733003309676374
+] steady 8536187b8df3b6eecd033b11e536f37aee2abfe774cc016c97125cd49f8a9797 moving 8536187b8df3b6eecd033b11e536f37aee2abfe774cc016c97125cd49f8a9797
+
+stdout | tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade
+ext.blast R-L shares 3,8,14,20,29,36 [
+  -0.6154229925075563,
+  -0.615422994973746,
+  0.6154229962911347,
+  0.6154229952663579,
+  0.615422993787352,
+  0.6154229939843687
+] steady 11b966991ba8fcd267f506ba8dd8fbe04f43e5fefa8fc523f55d324a07dc9540 moving 11b966991ba8fcd267f506ba8dd8fbe04f43e5fefa8fc523f55d324a07dc9540
+
+ ❯  unit  tests/B16270/flow.test.ts (4 tests | 4 failed) 1105ms
+   × pour: moves on either side of the handoff, including the pour hold, and freezes the fade 600ms
+   × pour: exact identity, no future position, bad slices hold, no other loop follows 3ms
+   × blast: moves on either side of the handoff, including the pour hold, and freezes the fade 485ms
+   × blast: exact identity, no future position, bad slices hold, no other loop follows 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade
+ FAIL   unit  tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade
+AssertionError: expected [ -1, -1, 1, 1, 1, 1 ] to deeply equal [ -1, 1, 1, -1, 1, 1 ]
+
+- Expected
++ Received
+
+  [
+    -1,
++   -1,
+    1,
+    1,
+-   -1,
+    1,
+    1,
+  ]
+
+ ❯ tests/B16270/flow.test.ts:88:35
+     86|     console.log(row.id, "R-L shares 3,8,14,20,29,36", shares, "steady"…
+     87|     expect(power(m.left,43)+power(m.right,43)).toBe(0);
+     88|     expect(shares.map(Math.sign)).toEqual([-1,1,1,-1,1,1]);
+       |                                   ^
+     89|   });
+     90|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL   unit  tests/B16270/flow.test.ts > pour: exact identity, no future position, bad slices hold, no other loop follows
+AssertionError: expected undefined to deeply equal [ -0.33, 1.15, 0.35 ]
+
+- Expected:
+[
+  -0.33,
+  1.15,
+  0.35,
+]
+
++ Received:
+undefined
+
+ ❯ tests/B16270/flow.test.ts:97:29
+     95|       expect(make({...play,...patch})).toBeNull();
+     96|     const track = make(play);
+     97|     expect(track?.at(5,36)).toEqual(play.at);
+       |                             ^
+     98|     expect(track.at(6,36)[0]).toBe(.41);
+     99|     track.set(set);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL   unit  tests/B16270/flow.test.ts > blast: exact identity, no future position, bad slices hold, no other loop follows
+AssertionError: expected undefined to deeply equal [ -0.27, 0.98, 0.24 ]
+
+- Expected:
+[
+  -0.27,
+  0.98,
+  0.24,
+]
+
++ Received:
+undefined
+
+ ❯ tests/B16270/flow.test.ts:97:29
+     95|       expect(make({...play,...patch})).toBeNull();
+     96|     const track = make(play);
+     97|     expect(track?.at(5,36)).toEqual(play.at);
+       |                             ^
+     98|     expect(track.at(6,36)[0]).toBe(.41);
+     99|     track.set(set);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  04:17:07
+   Duration  5.26s (transform 3.17s, setup 0ms, import 3.98s, tests 1.11s, environment 0ms)
