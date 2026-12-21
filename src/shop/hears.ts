@@ -1553,6 +1553,10 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): HeardPour[]
     if (side === undefined) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
     if (!thing) continue;
+    // "spill" also feeds a glass. When the glass took this whole tick's flow,
+    // leave the same grip free to splash a man later (pourTo outlives the flow).
+    const d = thing.data;
+    if (d?.pourTick === world.tick && d.pourInTick === world.tick && d.pourTo && d.wetTick !== world.tick) continue;
     const held = world.hands?.more?.[side]?.thing?.p;
     const man = manAt(world, isPlace(held) ? held : thing.p);
     if (man === null) continue;
