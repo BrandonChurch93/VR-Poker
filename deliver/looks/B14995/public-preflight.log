@@ -1,0 +1,20 @@
+Sun Dec 20 17:15:49 MST 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   11G   14G  45% /
+3e91f0f805d937ffd288424d32cac14f68062696 9fa4df62941eb084433755978eb95ce93cc58d1e Stage card returns on input changes, last shop events and Vince's interrupted pickup
+9b3d275849ff1fefce3391349e7805eee86095b0
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+v20.20.2
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+959a974c0637da0c01eb8079d18b6556fcbd7c2f59376128aa493ec867ec6306  tests/engine.headset.test.ts
+0f3a2f43daea90f4ae930c6c28c9931f4337a29da8ea610d1a8de59f956f172e  tests/engine.headset.helpers.ts
+7c21b1a6cdffcb8cc335df3811bb5fb990f1a03330a4086be5c2cb2ee622f76a  tests/capture.headset.entry.test.ts
+16db19c64e14fd34e8084d34f5216c7a906195b91553df6b4e02983de760c496  tests/capture.headset.seatagain.test.ts
+External reference copy verified: 15/15 manifest and 14/14 keys
+All public files checked against HEAD: 3897 files, 233683166 bytes, {"assets":16,"audio":3163,"baked":42,"faces":658,"models":18}
+public/audio/opus/decode-test.ogg 4214 1bececccbf295106cf475e6ed03b19eef58258fc dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83
+public/audio/mp3/decode-test.mp3 5780 b1de55e6d996f05b6a3adf759040a8ff2e3924cb 283895f86c2c5a0ab746582d74be9f046af24797977eb89823403611e0df550f
+Clean before run: true
+stream|codec_name=opus|duration=0.196500
+stream|codec_name=mp3|duration=0.190000

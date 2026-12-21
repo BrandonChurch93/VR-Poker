@@ -1,0 +1,37 @@
+{
+  "made": "Dec 20, 2026, 5:19 PM MT",
+  "agent": "portrait_path_engineer",
+  "commit": "3e91f0f805d937ffd288424d32cac14f68062696",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "tree": "9fa4df62941eb084433755978eb95ce93cc58d1e",
+  "clean": true,
+  "file": "headset-emulator.png",
+  "sha256": "cfd28e486e46ea0af890bf945442792b8f5e587e5ede2b44c0275e19664a458b",
+  "bytes": 1675217,
+  "format": [
+    1280,
+    720
+  ],
+  "tier": "rough",
+  "preset": "hand.ante",
+  "seed": 1987,
+  "session": "WebXR emulator, Meta Quest 3 profile; not physical hardware",
+  "pageCanvas": [
+    640,
+    360
+  ],
+  "source": "tests/engine.headset.test.ts",
+  "sourceSha256": "959a974c0637da0c01eb8079d18b6556fcbd7c2f59376128aa493ec867ec6306",
+  "capture": "Original stock VRP_SHOTS=1 output after 40 emulated tracked-hand frames, before session end; both eyes side by side.",
+  "log": "headset.log"
+}
