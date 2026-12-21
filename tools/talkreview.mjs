@@ -458,6 +458,10 @@ export const oneGainWords = (shared) => {
 export const noSentenceFault = (shared) => !shared.given || shared.takenOffAtTheGainGivenDb > 0 || shared.db === shared.givenDb ? "" :
   `The hand in the room's own gain, ${signed(shared.roomOwnDb)} dB, is smaller than the gain given, ${signed(shared.givenDb)} dB, so the one gain would be the hand's own, ${signed(shared.db)} dB, ${shared.underTheNineDb.toFixed(2)} dB under Test Talk 01 to 09, with nothing taken off by the peak limit at the gain given. Neither of the two sentences the manager wrote for the card (his call M73) is true of that case, and the tool writes no other: nothing was made.`;
 
+/** M36: report the actual click measurement from the same room as the record, not its target. */
+export const roomLevelFoot = (room) =>
+  `Room: ${room.seconds} s. Test-click tail vs dry: ${signed(room.tailOverDryDb)} dB (energy, MEASURED). Listening: UNKNOWN.`;
+
 /** The words on the loudness of the ninth file, for its opening card and the record. Pure. Every number in them is measured or the config's. */
 export const inRoomLevelWords = (stats, mix, heldRows = 0, shared = null) => {
   if (stats.lufs === null) return "The loudness of this file could not be measured.";
@@ -797,6 +801,7 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
   const levelOfRow = (i) => mixed.stats.levels?.[`line|${rows[i].id}|${said[i].take}`] ?? null;
   const heldDbOf = (id) => levelOfRow(rows.findIndex((r) => r.id === id))?.heldByItsPeakDb ?? 0;
   const heldRows = rows.filter((r) => heldDbOf(r.id) > 0).map((r) => ({ n: r.n, id: r.id, heldDb: heldDbOf(r.id), reason: heldWords(heldDbOf(r.id)) }));
+  const room = roomOf(cfg.mix);
   const level = inRoomLevelWords(stats, cfg.mix, heldRows.length, shared);
   const under = duckWords(mixed.stats.duck);
   const heldWhy = heldByPeakWords(stats, cfg.mix, own.openSeconds);
@@ -818,7 +823,7 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
     out: join(work, "levels.png"), header: first.header, counter: "the levels", title: "The levels of this file",
     // With the one gain of the nine the sentence on it (in `level`) takes the place of the one on the peak (M38).
     blocks: [{ style: "small", accent: true, text: level }, ...[under, shared ? "" : heldWhy].filter(Boolean).map((text) => ({ style: "small", text }))],
-    footer: "Every number here is measured on this file or read from the config. Nobody in the build has heard it.",
+    footer: roomLevelFoot(room),
   };
   const second = { out: join(work, "head.png"), header: first.header, counter: "how the hand was dealt", title: "How the hand was dealt", blocks: head.length ? head.map((t) => ({ style: "small", text: t })) : [{ style: "dim", text: "The take gives no words of its own on how the hand was dealt (its key review.head is empty)." }], footer: "From the take's own record (review.head), written by the game's capture code, not by this tool." };
   // Between two rows the room goes on (beds, radio, the table's sounds): such a card does not say "silence".
@@ -852,7 +857,7 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
     take: { file: shown(takeFile), sha256: sha256Of(takeFile), characters: text.length, format: take.format, preset: take.preset, seed: take.seed, startTick: take.startTick ?? 0, ticks: take.ticks, tickHz, soundRows: log.length, rowsBeforeItsFirstTick: log.filter((r) => r.tick < 0).length, note: "Rows before the take's first tick are of the night before the stretch: they are mixed as the game's mix mixes them (what is left of a sound at tick 0 is in the file) and are not rows of the piece." },
     review: take.review ?? null,
     list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, reviewSet: { file: "script/review_set.json", sha256: sha256Of(at("script", "review_set.json")) },
-    format: { width, height, fps, frames: shownAt.frames, seconds: num(shownAt.frames / fps, 4), openSeconds: own.openSeconds }, own: OWN, mixOwn: MIX_OWN, mix: cfg.mix, room: roomOf(cfg.mix), levelRule: mixed.rule,
+    format: { width, height, fps, frames: shownAt.frames, seconds: num(shownAt.frames / fps, 4), openSeconds: own.openSeconds }, own: OWN, mixOwn: MIX_OWN, mix: cfg.mix, room, levelRule: mixed.rule,
     captions: "The parts and their times are the engine's (captionParts of src/talk/captions.ts, called, not copied) over each row from the tick the take says it for the length of its file, or less where the mix played less of it. Positions in the row's words are recorded, never the words.",
     heldByItsPeak: { count: heldRows.length, rows: heldRows },
     program: { beforeProgram: mixed.stats.beforeProgram, programGainDb: stats.programGainDb, heldByPeak: stats.heldByPeak, lufs: stats.lufs, truePeakDb: stats.truePeakDb, programLufs: cfg.mix.programLufs, measured: "MEASURED on the sound read back after the AAC coder",

@@ -294,20 +294,42 @@ const signed = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
  */
 export const levelOf = (stats, pieces, mix) => {
   const beds = pieces.filter((p) => p.class === "bed").length;
+  // The dry audition has no event gains. M58 lives on the game's event, not in
+  // the class gain. Compare to that nominal level, not to a listener's seat.
+  const rows = [...new Set(pieces.map((p) => p.row).filter(Boolean))];
+  const nominal = rows.map((row) => {
+    const db = mix.trimDb?.[row];
+    const trimDb = Number.isFinite(db) ? db : 0;
+    return { row, trimDb, samplerMinusGameDb: num(stats.programGainDb - trimDb) };
+  });
   return {
     lufs: stats.lufs, truePeakDb: stats.truePeakDb, programGainDb: stats.programGainDb, heldByPeak: stats.heldByPeak, programLufs: mix.programLufs,
     shortOfProgramDb: stats.lufs === null ? null : Number(Math.max(0, mix.programLufs - stats.lufs).toFixed(2)),
-    beds, bedGameLufs: mix.voiceLufs - mix.bedsBelowVoiceDb, bedsAboveGameDb: beds ? stats.programGainDb : null,
+    beds, bedGameLufs: mix.voiceLufs - mix.bedsBelowVoiceDb, bedsAboveGameDb: beds ? stats.programGainDb : null, nominal,
   };
 };
 
 /** The words of the opening card and the record on the loudness reached. Pure. Every number in them is measured. */
 export const levelWords = (l) => {
-  const reached = l.lufs === null ? "The loudness of this video could not be measured." : `Loudness of this video, MEASURED: ${l.lufs.toFixed(2)} LUFS, true peak ${l.truePeakDb.toFixed(2)} dB.`;
+  if (l.lufs === null) return "The loudness of this video could not be measured.";
+  const reached = `Loudness of this video, MEASURED: ${l.lufs.toFixed(2)} LUFS, true peak ${l.truePeakDb.toFixed(2)} dB.`;
   const gain = `One gain for the whole video: ${signed(l.programGainDb)} dB.`;
   const held = l.heldByPeak ? ` It was held by the peak of its loudest sound, so the video is ${l.shortOfProgramDb.toFixed(2)} dB under the ${l.programLufs} LUFS a finished video is brought to. No limiter and no compressor: nothing is squeezed to get there.` : ` It reaches the ${l.programLufs} LUFS a finished video is brought to.`;
-  const beds = l.beds ? ` The ${l.beds === 1 ? "one bed" : `${l.beds} beds`} in it ${l.beds === 1 ? "plays" : "play"} ${Math.abs(l.bedsAboveGameDb).toFixed(2)} dB ${l.bedsAboveGameDb >= 0 ? "above" : "under"} the level the game's own mix sets a bed (${l.bedGameLufs} LUFS).` : "";
+  const beds = l.beds ? ` The ${l.beds === 1 ? "one bed" : `${l.beds} beds`} in it ${l.beds === 1 ? "plays" : "play"} ${Math.abs(l.bedsAboveGameDb).toFixed(2)} dB ${l.bedsAboveGameDb >= 0 ? "above" : "under"} the level the game's own mix sets a bed (${l.bedGameLufs} LUFS) before individual trims.` : "";
   return `${reached} ${gain}${held}${beds}`;
+};
+
+/** Group equal offsets, keeping the actual row ids and the sign, including negative gains. */
+export const referenceWords = (level) => {
+  const byDb = new Map();
+  for (const { row, trimDb, samplerMinusGameDb } of level?.nominal ?? []) {
+    if (!trimDb) continue;
+    if (!byDb.has(samplerMinusGameDb)) byDb.set(samplerMinusGameDb, []);
+    byDb.get(samplerMinusGameDb).push(row);
+  }
+  if (!byDb.size) return "Dry reference: class levels before individual trims, then one gain for this video.";
+  const offsets = [...byDb].map(([db, rows]) => `${rows.join(", ")} ${signed(db)}`);
+  return `Dry sampler vs nominal game level (dB), trimmed rows: ${offsets.join("; ")}.`;
 };
 
 /** The cards of one group, for tools/lib/cards.py. Pure but for the paths it is handed. */
@@ -323,7 +345,7 @@ export const cardsOf = (group, timeline, dir, level = null, mark = "") => {
       // levels: a block of their own takes room from the others and the card's first words are then cut.
       ...(level || mark ? [{ style: "small", accent: true, text: [mark ? `Mark: ${mark}.` : "", level ? levelWords(level) : ""].filter(Boolean).join(" ") }] : []),
     ],
-    footer: "Levels: as the game's mix sets them (a bed under the voices' level, every other sound as its file), then one gain for the whole video.",
+    footer: referenceWords(level),
   }];
   for (const item of timeline.items) {
     const lf = item.listenFirst;
@@ -427,7 +449,7 @@ export const soundOf = (timeline, cfg, { fps, read, bedIds }) => {
     const inVideo = [mixed.left.slice(from, to), mixed.right.slice(from, to)];
     const level = mixed.stats.levels[`sound|${item.row}|${item.index}`];
     return {
-      id: item.id, decodedSeconds: num(own.length / RATE, 4),
+      id: item.id, row: item.row, decodedSeconds: num(own.length / RATE, 4),
       file: { truePeakDb: num(truePeakDb([own])), lufs: num(integratedLufs([own])) },
       inVideo: { truePeakDb: num(truePeakDb(inVideo)), lufs: num(integratedLufs(inVideo)) },
       class: level?.class ?? null, classGainDb: level?.gainDb ?? null, classMeasure: level?.measure ?? null, classLufsFrom: level?.lufsFrom ?? null,
@@ -586,7 +608,8 @@ const make = async (group, cfg, { dir, manifestFile, manifest, bedIds, deliver, 
     levels: "Each sound through renderMix of tools/lib/mixer.mjs with no place and no room: a bed (class bed) is set to mix.voiceLufs - mix.bedsBelowVoiceDb by the list's loudness of its piece (classLufsFrom; a list's number that is not of the sound as played here is in listNotUsed), every other sound (class sound) plays as its shipped file; then one gain for the whole video to mix.programLufs, held under mix.truePeakMaxDb.",
     program: { beforeProgram: sound.stats.beforeProgram, programGainDb: stats.programGainDb, heldByPeak: stats.heldByPeak, lufs: stats.lufs, truePeakDb: stats.truePeakDb, programLufs: cfg.mix.programLufs, shortOfProgramDb: level.shortOfProgramDb, measured: "MEASURED on the sound read back after the AAC coder (the finished file's sound); `handed` is the same sound as handed to the coder", handed,
       peakHold: { limitDb: cfg.mix.truePeakMaxDb, marginDb: held.marginDb, trimDb: held.trimDb, tries: held.tries, note: "The limit is checked on the finished file. Each try: the gain taken off the whole sound, its true peak as handed to the coder, its true peak read back after the coder. MEASURED." }, words: levelWords(level), rule: "One gain towards mix.programLufs, held under mix.truePeakMaxDb (the mixer's rule). No limiter, no compressor, no gain of its own for any sound." },
-    beds: { count: level.beds, gameLufs: level.bedGameLufs, aboveGameDb: level.bedsAboveGameDb, note: "How far from the level the game's own mix sets a bed (mix.voiceLufs - mix.bedsBelowVoiceDb) the beds play in this video: the one gain of the video. MEASURED." },
+    beds: { count: level.beds, gameLufs: level.bedGameLufs, aboveGameDb: level.bedsAboveGameDb, note: "Class reference before individual trims. aboveGameDb is the one programme gain, not a comparison to a seat in the game." },
+    nominal: { rows: level.nominal, words: referenceWords(level), note: "Programme gain after peak hold minus mix.trimDb for each event row. No distance, ducking, lamp state, reverb or master gain. Not a measurement of gameplay." },
     classLevels: Object.fromEntries(Object.entries(sound.stats.levels).map(([k, v]) => [k.replace(/^sound\|/, ""), v])),
     listNotUsed: sound.listNotUsed,
     ...(heldCard ? { held: {

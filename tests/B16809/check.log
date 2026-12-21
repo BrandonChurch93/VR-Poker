@@ -1,0 +1,45 @@
+NO_COLOR=1 timeout 60 node_modules/.bin/vitest run tests/B16809/can.test.ts --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+stdout | tests/B16809/can.test.ts > finger and trigger control on an unobstructed can
+CAN {"ready":601,"grip":661,"id":"bought.1","p":[0,1.0425001,0.29],"held":"left","blend":1,"burst":[{"id":"spray.burst","tick":711,"source":"thing:bought.1"}],"heard":[{"tick":711,"by":"work","what":"hairspray.spray"}]}
+
+ ✓ tests/B16809/can.test.ts > finger and trigger control on an unobstructed can 156ms
+stdout | tests/B16809/can.test.ts > Vince's blocked roll: the purchased can settles in reach and works again
+CAN {"label":"roll","mode":"roll","unchanged":true}
+CAN {"label":"no hand","mode":"drop","unchanged":true}
+CAN {"label":"duplicate receipt","mode":"throw","unchanged":true}
+CAN {"label":"other purchase","mode":"throw","unchanged":true}
+CAN {"label":"duplicate can","mode":"throw","unchanged":true}
+CAN {"label":"tipped","mode":"throw","unchanged":true}
+CAN {"label":"hand","mode":"throw","unchanged":true}
+CAN {"label":"air","mode":"throw","unchanged":true}
+CAN {"label":"head","mode":"throw","unchanged":true}
+CAN {"label":"other release","mode":"throw","unchanged":true}
+CAN {"label":"ball held","mode":"throw","unchanged":true}
+CAN {"label":"blocked landing","mode":"throw","unchanged":true}
+CAN {"took":1140,"end":1260,"obstacles":48,"raw":{"p":[-0.5750000000000001,1.06,0],"v":[1.0454545454545454,2.552295454545455,1.2727272727272725],"freeM":0,"how":"throw"},"given":{"id":"bought.1","p":[-0.5750000000000001,1.06,0],"v":[1.076035225186162,2.552295454545455,0.3169716167215051],"overflow":{"id":"made.48","kind":"firecracker","made":"made.48"},"returnedAt":1260},"q":[0.12467473338522769,0,0,0.992197667229329]}
+CAN {"tick":1261,"n":1,"p":[-0.5570705628112534,1.1004945075757577,0.005281539636995137],"v":[1.075676576667634,2.388795454545455,0.31686596832069835],"where":"air","events":[],"asleep":false}
+CAN {"tick":1272,"n":12,"p":[-0.3602407306089184,1.3660840909090917,0.06326242044078377],"v":[1.0717393238147785,0.5902954545454553,0.315706157402803],"where":"air","events":[],"asleep":false}
+CAN {"tick":1284,"n":24,"p":[-0.14633885381828327,1.2797681818181827,0.1262722756194205],"v":[1.0674605731538562,-1.3717045454545447,0.3144457502313684],"where":"air","events":[],"asleep":false}
+CAN {"tick":1296,"n":36,"p":[0.06582305428971441,0.8295835653409092,0.18876958188379186],"v":[0.8505591237855044,0.5000556818181817,0.25055230002983847],"where":"air","events":[{"what":"landed","id":"bought.1","at":[0.062279057940608146,0.8275,0.18772561396700088],"speed":3.3337045454545446,"on":"felt"}],"asleep":false}
+CAN {"tick":1302,"n":42,"p":[0.1507868790498968,0.8275,0.21379768530152005],"v":[0.6790876512242736,0.07214164772727273,0.20004132361645263],"where":"table","events":[{"what":"landed","id":"bought.1","at":[0.1507868790498968,0.8275,0.21379768530152005],"speed":0.4809443181818182,"on":"felt"}],"asleep":false}
+CAN {"tick":1308,"n":48,"p":[0.19711925422179255,0.8275,0.2274459818637839],"v":[0.24767303348884567,0,0.07295794784942734],"where":"table","events":[],"asleep":false}
+CAN {"tick":1316,"n":56,"p":[0.20264129213436763,0.8275,0.229072628690744],"v":[0,0,0],"where":"table","events":[],"asleep":true}
+CAN {"at":1316,"rest":[0.20264129213436763,0.8275,0.229072628690744],"where":"table","inside":true,"maxStep":0.05533285085164718,"nearest":0.12143153443534827,"moved":0}
+CAN {"ready":1317,"grip":1383,"id":"bought.1","p":[0.2026413,1.0425,0.2290726],"held":"left","blend":1,"burst":[{"id":"spray.burst","tick":1433,"source":"thing:bought.1"}],"heard":[{"tick":1433,"by":"work","what":"hairspray.spray"}]}
+
+ ✓ tests/B16809/can.test.ts > Vince's blocked roll: the purchased can settles in reach and works again 288ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:39:13
+   Duration  4.55s (transform 3.16s, setup 0ms, import 3.90s, tests 446ms, environment 0ms)
+
+exit 0
+timeout 90 node_modules/.bin/tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --strict --skipLibCheck --resolveJsonModule --isolatedModules --types node,vite/client tests/B16809/can.test.ts src/scenes/sal/puppet/system.ts
+src/shop/vincekeeps.ts(199,70): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+  Type 'undefined' is not assignable to type 'number'.
+src/shop/vincekeeps.ts(223,11): error TS2367: This comparison appears to be unintentional because the types '"air"' and '"table"' have no overlap.
+exit 1

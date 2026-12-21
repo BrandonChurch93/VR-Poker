@@ -187,14 +187,14 @@ To record a look, pass the player's head poses to `vrPoker.makeTake({ preset: "n
 
 For the whole-hand preview, record the rankings and watch opening with `--call-through --ranks`. The player flicks the lighter, eats a peanut, buys and uses the extinguisher, then pays the ante, checks, draws, calls and shows. Without those switches the poker moves use autoplay and the purchase comes after showdown. Keep the take and its record on the same clean revision as the clip.
 
-The preview commands below stop at a check of the working copy. For review, [keep the checked movie and both records](FILMING.md#keeping-the-whole-hand-preview) under `out/` with the next unused preview number. The gate looks for a tracked movie, not a file in `out/work/` or `deliver/`.
+The preview commands below stop at a check of the working copy. Use `--shipped` for the game's audio and [check the MP4 or WAV record](FILMING.md#4-the-sound-of-a-filmed-piece). For review, [keep the checked movie and both records](FILMING.md#keeping-the-whole-hand-preview) under `out/` with the next unused preview number. The gate looks for a tracked movie, not a file in `out/work/` or `deliver/`.
 
 ```bash
 npm run take  -- --preset hand.whole --seed 1987
 npm run still -- --preset night.first --view room.v1 --tier film --format 1920x1080 --frame 0
 npm run seq   -- --preset hand.whole --every 6 --tier preview --sheet
-npm run clip  -- --preset hand.whole --seconds 8 --tier preview --format preview
-npm run mix   -- --take out/work/takes/hand.whole.s1987.take.json
+npm run clip  -- --preset hand.whole --seconds 8 --tier preview --format preview --shipped
+npm run mix   -- --take out/work/takes/hand.whole.s1987.take.json --shipped
 export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.abbrev GIT_CONFIG_VALUE_0=12
 T=out/work/takes/preview01.wholehand.take.json
 node tools/phase7take.mjs --call-through --ranks --seed 1987 --out "$T" &&

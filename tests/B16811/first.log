@@ -1,0 +1,33 @@
+NO_COLOR=1 timeout 180 node_modules/.bin/vitest run tests/B16811/natural.test.ts --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+stdout | tests/B16811/natural.test.ts > stock live hands: classify Vince's real return through rest
+NAT {"seed":409,"initial":{"n":137,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null]},"standIns":[]}
+NAT {"served":1051,"id":"bought.1","p":[0.22,0.8275,0.13],"where":"table","orders":[],"pending":{"actor":"You","what":"ante"}}
+NAT {"at":1301,"grip":"bought.1","skipped":[]}
+NAT {"aim":1302,"n":1,"sprays":["use.hairspray.spray.vince"],"held":"bought.1"}
+NAT {"aim":1662,"n":2,"sprays":["use.hairspray.spray.vince","use.hairspray.spray.vince"],"held":"bought.1"}
+NAT {"taken":2092,"id":"bought.1","held":"bought.1"}
+NAT {"aim":2022,"n":3,"sprays":["use.hairspray.spray.vince","use.hairspray.spray.vince","use.hairspray.spray.vince"],"held":"bought.1"}
+NAT {"end":6692,"phase":"beforeShop","hand":[-0.5504,0.79,0.1689],"plan":{"p":[-0.18,0.771,0.02],"v":[0.8101042226195452,0,0.6797581544152174],"freeM":0.38000000000000006,"how":"roll","end":[0.1110968883852117,0.26425929168088497]},"referenceMs":25.837115999998787,"obstacles":77,"n":138,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.7600155078676731,1.3066744679984974,-0.003047644185019901],[-0.0033202768960340166,1.1755955680954322,-0.6391573879009614],[0.8261045118797978,1.2664937496940132,-0.0019655303066660745]],"can":{"id":"bought.1","kind":"hairspray","where":"away","q":[-0.03673399322515173,0.9261138291968792,0.09615658226584702,-0.36292933306496383],"owner":"You","tip":false},"shop":{"kept":[["bought.1",true]],"bought":[{"uid":"bought.1","item":"hairspray","tick":1051}],"serve":null,"ball":0,"dart":0,"back":0,"jolt":0}}
+NAT {"t":6692,"ms":56.58374499999991,"shopMs":27.255198000000746,"n":138,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.7600155078676731,1.3066744679984974,-0.003047644185019901],[-0.0033202768960340166,1.1755955680954322,-0.6391573879009614],[0.8261045118797978,1.2664937496940132,-0.0019655303066660745]]}
+NAT {"end":6692,"inputKeys":["2190:a","3420:x"],"pending":{"actor":"Sal","what":"start_hand"},"row":{"id":"bought.1","p":[-0.18,0.771,0.02],"v":[0.8101042226195452,0,0.6797581544152174]},"shopMs":27.255198000000746,"priorShopMedianMs":0.131930999999895,"priorShopP95Ms":0.16604699999879813,"same":true}
+NAT {"t":6693,"ms":2.8999490000005608,"shopMs":0.352232000001095,"n":138,"active":27,"first":[["card.1","air",true,false],["card.6","air",true,false],["card.7","air",true,false]],"paths":26,"gather":26,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.7600155078676731,1.3066744679984974,-0.003047644185019901],[-0.0033202768960340166,1.1755955680954322,-0.6391573879009614],[0.8261045118797978,1.2664937496940132,-0.0019655303066660745]]}
+NAT {"t":6693,"p":[-0.1672810646216531,0.8275,0.030672453984938525],"q":[-0.03673399322515173,0.9261138291968792,0.09615658226584702,-0.36292933306496383],"v":[0.7474800893945688,0,0.6272102673233428],"where":"table","asleep":false,"ev":[]}
+NAT {"t":6719,"p":[-0.1510010090381349,0.8275,0.04433304262061426],"q":[0,-0.929099295276141,0,0.36983036586707974],"v":[0,0,0],"where":"table","asleep":true,"ev":[]}
+NAT {"rest":6719,"id":"bought.1","p":[-0.1510010090381349,0.8275,0.04433304262061426],"on":"felt","ready":true,"drift":0.002131373580835705,"peakPaths":26,"maxStep":0.058889070218667856,"orders":1}
+NAT {"rest":6719,"grip":6791,"held":"bought.1","blend":1,"skipped":[],"orders":1}
+
+ ✓ tests/B16811/natural.test.ts > stock live hands: classify Vince's real return through rest 9792ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:43:21
+   Duration  15.26s (transform 4.26s, setup 0ms, import 5.23s, tests 9.79s, environment 0ms)
+
+
+exit 0
+timeout 90 node_modules/.bin/tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --strict --skipLibCheck --resolveJsonModule --isolatedModules --types node,vite/client tests/B16811/natural.test.ts
+
+exit 0
