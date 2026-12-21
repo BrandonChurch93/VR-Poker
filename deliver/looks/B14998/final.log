@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 /home/user/workspace/B14998
+
+stdout | tests/B14998/pot.test.ts > a held string over the pot edge jolts row, bankroll and pot on one open turn
+{"original":"[11,{\"actor\":\"You\",\"what\":\"turn\"},[{\"rank\":7,\"suit\":\"h\"},{\"rank\":4,\"suit\":\"h\"},{\"rank\":2,\"suit\":\"s\"},{\"rank\":3,\"suit\":\"h\"},{\"rank\":5,\"suit\":\"h\"}],170,40]","turn":11,"at":2478,"string":[-0.0339885,1.0096873,0.2329542],"lighter":[0.04,1.01,0.233],"held":["left","right"],"pieces":[["card.3","row",[0,0.74015,0.418]],["card.6","row",[0.074,0.74015,0.418]],["card.10","row",[-0.074,0.74015,0.418]],["card.14","row",[0.148,0.74015,0.418]],["card.22","row",[-0.148,0.74015,0.418]],["stack.You.0","pile",[-0.3301593000729897,0.743,0.28531046780252733]],["stack.You.1","pile",[-0.2693659281763248,0.743,0.34620203520031645]],["stack.You.2","pile",[-0.32658618533491046,0.749,0.2830764951169071]],["stack.You.3","pile",[-0.27051485931198826,0.749,0.34695548978831914]],["stack.You.4","pile",[-0.32746451452877373,0.755,0.2842526427000761]],["stack.You.5","pile",[-0.2721596486444543,0.755,0.34608228665954205]],["stack.You.6","pile",[-0.32762812941095854,0.761,0.2857531384483623]],["stack.You.7","pile",[-0.2702152066207251,0.761,0.3447870411204948]],["stack.You.8","pile",[-0.32775269394312057,0.767,0.28519939391138033]],["stack.You.9","pile",[-0.26908489990814194,0.767,0.34410270415927946]],["stack.You.10","pile",[-0.3289203580318928,0.773,0.2850106782349148]],["stack.You.11","pile",[-0.27024763531610374,0.773,0.3455637749228626]],["roll.You.0","pile",[-0.165,0.767,0.292]],["stack.Donnie.14","pot",[-0.03519,0.743,-0.07208]],["stack.You.13","pot",[0.05837,0.749,-0.05761]],["stack.Vince.14","pot",[0.03457,0.743,0.05918]],["stack.Sal.14","pot",[0.06821,0.743,-0.04774]]]}
+{"paid":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"firecrackers","tick":5,"hand":0}],"used":[{"kind":"thing_done","name":"use.firecrackers.string","man":null,"happenedTick":2479,"tick":2480,"hand":1}],"jolts":[[2480,[-0.0339885,1.0096873,0.2329542],"left","right"]],"flashes":[2492,2504,2509,2514,2523,2533,2537,2542,2554,2557,2569,2572,2581,2589],"now":3678,"original":"[11,{\"actor\":\"You\",\"what\":\"turn\"},[{\"rank\":7,\"suit\":\"h\"},{\"rank\":4,\"suit\":\"h\"},{\"rank\":2,\"suit\":\"s\"},{\"rank\":3,\"suit\":\"h\"},{\"rank\":5,\"suit\":\"h\"}],170,40]","final":"[11,{\"actor\":\"You\",\"what\":\"turn\"},[{\"rank\":7,\"suit\":\"h\"},{\"rank\":4,\"suit\":\"h\"},{\"rank\":2,\"suit\":\"s\"},{\"rank\":3,\"suit\":\"h\"},{\"rank\":5,\"suit\":\"h\"}],170,40]","jumps":[["card.3","row",2481,0.000433102682066977,0.6794652474556738,2672,"table",0],["card.6","row",-1,0,0.6273699247652855,-1,"table",0],["card.10","row",2481,0.00038634372289170216,0.6287201464085591,2672,"table",0],["card.14","row",-1,0,0,-1,"table",0],["card.22","row",-1,0,0.5812615783793041,-1,"table",0],["stack.You.0","pile",-1,0,0,-1,"table",0],["stack.You.1","pile",-1,0,0,-1,"table",0],["stack.You.2","pile",-1,0,0,-1,"table",0],["stack.You.3","pile",-1,0,0,-1,"table",0],["stack.You.4","pile",-1,0,0,-1,"table",0],["stack.You.5","pile",-1,0,0,-1,"table",0],["stack.You.6","pile",-1,0,0,-1,"table",0],["stack.You.7","pile",-1,0,0,-1,"table",0],["stack.You.8","pile",-1,0,0,-1,"table",0],["stack.You.9","pile",-1,0,0,-1,"table",0],["stack.You.10","pile",-1,0,0,-1,"table",0],["stack.You.11","pile",-1,0,0,-1,"table",0],["roll.You.0","pile",2481,0.002208148451851799,0.47618168801414434,2674,"table",0],["stack.Donnie.14","pot",-1,0,0,-1,"table",0],["stack.You.13","pot",-1,0,0,-1,"table",0],["stack.Vince.14","pot",2481,0.006000000000000005,0.012759358514118446,2489,"table",0.012759358514118446],["stack.Sal.14","pot",-1,0,0,-1,"table",0]]}
+
+ ❯ |unit| tests/B14998/pot.test.ts (1 test | 1 failed) 6432ms
+   × a held string over the pot edge jolts row, bankroll and pot on one open turn 6430ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B14998/pot.test.ts > a held string over the pot edge jolts row, bankroll and pot on one open turn
+TypeError: expected value must be number or bigint, received "undefined"
+ ❯ tests/B14998/pot.test.ts:125:55
+    123|     expect([b.t.where, b.t.asleep], b.id).toEqual(["table", true]);
+    124|     if (b.spot !== "pot") expect(dist(b.t.p, b.p), b.id).toBeLessThanO…
+    125|     else expect(Math.hypot(b.t.p[0], b.t.p[2]), b.id).toBeLessThan(TAB…
+       |                                                       ^
+    126|   }
+    127|   expect(worthOf(mine())).toBe(player().stacks);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:19:12
+   Duration  9.99s (transform 2.71s, setup 0ms, import 3.39s, tests 6.43s, environment 0ms)
+

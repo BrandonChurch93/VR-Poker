@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 /home/user/workspace/B14998
+
+stdout | tests/B14998/pot.test.ts > a held string over the pot edge jolts row, bankroll and pot on one open turn
+{"original":"[11,{\"actor\":\"You\",\"what\":\"turn\"},[{\"rank\":7,\"suit\":\"h\"},{\"rank\":4,\"suit\":\"h\"},{\"rank\":2,\"suit\":\"s\"},{\"rank\":3,\"suit\":\"h\"},{\"rank\":5,\"suit\":\"h\"}],170,40]","turn":11,"at":2478,"string":[-0.1099939,1.0096873,0.2109532],"lighter":[-0.0359999,1.01,0.211],"held":["left","right"],"pieces":[["card.3","row",[0,0.74015,0.418]],["card.6","row",[0.074,0.74015,0.418]],["card.10","row",[-0.074,0.74015,0.418]],["card.14","row",[0.148,0.74015,0.418]],["card.22","row",[-0.148,0.74015,0.418]],["stack.You.0","pile",[-0.3301593000729897,0.743,0.28531046780252733]],["stack.You.1","pile",[-0.2693659281763248,0.743,0.34620203520031645]],["stack.You.2","pile",[-0.32658618533491046,0.749,0.2830764951169071]],["stack.You.3","pile",[-0.27051485931198826,0.749,0.34695548978831914]],["stack.You.4","pile",[-0.32746451452877373,0.755,0.2842526427000761]],["stack.You.5","pile",[-0.2721596486444543,0.755,0.34608228665954205]],["stack.You.6","pile",[-0.32762812941095854,0.761,0.2857531384483623]],["stack.You.7","pile",[-0.2702152066207251,0.761,0.3447870411204948]],["stack.You.8","pile",[-0.32775269394312057,0.767,0.28519939391138033]],["stack.You.9","pile",[-0.26908489990814194,0.767,0.34410270415927946]],["stack.You.10","pile",[-0.3289203580318928,0.773,0.2850106782349148]],["stack.You.11","pile",[-0.27024763531610374,0.773,0.3455637749228626]],["roll.You.0","pile",[-0.165,0.767,0.292]],["stack.Donnie.14","pot",[-0.03519,0.743,-0.07208]],["stack.You.13","pot",[0.05837,0.749,-0.05761]],["stack.Vince.14","pot",[0.03457,0.743,0.05918]],["stack.Sal.14","pot",[0.06821,0.743,-0.04774]]]}
+{"paid":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"firecrackers","tick":5,"hand":0}],"used":[{"kind":"thing_done","name":"use.firecrackers.string","man":null,"happenedTick":2479,"tick":2480,"hand":1}],"jolts":[[2480,[-0.1099939,1.0096873,0.2109532],"left","right"]],"now":3678,"original":"[11,{\"actor\":\"You\",\"what\":\"turn\"},[{\"rank\":7,\"suit\":\"h\"},{\"rank\":4,\"suit\":\"h\"},{\"rank\":2,\"suit\":\"s\"},{\"rank\":3,\"suit\":\"h\"},{\"rank\":5,\"suit\":\"h\"}],170,40]","final":"[11,{\"actor\":\"You\",\"what\":\"turn\"},[{\"rank\":7,\"suit\":\"h\"},{\"rank\":4,\"suit\":\"h\"},{\"rank\":2,\"suit\":\"s\"},{\"rank\":3,\"suit\":\"h\"},{\"rank\":5,\"suit\":\"h\"}],170,40]","jumps":[["card.3","row",2633,0.22321403599661493,0.6794652474556738,2668,"table",0],["card.10","row",2637,0.21870517199240458,0.6287201464085591,2670,"table",0],["card.22","row",2638,0.21447908277213645,0.5812615783793041,2670,"table",0],["stack.You.0","pile",2638,0.19888786326732233,0.38564004588416345,2667,"table",0.002626321586451682],["stack.You.1","pile",2640,0.2029286293879735,0.4597789209165226,2669,"table",0.0022915073862005367],["stack.You.2","pile",2487,0.19334940172886084,0.3825438871228243,2674,"table",0.00300000000000002],["stack.You.3","pile",2640,0.19785170631105042,0.45723579410351606,2669,"table",0.0029999999999999797],["stack.You.4","pile",2487,0.18781094019039923,0.3800644519786432,2681,"table",0.0016529193526987032],["stack.You.5","pile",2640,0.19277478323412733,0.4532708838460781,2669,"table",0.0030000000000000196],["stack.You.6","pile",2487,0.1827046724003475,0.37823825052772764,2688,"table",0.00014953119778260464],["stack.You.7","pile",2481,0.18769786015720424,0.45084541187221067,2488,"table",0.0008159335848913614],["stack.You.8","pile",2481,0.1776277493234244,0.37495777644843853,2695,"table",0.0007170525306256469],["stack.You.9","pile",2481,0.18262093708028115,0.4485494669041283,2679,"table",0.0009208454389592047],["stack.You.10","pile",2481,0.1725508262465013,0.3715469974578259,2702,"table",0.0015919291863138827],["stack.You.11","pile",2481,0.1778747044101736,0.4468008134363825,2686,"table",0.0015832609573774748],["roll.You.0","pile",2481,0.18507972556516994,0.47618168801414434,2683,"table",0]]}
+
+ ❯ |unit| tests/B14998/pot.test.ts (1 test | 1 failed) 6802ms
+   × a held string over the pot edge jolts row, bankroll and pot on one open turn 6801ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B14998/pot.test.ts > a held string over the pot edge jolts row, bankroll and pot on one open turn
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/B14998/pot.test.ts:106:100
+    104|   expect(paid).toMatchObject([{ what: "firecrackers", dollars: 20 }]);
+    105|   expect(events.slice(start).filter(e => ["move", "move_refused", "mon…
+    106|   for (const spot of ["row", "pile", "pot"]) expect(jumped.some(b => b…
+       |                                                                                                    ^
+    107|   expect(jumped.filter(b => b.settled === -1).map(b => b.id)).toEqual(…
+    108|   expect(worthOf(mine())).toBe(player().stacks);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:18:21
+   Duration  11.27s (transform 3.54s, setup 0ms, import 4.31s, tests 6.80s, environment 0ms)
+
