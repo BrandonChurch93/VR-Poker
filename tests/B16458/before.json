@@ -1,0 +1,355 @@
+{
+  "search": "?mode=live&preset=night.first&seed=1987&w=1280&h=720",
+  "epoch": 1797862608015.7,
+  "canvas": [
+    1280,
+    720
+  ],
+  "maxSamples": 16,
+  "extensions": [
+    "EXT_disjoint_timer_query_webgl2"
+  ],
+  "rows": [
+    {
+      "tick": 0,
+      "blit": [
+        {
+          "args": [
+            0,
+            0,
+            1280,
+            720,
+            0,
+            0,
+            1280,
+            720,
+            16640,
+            9728
+          ],
+          "sourceCalls": 75,
+          "sourceSamples": 4,
+          "at": 18603,
+          "end": 18603
+        }
+      ],
+      "reads": [
+        [
+          1,
+          1,
+          18604.2,
+          22070.1
+        ],
+        [
+          1280,
+          720,
+          22119.9,
+          22123.8
+        ]
+      ],
+      "actual": 0,
+      "captions": 0,
+      "seated": true,
+      "begin": 18582.5,
+      "end": 22119.6,
+      "targets": [
+        {
+          "screen": false,
+          "samples": 0,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": true,
+          "calls": 8,
+          "tris": 26450,
+          "first": 18597.5,
+          "last": 18598.1
+        },
+        {
+          "screen": false,
+          "samples": 4,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": true,
+          "calls": 75,
+          "tris": 152692,
+          "first": 18598.6,
+          "last": 18602.9
+        },
+        {
+          "screen": true,
+          "samples": 0,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": false,
+          "calls": 1,
+          "tris": 2,
+          "first": 18603.9,
+          "last": 18603.9
+        }
+      ],
+      "calls": 84,
+      "triangles": 179144,
+      "lines": 0,
+      "points": 0,
+      "error": 0,
+      "lost": false
+    },
+    {
+      "tick": 48,
+      "blit": [
+        {
+          "args": [
+            0,
+            0,
+            1280,
+            720,
+            0,
+            0,
+            1280,
+            720,
+            16640,
+            9728
+          ],
+          "sourceCalls": 76,
+          "sourceSamples": 4,
+          "at": 22403.1,
+          "end": 22403.1
+        }
+      ],
+      "reads": [
+        [
+          1,
+          1,
+          22411.1,
+          25939.3
+        ],
+        [
+          1280,
+          720,
+          25989.4,
+          25993.2
+        ]
+      ],
+      "actual": 48,
+      "captions": 1,
+      "seated": true,
+      "begin": 22338.5,
+      "end": 25989.1,
+      "targets": [
+        {
+          "screen": false,
+          "samples": 0,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": true,
+          "calls": 8,
+          "tris": 26450,
+          "first": 22397.2,
+          "last": 22397.6
+        },
+        {
+          "screen": false,
+          "samples": 4,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": true,
+          "calls": 76,
+          "tris": 152702,
+          "first": 22398.1,
+          "last": 22403.1
+        },
+        {
+          "screen": true,
+          "samples": 0,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": false,
+          "calls": 1,
+          "tris": 2,
+          "first": 22410.4,
+          "last": 22410.4
+        }
+      ],
+      "calls": 85,
+      "triangles": 179154,
+      "lines": 0,
+      "points": 0,
+      "error": 0,
+      "lost": false
+    },
+    {
+      "tick": 120,
+      "blit": [
+        {
+          "args": [
+            0,
+            0,
+            1280,
+            720,
+            0,
+            0,
+            1280,
+            720,
+            16640,
+            9728
+          ],
+          "sourceCalls": 76,
+          "sourceSamples": 4,
+          "at": 26150.9,
+          "end": 26150.9
+        }
+      ],
+      "reads": [
+        [
+          1,
+          1,
+          26153.4,
+          29697.8
+        ],
+        [
+          1280,
+          720,
+          29754,
+          29759
+        ]
+      ],
+      "actual": 120,
+      "captions": 1,
+      "seated": true,
+      "begin": 26073.2,
+      "end": 29753.8,
+      "targets": [
+        {
+          "screen": false,
+          "samples": 0,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": true,
+          "calls": 8,
+          "tris": 26450,
+          "first": 26145.4,
+          "last": 26145.8
+        },
+        {
+          "screen": false,
+          "samples": 4,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": true,
+          "calls": 76,
+          "tris": 152702,
+          "first": 26147,
+          "last": 26150.8
+        },
+        {
+          "screen": true,
+          "samples": 0,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": false,
+          "calls": 1,
+          "tris": 2,
+          "first": 26153.2,
+          "last": 26153.2
+        }
+      ],
+      "calls": 85,
+      "triangles": 179154,
+      "lines": 0,
+      "points": 0,
+      "error": 0,
+      "lost": false
+    },
+    {
+      "tick": 280,
+      "blit": [
+        {
+          "args": [
+            0,
+            0,
+            1280,
+            720,
+            0,
+            0,
+            1280,
+            720,
+            16640,
+            9728
+          ],
+          "sourceCalls": 76,
+          "sourceSamples": 4,
+          "at": 29984.9,
+          "end": 29984.9
+        }
+      ],
+      "reads": [
+        [
+          1,
+          1,
+          29987.2,
+          33517.3
+        ],
+        [
+          1280,
+          720,
+          33566.3,
+          33569.4
+        ]
+      ],
+      "actual": 280,
+      "captions": 1,
+      "seated": true,
+      "begin": 29922.4,
+      "end": 33566.2,
+      "targets": [
+        {
+          "screen": false,
+          "samples": 0,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": true,
+          "calls": 8,
+          "tris": 26450,
+          "first": 29979.6,
+          "last": 29980.2
+        },
+        {
+          "screen": false,
+          "samples": 4,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": true,
+          "calls": 76,
+          "tris": 152702,
+          "first": 29981,
+          "last": 29984.9
+        },
+        {
+          "screen": true,
+          "samples": 0,
+          "depth": 24,
+          "stencil": 0,
+          "depthTestFirst": false,
+          "calls": 1,
+          "tris": 2,
+          "first": 29986.9,
+          "last": 29986.9
+        }
+      ],
+      "calls": 85,
+      "triangles": 179154,
+      "lines": 0,
+      "points": 0,
+      "error": 0,
+      "lost": false
+    }
+  ],
+  "begin": 18582.2,
+  "seatAt": 0,
+  "end": 33569.7,
+  "hashes": {
+    "0": "935e75141ccf538244b9e54e5d05b23e84273b5c281eb3bd77a4193136b9af7d",
+    "48": "e1f145e9c6c7794823f5f2ba8bdc68c2ee3a8ae123b1e0550d3317060631a8f4",
+    "120": "f9c2f3f153169f8845d9e18e2d1d4412d7779f45129773eb11c15f3883676a60",
+    "280": "81b373248ba4db622506d83cfe3d1fbb20efaf4992c08c52b8bc2abcbe88044d"
+  }
+}

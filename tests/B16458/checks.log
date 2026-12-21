@@ -1,0 +1,99 @@
+Mon Dec 21 14:18:17 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9319968768 16807833600  36% /
+370ef7d2f346527cd11c04f9a7b754f790f3c8f7 d0c593d02badb9c6099f01793dcdddc83039fadd b05ea3a0a651027557329e3254484068d68bddc0
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+986c80dd6dde6611056abc8d6954e24e069241f3c437b3cbeeadc7ac17332276  src/core/sampler.ts
+981b1a627c03b004e67ecbd1b2a101ce44d3187cd7f79e9d797e3326d289f8f8  src/capture/api.ts
+51d4c64492aa43113f594059bb3fa8d370b401a9c3948fed5884efe7a54b6311  out/work/resolve-observe.js
+1ba6e6047b5f2de3219f942ca17e6a7c6f2b3f056228ba64034696d2b63d9b3f  out/work/resolve-query.js
+027447e478f1d027c09b78c0d31eebcd5140b6b3c3cf992bcacf8912926b2536  out/work/resolve-server.mjs
+Mon Dec 21 14:18:18 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9319981056 16807821312  36% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tsc-ok
+Mon Dec 21 14:18:27 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9319976960 16807825408  36% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/rough.antialias.test.ts tests/ui.words.roughbudget.test.ts tests/engine.rendererlabel.test.ts tests/engine.tierscenes.test.ts tests/capture.fencedsound.test.ts tests/core.contexthold.test.ts --no-file-parallelism --maxWorkers=1 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/ui.words.roughbudget.test.ts[2m > [22mui.words rough-tier draw and shadow budget (B373, B384)[2m > [22mdraws <= 2 meshes and 0 shadow casters when all five things are shown at once on rough[33m 6881[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/ui.words.roughbudget.test.ts[2m > [22mui.words rough-tier draw and shadow budget (B373, B384)[2m > [22mleaves the film tier structure and shadows completely unchanged[33m 5473[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/ui.words.roughbudget.test.ts[2m > [22mui.words rough-tier draw and shadow budget (B373, B384)[2m > [22mB779 Road B: Sampler allocates only msaaSample on rough (no sample or sum) and releases all targets on headset start[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.fencedsound.test.ts[2m > [22mlive desktop sound while the previous picture is still in flight[2m > [22monly calls the sound slot, at the current tick, without another step or a change to the world[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.fencedsound.test.ts[2m > [22mlive desktop sound while the previous picture is still in flight[2m > [22mdoes nothing without a followed tick, in a capture, or on autopilot[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.fencedsound.test.ts[2m > [22mlive desktop sound while the previous picture is still in flight[2m > [22mkeeps a prepared page silent before the press and after standing up[32m 128[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.fencedsound.test.ts[2m > [22mlive desktop sound while the previous picture is still in flight[2m > [22mplays a short, decoded voice once during a 186-tick picture gap, not again on the next draw[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/core.contexthold.test.ts[2m > [22mthe hold on a lost WebGL context (M45)[2m > [22mthe named number is 5 seconds, a starting number, and the timer is asked for that long[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/core.contexthold.test.ts[2m > [22mthe hold on a lost WebGL context (M45)[2m > [22ma loss that is restored in time ends nothing, and the old timer can no longer end anything[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/core.contexthold.test.ts[2m > [22mthe hold on a lost WebGL context (M45)[2m > [22ma loss that lasts the whole time ends the session once; the context stays lost until its restore[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/core.contexthold.test.ts[2m > [22mthe hold on a lost WebGL context (M45)[2m > [22msitting down again on a context still lost starts the count again; on a whole context it starts nothing[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/core.contexthold.test.ts[2m > [22mthe hold on a lost WebGL context (M45)[2m > [22manother length can be handed in (for a later measure in a headset)[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.tierscenes.test.ts[2m > [22mthe game's scene by tier (B208, 2a)[2m > [22mthe scene in use after a tier is asked for is built at that tier; the same tier again builds nothing; the old scene is dropped[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.tierscenes.test.ts[2m > [22mthe game's scene by tier (B208, 2a)[2m > [22mbuilds never overlap, and a tier that is no longer the one asked for last is not built[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.tierscenes.test.ts[2m > [22mthe game's scene by tier (B208, 2a)[2m > [22ma build that fails does not stop the next one[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.rendererlabel.test.ts[2m > [22mthe renderer label in stage info[2m > [22mqueries only on demand and only once per context, even under repeated stats reads[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.rendererlabel.test.ts[2m > [22mthe renderer label in stage info[2m > [22mrespects a disabled debug extension, then asks again on restoration[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.rendererlabel.test.ts[2m > [22mthe renderer label in stage info[2m > [22mforgets the old device before the loss event and does not query while lost[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.rendererlabel.test.ts[2m > [22mthe renderer label in stage info[2m > [22mdoes not save a null or a result returned during context loss[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/rough.antialias.test.ts[2m > [22mrough tier antialiasing (B609)[2m > [22msets config.tiers.rough.samples to 4 while leaving film at 16[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/rough.antialias.test.ts[2m > [22mrough tier antialiasing (B609)[2m > [22mpays for rough 4x MSAA once in Sampler (Road B, B779), keeps default canvas 1-sample, and releases targets at headset start[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 14:18:30
+[2m   Duration [22m 16.82s[2m (transform 2.33s, setup 0ms, import 3.23s, tests 12.59s, environment 1ms)[22m
+
+tests-ok
+Mon Dec 21 14:18:47 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9320001536 16807800832  36% /
+
+> vr-poker@0.0.0 build:play
+> node tools/build.mjs --play
+
+Config: valid with what is on disk.
+Player sound: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+Embedded: 3820 checked members. Kept the face index and both direct decoder probes.
+Packs: 657 faces + 76 sidecars -> packs/faces.caf5b18c.json; 946 Opus, 946 MP3 and 1270 timing files -> 21 packs; sw cache vr-poker-370ef7d.
+Player: retained the live tier and both sound sets; omitted 35 recording-only files.
+Site: out/work/play/site/, 130 files, 142.31 MB of 400 MB.
+Largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of 10 MB.
+The page and the code it asks for at once: 5.89 MB of 25 MB (what the game then loads is measured by hostcheck).
+    8.28 MB  packs/audio-12.bb8873c3.bin
+    8.15 MB  packs/audio-18.700acfad.bin
+    7.60 MB  packs/audio-6.97409e0f.bin
+    7.29 MB  packs/audio-2.58815cdf.bin
+    6.79 MB  packs/audio-16.f45a11ff.bin
+    6.65 MB  packs/audio-11.0c8c2b44.bin
+Stamp: dist.stamp.json, commit 370ef7d2f346, nothing uncommitted.
+Build done in 5.3 s.
+{
+  "lobbyStill": false,
+  "made": "Dec 21, 2026, 7:18 AM MT",
+  "commit": "370ef7d2f346527cd11c04f9a7b754f790f3c8f7",
+  "changes": "",
+  "index": "98f681b4a19fb251e31dd7d67a25108c29524db27957001146b19b8d5df86258",
+  "embedded": true
+}
+f2da43efd03945421c29d5c620ae77506f98c7dec919e66bb67de3d2528d707c  out/work/play/site/assets/drawing-C6HEnUcS.js
+ac3dd0f4f18a0fbced7a51630c8733f9fc104fbd30fc523edbcc55566a5d9f03  out/work/play/site/assets/index-ou--B8I7.js
+Mon Dec 21 14:18:53 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9470668800 16657133568  37% /
+48559 1797862733935
+/0 3686400 2026-12-21T14:19:32.470Z
+/48 3686400 2026-12-21T14:19:36.461Z
+/120 3686400 2026-12-21T14:19:39.907Z
+/280 3686400 2026-12-21T14:19:43.500Z
+/report 3126 2026-12-21T14:19:46.997Z
