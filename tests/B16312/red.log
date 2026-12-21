@@ -1,0 +1,157 @@
+B16312 #2 red 45/90
+2026-12-21T11:41:36,227063222+00:00
+  PID  PGID
+21037 21035
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+v20.20.2
+2064019ba476f7c2af3b537cf10b60272ef6cc83
+44f76dfd2bffa205f1a86e18222bc6b2be919733
+8972226442960600e0237b491e9e7ac1d56e238e
+ab4dc8a02eea6571764f1dc66d97f391f5e20b18
+red free 9560887296
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/out/work/B16312[39m
+
+[90mstdout[2m | tests/B16312/mouth.test.ts[2m > [22m[2mfollows the real post-step live getter from the first to last file tick without touching the night
+[22m[39m{"id":"E1.01","man":"Donnie","from":1,"through":240,"ticks":240,"maxGapMm":140.0236578210218,"maxFromFirstMm":99.40253796717623}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16312/mouth.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[33m 1307[2mms[22m[39m
+   [32m✓[39m accepts exactly three own finite numbers and matching placed speech[32m 3[2mms[22m[39m
+[31m   [31m×[31m follows the real post-step live getter from the first to last file tick without touching the night[39m[33m 1257[2mms[22m[39m
+[31m   [31m×[31m places before start and leaves loose replacement and cut tails where last heard[39m[32m 5[2mms[22m[39m
+[31m   [31m×[31m uses current position at held decode, not a delayed pose or offset[39m[32m 2[2mms[22m[39m
+[31m   [31m×[31m keeps row then last valid through gaps, returns to tracking, honors explicit placement[39m[32m 2[2mms[22m[39m
+   [32m✓[39m does not redirect mismatches, wordless sounds or unplaced lines[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16312/mouth.test.ts[2m > [22mfollows the real post-step live getter from the first to last file tick without touching the night
+[31m[1mAssertionError[22m: expected 0.1400236578210218 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 0.1400236578210218[39m
+
+[36m [2m❯[22m tests/B16312/mouth.test.ts:[2m123:15[22m[39m
+    [90m121|[39m   console.info(JSON.stringify({id:r.id,man,from,through:from+ticks-1,t…
+    [90m122|[39m   [34mexpect[39m(movement)[33m.[39m[34mtoBeGreaterThan[39m([34m0.001[39m)[33m;[39m
+    [90m123|[39m   [34mexpect[39m(gap)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   |[39m               [31m^[39m
+    [90m124|[39m   [34mexpect[39m(audio[33m.[39mfirst)[33m.[39m[34mtoEqual[39m([first])[33m;[39m
+    [90m125|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16312/mouth.test.ts[2m > [22mplaces before start and leaves loose replacement and cut tails where last heard
+[31m[1mAssertionError[22m: expected [ [ +0, 1, -0.6 ], [ +0, 1, -0.6 ] ] to deeply equal [ [ 0.1, 1.2, -0.4 ], …(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     0.1,[39m
+[32m-     1.2,[39m
+[32m-     -0.4,[39m
+[31m+     0,[39m
+[31m+     1,[39m
+[31m+     -0.6,[39m
+[2m    ],[22m
+[2m    [[22m
+[32m-     -0.1,[39m
+[32m-     1.1,[39m
+[32m-     -0.5,[39m
+[31m+     0,[39m
+[31m+     1,[39m
+[31m+     -0.6,[39m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16312/mouth.test.ts:[2m135:23[22m[39m
+    [90m133|[39m   [35mconst[39m afterReplace [33m=[39m old[33m.[39mat[33m;[39m
+    [90m134|[39m   sync(a,row({id:"D2.01",tick:2,action:"stop",at:null,source:null,fade…
+    [90m135|[39m   [34mexpect[39m(audio[33m.[39mfirst)[33m.[39m[34mtoEqual[39m([a[33m,[39mb])[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m136|[39m   [34mexpect[39m(afterReplace)[33m.[39m[34mtoEqual[39m(a)[33m;[39m
+    [90m137|[39m   [34mexpect[39m(current[33m.[39mat)[33m.[39m[34mtoEqual[39m(b)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16312/mouth.test.ts[2m > [22muses current position at held decode, not a delayed pose or offset
+[31m[1mAssertionError[22m: expected [ [ +0, 1, -0.6 ] ] to deeply equal [ [ -0.1, 1.1, -0.5 ] ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[32m-     -0.1,[39m
+[32m-     1.1,[39m
+[32m-     -0.5,[39m
+[31m+     0,[39m
+[31m+     1,[39m
+[31m+     -0.6,[39m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16312/mouth.test.ts:[2m150:23[22m[39m
+    [90m148|[39m   [34msync[39m(b)[33m;[39m
+    [90m149|[39m   [34mexpect[39m(audio[33m.[39mstarts[[34m0[39m][33m.[39mstarted[33m?.[39moffset)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m150|[39m   [34mexpect[39m(audio[33m.[39mfirst)[33m.[39m[34mtoEqual[39m([b])[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m151|[39m   [34msync[39m(a)[33m;[39m
+    [90m152|[39m   [34mexpect[39m(audio[33m.[39m[34mpan[39m()[33m.[39mat)[33m.[39m[34mtoEqual[39m(a)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16312/mouth.test.ts[2m > [22mkeeps row then last valid through gaps, returns to tracking, honors explicit placement
+[31m[1mAssertionError[22m: expected [ +0, 1, -0.6 ] to deeply equal [ 0.1, 1.2, -0.4 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0.1,[39m
+[32m-   1.2,[39m
+[32m-   -0.4,[39m
+[31m+   0,[39m
+[31m+   1,[39m
+[31m+   -0.6,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16312/mouth.test.ts:[2m161:26[22m[39m
+    [90m159|[39m   [34msync[39m(a)[33m;[39m
+    [90m160|[39m   [34msync[39m([[33mNaN[39m[33m,[39m[34m1[39m[33m,[39m[34m2[39m])[33m;[39m
+    [90m161|[39m   [34mexpect[39m(audio[33m.[39m[34mpan[39m()[33m.[39mat)[33m.[39m[34mtoEqual[39m(a)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m162|[39m   [34msync[39m(undefined)[33m;[39m
+    [90m163|[39m   [34mexpect[39m(audio[33m.[39m[34mpan[39m()[33m.[39mat)[33m.[39m[34mtoEqual[39m(a)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 11:41:38
+[2m   Duration [22m 5.51s[2m (transform 3.17s, setup 0ms, import 4.02s, tests 1.31s, environment 0ms)[22m
+
+red exit 1
+done free 9560883200
+2026-12-21T11:41:44,358440933+00:00

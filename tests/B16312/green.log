@@ -1,0 +1,212 @@
+B16312 #3 typecheck + live 120/240
+2026-12-21T11:42:11,823906983+00:00
+  PID  PGID
+21553 21551
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+v20.20.2
+8f1eacda71861398140102dc6f6dd8193ca699f8
+910df91edc7edf963faad11e607224b3095eabf0
+96016dd7624c69a15be4f2dcdbe630b9810bd862
+ab4dc8a02eea6571764f1dc66d97f391f5e20b18
+100644 ab4dc8a02eea6571764f1dc66d97f391f5e20b18 0	tests/B16312/mouth.test.ts
+100644 11bc20cdf3043755d85ca84d9304a78e31b85c0e 0	tests/livesound.demand.test.ts
+100644 880534a55d7c7ed8e39e5ae4948f950c02ef8bd7 0	tests/livesound.log.test.ts
+100644 b63fd777a8b817da9745c25d7d5dc74ee76bc4e2 0	tests/livesound.places.test.ts
+100644 ffa25c14bf29cc3cdb4b3c0eceba80e9ad35563e 0	tests/livesound.player.test.ts
+100644 359394c6cb967208569e61ea4f4bd0ea5e05b538 0	tests/livesound.return.test.ts
+100644 04a73ea265d375e33731c5ba2d306fa7a0a994c9 0	tests/talk.heldcut.test.ts
+100644 00537136ff68ab0dbfa343c8b7c9d07c8fc1d8cc 0	tests/talk.heldolder.test.ts
+100644 43f9e7904beb71b1bc9cd26915e5d52332cb6591 0	tests/talk.heldword-suspend.test.ts
+tsc free 9560805376
+2026-12-21T11:42:12,156028490+00:00
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tsc exit 0
+2026-12-21T11:42:21,563561589+00:00
+node_modules/.bin/vitest run --project unit --maxWorkers=1 --no-file-parallelism --retry=0 --reporter=verbose tests/B16312/mouth.test.ts tests/livesound.player.test.ts tests/livesound.log.test.ts tests/livesound.demand.test.ts tests/livesound.return.test.ts tests/livesound.places.test.ts tests/talk.heldcut.test.ts tests/talk.heldolder.test.ts tests/talk.heldword-suspend.test.ts
+vitest free 9560817664
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/out/work/B16312[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22msilent until Sit down[2m > [22mplays nothing, and does not wake the audio, before the press[32m 143[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22msilent until Sit down[2m > [22mwakes the audio in the press and plays from then on[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22msilent until Sit down[2m > [22mopens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2)[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22msilent until Sit down[2m > [22mis silent again when the player stands up, and plays again at the next press[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22msilent until Sit down[2m > [22mholds a browser's audio that runs without a press until the press[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22min capture nothing plays[2m > [22mstarts no source for a capture's world, though the log is written all the same[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22min capture nothing plays[2m > [22mmakes no audio context at all where the page never asks for the sound, as a capture does not[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22min capture nothing plays[2m > [22mreads a line's length for a capture from the list alone, the same as live play has it[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22min capture nothing plays[2m > [22mleaves the log untouched: the night played live gives the log of the night captured[32m 99[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mevery sound from its place, heard from the player's head[2m > [22mplaces a voice at the man's mouth and the beds at their things; the room tone is everywhere[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mevery sound from its place, heard from the player's head[2m > [22mmoves the listener with the player's head[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mevery sound from its place, heard from the player's head[2m > [22mfollows a sound carried in a hand[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mlevels by mix[2m > [22msets no level on a bus: the four stand at 1, and the row's own gain carries the level of its class[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mlevels by mix[2m > [22mbrings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mlevels by mix[2m > [22mholds a line under mix.truePeakMaxDb by its listed peak, and counts it (decision B50)[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mlevels by mix[2m > [22mturns the table's sounds down by mix.voiceOverRestMinDb while a voice sounds, and back after[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mlevels by mix[2m > [22mbrings a line to mix.voiceLufs from its measured loudness, and plays a sound at the level in its row[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mplays the piece the row names[32m 35[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mloops a bed between the list's loop points[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mstops a line that is cut off, and lets go of what has ended[32m 35[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mholds a line that is fetched and not decoded, decodes it, and starts it at its own first sample[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mmakes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mskips a sound whose file is not loaded, counts it, and goes on[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mplays the radio as one small speaker: one channel, a narrow band, from its place[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mplays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57)[33m 359[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mplays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mfeeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36)[32m 159[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mtakes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4)[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mnames each row it counts late, with why: past its file's end, or read too long after its tick (the manager's call 191, M101)[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard at the master (decision B74)[2m > [22mgives a sample under mix.truePeakMaxDb back as it is, and never passes its ceiling[32m 97[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard at the master (decision B74)[2m > [22mstarts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard at the master (decision B74)[2m > [22mis one fixed table between the master and the output, made from the config and the tuning alone[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe limiter in front of the fixed curve (the manager's call M41, point 4)[2m > [22mwhere the browser cannot run it, the graph is master -> curve as before, and the stats line says so[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe limiter in front of the fixed curve (the manager's call M41, point 4)[2m > [22mwhere it loads before "Sit down", the graph is master -> limiter -> curve -> output, with nothing round it[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe limiter in front of the fixed curve (the manager's call M41, point 4)[2m > [22mwhere its program does not load, the graph is master -> curve as before, and the stats line says why[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe limiter in front of the fixed curve (the manager's call M41, point 4)[2m > [22mwhere its program fails on the sound's thread, it is taken out at once and the curve stands alone[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe limiter in front of the fixed curve (the manager's call M41, point 4)[2m > [22mwhere it loads only after "Sit down", it is not put in under a sound: the curve alone until the next "Sit down"[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mcounts nothing under the threshold, and nothing at it[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mcounts one hold for samples close together, how long it lasted, and how deep the highest sample was taken[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mcounts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mcounts a stretch handed over twice once, and says how much it never saw[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mreads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mM37: the stats take a reading of their own when they are asked for: what came since the last drawn frame is counted, or told as not seen[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mkeeps no count on a player made without the guard, and says so[32m 1[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mTHE CLOCK COMES BACK, the same man's next line on the stop row: the held voice says its word out, the next line starts as its level begins to fall, once, from its first sample
+[22m[39mRECEIPT suspended, the clock comes back, the same man's next line: runs 597; wrong 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mTHE CLOCK COMES BACK, the same man's next line on the stop row: the held voice says its word out, the next line starts as its level begins to fall, once, from its first sample[33m 2738[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mTHE CLOCK NEVER COMES BACK, the same man's next line: nothing of the held word is cut and nothing new has sounded; the night goes on and nothing waits for a tick
+[22m[39mRECEIPT suspended, the clock never comes back, the same man's next line: runs 597; wrong 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mTHE CLOCK NEVER COMES BACK, the same man's next line: nothing of the held word is cut and nothing new has sounded; the night goes on and nothing waits for a tick[33m 2225[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mANOTHER MAN SPEAKS while the clock stands (in the wait, and once the next line is put off; the clock comes back, and never): his line is started in the frame its row is read and is never stopped
+[22m[39mRECEIPT suspended, another man speaks meanwhile: runs 2388; wrong 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mANOTHER MAN SPEAKS while the clock stands (in the wait, and once the next line is put off; the clock comes back, and never): his line is started in the frame its row is read and is never stopped[33m 9189[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mA STOP ROW FOR THE NEXT LINE while the clock stands (in the wait, and once it is put off): the next line never sounds, and the held voice still says its word out when the clock comes back
+[22m[39mRECEIPT suspended, the next line stopped meanwhile: runs 1194; wrong 0; runs in which a source set for a later time was taken back before it sounded: 597
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mA STOP ROW FOR THE NEXT LINE while the clock stands (in the wait, and once it is put off): the next line never sounds, and the held voice still says its word out when the clock comes back[33m 4799[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mTHE LOG REPLACED, AND STAND UP THEN A NEW NIGHT, while the next line is put off: the key is free (the same man's new line starts in the frame its row is read), the line put off never sounds, the held voice is ended there
+[22m[39mRECEIPT suspended, the log replaced / stand up and a new night, the next line put off: runs 1194; wrong 0; runs in which a source set for a later time was taken back before it sounded: 1194
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mTHE LOG REPLACED, AND STAND UP THEN A NEW NIGHT, while the next line is put off: the key is free (the same man's new line starts in the frame its row is read), the line put off never sounds, the held voice is ended there[33m 4866[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mOUT OF STEP BY A PART OF A TICK (the audio clock a part of a tick ahead of the night, and behind it): the held voice's fall begins at its word's end in the file to the part of a tick, and the same man's next line never starts before it
+[22m[39mRECEIPT out of step by a part of a tick: runs 4776; wrong 0; in step, the same man's next line starts at the most 0.37000000000000455 ticks after the fall begins
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mOUT OF STEP BY A PART OF A TICK (the audio clock a part of a tick ahead of the night, and behind it): the held voice's fall begins at its word's end in the file to the part of a tick, and the same man's next line never starts before it[33m 15661[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mTHE CLOCK STOOD BEFORE THE STOP ROW WAS READ (the voice short of where the night takes it to be), another man's line on the stop row: the held voice goes on no further than the end of the word it is really saying
+[22m[39mRECEIPT the clock stood before the read, another man beside: lines 596, runs 1154; wrong 0; the longest a held voice went on after its stop row was read: 26 ticks [D1.157, the clock stood 45 ticks]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mTHE CLOCK STOOD BEFORE THE STOP ROW WAS READ (the voice short of where the night takes it to be), another man's line on the stop row: the held voice goes on no further than the end of the word it is really saying[33m 4406[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mA SECOND STOP ROW FOR THE HELD LINE while the clock stands (marked and with no mark; in the wait, and once the next line is put off): the held voice goes on no further than its word's end, nothing of it comes back, and the next line, where it sounds, starts once, from its first sample, no sooner than the fall begins
+[22m[39mRECEIPT suspended, a second stop row for the held line: runs 2388; wrong 0; [the held line is stopped again, marked, in the wait: held voice ended at once 0, at its word's end 597; the next line sounded 0, never sounded 597] [the held line is stopped again, marked, put off: held voice ended at once 0, at its word's end 597; the next line sounded 597, never sounded 0] [the held line is stopped again, no mark, in the wait: held voice ended at once 597, at its word's end 0; the next line sounded 0, never sounded 597] [the held line is stopped again, no mark, put off: held voice ended at once 0, at its word's end 597; the next line sounded 597, never sounded 0]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mA SECOND STOP ROW FOR THE HELD LINE while the clock stands (marked and with no mark; in the wait, and once the next line is put off): the held voice goes on no further than its word's end, nothing of it comes back, and the next line, where it sounds, starts once, from its first sample, no sooner than the fall begins[33m 10839[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mTHE CLOCK STOOD BEFORE THE READ, the same man's next line; and THE CLOCK STANDS ON BOTH SIDES OF THE READ (same man, other man): the held voice ends at the end of the word it is really saying, the same man's next line starts once, from its first sample, no sooner than the fall begins, another man's line in the frame its row is read
+[22m[39mRECEIPT the clock stood before the read (same man), and on both sides (same man, other man): lines 596, runs 6519; wrong 0; runs in which the voice stands inside a word when the row is read (it goes on to that word's end; in the others it ends at once): 1410, of them inside an earlier word than the night's: 1410; runs in which the same man's next line starts after the read, as the fall begins: 940
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mTHE CLOCK STOOD BEFORE THE READ, the same man's next line; and THE CLOCK STANDS ON BOTH SIDES OF THE READ (same man, other man): the held voice ends at the end of the word it is really saying, the same man's next line starts once, from its first sample, no sooner than the fall begins, another man's line in the frame its row is read[33m 31981[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mA FORCED INTERRUPTION (the one stop row, no mark) with the clocks in step, the clock standing after the read, and standing on both sides: the held voice is ended where it stands when the row is read; the same man's next line sounds once, from its first sample, no sooner; another man's line in the frame its row is read
+[22m[39mRECEIPT a forced interruption (one stop row, no mark), in step, the clock standing after the read, and on both sides: runs 3580; wrong 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mA FORCED INTERRUPTION (the one stop row, no mark) with the clocks in step, the clock standing after the read, and standing on both sides: the held voice is ended where it stands when the row is read; the same man's next line sounds once, from its first sample, no sooner; another man's line in the frame its row is read[33m 15274[2mms[22m[39m
+[90mstdout[2m | tests/livesound.demand.test.ts[2m > [22m[2ma line called while its decode has not landed (the lead's B3654 A)[2m > [22m[2mis held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night
+[22m[39mE1.01, said on tick 1 while its decode had not landed, was held 30 ticks and started 0 ms into its file, 500 ms behind the night (made-up clock; how that is heard: UNKNOWN)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma line called while its decode has not landed (the lead's B3654 A)[2m > [22mis held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night[32m 130[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma line called while its decode has not landed (the lead's B3654 A)[2m > [22mthe same man's next line waits by the held line's lag: held 12 ticks, the line plays to its own end and the next starts 12 ticks behind the night, at its own first sample[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma line that waits for the held line before it, and gets a newer row under its key (the lead's B3783 (2))[2m > [22mis dropped: the newer row takes its place, the dropped line never starts, late or otherwise, and nothing is counted skipped or late[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma row's later lines are asked for at the row's start (the lead's B3771 (2))[2m > [22mnames the later lines by the row's own play: a sequence the lines after it, a pick the lines that answer, a who those and the other men's[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma row's later lines are asked for at the row's start (the lead's B3771 (2))[2m > [22mwhile the row's first line is speaking its next line is decoded, a line of no row is not, and the next line starts on its own tick, not held[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma sound asked for before its file is here[2m > [22mis fetched at once, beside the four files on their way and not behind them[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma sound asked for before its file is here[2m > [22mwith no key and its file here within TUNING.lateSeconds of its row starts at its first sample; a tick past it, it is counted late and not played (a TRIAL for the lead's B3520 (4), not ruled)[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma sound asked for before its file is here[2m > [22mwith no key and its file 14,286 ms behind its row (a line held to 0.35 files a second) is not played: three rows of one piece half a second apart are each counted late, none starts, and the file is loaded for the next asking (the TRIAL; before it all three started in one instant)[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma sound asked for before its file is here[2m > [22munder a key is let go by its stop row: the file comes all the same and nothing starts (seen red on the hunk as it came: started 1)[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma sound asked for before its file is here[2m > [22munder a key and not stopped starts when its file comes, at the place in its file the night has come to, as a loop held for its file does[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe event log[2m > [22mis the same for the same night, twice over[32m 52[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe event log[2m > [22mis the same in live play as in capture[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe event log[2m > [22mdiffers for another seed[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe event log[2m > [22mholds a tick, an id, a piece, a place and a level in every row, in the order of the ticks[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe event log[2m > [22mstarts the beds on the first tick and never starts one twice[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe event log[2m > [22mticks the fan once on every turn[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe event log[2m > [22mmakes the neon louder when the lamp goes off[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe piece and the level[2m > [22mfollow the force: a harder event is louder, and takes a higher piece[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe piece and the level[2m > [22mfollow the speed: faster is more force, up to the full force of that sound[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe piece and the level[2m > [22mare written into the log: soft and hard deals differ in level and in piece[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe piece and the level[2m > [22mnever give the same piece twice running where the sound has more than one[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe piece and the level[2m > [22mleave out an id that is not on the list, and say so[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe piece and the level[2m > [22mkeep a loop under its key until it is made quiet[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe lines in the log[2m > [22mstart from the man's mouth on the tick the talk started them[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe lines in the log[2m > [22mstop when a line is cut off or talked over, and only then[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe radio in the log[2m > [22mplays the four in a seeded order, each once a round, with a gap between[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.log.test.ts[2m > [22mthe radio in the log[2m > [22mputs each piece in the log once, as music from the radio's place, with static only in the gap (M57)[32m 70[2mms[22m[39m
+[90mstdout[2m | tests/livesound.return.test.ts[2m > [22m[2mthe player leaves a night and comes back to it (B9252)[2m > [22m[2mleft in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site
+[22m[39mMEASURED left at tick 17000, back at 17400: 7 sources started in the frame of the return (bed.room_tone, bed.fan_motor, bed.neon, bed.street, bed.radio_static, radio.in_your_arms, D2.01); asked of the site since: 0; counted late 5 (was 0)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.return.test.ts[2m > [22mthe player leaves a night and comes back to it (B9252)[2m > [22mthe radio's own order here: a piece, the gap, the next piece[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.return.test.ts[2m > [22mthe player leaves a night and comes back to it (B9252)[2m > [22mleft in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site[33m 524[2mms[22m[39m
+[90mstdout[2m | tests/livesound.return.test.ts[2m > [22m[2mthe player leaves a night and comes back to it (B9252)[2m > [22m[2mthe lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard
+[22m[39mMEASURED 12 lines said, the player away 600 ticks: decodes since the return 1; files fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched loaded
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.return.test.ts[2m > [22mthe player leaves a night and comes back to it (B9252)[2m > [22mthe lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard[32m 101[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.return.test.ts[2m > [22mthe player leaves a night and comes back to it (B9252)[2m > [22mis exact at the end: read at the tick its file ends a line is not decoded, read one tick before it is[32m 78[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldcut.test.ts[2m > [22m[2ma voice held for its decode and then stopped by the talk's stop row (measure only)[2m > [22m[2mnot held: the ramp begins on the talk's stop tick in the file, 'like' whole
+[22m[39mMEASURED D4.05 not held: the talk's stop 94 ticks in; the ramp runs 94.00..98.00 ticks of the file; the last whole word 'like', cut inside no word
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldcut.test.ts[2m > [22ma voice held for its decode and then stopped by the talk's stop row (measure only)[2m > [22mnot held: the ramp begins on the talk's stop tick in the file, 'like' whole[32m 129[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldcut.test.ts[2m > [22m[2ma voice held for its decode and then stopped by the talk's stop row (measure only)[2m > [22m[2mheld 1, 2, 6 and 30 ticks: the voice is ended at the end of the word it is saying when the stop row is read, inside no word and never past the talk's stop place
+[22m[39mMEASURED D4.05, the talk's stop 94 ticks in (the end of 'like'):
+held 1 tick(s) (17 ms): the voice is 93 ticks into its file when the stop row is read, the word it is saying ends by 94; the ramp runs 94.00..98.00 ticks of the file (the talk's stop is 94); the last whole word 'like'; the ramp begins inside no word; it goes on 1.00 tick(s) after the row is read
+held 2 tick(s) (33 ms): the voice is 92 ticks into its file when the stop row is read, the word it is saying ends by 94; the ramp runs 94.00..98.00 ticks of the file (the talk's stop is 94); the last whole word 'like'; the ramp begins inside no word; it goes on 2.00 tick(s) after the row is read
+held 6 tick(s) (100 ms): the voice is 88 ticks into its file when the stop row is read, the word it is saying ends by 94; the ramp runs 94.00..98.00 ticks of the file (the talk's stop is 94); the last whole word 'like'; the ramp begins inside no word; it goes on 6.00 tick(s) after the row is read
+held 30 tick(s) (500 ms): the voice is 64 ticks into its file when the stop row is read, the word it is saying ends by 64; the ramp runs 64.00..68.00 ticks of the file (the talk's stop is 94); the last whole word 'doesn't'; the ramp begins inside no word; it goes on 0.00 tick(s) after the row is read
+
+[90mstdout[2m | tests/talk.heldcut.test.ts[2m > [22m[2ma voice held for its decode and then stopped by the talk's stop row (measure only)[2m > [22m[2mstill held when the stop row comes: the voice never starts, and is counted neither skipped nor late
+[22m[39mMEASURED D4.05 still held on the stop tick: started false; stats started 0, waiting for a file 0, skipped 0, late 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldcut.test.ts[2m > [22ma voice held for its decode and then stopped by the talk's stop row (measure only)[2m > [22mheld 1, 2, 6 and 30 ticks: the voice is ended at the end of the word it is saying when the stop row is read, inside no word and never past the talk's stop place[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldcut.test.ts[2m > [22ma voice held for its decode and then stopped by the talk's stop row (measure only)[2m > [22mstill held when the stop row comes: the voice never starts, and is counted neither skipped nor late[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldolder.test.ts[2m > [22man older held line and the same man's newer line (B12376)[2m > [22mTHE TICK: the newer line starts on the tick the older one ends by the night; the older one's file lands on that tick: it is not started, the newer runs untouched, and it is counted late[32m 137[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldolder.test.ts[2m > [22man older held line and the same man's newer line (B12376)[2m > [22mKEPT: the older one's file lands 30 ticks after the newer started: not started, counted late once, the newer untouched[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldolder.test.ts[2m > [22man older held line and the same man's newer line (B12376)[2m > [22mKEPT: a held line with nothing newer under its key starts once at its own first sample when its file lands[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldolder.test.ts[2m > [22man older held line and the same man's newer line (B12376)[2m > [22mKEPT: the same key only: another man's line starting lets a held line be; both are started, neither ended[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldolder.test.ts[2m > [22man older held line and the same man's newer line (B12376)[2m > [22mKEPT: the newer line held too: it takes the key, and when both files land it alone starts, once, at its first sample[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldolder.test.ts[2m > [22man older held line and the same man's newer line (B12376)[2m > [22mKEPT, THE TAIL: the older one's file lands one tick before the newer row: it starts at its first sample, and the newer waits by its lag and then starts[32m 9[2mms[22m[39m
+[90mstdout[2m | tests/B16312/mouth.test.ts[2m > [22m[2mfollows the real post-step live getter from the first to last file tick without touching the night
+[22m[39m{"id":"E1.01","man":"Donnie","from":1,"through":240,"ticks":240,"maxGapMm":0,"maxFromFirstMm":99.40253796717623}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16312/mouth.test.ts[2m > [22maccepts exactly three own finite numbers and matching placed speech[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16312/mouth.test.ts[2m > [22mfollows the real post-step live getter from the first to last file tick without touching the night[33m 1061[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16312/mouth.test.ts[2m > [22mplaces before start and leaves loose replacement and cut tails where last heard[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16312/mouth.test.ts[2m > [22muses current position at held decode, not a delayed pose or offset[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16312/mouth.test.ts[2m > [22mkeeps row then last valid through gaps, returns to tracking, honors explicit placement[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16312/mouth.test.ts[2m > [22mdoes not redirect mismatches, wordless sounds or unplaced lines[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.places.test.ts[2m > [22mthe table of head shapes, asked for at load[2m > [22mmakes one panner of the head's kind before Sit down, keeps it, and joins it to nothing[32m 130[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m      Tests [22m [1m[32m101 passed[39m[22m[90m (101)[39m
+[2m   Start at [22m 11:42:23
+[2m   Duration [22m 115.96s[2m (transform 3.52s, setup 0ms, import 8.29s, tests 106.16s, environment 1ms)[22m
+
+vitest exit 0
+done free 9560780800
+2026-12-21T11:44:19,796934105+00:00
