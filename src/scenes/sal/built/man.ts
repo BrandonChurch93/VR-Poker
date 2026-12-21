@@ -36,7 +36,7 @@ import puffSteps from "./puff.json";
 import { actFor, playingPose, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../draw";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
-import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
+import { FINE_PIVOTS, TAKE_ACTION, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
 import { backHoldAt } from "./back";
 import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealCollarTurn, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
 import { makePayArm, payHoldAt } from "./pay";
@@ -3576,15 +3576,25 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
       noteLaid(root, laidSize);
     }
-    // A thrown die can hit while the game owns his hands. The answer waits;
+    // A die during poker or a ball while taking a price. The answer waits;
     // the start does not (kit/13 §6). Only the struck head, after the look,
     // not the chest, either arm or the named answer. The puppet's first whole
     // step after impact starts the recoil; a seek reads the same four poses.
     const impact = s.startledAt;
     if (impact != null && safeTick > impact && safeTick < impact + 5 * k && !o.play &&
-        safeActionOf(s.action).kind === "game" && payList?.some(t => t?.kind === "die" &&
-          t.heldBy === null && t.where !== "man" && t.data?.bought && typeof t.data.throwTick === "number" &&
-          t.data.throwTick <= impact && t.data.lastHitOn === "Sal" && t.data.lastHitTick === impact)) {
+        payList?.some(t => {
+          if (!t?.data?.bought || t.heldBy !== null || t.where === "man" ||
+              t.data.lastHitOn !== "Sal" || t.data.lastHitTick !== impact) return false;
+          if (t.kind === "die") return safeActionOf(s.action).kind === "game" &&
+            typeof t.data.throwTick === "number" && t.data.throwTick <= impact;
+          // Balls have no die throwTick. Require the actual shop answer waiting
+          // behind this take, not just a dropped ball or a later bounce.
+          if (t.kind !== "ball" || t.owner !== "You" || t.data.bought !== t.id ||
+              typeof t.data.ballGripTick !== "number" || t.data.ballGripTick >= impact ||
+              s.action !== TAKE_ACTION || s.actionSince > impact) return false;
+          const waiting = (r: typeof s.inbox[number]) => r.action === "answer" && r.args?.[0] === "use.ball.hit.sal";
+          return s.inbox.some(waiting) || s.queue.some(waiting);
+        })) {
       const beat = Math.floor(safeTick / k) - Math.floor(impact / k);
       const recoil = beat === 1 ? 0.72 : beat === 2 ? 1 : beat === 3 ? 0.55 : beat === 4 ? 0.18 : 0;
       if (recoil) {
