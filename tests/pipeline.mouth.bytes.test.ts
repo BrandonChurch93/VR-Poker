@@ -1,56 +1,102 @@
-// WHAT THE MOUTH'S TOOL WRITES STAYS BYTE FOR BYTE WHAT IT WROTE (B2648 (2), lead, Dec 7, 2026, 10:41 AM MT).
-//
-// "The fit knob as a named per-man value for Donnie alone, with a row that every landed pair's bytes stay equal, row
-// first." A knob that one man's fit names must move no byte of another man's pair, and none of his own until his fit
-// names it. So each man whose fit stands in pipeline/mouth/fit and whose head pair is on record is built here again,
-// as pipeline/mouth/build.sh builds him (fit_mouth.py, then teeth_nodes.py when his fit names teethNodes), into a
-// folder of the machine's own, and the sha256 of what is written is held to pipeline/mouth/built/bytes.json.
-//
-// Donnie: `out` is the landed file in public/assets/men, and the row holds the two to one another as well, so that
-// his fit and his pair cannot drift apart. His head pair before the mouth is read at dbbcddf7d, a commit of this
-// branch's own history that holds the bytes his built record names (3304148b).
-// Sal: `out` is what the tool wrote at this row's first commit from the pair of 11b96c55, the commit his built
-// record names. It is NOT the landed sal-head pair: the tool at that commit no longer writes Sal's landed bytes
-// (film 0a5dfc27 built, ed95a212 landed; rough 5f7840a3 built, 7e9b950c landed), which is told in the row's print
-// and is not this row's to judge. 11b96c55 is not in this branch's history. By B2690 (1) (lead, Dec 7, 2026,
-// 11:23 AM MT: "Where 11b96c55 is missing in a clone the two rows for Sal are skipped with a printed line that names
-// the commit to fetch; they do not fail.") his record carries `"whereMissing": "skip"`: in a clone without that commit
-// his two rows print the commit to fetch and are counted as skipped, neither passed nor failed. A man whose record
-// does not carry the mark (Donnie, whose commit is in this branch's own history) still fails where his commit is
-// missing, since a row that cannot tell must not read as one that told.
-//
-// The tool (B3056 (1), lead, Dec 7, 2026, 6:46 PM MT): a man's fit may name the file of pipeline/mouth that fits him
-// under `tool`; without it he is fitted by fit_mouth.py, as build.sh does. Sal's names fit_mouth_first.py (the first
-// mouth's builder's tool, laid beside fit_mouth.py so that no byte of Donnie's pair moves). On the join Sal's record
-// is his landed pair: from the pair of 5e7c5e7b2 that tool writes film 0fb38430 and rough d6e4f90a, the files in
-// public/assets/men, and `landed` is true for him; the paragraph on Sal above tells the record of agent/mouth-inside.
-//
-// The piece is read as committed (pipeline/mouth/built/piece.<tier>.npz); make_piece.py is not run here.
+// B2648: reconstruct each recorded fit with build.sh's tool, optional teeth pass and committed piece.
+// B16478: Donnie landed directly. Sal landed at a523cca8 and then changed in six recorded passes.
+// His rough alignment needs the regenerated film normal pass; either named row must prove the pair.
+// B2690 allows a skip only for an absent readAt commit marked whereMissing: "skip", never a missing
+// blob at a present commit or a missing downstream trial. See B16478/README.md for offline inputs.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 type Tier = { in: string; out: string };
 type Man = { from: string; readAt: string; landed: boolean; whereMissing?: "skip"; film: Tier; rough: Tier };
+type Level = "rough" | "film";
 const RECORD = JSON.parse(readFileSync("pipeline/mouth/built/bytes.json", "utf8")) as { men: Record<string, Man> };
 const sha = (b: Buffer): string => createHash("sha256").update(b).digest("hex");
+const offline = { ...process.env, GIT_NO_LAZY_FETCH: "1", GIT_NO_REPLACE_OBJECTS: "1", GIT_ALLOW_PROTOCOL: "", PYTHONDONTWRITEBYTECODE: "1" };
+const git = (args: string[], input?: string): Buffer =>
+  execFileSync("git", args, { input, maxBuffer: 1 << 28, stdio: "pipe", env: offline });
 const python = (args: string[]): void => {
-  execFileSync("python3", args, { stdio: "pipe", env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
+  execFileSync("python3", args, { stdio: "pipe", env: offline });
 };
+const pathOf = (man: string, tier: Level) => `public/assets/men/${man}-head.${tier}.glb`;
+const source = (man: string, tier: Level, rec: Man) => git(["show", `${rec.readAt}:${pathOf(man, tier)}`]);
+
+function build(dir: string, man: string, tier: Level, rec: Man, head: Buffer): Buffer {
+  expect(sha(head), `${man}-head.${tier}.glb at ${rec.readAt.slice(0, 8)} is the file his built record names`).toBe(rec[tier].in);
+  const headFile = join(dir, `${man}-head.${tier}.glb`);
+  writeFileSync(headFile, head);
+  const fitted = join(dir, "fitted.glb");
+  const fit = JSON.parse(readFileSync(`pipeline/mouth/fit/${man}.json`, "utf8")) as { teethNodes?: string; tool?: string };
+  const tool = fit.tool ?? "fit_mouth.py";
+  expect(tool, `the tool ${man}'s fit names is a .py file of pipeline/mouth`).toMatch(/^[A-Za-z0-9_]+\.py$/);
+  if (man === "sal") {
+    expect(tool).toBe("fit_mouth_first.py");
+    expect(fit.teethNodes).toBeFalsy();
+  }
+  python([`pipeline/mouth/${tool}`, "--man", man, "--tier", tier, "--in", headFile, "--out", fitted, "--report", join(dir, "report.json"), "--from", rec.from]);
+  let built = fitted;
+  if (fit.teethNodes) {
+    built = join(dir, "nodes.glb");
+    python(["pipeline/mouth/teeth_nodes.py", fitted, built, "--material", fit.teethNodes, "--report", join(dir, "nodes.json")]);
+  }
+  const bytes = readFileSync(built);
+  const got = sha(bytes);
+  console.log(`${man} ${tier} input ${sha(head)} built ${got} record ${rec[tier].out}`);
+  expect(got, `what the tool writes for ${man} ${tier}`).toBe(rec[tier].out);
+  return bytes;
+}
+
+function exact(label: string, candidate: Buffer, target: Buffer) {
+  if (!candidate.equals(target)) throw new Error(`${label}: ${sha(candidate)} != ${sha(target)}`);
+}
+
+function salPair(dir: string, rec: Man) {
+  const historic = git(["show", "a523cca8ba4c20284e2ed9b0b15af14337408967:pipeline/mouth/built/bytes.json"]);
+  expect(rec).toEqual(JSON.parse(historic.toString()).men.sal);
+  expect(rec.landed).toBe(true);
+  const levels = ["rough", "film"] as const;
+  const fitted = {} as Record<Level, Buffer>;
+  for (const tier of levels) {
+    const scratch = join(dir, tier);
+    mkdirSync(scratch);
+    fitted[tier] = build(scratch, "sal", tier, rec, source("sal", tier, rec));
+  }
+  // postfit.py compares BOTH fresh fits byte-for-byte with their own a523cca8 blobs first.
+  // The only outputs are new files under the stock test's private scratch directory.
+  console.log(execFileSync("python3", ["-I", "-B", "-u", "tests/B16478/postfit.py", dir], { env: offline, encoding: "utf8" }));
+  const final = {} as Record<Level, Buffer>;
+  for (const tier of levels) {
+    const path = pathOf("sal", tier);
+    const candidate = readFileSync(join(dir, tier, "final.glb"));
+    const tracked = git(["show", `HEAD:${path}`]);
+    const working = readFileSync(path);
+    exact(`tracked ${path}`, candidate, tracked);
+    exact(`working ${path}`, candidate, working);
+    const corrupt = Buffer.from(candidate);
+    corrupt[corrupt.length - 1] ^= 1;
+    expect(() => exact("one-bit", corrupt, working)).toThrow(/^one-bit:/);
+    expect(() => exact("intermediate", fitted[tier], working)).toThrow(/^intermediate:/);
+    console.log(`sal ${tier}: final ${sha(candidate)} matches HEAD and working; rejected one-bit and fit-only`);
+    final[tier] = candidate;
+  }
+  return final;
+}
+
+// Cache the outcome, including a failure, without depending on test order or requiring both names to run.
+let sal: Promise<Record<Level, Buffer>> | undefined;
 
 describe("the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it", () => {
   for (const [man, rec] of Object.entries(RECORD.men)) {
     for (const tier of ["rough", "film"] as const) {
-      it(`${man} ${tier}: built again from the head pair of ${rec.from.slice(0, 8)}, the sha256 is the record's${rec.landed ? " and the landed file's" : ""}`, (ctx) => {
+      it(`${man} ${tier}: built again from the head pair of ${rec.from.slice(0, 8)}, the sha256 is the record's${rec.landed ? " and the landed file's" : ""}`, async (ctx) => {
         const dir = mkdtempSync(join(tmpdir(), "mouth-bytes-"));
         try {
-          let head: Buffer;
-          try {
-            head = execFileSync("git", ["show", `${rec.readAt}:public/assets/men/${man}-head.${tier}.glb`], { maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"] });
-          } catch {
+          if (man === "sal") expect(rec.readAt).toBe("7396dda57a3dfc869c8a2149048277dad556570c");
+          const status = git(["cat-file", "--batch-check=%(objecttype)"], rec.readAt + "\n").toString().trim();
+          if (status === `${rec.readAt} missing`) {
             if (rec.whereMissing === "skip") {
               const note = `${man} ${tier}: SKIPPED, not told: ${man}'s head pair before the mouth is read at ${rec.readAt}, which is not in this clone; fetch it with: git fetch origin ${rec.readAt}`;
               console.log(note);
@@ -58,24 +104,20 @@ describe("the mouth's tool writes each man's pair byte for byte as pipeline/mout
             }
             throw new Error(`${man}'s head pair before the mouth is read at ${rec.readAt}, which is not in this clone (git fetch origin ${rec.readAt}); the row cannot tell and does not pass`);
           }
-          expect(sha(head), `${man}-head.${tier}.glb at ${rec.readAt.slice(0, 8)} is the file his built record names`).toBe(rec[tier].in);
-          const headFile = join(dir, `${man}-head.${tier}.glb`);
-          writeFileSync(headFile, head);
-          const fitted = join(dir, "fitted.glb");
-          const fit = JSON.parse(readFileSync(`pipeline/mouth/fit/${man}.json`, "utf8")) as { teethNodes?: string; tool?: string };
-          const tool = fit.tool ?? "fit_mouth.py";
-          expect(tool, `the tool ${man}'s fit names is a .py file of pipeline/mouth`).toMatch(/^[A-Za-z0-9_]+\.py$/);
-          python([`pipeline/mouth/${tool}`, "--man", man, "--tier", tier, "--in", headFile, "--out", fitted, "--report", join(dir, "report.json"), "--from", rec.from]);
-          let built = fitted;
-          if (fit.teethNodes) {
-            built = join(dir, "nodes.glb");
-            python(["pipeline/mouth/teeth_nodes.py", fitted, built, "--material", fit.teethNodes, "--report", join(dir, "nodes.json")]);
+          expect(status).toBe("commit");
+          expect(git(["rev-parse", "--is-shallow-repository"]).toString().trim(), "full local history required").toBe("false");
+          let candidate: Buffer;
+          if (man === "sal") {
+            sal ??= Promise.resolve().then(() => salPair(dir, rec));
+            candidate = (await sal)[tier];
+          } else {
+            candidate = build(dir, man, tier, rec, source(man, tier, rec));
           }
-          const got = sha(readFileSync(built));
-          const landed = sha(readFileSync(`public/assets/men/${man}-head.${tier}.glb`));
-          console.log(`${man} ${tier}: built ${got.slice(0, 12)}, the record ${rec[tier].out.slice(0, 12)}, the landed file ${landed.slice(0, 12)}${rec.landed ? "" : " (not held to the landed file; see this file's head)"}`);
-          expect(got, `what the tool writes for ${man} ${tier}`).toBe(rec[tier].out);
-          if (rec.landed) expect(got, `${man}'s landed ${tier} file is what his fit builds`).toBe(landed);
+          if (rec.landed) {
+            const landed = readFileSync(pathOf(man, tier));
+            expect(sha(candidate), `${man}'s landed ${tier} file is what his full pipeline builds`).toBe(sha(landed));
+            exact(pathOf(man, tier), candidate, landed);
+          }
         } finally {
           rmSync(dir, { recursive: true, force: true });
         }
