@@ -1,0 +1,86 @@
+Mon Dec 21 12:11:16 UTC 2026
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+81c976ad56be14b5c078285a9f0b6f41745634c4
+a594f2c4f5dcf9d4e952282a0b20c24e0f1008f9
+55d3f06d891e08176cea8dc48b29bb021f58c03f722f7131ae3b8fbcca32664a  tests/B16337/repair.test.ts
+917bed7182a71d18571f37b1fa5352d3b70e1c49ed7ce0acb47c586285407664  src/shop/hears.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8520966144 17606836224  33% /
+
+ RUN  v4.1.12 <workspace>
+
+stdout | tests/B16337/repair.test.ts > a catch of the open tonic is not a second man's repair
+dispatch {"r":{"event":"buy.card","man":null,"moment":"G1.m01","raisedTick":250,"dispatchedTick":250,"givenTick":null},"bank":200,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"head":null,"trigger":0}
+dispatch {"r":{"event":"buy.clippers","man":null,"moment":"G5.m01","raisedTick":836,"dispatchedTick":835,"givenTick":null},"bank":170,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"t":["bought.1","clippers","bought.1",null,[0.21998975856385458,0.7565,0.1597580020807526]],"head":null,"blend":null,"trigger":0}
+spoken {"id":"G5.01","who":"Sal","cue":835,"at":847}
+spoken {"id":"G5.02","who":"Donnie","cue":835,"at":1074}
+dispatch {"r":{"event":"buy.tonic","man":null,"moment":"G5.m08","raisedTick":1428,"dispatchedTick":1427,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"t":["bought.1","clippers","bought.1",null,[0.22,0.7565,0.16]],"head":null,"blend":null,"trigger":0}
+spoken {"id":"G5.10","who":"Sal","cue":1427,"at":1439}
+take {"hand":"left","id":"bought.1","bank":140,"p":[0.2194619,0.836713,0.1609481],"held":"bought.1","owner":"You"}
+take {"hand":"right","id":"bought.2","bank":140,"p":[-0.1700034,1.0199435,0.0599922],"held":"bought.2","owner":"You"}
+at hair {"who":"Vince","blade":[-0.7558783168600863,1.4848826,-0.07442865902300184],"head":{"p":[-0.8230820951006761,1.3282856100853673,0.03174898499968888],"q":[0.01445300933877965,0.38700282313328044,-0.008157949684995797,0.9219291584850002],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697,"mouth":[-0.7251654341076353,1.219423964233902,0.12977728213254902],"next":{"p":[-0.8230820951006761,1.3282856100853673,0.03174898499968888],"q":[0.01445300933877965,0.38700282313328044,-0.008157949684995797,0.9219291584850002],"mouth":[-0.7251654341076353,1.219423964233902,0.12977728213254902]}},"grip":"bought.1"}
+dispatch {"r":{"event":"use.clippers.hair.vince","man":"Vince","moment":"G5.m04","raisedTick":1952,"dispatchedTick":1952,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true,"vinceHairMask":4},"t":["bought.1","clippers","bought.1","left",[-0.755997557786808,1.4848826,-0.07423654268186065]],"head":[-0.8230820951006761,1.3282856100853673,0.03174898499968888],"blend":1,"trigger":0}
+act {"who":"Vince","g":{"id":"G5.06","event":"use.clippers.hair.vince","cue":1952,"until":2338,"since":1956},"now":1955,"action":"idle"}
+at hair {"who":"Donnie","blade":[0.8644557,1.4544239,-0.0570691],"head":{"p":[0.8261045118797978,1.265354069534955,-0.0019655303066660745],"q":[0.1506084351348869,-0.6899624032870784,0.15018875619182592,0.6918903950988854],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824,"mouth":[0.7283723197804918,1.144606365621819,-0.0014228141638310647],"next":{"p":[0.8261045118797978,1.2658697745791376,-0.0019655303066660745],"q":[0.1506084351348869,-0.6899624032870784,0.15018875619182592,0.6918903950988854],"mouth":[0.7283723197804918,1.1451220706660017,-0.0014228141638310647]}},"grip":"bought.1"}
+dispatch {"r":{"event":"use.clippers.mullet.donnie","man":"Donnie","moment":"G5.m02","raisedTick":2051,"dispatchedTick":2051,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":true,"donnieMustacheWhole":true,"vinceHairCut":true,"vinceHairMask":4,"donnieMulletMask":2},"t":["bought.1","clippers","bought.1","left",[0.8646331,1.4542474500000002,-0.0572905]],"head":[0.8261045118797978,1.2658697745791376,-0.0019655303066660745],"blend":1,"trigger":0}
+spoken {"id":"G5.03","who":"Donnie","cue":2051,"at":2052}
+act {"who":"Donnie","g":{"id":"G5.03","event":"use.clippers.mullet.donnie","cue":2051,"until":2437,"since":2056},"now":2055,"action":"lean back"}
+dispatch {"r":{"event":"use.tonic.grow.donnie","man":"Donnie","moment":"G5.m09","raisedTick":2167,"dispatchedTick":2167,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true,"vinceHairMask":4},"t":["bought.2","tonic","bought.2","right",[0.513357,1.312479,0.1631109]],"head":[0.8683012646423685,1.2679143062258769,-0.006903831807050415],"blend":1,"trigger":0}
+act {"who":"Donnie","g":{"id":"G5.11","event":"use.tonic.grow.donnie","cue":2167,"until":2553,"since":2244},"now":2243,"action":"lean in"}
+spoken {"id":"G5.11","who":"Donnie","cue":2167,"at":2303}
+above {"tick":2402,"p":[-0.7622937,1.7188268,-0.0021605],"v":[0,0,0],"where":"hand","held":"right","blend":1,"trigger":0,"real":[-0.7652936726148195,1.8518710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3069893748433168,-0.0021604886019512375],"distance":0.4118374251566833,"hair":[true,false]}
+fall {"tick":2403,"p":[-0.7622937,1.71678305,-0.0021605],"v":[0,-0.1635,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.8518710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.4094836024816234,"hair":[true,false]}
+fall {"tick":2404,"p":[-0.7622937,1.7120143,-0.0021605],"v":[0,-0.327,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.8518710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.4047148524816235,"hair":[true,false]}
+fall {"tick":2405,"p":[-0.7622937,1.70452055,-0.0021605],"v":[0,-0.4905,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.8518710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.3972211024816234,"hair":[true,false]}
+fall {"tick":2406,"p":[-0.7622937,1.6943018,-0.0021605],"v":[0,-0.654,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.8518710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.38700235248162346,"hair":[true,false]}
+catch {"tick":2407,"p":[-0.7622937,1.68135805,-0.0021605],"v":[0,-0.8175,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.8518710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3075871276194229,-0.0021604886019512375],"distance":0.37377092238057735,"hair":[true,false]}
+
+ × |unit| tests/B16337/repair.test.ts > a catch of the open tonic is not a second man's repair 6948ms
+   → expected null to be 'right' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16337/repair.test.ts > a catch of the open tonic is not a second man's repair
+AssertionError: expected null to be 'right' // Object.is equality
+
+- Expected:
+"right"
+
++ Received:
+null
+
+ ❯ tests/B16337/repair.test.ts:149:20
+    147|   squeeze=1;
+    148|   step();report("catch");
+    149|   expect(t.heldBy).toBe("right");
+       |                    ^
+    150|   expect(w.hands.right.gripBlend).toBeLessThan(1);
+    151|   step(32);report("seated");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  12:11:19
+   Duration  11.03s (transform 3.12s, setup 0ms, import 3.92s, tests 6.95s, environment 0ms)
+
+Mon Dec 21 12:11:30 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8520970240 17606832128  33% /
+Mon Dec 21 12:11:39 UTC 2026
+tests=1 types=0
