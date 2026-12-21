@@ -1,0 +1,591 @@
+061c576f47bcb7a974749f54ef8c1d917062a630
+01ba91626563066b0adf2fdce4f482e06513c083
+d74a3f10bc02ed780de90fa1eb8cd9e8fa3f7580
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17367449600 8760352768  67% /
+Mon Dec 21 11:07:12 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace/portrait
+
+stdout | tests/B16259/portrait.test.ts > a paid shutter on Donnie while You owe the post-draw call: both wrists, answer and settlement
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16259/portrait.test.ts > a paid shutter on Donnie while You owe the post-draw call: both wrists, answer and settlement
+game 232 {"kind":"ante_paid","seat":"Donnie","stacks":1,"dollars":10,"allIn":false,"tick":231,"hand":1}
+game 262 {"kind":"ante_paid","seat":"Vince","stacks":1,"dollars":10,"allIn":false,"tick":261,"hand":1}
+game 292 {"kind":"ante_paid","seat":"Sal","stacks":1,"dollars":10,"allIn":false,"tick":291,"hand":1}
+contact 343 {"t":342,"p":"shop.card.pick"}
+game 344 {"kind":"thing_done","name":"buy.card","man":null,"happenedTick":342,"tick":343,"hand":1}
+contact 369 {"t":368,"p":"shop.category:Fun and games"}
+contact 395 {"t":394,"p":"shop.tile:camera"}
+contact 421 {"t":420,"p":"shop.buy"}
+game 422 {"kind":"money_spent","to":"house","stacks":4,"dollars":40,"what":"camera","tick":421,"hand":1}
+contact 447 {"t":446,"p":"shop.back"}
+game 953 {"kind":"thing_done","name":"buy.camera","man":null,"happenedTick":951,"tick":952,"hand":1}
+served 953 {"camera":"bought.1","at":[0.21,0.7875,0.13],"ledger":{"hand":1,"step":5,"stage":"ante","pending":"ante","pot":30,"cash":[190,190,190,160],"buys":1,"queue":0,"card":160}}
+poker 953 {"p":{"actor":"You","what":"ante"},"paths":[{"do":"take","hand":"left","thing":"stack.You.13"},{"do":"put","hand":"left","at":[-0.115,0.04]},{"do":"rest","hand":"left"}]}
+game 1147 {"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":1146,"hand":1}
+game 1480 {"kind":"deal_done","seatsDealt":["Donnie","You","Vince","Sal"],"tick":1479,"hand":1}
+game 2067 {"kind":"move","seat":"Donnie","round":"before_draw","move":"bet","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"bluff_bets","words":"he holds less than a pair and bets anyway: his bluff came up"},"tick":2066,"hand":1}
+poker 2102 {"p":{"actor":"You","what":"turn"},"paths":[{"do":"take","hand":"right","thing":"fan.You"},{"do":"look","hand":"right"},{"do":"take","hand":"left","thing":"stack.You.11"},{"do":"put","hand":"left","at":[-0.115,0.04],"on":"stack.You.13"},{"do":"rest","hand":"left"}]}
+game 2378 {"kind":"move","seat":"You","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":2377,"hand":1}
+game 2556 {"kind":"move","seat":"Vince","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_calls","words":"he holds one pair and calls"},"tick":2555,"hand":1}
+game 2745 {"kind":"move","seat":"Sal","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"weak_calls","words":"he holds less than a pair and stays in: this is one of his loose hands"},"tick":2744,"hand":1}
+poker 3073 {"p":{"actor":"You","what":"draw"},"paths":[{"do":"knock","hand":"left"},{"do":"rest","hand":"left"}]}
+game 3733 {"kind":"move","seat":"Donnie","round":"after_draw","move":"bet","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_bets","words":"he holds one pair and bets it: this is one of his loose hands"},"tick":3732,"hand":1}
+decision 3733 {"ledger":{"hand":1,"step":21,"stage":"after_draw","pending":"turn","pot":100,"cash":[180,180,160,140],"buys":1,"queue":0,"card":140},"pending":{"actor":"You","what":"turn"},"toCall":2}
+occupancy 3734 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":21}
+wrists-mm 3734 {"L":[557,830,194],"R":[595,807,-148],"target":null}
+occupancy 3736 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"push a bet","busy":3788,"queue":0,"awaits":0,"locked":21}
+wrists-mm 3736 {"L":[557,830,194],"R":[574,816,-127],"target":null}
+wrists-mm 3740 {"L":[558,830,195],"R":[552,826,-107],"target":null}
+wrists-mm 3744 {"L":[561,830,196],"R":[530,835,-86],"target":null}
+wrists-mm 3748 {"L":[564,831,199],"R":[509,844,-65],"target":null}
+wrists-mm 3752 {"L":[568,831,201],"R":[487,853,-44],"target":null}
+wrists-mm 3756 {"L":[571,831,203],"R":[465,862,-24],"target":null}
+wrists-mm 3760 {"L":[572,831,204],"R":[444,872,-3],"target":null}
+wrists-mm 3764 {"L":[573,831,203],"R":[451,867,-9],"target":null}
+wrists-mm 3768 {"L":[576,830,202],"R":[458,862,-14],"target":null}
+wrists-mm 3772 {"L":[580,829,200],"R":[466,857,-20],"target":null}
+wrists-mm 3776 {"L":[584,827,198],"R":[474,853,-25],"target":null}
+wrists-mm 3780 {"L":[588,826,196],"R":[482,848,-30],"target":null}
+wrists-mm 3784 {"L":[591,825,194],"R":[495,843,-35],"target":null}
+wrists-mm 3788 {"L":[592,825,194],"R":[437,843,-43],"target":null}
+wrists-mm 3792 {"L":[587,828,196],"R":[435,837,-42],"target":null}
+wrists-mm 3796 {"L":[582,831,199],"R":[433,830,-41],"target":null}
+wrists-mm 3800 {"L":[577,832,198],"R":[427,831,-40],"target":null}
+wrists-mm 3804 {"L":[572,834,197],"R":[422,832,-38],"target":null}
+wrists-mm 3808 {"L":[567,835,196],"R":[421,835,-38],"target":null}
+wrists-mm 3812 {"L":[562,837,195],"R":[458,854,-52],"target":null}
+wrists-mm 3816 {"L":[557,838,194],"R":[495,873,-66],"target":null}
+wrists-mm 3820 {"L":[557,838,194],"R":[529,854,-93],"target":null}
+wrists-mm 3824 {"L":[557,839,194],"R":[562,835,-121],"target":null}
+wrists-mm 3828 {"L":[557,839,194],"R":[595,816,-148],"target":null}
+occupancy 3829 {"player":["bought.1","fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"push a bet","busy":3788,"queue":0,"awaits":0,"locked":21}
+occupancy 3832 {"player":["bought.1","fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":21}
+wrists-mm 3836 {"L":[557,840,194],"R":[595,817,-148],"target":null}
+grip 3858 {"uid":"bought.1","actual":"bought.1","location":[0.21,0.7875,0.13]}
+wrists-mm 3868 {"L":[558,839,196],"R":[594,816,-147],"target":null}
+wrists-mm 3872 {"L":[563,839,202],"R":[591,816,-141],"target":null}
+wrists-mm 3876 {"L":[566,839,208],"R":[589,816,-136],"target":null}
+wrists-mm 3880 {"L":[569,839,211],"R":[587,816,-133],"target":null}
+wrists-mm 3884 {"L":[569,838,211],"R":[587,815,-133],"target":null}
+wrists-mm 3892 {"L":[569,837,211],"R":[587,814,-133],"target":null}
+wrists-mm 3900 {"L":[569,836,211],"R":[587,813,-133],"target":null}
+wrists-mm 3904 {"L":[569,836,211],"R":[587,813,-132],"target":null}
+wrists-mm 3908 {"L":[570,835,212],"R":[587,812,-132],"target":null}
+wrists-mm 3912 {"L":[569,835,211],"R":[587,812,-133],"target":null}
+wrists-mm 3916 {"L":[566,834,207],"R":[589,811,-137],"target":null}
+wrists-mm 3920 {"L":[560,834,199],"R":[593,811,-144],"target":null}
+wrists-mm 3924 {"L":[557,833,194],"R":[595,810,-148],"target":null}
+wrists-mm 3932 {"L":[557,832,194],"R":[595,809,-148],"target":null}
+wrists-mm 3944 {"L":[557,831,194],"R":[595,808,-148],"target":null}
+made 3951 {"id":"made.1","kind":"print","count":1,"from":"bought.1"}
+picture 3951 {"intended":"Donnie","angles":[["Sal",58.3465545573985],["Vince",115.55238415591336],["Donnie",0.7828502098678081]],"actual":"Donnie","row":{"id":"print_1","tick":3950,"developedAt":4190,"subject":"Donnie"},"out":[{"id":"made.1","from":"bought.1","since":3950,"outTick":3995,"lens":{"p":[-0.16,1.1,0.47],"q":[-0.0390297,0.8387442,0.0606527,0.5397276],"hand":"left"}}],"aim":{"lens":{"p":[-0.13757503738578294,1.117840629263552,0.459790828292718],"q":[-0.0606527,0.5397276,-0.0390297,-0.8387442]},"hand":"left"}}
+shot 3951 {"fired":3950,"before":{"hand":1,"step":21,"stage":"after_draw","pending":"turn","pot":100,"cash":[180,180,160,140],"buys":1,"queue":0,"card":140},"after":{"hand":1,"step":21,"stage":"after_draw","pending":"turn","pot":100,"cash":[180,180,160,140],"buys":1,"queue":0,"card":140},"row":[{"id":"print_1","tick":3950,"developedAt":4190,"subject":"Donnie"}],"heard":[{"tick":3950,"by":"work","what":"camera.snap"}]}
+occupancy 3952 {"player":["bought.1","fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"lean in","busy":null,"queue":0,"awaits":0,"gesture":"G3.16","cue":3950,"since":3952,"locked":21}
+wrists-mm 3952 {"L":[556,831,193],"R":[596,808,-149],"id":"G3.16","step":0,"share":0,"target":null}
+game 3952 {"kind":"thing_done","name":"use.camera.shot.donnie","man":"Donnie","happenedTick":3950,"tick":3951,"hand":1}
+receipt 3952 3951
+stroke 3952 {"id":"G3.16","event":"use.camera.shot.donnie","cue":3950,"until":4336,"since":3952}
+picture 3952 {"intended":"Donnie","angles":[["Sal",58.34909836628566],["Vince",115.5452071936876],["Donnie",0.7963839182656846]],"actual":"Donnie","row":{"id":"print_1","tick":3950,"developedAt":4190,"subject":"Donnie"},"out":[{"id":"made.1","from":"bought.1","since":3950,"outTick":3995,"lens":{"p":[-0.16,1.1,0.47],"q":[-0.0390297,0.8387442,0.0606527,0.5397276],"hand":"left"}}],"aim":{"lens":{"p":[-0.13757503738578294,1.117840629263552,0.459790828292718],"q":[-0.0606527,0.5397276,-0.0390297,-0.8387442]},"hand":"left"}}
+occupancy 3956 {"player":["bought.1","fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"lean in","busy":null,"queue":0,"awaits":0,"gesture":"G3.16","cue":3950,"since":3952,"pose":"G3.16","locked":21}
+wrists-mm 3956 {"L":[556,831,195],"R":[600,818,-148],"id":"G3.16","step":1,"share":0.045913682277318645,"target":[null,[737,1205,-168]]}
+wrists-mm 3959 {"L":[556,831,195],"R":[600,818,-148],"id":"G3.16","step":1,"share":0.045913682277318645,"target":[null,[736,1205,-168]]}
+wrists-mm 3960 {"L":[557,831,199],"R":[607,840,-147],"id":"G3.16","step":2,"share":0.1464646464646465,"target":[null,[728,1205,-175]]}
+wrists-mm 3961 {"L":[557,831,199],"R":[607,840,-147],"id":"G3.16","step":2,"share":0.1464646464646465,"target":[null,[727,1205,-175]]}
+wrists-mm 3962 {"L":[557,831,199],"R":[607,840,-147],"id":"G3.16","step":2,"share":0.1464646464646465,"target":[null,[727,1205,-176]]}
+wrists-mm 3964 {"L":[557,833,204],"R":[612,862,-148],"id":"G3.16","step":3,"share":0.24747474747474746,"target":[null,[715,1204,-185]]}
+wrists-mm 3966 {"L":[557,833,204],"R":[612,862,-148],"id":"G3.16","step":3,"share":0.24747474747474746,"target":[null,[714,1204,-185]]}
+wrists-mm 3968 {"L":[557,834,209],"R":[615,885,-154],"id":"G3.16","step":4,"share":0.3484848484848485,"target":[null,[702,1204,-193]]}
+wrists-mm 3969 {"L":[557,834,209],"R":[615,885,-154],"id":"G3.16","step":4,"share":0.3484848484848485,"target":[null,[701,1204,-193]]}
+wrists-mm 3971 {"L":[557,834,209],"R":[614,885,-154],"id":"G3.16","step":4,"share":0.3484848484848485,"target":[null,[700,1204,-194]]}
+wrists-mm 3972 {"L":[557,835,212],"R":[618,910,-166],"id":"G3.16","step":5,"share":0.4494949494949495,"target":[null,[690,1203,-200]]}
+wrists-mm 3973 {"L":[557,835,212],"R":[618,910,-166],"id":"G3.16","step":5,"share":0.4494949494949495,"target":[null,[689,1203,-200]]}
+wrists-mm 3974 {"L":[557,835,212],"R":[617,910,-166],"id":"G3.16","step":5,"share":0.4494949494949495,"target":[null,[688,1203,-200]]}
+wrists-mm 3976 {"L":[557,835,214],"R":[624,937,-182],"id":"G3.16","step":6,"share":0.5505050505050505,"target":[null,[683,1202,-202]]}
+wrists-mm 3977 {"L":[557,835,214],"R":[624,937,-182],"id":"G3.16","step":6,"share":0.5505050505050505,"target":[null,[682,1202,-202]]}
+wrists-mm 3978 {"L":[557,835,214],"R":[623,937,-182],"id":"G3.16","step":6,"share":0.5505050505050505,"target":[null,[682,1202,-202]]}
+wrists-mm 3979 {"L":[557,835,214],"R":[623,937,-182],"id":"G3.16","step":6,"share":0.5505050505050505,"target":[null,[681,1202,-202]]}
+voice 3979 {"lineId":"G3.16","speaker":"Donnie","what":"line","startTick":3978,"setOffTick":3950,"endTick":4213,"cutTick":null,"momentId":"G3.m15"}
+wrists-mm 3980 {"L":[557,835,214],"R":[632,965,-200],"id":"G3.16","step":7,"share":0.6515151515151515,"target":[null,[681,1203,-202]]}
+wrists-mm 3981 {"L":[557,835,214],"R":[632,965,-200],"id":"G3.16","step":7,"share":0.6515151515151515,"target":[null,[680,1203,-202]]}
+wrists-mm 3982 {"L":[557,835,214],"R":[632,965,-199],"id":"G3.16","step":7,"share":0.6515151515151515,"target":[null,[680,1203,-202]]}
+wrists-mm 3983 {"L":[557,835,214],"R":[631,965,-199],"id":"G3.16","step":7,"share":0.6515151515151515,"target":[null,[679,1203,-202]]}
+wrists-mm 3984 {"L":[557,835,214],"R":[640,994,-217],"id":"G3.16","step":8,"share":0.7525252525252525,"target":[null,[679,1203,-202]]}
+wrists-mm 3985 {"L":[557,835,214],"R":[640,994,-217],"id":"G3.16","step":8,"share":0.7525252525252525,"target":[null,[678,1203,-202]]}
+wrists-mm 3986 {"L":[557,835,214],"R":[640,994,-217],"id":"G3.16","step":8,"share":0.7525252525252525,"target":[null,[678,1203,-201]]}
+wrists-mm 3988 {"L":[557,836,214],"R":[649,1023,-234],"id":"G3.16","step":9,"share":0.8535353535353535,"target":[null,[678,1203,-201]]}
+wrists-mm 3989 {"L":[557,836,214],"R":[649,1023,-234],"id":"G3.16","step":9,"share":0.8535353535353535,"target":[null,[677,1203,-201]]}
+wrists-mm 3990 {"L":[557,836,214],"R":[648,1023,-234],"id":"G3.16","step":9,"share":0.8535353535353535,"target":[null,[677,1203,-201]]}
+wrists-mm 3992 {"L":[557,836,214],"R":[657,1051,-251],"id":"G3.16","step":10,"share":0.9540863177226814,"target":[null,[677,1203,-201]]}
+wrists-mm 3996 {"L":[559,836,216],"R":[661,1064,-259],"id":"G3.16","step":11,"share":1,"target":[null,[676,1204,-201]]}
+wrists-mm 3999 {"L":[559,836,216],"R":[661,1064,-259],"id":"G3.16","step":11,"share":1,"target":[null,[677,1204,-201]]}
+wrists-mm 4000 {"L":[563,836,221],"R":[660,1065,-258],"id":"G3.16","step":12,"share":1,"target":[null,[676,1204,-200]]}
+wrists-mm 4001 {"L":[563,836,221],"R":[659,1065,-257],"id":"G3.16","step":12,"share":1,"target":[null,[674,1204,-199]]}
+wrists-mm 4002 {"L":[563,836,221],"R":[657,1065,-256],"id":"G3.16","step":12,"share":1,"target":[null,[672,1204,-198]]}
+wrists-mm 4003 {"L":[563,836,221],"R":[656,1065,-255],"id":"G3.16","step":12,"share":1,"target":[null,[671,1204,-197]]}
+wrists-mm 4004 {"L":[565,837,224],"R":[655,1065,-255],"id":"G3.16","step":13,"share":1,"target":[null,[670,1204,-197]]}
+wrists-mm 4006 {"L":[565,837,224],"R":[656,1065,-255],"id":"G3.16","step":13,"share":1,"target":[null,[671,1204,-197]]}
+wrists-mm 4007 {"L":[565,837,224],"R":[657,1065,-256],"id":"G3.16","step":13,"share":1,"target":[null,[672,1204,-198]]}
+wrists-mm 4008 {"L":[565,837,224],"R":[658,1065,-256],"id":"G3.16","step":14,"share":1,"target":[null,[673,1205,-198]]}
+wrists-mm 4009 {"L":[565,837,224],"R":[659,1065,-257],"id":"G3.16","step":14,"share":1,"target":[null,[674,1205,-199]]}
+wrists-mm 4010 {"L":[565,837,224],"R":[660,1066,-258],"id":"G3.16","step":14,"share":1,"target":[null,[675,1205,-200]]}
+wrists-mm 4011 {"L":[565,837,224],"R":[661,1065,-258],"id":"G3.16","step":14,"share":1,"target":[null,[676,1205,-200]]}
+wrists-mm 4012 {"L":[565,838,223],"R":[661,1066,-259],"id":"G3.16","step":15,"share":1,"target":[null,[677,1205,-200]]}
+wrists-mm 4013 {"L":[565,838,223],"R":[662,1066,-259],"id":"G3.16","step":15,"share":1,"target":[null,[677,1205,-201]]}
+wrists-mm 4014 {"L":[565,838,223],"R":[661,1066,-259],"id":"G3.16","step":15,"share":1,"target":[null,[677,1205,-201]]}
+wrists-mm 4015 {"L":[565,838,223],"R":[661,1066,-259],"id":"G3.16","step":15,"share":1,"target":[null,[676,1205,-200]]}
+wrists-mm 4016 {"L":[565,838,223],"R":[661,1066,-258],"id":"G3.16","step":16,"share":1,"target":[null,[676,1206,-200]]}
+wrists-mm 4020 {"L":[566,838,223],"R":[665,1068,-256],"id":"G3.16","step":17,"share":1,"target":[null,[680,1206,-198]]}
+wrists-mm 4024 {"L":[567,838,221],"R":[676,1070,-251],"id":"G3.16","step":18,"share":1,"target":[null,[691,1208,-193]]}
+wrists-mm 4028 {"L":[569,837,220],"R":[690,1072,-244],"id":"G3.16","step":19,"share":1,"target":[null,[705,1209,-186]]}
+wrists-mm 4032 {"L":[571,836,218],"R":[704,1074,-236],"id":"G3.16","step":20,"share":1,"target":[null,[719,1210,-179]]}
+occupancy 4034 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"lean in","busy":null,"queue":0,"awaits":0,"gesture":"G3.16","cue":3950,"since":3952,"pose":"G3.16","locked":21}
+wrists-mm 4036 {"L":[572,836,217],"R":[714,1076,-229],"id":"G3.16","step":21,"share":1,"target":[null,[729,1211,-173]]}
+wrists-mm 4040 {"L":[573,836,216],"R":[718,1077,-226],"id":"G3.16","step":22,"share":1,"target":[null,[733,1211,-170]]}
+occupancy 4044 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"gesture":"G3.16","cue":3950,"since":3952,"pose":"G3.16","locked":21}
+wrists-mm 4044 {"L":[573,837,216],"R":[718,1077,-226],"id":"G3.16","step":23,"share":1,"target":[null,[733,1211,-170]]}
+wrists-mm 4048 {"L":[573,837,216],"R":[712,1066,-222],"id":"G3.16","step":24,"share":0.9540863177226814,"target":[null,[733,1212,-170]]}
+wrists-mm 4052 {"L":[573,838,216],"R":[699,1040,-212],"id":"G3.16","step":25,"share":0.8535353535353535,"target":[null,[733,1212,-170]]}
+wrists-mm 4056 {"L":[573,838,216],"R":[685,1013,-202],"id":"G3.16","step":26,"share":0.7525252525252525,"target":[null,[733,1213,-170]]}
+wrists-mm 4060 {"L":[573,838,216],"R":[672,987,-192],"id":"G3.16","step":27,"share":0.6515151515151515,"target":[null,[733,1213,-170]]}
+wrists-mm 4061 {"L":[573,838,216],"R":[671,987,-192],"id":"G3.16","step":27,"share":0.6515151515151515,"target":[null,[733,1213,-170]]}
+wrists-mm 4062 {"L":[573,838,216],"R":[671,987,-191],"id":"G3.16","step":27,"share":0.6515151515151515,"target":[null,[731,1213,-169]]}
+wrists-mm 4063 {"L":[573,838,216],"R":[670,987,-190],"id":"G3.16","step":27,"share":0.6515151515151515,"target":[null,[730,1213,-168]]}
+wrists-mm 4064 {"L":[573,839,216],"R":[656,961,-180],"id":"G3.16","step":28,"share":0.5505050505050505,"target":[null,[728,1214,-167]]}
+wrists-mm 4065 {"L":[573,839,216],"R":[655,961,-180],"id":"G3.16","step":28,"share":0.5505050505050505,"target":[null,[728,1214,-166]]}
+wrists-mm 4067 {"L":[573,839,216],"R":[656,961,-180],"id":"G3.16","step":28,"share":0.5505050505050505,"target":[null,[729,1214,-167]]}
+wrists-mm 4068 {"L":[573,839,216],"R":[643,935,-171],"id":"G3.16","step":29,"share":0.4494949494949495,"target":[null,[729,1214,-167]]}
+wrists-mm 4069 {"L":[573,839,216],"R":[643,935,-171],"id":"G3.16","step":29,"share":0.4494949494949495,"target":[null,[730,1214,-168]]}
+wrists-mm 4070 {"L":[573,839,216],"R":[644,935,-171],"id":"G3.16","step":29,"share":0.4494949494949495,"target":[null,[731,1214,-169]]}
+wrists-mm 4071 {"L":[573,839,216],"R":[644,935,-172],"id":"G3.16","step":29,"share":0.4494949494949495,"target":[null,[732,1214,-170]]}
+wrists-mm 4072 {"L":[573,839,216],"R":[631,908,-162],"id":"G3.16","step":30,"share":0.3484848484848485,"target":[null,[733,1214,-170]]}
+wrists-mm 4073 {"L":[573,839,216],"R":[631,908,-162],"id":"G3.16","step":30,"share":0.3484848484848485,"target":[null,[734,1214,-171]]}
+wrists-mm 4076 {"L":[573,840,217],"R":[618,882,-152],"id":"G3.16","step":31,"share":0.24747474747474746,"target":[null,[734,1214,-171]]}
+wrists-mm 4077 {"L":[573,840,217],"R":[618,882,-152],"id":"G3.16","step":31,"share":0.24747474747474746,"target":[null,[733,1214,-170]]}
+wrists-mm 4080 {"L":[573,840,217],"R":[604,855,-142],"id":"G3.16","step":32,"share":0.1464646464646465,"target":[null,[733,1215,-170]]}
+wrists-mm 4084 {"L":[573,840,217],"R":[591,829,-132],"id":"G3.16","step":33,"share":0.045913682277318645,"target":[null,[733,1215,-170]]}
+occupancy 4088 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":21}
+wrists-mm 4088 {"L":[573,840,217],"R":[585,817,-128],"target":null}
+wrists-mm 4092 {"L":[573,840,216],"R":[585,817,-128],"target":null}
+wrists-mm 4104 {"L":[573,840,217],"R":[584,817,-127],"target":null}
+wrists-mm 4108 {"L":[573,839,217],"R":[584,816,-127],"target":null}
+wrists-mm 4112 {"L":[574,839,217],"R":[584,816,-127],"target":null}
+wrists-mm 4116 {"L":[574,839,218],"R":[584,816,-126],"target":null}
+wrists-mm 4120 {"L":[575,839,219],"R":[584,816,-126],"target":null}
+wrists-mm 4124 {"L":[575,838,219],"R":[583,815,-125],"target":null}
+wrists-mm 4128 {"L":[576,838,220],"R":[583,815,-124],"target":null}
+wrists-mm 4132 {"L":[576,837,220],"R":[583,814,-124],"target":null}
+wrists-mm 4136 {"L":[577,837,221],"R":[583,814,-123],"target":null}
+wrists-mm 4140 {"L":[577,836,221],"R":[582,813,-123],"target":null}
+wrists-mm 4144 {"L":[577,836,222],"R":[582,813,-123],"target":null}
+wrists-mm 4148 {"L":[577,835,222],"R":[582,812,-122],"target":null}
+wrists-mm 4156 {"L":[577,834,222],"R":[582,811,-122],"target":null}
+wrists-mm 4164 {"L":[577,833,222],"R":[582,810,-122],"target":null}
+wrists-mm 4172 {"L":[577,832,222],"R":[582,809,-122],"target":null}
+wrists-mm 4184 {"L":[577,831,222],"R":[582,808,-122],"target":null}
+developed 4190 {"id":"made.1","where":"table"}
+wrists-mm 4196 {"L":[577,830,222],"R":[582,807,-122],"target":null}
+wrists-mm 4228 {"L":[577,831,222],"R":[582,808,-122],"target":null}
+wrists-mm 4244 {"L":[577,832,222],"R":[582,809,-122],"target":null}
+wrists-mm 4252 {"L":[577,833,222],"R":[582,810,-122],"target":null}
+wrists-mm 4260 {"L":[577,834,222],"R":[582,811,-122],"target":null}
+wrists-mm 4268 {"L":[577,835,222],"R":[582,812,-122],"target":null}
+wrists-mm 4272 {"L":[578,835,222],"R":[582,812,-122],"target":null}
+wrists-mm 4276 {"L":[578,836,222],"R":[582,813,-122],"target":null}
+wrists-mm 4284 {"L":[578,837,222],"R":[582,814,-122],"target":null}
+wrists-mm 4292 {"L":[578,838,222],"R":[582,815,-122],"target":null}
+wrists-mm 4304 {"L":[578,839,222],"R":[582,816,-122],"target":null}
+wrists-mm 4308 {"L":[577,839,222],"R":[582,816,-123],"target":null}
+wrists-mm 4312 {"L":[576,839,220],"R":[583,816,-124],"target":null}
+wrists-mm 4316 {"L":[574,840,218],"R":[584,817,-127],"target":null}
+wrists-mm 4320 {"L":[571,840,214],"R":[586,817,-130],"target":null}
+wrists-mm 4324 {"L":[568,840,209],"R":[588,817,-134],"target":null}
+wrists-mm 4328 {"L":[564,840,204],"R":[590,817,-139],"target":null}
+wrists-mm 4332 {"L":[559,840,197],"R":[593,817,-145],"target":null}
+wrists-mm 4336 {"L":[557,840,194],"R":[595,817,-148],"target":null}
+wrists-mm 4348 {"L":[557,839,194],"R":[595,816,-148],"target":null}
+occupancy 4360 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"fix his hair","busy":null,"queue":0,"awaits":0,"locked":21}
+wrists-mm 4364 {"L":[557,838,193],"R":[599,824,-143],"target":null}
+wrists-mm 4368 {"L":[558,835,192],"R":[609,847,-128],"target":null}
+wrists-mm 4372 {"L":[560,833,191],"R":[622,880,-107],"target":null}
+wrists-mm 4376 {"L":[562,829,189],"R":[638,918,-82],"target":null}
+still pending 4378 {"ledger":{"hand":1,"step":21,"stage":"after_draw","pending":"turn","pot":100,"cash":[180,180,160,140],"buys":1,"queue":0,"card":140},"decision":{"actor":"You","what":"turn"},"peak":0,"paired":0,"receipt":3951}
+poker 4378 {"p":{"actor":"You","what":"turn"},"paths":[{"do":"take","hand":"left","thing":"stack.You.9"},{"do":"put","hand":"left","at":[-0.115,0.04],"on":"stack.You.11"},{"do":"take","hand":"left","thing":"stack.You.6"},{"do":"put","hand":"left","at":[-0.115,0.04],"on":"stack.You.9"},{"do":"rest","hand":"left"}]}
+occupancy 4379 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"fix his hair","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 4380 {"L":[564,826,187],"R":[653,956,-58],"target":null}
+wrists-mm 4384 {"L":[565,823,185],"R":[667,988,-37],"target":null}
+wrists-mm 4388 {"L":[566,821,184],"R":[677,1011,-22],"target":null}
+wrists-mm 4392 {"L":[567,820,184],"R":[680,1020,-16],"target":null}
+wrists-mm 4396 {"L":[567,819,184],"R":[680,1019,-16],"target":null}
+wrists-mm 4404 {"L":[567,818,184],"R":[680,1018,-16],"target":null}
+wrists-mm 4412 {"L":[566,818,184],"R":[677,1008,-22],"target":null}
+occupancy 4414 {"player":["stack.You.9","fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"fix his hair","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 4416 {"L":[565,819,185],"R":[667,984,-37],"target":null}
+wrists-mm 4420 {"L":[564,821,187],"R":[653,951,-58],"target":null}
+wrists-mm 4424 {"L":[562,824,189],"R":[638,912,-82],"target":null}
+wrists-mm 4428 {"L":[560,826,191],"R":[622,874,-107],"target":null}
+wrists-mm 4432 {"L":[558,828,192],"R":[609,840,-128],"target":null}
+wrists-mm 4436 {"L":[557,830,193],"R":[599,816,-143],"target":null}
+wrists-mm 4440 {"L":[557,830,194],"R":[595,807,-148],"target":null}
+occupancy 4444 {"player":["stack.You.9","fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 4468 {"L":[557,831,194],"R":[595,808,-148],"target":null}
+occupancy 4481 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 4484 {"L":[557,832,194],"R":[595,809,-148],"target":null}
+wrists-mm 4492 {"L":[557,833,194],"R":[595,810,-148],"target":null}
+wrists-mm 4496 {"L":[562,833,201],"R":[592,810,-142],"target":null}
+wrists-mm 4500 {"L":[567,834,209],"R":[588,811,-135],"target":null}
+wrists-mm 4504 {"L":[571,834,214],"R":[586,811,-130],"target":null}
+wrists-mm 4508 {"L":[574,835,218],"R":[584,812,-126],"target":null}
+wrists-mm 4512 {"L":[576,835,220],"R":[583,812,-124],"target":null}
+wrists-mm 4516 {"L":[577,836,222],"R":[582,813,-122],"target":null}
+wrists-mm 4520 {"L":[578,836,222],"R":[582,813,-122],"target":null}
+wrists-mm 4524 {"L":[578,837,222],"R":[582,814,-122],"target":null}
+wrists-mm 4532 {"L":[578,838,222],"R":[582,815,-122],"target":null}
+occupancy 4535 {"player":["stack.You.6","fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 4544 {"L":[578,839,222],"R":[582,816,-122],"target":null}
+wrists-mm 4556 {"L":[578,840,222],"R":[582,817,-122],"target":null}
+wrists-mm 4588 {"L":[578,839,222],"R":[582,816,-122],"target":null}
+wrists-mm 4592 {"L":[578,839,223],"R":[582,816,-122],"target":null}
+wrists-mm 4596 {"L":[578,839,222],"R":[582,816,-122],"target":null}
+wrists-mm 4600 {"L":[577,839,222],"R":[582,816,-123],"target":null}
+occupancy 4603 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 4604 {"L":[576,838,220],"R":[583,815,-124],"target":null}
+wrists-mm 4608 {"L":[573,838,217],"R":[584,815,-127],"target":null}
+wrists-mm 4612 {"L":[569,837,211],"R":[587,814,-132],"target":null}
+wrists-mm 4616 {"L":[564,837,204],"R":[590,814,-139],"target":null}
+wrists-mm 4620 {"L":[557,836,194],"R":[595,813,-148],"target":null}
+wrists-mm 4628 {"L":[557,835,194],"R":[595,812,-148],"target":null}
+wrists-mm 4636 {"L":[557,834,194],"R":[595,811,-148],"target":null}
+wrists-mm 4644 {"L":[557,833,194],"R":[595,810,-148],"target":null}
+wrists-mm 4652 {"L":[557,832,194],"R":[595,809,-148],"target":null}
+wrists-mm 4664 {"L":[557,831,194],"R":[595,808,-148],"target":null}
+wrists-mm 4676 {"L":[557,830,194],"R":[595,807,-148],"target":null}
+game 4680 {"kind":"move","seat":"You","round":"after_draw","move":"call","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":4679,"hand":1}
+occupancy 4684 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"play with his chain","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 4688 {"L":[557,830,194],"R":[601,812,-155],"target":null}
+wrists-mm 4692 {"L":[557,830,194],"R":[613,825,-168],"target":null}
+wrists-mm 4696 {"L":[557,830,194],"R":[625,837,-182],"target":null}
+wrists-mm 4700 {"L":[557,830,194],"R":[630,842,-188],"target":null}
+wrists-mm 4704 {"L":[557,830,194],"R":[630,833,-188],"target":null}
+wrists-mm 4708 {"L":[557,831,194],"R":[630,817,-188],"target":null}
+wrists-mm 4712 {"L":[557,831,194],"R":[630,809,-188],"target":null}
+wrists-mm 4716 {"L":[557,831,194],"R":[630,818,-188],"target":null}
+wrists-mm 4720 {"L":[557,831,194],"R":[630,835,-188],"target":null}
+wrists-mm 4724 {"L":[557,832,194],"R":[630,844,-188],"target":null}
+wrists-mm 4728 {"L":[557,832,194],"R":[630,835,-188],"target":null}
+wrists-mm 4732 {"L":[557,833,194],"R":[630,819,-188],"target":null}
+wrists-mm 4736 {"L":[557,833,194],"R":[630,811,-188],"target":null}
+wrists-mm 4740 {"L":[557,834,194],"R":[626,812,-184],"target":null}
+wrists-mm 4744 {"L":[557,834,194],"R":[618,812,-174],"target":null}
+wrists-mm 4748 {"L":[557,835,194],"R":[607,812,-162],"target":null}
+wrists-mm 4752 {"L":[557,835,194],"R":[599,812,-152],"target":null}
+wrists-mm 4756 {"L":[557,836,194],"R":[595,813,-148],"target":null}
+occupancy 4760 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 4764 {"L":[557,837,194],"R":[595,814,-148],"target":null}
+wrists-mm 4772 {"L":[557,838,194],"R":[595,815,-148],"target":null}
+game 4773 {"kind":"move","seat":"Vince","round":"after_draw","move":"call","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_calls","words":"he holds one pair and calls"},"tick":4772,"hand":1}
+wrists-mm 4784 {"L":[557,839,194],"R":[595,816,-148],"target":null}
+wrists-mm 4796 {"L":[557,840,194],"R":[595,817,-148],"target":null}
+wrists-mm 4828 {"L":[557,839,194],"R":[595,816,-148],"target":null}
+wrists-mm 4844 {"L":[557,838,194],"R":[595,815,-148],"target":null}
+wrists-mm 4852 {"L":[557,837,194],"R":[595,814,-148],"target":null}
+wrists-mm 4860 {"L":[557,836,194],"R":[595,813,-148],"target":null}
+wrists-mm 4868 {"L":[557,835,194],"R":[595,812,-148],"target":null}
+wrists-mm 4872 {"L":[558,835,195],"R":[595,812,-147],"target":null}
+wrists-mm 4876 {"L":[565,834,206],"R":[589,811,-138],"target":null}
+wrists-mm 4880 {"L":[571,834,214],"R":[586,811,-130],"target":null}
+wrists-mm 4884 {"L":[575,833,219],"R":[583,810,-125],"target":null}
+wrists-mm 4888 {"L":[577,833,222],"R":[582,810,-122],"target":null}
+wrists-mm 4892 {"L":[578,832,222],"R":[582,809,-122],"target":null}
+wrists-mm 4904 {"L":[578,831,222],"R":[582,808,-122],"target":null}
+wrists-mm 4916 {"L":[578,830,222],"R":[582,807,-122],"target":null}
+wrists-mm 4948 {"L":[578,831,222],"R":[582,808,-122],"target":null}
+wrists-mm 4964 {"L":[578,832,222],"R":[582,809,-122],"target":null}
+game 4971 {"kind":"move","seat":"Sal","round":"after_draw","move":"call","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_calls","words":"he holds one pair and calls"},"tick":4970,"hand":1}
+wrists-mm 4972 {"L":[578,833,222],"R":[582,810,-122],"target":null}
+wrists-mm 4980 {"L":[578,834,222],"R":[582,811,-122],"target":null}
+wrists-mm 4988 {"L":[578,835,223],"R":[582,812,-122],"target":null}
+wrists-mm 4992 {"L":[578,835,222],"R":[582,812,-122],"target":null}
+wrists-mm 4996 {"L":[577,836,222],"R":[582,813,-123],"target":null}
+wrists-mm 5000 {"L":[576,836,220],"R":[583,813,-124],"target":null}
+wrists-mm 5004 {"L":[573,837,217],"R":[584,814,-127],"target":null}
+wrists-mm 5008 {"L":[569,837,211],"R":[587,814,-132],"target":null}
+wrists-mm 5012 {"L":[564,838,204],"R":[590,815,-139],"target":null}
+wrists-mm 5016 {"L":[557,838,194],"R":[595,815,-148],"target":null}
+wrists-mm 5024 {"L":[557,839,194],"R":[595,816,-148],"target":null}
+occupancy 5028 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"fix his hair","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 5032 {"L":[557,839,193],"R":[599,825,-143],"target":null}
+wrists-mm 5036 {"L":[558,837,192],"R":[609,849,-128],"target":null}
+wrists-mm 5040 {"L":[560,835,191],"R":[622,883,-107],"target":null}
+wrists-mm 5044 {"L":[562,832,189],"R":[638,921,-82],"target":null}
+wrists-mm 5048 {"L":[564,830,187],"R":[653,959,-58],"target":null}
+wrists-mm 5052 {"L":[565,827,185],"R":[667,992,-37],"target":null}
+wrists-mm 5056 {"L":[566,826,184],"R":[677,1016,-22],"target":null}
+wrists-mm 5060 {"L":[567,825,184],"R":[680,1025,-16],"target":null}
+wrists-mm 5068 {"L":[567,824,184],"R":[680,1024,-16],"target":null}
+wrists-mm 5080 {"L":[566,824,184],"R":[677,1015,-22],"target":null}
+wrists-mm 5084 {"L":[565,826,185],"R":[667,991,-37],"target":null}
+wrists-mm 5088 {"L":[564,828,187],"R":[653,957,-58],"target":null}
+wrists-mm 5092 {"L":[562,830,189],"R":[638,918,-82],"target":null}
+wrists-mm 5096 {"L":[560,832,191],"R":[622,880,-107],"target":null}
+wrists-mm 5100 {"L":[558,834,192],"R":[609,846,-128],"target":null}
+wrists-mm 5104 {"L":[557,835,193],"R":[599,822,-143],"target":null}
+wrists-mm 5108 {"L":[557,835,194],"R":[595,812,-148],"target":null}
+occupancy 5112 {"player":[null,"fan.You"],"freeLR":[false,true],"cards":"held","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 5116 {"L":[557,834,194],"R":[595,811,-148],"target":null}
+wrists-mm 5124 {"L":[557,833,194],"R":[595,810,-148],"target":null}
+wrists-mm 5132 {"L":[557,832,194],"R":[595,809,-148],"target":null}
+wrists-mm 5144 {"L":[557,831,194],"R":[595,808,-148],"target":null}
+wrists-mm 5156 {"L":[557,830,194],"R":[595,807,-148],"target":null}
+wrists-mm 5172 {"L":[557,830,193],"R":[595,807,-149],"target":null}
+wrists-mm 5176 {"L":[556,830,192],"R":[596,807,-149],"target":null}
+wrists-mm 5180 {"L":[556,830,192],"R":[596,807,-150],"target":null}
+wrists-mm 5184 {"L":[555,830,191],"R":[596,807,-150],"target":null}
+wrists-mm 5188 {"L":[555,831,191],"R":[596,808,-150],"target":null}
+wrists-mm 5204 {"L":[555,832,191],"R":[596,809,-150],"target":null}
+game 5207 {"kind":"showdown_started","seats":["Donnie","You","Vince","Sal"],"tick":5206,"hand":1}
+wrists-mm 5212 {"L":[555,833,191],"R":[596,810,-150],"target":null}
+wrists-mm 5220 {"L":[555,834,191],"R":[596,811,-150],"target":null}
+wrists-mm 5228 {"L":[555,835,191],"R":[596,812,-150],"target":null}
+wrists-mm 5236 {"L":[555,836,191],"R":[596,813,-150],"target":null}
+wrists-mm 5244 {"L":[555,837,191],"R":[596,814,-150],"target":null}
+wrists-mm 5252 {"L":[555,838,191],"R":[596,815,-150],"target":null}
+wrists-mm 5264 {"L":[555,839,191],"R":[596,816,-150],"target":null}
+wrists-mm 5272 {"L":[555,839,192],"R":[596,816,-150],"target":null}
+wrists-mm 5276 {"L":[556,840,192],"R":[596,817,-150],"target":null}
+wrists-mm 5284 {"L":[556,840,193],"R":[596,817,-149],"target":null}
+wrists-mm 5288 {"L":[557,840,194],"R":[595,817,-148],"target":null}
+wrists-mm 5308 {"L":[557,839,194],"R":[595,816,-148],"target":null}
+wrists-mm 5324 {"L":[557,838,194],"R":[595,815,-148],"target":null}
+wrists-mm 5332 {"L":[557,837,194],"R":[595,814,-148],"target":null}
+wrists-mm 5340 {"L":[557,836,194],"R":[595,813,-148],"target":null}
+occupancy 5348 {"player":[null,"fan.You"],"freeLR":[true,true],"cards":"shown","carried":[],"action":"show his cards","busy":5420,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 5348 {"L":[557,835,194],"R":[595,812,-148],"target":null}
+wrists-mm 5352 {"L":[557,835,194],"R":[562,831,-121],"target":null}
+wrists-mm 5356 {"L":[557,834,194],"R":[529,850,-93],"target":null}
+wrists-mm 5360 {"L":[557,840,194],"R":[495,869,-66],"target":null}
+wrists-mm 5364 {"L":[504,837,190],"R":[460,853,-42],"target":null}
+wrists-mm 5368 {"L":[451,838,187],"R":[425,836,-18],"target":null}
+wrists-mm 5372 {"L":[399,850,183],"R":[399,828,1],"target":null}
+wrists-mm 5376 {"L":[370,865,180],"R":[394,832,8],"target":null}
+poker 5382 {"p":{"actor":"You","what":"show"},"paths":[{"do":"show","hand":"right","seconds":1.7999999999999998},{"do":"look","hand":"right"}]}
+game 5390 {"kind":"thing_done","name":"stare.start","man":"Sal","happenedTick":5389,"tick":5389,"hand":1}
+wrists-mm 5420 {"L":[399,850,183],"R":[399,828,1],"target":null}
+wrists-mm 5424 {"L":[451,838,187],"R":[425,836,-18],"target":null}
+wrists-mm 5428 {"L":[504,837,190],"R":[460,853,-42],"target":null}
+wrists-mm 5432 {"L":[557,840,194],"R":[495,866,-66],"target":null}
+wrists-mm 5436 {"L":[557,831,194],"R":[529,847,-93],"target":null}
+wrists-mm 5440 {"L":[557,831,194],"R":[562,828,-121],"target":null}
+wrists-mm 5444 {"L":[557,832,194],"R":[595,809,-148],"target":null}
+occupancy 5448 {"player":[null,"fan.You"],"freeLR":[true,true],"cards":"shown","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":-1}
+occupancy 5452 {"player":[null,"fan.You"],"freeLR":[true,true],"cards":"shown","carried":[],"action":"sip","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 5452 {"L":[557,833,194],"R":[595,810,-148],"target":null}
+wrists-mm 5456 {"L":[558,833,194],"R":[609,815,-193],"target":null}
+wrists-mm 5460 {"L":[559,834,194],"R":[623,821,-237],"target":null}
+wrists-mm 5464 {"L":[562,835,194],"R":[583,826,-263],"target":null}
+wrists-mm 5468 {"L":[562,835,194],"R":[561,820,-249],"target":null}
+wrists-mm 5472 {"L":[562,835,194],"R":[539,814,-236],"target":null}
+occupancy 5476 {"player":[null,"fan.You"],"freeLR":[true,true],"cards":"shown","carried":[],"action":"lean in","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 5476 {"L":[562,835,194],"R":[561,820,-249],"target":null}
+wrists-mm 5480 {"L":[562,836,194],"R":[583,827,-263],"target":null}
+wrists-mm 5484 {"L":[560,836,195],"R":[622,823,-236],"target":null}
+wrists-mm 5488 {"L":[559,837,196],"R":[608,819,-191],"target":null}
+wrists-mm 5492 {"L":[558,838,195],"R":[595,815,-147],"target":null}
+wrists-mm 5496 {"L":[559,838,196],"R":[594,815,-146],"target":null}
+wrists-mm 5500 {"L":[560,839,199],"R":[592,814,-140],"target":null}
+wrists-mm 5504 {"L":[561,840,204],"R":[587,809,-128],"target":null}
+wrists-mm 5508 {"L":[562,842,210],"R":[580,804,-111],"target":null}
+wrists-mm 5512 {"L":[563,843,216],"R":[574,798,-95],"target":null}
+wrists-mm 5516 {"L":[564,844,221],"R":[570,793,-83],"target":null}
+wrists-mm 5520 {"L":[565,845,223],"R":[568,792,-77],"target":null}
+wrists-mm 5524 {"L":[566,845,225],"R":[568,792,-76],"target":null}
+wrists-mm 5528 {"L":[570,845,229],"R":[567,792,-72],"target":null}
+game 5532 {"kind":"thing_done","name":"stare.end","man":"Sal","happenedTick":5531,"tick":5531,"hand":1}
+wrists-mm 5548 {"L":[570,844,229],"R":[567,791,-72],"target":null}
+wrists-mm 5564 {"L":[570,843,228],"R":[568,792,-75],"target":null}
+occupancy 5568 {"player":[null,"fan.You"],"freeLR":[true,true],"cards":"shown","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 5568 {"L":[571,841,226],"R":[572,796,-86],"target":null}
+wrists-mm 5572 {"L":[572,840,223],"R":[576,802,-100],"target":null}
+wrists-mm 5576 {"L":[572,838,219],"R":[580,807,-113],"target":null}
+wrists-mm 5580 {"L":[573,837,217],"R":[583,812,-124],"target":null}
+wrists-mm 5584 {"L":[573,836,217],"R":[584,813,-127],"target":null}
+wrists-mm 5588 {"L":[574,835,218],"R":[584,812,-126],"target":null}
+wrists-mm 5592 {"L":[575,835,219],"R":[583,812,-125],"target":null}
+wrists-mm 5596 {"L":[576,834,221],"R":[583,811,-124],"target":null}
+wrists-mm 5600 {"L":[578,834,222],"R":[582,811,-122],"target":null}
+wrists-mm 5604 {"L":[578,833,222],"R":[582,810,-122],"target":null}
+wrists-mm 5612 {"L":[578,832,223],"R":[582,809,-121],"target":null}
+wrists-mm 5620 {"L":[576,832,220],"R":[583,809,-124],"target":null}
+wrists-mm 5624 {"L":[572,831,215],"R":[585,808,-129],"target":null}
+wrists-mm 5628 {"L":[566,831,207],"R":[589,808,-137],"target":null}
+wrists-mm 5632 {"L":[559,831,197],"R":[594,808,-146],"target":null}
+wrists-mm 5636 {"L":[557,830,194],"R":[595,807,-148],"target":null}
+wrists-mm 5668 {"L":[557,831,194],"R":[595,808,-148],"target":null}
+wrists-mm 5684 {"L":[557,832,194],"R":[595,809,-148],"target":null}
+wrists-mm 5692 {"L":[557,833,194],"R":[595,810,-148],"target":null}
+wrists-mm 5700 {"L":[557,834,194],"R":[595,811,-148],"target":null}
+wrists-mm 5708 {"L":[557,835,194],"R":[595,812,-148],"target":null}
+wrists-mm 5716 {"L":[557,836,194],"R":[595,813,-148],"target":null}
+wrists-mm 5724 {"L":[557,837,194],"R":[595,814,-148],"target":null}
+wrists-mm 5732 {"L":[557,838,194],"R":[595,815,-148],"target":null}
+wrists-mm 5744 {"L":[557,839,194],"R":[595,816,-148],"target":null}
+wrists-mm 5756 {"L":[557,840,194],"R":[595,817,-148],"target":null}
+wrists-mm 5788 {"L":[557,839,194],"R":[595,816,-148],"target":null}
+wrists-mm 5804 {"L":[557,838,194],"R":[595,815,-148],"target":null}
+wrists-mm 5812 {"L":[557,837,194],"R":[595,814,-148],"target":null}
+wrists-mm 5820 {"L":[557,836,194],"R":[595,813,-148],"target":null}
+wrists-mm 5828 {"L":[557,835,194],"R":[595,812,-148],"target":null}
+wrists-mm 5836 {"L":[557,834,194],"R":[595,811,-148],"target":null}
+wrists-mm 5844 {"L":[557,833,194],"R":[595,810,-148],"target":null}
+wrists-mm 5852 {"L":[557,832,194],"R":[595,809,-148],"target":null}
+wrists-mm 5864 {"L":[557,831,193],"R":[595,808,-149],"target":null}
+wrists-mm 5868 {"L":[556,831,192],"R":[596,808,-150],"target":null}
+wrists-mm 5872 {"L":[555,831,192],"R":[596,808,-150],"target":null}
+wrists-mm 5876 {"L":[555,830,191],"R":[596,807,-150],"target":null}
+game 5894 {"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":5893,"hand":1}
+occupancy 5896 {"player":[null,"fan.You"],"freeLR":[true,true],"cards":"shown","carried":[],"action":"lean back","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 5900 {"L":[557,829,192],"R":[597,816,-153],"target":null}
+wrists-mm 5904 {"L":[561,827,194],"R":[599,815,-162],"target":null}
+wrists-mm 5908 {"L":[568,824,197],"R":[602,818,-174],"target":null}
+wrists-mm 5912 {"L":[575,820,201],"R":[606,820,-188],"target":null}
+wrists-mm 5916 {"L":[582,816,204],"R":[610,822,-203],"target":null}
+wrists-mm 5920 {"L":[591,821,209],"R":[612,824,-216],"target":null}
+wrists-mm 5924 {"L":[600,823,216],"R":[612,827,-225],"target":null}
+wrists-mm 5928 {"L":[604,826,218],"R":[614,826,-233],"target":null}
+wrists-mm 5932 {"L":[606,825,219],"R":[615,825,-236],"target":null}
+wrists-mm 5952 {"L":[612,825,225],"R":[609,825,-230],"target":null}
+wrists-mm 5956 {"L":[618,826,232],"R":[604,826,-223],"target":null}
+wrists-mm 5960 {"L":[622,826,236],"R":[600,826,-219],"target":null}
+wrists-mm 5964 {"L":[623,827,238],"R":[599,827,-217],"target":null}
+wrists-mm 5972 {"L":[623,828,238],"R":[599,828,-217],"target":null}
+wrists-mm 5984 {"L":[623,829,238],"R":[599,829,-217],"target":null}
+wrists-mm 5988 {"L":[622,825,237],"R":[598,830,-213],"target":null}
+wrists-mm 5992 {"L":[616,828,235],"R":[596,827,-202],"target":null}
+wrists-mm 5996 {"L":[609,828,233],"R":[593,825,-187],"target":null}
+wrists-mm 6000 {"L":[601,827,230],"R":[590,823,-169],"target":null}
+wrists-mm 6004 {"L":[592,832,227],"R":[587,822,-152],"target":null}
+wrists-mm 6008 {"L":[585,836,224],"R":[584,819,-137],"target":null}
+wrists-mm 6012 {"L":[580,839,223],"R":[583,821,-126],"target":null}
+wrists-mm 6016 {"L":[578,840,222],"R":[582,817,-122],"target":null}
+occupancy 6020 {"player":[null,"fan.You"],"freeLR":[true,true],"cards":"shown","carried":[],"action":"play with his chain","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 6024 {"L":[577,840,221],"R":[587,822,-130],"target":null}
+wrists-mm 6028 {"L":[575,839,219],"R":[599,834,-147],"target":null}
+wrists-mm 6032 {"L":[574,839,217],"R":[611,846,-163],"target":null}
+wrists-mm 6036 {"L":[573,839,216],"R":[617,851,-171],"target":null}
+wrists-mm 6040 {"L":[572,839,215],"R":[617,842,-172],"target":null}
+wrists-mm 6044 {"L":[571,838,213],"R":[618,825,-173],"target":null}
+wrists-mm 6048 {"L":[570,838,212],"R":[619,816,-174],"target":null}
+wrists-mm 6052 {"L":[565,837,205],"R":[623,824,-180],"target":null}
+wrists-mm 6056 {"L":[559,837,197],"R":[628,840,-186],"target":null}
+wrists-mm 6060 {"L":[557,836,194],"R":[630,848,-188],"target":null}
+wrists-mm 6064 {"L":[557,836,194],"R":[630,839,-188],"target":null}
+wrists-mm 6068 {"L":[557,835,193],"R":[630,822,-189],"target":null}
+wrists-mm 6072 {"L":[556,835,192],"R":[631,813,-189],"target":null}
+wrists-mm 6076 {"L":[556,834,192],"R":[627,812,-185],"target":null}
+wrists-mm 6080 {"L":[556,834,192],"R":[619,811,-176],"target":null}
+wrists-mm 6084 {"L":[556,833,192],"R":[609,811,-164],"target":null}
+wrists-mm 6088 {"L":[555,833,192],"R":[600,810,-154],"target":null}
+wrists-mm 6092 {"L":[555,832,191],"R":[596,809,-150],"target":null}
+occupancy 6096 {"player":[null,"fan.You"],"freeLR":[true,true],"cards":"shown","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 6104 {"L":[555,831,191],"R":[596,808,-150],"target":null}
+wrists-mm 6116 {"L":[555,830,191],"R":[596,807,-150],"target":null}
+wrists-mm 6148 {"L":[555,831,191],"R":[596,808,-150],"target":null}
+wrists-mm 6164 {"L":[555,832,191],"R":[596,809,-150],"target":null}
+wrists-mm 6172 {"L":[555,833,191],"R":[596,810,-150],"target":null}
+wrists-mm 6180 {"L":[555,834,191],"R":[596,811,-150],"target":null}
+wrists-mm 6188 {"L":[555,835,191],"R":[596,812,-150],"target":null}
+wrists-mm 6196 {"L":[555,836,191],"R":[596,813,-150],"target":null}
+wrists-mm 6204 {"L":[555,837,191],"R":[596,814,-150],"target":null}
+wrists-mm 6212 {"L":[555,838,191],"R":[596,815,-150],"target":null}
+wrists-mm 6224 {"L":[555,839,191],"R":[596,816,-150],"target":null}
+wrists-mm 6236 {"L":[555,840,191],"R":[596,817,-150],"target":null}
+wrists-mm 6268 {"L":[555,839,191],"R":[596,816,-150],"target":null}
+wrists-mm 6284 {"L":[555,838,191],"R":[596,815,-150],"target":null}
+wrists-mm 6292 {"L":[555,837,191],"R":[596,814,-150],"target":null}
+wrists-mm 6300 {"L":[555,836,191],"R":[596,813,-150],"target":null}
+wrists-mm 6308 {"L":[555,835,191],"R":[596,812,-150],"target":null}
+wrists-mm 6316 {"L":[555,834,191],"R":[596,811,-150],"target":null}
+wrists-mm 6324 {"L":[555,833,191],"R":[596,810,-150],"target":null}
+wrists-mm 6332 {"L":[555,832,191],"R":[596,809,-150],"target":null}
+occupancy 6340 {"player":[null,"fan.You"],"freeLR":[true,true],"cards":"shown","carried":[],"action":"fix his hair","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 6344 {"L":[556,831,191],"R":[600,817,-145],"target":null}
+wrists-mm 6348 {"L":[557,829,190],"R":[610,840,-130],"target":null}
+wrists-mm 6352 {"L":[558,826,188],"R":[623,873,-109],"target":null}
+wrists-mm 6356 {"L":[560,823,185],"R":[639,911,-85],"target":null}
+wrists-mm 6360 {"L":[561,820,183],"R":[654,949,-61],"target":null}
+wrists-mm 6364 {"L":[562,817,181],"R":[668,983,-40],"target":null}
+wrists-mm 6368 {"L":[563,816,179],"R":[677,1006,-25],"target":null}
+wrists-mm 6372 {"L":[565,815,181],"R":[681,1015,-18],"target":null}
+wrists-mm 6376 {"L":[567,815,184],"R":[680,1015,-16],"target":null}
+wrists-mm 6388 {"L":[567,816,184],"R":[680,1016,-16],"target":null}
+wrists-mm 6392 {"L":[566,816,184],"R":[677,1007,-22],"target":null}
+wrists-mm 6396 {"L":[565,818,185],"R":[667,984,-37],"target":null}
+wrists-mm 6400 {"L":[568,821,193],"R":[652,951,-54],"target":null}
+wrists-mm 6404 {"L":[573,824,205],"R":[634,913,-70],"target":null}
+wrists-mm 6408 {"L":[576,827,213],"R":[615,875,-88],"target":null}
+wrists-mm 6412 {"L":[578,830,219],"R":[598,842,-104],"target":null}
+wrists-mm 6416 {"L":[578,832,221],"R":[586,819,-117],"target":null}
+wrists-mm 6420 {"L":[578,834,222],"R":[582,811,-122],"target":null}
+occupancy 6424 {"player":[null,"fan.You"],"freeLR":[true,true],"cards":"shown","carried":[],"action":"idle","busy":null,"queue":0,"awaits":0,"locked":-1}
+wrists-mm 6428 {"L":[578,835,222],"R":[582,812,-122],"target":null}
+wrists-mm 6436 {"L":[578,836,222],"R":[582,813,-122],"target":null}
+wrists-mm 6444 {"L":[578,837,222],"R":[582,814,-122],"target":null}
+wrists-mm 6452 {"L":[578,838,222],"R":[582,815,-122],"target":null}
+wrists-mm 6464 {"L":[578,839,222],"R":[582,816,-122],"target":null}
+wrists-mm 6476 {"L":[578,840,222],"R":[582,817,-122],"target":null}
+wrists-mm 6480 {"L":[577,840,221],"R":[583,817,-123],"target":null}
+wrists-mm 6484 {"L":[574,840,217],"R":[584,817,-127],"target":null}
+wrists-mm 6488 {"L":[569,840,211],"R":[587,817,-133],"target":null}
+wrists-mm 6492 {"L":[563,840,202],"R":[591,817,-141],"target":null}
+wrists-mm 6496 {"L":[557,840,194],"R":[595,817,-148],"target":null}
+game 6500 {"kind":"pot_pushed","to":["You"],"tick":6499,"hand":1}
+wrists-mm 6508 {"L":[557,839,194],"R":[595,816,-148],"target":null}
+wrists-mm 6524 {"L":[556,838,192],"R":[596,815,-150],"target":null}
+wrists-mm 6528 {"L":[555,838,191],"R":[596,815,-150],"target":null}
+wrists-mm 6532 {"L":[556,837,192],"R":[596,814,-150],"target":null}
+wrists-mm 6536 {"L":[556,837,193],"R":[596,814,-149],"target":null}
+wrists-mm 6540 {"L":[557,836,194],"R":[595,813,-148],"target":null}
+wrists-mm 6548 {"L":[557,835,194],"R":[595,812,-148],"target":null}
+wrists-mm 6556 {"L":[557,834,194],"R":[595,811,-148],"target":null}
+wrists-mm 6564 {"L":[557,833,194],"R":[595,810,-148],"target":null}
+wrists-mm 6568 {"L":[565,833,206],"R":[589,810,-137],"target":null}
+wrists-mm 6572 {"L":[571,832,214],"R":[586,809,-130],"target":null}
+wrists-mm 6576 {"L":[575,832,219],"R":[583,809,-125],"target":null}
+wrists-mm 6580 {"L":[577,832,222],"R":[582,809,-122],"target":null}
+wrists-mm 6584 {"L":[578,831,222],"R":[582,808,-122],"target":null}
+wrists-mm 6596 {"L":[578,830,222],"R":[582,807,-122],"target":null}
+wrists-mm 6628 {"L":[578,831,222],"R":[582,808,-122],"target":null}
+game 6637 {"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":280,"Vince":160,"Sal":160},"tick":6636,"hand":1}
+stop 6637 {"samples":2904,"paired":0,"peak":0,"ledger":{"hand":1,"step":32,"stage":"none","pending":"start_hand","pot":0,"cash":[160,160,160,280],"buys":1,"queue":0,"card":280},"skipped":[],"holds":[null,"fan.You"],"contacts":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy","shop.back"],"flashes":[3950],"firstDark":3973,"paper":["made.1"],"slide":45,"full":4190,"handEndShare":1,"actual":["Donnie","Donnie"],"receipt":3951,"strokes":[3952],"replies":[3978],"shots":[{"event":"use.camera.shot.donnie","man":"Donnie","moment":"G3.m15","raisedTick":3950,"dispatchedTick":3950,"givenTick":3951}],"faults":[]}
+
+ ✓ |unit| tests/B16259/portrait.test.ts > a paid shutter on Donnie while You owe the post-draw call: both wrists, answer and settlement 23718ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:07:14
+   Duration  29.05s (transform 4.12s, setup 0ms, import 5.16s, tests 23.72s, environment 0ms)
+
+
+real	0m31.565s
+user	0m41.060s
+sys	0m2.068s
+Mon Dec 21 11:07:43 UTC 2026
+## agent/b16259-camera
+exit=0
