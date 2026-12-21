@@ -1,0 +1,26 @@
+B16878 initial diagnostic, 2026-12-21 11:31:00–11:31:09 MST, exit 1
+node --import tsx tests/B16878/check.mjs out/work/B16843/short out/work/B16878/ready
+Observed stdout:
+timing "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."
+stock take {"format":"vr-poker-world-take","seed":268,"onset":1410,"cut":1422,"rows":63,"soundHash":"472fe41944917d9f363ff892847e5bf1dc9178c5c9c8782be4fe444ec2b1749e","mixerRows":63,"privateRows":0,"sal":{"tick":1421,"action":"play","id":"B1.13","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}}
+live reader only {"offer":{"id":"F1.43","action":"play","kind":"line","loop":false,"tick":1409,"take":0,"gain":1,"rate":1,"fadeTicks":0,"offsetTicks":0,"key":"gesture:Donnie","source":"Donnie.mouth","at":[0.7719465618519679,1.1884284920607744,0.0885155609057269]},"cancel":{"tick":1422,"fade":true},"fresh":0,"cold":0,"wrongOwner":0,"production":0}
+stock {"shipped":true,"reverb":false,"before":0,"after":0.5835210680961609,"identical":true,"hashes":["3e7a6784390806b0ad3465ff09ba5f4fabb366a308e41a5c96f2def3fb91b92f","080cb20674fb1da3faa2f46b73dbb631ff6bf9c83ae287508ba806dafa2e7fef"],"road":"shipped"}
+Observed stderr:
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 4.021053441930454e-15
+- 0
+    at file:///home/user/workspace/pulse/tests/B16878/check.mjs:152:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 4.021053441930454e-15,
+  expected: 0,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2
