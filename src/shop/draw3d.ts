@@ -23,7 +23,7 @@ import {
   type HouseCardState,
 } from "./menu";
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
-import { KINDS } from "../scenes/table/kinds";
+import { BOUGHT, KINDS } from "../scenes/table/kinds";
 import { isBrokenVessel } from "../scenes/table/brokendraw";
 import { buildShopPropMesh, buildShopKindMesh, disposeObject3D, shutBoughtLighter } from "./props3d";
 import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
@@ -34,7 +34,8 @@ import { buildBoomKeys } from "./boomkeys3d";
 import { buildUsesFx } from "./uses3d";
 import { placeRocketInList, shopRocketOf } from "./rocket";
 import { dartsHeldOf, placeDartsHeldInList, placeStuckInList, stuckDartsOf } from "./stuck";
-import { heldBallsOf, placeHeldBallsInList } from "./ballback";
+import { heldBallsOf, placeHeldBallsInList, type BallBack } from "./ballback";
+import { orderUidOfThing, thingIdsOfOrder } from "./buying";
 import { placeKeptInList } from "./kept";
 import { placePrintsOutInList, printsOutOf } from "./printout";
 import { vinceKeptOf } from "./vincekeeps";
@@ -2619,6 +2620,28 @@ export const buildShopScene = (
     if (stillShape) stillShape.mesh.visible = activePropsGroup.visible && stillShape.count().triangles > 0;
   };
 
+  // On release the one-step back message replaces kept. The table will
+  // accept it next step. Use the same spare-slot rule as kept, never an
+  // extra copy of a ball (ballHeld) or the stock cutter (table).
+  const placeReturns = (list: Thing[], world: Readonly<World>): void => {
+    const back = (world.shop as { back?: BallBack[] } | undefined)?.back;
+    if (!Array.isArray(back) || !Array.isArray(world.shop.bought)) return;
+    for (const row of back) {
+      if (list.length >= MAX_DRAWN_THINGS) break;
+      if (!row || !isFiniteTuple3(row.p) || !isFiniteTuple3(row.v)) continue;
+      const uid = orderUidOfThing(row.id);
+      if (!uid || list.some(t => t.id === row.id) || back.filter(r => r?.id === row.id).length !== 1) continue;
+      const sources = lastThings.filter(t => t?.id === row.id);
+      const t = sources[0];
+      if (sources.length !== 1 || !t || t.where !== "away" || t.heldBy !== null || t.kind === "ball" ||
+          boughtUidOf(t) !== uid || t.data.path || t.data.broken) continue;
+      const order = world.shop.bought.find(o => o?.uid === uid);
+      if (!order || order.item !== SHOP_MODEL_OF_KIND[t.kind] || BOUGHT[order.item]?.kind !== t.kind ||
+          !thingIdsOfOrder(uid, BOUGHT[order.item].count).includes(t.id)) continue;
+      list.push({ ...t, p: row.p, v: row.v, w: [0, 0, 0], asleep: false, where: "air" });
+    }
+  };
+
   const syncThings = (world: Readonly<World>, hideForBench: boolean): void => {
     activePropsGroup.visible = !hideForBench;
     lastThings = Array.isArray(world.things?.list) ? world.things.list : [];
@@ -2647,6 +2670,7 @@ export const buildShopScene = (
     placeHeldBallsInList(list, heldBallsOf(world), lastThings, MAX_DRAWN_THINGS, world.tick - 1);
     // A thing Vince took is drawn on its way to his hand and at its rest by him until he gives it back (src/shop/kept.ts).
     placeKeptInList(list, vinceKeptOf(world), lastThings, world.tick - 1, MAX_DRAWN_THINGS);
+    placeReturns(list, world);
     // A print slides out of the camera before it lies where the table has it (src/shop/printout.ts).
     placePrintsOutInList(list, printsOutOf(world), lastThings, world.tick - 1);
     // The eighteen set out in rows that the table has not made: the shop's own models (src/shop/showrows.ts).

@@ -1,0 +1,53 @@
+2026-12-21T08:45:46,981326247-07:00
+dc6088aaea668aa3d4d67bbd3ca08dfa5b370f82
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12672937984 13454864384  49% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16653
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯  unit  tests/B16653/return-draw.test.ts (6 tests | 4 failed) 252ms
+   × rough: hairspray remains visible on each release tick 77ms
+   × rough: dice remains visible on each release tick 21ms
+   × film: hairspray remains visible on each release tick 14ms
+   × film: dice remains visible on each release tick 17ms
+   ✓ a stale back cannot override a live row or invent a missing or ambiguous purchase 19ms
+   ✓ does not take over ball returns or override a full drawer 103ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16653/return-draw.test.ts > rough: hairspray remains visible on each release tick
+ FAIL   unit  tests/B16653/return-draw.test.ts > rough: dice remains visible on each release tick
+ FAIL   unit  tests/B16653/return-draw.test.ts > film: hairspray remains visible on each release tick
+ FAIL   unit  tests/B16653/return-draw.test.ts > film: dice remains visible on each release tick
+AssertionError: back bought.1 tick 760: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ check tests/B16653/return-draw.test.ts:72:64
+     70|   const check = (t: Thing, p: Vec3, label: string) => {
+     71|     const rows = draw().filter(child => child.userData.thingId === t.i…
+     72|     expect(rows, label + " " + t.id + " tick " + (w.tick - 1)).toHaveL…
+       |                                                                ^
+     73|     const model = rows[0]!;
+     74|     expect(model.userData.boughtUid).toBe(uid);
+ ❯ tests/B16653/return-draw.test.ts:101:13
+ ❯ tests/B16653/return-draw.test.ts:92:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  08:45:49
+   Duration  3.21s (transform 2.16s, setup 0ms, import 2.75s, tests 252ms, environment 0ms)
+
+2026-12-21T08:45:52,816428687-07:00
+exit=1
