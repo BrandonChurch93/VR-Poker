@@ -1,0 +1,40 @@
+6f40031af5880cf8ac81134185f09859331e7d1a
+570624497894a5f88d80ea0c329435096ed11d2f
+e9db8bc1245c7fae38bb3ad683ce5775b546931a
+1c7a57df8757a86d3c953b932bc6066ca0ff231f
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8253190144 17874612224  32% /
+node_modules/typescript/package.json:    "version": "7.0.2",
+node_modules/vite/package.json:  "version": "8.4.1",
+node_modules/vitest/package.json:  "version": "4.1.12",
+node_modules/three/package.json:  "version": "0.185.0",
+safe copy 15/15; start #1 30/60s
+590d52e3325bd4e6beecbeb9b12314a78ed2a0f921beb6689640d573a83f0146  tests/B15758/showdown-edge.test.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+Mon Dec 21 06:26:30 UTC 2026
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 --retry=0 tests/B15758/showdown-edge.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b15677[39m
+
+[90mstdout[2m | tests/B15758/showdown-edge.test.ts[2m > [22m[2mbad beat: first public push wait only
+[22m[39m{"label":"bad beat","since":7343,"push":7625,"clear":["F1.09","F1.37"],"live":["F1.09","F1.37"],"lines":{"Sal:A7.10":[7388,7414]},"gestureEndExclusive":7415,"settle":51,"possibleBeforeBodyAndBookingChecks":0}
+
+[90mstdout[2m | tests/B15758/showdown-edge.test.ts[2m > [22m[2mstrong win: first public push wait only
+[22m[39m{"label":"strong win","since":7081,"push":7627,"clear":["F1.09","F1.38"],"live":["F1.09","F1.38"],"lines":{"Sal:A7.08":[7126,7152]},"gestureEndExclusive":7153,"settle":51,"possibleBeforeBodyAndBookingChecks":0}
+
+[90mstdout[2m | tests/B15758/showdown-edge.test.ts[2m > [22m[2mshown losses: first public push wait only
+[22m[39m{"label":"shown losses","since":8343,"push":8791,"clear":["F1.21","F1.41"],"live":["F1.21","F1.41"],"lines":{"Sal:A7.10":[8388,8414]},"gestureEndExclusive":8415,"settle":51,"possibleBeforeBodyAndBookingChecks":0}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15758/showdown-edge.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 202[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 06:26:32
+[2m   Duration [22m 3.11s[2m (transform 2.13s, setup 0ms, import 2.74s, tests 202ms, environment 0ms)[22m
+
+RC=0
+elapsed_s=5.51
+Mon Dec 21 06:26:36 UTC 2026
