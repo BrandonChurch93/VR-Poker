@@ -859,6 +859,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let heardThrows = new Set<string>();
   const crackerFlights = new Map<string, number>();
   let workMemory = newWorkMemory();
+  // A worked trigger can have no usable order. Only a physical click accepted
+  // by the shop can join the running motor, in switch order, not grip order.
+  const motorPairs = new Set<string>();
   let noiseMemory = newNoiseMemory();
   let stickMemory = newStickMemory();
   let coinMemory = newCoinMemory();
@@ -1013,6 +1016,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       heardThrows = new Set();
       crackerFlights.clear();
       workMemory = newWorkMemory();
+      motorPairs.clear();
+      delete world.shop.clipperMotor;
       noiseMemory = newNoiseMemory();
       stickMemory = newStickMemory();
       delete world.shop.salDartBounces;
@@ -1079,6 +1084,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
             workMemory.zoneAt.delete(id);
           }
           workMemory.buzzing.clear();
+          motorPairs.clear();
+          delete world.shop.clipperMotor;
           workMemory.cutting.clear();
           workMemory.cuttingVoices.clear();
           workMemory.clipKept.clear();
@@ -1465,7 +1472,32 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       }
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
+      const firstHook = soundCursor;
       soundCursor = engine.syncWorld(world, soundCursor, playback);
+      // Private hooks still have exact order names. World audio rows keep
+      // their original generic source and the single shared play/stop.
+      let motor = world.shop.clipperMotor;
+      for (let i = firstHook; i < soundCursor; i++) {
+        const hook = engine.sounds[i]!;
+        if (hook.id !== "clip.on" && hook.id !== "clip.buzz") continue;
+        const id = hook.source?.startsWith(THING_SOURCE) ? hook.source.slice(THING_SOURCE.length) : "";
+        if (hook.id === "clip.on") {
+          if (hook.tick === safeTick && /^bought\.[1-9]\d*$/.test(id) && workMemory.buzzing.has(id)) motorPairs.add(id);
+        } else if (hook.key === "clip.buzz") {
+          motor = hook.loop === true && (hook.action ?? "play") === "play" && hook.tick === safeTick && motorPairs.has(id)
+            ? { thing: id, since: hook.tick } : undefined;
+          if (!motor) motorPairs.clear();
+        }
+      }
+      if (motorPairs.size) {
+        for (const id of motorPairs) if (!workMemory.buzzing.has(id)) motorPairs.delete(id);
+      }
+      if (motor && !motorPairs.has(motor.thing)) {
+        const next = motorPairs.values().next().value;
+        motor = next ? { thing: next, since: motor.since } : undefined;
+      }
+      if (motor) world.shop.clipperMotor = motor;
+      else if (world.shop.clipperMotor) delete world.shop.clipperMotor;
       stepMountedImpact(world, safeTick, engine.config.clock.tickHz);
       stepHeldImpact(world, safeTick, engine.config.clock.tickHz, ignition);
       // The visible blast starts and ends on the just-published tick (engine.step advanced it).

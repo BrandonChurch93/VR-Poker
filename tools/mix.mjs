@@ -368,6 +368,50 @@ const deliveryTrack = (take, row, valid) => {
   };
 };
 
+const { motorPlay, motorPlace } = await fromSrc("sound", "clipper.ts");
+
+// Only the slice keys and soundLogOf's ticks are local. Shop records and
+// receipts retain night ticks. Seek both changed-only streams independently.
+const motorTrack = (take, row) => {
+  const { startTick, ticks, slices } = take;
+  const since = startTick + row.tick;
+  if (!motorPlay(row) || !Number.isSafeInteger(startTick) || startTick < 0 ||
+      !Number.isSafeInteger(row.tick) || !Number.isSafeInteger(since) || since < 0 ||
+      !Number.isSafeInteger(ticks) || row.tick >= ticks) return null;
+  const first = Math.max(0, row.tick + 1);
+  const reader = (rows) => {
+    if (!Array.isArray(rows) || rows[0]?.[0] !== 0) return null;
+    let index = 0, previous = -1;
+    for (const pair of rows) {
+      if (!Array.isArray(pair) || pair.length !== 2 || !Number.isSafeInteger(pair[0]) ||
+          pair[0] <= previous || pair[0] > ticks) return null;
+      previous = pair[0];
+    }
+    return (t) => {
+      while (index + 1 < rows.length && rows[index + 1][0] <= t) index++;
+      return rows[index][1];
+    };
+  };
+  const shop = reader(slices.shop);
+  if (!shop || shop(first)?.clipperMotor?.since !== since) return null;
+  const things = reader(slices.things);
+  if (!things) return null;
+  let last = row.at, through = first - 1, closed = false;
+  return {
+    // No set is part of this protocol. Never bind to a source from a stray row.
+    set() { closed = true; },
+    at(t, endTick) {
+      const until = Math.min(t, ticks, endTick === null ? ticks : endTick - 1);
+      while (!closed && through < until) {
+        const i = ++through, state = shop(i);
+        if (state?.clipperMotor?.since !== since) closed = true;
+        else last = motorPlace(since, startTick + i, state, things(i)) ?? last;
+      }
+      return last;
+    },
+  };
+};
+
 // Each burning loop or cassette speaker names its own thing, never a hand or the newest purchase.
 // worldtake's slices are already local, like soundLogOf's
 // retimed rows. Keep one cursor per play; two uses of a key never share a place.
@@ -378,6 +422,7 @@ export const sourceTrackOf = (take) => {
   const valid = (p) => Array.isArray(p) && p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
   return (row) => {
     if (row.id === "shop.slide") return deliveryTrack(take, row, valid);
+    if (row.id === "clip.buzz") return motorTrack(take, row);
     // Only the two rows of physical Play. isTape is a level rule and
     // deliberately includes other sounds, such as the hand on the keys.
     const deck = (row.key === "boombox.tape" && row.id === "tape.donnie" && row.kind === "music" && row.loop === false)
