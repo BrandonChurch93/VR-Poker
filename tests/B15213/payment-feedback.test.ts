@@ -102,8 +102,25 @@ it("parks a real grip through Tab, only shows the second refusal, then takes exa
   step(30);
   mouse.push(w.tick, { type: "up" });
   step(180);
+  // A click on the parked stack without a drag keeps it latched (regrab).
+  // Retain that negative control, then deliberately place it on our side.
+  assert.equal(w.hands.left.holds, id);
+  assert.deepEqual(payments, []);
+  const drag = w.tick;
+  mouse.push(w.tick, { type: "down" });
+  step(2);
+  const own = mouse.screenOf([-.14, tablePort.layout(w).feltY, .39])!;
+  assert(own && own.every(c => Math.abs(c) <= 1));
+  for (let i = 1; i <= 30; i++) {
+    mouse.push(w.tick, { type: "move", x: point[0] + (own[0] - point[0]) * i / 30, y: point[1] + (own[1] - point[1]) * i / 30 });
+    step();
+  }
+  step(18);
+  mouse.push(w.tick, { type: "up" });
+  step(180);
   assert.equal(w.hands.left.holds, null);
   assert(!tablePort.playerThingsBusy(w, "money"));
+  assert.equal(tablePort.pastTheLine(w).money.length, 0);
   assert.equal(w.game.view!.seats.You.stacks, start);
   assert.deepEqual(payments, []);
   const retry = pay();
@@ -111,7 +128,7 @@ it("parks a real grip through Tab, only shows the second refusal, then takes exa
   step(60);
   assert.deepEqual(payments, [retry]);
   assert.equal(w.game.view!.seats.You.stacks, start - 1);
-  console.log({ first, second, expired, bottom, degrees, retry, payments });
+  console.log({ first, second, expired, bottom, degrees, drag, retry, payments });
 });
 
 // Reader/game/UI bench: cash position and grip are inputs, not simulated motion.
