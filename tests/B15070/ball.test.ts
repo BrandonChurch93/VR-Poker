@@ -7,7 +7,7 @@ import { config } from "../../src/core/config";
 import type { Vec3 } from "../../src/core/world";
 import { cardOf } from "../../src/game/cards";
 import type { GameEvent } from "../../src/game/events";
-import { dist } from "../../src/hands/math";
+import { dist, toLocal } from "../../src/hands/math";
 import { pokerKeys } from "../../src/hands/shortcuts";
 import { shoulderOf } from "../../src/hands/sleeve";
 import { stroke } from "./stroke";
@@ -20,6 +20,7 @@ import { moneyOf, potOf, worthOf } from "../../src/scenes/table/money";
 import { HAND } from "../../src/scenes/table/queries";
 import { MEN_SOLIDS, SIM } from "../../src/scenes/table/things";
 import { SHOP_ITEMS } from "../../src/shop/catalog";
+import { BALL_ON_HEAD_M } from "../../src/shop/hears";
 import { readTheList } from "../../src/sound/testing/listread";
 
 const seats = ["You", "Sal", "Vince", "Donnie"] as const;
@@ -153,6 +154,14 @@ for (const target of MEN_SOLIDS) it("airborne ball " + phase + " " + target.name
   const openHand = w.hands[side].tracked && w.hands[side].holds === null;
   const landing = paidBalls.map(d => d.p.map(round));
   const impactStage = hits[0]?.stage;
+  // Independently transform the contact point into the impact pose.
+  // Head classification includes the shop allowance, not just the mesh.
+  const head = w.men[man].headDrawn!;
+  const local = hits[0] && toLocal(head,hits[0].at as Vec3);
+  const headLevel = (padding: number) =>
+    local && Math.hypot(...local.map((n,i) => n/(head.halfM[i]+radius+padding)));
+  const geometry = { local, centre: head.p, rotation: head.q, halfM: head.halfM,
+    ballOnly: headLevel(0), padded: headLevel(BALL_ON_HEAD_M) };
   play = true;
   wait(() => w.game.happenings.some(e => e.kind === "hand_ended"));
   const end = events.find(e => e.kind === "hand_ended")!, pot = events.find(e => e.kind === "pot_ended")!;
@@ -168,7 +177,7 @@ for (const target of MEN_SOLIDS) it("airborne ball " + phase + " " + target.name
   const cue = sent[0]?.event, dispatch = sent[0]?.dispatchedTick;
   const bodyHits = hits.filter(h => MEN_SOLIDS.some(m => m.name === h.on));
   console.log("B15070", JSON.stringify({ item: "ball", phase, man, side, take, started, buyTick, served, uid, held, release, at, lastHeld, initial,
-    maxReach, maxSpeed, releaseWrist, contactWrist, openHand, caught, returned, releaseStage, impactStage, trace, landing, first: hits[0], bodyHits, heard, sent, told, action, temper, changes,
+    maxReach, maxSpeed, releaseWrist, contactWrist, openHand, caught, returned, geometry, releaseStage, impactStage, trace, landing, first: hits[0], bodyHits, heard, sent, told, action, temper, changes,
     paid, ledger, money, pot, winners: pot.winners, pushed: push.tick, end: end.tick, dollars: end.dollarsAfter, checks }));
   expect(release).toBe(at);
   expect(maxSpeed).toBeLessThan(HAND.jumpSpeed);
@@ -206,7 +215,9 @@ for (const target of MEN_SOLIDS) it("airborne ball " + phase + " " + target.name
   const index = paidBalls.findIndex(d => d.id === impact.id);
   expect(dist(lastHeld[index], impact.at as Vec3)).toBeGreaterThan(.45);
   expect(heard).toMatchObject([{ tick: impact.tick, what: "ball.throw_at_man" }]);
-  const desired = caught ? "catch" : "hit";
+  const headHit = man === "Sal" && geometry.padded <= 1;
+  expect(headHit).toBe(man === "Sal" && (phase === "deal" || phase === "before_draw"));
+  const desired = headHit ? "head" : caught ? "catch" : "hit";
   expect(cue).toBe("use.ball." + desired + "." + man.toLowerCase());
   expect(sent).toMatchObject([{ event: cue, man, dispatchedTick: dispatch, givenTick: dispatch+1 }]);
   expect(told).toMatchObject([{ name: cue, man, happenedTick: dispatch, tick: dispatch+1 }]);
