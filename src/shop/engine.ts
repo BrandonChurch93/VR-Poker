@@ -296,6 +296,8 @@ export class ShopEngine {
   readonly temper: TemperState;
   readonly raisedEvents: RaisedShopEvent[] = [];
   readonly sounds: ShopSoundHook[] = [];
+  // Only the placement lookup needs the ID. Neither hooks nor sound events serialize it.
+  private readonly noiseThing = new WeakMap<ShopSoundHook, string>();
   /** Spends queued for the game's `spend` input (`src/game/game.ts:1112`), drained into `world.shop.spends` by `syncWorld`. */
   readonly pendingSpends: ShopSpend[] = [];
   private lastBuyShortTick: number | null = null;
@@ -978,8 +980,11 @@ export class ShopEngine {
    * dropped, the extinguisher set down): asked for on this tick from the thing, like the sounds of a use. No event,
    * no temper, nothing spent.
    */
-  heardNoise(id: HeardNoise["id"], source: HeardNoise["source"]): void {
-    this.sounds.push({ id, tick: this.ensureValidTick(), source });
+  heardNoise(id: HeardNoise["id"], source: HeardNoise["source"], thing?: string): void {
+    const hook = { id, tick: this.ensureValidTick(), source };
+    if (thing && (id === "spray.shake" || id === "drop.can_floor" || id === "ext.down" ||
+        id === "ball.floor" || id === "ball.table")) this.noiseThing.set(hook, thing);
+    this.sounds.push(hook);
   }
 
   /**
@@ -2042,7 +2047,13 @@ export class ShopEngine {
       const flare = (s.id === "flare.burn" || s.id === "flare.strike") && shop.flare?.thing;
       const atFlare = flare && world.things.list.some(t => t.id === flare && t.kind === "flare")
         ? THING_SOURCE + flare : null;
-      const placement = resolveSoundPlacement(atFlare ?? s.source, world, this.config);
+      // A shake or landing is a snapshot, not a moving voice. With no surviving
+      // matching thing, leave the original kind and its ordinary fallback alone.
+      const heard = this.noiseThing.get(s);
+      const one = heard && world.things.list.find(t => t.id === heard);
+      const atNoise = one && one.kind === s.source && one.where !== "away" && isFiniteVec3(one.p)
+        ? THING_SOURCE + one.id : null;
+      const placement = resolveSoundPlacement(atFlare ?? atNoise ?? s.source, world, this.config);
       const namedSource = (s.id === "spray.burst" || s.id === "spray.stream" || s.id === "fire.ball" ||
         s.id.startsWith("ext.") || s.id.startsWith("tape.") || s.key === "boombox.tape") &&
         s.source?.startsWith(THING_SOURCE) ? s.source : null;

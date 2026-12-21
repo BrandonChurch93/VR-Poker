@@ -14,7 +14,8 @@ import { HAND, pinchPointLocal } from "./skeleton";
 import { isSightPlate } from "./port";
 import type { PlayerCard, TablePort, ThingShape } from "./port";
 import { emptyReader } from "./state";
-import { moreOf } from "./system";
+import { isOpen, moreOf } from "./system";
+import { isBodied } from "./reach";
 import { readShortcut } from "./shortcuts";
 import { handsTuning as T } from "./tuning";
 
@@ -172,7 +173,44 @@ export const movesSystem = (port: TablePort): System => {
           return dist(to, [0, 0, 0]) <= T.fanReachM || dot(v, norm(to)) >= T.fanApproachMetresPerSecond;
         });
       });
-      const busy = atFan || cards.some((c) => !c.inFan && (c.heldBy !== null || !c.atRest)) || cards.some((c) => c.inFan && c.heldBy === null && !c.atRest);
+      // Losing the choosing controller isn't a withdrawal from the fan. The
+      // frozen pinch point may already be far away, or the fan may go home
+      // too. Remember an actual tracked release, never a missing idle side.
+      const { pending, stepNumber } = world.game;
+      const drawing = stage === "draw" && pending?.actor === "You" && pending.what === "draw";
+      // Reclaiming one card must not erase the rest of this choice. A card
+      // on its way back to the row is no longer offered, even over the line.
+      const prior = r.drawRelease;
+      if (prior) {
+        prior.ids = prior.ids.filter(id => cards.some(c => c.id === id && !c.inFan && c.pastLine && c.heldBy === null));
+        if (!drawing || stepNumber !== prior.step || !prior.ids.length) delete r.drawRelease;
+      }
+      if (drawing) for (const side of HAND_SIDES) {
+        const m = more[side], input = inputs.hands[side];
+        if (m.letGoAt !== tick || !m.lastHeld || !isBodied(input) || !input.tracked || !isOpen(input) ||
+            !world.hands[side].tracked || world.hands[side].holds !== null || m.recoveryStep || m.sentTo) continue;
+        const other = side === "left" ? "right" : "left";
+        if (world.hands[other].tracked && cards.some(c => c.heldBy === other && c.inFan) &&
+            cards.some(c => c.id === m.lastHeld && !c.inFan && c.pastLine && c.heldBy === null)) {
+          const ids = r.drawRelease?.ids ?? [];
+          if (!ids.includes(m.lastHeld)) ids.push(m.lastHeld);
+          r.drawRelease = { step: stepNumber, ids, side, interrupted: false };
+        }
+      }
+      const release = r.drawRelease;
+      if (release) {
+        const { side } = release;
+        const hand = world.hands[side];
+        const peer = side === "left" ? "right" : "left";
+        if (!hand.tracked || !world.hands[peer].tracked) release.interrupted = true;
+        else if (release.interrupted && !atFan && hand.holds === null && isBodied(inputs.hands[side]) &&
+                 isBodied(inputs.hands[peer]) && isOpen(inputs.hands[side]) && !more[side].recoveryStep &&
+                 !more[peer].recoveryStep && cards.some(c => c.heldBy === peer && c.inFan)) {
+          release.interrupted = false;
+          r.cardsSince = tick; // the full ordinary count starts at confirmation
+        }
+      }
+      const busy = r.drawRelease?.interrupted || atFan || cards.some((c) => !c.inFan && (c.heldBy !== null || !c.atRest)) || cards.some((c) => c.inFan && c.heldBy === null && !c.atRest);
       r.toldCards = r.toldCards.filter((id) => there.some((c) => c.id === id));
       // The game refused the cards he slid over and they still lie there (a table that does not send them back):
       // nothing is told again while they lie as they did; once he changes what lies there, all of it is told.

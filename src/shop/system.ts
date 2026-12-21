@@ -1287,7 +1287,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // The can shaken or dropped, the extinguisher set down (src/shop/hears.ts): a sound of the thing, and no event.
       // Heard after the night is over too: a can dropped then still sounds.
-      for (const noise of noisesHeard(world, safeTick, engine.config.clock.tickHz, noiseMemory)) engine.heardNoise(noise.id, noise.source);
+      for (const noise of noisesHeard(world, safeTick, engine.config.clock.tickHz, noiseMemory)) engine.heardNoise(noise.id, noise.source, noise.thing);
 
       // The darts (src/shop/stuck.ts): one that hit hard and straight is asked of the table; one the table has set away is stuck.
       const darts = sticksStep(world, safeTick, engine.config.clock.tickHz, stickMemory);

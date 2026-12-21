@@ -175,6 +175,8 @@ export interface ReaderMore {
   seenKeys: boolean;
   stacksSince: number;
   cardsSince: number;
+  /** Loose draw choices released by this XR hand while its peer held the fan. */
+  drawRelease?: { step: number; ids: string[]; side: HandSide; interrupted: boolean };
   keysSince: number;
   /** The fan faces the men, or the cards lie face up, since this tick; -1 when not. And whether it was given. */
   showSince: number;

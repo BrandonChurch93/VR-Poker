@@ -24,11 +24,12 @@ import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap"
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
-import { backWhereItLies, breakRoll, bringStacks, isMoney, moneySpotOf, potOf, potTo, pushToPot, returnRefusedStacks, stacksWorth, stepPotWaits, takeWhereItLies } from "./money";
+import { backWhereItLies, breakRoll, bringStacks, isMoney, isPastLineOf, moneySpotOf, potOf, potTo, pushToPot, returnRefusedStacks, stacksWorth, stepPotWaits, takeWhereItLies } from "./money";
 import { loseKeys, stakeKeys, stepKeysTaken, winKeys } from "./keysend";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, returnLostPlay, laidAsOne, knockAt, putAtSeat, stepCardThrows, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 import { glassArms } from "../../hands/glass-arms";
+import { isBodied } from "../../hands/reach";
 import { refuseGrip } from "../../hands/release";
 import { reservedForDealer } from "./queries";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
@@ -704,6 +705,24 @@ export const showsSystem: System = {
   },
 };
 
+// The uncommitted part of a two-hand draw. The lost fan already travels
+// home via returnLostPlay; a deliberate stand-pat leaves the fan alone.
+// Check after both hands: a fresh grip wins, even on the interruption tick.
+const returnDrawChoice = (world: World, ids: readonly string[]) => {
+  const { things } = world;
+  for (const id of ids) {
+    const t = things.list.find(t => t.id === id);
+    if (!t || t.kind !== "card" || t.owner !== "You" || t.data.seat !== "You" ||
+        spotOf(t) !== "loose" || t.heldBy !== null || t.data.path ||
+        !isPastLineOf("You", [t.p[0], t.p[2]])) continue;
+    const home = homeOf(things, t);
+    if (!home) continue;
+    t.data.spot = "row";
+    t.data.faceUp = false;
+    startHomeWay(things, t, home.at, home.q);
+  }
+};
+
 export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
   namedMoveReplay?: boolean;
   startMoney?: (config: ShowcaseConfig) => StartNumbers;
@@ -819,6 +838,13 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
       return { id: was.holds, speed: hyp3(v[0], v[1], v[2]) };
     };
     const leftGo = letGoNow("left"), rightGo = letGoNow("right");
+    // The fan can disappear on the very sample the other hand opens,
+    // before the reader could have recorded that card.
+    const draw = world.game.pending;
+    const drawing = draw?.actor === "You" && draw.what === "draw" && world.game.view?.stage === "draw";
+    const simultaneous = drawing && !world.hands.left.tracked && things.handWas.left.holds === FAN_ID && isBodied(inputs.hands.right)
+      ? rightGo : drawing && !world.hands.right.tracked && things.handWas.right.holds === FAN_ID && isBodied(inputs.hands.left)
+        ? leftGo : null;
     const asOne = leftGo !== null && rightGo !== null && laidAsOne(things, leftGo, rightGo);
     const rimPair = !asOne && leftGo !== null && rightGo !== null && laidAsOne(things, leftGo, rightGo, "rim") &&
       HAND_SIDES.every(side => {
@@ -979,6 +1005,22 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
       }
       things.handWas[side] = { p: now, holds: hand.holds, ...(slideClose ? { slideClose } : {}), ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}), ...(thrown.record.length > 0 ? { moved: thrown.record } : {}) };
     }
+
+    const reader = world.hands.more?.reader;
+    const choice = reader?.drawRelease;
+    if (choice) {
+      const fan = choice.side === "left" ? "right" : "left";
+      const swap = world.game.happenings.find(e => e.kind === "cards_swapped" && e.seat === "You");
+      // The game steps after the reader. Honor its answer first, including a
+      // knock that advanced the prompt without taking any offered cards.
+      if (swap?.kind === "cards_swapped") {
+        if (swap.count === 0) returnDrawChoice(world, choice.ids);
+      } else if (drawing && choice.step === world.game.stepNumber &&
+          (!world.hands[fan].tracked || world.hands.more.xrHandoverAt === safeTick)) {
+        returnDrawChoice(world, choice.ids.filter(id => !reader.toldCards.includes(id)));
+      }
+    }
+    if (simultaneous) returnDrawChoice(world, [simultaneous.id]);
 
     // Both hands and every coin carried with them are known now. No free object has advanced yet.
     retireLooseQuarters(world, ctx.config.shop.maxLooseOfAKind);
