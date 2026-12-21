@@ -1,0 +1,11 @@
+2026-12-21T07:41:42-07:00
+B16476 typecheck: 45s estimate, 90s cap; 5 GiB + 512 MiB
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8120332288 18007470080  32% /
+error TS5112: tsconfig.json is present but will not be loaded if files are specified on commandline. Use '--ignoreConfig' to skip this error.
+
+real	0m0.103s
+user	0m0.078s
+sys	0m0.022s
+status=1
+2026-12-21T07:41:42-07:00

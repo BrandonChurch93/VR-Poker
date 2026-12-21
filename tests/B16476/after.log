@@ -1,0 +1,59 @@
+2026-12-21T07:41:30-07:00
+dc90dfdd5d6fa0cab9b848473e954e05720a0e13
+ src/core/world.ts   |  3 +++
+ src/shop/system.ts  | 26 ++++++++++++++++++++++++++
+ src/sound/player.ts |  8 ++++++++
+ 3 files changed, 37 insertions(+)
+1274b3631b42ece2ed6f090e3968be7ab483a82f3aa8c651538c95815a5e9a83  src/core/world.ts
+6c31e17abd8b225054a2a9184bf7020715b8cff78cf6baf72c03c5f258d9e707  src/shop/system.ts
+0a2a6732736516ec4780f128aa20c36e948def0c08d5f4fde75b25d153b8fc61  src/sound/player.ts
+4b4ea357dacc435dc5e665384215af62a2a95a4c02f1e16004f36de5c98aa0e8  tests/B16476/paired-cut.test.ts
+B16476 candidate: estimate 30s cap 60s; 5 GiB + 512 MiB
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8120332288 18007470080  32% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16476/paired-cut.test.ts tests/clippers-dual/voices.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/grip
+
+ ✓  unit  tests/clippers-dual/voices.test.ts (15 tests) 191ms
+stdout | tests/B16476/paired-cut.test.ts > left starts; off leaves only the surviving cutter audible
+{"first":"left","how":"off","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0]}
+
+stdout | tests/B16476/paired-cut.test.ts > left starts; lost leaves only the surviving cutter audible
+{"first":"left","how":"lost","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0]}
+
+stdout | tests/B16476/paired-cut.test.ts > left starts; drop leaves only the surviving cutter audible
+{"first":"left","how":"drop","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0]}
+
+stdout | tests/B16476/paired-cut.test.ts > left starts; other off leaves only the surviving cutter audible
+{"first":"left","how":"other off","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[0,0.74,-0.39999999999999997]}
+
+stdout | tests/B16476/paired-cut.test.ts > right starts; off leaves only the surviving cutter audible
+{"first":"right","how":"off","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[0,0.74,-0.39999999999999997]}
+
+stdout | tests/B16476/paired-cut.test.ts > right starts; lost leaves only the surviving cutter audible
+{"first":"right","how":"lost","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[0,0.74,-0.39999999999999997]}
+
+stdout | tests/B16476/paired-cut.test.ts > right starts; drop leaves only the surviving cutter audible
+{"first":"right","how":"drop","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[0,0.74,-0.39999999999999997]}
+
+stdout | tests/B16476/paired-cut.test.ts > right starts; other off leaves only the surviving cutter audible
+{"first":"right","how":"other off","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0]}
+
+ ✓  unit  tests/B16476/paired-cut.test.ts (9 tests) 1586ms
+   ✓ left starts; lost leaves only the surviving cutter audible  1132ms
+
+ Test Files  2 passed (2)
+      Tests  24 passed (24)
+   Start at  07:41:32
+   Duration  5.40s (transform 4.70s, setup 0ms, import 6.70s, tests 1.78s, environment 0ms)
+
+
+real	0m7.723s
+user	0m10.052s
+sys	0m1.488s
+status=0
+2026-12-21T07:41:38-07:00

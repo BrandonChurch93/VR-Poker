@@ -1,0 +1,113 @@
+2026-12-21T07:40:58-07:00
+fc1164091fe81c60d171cccecaf7be814e37b436
+B16476 before: estimate 30s cap 60s; 5 GiB + 512 MiB
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8120221696 18007580672  32% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16476/paired-cut.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/grip
+
+stdout | tests/B16476/paired-cut.test.ts > left starts; off leaves only the surviving cutter audible
+{"first":"left","how":"off","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[-0.39999999999999997,0.74,0]}
+
+stdout | tests/B16476/paired-cut.test.ts > left starts; lost leaves only the surviving cutter audible
+{"first":"left","how":"lost","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[-0.39999999999999997,0.74,0]}
+
+stdout | tests/B16476/paired-cut.test.ts > left starts; drop leaves only the surviving cutter audible
+{"first":"left","how":"drop","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[-0.39999999999999997,0.74,0]}
+
+stdout | tests/B16476/paired-cut.test.ts > left starts; other off leaves only the surviving cutter audible
+{"first":"left","how":"other off","start":1201,"changed":1205,"end":1207,"heard":[0,0.74,-0.39999999999999997],"expected":[0,0.74,-0.39999999999999997]}
+
+stdout | tests/B16476/paired-cut.test.ts > right starts; off leaves only the surviving cutter audible
+{"first":"right","how":"off","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[0,0.74,-0.39999999999999997]}
+
+stdout | tests/B16476/paired-cut.test.ts > right starts; lost leaves only the surviving cutter audible
+{"first":"right","how":"lost","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[0,0.74,-0.39999999999999997]}
+
+stdout | tests/B16476/paired-cut.test.ts > right starts; drop leaves only the surviving cutter audible
+{"first":"right","how":"drop","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[0,0.74,-0.39999999999999997]}
+
+stdout | tests/B16476/paired-cut.test.ts > right starts; other off leaves only the surviving cutter audible
+{"first":"right","how":"other off","start":1201,"changed":1205,"end":1207,"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0]}
+
+ ❯  unit  tests/B16476/paired-cut.test.ts (9 tests | 6 failed) 1634ms
+   × left starts; off leaves only the surviving cutter audible 267ms
+   × left starts; lost leaves only the surviving cutter audible 1145ms
+   × left starts; drop leaves only the surviving cutter audible 44ms
+   ✓ left starts; other off leaves only the surviving cutter audible 36ms
+   × right starts; off leaves only the surviving cutter audible 34ms
+   × right starts; lost leaves only the surviving cutter audible 33ms
+   × right starts; drop leaves only the surviving cutter audible 28ms
+   ✓ right starts; other off leaves only the surviving cutter audible 30ms
+   ✓ two running motors away from hair never start a cutting loop 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16476/paired-cut.test.ts > left starts; off leaves only the surviving cutter audible
+ FAIL   unit  tests/B16476/paired-cut.test.ts > left starts; lost leaves only the surviving cutter audible
+ FAIL   unit  tests/B16476/paired-cut.test.ts > left starts; drop leaves only the surviving cutter audible
+AssertionError: expected [ +0, 0.74, -0.39999999999999997 ] to deeply equal [ -0.39999999999999997, 0.74, +0 ]
+
+- Expected
++ Received
+
+  [
+-   -0.39999999999999997,
+-   0.74,
+    0,
++   0.74,
++   -0.39999999999999997,
+  ]
+
+ ❯ tests/B16476/paired-cut.test.ts:125:19
+    123|       expect(r.rows(key)).toHaveLength(2);
+    124|     }
+    125|     expect(heard).toEqual(r.seat(survivor));
+       |                   ^
+    126|   });
+    127| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL   unit  tests/B16476/paired-cut.test.ts > right starts; off leaves only the surviving cutter audible
+ FAIL   unit  tests/B16476/paired-cut.test.ts > right starts; lost leaves only the surviving cutter audible
+ FAIL   unit  tests/B16476/paired-cut.test.ts > right starts; drop leaves only the surviving cutter audible
+AssertionError: expected [ -0.39999999999999997, 0.74, +0 ] to deeply equal [ +0, 0.74, -0.39999999999999997 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   0.74,
+    -0.39999999999999997,
++   0.74,
++   0,
+  ]
+
+ ❯ tests/B16476/paired-cut.test.ts:125:19
+    123|       expect(r.rows(key)).toHaveLength(2);
+    124|     }
+    125|     expect(heard).toEqual(r.seat(survivor));
+       |                   ^
+    126|   });
+    127| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 3 passed (9)
+   Start at  07:41:00
+   Duration  5.54s (transform 2.93s, setup 0ms, import 3.74s, tests 1.63s, environment 0ms)
+
+
+real	0m7.924s
+user	0m8.811s
+sys	0m1.274s
+status=1
+2026-12-21T07:41:06-07:00
