@@ -18,3 +18,23 @@ These are the observation ticks in the visitor trace, not exact shutter ticks. A
 - ante.jpg · p00008 · The reaching hand at the ante.
 - draw.jpg · p00014 · Cards lifted, draw instructions overhead.
 - forty.jpg · p00019 · Money in motion under “Forty to you.”
+
+## Result
+
+PASS locally. Job 27834 ran once from 6:08:52 to 6:28:36 PM MT, exit 0. HTTP 200, Google Chrome for Testing 159.0.8154.6. The CLI measured from tick 4; its separate world snapshot was saved at tick 8. Nine pointer downs are in visitor.json. No direct move keys were pressed. The visitor recorded no page errors, error-console messages, missing local files or return faults. The three men built without fallback; the page reports 23 stand-ins. The CLI records error console entries, not all informational browser messages.
+
+At tick 9177 two more stacks (.8 and .9) crossed the line; at 9710 the visitor turned the cards up and laid them down. Vince won 22 stacks ($220) with an eight-high straight against Sal’s two pair (jacks and sevens) and the guest’s king high. At 11110 hand two awaited Donnie’s ante. Donnie $190 + guest $130 + Vince $350 + Sal $130 + $0 pot = $800, unchanged. The guest paid $10 + $40 + $20.
+
+W and H opened the watch help at 11292. Holding L ended the night and returned Sit down at 12054. With storage refused, returning in the same page seated night 2, Donnie E3.04 after 5 ticks; reloading and sitting again started night 1, Sal E1.02 after 245 ticks. No persisted memory. No new far-guide experiment: the stock visitor exercises the watch guide, not a below-felt controller release.
+
+- show.jpg · p00033 · Guest hand held up at showdown.
+- straight.jpg · p00036 · “Straight.”
+- winner.jpg · p00038 · “Vince takes it.”
+- payout.jpg · p00045 · Sal gathers the money.
+- next-ante.jpg · end.png · New hand, empty pot.
+- help.jpg · help.png · Watch menu.
+- left.jpg · left.png · Sit down available after Leave.
+- again.jpg · again.png · Same page, second night.
+- reloaded.jpg · reloaded.png · Reloaded page, first night.
+
+frames.tsv lists JPEG names, SHA-256 and Git blobs. The 57 sampled PNGs and diagnostic clip are not a continuous recording. The 124-file site.tsv is a separate manifest of the actual served site, not these records. See comparison.md for the independent-build comparison.
