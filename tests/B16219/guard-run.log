@@ -1,0 +1,130 @@
+free=10866479104
+
+ RUN  v4.1.12 <repo>
+
+ ✓ |unit| tests/table.physics.test.ts > Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit > drops and throws all loose prop kinds from high, low, and off-rail positions at extreme velocities with zero tunneling and clean convergence 1963ms
+ ✓ |unit| tests/table.physics.test.ts > Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit > maintains clean inner-rail containment across 100 radial slide angles without floating-point rail pop-up or trapping 65ms
+ ✓ |unit| tests/table.physics.test.ts > Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit > sanitizes NaN, Infinity, -Infinity, and degenerate quaternion inputs across physics, queries, and hand stepping 43ms
+ ✓ |unit| tests/table.physics.test.ts > Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit > resets table prop state cleanly across next hand (hand_ended / deal_started) and new night (system.init) 178ms
+ ✓ |unit| tests/table.physics.test.ts > Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit > produces bit-exact identical state across two independent runs of a 300-tick deterministic grab/drop/throw fuzz stream 1230ms
+stdout | tests/B16219/palm.test.ts > controller empty palm: visible
+{"kind":"controller","route":"visible","start":5342,"transitions":[],"sweep":5344,"touch":5344,"cross":5356,"lastBusy":5364,"settled":5365,"reading":5365,"pushes":[5437],"bets":[5437],"cue":[5437],"brush":[5349],"cash":180,"spot":"pot","end":[-0.14690388931959242,0.743,0.044277068723555926]}
+
+stdout | tests/B16219/palm.test.ts > controller empty palm: blur
+{"kind":"controller","route":"blur","start":5342,"transitions":[[5342,"visible-blurred"]],"sweep":5344,"touch":-1,"cross":-1,"lastBusy":-1,"settled":-1,"pushes":[],"bets":[],"cue":[],"brush":[5349],"cash":190,"spot":"pile","end":[-0.14690388931959242,0.743,0.16829269372355588]}
+
+ ✓ |unit| tests/B16219/palm.test.ts > controller empty palm: visible 7492ms
+stdout | tests/B16219/palm.test.ts > controller empty palm: high
+{"kind":"controller","route":"high","start":5342,"transitions":[[5342,"visible-blurred"]],"sweep":5344,"touch":-1,"cross":-1,"lastBusy":-1,"settled":-1,"pushes":[],"bets":[],"cue":[],"brush":[],"cash":190,"spot":"pile","end":[-0.14690388931959242,0.743,0.16829269372355588]}
+
+ ✓ |unit| tests/B16219/palm.test.ts > controller empty palm: blur 6124ms
+stdout | tests/B16219/palm.test.ts > controller empty palm: coast
+{"kind":"controller","route":"coast","start":5342,"transitions":[[5358,"visible-blurred"]],"sweep":5344,"touch":5344,"cross":5356,"lastBusy":5364,"settled":5365,"reading":5365,"pushes":[5437],"bets":[5437],"cue":[5437],"brush":[5349],"cash":180,"spot":"pot","end":[-0.14690388931959242,0.743,0.044277068723555926]}
+
+ ✓ |unit| tests/B16219/palm.test.ts > controller empty palm: high 6634ms
+stdout | tests/B16219/palm.test.ts > controller empty palm: entry and reuse
+{"kind":"controller","route":"entry and reuse","start":5342,"transitions":[[5342,"visible-blurred"],[5346,"visible"]],"sweep":5353,"touch":5353,"cross":-1,"lastBusy":5408,"settled":-1,"pushes":[],"bets":[],"cue":[],"brush":[5358],"cash":190,"spot":"pile","end":[-0.09794013931959243,0.7433,0.39565624352824347]}
+
+ ✓ |unit| tests/B16219/palm.test.ts > controller empty palm: coast 5791ms
+stdout | tests/B16219/palm.test.ts > tracked empty palm: visible
+{"kind":"tracked","route":"visible","start":5341,"transitions":[],"sweep":5343,"touch":5343,"cross":5355,"lastBusy":5363,"settled":5364,"reading":5364,"pushes":[5436],"bets":[5436],"cue":[5436],"brush":[],"cash":180,"spot":"pot","end":[-0.14690388931959242,0.743,0.044277068723555926]}
+
+ × |unit| tests/B16219/palm.test.ts > controller empty palm: entry and reuse 6882ms
+   → Expected values to be strictly equal:
+
+-1 !== 5365
+
+stdout | tests/B16219/palm.test.ts > tracked empty palm: blur
+{"kind":"tracked","route":"blur","start":5341,"transitions":[[5341,"visible-blurred"]],"sweep":5343,"touch":-1,"cross":-1,"lastBusy":-1,"settled":-1,"pushes":[],"bets":[],"cue":[],"brush":[],"cash":190,"spot":"pile","end":[-0.14690388931959242,0.743,0.16829269372355588]}
+
+ ✓ |unit| tests/B16219/palm.test.ts > tracked empty palm: visible 5961ms
+stdout | tests/B16219/palm.test.ts > tracked empty palm: high
+{"kind":"tracked","route":"high","start":5341,"transitions":[[5341,"visible-blurred"]],"sweep":5343,"touch":-1,"cross":-1,"lastBusy":-1,"settled":-1,"pushes":[],"bets":[],"cue":[],"brush":[],"cash":190,"spot":"pile","end":[-0.14690388931959242,0.743,0.16829269372355588]}
+
+ ✓ |unit| tests/B16219/palm.test.ts > tracked empty palm: blur 5980ms
+stdout | tests/B16219/palm.test.ts > tracked empty palm: coast
+{"kind":"tracked","route":"coast","start":5341,"transitions":[[5357,"visible-blurred"]],"sweep":5343,"touch":5343,"cross":5355,"lastBusy":5363,"settled":5364,"reading":5364,"pushes":[5436],"bets":[5436],"cue":[5436],"brush":[],"cash":180,"spot":"pot","end":[-0.14690388931959242,0.743,0.044277068723555926]}
+
+ ✓ |unit| tests/B16219/palm.test.ts > tracked empty palm: high 5936ms
+stdout | tests/B16219/palm.test.ts > tracked empty palm: entry and reuse
+{"kind":"tracked","route":"entry and reuse","start":5341,"transitions":[[5341,"visible-blurred"],[5345,"visible"]],"sweep":5352,"touch":5352,"cross":-1,"lastBusy":5407,"settled":-1,"pushes":[],"bets":[],"cue":[],"brush":[],"cash":190,"spot":"pile","end":[-0.09794013931959243,0.7433,0.39565624352824347]}
+
+ ✓ |unit| tests/B16219/palm.test.ts > tracked empty palm: coast 5770ms
+ × |unit| tests/B16219/palm.test.ts > tracked empty palm: entry and reuse 5962ms
+   → Expected values to be strictly equal:
+
+-1 !== 5364
+
+ ✓ |unit| tests/B15028/protected-pinch.test.ts > left: the active index is on money; a nearer side brush cannot take the close 12ms
+ ✓ |unit| tests/B15028/protected-pinch.test.ts > right: the active index is on money; a nearer side brush cannot take the close 1ms
+ ✓ |unit| tests/B15028/protected-pinch.test.ts > the hands system supplies one fresh close without a hold or another accusation 25ms
+ ✓ |unit| tests/B15028/protected-pinch.test.ts > an eligible whole grip really takes the bottle, never accuses the cash 13ms
+ ✓ |unit| tests/B15028/protected-pinch.test.ts > an intervening bottle keeps the veto even with no hold yet 1ms
+ ✓ |unit| tests/B15028/protected-pinch.test.ts > a second closer free candidate still has a veto 1ms
+ ✓ |unit| tests/B15028/protected-pinch.test.ts > no active contact: the same gesture above the stack 1ms
+ ✓ |unit| tests/B15028/protected-pinch.test.ts > no reply to a moving sweep 1ms
+ ✓ |unit| tests/B15028/protected-pinch.test.ts > an open brush can shove the bottle but is not a grab 1ms
+ ✓ |unit| tests/B15028/protected-pinch.test.ts > a closed fist, not an active pinch, keeps the veto 1ms
+ ✓ |unit| tests/B15028/protected-pinch.test.ts > missing joint evidence, named inputs, recovery and stale closes never bypass 2ms
+ ✓ |unit| tests/table.roll-glance.test.ts > the empty hand and the edge of the player's roll > brushes the roll on the low reach without tipping it or starting an ante 303ms
+ ✓ |unit| tests/table.roll-glance.test.ts > the empty hand and the edge of the player's roll > pushes a whole roll past the line, counts only settled time, and commits exactly once 15ms
+ ✓ |unit| tests/table.roll-glance.test.ts > the empty hand and the edge of the player's roll > preserves the roll's sideways speed, not the hand's, inside the speed limit 4ms
+ ✓ |unit| tests/table.roll-glance.test.ts > the empty hand and the edge of the player's roll > eases a new contact, including a jump onto a moving roll 3ms
+ ✓ |unit| tests/table.roll-glance.test.ts > the empty hand and the edge of the player's roll > does not move cash with a still, retreating or occupied hand 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16219/palm.test.ts > controller empty palm: entry and reuse
+AssertionError: Expected values to be strictly equal:
+
+-1 !== 5365
+
+
+- Expected
++ Received
+
+- 5365
++ -1
+
+ ❯ tests/B16219/palm.test.ts:215:10
+    213|   }
+    214|   assert.equal(touch,sweep);
+    215|   assert.equal(cross,sweep+12);
+       |          ^
+    216|   assert.equal(settled,sweep+21);
+    217|   assert.equal(lastBusy,settled-1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/B16219/palm.test.ts > tracked empty palm: entry and reuse
+AssertionError: Expected values to be strictly equal:
+
+-1 !== 5364
+
+
+- Expected
++ Received
+
+- 5364
++ -1
+
+ ❯ tests/B16219/palm.test.ts:215:10
+    213|   }
+    214|   assert.equal(touch,sweep);
+    215|   assert.equal(cross,sweep+12);
+       |          ^
+    216|   assert.equal(settled,sweep+21);
+    217|   assert.equal(lastBusy,settled-1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 29 passed (31)
+   Start at  10:44:47
+   Duration  72.90s (transform 3.47s, setup 0ms, import 5.78s, tests 66.45s, environment 0ms)
+
+
+real	1m15.236s
+user	1m30.905s
+sys	0m3.507s
