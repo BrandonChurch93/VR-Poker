@@ -1,0 +1,50 @@
+
+> vr-poker@0.0.0 test
+> vitest run tests/engine.headset.test.ts tests/capture.headset.entry.test.ts tests/capture.headset.seatagain.test.ts --maxWorkers=1 --no-file-parallelism --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/L-B15008[39m
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe headset session's logic (no browser)[2m > [22masks the browser whether it can, and takes no WebXR, a refusal or a failure as no[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe headset session's logic (no browser)[2m > [22mplaces the room so the felt is seat.eyeAboveTableM below the player's own eyes, whatever their height and facing[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe headset session's logic (no browser)[2m > [22mmakes each hand the tracked hand where the headset gives joints, else the controller, else lost[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe headset session's logic (no browser)[2m > [22mreads a session's frame: the viewer, each hand's 25 joints, each controller's grip, trigger and squeeze[32m 1[2mms[22m[39m
+[90mstdout[2m | tests/engine.headset.test.ts[2m > [22m[2mthe page's headset session in the WebXR emulator (Quest 3 profile; the emulator is not a headset)
+[22m[39mMEASURED headset 640x360 setup: readyMs=2687.5 ms, pumps=1 of 400, picture=game
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe page's headset session in the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22mstarts a session from Sit down, places the room under the emulated head, draws both eyes, reads emulated tracked hands, and ends cleanly[33m 228780[2mms[22m[39m
+[90mstdout[2m | tests/engine.headset.test.ts[2m > [22m[2mthe page's headset session in the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mM45 in the emulator: a lost context in a session holds the night; after the restore the session's frames and the night go on, and the page's frame writes no fault on the lost context
+[22m[39mMEASURED in the emulator (not a headset), the pump's hold on: before the loss tick 1915, 6 frames of the session; 4 steps on the lost context ran [0,0,0,0] callbacks, tick 1915, 6 frames, the game's hold {"lost":true,"waiting":true,"losses":1,"restores":0,"ends":0,"afterMs":5000}; after the restore 10 steps ran [3,3,3,3,3,3,3,3,3,3], tick 1915, 16 frames, the pump's record {"expected":true,"frames":4,"seconds":0.036,"losses":1,"restores":1,"holding":false,"sinceFrame":7,"faults":0,"lastFault":null,"handOn":false,"handedOnLost":0,"handedOnSeconds":0,"handingOn":false,"handedOnFaults":0,"lastHandedOnFault":null}; 5 more ticks played from 1915 to 1920, lost ticks 0
+
+[90mstdout[2m | tests/engine.headset.test.ts[2m > [22m[2mthe page's headset session in the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22m[2mM45 in the emulator: a lost context in a session holds the night; after the restore the session's frames and the night go on, and the page's frame writes no fault on the lost context
+[22m[39mMEASURED in the emulator (not a headset), the frames handed on: 4 steps on the lost context ran [3,3,3,3] callbacks, frames handed on 4, faults written by the page's frame 0, tick 1920 then 1920, frames of the session 21 then 21; after the restore 10 steps ran [3,3,3,3,3,3,3,3,3,3], tick 1920, the pump's record {"expected":true,"frames":4,"seconds":0.036,"losses":1,"restores":1,"holding":false,"sinceFrame":7,"faults":0,"lastFault":null,"handOn":true,"handedOnLost":4,"handedOnSeconds":0.03810000000055879,"handingOn":false,"handedOnFaults":0,"lastHandedOnFault":null}
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe page's headset session in the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22mM45 in the emulator: a lost context in a session holds the night; after the restore the session's frames and the night go on, and the page's frame writes no fault on the lost context[33m 180873[2mms[22m[39m
+[90mstdout[2m | tests/engine.headset.test.ts[2m > [22m[2mheadset at full 1280x720 and 4 samples (B754)
+[22m[39mMEASURED headset 1280x720 setup: readyMs=4114.2 ms, pumps=1 of 400, picture=game
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mheadset at full 1280x720 and 4 samples (B754)[2m > [22mseats the player at 1280x720 and 4 samples and draws 20 frames of two eyes with 0 page errors and context not lost[33m 143294[2mms[22m[39m
+[90mstdout[2m | tests/engine.headset.test.ts[2m > [22m[2mB2627 (2): delayed baked pictures past 400 pumps still draw frame 0 and enable Sit down[2m > [22m[2mdraws the first frame and enables Sit down within the default click limit when baked pictures are delayed past 400 pumps
+[22m[39mMEASURED headset delayed-baked setup: readyMs=17011.6 ms, pumps=1 of 400, picture=game
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mB2627 (2): delayed baked pictures past 400 pumps still draw frame 0 and enable Sit down[2m > [22mdraws the first frame and enables Sit down within the default click limit when baked pictures are delayed past 400 pumps[33m 42849[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22masks once in the press, keeps the granted session, then reports a real end exactly once[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mallows page play after a getter refusal, without touching the renderer[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mallows page play after a throw refusal, without touching the renderer[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mallows page play after a reject refusal, without touching the renderer[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mallows page play after a missing refusal, without touching the renderer[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mreturns a grant that arrives before a failed room or sound start, even if release runs twice[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mreturns a grant that arrives after a failed room or sound start, even if release runs twice[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mdoes not bind or end twice when a device closes while opening lines load[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mrestores flat play on space type setup failure, without stopping fallback sound[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mrestores flat play on binding setup failure, without stopping fallback sound[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mrestores flat play on missing floor setup failure, without stopping fallback sound[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mrestores flat play on ended setup failure, without stopping fallback sound[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mrestores flat play on pending setup failure, without stopping fallback sound[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.seatagain.test.ts[2m > [22mB8022 (b): the seat is set again on the next frame that has a head[2m > [22man ask on a frame with no head is kept: the seat is placed from the head of the next frame that has one, once[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+[2m   Start at [22m 00:33:16
+[2m   Duration [22m 644.25s[2m (transform 1.08s, setup 0ms, import 2.07s, tests 641.39s, environment 0ms)[22m
+

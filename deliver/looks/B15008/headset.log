@@ -1,0 +1,58 @@
+
+> vr-poker@0.0.0 test
+> vitest run tests/engine.headset.test.ts tests/capture.headset.entry.test.ts tests/capture.headset.seatagain.test.ts --maxWorkers=1 --no-file-parallelism --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/L-B15008[39m
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe headset session's logic (no browser)[2m > [22masks the browser whether it can, and takes no WebXR, a refusal or a failure as no[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe headset session's logic (no browser)[2m > [22mplaces the room so the felt is seat.eyeAboveTableM below the player's own eyes, whatever their height and facing[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe headset session's logic (no browser)[2m > [22mmakes each hand the tracked hand where the headset gives joints, else the controller, else lost[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe headset session's logic (no browser)[2m > [22mreads a session's frame: the viewer, each hand's 25 joints, each controller's grip, trigger and squeeze[32m 1[2mms[22m[39m
+ [2m[90m↓[39m[22m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe page's headset session in the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22mstarts a session from Sit down, places the room under the emulated head, draws both eyes, reads emulated tracked hands, and ends cleanly
+ [2m[90m↓[39m[22m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe page's headset session in the WebXR emulator (Quest 3 profile; the emulator is not a headset)[2m > [22mM45 in the emulator: a lost context in a session holds the night; after the restore the session's frames and the night go on, and the page's frame writes no fault on the lost context
+[90mstdout[2m | tests/engine.headset.test.ts[2m > [22m[2mheadset at full 1280x720 and 4 samples (B754)
+[22m[39mMEASURED headset 1280x720 setup: readyMs=2040.8 ms, pumps=1 of 400, picture=game
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mheadset at full 1280x720 and 4 samples (B754)[2m > [22mseats the player at 1280x720 and 4 samples and draws 20 frames of two eyes with 0 page errors and context not lost[33m 123580[2mms[22m[39m
+[90mstdout[2m | tests/engine.headset.test.ts[2m > [22m[2mB2627 (2): delayed baked pictures past 400 pumps still draw frame 0 and enable Sit down[2m > [22m[2mdraws the first frame and enables Sit down within the default click limit when baked pictures are delayed past 400 pumps
+[22m[39mMEASURED headset delayed-baked setup: readyMs=17049 ms, pumps=1 of 400, picture=game
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mB2627 (2): delayed baked pictures past 400 pumps still draw frame 0 and enable Sit down[2m > [22mdraws the first frame and enables Sit down within the default click limit when baked pictures are delayed past 400 pumps[33m 44314[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22masks once in the press, keeps the granted session, then reports a real end exactly once[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mallows page play after a getter refusal, without touching the renderer[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mallows page play after a throw refusal, without touching the renderer[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mallows page play after a reject refusal, without touching the renderer[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mallows page play after a missing refusal, without touching the renderer[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mreturns a grant that arrives before a failed room or sound start, even if release runs twice[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mreturns a grant that arrives after a failed room or sound start, even if release runs twice[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mdoes not bind or end twice when a device closes while opening lines load[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mrestores flat play on space type setup failure, without stopping fallback sound[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mrestores flat play on binding setup failure, without stopping fallback sound[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mrestores flat play on missing floor setup failure, without stopping fallback sound[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mrestores flat play on ended setup failure, without stopping fallback sound[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts[2m > [22mSit down owns its headset request until the renderer takes it[2m > [22mrestores flat play on pending setup failure, without stopping fallback sound[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.seatagain.test.ts[2m > [22mB8022 (b): the seat is set again on the next frame that has a head[2m > [22man ask on a frame with no head is kept: the seat is placed from the head of the next frame that has one, once[32m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[46m browser [49m[39m tests/engine.headset.test.ts[2m > [22mthe page's headset session in the WebXR emulator (Quest 3 profile; the emulator is not a headset)
+[31m[1mTimeoutError[22m: page.waitForFunction: Timeout 120000ms exceeded.[39m
+[36m [2m❯[22m tests/engine.headset.test.ts:[2m188:16[22m[39m
+    [90m186|[39m     // tiers.rough.samples stays 4 and nothing in the page changes. No…
+    [90m187|[39m     await page.goto(`http://127.0.0.1:${port}/?xr=emulator&preset=hand…
+    [90m188|[39m     await page.waitForFunction(() => "vrPoker" in window && "vrPokerEm…
+    [90m   |[39m                [31m^[39m
+    [90m189|[39m     [35mawait[39m [34mwaitForEmulatedFirstFrame[39m(page[33m,[39m [32m"headset 640x360 setup"[39m)[33m;[39m
+    [90m190|[39m   }[33m,[39m [34m240000[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ log: [] }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m20 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (22)[39m
+[2m   Start at [22m 00:30:55
+[2m   Duration [22m 310.52s[2m (transform 1.34s, setup 0ms, import 2.33s, tests 307.53s, environment 0ms)[22m
+

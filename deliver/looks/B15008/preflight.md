@@ -13,3 +13,13 @@ VRP_SHOTS=1 npm test -- tests/engine.headset.test.ts tests/capture.headset.entry
 ```
 
 The shell watchdogs around the command were 14 and 16 minutes respectively. The stock test writes its PNG to the ignored out/work directory. Browser gesture evidence uses the independent method in method.md, not an amendment to the suite.
+
+## Stock results
+
+The first invocation ended with a 120-second setup timeout at engine.headset.test.ts:188, 20 passed and two skipped in 310.52 seconds. The clean rerun ended at 5:44 PM MT, 22/22 passed in 644.25 seconds, exit 0 and empty git status. The three setups each needed one pump after readiness. The stock tests exercised two eyes, session end and re-entry, both context-loss paths, 20 stereo frames at full size with four samples, delayed baked images, 13 entry checks and one seat-reset check. The optional long ante was not requested.
+
+The 1280×720 PNG is the actual stock output from the 640×360 canvas run, not the separate full-size check. It matched B14995's original by direct cmp. This is evidence for the emulator only, not physical Quest performance or a whole hand in either input mode.
+
+## First gesture diagnostic
+
+The top-level hand.jsonl and controller.jsonl record two unsuccessful reaches, not completed bets. Each live browser asked for the player's $20 decision at tick 6817 and showed a $60 pot, $190 remaining. The left hand actually held stack.You.10 at tick 6882 instead of the intended stack.You.12. Each session stopped there before a handoff. The initial controller also produced cards.floor notices at ticks 6570 and 6580. See trace.log. The CPU inspection and the browser have different preset timings; only browser ticks are evidence for the gestures.

@@ -2,6 +2,8 @@
 
 Run from a clean detached L checkout using Node in module mode on the JavaScript below, with OUT pointing at an empty directory outside the measured worktree. No changes to the product or the test suite are needed. The controller calibration precedes both inputs; the first measured betting gesture begins after the player's turn. This is a stepped browser capture, not a real-time or full-hand test.
 
+The initial diagnostic, before the ACTIVE option, is reproduced exactly in commit a1517e53. ACTIVE=1 sends a new pose each moving tick, aims the left pinch 15 mm over the centre of the intended ten as it approaches, leans the head and keeps the initial right-hand pose with a closed pinch. That right hand starts on the fan, not the stake. The change of source is made with the money hand open. Only the emulator receives the requested head, finger and wrist or controller poses; the live game chooses what is actually held.
+
 ```js
 import {createServer} from 'vite';
 import {launch} from './tools/lib/browser.mjs';
@@ -53,7 +55,7 @@ for(const first of (process.env.FIRST||'hand,controller').split(',')){
  });
  await page.click('#sit');
  await page.waitForFunction(()=>{vrPokerEmulator.pump(1);return !!vrPoker.headset.state().seat&&vrPoker.seated()},null,{polling:30,timeout:120000});
- await page.evaluate(async first=>{
+ await page.evaluate(async ({first,active})=>{
    const vr=window.vrPoker,e=window.vrPokerEmulator;
    let w=vr.step(0);
    const seat=vr.headset.state().seat,cal=await window.emuSeat.calibrate();
@@ -64,6 +66,12 @@ for(const first of (process.env.FIRST||'hand,controller').split(',')){
    const {tablePort}=await import('/src/hands/table-port.ts');
    const {outOfRoom}=await import('/src/core/headset.ts');
    const {emulatedController,setForGrip}=await import('/tools/emulator/controllers-map.ts');
+   const {leaningHead}=await import('/tests/lean-input.ts');
+   const lean=leaningHead();
+   const {toRoom,sub,rot,lerp3,dist}=await import('/src/hands/math.ts');
+   const {pinchPointLocal}=await import('/src/hands/skeleton.ts');
+   const heldRight=structuredClone(w.hands.right.wrist);
+   let target=null,closedAt=null;
    const {potOf,moneyOf,worthOf,isMoney}=await import('/src/scenes/table/money.ts');
    const motion=scriptedHands(config,tablePort,createRandom(w.seed),[],{fingersOnly:true});
    let mode=first,pair=[],events=[],moves=[],rows=[],poses=0,requested=null;
@@ -74,6 +82,20 @@ for(const first of (process.env.FIRST||'hand,controller').split(',')){
    };
    function pose(){
      const a=motion.at(w.tick,w);
+     if(active){
+       const l=a.hands.left;
+       if(target){
+         if(w.hands.left.holds&&closedAt===null)closedAt=w.tick;
+         const gp=pinchPointLocal('left');
+         const d=dist(toRoom(l.wrist,gp),target);
+         const near=Math.max(0,Math.min(1,(0.17-d)/0.115));
+         const share=near*(closedAt===null?1:Math.max(0,1-(w.tick-closedAt)/12));
+         const goal=sub([target[0],target[1]+0.015,target[2]],rot(l.wrist.q,gp));
+         l.wrist={...l.wrist,p:lerp3(l.wrist.p,goal,share)};
+       }
+       a.hands.right={...a.hands.right,wrist:heldRight,pinch:1};
+       a.head=lean(a);
+     }
      e.input(mode);e.setHead(outOfRoom(seat,a.head));
      for(const side of ['left','right']){
        const h=a.hands[side];
@@ -106,7 +128,7 @@ for(const first of (process.env.FIRST||'hand,controller').split(',')){
      motion.add(actions);
      for(let i=0;i<130;i++){
        const pinch=pose();
-       const count=pinch>0.1&&pinch<0.95?1:3;
+       const count=active||pinch>0.1&&pinch<0.95?1:3;
        for(let j=0;j<count;j++)step();
        if(motion.idle())break;
      }
@@ -120,7 +142,9 @@ for(const first of (process.env.FIRST||'hand,controller').split(',')){
    pair=tablePort.playerMoney(w).filter(t=>t.units===1&&!t.pastLine).sort((a,b)=>b.p[1]-a.p[1]||a.id.localeCompare(b.id)).slice(0,2).map(t=>t.id);
    const before=summary();await note({mark:'turn',...before});
    const pick=async id=>{
+     target=[...tablePort.shape(w,id).p];closedAt=null;
      await play({do:'take',hand:'left',thing:id});
+     target=null;
      if(w.hands.left.holds!==id)throw Error('grip failed '+JSON.stringify(summary()));
    };
    const lay=async on=>play({do:'put',hand:'left',at:[-0.095,0.065],on});
@@ -141,7 +165,7 @@ for(const first of (process.env.FIRST||'hand,controller').split(',')){
    const physical=worthOf(moneyOf(w.things,'You'))*config.game.stackValue;
    await note({mark:'outcome',...after,moves,events,poses,matching,physical});
    if(calls.length!==1||calls[0].move!=='call'||calls[0].dollars!==20||calls[0].stacks!==2||calls[0].stacksSlidBack!==0||after.cash!==before.cash-20||after.pot!==before.pot+20||after.past!==0||physical!==after.cash||!matching)throw Error('intentional call not established');
- },first);
+ },{first,active:process.env.ACTIVE==='1'});
  }catch(error){console.error(first,String(error));process.exitCode=1}
  finally{save(first+'-browser.json',{...recipe,errors:consoleLines.filter(l=>/^(pageerror|error):/.test(l))});await close()}
 }
