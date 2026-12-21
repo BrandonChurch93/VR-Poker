@@ -707,6 +707,10 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
       t.w = [0, 0, 0];
       t.heldBy = null;
       t.owner = "You";
+      // Taking the bottle bypassed the hand's dropFree (queries.ts). Apply
+      // its side rule on release without disturbing the pour or its pose.
+      if (t.kind === "whiskey_bottle" && t.data.bought === t.id && t.data.item === t.kind &&
+          !t.data.broken && qTurn(t.q, [0, 1, 0])[1] < 0.5) t.data.tip = true;
       if (t.data.path) t.data.path = false;
       wake(t);
     }
