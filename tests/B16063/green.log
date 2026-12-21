@@ -1,0 +1,38 @@
+B16063 #2 estimate 90 kill 180
+Mon Dec 21 09:31:05 UTC 2026
+5ca14a9a225317f5ee9ebfea832f401e537fb703
+619f39edf7fe4176b8e9b39d88a35fed4cba5e40
+4bc53afb12e07a516cc62e0081f009ddceafbfd0
+src/sound/system.ts
+?? tests/B16063/paid-place.test.ts
+a9a908e03c330da10ae70a3422e2598dc4b1d17e
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+15
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9714610176 16413192192  38% /
+Child=31408
++ exec node_modules/.bin/vitest run tests/B16063/paid-place.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/cashProof[39m
+
+[90mstdout[2m | tests/B16063/paid-place.test.ts[2m > [22m[2mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"tick":4614,"e":{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":4614,"hand":1},"paid":[{"id":"stack.You.14","p":[-0.007759361075792904,0.749,0.05865370292250597],"owner":"You"}],"center":[-0.007759361075792904,0.749,0.05865370292250597],"rows":[{"tick":4614,"action":"play","id":"money.push","kind":"sound","at":[-0.007759361075792904,0.749,0.05865370292250597],"source":"seat:You","gain":0.143573,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"seen":"stack.You.14","told":1,"early":[4615,1],"batch":["ante_paid"],"moves":[{"do":"push_stacks","stacks":1}]}
+{"tick":6445,"e":{"kind":"move","seat":"You","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":6445,"hand":1},"paid":[{"id":"stack.You.12","p":[-0.0049565,0.755,0.0596365],"owner":"You"}],"center":[-0.0049565,0.755,0.0596365],"rows":[{"tick":6445,"action":"play","id":"money.push","kind":"sound","at":[-0.0049565,0.755,0.0596365],"source":"seat:You","gain":0.177232,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"seen":"stack.You.12","told":1,"early":[6446,1],"batch":["move","turn_started"],"moves":[{"do":"push_stacks","stacks":1}]}
+{"tick":8160,"e":{"kind":"move","seat":"You","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":8160,"hand":1},"paid":[{"id":"stack.You.13","p":[-0.0076252,0.761,0.0596258],"owner":"You"}],"center":[-0.0076252,0.761,0.0596258],"rows":[{"tick":8160,"action":"play","id":"money.push","kind":"sound","at":[-0.0076252,0.761,0.0596258],"source":"seat:You","gain":0.175125,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"seen":"stack.You.13","told":1,"early":[8161,1],"batch":["move","betting_round_ended"],"moves":[{"do":"push_stacks","stacks":1}]}
+{"tick":12120,"e":{"kind":"move","seat":"You","round":"after_draw","move":"raise","stacks":4,"dollars":40,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":"Donnie","foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":12120,"hand":1},"paid":[{"id":"stack.You.8","p":[-0.0524912,0.773,0.0631152],"owner":"You"},{"id":"stack.You.9","p":[0.0475069,0.779,0.0630967],"owner":"You"},{"id":"stack.You.10","p":[-0.0044825,0.785,0.0416945],"owner":"You"},{"id":"stack.You.11","p":[-0.0058483,0.767,0.059564],"owner":"You"}],"center":[-0.0038287750000000013,0.776,0.0568676],"rows":[{"tick":12120,"action":"play","id":"money.push","kind":"sound","at":[-0.0038287750000000013,0.776,0.0568676],"source":"seat:You","gain":0.390801,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"seen":"stack.You.10,stack.You.11,stack.You.8,stack.You.9","told":4,"early":[12121,1],"batch":["move","turn_started"],"moves":[{"do":"push_stacks","stacks":4}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise[33m 26762[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 09:31:07
+[2m   Duration [22m 30.76s[2m (transform 3.08s, setup 0ms, import 3.83s, tests 26.76s, environment 0ms)[22m
+
+
+real	0m33.008s
+user	0m43.333s
+sys	0m1.786s
+rc=0
+Mon Dec 21 09:31:38 UTC 2026
+?? tests/B16063/paid-place.test.ts
