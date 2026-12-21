@@ -115,10 +115,12 @@ const LONG = 600_000;
 //   STANDING   seed 2     chain f9c60e916d371b9e -> d2753cde774098e7    last tick 67,201 -> 66,841
 //              seed 3     chain 76afdc8c1c6a29c2 -> 406a05ee35220bd2    last tick 96,626 -> 96,371
 //              seed 1987  chain 408dc65ceefaf0f4 -> 605438262fd49c81    last tick 114,227 -> 114,115
+// B16960: tests/B16960/replay.md records the old and new values, first differences and controls
+// for these five tables and NO_SIREN. No fields removed; the exact named play rows still stand.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
-  2: { chain: "d2753cde774098e7", lastTick: 66841 },
+  2: { chain: "1b105afcd3833da7", lastTick: 66841 },
   1987: { chain: "605438262fd49c81", lastTick: 114115 },
-  3: { chain: "406a05ee35220bd2", lastTick: 96371 },
+  3: { chain: "eb5323ab6ecbad92", lastTick: 96311 },
 };
 /**
  * The chained sha256 of world.game ALONE of the same nights (the lead's mail B3923 (1), Dec 8, 2026: "so a moved
@@ -141,7 +143,7 @@ const STANDING: Record<number, { chain: string; lastTick: number }> = {
 //   seed 2 5d57a099d7e8c0cc -> 2fe29b32ccb3d8d1; seed 3 87ec6a7ef9bf6310 -> 473bf10e67bfb2cd;
 //   seed 1987 c1533a19a5aa9813 -> f9403d230779f438. What moved in world.game is the ticks of its happenings and
 //   the lines it was told of (line_said).
-const GAME_ALONE: Record<number, string> = { 2: "2fe29b32ccb3d8d1", 3: "473bf10e67bfb2cd", 1987: "f9403d230779f438" };
+const GAME_ALONE: Record<number, string> = { 2: "b9b2ca9c906b6515", 3: "abe554707e24d783", 1987: "f9403d230779f438" };
 // THE LAST TICKS OF THE THREE SIREN NIGHTS, PINNED (Dec 6, 2026, 7:24 PM MT; the lead's B2002, point 4). The nights
 // of two sirens a night (minutes 7 and 14) for seeds 2, 3 and 1987. They are read here so that a move is seen and
 // said. THEY MOVE WITH ANY ENGINE MEND: any change in src/talk/ or in the game that moves a line, a wait or a draw
@@ -153,7 +155,7 @@ const GAME_ALONE: Record<number, string> = { 2: "2fe29b32ccb3d8d1", 3: "473bf10e
 // second siren (due tick 50399) starts in hand 11 where it started in hand 10: a story (D2.m06) had started in
 // hand 10, and 014 3.2 keeps a siren out of a hand where an exchange or story has started. MEASURED tick by tick:
 // it was never free to start and held.
-const SIREN_LAST_TICK: Record<number, number> = { 2: 66557, 3: 96541, 1987: 114231 };
+const SIREN_LAST_TICK: Record<number, number> = { 2: 66497, 3: 96481, 1987: 114143 };
 // THE SAME FOR THE HARD SCHEDULE (Dec 6, 2026, 7:35 PM MT; the lead's B2019, point 2): the nights of a siren due
 // every 24 s from second 30, seeds 2, 3 and 1987. THEY MOVE WITH ANY ENGINE MEND, as the three above do, and are
 // written anew here with the cause, by the lead's word. MEASURED on agent/talk 26f44378d and again on 7f67aa384.
@@ -164,7 +166,7 @@ const SIREN_LAST_TICK: Record<number, number> = { 2: 66557, 3: 96541, 1987: 1142
 // shuffle is 72 ticks sooner and an exchange (D1.m13) starts at tick 57925, before the siren is due; 014 3.2 then
 // keeps it out of hand 12. MEASURED tick by tick over all 40: not calm or the hand's rule on every held tick,
 // never free to start and held; nothing held it in hand 13 but lines of level 2.
-const HARD_LAST_TICK: Record<number, number> = { 2: 65421, 3: 95543, 1987: 114735 };
+const HARD_LAST_TICK: Record<number, number> = { 2: 65513, 3: 95503, 1987: 114735 };
 // THE NIGHTS WITH THE ROOM'S OWN STREET ON, PINNED (Dec 7, 2026, 2:00 AM MT; the lead's B2269, point 3, and B2309,
 // point 7). These are the nights the game plays: no tick is given here, the room asks for each siren itself
 // (src/scenes/room/street.ts: siren 1 due from the start of a hand of 5 to 8, siren 2 in half the nights from a
@@ -189,8 +191,8 @@ const HARD_LAST_TICK: Record<number, number> = { 2: 65421, 3: 95543, 1987: 11473
 //   seed 1987  last tick 114,227 -> 114,115  chain 9bdd82985f25be98 -> 30a6a37e69003fb1    lines 661 -> 659
 //              due 28384 -> 28396, started 38176 -> 38098 (hand 8); due 75072 -> 74960, started 75144 -> 75032 (hand 15)
 const STREET_ON: Record<number, { chain: string; lastTick: number; lines: number; sirens: [number, number, number, boolean][] }> = {
-  2: { chain: "867423ec94207aa1", lastTick: 66557, lines: 391, sirens: [[26278, 31236, 6, true], [65116, 65930, 13, false]] },
-  3: { chain: "86fe12b43b10b680", lastTick: 96393, lines: 523, sirens: [[21782, 21854, 5, true], [64821, 64893, 13, false]] },
+  2: { chain: "f03bc9ac021ec4d7", lastTick: 66601, lines: 392, sirens: [[26278, 31236, 6, true], [65160, 65974, 13, false]] },
+  3: { chain: "ed185cbbb7a72733", lastTick: 96333, lines: 523, sirens: [[21782, 21854, 5, true], [64821, 64893, 13, false]] },
   1987: { chain: "30a6a37e69003fb1", lastTick: 114115, lines: 659, sirens: [[28396, 38098, 8, true], [74960, 75032, 15, false]] },
 };
 const TWO_A_NIGHT = "two a night (minutes 7 and 14)";
@@ -366,6 +368,7 @@ interface Tapped {
   /** The lines said (saidRow), in the order the game was told of them, and the start tick of each. */
   said: string[];
   saidTick: number[];
+  keptReplies: { tick: number; why: string }[];
   /** The two keys the hashes are read without (B9011). */
   fields: Fields;
 }
@@ -376,7 +379,7 @@ interface TappedNight {
 /** Runs `sirenNight` once and reads the same night through the tap. `whole`: chain the slices as pinned too. */
 const tapped = (seed: number, whole: boolean, run: () => SirenNight): TappedNight => {
   const fields: Fields = { wrong: [], first: undefined, last: undefined, named: 0, nudges: [], fresh: [], started: [] };
-  const read: Tapped = { chainAsPinned: null, hands: 0, happened: [], happenedTick: [], play: [], playTick: [], said: [], saidTick: [], fields };
+  const read: Tapped = { chainAsPinned: null, hands: 0, happened: [], happenedTick: [], play: [], playTick: [], said: [], saidTick: [], keptReplies: [], fields };
   let chain = createHash("sha256").update(String(seed)).digest("hex");
   tap.onNight = (started) => {
     const world = started.engine.world as World;
@@ -395,6 +398,7 @@ const tapped = (seed: number, whole: boolean, run: () => SirenNight): TappedNigh
           const startTick = e.line.startTick ?? e.tick;
           read.said.push(saidRow({ lineId: e.line.lineId, speaker: e.line.speaker, startTick }));
           read.saidTick.push(startTick);
+          if (e.line.momentId === "B12.m05") read.keptReplies.push({ tick: startTick, why: e.line.why });
           continue;
         }
         if (e.kind === "hand_started") read.hands++;
@@ -447,7 +451,7 @@ const nightOf = (schedule: string, seed: number): SirenNight => scheduleOf(sched
  */
 const NO_SIREN: Record<number, { lastTick: number; hands: number; play: [number, string]; clock: string; said: [number, string] }> = {
   2: { lastTick: 66841, hands: 13, play: [301, "9acf0bb062e5fdf0"], clock: "b8c8a158cc269e94", said: [393, "dc1c53e0ba3fa75d"] },
-  3: { lastTick: 96371, hands: 18, play: [434, "a7a764f8d60c2287"], clock: "72d188286a4d5900", said: [519, "9029040b296ed1f9"] },
+  3: { lastTick: 96311, hands: 18, play: [434, "a7a764f8d60c2287"], clock: "3f0c405d0589cf5e", said: [519, "a01986d428c5b066"] },
   1987: { lastTick: 114115, hands: 23, play: [524, "d7824da3a7f5e880"], clock: "f68c5b18b7e798b1", said: [656, "09243050f70efd8f"] },
 };
 const quietEnd = (n: SirenNight, i: number): number => n.sirens[i].quietEndTick ?? n.lastTick + 1;
@@ -636,6 +640,39 @@ describe("the siren and the table: kit/addenda/014", () => {
     // A pair, no pin (B8977): the whole slices on every tick, beside the no-siren night's of this same run.
     expect(n.chain, "the night is the standing one, whole, tick for tick").toBe(standingOf(2).night.chain);
     expect(n.lastTick).toBe(standingOf(2).night.lastTick);
+  });
+
+  // B16960: name the first changes separately from the chains, using those same cached nights.
+  test("the game, not an independent timer, sets off Sal's kept-keys reply", { timeout: LONG }, () => {
+    const { read } = standingOf(2);
+    expect(read.playTick[read.play.indexOf("hand 13 keys_kept")]).toBe(66600);
+    expect(read.keptReplies).toEqual([{ tick: 66600, why: expect.stringMatching(/set off by keys\.kept$/) }]);
+  });
+
+  test("Donnie answers the first all-in ante once, with or without the street", { timeout: LONG }, () => {
+    for (const [run, tick] of [[standingOf(3), 83856], [streetOnOf(3), 83812],
+      [scheduleOf(TWO_A_NIGHT, 3), 83960], [scheduleOf(HARD, 3), 82920]] as const) {
+      const { read } = run;
+      expect(read.playTick[read.play.findIndex(row => row.startsWith("hand 16 player_all_in ante "))]).toBe(tick);
+      expect(read.fields.started.filter(l => l.lineId === "B5.07")).toEqual([
+        { lineId: "B5.07", momentId: "B5.m03", setOffTick: tick, startTick: tick + 12 },
+      ]);
+    }
+  });
+
+  test("mandatory calls stay locked across the dealer's extra payout ticks", { timeout: LONG }, () => {
+    for (const { read } of [streetOnOf(2), scheduleOf(TWO_A_NIGHT, 2)]) {
+      expect(read.said).toContain("45404 A1.02 Sal");
+      expect(read.said).toContain("54404 A1.01 Sal");
+    }
+    expect(scheduleOf(HARD, 2).read.said).toContain("50777 B1.07 Sal");
+  });
+
+  test("Sal answers the accepted draw instead of asking the stale question under the two-siren schedule", { timeout: LONG }, () => {
+    const { read } = scheduleOf(TWO_A_NIGHT, 1987);
+    expect(read.playTick[read.play.indexOf("hand 20 cards_swapped You 3")]).toBe(100607);
+    expect(read.fields.started.filter(l => l.setOffTick === 100384 && l.lineId === "A5.05")).toEqual([]);
+    expect(read.said).toContain("100619 A5.28 Sal");
   });
 
   // PAIRS, WITH NO PIN (B8977, B8999). Each siren night is set beside the no-siren night of its seed, both stepped
