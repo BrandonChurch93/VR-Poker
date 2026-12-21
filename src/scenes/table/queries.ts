@@ -26,7 +26,7 @@ import { FAN, cardsOf, dealersPile, dropHomeWay, fanCardPose, guideLiftTicks, ho
 import { dollarsWorth, isBrokenRoll, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
 import { moneySpots, pileSpots } from "./layout";
 import { dieSnap } from "./dieface";
-import { SHORT_UNREAD, clearRailDrop, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
+import { SHORT_UNREAD, clearRailDrop, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, returnRearCard, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
 import { inItsLayer, MOST_PLACES_READ, wholeFreeNear } from "./putplace";
 
@@ -1482,6 +1482,31 @@ function clearStackExit(t: Thing): void {
 
 type GuideView = { world: World; inputs: Inputs };
 
+// Only a loose dealt card behind this player's seat, still in the same
+// live slot. The ordinary floor return owns every uncertain reach. Like
+// farGuide, rule out even a full standing body reaching the nearest edge.
+function rearCard(t: Thing, things: ThingsSlice, view?: GuideView): boolean {
+  if (!view || t.where !== "floor" || !isCard(t) || t.owner !== "You" || t.data.seat !== "You" ||
+      spotOf(t) !== "loose" || t.data.jolt != null || t.data.takeSince != null || t.data.scripted || t.data.script ||
+      things.cardThrows?.some(o => o.id === t.id) || Math.abs(t.p[0]) > TABLE.radius ||
+      t.p[2] <= SEATS.You.at[1] || insideReach([t.p[0], t.p[2]])) return false;
+  const { world, inputs } = view;
+  const game = world.game, step = game.pending;
+  if (game.over || step?.actor !== "You" || (step.what !== "turn" && step.what !== "draw")) return false;
+  const slot = Number(t.data.slot), dealt = game.view?.seats.You.cards[slot];
+  if (!Number.isInteger(slot) || !dealt || dealt.rank !== t.data.rank || dealt.suit !== t.data.suit ||
+      handOf(things, "You").filter(c => c.data.slot === slot).length !== 1) return false;
+  for (const side of ["left", "right"] as const)
+    if (world.hands[side].holds === t.id || inputs.hands[side]?.holds === t.id) return false;
+  const radius = hyp3(...kindOf(t.kind).size) / 2;
+  const { vinceStandingM, heightsRelativeToVince } = config.seat;
+  if (footprintOf(t).some(insideReach) || MEN.some(m =>
+    hyp2(t.p[0] - SEATS[m].at[0], t.p[2] - SEATS[m].at[1]) <= vinceStandingM * heightsRelativeToVince[m] + radius
+  )) return false;
+  returnRearCard(things, t, rowPlace("You", slot), qLying(ROWS.You.yaw, false));
+  return true;
+}
+
 // No ordinary reach cutoff: only exclude a seated man if even a full
 // standing body's length from his seat falls short of the nearest edge.
 // Uncertain cases keep the ordinary handback. No pending claim survives
@@ -1562,6 +1587,7 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
     } else if (sweep === "floor" || t.where !== "table" || (t.kind !== "house_card" && t.kind !== "ranking_card")
       || t.owner !== "You" || !t.asleep || insideReach([t.p[0], t.p[2]])) continue;
     if (!t.asleep || !isFree(t) || !alwaysComesBack(t)) continue;
+    if (rearCard(t, things, view)) { back.push(t.id); continue; }
     const guide = farGuide(t, things, view);
     if (guide === "home" || (guide === "ordinary" && comeBack(things, t, tick, clock))) back.push(t.id);
   }
