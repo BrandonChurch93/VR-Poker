@@ -125,7 +125,7 @@ import type { GameEvent, ManName, SeatName } from "../game/events";
 import { placeOf } from "../sound/places";
 import { LINE, MOMENT } from "../talk/data";
 import { cutByHisOwnLine } from "../scenes/sal/puppet/system";
-import { hasLineFile, nextLineTick, sirenStartTick } from "../talk/system";
+import { hasLineFile, nextLineTick, sirenStartTick, wordlessReadyAtStart } from "../talk/system";
 
 export interface WordlessRow {
   id: string;
@@ -453,7 +453,9 @@ export const hisRow = (world: World, me: ManName, T: number, ctx: Ctx, talks: Sp
       night.made.set(row.id, (night.made.get(row.id) ?? 0) + 1);
       night.log.push({ id: row.id, man: me, tick: T, endTick: T + ticks });
       const source = `${me}.mouth`;
-      addSound(world, { id: row.id, kind: "line", source, at: placeOf(source, world, ctx.config), key: keyOf(me) });
+      // Like talk, stamp a late voice or face once. Loading never moves the gesture or reopens its window.
+      addSound(world, { id: row.id, kind: "line", source, at: placeOf(source, world, ctx.config), key: keyOf(me),
+        silent: !wordlessReadyAtStart(world, row.id) });
     }
   }
   return mine.live ? asLine(me, mine.live) : undefined;

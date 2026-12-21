@@ -114,6 +114,8 @@ export interface TalkJoin {
   sirenDue(world: World): boolean;
   /** True if `lineId` has a shipped voice file on this join (measured from `lineSeconds` when loaded). */
   hasLineFile(lineId: string): boolean;
+  /** The page's combined voice and face gate, also used by standalone wordless starts. */
+  readonly lineReady?: TalkJoinOptions["lineReady"];
 }
 
 // The join of each world's night, so `sayLine(world, lineId)` can be called with the world alone.
@@ -126,6 +128,9 @@ const joins = new WeakMap<World, TalkJoin>();
 export const sayLine = (world: World, lineId: string): boolean => joins.get(world)?.sayLine(world, lineId) ?? false;
 /** True if `lineId` has a shipped voice file on this world's join. */
 export const hasLineFile = (world: World, lineId: string): boolean => joins.get(world)?.hasLineFile(lineId) ?? false;
+/** Playback only. As for speech, a capture never asks about delivery. */
+export const wordlessReadyAtStart = (world: World, lineId: string): boolean =>
+  world.mode === "capture" || (joins.get(world)?.lineReady?.(lineId) ?? true);
 /** Read only this world's clock. A stand-alone drawing or a saved world has no live queue. */
 export const nextLineTick = (world: World, man?: ManName): number | null => {
   let first = joins.get(world)?.talk()?.talk.nextLineTick(man) ?? Infinity;
@@ -198,6 +203,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
     say: (world, _ctx, lineId) => join.sayLine(world, lineId),
     sirenDue: () => talk?.sirenDue() ?? false,
     hasLineFile: (lineId) => (options.lineSeconds ? options.lineSeconds(lineId) !== undefined : false),
+    lineReady: options.lineReady,
     hook: (world, ctx) => {
       // The game is made before the talk's own init runs (it steps earlier), so the talk is made here, once a night.
       joins.set(world, join);
