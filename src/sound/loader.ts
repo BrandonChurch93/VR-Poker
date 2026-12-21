@@ -441,6 +441,9 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   /** No file is asked again before this time of the loader's clock, nor while another one asked again is on its way. */
   let againNotBefore = 0;
   let askingAgain: string | null = null;
+  // Not a file key: an alternate win must not unlock a still-travelling primary.
+  const welcomeRetry = "opening primary";
+  let askWelcome: (() => void) | undefined;
   /** Takes the first file to be asked again that `mine` names, when one may be asked now. */
   const takeAgain = (mine: (job: Job) => boolean): Job | null => {
     // B11692: a loader let go (the page shut down for good, its packs cleared) asks for no file again.
@@ -705,7 +708,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
 
   const settle = () => {
     // B11697: a loader let go waits for no file left in its queue: nothing will come to them.
-    if (running === 0 && demanding === 0 && inFlight.size === 0 && decoding.size === 0 && (!queue.length || !begun || deps.letGo?.() === true)) {
+    if (running === 0 && demanding === 0 && inFlight.size === 0 && decoding.size === 0 &&
+        !recovering && askingAgain !== welcomeRetry && (!queue.length || !begun || deps.letGo?.() === true)) {
       const waiters = idleWaiters;
       idleWaiters = [];
       for (const w of waiters) w();
@@ -843,25 +847,79 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   // A queued job owns no bytes or decoder and cannot start after a reset.
   let recovering = 0;
   const waitingForRecovery: (() => void)[] = [];
-  const recover = async (job: Job, url: string, other: string, probe: string, why: string) => {
+  const recover = async (other: string, probe: string, finish: (data: ArrayBuffer | null) => Promise<void>, lost?: () => boolean) => {
     if (recovering < TUNING.loaderParallel) recovering++;
     else await new Promise<void>(go => waitingForRecovery.push(go));
     try {
       let data: ArrayBuffer | null = null;
-      if (deps.letGo?.() !== true && await canUseAlternate(probe) && deps.letGo?.() !== true) {
+      if (!lost?.() && deps.letGo?.() !== true && await canUseAlternate(probe) && !lost?.() && deps.letGo?.() !== true) {
         try {
           data = await deps.fetchBytes(other);
         } catch {
           // Two failed copies count as one failed ask of this logical file.
         }
       }
-      await finishLoad(job, data ? other : url, data, data ? null : why);
+      await finish(data);
     } finally {
       const next = waitingForRecovery.shift();
       if (next) next();
-      else recovering--;
+      else {
+        recovering--;
+        settle();
+      }
     }
   };
+
+  // E1.01 can be behind all four alternate slots while the primary pack is
+  // already back. Give the alternate 1.6 s of the lobby's 2 s. Only another
+  // request for this very introduction can spend the one overlap; no timer.
+  // Keep the original inFlight promise through the winning decode. idle also
+  // waits for the loser (recovering or welcomeRetry), even after a reset.
+  const welcome = (job: Job, url: string, other: string, probe: string, why: string, miss: PackedAudioUnavailable) =>
+    new Promise<void>((resolve, reject) => {
+      const due = clock() + 1.6;
+      let pending = 1;
+      let won = false;
+      let transfers = miss.noRequest ? 0 : 1;
+      const answer = (from: string, data: ArrayBuffer | null) => {
+        pending--;
+        if (won || (pending > 0 && !data?.byteLength)) return Promise.resolve();
+        won = true;
+        askWelcome = undefined;
+        // finishLoad accounts for the last miss. Count the initial pair as
+        // well only if both asks went to the site and neither copy came.
+        if (!data?.byteLength && transfers === 2 && deps.letGo?.() !== true) {
+          failures.set(keyOf(job.id, job.piece), 1);
+          failedAsks++;
+        }
+        const done = finishLoad(job, from, data, data?.byteLength ? null : why, transfers === 0);
+        done.then(resolve, reject);
+        return done;
+      };
+      const retry = async () => {
+        let data: ArrayBuffer | null = null;
+        try {
+          data = await deps.fetchBytes(url);
+        } catch (e) {
+          if (!won && e instanceof PackedAudioUnavailable) job.packRetryAtMs = e.retryAtMs;
+          if (!(e instanceof PackedAudioUnavailable && e.noRequest)) transfers++;
+        }
+        await answer(url, data);
+      };
+      askWelcome = () => {
+        if (deps.letGo?.() === true || askingAgain !== null || clock() < Math.max(due, againNotBefore) ||
+            performance.now() < miss.retryAtMs!) return;
+        askWelcome = undefined;
+        askingAgain = welcomeRetry;
+        pending++;
+        const release = () => {
+          askingAgain = null;
+          pump();
+        };
+        void retry().then(release, e => { release(); reject(e); });
+      };
+      void recover(other, probe, data => answer(data ? other : url, data), () => won).catch(reject);
+    });
 
   const loadOnce = async (job: Job, set: SetName, free?: () => void) => {
     const url = urlOfFile(manifest, set, job.file, manifestUrl) as string;
@@ -879,10 +937,13 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         const other = urlOfFile(manifest, alt, job.file, manifestUrl);
         const probe = urlOfProbe(manifest, alt, manifestUrl);
         if (other && probe && (!previous || previous.result === "failed to load") && await options.separatePack(url, other)) {
+          const opening = job.stage === "button" && job.id === "E1.01" && job.piece === 0 && e.retryAtMs !== undefined;
           finishButton(job);
           job.stage = "night";
           free?.();
-          return recover(job, url, other, probe, why);
+          if (opening) return welcome(job, url, other, probe, why, e);
+          return recover(other, probe, bytes => finishLoad(job, bytes ? other : url, bytes, bytes ? null : why,
+            noRequest && job.id === "E1.01" && job.piece === 0));
         }
       }
       if (e instanceof PackedAudioUnavailable) job.packRetryAtMs = e.retryAtMs;
@@ -1194,6 +1255,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
      *  has gone WANTED_HOLD_SECONDS without being wanted again. */
     want(ids: readonly string[]) {
       if (deps.letGo?.() === true) return;
+      if (askWelcome && ids.includes("E1.01")) askWelcome();
       lapse("");
       const at = clock();
       for (const id of ids) if (manifest.items[id]?.kind === "line") wantedAt.set(keyOf(id, 0), at);
@@ -1239,7 +1301,10 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         return decodeLine(key, id, url, true);
       }
       const existing = inFlight.get(key);
-      if (existing) return existing;
+      if (existing) {
+        if (id === "E1.01" && piece === 0) askWelcome?.();
+        return existing;
+      }
       let job: Job | undefined;
       const qi = queue.findIndex((j) => j.id === id && j.piece === piece);
       if (qi >= 0) job = queue.splice(qi, 1)[0];
