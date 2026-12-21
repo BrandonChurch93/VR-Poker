@@ -180,3 +180,88 @@ it("real player sync joins a private metadata-only source once; hide disconnects
   expect(demand).not.toHaveBeenCalled();
   expect(want).not.toHaveBeenCalled();
 });
+
+// Live cadence with injected events only. No night, table simulation, media,
+// or renderer. The engine publishes after the real sound step's observer.
+import { createEngine } from "../../src/core/engine";
+import type { System } from "../../src/core/world";
+import { menSystems } from "../../src/scenes/sal/puppet/night";
+import { createSoundSystem } from "../../src/sound/system";
+
+function grouped(id: "F1.42" | "F1.43", count: number, raw: number, gap = "") {
+  const a = cut(id), ready = vi.fn(() => gap !== "cold");
+  const g = liveGestures(listFor(a), config, ready, [a])!;
+  const isHit = id === "F1.42";
+  const inject: System = {
+    slot: "things", name: "inputRows", init() {},
+    step(w, _, tick) {
+      if (isHit) {
+        w.things.happened = tick === raw ? [{ what: "hit", id: "die", on: "Donnie", at: point, speed: 2 }] : [];
+      } else {
+        w.game.view = { handNumber: 1, stage: "before_draw", round: "before_draw",
+          seats: { Donnie: { tellsShowing: [] } } } as unknown as World["game"]["view"];
+        w.game.happenings = tick === raw ? [{ kind: "move", tick, hand: 1, seat: "You", move: "raise",
+          round: "before_draw", raisedWhose: "Donnie" }] as unknown as World["game"]["happenings"] : [];
+      }
+    },
+  };
+  const witness: System = { name: "witness", slot: "men", init() {},
+    step(w, _, tick) { stepWitness(w, "Donnie", tick + 1, config); } };
+  const sound = createSoundSystem({ gameSounds: false, thingSounds: [], markSounds: [],
+    observeReach(w) {
+      if (gap === "pause" && w.tick === 1) g.pause();
+      if (gap === "skip" && w.tick === 1) return;
+      if (gap === "duplicate" && w.tick === 1) g.step(w);
+      g.step(w);
+    } });
+  const e = createEngine({ seed: 16401, mode: "live", systems: [inject, ...(isHit ? menSystems() : [witness]), sound] });
+  const w = e.world;
+  w.ui.screen = "seated";
+  w.game.started = true;
+  w.men.Donnie.headDrawn = { p: point, q: [0, 0, 0, 1], halfM: [.1, .1, .1], radiusM: .1, mouth: point };
+  expect(g.read(w, true)).toBeUndefined();
+  expect(e.follow(count * 1000 / clock.tickHz)).toBe(count);
+  expect(w.tick).toBe(count);
+  if (isHit) expect(w.men.Donnie.startledAt).toBe(raw);
+  else expect(w.men.Donnie.witness).toEqual({ id, since: raw + 1 });
+  expect(ready).not.toHaveBeenCalled();
+  const row = g.read(w, true);
+  const cancel = vi.fn();
+  if (row) g.attach(row, cancel);
+  expect(g.read(w, true)).toBeUndefined();
+  expect(e.follow(1000 / clock.tickHz)).toBe(1);
+  expect(g.read(w, true)).toBeUndefined();
+  expect(cancel).not.toHaveBeenCalled();
+  g.pause();
+  expect(cancel).toHaveBeenCalledTimes(row ? 1 : 0);
+  return { row, ready };
+}
+
+for (const id of ["F1.42", "F1.43"] as const) {
+  it.each([1, 2, 3, 4])(id + " exact final onset across %i real engine ticks only", count => {
+    const { row, ready } = grouped(id, count, count - 1);
+    expect(row).toMatchObject({ id, tick: count - 1, offsetTicks: 0, source: "Donnie.mouth" });
+    expect(ready).toHaveBeenCalledTimes(1);
+    if (count > 1) expect(grouped(id, count, count - 2).row).toBeUndefined();
+  });
+  it.each(["pause", "skip", "duplicate", "cold"])(id + " rejects %s within a real four-step batch", gap => {
+    const { row, ready } = grouped(id, 4, 3, gap);
+    expect(row).toBeUndefined();
+    expect(ready).toHaveBeenCalledTimes(gap === "cold" ? 1 : 0);
+  });
+}
+
+it("F1.42 already seen at the raw clock never gets a second opportunity from a step", () => {
+  const a = cut("F1.42"), w = snapshot(a), ready = vi.fn(() => false);
+  const g = liveGestures(listFor(a), config, ready, [a])!;
+  w.tick--;
+  g.read(w, true);
+  w.tick++;
+  expect(g.read(w, true)).toBeUndefined();
+  w.things.happened = [{ what: "hit", id: "die", on: "Donnie", at: point, speed: 2 }];
+  g.step(w);
+  ready.mockReturnValue(true);
+  w.tick++;
+  expect(g.read(w, true)).toBeUndefined();
+  expect(ready).toHaveBeenCalledTimes(1);
+});

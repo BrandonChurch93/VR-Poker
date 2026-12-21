@@ -41,15 +41,39 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
   if (!allowed.length) return;
   const seen = new WeakMap<SoundEvent[], number>();
   let previous: SoundEvent[] | undefined;
+  let frontier = -1, publishedHit: number | null | undefined, hit = -1;
+  let offered: Gesture | undefined;
   let live: { act: Gesture; cancel: () => void } | undefined;
   const stop = () => { live?.cancel(); live = undefined; };
-  const pause = () => { previous = undefined; stop(); };
+  const pause = () => { previous = undefined; frontier = hit = -1; offered = undefined; stop(); };
+  // Sound steps after men, before the engine publishes tick+1. Record
+  // continuity only; never sample, start or retire a voice between draws.
+  function step(w: Readonly<World>) {
+    if (previous !== w.sound.events || w.tick !== frontier || w.mode !== "live" ||
+        w.ui.screen !== "seated" || !w.game.started || w.game.over || w.game.view?.nightOver ||
+        w.game.happenings.some(e => e.kind === "player_left")) {
+      frontier = hit = -1;
+      return;
+    }
+    frontier++;
+    // F1.42 alone uses the raw impact tick. Require the actual new hit
+    // on this step, not a remembered hit, nor one already drawn as such.
+    hit = w.men.Donnie.startledAt === w.tick && publishedHit !== w.tick &&
+      w.things.happened.some(e => e.what === "hit" && e.on === "Donnie") ? w.tick : -1;
+  }
   function read(w: Readonly<World>, open: boolean): SoundEvent | undefined {
+    offered = undefined;
     const log = w.sound.events, t = w.tick, last = seen.get(log);
     if (!Number.isSafeInteger(t) || t < 0 || !open || w.mode !== "live" || w.ui.screen !== "seated" ||
         !w.game.started || w.game.over || w.game.view?.nightOver) { pause(); return; }
     if (previous !== log) pause();
-    const adjacent = previous === log && last !== undefined && t === last + 1;
+    const stepped = frontier === t;
+    const continuous = previous === log && last !== undefined && t > last &&
+      (frontier === last && t === last + 1 || stepped && t - last <= c.clock.maxCatchUpTicks);
+    const impact = hit === t - 1 && w.men.Donnie.startledAt === hit;
+    publishedHit = w.men.Donnie.startledAt;
+    frontier = t;
+    hit = -1;
     previous = log;
     if (last !== undefined && t < last) { pause(); return; }
     seen.set(log, t);
@@ -62,20 +86,26 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
     }
     // First draw, skipped ticks, a seek, a resumed draw or a second draw
     // of this same tick are not onset evidence. A readiness miss is final.
-    if (!adjacent) return;
+    if (!continuous) return;
     for (const a of allowed) {
       const s = w.men[a.man];
       const mouth = s.headDrawn?.mouth;
       if (s.lineId || s.faceLineId || !finiteMouth(mouth)) continue;
-      if (!gesturesAt(w, a.man, c).some(g => g.id === a.id && g.since === t)) continue;
+      // Direct snapshots use the face clock exactly. On an engine step
+      // only the confirmed new raw hit can qualify, never a future stamp.
+      if (a.id === "F1.42" && stepped && !impact) continue;
+      const onset = a.id === "F1.42" && stepped ? t - 1 : t;
+      const act = gesturesAt(w, a.man, c).find(g => g.id === a.id && g.since === onset);
+      if (!act) continue;
       if (!matches(list, a) || !loaded(a.id)) continue;
+      offered = act;
       return { id: a.id, action: "play", kind: "line", loop: false, tick: t - 1, take: 0, gain: 1,
         rate: 1, fadeTicks: 0, offsetTicks: 0, key: "gesture:" + a.man, source: a.man + ".mouth",
         at: [...mouth] };
     }
   }
-  return { read, pause, stop, attach(row: SoundEvent, cancel: () => void) {
-    live = { act: { id: row.id, man: gestureOwners.get(row.id)!, since: row.tick + 1 }, cancel };
+  return { read, step, pause, stop, attach(row: SoundEvent, cancel: () => void) {
+    if (offered?.id === row.id) live = { act: offered, cancel };
   } };
 }
 export type LiveGestures = ReturnType<typeof liveGestures>;

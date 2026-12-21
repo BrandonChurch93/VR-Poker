@@ -282,6 +282,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     ...createSoundSystem({
       observeReach(world) {
         if (sat && world.mode !== "capture") player?.observeReach(world);
+        if (gestures && sat && !visibility.isHidden()) gestures.step(world);
       },
       guard(world) {
         // No game runs without its sound and without a word about it. A capture needs no sound to run:
