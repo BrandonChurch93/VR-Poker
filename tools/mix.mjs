@@ -315,6 +315,46 @@ export const listenerOf = (take, cfg) => {
   return () => seat;
 };
 
+// Only the held flame has this trajectory. Its play names the lighter, not a hand
+// or the nearest thing. worldtake's slices are already local, like soundLogOf's
+// retimed rows. Keep one cursor per play; two uses of a key never share a place.
+const flameTrackOf = (take) => {
+  const slices = take.slices?.things;
+  if (take.format !== "vr-poker-world-take" || !Array.isArray(slices) || !slices.length) return null;
+  const thingId = (name) => typeof name === "string" && name.startsWith("thing:") ? name.slice(6) : "";
+  const valid = (p) => Array.isArray(p) && p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+  return (row) => {
+    if (row.id !== "lighter.flame" || row.key !== row.id || row.kind !== "sound" || !row.loop) return null;
+    let id = thingId(row.source), last = row.at;
+    if (!id || !valid(last)) return null;
+    // Seek to the first audible tick, then visit changed slices in order.
+    const first = Math.max(0, row.tick);
+    let lo = 0, hi = slices.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (slices[mid][0] < first) lo = mid + 1;
+      else hi = mid;
+    }
+    let index = lo - 1;
+    return {
+      set(change) {
+        if (change.source !== null) id = thingId(change.source);
+        if (valid(change.at)) last = change.at;
+      },
+      at(tick, endTick) {
+        // Keep the ignition row's own position. Freeze the offline tail at
+        // the last active position, even if the same item is picked up again.
+        if (!id || tick <= row.tick || (endTick !== null && tick >= endTick)) return last;
+        while (index + 1 < slices.length && slices[index + 1][0] <= tick) index++;
+        const list = slices[index]?.[1]?.list;
+        const item = Array.isArray(list) && list.find((t) => t?.id === id);
+        if (item && item.kind === "lighter" && (item.heldBy === "left" || item.heldBy === "right") && valid(item.p)) last = item.p;
+        return last;
+      },
+    };
+  };
+};
+
 /**
  * The sound log of a take, counted from the take's first tick. A phase0 take (`vr-poker-take`) keeps it as
  * `events`. A take of the game (`vr-poker-world-take`) keeps every sound row of the night so far as `sound`,
@@ -510,7 +550,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck, tape ? cfg.music?.tape?.id : null), ...leastFadeArgs() });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), trackOf: flameTrackOf(take), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck, tape ? cfg.music?.tape?.id : null), ...leastFadeArgs() });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {

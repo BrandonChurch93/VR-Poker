@@ -454,7 +454,7 @@ const staticHandoff = (v, press, perTick, least, rise) => {
  * `silent`: the `play` rows of lines the talk started silent (saidSilent), in the log's order. Such a row is no
  * playing sound: it ends nothing on its key and gives no span to the turn under a voice, as on the page.
  */
-export const voicesOf = (events, ticks) => {
+export const voicesOf = (events, ticks, trackOf = null) => {
   const rows = events.map(plainRow).map((r, i) => ({ ...r, order: i })).sort((a, b) => a.tick - b.tick || a.order - b.order);
   const voices = [];
   const notes = [];
@@ -474,6 +474,8 @@ export const voicesOf = (events, ticks) => {
       }
       if (r.key && playing.has(r.key)) playing.get(r.key).endTick = r.tick;
       const v = { row: r, startTick: r.tick, endTick: null, fadeOutTicks: 0, changes: [{ tick: r.tick, gain: r.gain, at: r.at }] };
+      const track = trackOf?.(r);
+      if (track) v.track = track;
       voices.push(v);
       if (r.key) playing.set(r.key, v);
     } else if (r.action === "stop" || r.action === "set") {
@@ -488,7 +490,9 @@ export const voicesOf = (events, ticks) => {
         playing.delete(r.key);
       } else {
         const last = v.changes[v.changes.length - 1];
-        v.changes.push({ tick: r.tick, gain: r.gain ?? last.gain, at: r.at ?? last.at });
+        // A level-only set has no new place. Keep the original set for the
+        // tracker so it can distinguish that case from an explicit handoff.
+        v.changes.push({ tick: r.tick, gain: r.gain ?? last.gain, at: r.at ?? last.at, ...(v.track ? { set: r } : {}) });
       }
     } else notes.push({ tick: r.tick, id: r.id, note: `action ${r.action} is not play, stop or set; left out` });
   }
@@ -556,8 +560,9 @@ export const duckOf = ({ spans, depthDb, rampSeconds }) => {
 /**
  * The mix. `load(row)` gives one channel of samples at RATE for a row, or null when its file is not there:
  * the row is then logged and skipped. `listener(tick)` is where the player's head is.
+ * Optional trackOf(play) gives one source's set(row) and at(localTick, stopTick), or null.
  */
-export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null, noPlace = "middle", placedDb = placedDbOf, aboveDb = () => 0, leastFadeSeconds = null }) => {
+export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], trackOf = null, bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null, noPlace = "middle", placedDb = placedDbOf, aboveDb = () => 0, leastFadeSeconds = null }) => {
   // `leastFadeSeconds` is the live player's least fade (the lead's B3613 (3)): TUNING.stopFadeSeconds of
   // src/sound/tuning.ts, over which the page ends a sound whose key is stopped or taken again and brings a loop
   // in, where the row asks for less (src/sound/player.ts). The number is the caller's, the page's own; nothing of
@@ -569,9 +574,8 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   // gain in dB on a placed row, both ears alike (M40 (b)); it is laid on after the room is fed, as the page's
   // head model sits after the room's feed. The split between the ears stays equal power.
   if (noPlace !== "middle" && noPlace !== "page") throw new Error(`A row with no place is played "middle" or "page" (NO_PLACE of tools/lib/mixer.mjs), never "${noPlace}".`);
-  const placedAt = (at, tick) => {
+  const placedAt = (at, tick, db = at ? placedDb(at) : 0) => {
     const p = placeOf(at, listener(tick), referenceDistanceM, noPlace);
-    const db = at ? placedDb(at) : 0;
     if (!Number.isFinite(db)) throw new Error("The gain on a placed row is a number of decibels: placedDbOf of tools/lib/mixer.mjs.");
     const lift = Math.pow(10, db / 20);
     return { ...p, left: p.left * lift, right: p.right * lift, placedDb: db };
@@ -613,7 +617,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   // Exclusive dry end by played ordinal. A later use of the key can outlast the file.
   const dryVoiceEnds = [];
   let turnedRows = 0;
-  const { voices, notes, silent: saidSilentRows } = voicesOf(events, ticks);
+  const { voices, notes, silent: saidSilentRows } = voicesOf(events, ticks, trackOf);
   const edge = Math.max(1, Math.round(OWN.edgeFadeSeconds * RATE));
   // The least fall of a sound whose key is stopped or taken again, and the least rise of a loop: the page's number where it is handed in.
   const least = leastFadeSeconds === null ? edge : Math.max(edge, Math.round(leastFadeSeconds * RATE));
@@ -698,8 +702,9 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     if (!v.changes[0].at) rowsWithNoPlace++;
     const falls = fallsWithDistance(cls);
     let level = v.changes[0].gain * (falls ? place.fall : 1);
-    // Keep the last event's place for the report. Only the direct ears follow the listener
-    // between events. Share adjacent tick endpoints; never ask the take for fractional ticks.
+    // Keep the last event's place for the report and its trim for the whole move.
+    // Only the direct ears follow the listener and source. Share adjacent endpoints.
+    const trackedAt = v.track && ((tick) => placedAt(v.track.at(tick, v.endTick), tick, place.placedDb));
     let from = place, to = place, boundary = v.changes[0].tick * perTick;
     let moving = false, power = 0;
     let left = place.left, right = place.right, fall = place.fall;
@@ -711,6 +716,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     for (; n < end; n++) {
       while (change + 1 < v.changes.length && v.changes[change + 1].tick * perTick <= n) {
         change++;
+        v.track?.set(v.changes[change].set);
         place = placedAt(v.changes[change].at, v.changes[change].tick);
         to = place;
         boundary = v.changes[change].tick * perTick;
@@ -719,9 +725,10 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
         const { at, gain } = v.changes[change];
         const tick = Math.floor(n / perTick);
         // A pre-roll or deferred start can first be heard partway through a later tick.
-        from = boundary === tick * perTick || !at ? to : placedAt(at, tick);
+        if (trackedAt && (n === n0 || n === v.changes[change].tick * perTick)) from = trackedAt(tick);
+        else from = boundary === tick * perTick || !at ? to : placedAt(at, tick);
         boundary = at ? (tick + 1) * perTick : Infinity;
-        to = at ? placedAt(at, tick + 1) : from;
+        to = trackedAt ? trackedAt(tick + 1) : at ? placedAt(at, tick + 1) : from;
         left = from.left;
         right = from.right;
         fall = from.fall;
@@ -731,7 +738,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       }
       if (moving) {
         // Normalize the interpolated ear pair to keep equal power, including the placed lift.
-        // Never interpolate a set: both endpoints use the same source and event gain.
+        // Never interpolate a set: both endpoints use the same source ID and event gain.
         const t = 1 - (boundary - n) / perTick;
         const l = from.left + (to.left - from.left) * t;
         const rGain = from.right + (to.right - from.right) * t;
