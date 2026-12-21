@@ -33,3 +33,14 @@ Game-only JPEGs, 1240×696 CSS-pixel crop at (227,57). Times are capture reading
 - 03:39:58.170 seat.jpg — “There he is!” — b91abf695f6c7002ee48271f8b99234e23dadc17ce31d760609d887dff38daf3
 - 03:41:32.865 dial.jpg — raised watch, fingertip and second greeting — eb044e98a70ad6fdf81133c1e355c89540afcb46c3b4ba1641175f7514b2c8b8
 - 03:41:50.663 help.jpg — How to play unfolded after the mouse taps; H was not used. Its ante rule is not a turn prompt — 26e46416b4bf0dc57ba418a4a8e52218c8717d9a4aaaab3ad536b3986c6f0c08
+- 03:44:14.806 conversation.jpg — “The one with the money?” after the watch lowered — 9d76be2be8ae5b192383499c6759a35ad7265a3b54b6012044ed0d352aede924
+
+## Follow-through in the same visit
+
+At 03:42:44 Chrome Page.getPermissionsPolicyState identified the cause in both documents: xr-spatial-tracking allowed=false, locator.blockReason=Header, with the locator pointing to the outer viewer's frame in both cases. This is evidence of an outer viewer header block, not just an empty allow attribute. It does not identify the literal header value.
+
+Comparing only the embedded document's host to the PRIVATE_HOSTS recognizer in src/ui/page/ownpage.ts at the archive base yielded recognized-as-private. No direct navigation was attempted.
+
+One backquote at 03:42:13, followed by W at 03:42:24 after the finger withdrew, left the watch down and the game continuing. “The one with the money?” was visible by 03:44:00. A read-only sample of 12 consecutive animation-frame callback timestamps in the embedded document spanned 250849–289031 ms (11 intervals, 38.182 seconds; about 0.29 callbacks per second). This is the sandbox browser's observed cadence, not a game counter, a headset measurement or a prediction for another machine.
+
+At 03:49:28 the welcome still showed “Sit! You're sitting, good.” No “You: ante” appeared in the observations. No blind A input. Payment, a deal and the next hand remain unverified, not failed.
