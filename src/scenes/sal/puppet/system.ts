@@ -992,6 +992,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     delete s.watched;
     delete s.witness;
+    delete s.witnessRelease;
     delete s.lastLullHand;
     delete s.gesture;
     delete s.replies;

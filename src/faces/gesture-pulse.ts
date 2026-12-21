@@ -11,21 +11,26 @@ const aliases = gestureAliases();
 
 // Audio may follow an already installed visual pair, never the reverse.
 // A fresh canonical file cannot inherit readiness from an earlier pack.
-const ready = new Map<string, Performance>();
+const ready = new Map<string, { act: Performance; seconds: number }>();
 export function installGesturePairs(rows?: ReadonlyMap<string, Performance | null>) {
   if (!rows) return ready.clear();
   for (const [id, alias] of aliases) {
     if (!rows.has(id) && !rows.has(alias)) continue; // another man's bundle
     const act = rows.get(id), pulse = rows.get(alias);
     if (act?.silent && act.id === id && pulse?.id === alias && pulse.man === act.man &&
-        !pulse.silent && pulse.timing.from === "pulses" && !pulse.words.length) ready.set(id, act);
+        !pulse.silent && pulse.timing.from === "pulses" && !pulse.words.length &&
+        Number.isFinite(pulse.seconds) && pulse.seconds > 0) ready.set(id, { act, seconds: pulse.seconds });
     else ready.delete(id);
   }
 }
 
 export function gesturePairReady(id: string): boolean {
-  const act = ready.get(id);
-  return !!act && actFileOf(id) === act;
+  return gestureSeconds(id) !== undefined;
+}
+
+export function gestureSeconds(id: string): number | undefined {
+  const pair = ready.get(id);
+  return pair && actFileOf(id) === pair.act ? pair.seconds : undefined;
 }
 
 /** Read only the cut's baked mouth curves on the original act clock.

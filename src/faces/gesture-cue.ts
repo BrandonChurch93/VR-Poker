@@ -23,15 +23,24 @@ export function gesturesAt(w: Readonly<World>, man: ManName, c: ShowcaseConfig):
 export function gesturesAtTick(w: Readonly<FaceWorld>, man: ManName, c: ShowcaseConfig, t: number): Gesture[] {
   const s = w.men[man], a = s.witness;
   const out: Gesture[] = [];
+  // Private gestures are not scripted "under the line" cues. The talk
+  // steps after the men, so check the very first draw as well as history.
+  if (w.talk.speaking.some(l => l.startTick <= t && l.endTick > t && (l.cutTick ?? Infinity) > t)) return out;
   const add = (id: string, since: number) => {
     if (gestureOwners.get(id) === man && actFileOf(id)?.man === man &&
         Number.isSafeInteger(since) && since >= 0 && since <= t &&
-        firstRowSince(w, man, since - 1, t) === null) out.push({ id, man, since });
+        (["Sal", "Vince", "Donnie"] as const).every(name =>
+          firstRowSince(w, name, since - 1, t) === null)) out.push({ id, man, since });
   };
   for (const f of faceActsAt(w, man, t, c)) if (f.fadeFrom === undefined) add(f.id, f.since);
   const span = Math.round(ACT_SECONDS * c.clock.tickHz);
-  if (a && a.cut == null && t < a.since + span && !hitsKnown(w, man, t, span).length)
-    add(a.id, a.since);
+  const release = s.witnessRelease;
+  const witness = a ?? release;
+  if (witness && a?.cut == null && !hitsKnown(w, man, t, span).length) {
+    const same = release?.id === witness.id && release.since === witness.since;
+    const until = same ? release.until : witness.since + span;
+    if (t < until && (a || t >= witness.since + span)) add(witness.id, witness.since);
+  }
   const b = bodyActClock(w, man, t, c);
   if (b && b.weight > 0 && b.phase >= 0 && b.phase < 1 && (b.cut ?? Infinity) > t) add(b.id, b.since);
   return out;
