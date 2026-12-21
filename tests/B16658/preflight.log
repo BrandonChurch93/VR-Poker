@@ -1,0 +1,26 @@
+2026-12-21T15:47:24Z free=16488837120 threshold=6442450944
+verified clean bce6a38ce4e8fdbc14f8894ad66dc21020ae9c76 tree ea97d8b0adc45c7e26137505df60467a9af4d00d and detached references
+919c022ecd1756c6d6a3236d040d737d4317c0d9 tests/B16641/palm.test.ts
+e2316b6389b25d0989630b199c1355d31de5a1de tests/B16644/dart-draw.test.ts
+d8db72354799033a0ec9b3cf60824268b5234fa3 tests/B16630/vince.test.ts
+f076f23a361ba53e62a3e958ef4ea5a842a7942e tests/B16613/draw-cap.test.ts
+716a399c7655959c0324f43df356249da75213ec tests/B16629/caught-ball.test.ts
+69697d47de37ef5664ee04b659cf9776ab450071 tests/B16590/ball-spatial.test.ts
+8bb56075b0f59dc80c026c4daf6fb37dd489270f tests/B15650/mixed.test.ts
+d43af02b8f34a5a7a7aad791b3370ed62490455f tests/B15638/dual.test.ts
+f053eddff329f6f4c9206a12f7c7d82a00697c1a tests/shop-repeat/handoff.test.ts
+62af60120775fb6533007ea4da8831a29abb68f3 tests/shop.dartserve.test.ts
+c6c35d5b08716cffdda0c5fdd828db4e323e7b15 tests/shop.catch.test.ts
+51429327a0096566dde4f0685fa011a99a6a23a2 tests/shop.stuck.test.ts
+73dd40e4a2b0edd5b89a73eae7122b121aa225e3 tests/shop.bounces.test.ts
+254cacfce76d9ec9cf165faa77822b97b27b8995 tests/shop.ballback.test.ts
+5d00091926a23f8519b0d31a0f411017ebf0a69d tests/dart-hearing/flight.test.ts
+0484d6edd42321c932319831ba8ee6e1ed34d8f1 tests/men.catches.test.ts
+74d2203d47123bfce1a1691c2d62bc0e9521fa5d src/shop/engine.ts
+53b796aad722f2df99d7b2158cca90f049b19572 src/shop/system.ts
+8494bb81bd9ee991a672fe4be14d2b77960a6d1f src/shop/stuck.ts
+c62ed5e5e26159986fb625b57a5c66bbdf105436 src/shop/ballback.ts
+d9042c502568852280612d170129eb712469689f tests/shop.printpicture.rows.ts
+311fe9aedbe1735f976057892739a223459a5644 package-lock.json
+50680b2088df4a6293fa983116fd0d201338a240 tsconfig.json
+fatal: could not open 'vitest.config.ts' for reading: No such file or directory
