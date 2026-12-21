@@ -1,0 +1,80 @@
+{
+  "agent": "stereo_change_referee",
+  "commit": "f61b14f98e931ae7ce7a3dabcb382cad50e67450",
+  "tree": "e38c737f6088b6706aa1483d73efe4b5dab0c2c3",
+  "clean": true,
+  "browser": "159.0.8154.6",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "platform": "linux",
+    "node": "v20.20.2"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "preset": "hand.after-draw",
+  "seed": 1987,
+  "tier": "rough",
+  "pageCanvas": [
+    480,
+    270
+  ],
+  "session": "iwer Meta Quest 3 emulator; local Vite; not hardware",
+  "first": "hand",
+  "stage": "4-end",
+  "tick": 7164,
+  "frame": 233,
+  "kinds": {
+    "left": "controller",
+    "right": "controller"
+  },
+  "mode": "controller",
+  "pending": {
+    "actor": "Vince",
+    "what": "turn"
+  },
+  "due": 20,
+  "past": 0,
+  "cash": 170,
+  "pot": 80,
+  "total": 800,
+  "left": null,
+  "right": null,
+  "pinch": 0,
+  "wr": [
+    -0.166724,
+    0.8439196,
+    0.1735409
+  ],
+  "stacks": [
+    [
+      "stack.You.12",
+      null,
+      [
+        -0.095,
+        0.755,
+        0.065
+      ],
+      true,
+      "pot"
+    ],
+    [
+      "stack.You.13",
+      null,
+      [
+        -0.0950001,
+        0.761,
+        0.065
+      ],
+      true,
+      "pot"
+    ]
+  ],
+  "format": [
+    1280,
+    720
+  ],
+  "file": "hand-4-end.jpg",
+  "bytes": 551317,
+  "sha256": "9750434e3d87a1ba70ffab3698d0d4b48865aeba9788aaa6e5bd1828e2306128",
+  "made": "12/20/2026, 5:50:39 PM MT"
+}
