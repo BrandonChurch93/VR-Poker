@@ -29,6 +29,7 @@ it("a catch of the open tonic is not a second man's repair", async () => {
   const words:{id:string;who:string;cue?:number;at:number}[]=[];
   const gestures=new Map<string,{who:string;event?:string;cue:number;at:number}>();
   const moves:{event:string;man:unknown;cue?:number}[]=[];
+  const cards=new Set<string>();
   n.setSource({name:"scripted",at(tick,world) {
     const input=hands.at(tick,world);
     if (buy<2 && world.game.pending?.actor==="You" && world.game.pending.what==="ante") {
@@ -45,16 +46,21 @@ it("a catch of the open tonic is not a second man's repair", async () => {
       const events=shop.dispatchedEvents();
       for (;seen<events.length;seen++) {
         const r=events[seen];
-        const t=thing(r.event.startsWith("use.tonic")?bottle:pair);
+        const t=thing(r.event.includes("tonic")?bottle:pair);
         const m=r.man==="Vince" || r.man==="Donnie" ? r.man : null;
         say("dispatch",{r,bank:bank(),hair:w.shop.hair,t:t&&[t.id,t.kind,t.data.bought,t.heldBy,t.p],
-          head:m&&head(m).p,blend:t?.heldBy&&w.hands[t.heldBy].gripBlend,trigger:e.lastInputs!.hands.right.pinch});
+          head:m&&head(m).p,blend:t?.heldBy&&w.hands[t.heldBy].gripBlend,
+          triggers:[e.lastInputs!.hands.left.pinch,e.lastInputs!.hands.right.pinch]});
       }
       for (const h of w.game.happenings) if (h.kind==="thing_done" && /^use\.(clippers|tonic)\./.test(h.name))
         moves.push({event:h.name,man:h.man,cue:h.happenedTick});
       for (const l of w.talk.started) if (l.lineId.startsWith("G5.")) {
         words.push({id:l.lineId,who:l.speaker,cue:l.setOffTick,at:l.startTick});
-        say("spoken",words.at(-1));
+        say("spoken",{...words.at(-1),end:l.endTick,hair:cuts(),notLoaded:l.notLoaded});
+      }
+      for(const cap of w.ui.captions) if(cap.lineId.startsWith("G5.") && !cards.has(cap.lineId+cap.text)) {
+        cards.add(cap.lineId+cap.text);
+        say("caption",{tick:w.tick-1,id:cap.lineId,who:cap.speaker,text:cap.text,hair:cuts(),p:cap.place?.p});
       }
       for (const who of ["Donnie","Vince"] as const) {
         const g=w.men[who].gesture;
@@ -135,27 +141,43 @@ it("a catch of the open tonic is not a second man's repair", async () => {
   step(7);report("above");
   expect(distance()).toBeGreaterThan(.4);
   expect(distance()).toBeLessThan(.438);
-  const heldAt=w.hands.more.right.real.p.slice();
   const before=uses().length;
   squeeze=0;
+  // Trial 2: 130 mm palm gap, outside the 80+42 mm grip. Follow the
+  // falling glass for two ticks only while empty, then stop before closing.
   for(let i=0;i<8;i++){
+    if(i===1 || i===2) {
+      expect(t.heldBy).toBeNull();
+      expect(w.hands.right.holds).toBeNull();
+      wrist.right={...wrist.right,p:add(wrist.right.p,[0,-.0325,0])};
+    }
     step();report("fall");
     if(distance()<.391 && i>=3) break;
   }
   expect(t.where).toBe("air");
   expect(distance()).toBeLessThan(.4);
+  const heldAt=w.hands.more.right.real.p.slice();
+  expect(w.hands.more.right.v).toEqual([0,0,0]);
   squeeze=1;
   step();report("catch");
   expect(t.heldBy).toBe("right");
   expect(w.hands.right.gripBlend).toBeLessThan(1);
-  step(32);report("seated");
+  for(let i=0;i<32;i++){
+    expect(w.hands.more.right.real.p).toEqual(heldAt);
+    expect(w.hands.more.right.v).toEqual([0,0,0]);
+    expect(e.lastInputs!.hands.right.pinch).toBe(0);
+    step();
+  }
+  report("seated");
   expect(w.hands.more.right.real.p).toEqual(heldAt);
   expect(w.hands.right.gripBlend).toBe(1);
   expect.soft(cuts(),"gravity never repairs").toEqual([true,false]);
   expect.soft(uses().slice(before),"no use at catch").toEqual([]);
   const intended=w.tick;
   steer(add(head("Vince").p,[0,.28,0]),15);
-  step(500);
+  step(1000);
+  say("audio events",w.sound.events.filter(s=>s.id.startsWith("G5.") || s.id.startsWith("tonic.")));
+  say("captions enabled",w.ui.captionsOn);
   say("result",{start,bank:bank(),orders:orders(),intended,uses:uses(),moves,words,acts:[...gestures]});
   expect.soft(uses().at(-1)!.dispatchedTick).toBeGreaterThanOrEqual(intended);
   expect.soft(cuts()).toEqual([false,false]);
