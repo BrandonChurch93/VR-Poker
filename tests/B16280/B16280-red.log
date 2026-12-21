@@ -1,0 +1,73 @@
+B16280 #2 red 90/180
+2026-12-21T11:18:05,186869386+00:00
+  PID  PGID
+10874 10872
+da12cd93f7c7b77e222223262185cce4eadb6a9e
+6c139d184fad81105270777dd1415a03ce867118
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10305277952 15822524416  40% /
+
+ RUN  v4.1.12 /home/user/workspace/out/work/B16280
+
+stdout | tests/B16280/spray.test.ts > follows the squeezed can across center, transfers the single voice and freezes each release
+projection 857a8077f28c622c79d1a417112d2090b3aa96bca3da98850dd26d4871abfeac start 1200 rows [{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.24,0.98,0.5],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1320,"action":"stop","id":"spray.stream","kind":"sound","at":[0.24,0.98,0.5],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1320,"action":"play","id":"spray.stream","kind":"sound","at":[0.19200000000000012,0.98,0.39],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1410,"action":"stop","id":"spray.stream","kind":"sound","at":[0.24,0.98,0.39],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3}]
+right over left dB [
+  7.938470553745594,
+  7.938470545076598,
+  5.07314435533058,
+  5.073144354200087
+] stereo SHA256 91a4ee3cfc31e8909fed13cc782aadbc7c64dfaad0253437ac32bf9bd52bcd9c
+
+ × |unit| tests/B16280/spray.test.ts > follows the squeezed can across center, transfers the single voice and freezes each release 544ms
+   → expected [ 1, 1, 1, 1 ] to deeply equal [ 1, -1, 1, -1 ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16280/spray.test.ts > follows the squeezed can across center, transfers the single voice and freezes each release
+AssertionError: expected [ 1, 1, 1, 1 ] to deeply equal [ 1, -1, 1, -1 ]
+
+- Expected
++ Received
+
+  [
+    1,
+-   -1,
+    1,
+-   -1,
++   1,
++   1,
+  ]
+
+ ❯ tests/B16280/spray.test.ts:97:44
+     95|   console.log("right over left dB", balance, "stereo SHA256", createHa…
+     96|   expect(power(m.left, 220, ticks) + power(m.right, 220, ticks)).toBe(…
+     97|   expect(balance.map(db => Math.sign(db))).toEqual([1, -1, 1, -1]);
+       |                                            ^
+     98|   const rows = soundLogOf(take);
+     99|   for (const i of [0, 2]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  11:18:07
+   Duration  4.82s (transform 3.29s, setup 0ms, import 4.11s, tests 546ms, environment 0ms)
+
+2026-12-21T11:18:12,416189364+00:00
+exit 1
