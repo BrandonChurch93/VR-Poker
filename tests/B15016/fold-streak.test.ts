@@ -45,7 +45,8 @@ it("25-joint hands: Sal distinguishes the free fold from folds five and eight", 
   let added = 0, checked = 0;
   function step(n: number, done = () => false) {
     for (let i = 0; i < n && !done(); i++) {
-      const tick = w.tick;
+      // Unlike talk.started, the sound log is append-only across ticks.
+      const tick = w.tick, before = w.sound.events.length;
       e.step(1);
       for (const m of w.hands.moves) {
         if (m.do === "push_stacks") {
@@ -94,7 +95,7 @@ it("25-joint hands: Sal distinguishes the free fold from folds five and eight", 
         expect(w.talk.speaking.some(s => s.lineId === l.lineId)).toBe(true);
         lines.push({ ...l });
       }
-      for (const p of w.sound.events) if (p.kind === "line" && p.action === "play" && p.id.startsWith("B4.")) {
+      for (const p of w.sound.events.slice(before)) if (p.kind === "line" && p.action === "play" && p.id.startsWith("B4.")) {
         expect(p.tick).toBe(tick);
         expect(p.silent).not.toBe(true);
         expect(p.gain).toBeGreaterThan(0);
