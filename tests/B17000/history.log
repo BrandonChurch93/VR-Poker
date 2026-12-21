@@ -1,0 +1,69 @@
+Mon Dec 21 19:48:59 UTC 2026
+fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3
+100644 blob 3680d4708f9336663f9bd495a272dfaaa25ed015	audio/LEDGER.csv
+100644 blob 995b8ec3874b0002c3768ff1189e0832431bd97b	audio/records/MISSING-TAKES.md
+100644 blob df4b6077901b81262c8817db2d7f251868d54d63	audio/records/talk.F1.15.md
+100644 blob d491099e2af4c91487c2b1c08cf4ab131ad4f07d	audio/records/talk.F1.17.md
+100644 blob 07101fb0fa02645c3c55a3c38ca3168f64ddf063	audio/trials/b4285/README.md
+100644 blob 533763beac05eddac331f8308d10703b40271964	audio/trials/b4493/README.md
+100644 blob e6dc65247d33cb89e968777925192ced0ee08739	audio/trials/b4697/README.md
+100644 blob 54566e61340e4d53602a993d4de28f6f2056fea9	parts/PARTS.json
+100644 blob c6816c8153126ecab13ea1157950b1a9bbeb37aa	public/audio/manifest.json
+100644 blob 44b995637b2abb434585e5d2236ce7d5f8cd7549	public/faces/F1.15.json
+100644 blob 85b2d9fcb3d8b46904c83890c0b23d2536307a21	public/faces/F1.17.json
+100644 blob 37117b965a4cb96a91303351165086b9a553a56d	public/faces/F1.21.json
+100644 blob 8c0cf3d509a2c061f01256b40f9d6340e2ca4a7b	public/faces/F1.28.json
+100644 blob a8de3de074270aef5b00e3cc000f89d991bdc2d3	public/faces/F1.30.json
+100644 blob cc20fc5c9e277cad2e8f141695c1a5c6a01d9721	audio/sfx/cuts/cards.overhand.piece1.wav
+100644 blob 1532042ab61b034867670888105324a9a773a49d	audio/sfx/cuts/cards.riffle.piece1.wav
+100644 blob 5818b9aad68e142caec2ac5e92da0b94393d6979	audio/sfx/cuts/cards.riffle.piece2.wav
+100644 blob 82f2cce4c238f36fdad0350ebdaa83ac60f07597	audio/sfx/cuts/glass.down_felt.piece1.wav
+100644 blob 88866b16c0c5bc5432197c5067e8450b17aa3fd9	audio/sfx/cuts/glass.down_felt.piece2.wav
+100644 blob 9b1e8f8190a5ab3cc62acd9d919be618b84291a4	audio/sfx/cuts/glass.down_felt.piece3.wav
+100644 blob 69d794b776d9d27abd989f3d943baccc0ea717d3	audio/sfx/cuts/glass.down_felt.piece4.wav
+100644 blob cc20fc5c9e277cad2e8f141695c1a5c6a01d9721	audio/sfx/source/cards.overhand.take1.wav
+100644 blob 1532042ab61b034867670888105324a9a773a49d	audio/sfx/source/cards.riffle.take1.wav
+100644 blob 5818b9aad68e142caec2ac5e92da0b94393d6979	audio/sfx/source/cards.riffle.take2.wav
+100644 blob 16a28bcb2517b9bd1a352cfec575e4c5093791e9	audio/sfx/source/glass.down_felt.piece1.wav
+100644 blob e5c0403c8e2f52199e202f752c9838a8c2cfa6bc	audio/sfx/source/glass.down_felt.piece2.wav
+100644 blob 135957345dc68fa1b618379ac1f61f1ebb1c7dcf	audio/sfx/source/glass.down_felt.piece3.wav
+100644 blob fbf90bf4b140d4cfa6ad6cfb9727dc9acccba0ba	audio/sfx/source/glass.down_felt.piece4.wav
+100644 blob 9c0459dd91fe25237107d75f3ace9e81477b4f7a	audio/voice/cuts/D2.r04.wav
+100644 blob dd4291221f20e6320ae1d37ba4cc260c2cfd039c	audio/voice/cuts/F1.17.json
+100644 blob 4b15a0902373c09853ede071156439b9d224fc38	audio/voice/cuts/F1.17.wav
+100644 blob f251a5688b8ad5b746176fdc54c5b62a4b87b87f	audio/voice/source/F1.15.take1.json
+100644 blob 6950e1564e1488916c4b4d70e3a2827815a8a015	audio/voice/source/F1.15.take1.remake.json
+100644 blob 572188400f661f8ef30e1a6d7be49aec155ad59b	audio/voice/source/F1.15.take1.remake.wav
+100644 blob 495e828bd6e57843df5e681f349e7d786d5fd459	audio/voice/source/F1.15.take1.wav
+100644 blob a11d09336d396bc7b3c288ca29b292d25279fd31	audio/voice/source/F1.17.take1.fourth.json
+100644 blob f02290f4a19145c259f7d0a4d61e6531d57eefc7	audio/voice/source/F1.17.take1.fourth.wav
+100644 blob 5797ad8039fa4827bdce9036733a9e2a106238be	audio/voice/source/F1.17.take1.json
+100644 blob c7b246361782135cb7b94f245133bc5d0e63ca1b	audio/voice/source/F1.17.take1.remake.json
+100644 blob 64f34e5f0073bec09f145df2c2e90d9f4d10a076	audio/voice/source/F1.17.take1.remake.wav
+100644 blob fad055523fa4faaf36a6582c18027dab5753aec9	audio/voice/source/F1.17.take1.third.json
+100644 blob f3662df28bdbccdf7af024de7b92e681084f46d4	audio/voice/source/F1.17.take1.third.wav
+100644 blob f4db04751cb821c80bc25990ecf65a7c18aa5de0	audio/voice/source/F1.17.take1.wav
+| `F1.15` | Sal's voice, eleven_v4, a sound with no word | humming a few notes, badly, while he shuffles | 51 characters as the kit sends it (`[humming a few notes, badly, while he shuffles] ...`) | 51 | 22 | 2 calls, 16 credits | two takes bought, neither passed the hum rule (2 notes and 0 notes; the rule asks 3); both kept, none shipped; a third call needs the lead's word (B4243, B4253) |
+| `F1.17` | Vince's voice, eleven_v4, a sound with no word | one breath out through the nose; this is Vince laughing | 37 characters as the kit sends it (`[one breath out through the nose] ...`) | 37 | 16 | 4 calls, 42 credits | four takes bought; the fourth shipped and was taken out of the list: pitched where the script asks a breath; the cue D2.r04 stands in for it (B4697 (3)) |
+| `F1.21` | Vince's voice, eleven_v4, a sound with no word | a slow breath in through the teeth; at somebody's bad beat | 40 characters as the kit sends it (`[a slow breath in through the teeth] ...`) | 40 | 18 | 0 calls, 0 credits | held: no syllable on the config's list for a breath in (B846 (2)); no string written |
+| `F1.28` | Vince's voice, eleven_v4, a sound with no word | the toothpick clicking against his teeth | 46 characters as the kit sends it (`[the toothpick clicking against his teeth] ...`) | 46 | 20 | 0 calls, 0 credits | a thing's sound, not a voice (B846 (2), B854 (4)): bought only when its row is in sound/sounds.json (the lead's file) and an act can play it (B4155) |
+| `F1.30` | Vince's voice, eleven_v4, a sound with no word | a sip and a quiet swallow | 31 characters as the kit sends it (`[a sip and a quiet swallow] ...`) | 31 | 14 | 0 calls, 0 credits | a thing's sound, not a voice (B846 (2), B854 (4)); waits for a line of the men's rule for a sip at the glass (B4155); no string written |
+audio/records/talk.F1.17.md:34:  - FAIL: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2)): MEASURED on the cut (2.180 s): 2 bursts of 0.72, 0.48 s, gaps of 0.60 s. It is named stop-start, as Vince's old cut is, by (a) a silence of 0.60 s, 0.5 s or longer; (c) a silence of 0.60 s beside a burst of 0.48 s, shorter than 0.6 s. Not kept without a second take (the lead's mail B612 (2), Dec 5, 2026: the lead's own decision, a first sort and not a judgement of how a take sounds). Beside it, the same measure: Vince's old cut (2.54 s) 4 bursts of 0.19, 0.09, 0.06, 0.11 s, gaps of 0.54, 0.56, 0.66 s, named by a, b, c, d; version A (2.08 s) 1 burst of 1.93 s, no gap, not named; version B (4.13 s) 3 bursts of 1.93, 1.55, 0.11 s, gaps of 0.20, 0.16 s, not named; version C (3.91 s) 2 bursts of 0.75, 2.81 s, gaps of 0.18 s, not named. Counted in slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined (the lead's mails B582 (1) and B591, Dec 5, 2026). UNKNOWN how it sounds
+audio/records/talk.F1.17.md:70:  - FAIL: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2)): MEASURED on the cut (2.190 s): 2 bursts of 0.75, 0.48 s, gaps of 0.65 s. It is named stop-start, as Vince's old cut is, by (a) a silence of 0.65 s, 0.5 s or longer; (c) a silence of 0.65 s beside a burst of 0.48 s, shorter than 0.6 s. Not kept without a second take (the lead's mail B612 (2), Dec 5, 2026: the lead's own decision, a first sort and not a judgement of how a take sounds). Beside it, the same measure: Vince's old cut (2.54 s) 4 bursts of 0.19, 0.09, 0.06, 0.11 s, gaps of 0.54, 0.56, 0.66 s, named by a, b, c, d; version A (2.08 s) 1 burst of 1.93 s, no gap, not named; version B (4.13 s) 3 bursts of 1.93, 1.55, 0.11 s, gaps of 0.20, 0.16 s, not named; version C (3.91 s) 2 bursts of 0.75, 2.81 s, gaps of 0.18 s, not named. Counted in slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined (the lead's mails B582 (1) and B591, Dec 5, 2026). UNKNOWN how it sounds
+audio/records/talk.F1.17.md:106:  - FAIL: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2)): MEASURED on the cut (0.940 s): 2 bursts of 0.15, 0.21 s, gaps of 0.29 s. It is named stop-start, as Vince's old cut is, by (d) bursts shorter than 0.25 s make 100 in 100 of the voiced time, over 15. Not kept without a second take (the lead's mail B612 (2), Dec 5, 2026: the lead's own decision, a first sort and not a judgement of how a take sounds). Beside it, the same measure: Vince's old cut (2.54 s) 4 bursts of 0.19, 0.09, 0.06, 0.11 s, gaps of 0.54, 0.56, 0.66 s, named by a, b, c, d; version A (2.08 s) 1 burst of 1.93 s, no gap, not named; version B (4.13 s) 3 bursts of 1.93, 1.55, 0.11 s, gaps of 0.20, 0.16 s, not named; version C (3.91 s) 2 bursts of 0.75, 2.81 s, gaps of 0.18 s, not named. Counted in slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined (the lead's mails B582 (1) and B591, Dec 5, 2026). UNKNOWN how it sounds
+audio/records/talk.F1.17.md:144:- KEPT under `audio/voice/cuts/` (16-bit WAV at the scene's own rate, a 5 ms fade at both ends placed in the silence): F1.17 (sha256 8c428abcf2a74695)
+audio/records/talk.F1.15.md:35:  - FAIL: a hum is a hum by the rule of its kind: no word heard, three notes or more, no silence over 0.6 s, the whole inside the row's length (humFaults): MEASURED on the cut (1.660 s; the row's length 3.53 s): 2 notes (117 Hz 0.11 to 0.28 s; 166 Hz 0.46 to 0.59 s); 1 burst of 1.41 s, no gap. Not a hum by the rule: 2 notes, under 3: a note is 0.12 s or more of voiced sound held within 0.5 of a semitone, not sliding over 3 semitones a second (the lead's mail B4173 (5), Dec 8, 2026). A note is a held pitch as counted; whether it is a tune is UNKNOWN
+audio/records/talk.F1.15.md:72:  - FAIL: a hum is a hum by the rule of its kind: no word heard, three notes or more, no silence over 0.6 s, the whole inside the row's length (humFaults): MEASURED on the cut (1.470 s; the row's length 3.53 s): 0 notes; 1 burst of 0.82 s, no gap. Not a hum by the rule: 0 notes, under 3: a note is 0.12 s or more of voiced sound held within 0.5 of a semitone, not sliding over 3 semitones a second (the lead's mail B4173 (5), Dec 8, 2026). A note is a held pitch as counted; whether it is a tune is UNKNOWN
+audio/trials/b4697/README.md:  - 1.240 to 2.110 s: F1.17's cut, `audio/voice/cuts/F1.17.wav`, of the take `F1.17.take1.fourth` (sent as `[faint] Hmm.`, Vince's voice, `eleven_v4`, no setting; bought Dec 8, 2026, 8:17:42 PM MT, 5 credits), 0.870 s. MEASURED: 54 of 149 sounding frames have a pitch found (36 in 100, median 90 Hz); 1 burst of 0.27 s; -25.4 LUFS, loudest sample -12.0 dB. The script asks "one breath out through the nose" for this row: NOT MET by name (the lead's B4697 (3)); the take is out of the game's list on his word (`pipeline/sound/rest/out-on-the-leads-word.json`) and its files stay in the tree.
+audio/trials/b4285/README.md:STATED by the lead (B4285): "The hum counter stands as written; no number of it moves after the prints", "F1.15 has no take that passed, no third call, F1.40 is not bought", "Only Brandon's ear can say what a hum of a few notes is", "neither take ships unless he says so".
+"Dec 7, 2026, 12:17:33 PM MT",F1.17,voice,eleven_v4,37,17,16,25181
+"Dec 7, 2026, 12:18:59 PM MT",F1.17,voice,eleven_v4,37,17,16,25257
+"Dec 8, 2026, 4:54:15 PM MT",F1.15,voice,eleven_v4,21,10,9,25343
+"Dec 8, 2026, 5:22:01 PM MT",F1.15,voice,eleven_v4,17,8,7,25350
+"Dec 8, 2026, 8:14:19 PM MT",F1.17,voice,eleven_v4,12,6,5,25375
+"Dec 8, 2026, 8:17:42 PM MT",F1.17,voice,eleven_v4,12,6,5,25395
+8840:     "id": "D2.r04",
+8841-     "kind": "cue",
+8842-     "speaker": "Vince",
+8843-     "lands": "under the line",
+8844-     "repeat": "once",
