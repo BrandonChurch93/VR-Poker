@@ -1,0 +1,25 @@
+c69181051ebf7bdacd3e29fc512e4debe397b0006c25b08ede74974b8087e8a7 THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+152279b0353818b9b9b0ad9f70178c54fc631aab77c33d91c71212143ab723a9 THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+ante 9a307b8df1e0eca6ccafdb4deaa33f76cda6541264827f8a46f3f400768fb82d 3239454eb0cc91a3b9d371b60e3152f78e85b4124dd5aef2f7b408e1a08091b8 {"before":{"tick":731,"action":"play","id":"money.push","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.168328,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"after":{"tick":731,"action":"play","id":"money.push","kind":"sound","at":[-0.045,0.743,0.06],"source":"seat:You","gain":0.168328,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"drop":{"tick":731,"action":"play","id":"money.drop","kind":"sound","at":[-0.27,0.743,0.31],"source":null,"gain":0.638089,"take":3,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+raise 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 de6d940930dafc19a873533c4a0bb8c7b69c491bef9ce6bc62a6e0cd65c24cc9 {"before":{"tick":731,"action":"play","id":"money.push","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.367126,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"after":{"tick":731,"action":"play","id":"money.push","kind":"sound","at":[0.027500000000000004,0.746,0.06],"source":"seat:You","gain":0.367126,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"drop":{"tick":731,"action":"play","id":"money.drop","kind":"sound","at":[-0.27,0.743,0.31],"source":null,"gain":0.638089,"take":3,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+autoplay 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+shortcutReceipt 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+shortcutPress 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+movePress 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+roll 0407bc26df0139e58f284e948bd8e35d78b9c8e9e1099bb9fbe997f5e4387e53 0407bc26df0139e58f284e948bd8e35d78b9c8e9e1099bb9fbe997f5e4387e53 identical
+surplus 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+change 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+rollBroken 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+duplicateReader 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+duplicateObject 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+lostId 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+otherSeat 18780b78380d9f97ab15537a951e7b024d9be0f04e2deb2a3105ceb3cd1de52b 18780b78380d9f97ab15537a951e7b024d9be0f04e2deb2a3105ceb3cd1de52b identical
+noPayment 4d5b6e387f4770e5e157535a58ec7b81abc9132bd7896b37d536a80615ea61d2 4d5b6e387f4770e5e157535a58ec7b81abc9132bd7896b37d536a80615ea61d2 identical
+missingStamp 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+staleStamp 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+outsidePrefix 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+unsettled 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+mixed 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+stillOwned 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+inFlight 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 97e1340204d6c249d010760e2736f01c7f86a7cfed99d14c150bb04e9998bf56 identical
+PASS 22 paired cases
