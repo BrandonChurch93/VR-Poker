@@ -18,8 +18,8 @@ const coords = (p: Vector3) => p.toArray().map(mm);
 const log = (x: unknown) => console.log("CONTACT", JSON.stringify(x));
 const clip = SAL_ANTE_RAP.clip;
 
-// B16367's isolated game event, not a pose override. A second inbox case
-// interrupts AFTER the played tap, rather than entering from a lean.
+// B16367's isolated game event, not a pose override. Inbox cases enter
+// from a lean or interrupt immediately before/after the played tap.
 function run(hand: number, since: number, lean = 0) {
   const { systems } = makeSystems({ config, playerByHands: false });
   const engine = createEngine({ seed: 47 + hand, mode: "capture", config, systems: systems.map(s => s.name !== "game" ? s : {
@@ -37,8 +37,9 @@ function run(hand: number, since: number, lean = 0) {
   }
   const rows = w.sound.events.filter(e => e.id === "table.knock" && e.source === "seat:Sal" && e.action === "play");
   log({hand, since, lean, rows, state:hash(w)});
-  expect.soft(rows.map(r => r.tick)).toEqual(hand % 3 === 2 ? [since + 28] : []);
-  return {hand, since, lean, frames, rows};
+  const early = lean > since && lean < since + 28;
+  expect.soft(rows.map(r => r.tick)).toEqual(hand % 3 === 2 && !early ? [since + 28] : []);
+  return {hand, since, lean, frames, rows, early};
 }
 
 function probe(man: BuiltSal) {
@@ -97,14 +98,16 @@ function probe(man: BuiltSal) {
 it("measures Sal's recorded ante downs, mix, cuts and seeks on both joined tiers", async () => {
   await readTheList();
   run(1,60); run(3,60);
-  const runs = [run(2,60),run(5,80),run(8,100),run(2,60,8),run(2,60,91)];
+  const runs = [run(2,60),run(5,80),run(8,100),run(2,60,8),run(2,60,83),run(2,60,91)];
   for (const tier of ["rough","film"] as const) {
     const man = await joinFromDisk(tier);
     seatSal(man,config);
     try {
       const read = probe(man);
-      for (const {hand,since,lean,frames,rows} of runs) {
-        const cue = new Vector3(...rows[0]!.at!);
+      for (const {hand,since,lean,frames,rows,early} of runs) {
+        // In the silent control there is no cue; use the uncut seat
+        // coordinate only as a reference, not as evidence of a sound.
+        const cue = new Vector3(...(rows[0]?.at ?? runs[0].rows[0]!.at!));
         const direct = read(frames[29],cue);
         const later = read(frames[53],cue);
         const seek = read(frames[29],cue);
@@ -124,10 +127,20 @@ it("measures Sal's recorded ante downs, mix, cuts and seeks on both joined tiers
         log({summary:true,tier,hand,lean,max:mm(max),at,ground,rail,prop,seek:direct.pose===seek.pose});
         expect.soft(max).toBeLessThan(.060);
         expect.soft(Math.min(ground,rail,prop)).toBeGreaterThanOrEqual(0);
+        if (lean>since) {
+          expect.soft(later.name).not.toBe(clip);
+          expect.soft(later.above).toBeGreaterThan(5);
+        } else {
+          expect.soft(later.name).toBe(clip);
+          expect.soft(later.step).toBe(13);
+        }
+        if (early) {
+          expect.soft(direct.name).not.toBe(clip);
+          expect.soft(direct.above).toBeGreaterThan(5);
+          continue;
+        }
         expect.soft(direct.name).toBe(clip);
         expect.soft(direct.step).toBe(7);
-        if (lean>since) expect.soft(later.name).not.toBe(clip);
-        else expect.soft(later.step).toBe(13);
         for (const down of lean>since ? [direct] : [direct,later]) {
           expect.soft(down.above).toBeGreaterThanOrEqual(1);
           expect.soft(down.above).toBeLessThanOrEqual(2);

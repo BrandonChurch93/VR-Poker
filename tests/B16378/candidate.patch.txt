@@ -1,0 +1,175 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 908b612d..7686b3a8 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -14,6 +14,8 @@ import { USES_LOOK } from "../../../shop/uses";
+ import { cigarRootOf, cigarTipOf } from "./measure";
+ import { carryCigar } from "./cigarcarry";
+ import { deckCut } from "../../table/packet";
++import { placeOf } from "../../table/layout";
++import { hasKind, kindOf } from "../../table/kinds";
+ import dealRecord from "./record.seated.film.json";
+ import { makeLinePlay } from "../../men/lineplay";
+ import { makeCashReach } from "./cashreach";
+@@ -48,7 +50,7 @@ import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPla
+ import { KEYS_TAKE, keysLeanAt, keysMendAt, keysPlanAt, keysTakeIn, keysTurnAt } from "./keys";
+ import { rollBreakIn, rollBreakLeanAt, rollBreakMendAt, rollBreakPlanAt } from "./rollbreak";
+ import { chestSquareAt, NO_CHEST_SQUARE, squaredYawOf, type ChestSquare } from "./chestsquare";
+-import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
++import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch, type SipWorld } from "./sip";
+ import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
+ import { makeHeadFit } from "./headfit";
+ import { askCheck, posedCheck } from "./posedcheck";
+@@ -1153,6 +1155,111 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     liftBlendClearance(undefined, 0, restRightWeightAt(name, step));
+   };
+   const sipRig = makeSipRig(root, body, head, clips, pose, k);
++  // The money guard deliberately covers a whole rectangle. On this one rap,
++  // land on the open strip between the packet and the rail instead. Keep the
++  // recorded curl. Measure this tier's skin, including the mixed first down.
++  const rapName = "sal.action.call-the-ante.2";
++  let rapSkin: (Pad & { finger: boolean })[] | undefined;
++  const rapPoints = () => {
++    if (rapSkin) return rapSkin;
++    const points: (Pad & { finger: boolean })[] = [];
++    options.body.traverse(o => {
++      const mesh = o as THREE.SkinnedMesh;
++      if (!mesh.isSkinnedMesh) return;
++      const index = mesh.geometry.getAttribute("skinIndex"), weights = mesh.geometry.getAttribute("skinWeight");
++      const groups = mesh.skeleton.bones.map(b => /^(hand|thumb|index|middle|ring|little)(_\d)?_R$/.test(b.name) ? 2 : b.name === "forearm_R" ? 1 : 0);
++      for (let i = 0; i < index.count; i++) {
++        let best = 0, arm = 0;
++        for (let j = 0; j < 4; j++) {
++          if (weights.getComponent(i, j) > weights.getComponent(i, best)) best = j;
++          if (groups[index.getComponent(i, j)]) arm += weights.getComponent(i, j);
++        }
++        if (arm > 0.01) points.push({ mesh, i, finger: groups[index.getComponent(i, best)] === 2 });
++      }
++    });
++    return rapSkin = points;
++  };
++  const rapTurn = new THREE.Quaternion(), rapParent = new THREE.Quaternion();
++  const rapTarget = new THREE.Vector3(), rapOrigin = new THREE.Vector3();
++  const rapSaved = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
++  // Recorded up/down/up/down at 4/7/10/13. The envelope returns to zero
++  // before the palm opens. All distances are metres, in room space.
++  const rapHeight = [0, 0, 0.085, 0.07, 0.054, 0.045, 0.023, SKIN_OVER_M, 0.024, 0.045, 0.054, 0.045, 0.023, SKIN_OVER_M, 0.028, 0.055, 0.08, 0.1];
++  const rapAt = (step: number, share: number, world: SipWorld, way: readonly MoneyOnWay[]) => {
++    if (step < 2 || step >= rapHeight.length) return;
++    const arm = reachArms[1]!, { upper, fore, hand } = arm;
++    if (!upper || !fore || !hand?.parent) return;
++    const points = rapPoints();
++    const u = share * smoothstep01((step - 1) / 5) * smoothstep01((18 - step) / 5);
++    const [x, z] = placeOf("deck").at, [width, thick, depth] = kindOf("card").size;
++    const edge = z - depth / 2, deckTop = feltY + 52 * thick;
++    root.updateMatrixWorld(true);
++    const joints = [upper, fore, hand];
++    joints.forEach((b, i) => rapSaved[i].copy(b.quaternion));
++    hand.getWorldPosition(rapOrigin);
++    // An oriented box for additional props in the approach. The usual
++    // squared deck is checked as a single packet, not 52 separate boxes.
++    const nearby = [];
++    for (const t of world.things?.list ?? []) {
++      if (t.where !== "table" || !hasKind(t.kind)) continue;
++      if (t.kind === "card" && t.data.spot === "deck" && Math.abs(t.p[0] - x) < 1e-6 && Math.abs(t.p[2] - z) < 1e-6 &&
++          t.p[1] <= deckTop && Math.abs(t.q[3]) > 0.99999) continue;
++      const [a, b, c] = kindOf(t.kind).size;
++      const r = Math.hypot(a, b, c) / 2;
++      if (t.p[0] - r > 0.12 || t.p[0] + r < -0.36 || t.p[2] - r > -0.25) continue;
++      nearby.push({ at: new THREE.Vector3(...t.p), inv: new THREE.Quaternion(...t.q).invert(), a: a/2, b: b/2, c: c/2 });
++    }
++    // Guide the wrist, not the lowest vertex: adjacent steps can change
++    // the lowest joint from ring to middle. Tip the closed fist toward
++    // the felt so the heel of the hand clears the rail. Try a steeper
++    // tip if the first placement is obstructed. Never stretch the bones.
++    for (const pitch of [0.36, 0.5]) {
++      rapParent.setFromAxisAngle(_v.set(1, 0, 0), pitch * u);
++      hand.getWorldQuaternion(rapTurn).premultiply(rapParent);
++      let low = Infinity;
++      for (const p of points) if (p.finger) {
++        p.mesh.getVertexPosition(p.i, _v).applyMatrix4(p.mesh.matrixWorld).sub(rapOrigin).applyQuaternion(rapParent);
++        low = Math.min(low, _v.y);
++      }
++      if (!Number.isFinite(low)) return;
++      const across = smoothstep01((step - 0.5) / 6) * smoothstep01((18.5 - step) / 5.5);
++      const guide = (step < 7 ? -0.25 : -0.222) * (1 - across) + (x - width) * across;
++      rapTarget.copy(rapOrigin);
++      rapTarget.x += (guide - rapOrigin.x) * share * Math.min(1, (step - 1) / 2, (18 - step) / 2);
++      rapTarget.y += (feltY + rapHeight[step] - low - rapOrigin.y) * u;
++      // The money lift peaks as he unfolds the fist, immediately before
++      // the much lower open palm. Round off that one-step crest on exit.
++      if (step >= 15) rapTarget.y -= Math.max(0, rapTarget.y - feltY - 0.168) * share;
++      rapTarget.z += (edge - 0.089 - rapOrigin.z) * u;
++      // Retreat by just enough to clear the leading edge of the entire
++      // low finger patch. The lowest point alone can miss the packet.
++      if (rapTarget.y + low < deckTop + 0.004) {
++        for (const p of points) if (p.finger) {
++          p.mesh.getVertexPosition(p.i, _v).applyMatrix4(p.mesh.matrixWorld).sub(rapOrigin).applyQuaternion(rapParent);
++          if (rapTarget.y + _v.y < deckTop + 0.004) rapTarget.z = Math.min(rapTarget.z, edge - 0.004 - _v.z);
++        }
++      }
++      reachWrist(arm, rapTarget);
++      hand.parent.getWorldQuaternion(rapParent);
++      hand.quaternion.copy(rapParent.invert()).multiply(rapTurn);
++      hand.updateMatrixWorld(true);
++      let clear = !sipRig.clearRightStandingProps(world, way, _clearSeen);
++      for (const p of points) {
++        if (!clear) break;
++        p.mesh.getVertexPosition(p.i, _v).applyMatrix4(p.mesh.matrixWorld);
++        const radius = Math.hypot(_v.x, _v.z);
++        if (radius <= tableRadius && _v.y < (radius > feltRadius ? railY : feltY) + 0.0005) clear = false;
++        if (Math.abs(_v.x - x) <= width / 2 + 0.002 && Math.abs(_v.z - z) <= depth / 2 + 0.002 && _v.y < deckTop + 0.002) clear = false;
++        for (const box of nearby) {
++          const v = rapTarget.subVectors(_v, box.at).applyQuaternion(box.inv);
++          if (Math.abs(v.x) < box.a + 0.001 && Math.abs(v.y) < box.b + 0.001 && Math.abs(v.z) < box.c + 0.001) clear = false;
++        }
++      }
++      if (clear) return;
++      joints.forEach((b, i) => b.quaternion.copy(rapSaved[i]));
++      upper.updateMatrixWorld(true);
++    }
++  };
+   applySipGrip = (name, step) => sipRig.applySipGrip(name, step);
+ 
+   // The deck in his left hand while he deals (./dealride.ts; the lead's B8572, B8585): his left arm of every step
+@@ -3255,6 +3362,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt,
+     // and of the stacks he has won standing in his stacks' place (B3169 (3)). Not under a plan, and not while
+     // the lean of a serve that ended is going out (B9633): his arm is where the serve had it, on its way home.
++    let rapWorld: SipWorld = safeWorld;
++    let rapWay: readonly MoneyOnWay[] = [];
+     if (!servePlan && !serveLeanOut) {
+       // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first, each by
+       // its share as his body steps (B3224 (2), B3246 (2); `moneyShareByStep`): the clear's swivel of his elbow
+@@ -3301,6 +3410,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+               .map((m) => ({ ...m, share: moneyShareByStep(m, lastStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) }))
+               .filter((m) => m.share > 0)
+               .sort((x, y) => y.share - x.share);
++      rapWorld = clearWorld;
++      rapWay = way;
+       // Keep the elbow arcing over the stacks while he turns away from a
+       // completed raise. The turn's own blend is zero at the start and one
+       // at the end, so there is no stored previous frame or delayed turn.
+@@ -3665,6 +3776,22 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       }
+     }
+     const right = reachArms[1]!;
++    if (!play && !o.face && !payNow && !fineStep && !servePlan && !serveLeanOut && !dealKeys &&
++        !s.replacingCigar && !cigarGlide && want === "head" && now === rawNow && !carryingCutSip && !cutSipEase) {
++      // A cut can still carry the last recorded pose. Fade that pose's
++      // correction with its actual history, never advance a severed rap.
++      let share = 1;
++      for (const link of blendChain) {
++        if (link.pose.name === rapName && link.pose.as === "PLAYS") {
++          rapAt(link.pose.step, share, rapWorld, rapWay);
++          share = 0;
++          break;
++        }
++        share *= 1 - link.weight;
++      }
++      const base = blendBase ?? now;
++      if (share > 0 && base.name === rapName && base.as === "PLAYS") rapAt(base.step, share, rapWorld, rapWay);
++    }
+     if (s.replacingCigar && own && cigarRoot && cigarTip && right.hand) {
+       carryCigar(s.replacingCigar, safeTick, k, own.node, cigarRoot, cigarTip,
+         body.holds.R, right.hand, at => reachWrist(right, at));
