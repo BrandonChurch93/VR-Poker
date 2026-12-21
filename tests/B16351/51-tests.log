@@ -1,0 +1,440 @@
+b6a8d28277681f9646b3fec26788ba730a659297 db0c045beb91607d5c3e89f8aa206fa943a7226f ddbdcb79534348b946961f86b3e85ccba1a8dfc9
+2026-12-21T05:25:07,459818094-07:00 free=17175453696 npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+2026-12-21T05:25:17,264331099-07:00 exit=0
+2026-12-21T05:25:17,345186433-07:00 free=17175449600 npm test -- --no-file-parallelism tests/room.shaders.test.ts tests/shop.hairmap.test.ts tests/shop.clipzone.test.ts tests/B15641/grey.test.ts tests/B16348/teeth.test.ts tests/B16348/fallback.test.ts tests/B16336/contact.test.ts tests/B16341/thaw.test.ts tests/B16343/continuity.test.ts tests/B16343/repair.test.ts tests/livesound.played.test.ts tests/livesound.playedshop.test.ts tests/livesound.start.test.ts tests/livesound.player.test.ts tests/shop.tonic-seam.test.ts
+
+> vr-poker@0.0.0 test
+> vitest run --no-file-parallelism tests/room.shaders.test.ts tests/shop.hairmap.test.ts tests/shop.clipzone.test.ts tests/B15641/grey.test.ts tests/B16348/teeth.test.ts tests/B16348/fallback.test.ts tests/B16336/contact.test.ts tests/B16341/thaw.test.ts tests/B16343/continuity.test.ts tests/B16343/repair.test.ts tests/livesound.played.test.ts tests/livesound.playedshop.test.ts tests/livesound.start.test.ts tests/livesound.player.test.ts tests/shop.tonic-seam.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/joined[39m
+
+[90mstdout[2m | tests/room.shaders.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+[90mstdout[2m | tests/room.shaders.test.ts[2m > [22m[2mroom WebGL2 shader compile and link check (M178)[2m > [22m[2mcompiles and links every rough room program with walls and a developed photo drawn
+[22m[39m[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+[90mstdout[2m | tests/room.shaders.test.ts[2m > [22m[2mroom WebGL2 shader compile and link check (M178)[2m > [22m[2mcompiles and links every film room program with walls and a developed photo drawn
+[22m[39m[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/room.shaders.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 206608[2mms[22m[39m
+     [33m[2m✓[22m[39m compiles and links every rough room program with walls and a developed photo drawn [33m 29761[2mms[22m[39m
+     [33m[2m✓[22m[39m compiles and links every film room program with walls and a developed photo drawn [33m 176844[2mms[22m[39m
+[90mstdout[2m | tests/B16336/contact.test.ts
+[22m[39mB16336 {"cancel":false,"lost":13698,"since":13744,"grab":13754,"moved":13754,"nod":-1,"from":[-0.105,0.744,0.032],"end":13762,"rows":[{"tick":13754,"action":"play","id":"keys.handle","kind":"sound","at":[-0.10404027777777777,0.7457447754946135,0.025087500000000002],"source":"seat:Sal","gain":0.379704,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"stamp":[{"rest":0,"on":"felt","place":"keys","homeX":-0.39,"homeZ":0.2,"homeYaw":0,"path":true,"pathT0":13752,"pathFly":0,"pathSlide":48,"fromX":-0.105,"fromY":0.744,"fromZ":0.032,"landX":-0.105,"landZ":0.03200000000000003,"toX":-0.0359,"toZ":-0.4657,"arc":0,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":"","mvSeat":"Sal","mvKind":"keys","mvFirst":13752,"mvNth":0,"mvOf":1,"mvFx":-0.105,"mvFy":0.744,"mvFz":0.032,"mvFace":false,"mvAction":"take the keys","mvVariant":0,"mvSince":13744,"mvUntil":13768,"mvArgs":"[]","mvKnown":13752,"mvCut":null},{"rest":0,"on":"felt","place":"keys","homeX":-0.39,"homeZ":0.2,"homeYaw":0,"path":true,"pathT0":13752,"pathFly":0,"pathSlide":48,"fromX":-0.105,"fromY":0.744,"fromZ":0.032,"landX":-0.105,"landZ":0.03200000000000003,"toX":-0.0359,"toZ":-0.4657,"arc":0,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":"","mvSeat":"Sal","mvKind":"keys","mvFirst":13752,"mvNth":0,"mvOf":1,"mvFx":-0.105,"mvFy":0.744,"mvFz":0.032,"mvFace":false,"mvAction":"take the keys","mvVariant":0,"mvSince":13744,"mvUntil":13768,"mvArgs":"[]","mvKnown":13752,"mvCut":null}],"nonPosition":"1ef34c74d058d35462add547cfb548a9dd7290770f741f477815638988478fd9"}
+
+[90mstdout[2m | tests/B16336/contact.test.ts[2m > [22m[2mputs the sole existing cue on the first moving ring under the drawn hold on both tiers
+[22m[39mcontact {"tier":"rough","tick":13753,"part":"rides","p":[-0.105,0.744,0.032],"hold":[-0.10691562280835765,0.7635777638611907,0.02664822213713649],"seat":[0,0.74,-0.39999999999999997],"touch":13753,"handMm":20.386269272279335,"motionMm":0,"seatMm":444.59532161281226,"cueMm":7.193605807967997,"worldMm":0}
+contact {"tier":"rough","tick":13754,"part":"rides","p":[-0.10404027777777777,0.7457447754946135,0.025087500000000002],"hold":[-0.10428196973976317,0.7634139622402187,0.024983000425617033],"seat":[0,0.74,-0.39999999999999997],"touch":13753,"handMm":17.671148672811473,"motionMm":7.193605807967997,"seatMm":437.6719827699856,"cueMm":0,"worldMm":13.849863911142634}
+
+[90mstdout[2m | tests/B16336/contact.test.ts[2m > [22m[2mputs the sole existing cue on the first moving ring under the drawn hold on both tiers
+[22m[39mcontact {"tier":"film","tick":13753,"part":"rides","p":[-0.105,0.744,0.032],"hold":[-0.10691562280835765,0.7635777638611907,0.02664822213713649],"seat":[0,0.74,-0.39999999999999997],"touch":13753,"handMm":20.386269272279335,"motionMm":0,"seatMm":444.59532161281226,"cueMm":7.193605807967997,"worldMm":0}
+contact {"tier":"film","tick":13754,"part":"rides","p":[-0.10404027777777777,0.7457447754946135,0.025087500000000002],"hold":[-0.10428196973976317,0.7634139622402187,0.024983000425617033],"seat":[0,0.74,-0.39999999999999997],"touch":13753,"handMm":17.671148672811473,"motionMm":7.193605807967997,"seatMm":437.6719827699856,"cueMm":0,"worldMm":13.849863911142634}
+
+[90mstdout[2m | tests/B16336/contact.test.ts[2m > [22m[2ma must-order before touch sends the ring alone without a pickup sound
+[22m[39mB16336 {"cancel":true,"lost":13698,"since":13744,"grab":13754,"moved":13750,"nod":13748,"from":[-0.105,0.744,0.032],"end":13762,"rows":[],"stamp":[{"rest":0,"on":"felt","place":"keys","homeX":-0.39,"homeZ":0.2,"homeYaw":0,"path":true,"pathT0":13748,"pathFly":0,"pathSlide":48,"fromX":-0.105,"fromY":0.744,"fromZ":0.032,"landX":-0.105,"landZ":0.03200000000000003,"toX":-0.0359,"toZ":-0.4657,"arc":0,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":""},{"rest":0,"on":"felt","place":"keys","homeX":-0.39,"homeZ":0.2,"homeYaw":0,"path":true,"pathT0":13748,"pathFly":0,"pathSlide":48,"fromX":-0.105,"fromY":0.744,"fromZ":0.032,"landX":-0.105,"landZ":0.03200000000000003,"toX":-0.0359,"toZ":-0.4657,"arc":0,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":""}],"nonPosition":"d24a230300758b41c808942eaa3aad86502ed0b42e7fdee8a588a99627d4a263"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16336/contact.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 25701[2mms[22m[39m
+   [33m[2m✓[22m[39m puts the sole existing cue on the first moving ring under the drawn hold on both tiers [33m 1116[2mms[22m[39m
+   [33m[2m✓[22m[39m a must-order before touch sends the ring alone without a pickup sound [33m 11708[2mms[22m[39m
+[90mstdout[2m | tests/B16343/repair.test.ts[2m > [22m[2ma catch of the open tonic is not a second man's repair
+[22m[39mdispatch {"r":{"event":"buy.card","man":null,"moment":"G1.m01","raisedTick":250,"dispatchedTick":250,"givenTick":null},"bank":200,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"head":null,"triggers":[0,0]}
+dispatch {"r":{"event":"buy.clippers","man":null,"moment":"G5.m01","raisedTick":836,"dispatchedTick":835,"givenTick":null},"bank":170,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"t":["bought.1","clippers","bought.1",null,[0.21998975856385458,0.7565,0.1597580020807526]],"head":null,"blend":null,"triggers":[0,0]}
+spoken {"id":"G5.01","who":"Sal","cue":835,"at":847,"end":1062,"hair":[false,false]}
+caption {"tick":851,"id":"G5.01","who":"Sal","text":"Clippers —\ndon't look at me,","hair":[false,false],"p":[0.4420297582670568,0.8417976961708293,0.486665545081728]}
+caption {"tick":979,"id":"G5.01","who":"Sal","text":"I got nothing left to cut.","hair":[false,false],"p":[0.4420297582670568,0.8417976961708293,0.486665545081728]}
+spoken {"id":"G5.02","who":"Donnie","cue":835,"at":1074,"end":1271,"hair":[false,false]}
+caption {"tick":1076,"id":"G5.02","who":"Donnie","text":"Then why's he looking\nat me?","hair":[false,false],"p":[0.4508284920956902,0.8421716246942517,0.48709702623289575]}
+caption {"tick":1166,"id":"G5.02","who":"Donnie","text":"Uncle Sal,\nwhy is he looking at me?","hair":[false,false],"p":[0.4508284920956902,0.8421716246942517,0.48709702623289575]}
+dispatch {"r":{"event":"buy.tonic","man":null,"moment":"G5.m08","raisedTick":1428,"dispatchedTick":1427,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"t":["bought.2","tonic","bought.2",null,[-0.17000869952368827,0.82,0.059757941746222135]],"head":null,"blend":null,"triggers":[0,0]}
+spoken {"id":"G5.10","who":"Sal","cue":1427,"at":1439,"end":1741,"hair":[false,false]}
+caption {"tick":1444,"id":"G5.10","who":"Sal","text":"Hair tonic,\nworks every time... what?","hair":[false,false],"p":[0.4420297582670568,0.8417976961708293,0.486665545081728]}
+caption {"tick":1662,"id":"G5.10","who":"Sal","text":"Don't look at me like that.","hair":[false,false],"p":[0.4420297582670568,0.8417976961708293,0.486665545081728]}
+take {"hand":"left","id":"bought.1","bank":140,"p":[0.2194619,0.836713,0.1609481],"held":"bought.1","owner":"You"}
+take {"hand":"right","id":"bought.2","bank":140,"p":[-0.1700034,1.0199435,0.0599922],"held":"bought.2","owner":"You"}
+at hair {"who":"Vince","blade":[-0.7558783168600863,1.4848826,-0.07442865902300184],"head":{"p":[-0.8230820951006761,1.3282856100853673,0.03174898499968888],"q":[0.01445300933877965,0.38700282313328044,-0.008157949684995797,0.9219291584850002],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697,"mouth":[-0.7251654341076353,1.219423964233902,0.12977728213254902],"next":{"p":[-0.8230820951006761,1.3282856100853673,0.03174898499968888],"q":[0.01445300933877965,0.38700282313328044,-0.008157949684995797,0.9219291584850002],"mouth":[-0.7251654341076353,1.219423964233902,0.12977728213254902]}},"grip":"bought.1"}
+dispatch {"r":{"event":"use.clippers.hair.vince","man":"Vince","moment":"G5.m04","raisedTick":1952,"dispatchedTick":1952,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true,"vinceHairMask":4},"t":["bought.1","clippers","bought.1","left",[-0.755997557786808,1.4848826,-0.07423654268186065]],"head":[-0.8230820951006761,1.3282856100853673,0.03174898499968888],"blend":1,"triggers":[1,0]}
+act {"who":"Vince","g":{"id":"G5.06","event":"use.clippers.hair.vince","cue":1952,"until":2338,"since":1956},"now":1955,"action":"idle"}
+at hair {"who":"Donnie","blade":[0.8644557,1.4544239,-0.0570691],"head":{"p":[0.8261045118797978,1.265354069534955,-0.0019655303066660745],"q":[0.1506084351348869,-0.6899624032870784,0.15018875619182592,0.6918903950988854],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824,"mouth":[0.7283723197804918,1.144606365621819,-0.0014228141638310647],"next":{"p":[0.8261045118797978,1.2658697745791376,-0.0019655303066660745],"q":[0.1506084351348869,-0.6899624032870784,0.15018875619182592,0.6918903950988854],"mouth":[0.7283723197804918,1.1451220706660017,-0.0014228141638310647]}},"grip":"bought.1"}
+dispatch {"r":{"event":"use.clippers.mullet.donnie","man":"Donnie","moment":"G5.m02","raisedTick":2051,"dispatchedTick":2051,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":true,"donnieMustacheWhole":true,"vinceHairCut":true,"vinceHairMask":4,"donnieMulletMask":2},"t":["bought.1","clippers","bought.1","left",[0.8646331,1.4542474500000002,-0.0572905]],"head":[0.8261045118797978,1.2658697745791376,-0.0019655303066660745],"blend":1,"triggers":[1,0]}
+spoken {"id":"G5.03","who":"Donnie","cue":2051,"at":2052,"end":2303,"hair":[true,true]}
+act {"who":"Donnie","g":{"id":"G5.03","event":"use.clippers.mullet.donnie","cue":2051,"until":2437,"since":2056},"now":2055,"action":"lean back"}
+caption {"tick":2095,"id":"G5.03","who":"Donnie","text":"Not the back! Pal,\nthe back is the whole look!","hair":[true,true],"p":[-0.6038489116812131,0.9407999972152148,0.15324286568538104]}
+dispatch {"r":{"event":"use.tonic.grow.donnie","man":"Donnie","moment":"G5.m09","raisedTick":2167,"dispatchedTick":2167,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true,"vinceHairMask":4},"t":["bought.2","tonic","bought.2","right",[0.513357,1.312479,0.1631109]],"head":[0.8683012646423685,1.2679143062258769,-0.006903831807050415],"blend":1,"triggers":[0,0]}
+act {"who":"Donnie","g":{"id":"G5.11","event":"use.tonic.grow.donnie","cue":2167,"until":2553,"since":2244},"now":2243,"action":"lean in"}
+spoken {"id":"G5.11","who":"Donnie","cue":2167,"at":2303,"end":2661,"hair":[true,false]}
+caption {"tick":2338,"id":"G5.11","who":"Donnie","text":"It's back! It's back,\nand it's better than","hair":[true,false],"p":[0.46241225561518884,0.8532380422279457,0.3974740107724337]}
+above {"tick":2402,"p":[-0.7622937,1.7188268,-0.0021605],"v":[0,0,0],"where":"hand","held":"right","blend":1,"trigger":0,"real":[-0.7652936726148195,1.8518710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3069893748433168,-0.0021604886019512375],"distance":0.4118374251566833,"hair":[true,false]}
+fall {"tick":2403,"p":[-0.7622937,1.71678305,-0.0021605],"v":[0,-0.1635,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.8518710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.4094836024816234,"hair":[true,false]}
+fall {"tick":2404,"p":[-0.7622937,1.7120143,-0.0021605],"v":[0,-0.327,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.8193710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.4047148524816235,"hair":[true,false]}
+fall {"tick":2405,"p":[-0.7622937,1.70452055,-0.0021605],"v":[0,-0.4905,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.7868710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.3972211024816234,"hair":[true,false]}
+fall {"tick":2406,"p":[-0.7622937,1.6943018,-0.0021605],"v":[0,-0.654,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.7868710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.38700235248162346,"hair":[true,false]}
+catch {"tick":2407,"p":[-0.7622937,1.6933602,-0.0021605],"v":[0,0,0],"where":"hand","held":"right","blend":0.1428571,"trigger":0,"real":[-0.7652936726148195,1.7868710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3075871276194229,-0.0021604886019512375],"distance":0.3857730723805774,"hair":[true,false]}
+seated {"tick":2439,"p":[-0.7622937,1.6538268,-0.0021605],"v":[0,0,0],"where":"hand","held":"right","blend":1,"trigger":0,"real":[-0.7652936726148195,1.7868710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3088222809302266,-0.0021604886019512375],"distance":0.34500451906977364,"hair":[true,false]}
+dispatch {"r":{"event":"use.tonic.grow.vince","man":"Vince","moment":"G5.m10","raisedTick":2444,"dispatchedTick":2444,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"t":["bought.2","tonic","bought.2","right",[-0.7622937,1.6321587,-0.0021605]],"head":[-0.7622936986884201,1.3088222809302266,-0.0021604886019512375],"blend":1,"triggers":[0,0]}
+act {"who":"Vince","g":{"id":"G5.12","event":"use.tonic.grow.vince","cue":2444,"until":2830,"since":2448},"now":2447,"action":"lean in"}
+caption {"tick":2492,"id":"G5.11","who":"Donnie","text":"before! Is it better?\nIt's better.","hair":[false,false],"p":[0.46241225561518884,0.8532380422279457,0.3974740107724337]}
+spoken {"id":"G5.06","who":"Vince","cue":1952,"at":2661,"end":2720,"hair":[false,false]}
+caption {"tick":2669,"id":"G5.06","who":"Vince","text":"Even it up.","hair":[false,false],"p":[0.5649886834547283,0.8992703063120497,0.27825576135001895]}
+spoken {"id":"G5.12","who":"Vince","cue":2444,"at":2751,"end":2813,"hair":[false,false]}
+caption {"tick":2755,"id":"G5.12","who":"Vince","text":"We're even.","hair":[false,false],"p":[0.5649341650990578,0.8992993251028348,0.2783157563101507]}
+audio events [{"tick":847,"action":"play","id":"G5.01","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0},{"tick":1074,"action":"play","id":"G5.02","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0},{"tick":1439,"action":"play","id":"G5.10","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0},{"tick":2052,"action":"play","id":"G5.03","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0},{"tick":2148,"action":"play","id":"tonic.open","kind":"sound","at":[0.223,1.1169558,0.302],"source":"tonic","gain":0.86274,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2167,"action":"play","id":"tonic.splash","kind":"sound","at":[0.8683012646423685,1.2679143062258769,-0.006903831807050415],"source":"Donnie","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2167,"action":"play","id":"tonic.grow","kind":"sound","at":[0.8683012646423685,1.2679143062258769,-0.006903831807050415],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2303,"action":"play","id":"G5.11","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0},{"tick":2444,"action":"play","id":"tonic.splash","kind":"sound","at":[-0.7622936986884201,1.3088222809302266,-0.0021604886019512375],"source":"Vince","gain":0.889766,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2444,"action":"play","id":"tonic.grow","kind":"sound","at":[-0.7622936986884201,1.3088222809302266,-0.0021604886019512375],"source":"Vince","gain":0.863684,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2661,"action":"play","id":"G5.06","kind":"line","at":[-0.6556,1.2607,-0.0014],"source":"Vince.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Vince","offsetTicks":0,"fadeTicks":0},{"tick":2751,"action":"play","id":"G5.12","kind":"line","at":[-0.6556,1.2607,-0.0014],"source":"Vince.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Vince","offsetTicks":0,"fadeTicks":0}]
+captions enabled true
+result {"start":200,"bank":140,"orders":[["bought.1","clippers",30],["bought.2","tonic",30]],"intended":2440,"uses":[{"event":"use.clippers.hair.vince","man":"Vince","moment":"G5.m04","raisedTick":1952,"dispatchedTick":1952,"givenTick":1953},{"event":"use.clippers.mullet.donnie","man":"Donnie","moment":"G5.m02","raisedTick":2051,"dispatchedTick":2051,"givenTick":2052},{"event":"use.tonic.grow.donnie","man":"Donnie","moment":"G5.m09","raisedTick":2167,"dispatchedTick":2167,"givenTick":2168},{"event":"use.tonic.grow.vince","man":"Vince","moment":"G5.m10","raisedTick":2444,"dispatchedTick":2444,"givenTick":2445}],"moves":[{"event":"use.clippers.hair.vince","man":"Vince","cue":1952},{"event":"use.clippers.mullet.donnie","man":"Donnie","cue":2051},{"event":"use.tonic.grow.donnie","man":"Donnie","cue":2167},{"event":"use.tonic.grow.vince","man":"Vince","cue":2444}],"words":[{"id":"G5.01","who":"Sal","cue":835,"at":847},{"id":"G5.02","who":"Donnie","cue":835,"at":1074},{"id":"G5.10","who":"Sal","cue":1427,"at":1439},{"id":"G5.03","who":"Donnie","cue":2051,"at":2052},{"id":"G5.11","who":"Donnie","cue":2167,"at":2303},{"id":"G5.06","who":"Vince","cue":1952,"at":2661},{"id":"G5.12","who":"Vince","cue":2444,"at":2751}],"acts":[["G5.06",{"who":"Vince","event":"use.clippers.hair.vince","cue":1952,"at":1955}],["G5.03",{"who":"Donnie","event":"use.clippers.mullet.donnie","cue":2051,"at":2055}],["G5.11",{"who":"Donnie","event":"use.tonic.grow.donnie","cue":2167,"at":2243}],["G5.12",{"who":"Vince","event":"use.tonic.grow.vince","cue":2444,"at":2447}]]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16343/repair.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 9283[2mms[22m[39m
+   [33m[2m✓[22m[39m a catch of the open tonic is not a second man's repair [33m 9282[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.played.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 6252[2mms[22m[39m
+     [33m[2m✓[22m[39m the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) [33m 1220[2mms[22m[39m
+     [33m[2m✓[22m[39m every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) [33m 1276[2mms[22m[39m
+     [33m[2m✓[22m[39m B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both [33m 1249[2mms[22m[39m
+     [33m[2m✓[22m[39m B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's [33m 1256[2mms[22m[39m
+     [33m[2m✓[22m[39m B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault [33m 1220[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.playedshop.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2128[2mms[22m[39m
+     [33m[2m✓[22m[39m is what the tool writes now [33m 2109[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts [2m([22m[2m44 tests[22m[2m)[22m[33m 1222[2mms[22m[39m
+     [33m[2m✓[22m[39m plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57) [33m 341[2mms[22m[39m
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mthe part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts)[2m > [22m[2mthe level of the top of the grey is over every painted point of the grey, on both tiers[2m > [22m[2mrough
+[22m[39mMEASURED (rough) the grey at the sides of Sal's head: 649 painted points, the highest 0.161 m over the middle of his head as it lies and 0.158 m laid on the ellipsoid; 0 of them the rule calls his bald top. His scalp with no grey on it: 216 points, 106 of them called his bald top (the others lie between and behind the grey, under its top).
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mthe part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts)[2m > [22m[2mthe level of the top of the grey is over every painted point of the grey, on both tiers[2m > [22m[2mfilm
+[22m[39mMEASURED (film) the grey at the sides of Sal's head: 9344 painted points, the highest 0.182 m over the middle of his head as it lies and 0.177 m laid on the ellipsoid; 0 of them the rule calls his bald top. His scalp with no grey on it: 3844 points, 1115 of them called his bald top (the others lie between and behind the grey, under its top).
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal)[2m > [22m[2mbrought straight down on the bald top of his head: the shop hears use.clippers.bald.sal, once, and no grey is cut (world.shop.hair.salSidesCut stays false)
+[22m[39mMEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.10 of the way out of it; the shop heard use.clippers.bald.sal t1310 with the clippers at (-61, 290, -21) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: null
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal)[2m > [22m[2mbrought in at the side of his head, under the top of the grey: the shop hears use.clippers.sides.sal, once, and the grey is cut (world.shop.hair.salSidesCut)
+[22m[39mMEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.28 of the way out of it; the shop heard use.clippers.sides.sal t1306 with the clippers at (178, 142, -94) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1332
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.28 of the way out of it; the shop heard use.clippers.sides.sal t1306 with the clippers at (178, 142, -94) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1332; contact 1306; left head 1332; clip.cut [{"action":"play","tick":1306,"key":"clip.cut","loop":true},{"action":"stop","tick":1332,"key":"clip.cut","loop":false}]
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal)[2m > [22m[2mbrought down on his bald top and then run down over his head to his side, never off his head: the bald top is heard and then his sides, once each
+[22m[39mMEASURED the left hand held the clippers 300 of 300 ticks through t1497; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.bald.sal t1255 with the clippers at (-60, 286, -19) mm in Sal's head's own axes, 0.98 of the way out of his head grown by 0.06 m, his bald; use.clippers.skin.sal t1343 with the clippers at (89, 203, -89) mm in Sal's head's own axes, 0.86 of the way out of his head grown by 0.06 m, his sides; use.clippers.sides.sal t1359 with the clippers at (129, 171, -61) mm in Sal's head's own axes, 0.85 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1408
+MEASURED the left hand held the clippers 300 of 300 ticks through t1497; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.bald.sal t1255 with the clippers at (-60, 286, -19) mm in Sal's head's own axes, 0.98 of the way out of his head grown by 0.06 m, his bald; use.clippers.skin.sal t1343 with the clippers at (89, 203, -89) mm in Sal's head's own axes, 0.86 of the way out of his head grown by 0.06 m, his sides; use.clippers.sides.sal t1359 with the clippers at (129, 171, -61) mm in Sal's head's own axes, 0.85 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1408; contact 1255,1343,1359; left head 1408; clip.cut [{"action":"play","tick":1359,"key":"clip.cut","loop":true},{"action":"stop","tick":1408,"key":"clip.cut","loop":false}]
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal)[2m > [22m[2mbrought in at his side and then run up over his head to his bald top, never off his head: his sides are heard and then the bald top, once each
+[22m[39mMEASURED the left hand held the clippers 300 of 300 ticks through t1497; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.sides.sal t1263 with the clippers at (173, 145, -99) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; use.clippers.skin.sal t1274 with the clippers at (150, 166, -96) mm in Sal's head's own axes, 0.95 of the way out of his head grown by 0.06 m, his sides; use.clippers.bald.sal t1325 with the clippers at (112, 203, -30) mm in Sal's head's own axes, 0.84 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 1412
+MEASURED the left hand held the clippers 300 of 300 ticks through t1497; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.sides.sal t1263 with the clippers at (173, 145, -99) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; use.clippers.skin.sal t1274 with the clippers at (150, 166, -96) mm in Sal's head's own axes, 0.95 of the way out of his head grown by 0.06 m, his sides; use.clippers.bald.sal t1325 with the clippers at (112, 203, -30) mm in Sal's head's own axes, 0.84 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 1412; contact 1263,1274,1325; left head 1412; clip.cut [{"action":"play","tick":1263,"key":"clip.cut","loop":true},{"action":"stop","tick":1274,"key":"clip.cut","loop":false}]
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mB11140: running clippers run from Sal's hair on to what is no hair, never off his head: the cut's voice ends there and the motor's runs on[2m > [22m[2mbefore the tonic, brought in at his grey behind his ear and run up over his head to his bald top: the grey is cut once, then his scalp and his bald top are heard, and clip.cut is stopped where the blade left the grey
+[22m[39mMEASURED the left hand held the clippers 240 of 240 ticks through t1437; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.sides.sal t1254 with the clippers at (175, 143, -99) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; use.clippers.skin.sal t1259 with the clippers at (157, 159, -101) mm in Sal's head's own axes, 0.97 of the way out of his head grown by 0.06 m, his sides; use.clippers.bald.sal t1314 with the clippers at (113, 202, -32) mm in Sal's head's own axes, 0.85 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: null
+MEASURED the left hand held the clippers 240 of 240 ticks through t1437; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.sides.sal t1254 with the clippers at (175, 143, -99) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; use.clippers.skin.sal t1259 with the clippers at (157, 159, -101) mm in Sal's head's own axes, 0.97 of the way out of his head grown by 0.06 m, his sides; use.clippers.bald.sal t1314 with the clippers at (113, 202, -32) mm in Sal's head's own axes, 0.85 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: null; contact 1254,1259,1314; left head null; clip.cut [{"action":"play","tick":1254,"key":"clip.cut","loop":true},{"action":"stop","tick":1259,"key":"clip.cut","loop":false}]
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal)[2m > [22m[2mbrought straight down on the top of his head: the shop hears use.clippers.newhair.sal, once, and neither use.clippers.bald.sal nor use.clippers.sides.sal
+[22m[39mMEASURED the left hand held the clippers 270 of 270 ticks through t2558; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.newhair.sal t2398 with the clippers at (33, 297, 1) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2418
+MEASURED the left hand held the clippers 270 of 270 ticks through t2558; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.newhair.sal t2398 with the clippers at (33, 297, 1) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2418; contact 2398; left head 2418; clip.cut [{"action":"play","tick":2398,"key":"clip.cut","loop":true},{"action":"stop","tick":2418,"key":"clip.cut","loop":false}]
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal)[2m > [22m[2mbrought down on the top of his head and run down to his side, never off his head: one cut of the new hair, and no second cut where the bald top met the grey
+[22m[39mMEASURED the left hand held the clippers 300 of 300 ticks through t2588; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.newhair.sal t2344 with the clippers at (40, 296, -7) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2496
+MEASURED the left hand held the clippers 300 of 300 ticks through t2588; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.newhair.sal t2344 with the clippers at (40, 296, -7) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2496; contact 2344; left head 2496; clip.cut [{"action":"play","tick":2344,"key":"clip.cut","loop":true},{"action":"stop","tick":2496,"key":"clip.cut","loop":false}]
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal)[2m > [22m[2mB11140: brought down on the top of his head and run down over his brow to his face, never off his head, after the tonic: the new hair is cut once, his skin is heard after it, and clip.cut is stopped where the blade left the new hair while clip.buzz runs on
+[22m[39mMEASURED the left hand held the clippers 240 of 240 ticks through t2528; nearest his head as drawn they stood 1.09 of the way out of it; the shop heard use.clippers.newhair.sal t2344 with the clippers at (40, 296, -7) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; use.clippers.skin.sal t2383 with the clippers at (-13, 234, 118) mm in Sal's head's own axes, 0.91 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2403
+MEASURED the left hand held the clippers 240 of 240 ticks through t2528; nearest his head as drawn they stood 1.09 of the way out of it; the shop heard use.clippers.newhair.sal t2344 with the clippers at (40, 296, -7) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; use.clippers.skin.sal t2383 with the clippers at (-13, 234, 118) mm in Sal's head's own axes, 0.91 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2403; contact 2344,2383; left head 2403; clip.cut [{"action":"play","tick":2344,"key":"clip.cut","loop":true},{"action":"stop","tick":2383,"key":"clip.cut","loop":false}]
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal)[2m > [22m[2mB11140: brought in at his cheek, after the tonic: the shop hears use.clippers.skin.sal alone and the new hair is not cut (world.shop.hair.salNewHairCut stays false)
+[22m[39mMEASURED the left hand held the clippers 270 of 270 ticks through t2558; nearest his head as drawn they stood 1.25 of the way out of it; the shop heard use.clippers.skin.sal t2399 with the clippers at (145, -20, 179) mm in Sal's head's own axes, 0.98 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: null
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mB11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>)[2m > [22m[2mSal, before the tonic, brought in at his cheek: the shop hears use.clippers.skin.sal alone and the grey is not cut (world.shop.hair.salSidesCut stays false)
+[22m[39mMEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.23 of the way out of it; the shop heard use.clippers.skin.sal t1303 with the clippers at (-88, -7, 222) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: null
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mB11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>)[2m > [22m[2mVince, brought in at his cheek: the shop hears use.clippers.skin.vince alone and his hair is not cut (world.shop.hair.vinceHairCut stays false)
+[22m[39mMEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.34 of the way out of it; the shop heard use.clippers.skin.vince t1305 with the clippers at (79, -50, 189) mm in Vince's head's own axes, 0.98 of the way out of his head grown by 0.06 m; first exit after cutting: null
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mB11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>)[2m > [22m[2mDonnie, brought in at his forehead: the shop hears use.clippers.skin.donnie alone; his mullet is not cut and his mustache is whole
+[22m[39mMEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.39 of the way out of it; the shop heard use.clippers.skin.donnie t1307 with the clippers at (138, 41, 131) mm in Donnie's head's own axes, 0.99 of the way out of his head grown by 0.06 m; first exit after cutting: null
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mB11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>)[2m > [22m[2mSal, before the tonic, brought in at his cheek and run round his head to behind his ear, never off his head: his skin is heard first, the grey is cut once, and nothing of his bald top
+[22m[39mMEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.12 of the way out of it; the shop heard use.clippers.skin.sal t1252 with the clippers at (-46, 113, 215) mm in Sal's head's own axes, 0.98 of the way out of his head grown by 0.06 m, his sides; use.clippers.sides.sal t1331 with the clippers at (174, 107, -10) mm in Sal's head's own axes, 0.86 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1384
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.12 of the way out of it; the shop heard use.clippers.skin.sal t1252 with the clippers at (-46, 113, 215) mm in Sal's head's own axes, 0.98 of the way out of his head grown by 0.06 m, his sides; use.clippers.sides.sal t1331 with the clippers at (174, 107, -10) mm in Sal's head's own axes, 0.86 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1384; contact 1252,1331; left head 1384; clip.cut [{"action":"play","tick":1331,"key":"clip.cut","loop":true},{"action":"stop","tick":1384,"key":"clip.cut","loop":false}]
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's[2m > [22m[2mB11140, Vince: brought down on the top of his head and run down over his brow to his face, never off his head: his hair is cut once, his skin is heard after it, and the cut's voice (clip.cut) is stopped there while the motor's (clip.buzz) runs on
+[22m[39mMEASURED the left hand held the clippers 240 of 240 ticks through t1437; nearest his head as drawn they stood 1.12 of the way out of it; the shop heard use.clippers.hair.vince t1254 with the clippers at (31, 241, -8) mm in Vince's head's own axes, 0.98 of the way out of his head grown by 0.06 m; use.clippers.skin.vince t1313 with the clippers at (-24, 149, 137) mm in Vince's head's own axes, 0.88 of the way out of his head grown by 0.06 m; first exit after cutting: 1327
+MEASURED the left hand held the clippers 240 of 240 ticks through t1437; nearest his head as drawn they stood 1.12 of the way out of it; the shop heard use.clippers.hair.vince t1254 with the clippers at (31, 241, -8) mm in Vince's head's own axes, 0.98 of the way out of his head grown by 0.06 m; use.clippers.skin.vince t1313 with the clippers at (-24, 149, 137) mm in Vince's head's own axes, 0.88 of the way out of his head grown by 0.06 m; first exit after cutting: 1327; contact 1254,1313; left head 1327; clip.cut [{"action":"play","tick":1254,"key":"clip.cut","loop":true},{"action":"stop","tick":1313,"key":"clip.cut","loop":false}]
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's[2m > [22m[2mB11140, Donnie: brought down on the top of his head and run down to his brow, never off his head: his mullet is cut once, his skin is heard after it, the cut's voice is stopped there, the motor's runs on, and his mustache is whole
+[22m[39mMEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.08 of the way out of it; the shop heard use.clippers.mullet.donnie t1251 with the clippers at (4, 253, 16) mm in Donnie's head's own axes, 0.98 of the way out of his head grown by 0.06 m; use.clippers.skin.donnie t1425 with the clippers at (106, 126, 105) mm in Donnie's head's own axes, 0.91 of the way out of his head grown by 0.06 m; first exit after cutting: null
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.08 of the way out of it; the shop heard use.clippers.mullet.donnie t1251 with the clippers at (4, 253, 16) mm in Donnie's head's own axes, 0.98 of the way out of his head grown by 0.06 m; use.clippers.skin.donnie t1425 with the clippers at (106, 126, 105) mm in Donnie's head's own axes, 0.91 of the way out of his head grown by 0.06 m; first exit after cutting: null; contact 1251,1425; left head null; clip.cut [{"action":"play","tick":1251,"key":"clip.cut","loop":true},{"action":"stop","tick":1425,"key":"clip.cut","loop":false}]
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's[2m > [22m[2mVince: brought straight down on the top of his head, the shop hears use.clippers.hair.vince once; taken off his head and brought down again, use.clippers.skin.vince once
+[22m[39mMEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.09 of the way out of it; the shop heard use.clippers.hair.vince t1306 with the clippers at (31, 246, -8) mm in Vince's head's own axes, 0.99 of the way out of his head grown by 0.06 m; first exit after cutting: 1330
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.09 of the way out of it; the shop heard use.clippers.hair.vince t1306 with the clippers at (31, 246, -8) mm in Vince's head's own axes, 0.99 of the way out of his head grown by 0.06 m; first exit after cutting: 1330; contact 1306; left head 1330; clip.cut [{"action":"play","tick":1306,"key":"clip.cut","loop":true},{"action":"stop","tick":1330,"key":"clip.cut","loop":false}]
+MEASURED the left hand held the clippers 270 of 270 ticks through t1737; nearest his head as drawn they stood 1.09 of the way out of it; the shop heard use.clippers.skin.vince t1577 with the clippers at (9, 242, -43) mm in Vince's head's own axes, 0.99 of the way out of his head grown by 0.06 m; first exit after cutting: null
+
+[90mstdout[2m | tests/shop.clipzone.test.ts[2m > [22m[2mrunning clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's[2m > [22m[2mDonnie: brought straight down on the top of his head, the shop hears use.clippers.mullet.donnie once; taken off his head and brought down again, use.clippers.skin.donnie once; his mustache is whole
+[22m[39mMEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.08 of the way out of it; the shop heard use.clippers.mullet.donnie t1304 with the clippers at (4, 254, 9) mm in Donnie's head's own axes, 0.98 of the way out of his head grown by 0.06 m; first exit after cutting: 1330
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.08 of the way out of it; the shop heard use.clippers.mullet.donnie t1304 with the clippers at (4, 254, 9) mm in Donnie's head's own axes, 0.98 of the way out of his head grown by 0.06 m; first exit after cutting: 1330; contact 1304; left head 1330; clip.cut [{"action":"play","tick":1304,"key":"clip.cut","loop":true},{"action":"stop","tick":1330,"key":"clip.cut","loop":false}]
+MEASURED the left hand held the clippers 270 of 270 ticks through t1737; nearest his head as drawn they stood 1.08 of the way out of it; the shop heard use.clippers.skin.donnie t1574 with the clippers at (4, 253, -8) mm in Donnie's head's own axes, 0.98 of the way out of his head grown by 0.06 m; first exit after cutting: null
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.clipzone.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 65381[2mms[22m[39m
+       [33m[2m✓[22m[39m rough [33m 372[2mms[22m[39m
+       [33m[2m✓[22m[39m film [33m 436[2mms[22m[39m
+     [33m[2m✓[22m[39m brought straight down on the bald top of his head: the shop hears use.clippers.bald.sal, once, and no grey is cut (world.shop.hair.salSidesCut stays false) [33m 4075[2mms[22m[39m
+     [33m[2m✓[22m[39m brought in at the side of his head, under the top of the grey: the shop hears use.clippers.sides.sal, once, and the grey is cut (world.shop.hair.salSidesCut) [33m 3159[2mms[22m[39m
+     [33m[2m✓[22m[39m brought down on his bald top and then run down over his head to his side, never off his head: the bald top is heard and then his sides, once each [33m 2946[2mms[22m[39m
+     [33m[2m✓[22m[39m brought in at his side and then run up over his head to his bald top, never off his head: his sides are heard and then the bald top, once each [33m 2913[2mms[22m[39m
+     [33m[2m✓[22m[39m before the tonic, brought in at his grey behind his ear and run up over his head to his bald top: the grey is cut once, then his scalp and his bald top are heard, and clip.cut is stopped where the blade left the grey [33m 2630[2mms[22m[39m
+     [33m[2m✓[22m[39m brought straight down on the top of his head: the shop hears use.clippers.newhair.sal, once, and neither use.clippers.bald.sal nor use.clippers.sides.sal [33m 6741[2mms[22m[39m
+     [33m[2m✓[22m[39m brought down on the top of his head and run down to his side, never off his head: one cut of the new hair, and no second cut where the bald top met the grey [33m 6476[2mms[22m[39m
+     [33m[2m✓[22m[39m B11140: brought down on the top of his head and run down over his brow to his face, never off his head, after the tonic: the new hair is cut once, his skin is heard after it, and clip.cut is stopped where the blade left the new hair while clip.buzz runs on [33m 5990[2mms[22m[39m
+     [33m[2m✓[22m[39m B11140: brought in at his cheek, after the tonic: the shop hears use.clippers.skin.sal alone and the new hair is not cut (world.shop.hair.salNewHairCut stays false) [33m 5991[2mms[22m[39m
+     [33m[2m✓[22m[39m Sal, before the tonic, brought in at his cheek: the shop hears use.clippers.skin.sal alone and the grey is not cut (world.shop.hair.salSidesCut stays false) [33m 2733[2mms[22m[39m
+     [33m[2m✓[22m[39m Vince, brought in at his cheek: the shop hears use.clippers.skin.vince alone and his hair is not cut (world.shop.hair.vinceHairCut stays false) [33m 2782[2mms[22m[39m
+     [33m[2m✓[22m[39m Donnie, brought in at his forehead: the shop hears use.clippers.skin.donnie alone; his mullet is not cut and his mustache is whole [33m 2745[2mms[22m[39m
+     [33m[2m✓[22m[39m Sal, before the tonic, brought in at his cheek and run round his head to behind his ear, never off his head: his skin is heard first, the grey is cut once, and nothing of his bald top [33m 2750[2mms[22m[39m
+     [33m[2m✓[22m[39m B11140, Vince: brought down on the top of his head and run down over his brow to his face, never off his head: his hair is cut once, his skin is heard after it, and the cut's voice (clip.cut) is stopped there while the motor's (clip.buzz) runs on [33m 2741[2mms[22m[39m
+     [33m[2m✓[22m[39m B11140, Donnie: brought down on the top of his head and run down to his brow, never off his head: his mullet is cut once, his skin is heard after it, the cut's voice is stopped there, the motor's runs on, and his mustache is whole [33m 2945[2mms[22m[39m
+     [33m[2m✓[22m[39m Vince: brought straight down on the top of his head, the shop hears use.clippers.hair.vince once; taken off his head and brought down again, use.clippers.skin.vince once [33m 3470[2mms[22m[39m
+     [33m[2m✓[22m[39m Donnie: brought straight down on the top of his head, the shop hears use.clippers.mullet.donnie once; taken off his head and brought down again, use.clippers.skin.donnie once; his mustache is whole [33m 3472[2mms[22m[39m
+[90mstdout[2m | tests/shop.tonic-seam.test.ts[2m > [22m[2mthe opened tonic by real hands at Sal, every system: bought, served, taken, led to the top of his head as drawn[2m > [22m[2m6. the lead that showed the fault (40 ticks there, 90 there, the finger closed twice, the hand turned over for the last 30, 40 back): use.tonic.grow.sal once and no use.tonic.nothing.sal
+[22m[39mMEASURED the opened tonic held at the top of Sal's head: held 300 of 300 ticks; the shop heard use.tonic.grow.sal@1183; the bottle stood 205.9 mm from the middle of his head at the nearest; having come within the reach (400.0 mm) it stood past it and came back within it 1 times, the furthest of those 411.1 mm (it leaves him past 450.0 mm)
+
+[90mstdout[2m | tests/shop.tonic-seam.test.ts[2m > [22m[2mthe opened tonic by real hands at Sal, every system: bought, served, taken, led to the top of his head as drawn[2m > [22m[2m7. a deliberate second use by real hands: shaken on him, taken away past the seam, brought back with the finger open: use.tonic.grow.sal, then use.tonic.nothing.sal once on the coming back (his hair is whole)
+[22m[39mMEASURED the deliberate second use: first use.tonic.grow.sal@1183; taken away to 887.9 mm; brought back to 204.8 mm at the nearest, the shop heard use.tonic.nothing.sal@1318
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.tonic-seam.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 8038[2mms[22m[39m
+     [33m[2m✓[22m[39m 1. the opened tonic at Sal: it comes once; one tick 5.9 mm past the reach and back within it is NOT a second coming (the false re-use), nor are forty such steps [33m 540[2mms[22m[39m
+     [33m[2m✓[22m[39m 6. the lead that showed the fault (40 ticks there, 90 there, the finger closed twice, the hand turned over for the last 30, 40 back): use.tonic.grow.sal once and no use.tonic.nothing.sal [33m 3549[2mms[22m[39m
+     [33m[2m✓[22m[39m 7. a deliberate second use by real hands: shaken on him, taken away past the seam, brought back with the finger open: use.tonic.grow.sal, then use.tonic.nothing.sal once on the coming back (his hair is whole) [33m 3249[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.start.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 161[2mms[22m[39m
+[90mstdout[2m | tests/B15641/grey.test.ts[2m > [22m[2maccepted contacts only, first ear sign -1
+[22m[39m{
+  sign: [33m-1[39m,
+  first: {
+    salBald: [33mtrue[39m,
+    salSidesCut: [33mtrue[39m,
+    salNewHairCut: [33mfalse[39m,
+    donnieMulletCut: [33mfalse[39m,
+    donnieMustacheWhole: [33mtrue[39m,
+    vinceHairCut: [33mfalse[39m,
+    salSidesMask: [33m2[39m
+  },
+  both: {
+    salBald: [33mtrue[39m,
+    salSidesCut: [33mtrue[39m,
+    salNewHairCut: [33mfalse[39m,
+    donnieMulletCut: [33mfalse[39m,
+    donnieMustacheWhole: [33mtrue[39m,
+    vinceHairCut: [33mfalse[39m,
+    salSidesMask: [33m6[39m
+  },
+  events: [
+    [32m'use.clippers.sides.sal'[39m,
+    [32m'use.clippers.skin.sal'[39m,
+    [32m'use.clippers.sides.sal'[39m,
+    [32m'use.clippers.skin.sal'[39m
+  ],
+  loop: [ [32m'play'[39m, [32m'stop'[39m, [32m'play'[39m, [32m'stop'[39m ],
+  grown: {
+    salBald: [33mfalse[39m,
+    salSidesCut: [33mfalse[39m,
+    salNewHairCut: [33mfalse[39m,
+    donnieMulletCut: [33mfalse[39m,
+    donnieMustacheWhole: [33mtrue[39m,
+    vinceHairCut: [33mfalse[39m
+  }
+}
+
+[90mstdout[2m | tests/B15641/grey.test.ts[2m > [22m[2maccepted contacts only, first ear sign 1
+[22m[39m{
+  sign: [33m1[39m,
+  first: {
+    salBald: [33mtrue[39m,
+    salSidesCut: [33mtrue[39m,
+    salNewHairCut: [33mfalse[39m,
+    donnieMulletCut: [33mfalse[39m,
+    donnieMustacheWhole: [33mtrue[39m,
+    vinceHairCut: [33mfalse[39m,
+    salSidesMask: [33m4[39m
+  },
+  both: {
+    salBald: [33mtrue[39m,
+    salSidesCut: [33mtrue[39m,
+    salNewHairCut: [33mfalse[39m,
+    donnieMulletCut: [33mfalse[39m,
+    donnieMustacheWhole: [33mtrue[39m,
+    vinceHairCut: [33mfalse[39m,
+    salSidesMask: [33m6[39m
+  },
+  events: [
+    [32m'use.clippers.sides.sal'[39m,
+    [32m'use.clippers.skin.sal'[39m,
+    [32m'use.clippers.sides.sal'[39m,
+    [32m'use.clippers.skin.sal'[39m
+  ],
+  loop: [ [32m'play'[39m, [32m'stop'[39m, [32m'play'[39m, [32m'stop'[39m ],
+  grown: {
+    salBald: [33mfalse[39m,
+    salSidesCut: [33mfalse[39m,
+    salNewHairCut: [33mfalse[39m,
+    donnieMulletCut: [33mfalse[39m,
+    donnieMustacheWhole: [33mtrue[39m,
+    vinceHairCut: [33mfalse[39m
+  }
+}
+
+[90mstdout[2m | tests/B15641/grey.test.ts[2m > [22m[2mrough: both orders match original grey paint, tint and displacement
+[22m[39m{
+  tier: [32m'rough'[39m,
+  points: [33m6525[39m,
+  results: [
+    {
+      sign: [33m-1[39m,
+      side: [33m-1[39m,
+      wrote: [33mtrue[39m,
+      eligible: [33m326[39m,
+      moved: [33m326[39m,
+      wrong: [33m0[39m
+    },
+    {
+      sign: [33m-1[39m,
+      side: [33m1[39m,
+      wrote: [33mtrue[39m,
+      eligible: [33m649[39m,
+      moved: [33m649[39m,
+      wrong: [33m0[39m
+    },
+    {
+      sign: [33m1[39m,
+      side: [33m1[39m,
+      wrote: [33mtrue[39m,
+      eligible: [33m323[39m,
+      moved: [33m323[39m,
+      wrong: [33m0[39m
+    },
+    {
+      sign: [33m1[39m,
+      side: [33m-1[39m,
+      wrote: [33mtrue[39m,
+      eligible: [33m649[39m,
+      moved: [33m649[39m,
+      wrong: [33m0[39m
+    }
+  ]
+}
+
+[90mstdout[2m | tests/B15641/grey.test.ts[2m > [22m[2mfilm: both orders match original grey paint, tint and displacement
+[22m[39m{
+  tier: [32m'film'[39m,
+  points: [33m26221[39m,
+  results: [
+    {
+      sign: [33m-1[39m,
+      side: [33m-1[39m,
+      wrote: [33mtrue[39m,
+      eligible: [33m4740[39m,
+      moved: [33m4740[39m,
+      wrong: [33m0[39m
+    },
+    {
+      sign: [33m-1[39m,
+      side: [33m1[39m,
+      wrote: [33mtrue[39m,
+      eligible: [33m9344[39m,
+      moved: [33m9344[39m,
+      wrong: [33m0[39m
+    },
+    {
+      sign: [33m1[39m,
+      side: [33m1[39m,
+      wrote: [33mtrue[39m,
+      eligible: [33m4604[39m,
+      moved: [33m4604[39m,
+      wrong: [33m0[39m
+    },
+    {
+      sign: [33m1[39m,
+      side: [33m-1[39m,
+      wrote: [33mtrue[39m,
+      eligible: [33m9344[39m,
+      moved: [33m9344[39m,
+      wrong: [33m0[39m
+    }
+  ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15641/grey.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1499[2mms[22m[39m
+   [33m[2m✓[22m[39m rough: both orders match original grey paint, tint and displacement [33m 332[2mms[22m[39m
+   [33m[2m✓[22m[39m film: both orders match original grey paint, tint and displacement [33m 1043[2mms[22m[39m
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mfilm sideways to grey
+[22m[39m{"name":"sideways to grey","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0.09692968653428562,-0.0969296865342857,0.7004317496147394,-0.7004317496147396],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":622,"centre":{"u":7,"r":17,"paint":"."},"cells":["7:18","8:18","9:18"],"max":1.0296128743682542,"gate":0.9959405564558195},"middle":{"tick":633,"centre":{"u":7,"r":17,"paint":"."},"cells":["8:18","9:18","7:18"],"max":0.9281095506241869,"gate":0.9126253493148752},"count":23,"uses":[{"event":"use.clippers.sides.sal","man":"Sal","moment":"G5.m05","raisedTick":622,"dispatchedTick":622,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":true,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salSidesMask":4},"cut":["play","stop"],"buzz":["play","stop"]}
+
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mfilm sideways to cheek
+[22m[39m{"name":"sideways to cheek","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0.4989418392548576,-0.49894183925485774,0.5010559260611332,-0.5010559260611334],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":622,"centre":{"u":7,"r":18,"paint":"#"},"cells":["7:17","8:17","9:17"],"max":1.0421942417991212,"gate":0.9959405564558198},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["7:17","8:17","9:17"],"max":0.9404884309874528,"gate":0.9126253493148752},"count":23,"uses":[{"event":"use.clippers.skin.sal","man":"Sal","moment":null,"raisedTick":622,"dispatchedTick":622,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mfilm straight to grey
+[22m[39m{"name":"straight to grey","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18"],"max":0.9210930829816969,"gate":0.9838101918549361},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18","9:18","9:19"],"max":0.8452568871075974,"gate":0.9175753609828208},"count":21,"uses":[{"event":"use.clippers.sides.sal","man":"Sal","moment":"G5.m05","raisedTick":623,"dispatchedTick":623,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":true,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salSidesMask":4},"cut":["play","stop"],"buzz":["play","stop"]}
+
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mfilm straight to cheek
+[22m[39m{"name":"straight to cheek","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":17,"paint":"."},"cells":["8:17","8:16"],"max":0.9107067052234509,"gate":0.9838101918549362},"middle":{"tick":633,"centre":{"u":7,"r":17,"paint":"."},"cells":["9:17","8:17","8:16","9:16"],"max":0.8339265199195021,"gate":0.9175753609828208},"count":21,"uses":[{"event":"use.clippers.skin.sal","man":"Sal","moment":null,"raisedTick":623,"dispatchedTick":623,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mfilm power off
+[22m[39m{"name":"power off","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18"],"max":0.9210930829816969,"gate":0.9838101918549361},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18","9:18","9:19"],"max":0.8452568871075974,"gate":0.9175753609828208},"count":21,"uses":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":[]}
+
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mfilm outside contact
+[22m[39m{"name":"outside contact","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"count":0,"uses":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mrough sideways to grey
+[22m[39m{"name":"sideways to grey","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0.09692968653428562,-0.0969296865342857,0.7004317496147394,-0.7004317496147396],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":622,"centre":{"u":7,"r":17,"paint":"."},"cells":["7:18","8:18","9:18"],"max":1.0296128743682542,"gate":0.9959405564558195},"middle":{"tick":633,"centre":{"u":7,"r":17,"paint":"."},"cells":["8:18","9:18","7:18"],"max":0.9281095506241869,"gate":0.9126253493148752},"count":23,"uses":[{"event":"use.clippers.sides.sal","man":"Sal","moment":"G5.m05","raisedTick":622,"dispatchedTick":622,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":true,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salSidesMask":4},"cut":["play","stop"],"buzz":["play","stop"]}
+
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mrough sideways to cheek
+[22m[39m{"name":"sideways to cheek","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0.4989418392548576,-0.49894183925485774,0.5010559260611332,-0.5010559260611334],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":622,"centre":{"u":7,"r":18,"paint":"#"},"cells":["7:17","8:17","9:17"],"max":1.0421942417991212,"gate":0.9959405564558198},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["7:17","8:17","9:17"],"max":0.9404884309874528,"gate":0.9126253493148752},"count":23,"uses":[{"event":"use.clippers.skin.sal","man":"Sal","moment":null,"raisedTick":622,"dispatchedTick":622,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mrough straight to grey
+[22m[39m{"name":"straight to grey","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18"],"max":0.9210930829816969,"gate":0.9838101918549361},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18","9:18","9:19"],"max":0.8452568871075974,"gate":0.9175753609828208},"count":21,"uses":[{"event":"use.clippers.sides.sal","man":"Sal","moment":"G5.m05","raisedTick":623,"dispatchedTick":623,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":true,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salSidesMask":4},"cut":["play","stop"],"buzz":["play","stop"]}
+
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mrough straight to cheek
+[22m[39m{"name":"straight to cheek","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":17,"paint":"."},"cells":["8:17","8:16"],"max":0.9107067052234509,"gate":0.9838101918549362},"middle":{"tick":633,"centre":{"u":7,"r":17,"paint":"."},"cells":["9:17","8:17","8:16","9:16"],"max":0.8339265199195021,"gate":0.9175753609828208},"count":21,"uses":[{"event":"use.clippers.skin.sal","man":"Sal","moment":null,"raisedTick":623,"dispatchedTick":623,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mrough power off
+[22m[39m{"name":"power off","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18"],"max":0.9210930829816969,"gate":0.9838101918549361},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18","9:18","9:19"],"max":0.8452568871075974,"gate":0.9175753609828208},"count":21,"uses":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":[]}
+
+[90mstdout[2m | tests/B16348/teeth.test.ts[2m > [22m[2mrough outside contact
+[22m[39m{"name":"outside contact","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"count":0,"uses":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16348/teeth.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 226[2mms[22m[39m
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: no intervening draw
+[22m[39m{"delayed":false,"short":false,"tick":104,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: delayed decode
+[22m[39m{"delayed":true,"short":false,"tick":104,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: suspended again
+[22m[39m{"delayed":false,"short":false,"tick":104,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: short clip dropped
+[22m[39m{"delayed":false,"short":true,"tick":104,"when":1,"stop":null,"now":1.06,"connected":false,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mexit before any clock advance disconnects now and leaves exactly one eligible return
+[22m[39m{"delayed":false,"short":false,"tick":101,"when":1,"stop":1,"now":1,"connected":false,"starts":[{"when":1,"offset":0},{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mexit before any clock advance disconnects now and leaves exactly one eligible return
+[22m[39m{"delayed":false,"short":false,"tick":101,"when":1,"stop":1,"now":1,"connected":false,"starts":[{"when":1,"offset":0},{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2monly the exact thawed object is consumed, not a second watch row
+[22m[39m{"delayed":false,"short":false,"tick":102,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0},{"when":1.06,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2monly the exact thawed object is consumed, not a second watch row
+[22m[39m{"delayed":false,"short":false,"tick":102,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0},{"when":1.06,"offset":0}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 155[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16343/continuity.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+[90mstdout[2m | tests/shop.hairmap.test.ts[2m > [22m[2mwhere each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json)[2m > [22m[2magainst the heads on this machine[2m > [22m[2mrough: the cells that differ from the film heads' are counted and told (MEASURED, no bar: Donnie's rough head has no mesh `hair`)
+[22m[39mMEASURED the rough heads against src/shop/hairmap.json: Sal.grey: 8 of 288 cells differ (rough: 649 hair points); Sal.grown: 13 of 288 cells differ (rough: 865 hair points); Vince.hair: 18 of 288 cells differ (rough: 1496 hair points); Donnie.hair: 146 of 288 cells differ (rough: 0 hair points)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hairmap.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 1517[2mms[22m[39m
+       [33m[2m✓[22m[39m film: hairmap.json is byte for byte what the tool makes [33m 666[2mms[22m[39m
+       [33m[2m✓[22m[39m rough: the cells that differ from the film heads' are counted and told (MEASURED, no bar: Donnie's rough head has no mesh `hair`) [33m 844[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16348/fallback.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m210 passed[39m[22m[90m (210)[39m
+[2m   Start at [22m 05:25:20
+[2m   Duration [22m 348.53s[2m (transform 7.01s, setup 0ms, import 17.65s, tests 328.26s, environment 2ms)[22m
+
+2026-12-21T05:31:08,646627526-07:00 exit=0

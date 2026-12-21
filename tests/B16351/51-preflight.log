@@ -1,0 +1,35 @@
+ddbdcb79534348b946961f86b3e85ccba1a8dfc9 e55d954833799a4fa0c233eaf4ed95aa0065e47f b761704891ad0a12e9dd20f544f5a7a8923cc1c7
+2026-12-21T05:24:41,535619871-07:00 free=17175515136 node --input-type=module -e import {prepareReferences} from "./tools/lib/reference-setup.mjs"; import {execFileSync} from "node:child_process"; console.log(prepareReferences());const git=(...args)=>execFileSync("git",args).toString().trim(); for (const f of process.argv.slice(1)){const sha=git("hash-object",f);if(sha!==git("rev-parse","HEAD:"+f))throw Error(f); console.log(f,sha)} audio/FORMAT.json package.json package-lock.json public/assets/men/sal-body.rough.glb public/assets/men/sal-body.film.glb public/assets/men/sal-head.rough.glb public/assets/men/sal-head.film.glb public/assets/men/donnie-head.rough.glb public/assets/men/donnie-head.film.glb public/assets/men/vince-head.rough.glb public/assets/men/vince-head.film.glb
+/home/user/workspace/out/b16346-copy
+audio/FORMAT.json 32db6a0b515180eb46200ead3eaf40f857f2bd29
+package.json 841b22884a039c2b6c726156057367c02434f6a5
+package-lock.json 311fe9aedbe1735f976057892739a223459a5644
+public/assets/men/sal-body.rough.glb b0e8492d3daf48e93a7a797ca216e535fb0501ab
+public/assets/men/sal-body.film.glb 6677ab79ec050b6ec5f2879f6bb0320cc1967659
+public/assets/men/sal-head.rough.glb f7e0655d1d6983b9ea745dc621edba57651bef6f
+public/assets/men/sal-head.film.glb b069756197ec8d64b9c097c6580904c717657c3b
+public/assets/men/donnie-head.rough.glb 0a1c47861cb4d56e9bd6a4e7e2b7c7525614795f
+public/assets/men/donnie-head.film.glb a6ffa9b7f2edcbbd351c8fe7b3d8fe54b761074a
+public/assets/men/vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc
+public/assets/men/vince-head.film.glb 4bcaaff2541e780a61e9c549424e8c0e0a355568
+2026-12-21T05:24:42,322911775-07:00 exit=0
+2026-12-21T05:24:42,329714976-07:00 free=17175465984 npm run sound:played
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 89 rows, 89 played today by a line of the code, 0 planned (RULED by the lead), 0 UNKNOWN, 28 writer calls with no id read, 554 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 0 rows name more than one): . By phase: . Plan entries 0: RULED 0, PROPOSED 0, UNKNOWN 0; faults 0.
+2026-12-21T05:24:43,909760550-07:00 exit=0
+2026-12-21T05:24:43,916156568-07:00 free=17175511040 npm run sound:played -- --shop-music
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md written: 49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 554 files read.
+2026-12-21T05:24:46,239139296-07:00 exit=0
+ M src/sound/PLAYED-SHOP-MUSIC.md
+ M src/sound/PLAYED.md
+ src/sound/PLAYED-SHOP-MUSIC.md | 16 ++++++++--------
+ src/sound/PLAYED.md            |  2 +-
+ 2 files changed, 9 insertions(+), 9 deletions(-)
