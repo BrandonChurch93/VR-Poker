@@ -14,9 +14,10 @@
 // busy tick. It reads the target and timing from cashplay.ts.
 import * as THREE from "three";
 
-import type { ManState, ThingsSlice } from "../../../core/world";
+import type { HandsSlice, ManState, ThingsSlice } from "../../../core/world";
 import { CASH_ARM, cashPoseAt } from "../../men/cashplay";
-import { handFree } from "../../men/gesture";
+import { gestureFree, handFree } from "../../men/gesture";
+import { SEATS } from "../../table/layout";
 import type { LinePose } from "../../men/lineplay";
 import { solveArm } from "../../men/reach";
 
@@ -38,6 +39,43 @@ interface CashWorld {
  */
 export const CASH_IN_STEPS_AFTER_CUT = 13;
 const ease = (v: number) => (v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v));
+
+type ReachWorld = { readonly men: { readonly Sal: ManState }; readonly things?: Readonly<ThingsSlice>; readonly hands?: Readonly<HandsSlice> };
+
+// A small preparation, not possession. Require a real release with time
+// to see it. A short throw may already have hit on its first air frame.
+// World N shows step N-1: two pictures of rebound before the kept path.
+function preparation(world: ReachWorld, tick: number, k: number, pose: LinePose | null) {
+  const state = world.men.Sal, more = world.hands?.more;
+  if (!more || !world.things?.list || (pose ? state.before?.action !== "idle" || pose.step >= 4
+    : state.action !== "idle" || !gestureFree(state, tick))) return 0;
+  for (const h of [more.left, more.right]) {
+    if (!h?.lastHeld || !(h.letGoAt >= 0 && tick - h.letGoAt >= 3 * k && tick - h.letGoAt <= 15 * k)) continue;
+    const t = world.things.list.find(x => x?.id === h.lastHeld);
+    if (!t || t.kind !== "stack" || t.heldBy !== null || t.data?.spot !== "pile") continue;
+    const d = t.data, hit = d.lastHitTick;
+    if (typeof hit === "number" && hit >= h.letGoAt) {
+      if (d.lastHitOn !== "Sal" || hit - h.letGoAt < 3 * k || !(Number(d.headZ) < -.94)) continue;
+      if (pose) {
+        if (t.owner === "Sal" && t.where === "man" && d.keptBy === "Sal" && d.path === true &&
+            d.keptTick === hit + 2 && state.actionSince === hit + 3)
+          return 1 - ease((tick - state.actionSince) / (4 * k));
+      } else if (t.owner === "You" && t.where === "air" && !d.path && tick > hit && tick <= hit + 2 &&
+                 Math.abs(t.p[0]) < .08 && t.v[1] < 0) return 1;
+      continue;
+    }
+    if (pose || t.owner !== "You" || t.where !== "air" || d.path || d.keptBy) continue;
+    // Project only the current descending flight to the front of his
+    // seat. Ignore lateral passes and throws falling short of the rail.
+    const [x,y,z] = t.p, [vx,vy,vz] = t.v;
+    if (!(vz < -1 && vy < 0 && Math.abs(vx) < -.3 * vz)) continue;
+    const seconds = (SEATS.Sal.at[1] + SEATS.Sal.solidRadius + .03 - z) / vz;
+    const height = y + vy * seconds - 4.905 * seconds * seconds;
+    if (seconds > 0 && seconds < .24 && Math.abs(x + vx * seconds) < .07 && height > .84 && height < 1.03)
+      return ease((.24 - seconds) / .19);
+  }
+  return 0;
+}
 
 /** The pose of his right hand for the stack he caught while his answer to it plays, or null. */
 export const salCashPoseAt = (world: CashWorld, tick: number, k: number): LinePose | null => {
@@ -74,18 +112,19 @@ export const makeCashReach = (root: THREE.Object3D, k: number) => {
     bone.quaternion.copy(parent.invert()).multiply(turn).multiply(room);
     bone.updateMatrixWorld(true);
   };
-  return (world: { readonly men: { readonly Sal: ManState }; readonly things?: Readonly<ThingsSlice> }, tick: number): boolean => {
+  return (world: ReachWorld, tick: number): boolean => {
     const pose = salCashPoseAt(world, tick, k);
     const state = world.men.Sal;
-    if (!pose || !upper?.parent || !fore?.parent || !hand || !pad || !handFree(state, "R")) return false;
-    const { share, at, lift } = pose.R;
-    if (!(share > 0)) return false;
+    if (!upper?.parent || !fore?.parent || !hand || !pad || !handFree(state, "R")) return false;
+    const ready = preparation(world, tick, k, pose);
+    const share = pose?.R.share ?? 0;
+    if (!(share > 0 || ready > 0)) return false;
 
     // His other hand's inward flourish (answer keys 19–30) crosses
     // the catch, then retreats 98 mm in a step. Keep a quarter of that
     // excursion from its resting side. The glass still gets the last say.
     const step = Math.floor((tick - state.actionSince) / k);
-    if (left && leftUpper && leftFore && handFree(state, "L") && step >= 19 && step <= 30) {
+    if (pose && left && leftUpper && leftFore && handFree(state, "L") && step >= 19 && step <= 30) {
       root.worldToLocal(left.getWorldPosition(goal));
       const inward = Math.max(0, .34 - goal.x) * .75;
       if (inward > 0) {
@@ -101,8 +140,11 @@ export const makeCashReach = (root: THREE.Object3D, k: number) => {
     turn.setFromUnitVectors(local, from.copy(hand.position).normalize());
     hand.quaternion.slerp(turn, share);
     hand.updateMatrixWorld(true);
-    goal.lerp(from.fromArray(at), share);
-    goal.y += (lift ?? 0) * 4 * share * (1 - share);
+    if (pose) {
+      goal.lerp(from.fromArray(pose.R.at), share);
+      goal.y += (pose.R.lift ?? 0) * 4 * share * (1 - share);
+    }
+    if (ready) goal.addScaledVector(local.set(.048, 0, -.012), ready);
 
     // The answer holds the arm still on keys 23–28, then takes the
     // empty index 69 mm sideways and 76 mm forward on key 29. Lead
@@ -110,7 +152,7 @@ export const makeCashReach = (root: THREE.Object3D, k: number) => {
     // solve and guards. Key 29 itself already contains the whole move.
     // Only the matching stack in flight: never anticipate a release
     // while it waits at the palm, or reach for an older catch.
-    if (step >= 25 && step < 29 && share < 1 && world.things?.list.some(t =>
+    if (pose && step >= 25 && step < 29 && share < 1 && world.things?.list.some(t =>
       t?.kind === "stack" && t.where === "air" && t.owner === "Sal" && t.data?.keptBy === "Sal" &&
       t.data.path === true && t.data.pathT0 === t.data.keptLeaves && typeof t.data.keptLeaves === "number" &&
       tick > t.data.keptLeaves + 1 && typeof t.data.keptTick === "number" && Math.floor((tick - t.data.keptTick) / k) === pose.step
