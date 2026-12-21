@@ -44,6 +44,10 @@ JPEGs are direct game-area crops. Times are rounded file-save times, not exact i
 - 07:25:47 [Vince's ante prompt](vince.jpg): pot $10, guest $200. At 07:25:57 [Sal's ante prompt](sal.jpg): pot $20, guest $200. No poker input from the guest.
 - 07:29:13 [Guest's turn](prompt.jpg): “Hand 1, ante | pot $30 | you $200 | You: ante”. The browser issued one ordinary lowercase A keypress between 07:29:16.705 and 07:29:23.186. It did not inject an event into the DOM or call the game.
 - 07:29:26.706 the panel showed “Hand 1, ante | pot $40 | you $190 | Sal: shuffle”. The [paid ante](paid.jpg) was saved at 07:29:30.821. This verifies a $10 game ante and the change of turn, not a real-money transaction.
+- 07:30:15 [Cards coming](after-shuffle.jpg). “Hand 1, ante | pot $40 | you $190 | Sal: deal | Sal: Cards coming.” The [dealer action](cards.jpg) still read “Sal: deal” at 07:32:56.
+- 07:33:44 [Deal phase](deal.jpg). “Hand 1, deal | pot $40 | you $190 | Sal: open round”. At 07:36:08 [cards on the felt](round.jpg) shows several card backs in front of the guest while Sal deals. This verifies a deal in progress, not a complete five-card spread, a draw or a payout. The latter stages were not reached in this observation window. No additional betting or draw keys were sent.
+
+The uninterrupted guest path reached the personal ante prompt about 54 minutes after seating. Evidence is a sequence of stills and direct observations of the ordinary turn panel, not video. A later Resource Timing check around 07:33 still did not show pack 7; this does not establish a download failure.
 
 Viewport qualification: the browser had reverted to 1694×766 (1670×698 iframe) when measured at 07:25. The earlier rules and ante-up JPEGs therefore show just a partial view; their panel readings came from the public text separately, not from the JPEGs. I restored the 960×540 viewport before the Vince shot in the same frame without navigation. No change to device pixel ratio or game time.
 
@@ -77,4 +81,8 @@ File-save times (MST) and SHA-256 of the JPEGs, not of the app:
 07:25:57.969 851c562be6ec0e08f3093de340151e2fb90846de899eab3616172857ded8652f  sal.jpg
 07:29:13.561 89cdbb0fb7df35921cdd7879679f7ddb6f96b9ac6bf6c7f7d957f26d709ac623  prompt.jpg
 07:29:30.821 bbf4a784d6863ebcd11cfcd9e316c7c8e12d907d9369b438c720ac92141ef9db  paid.jpg
+07:30:15.721 4c6d2c31bc9dde43e48ae1c0c1964a36be3ca8b856ea6a23a5e74c2d8c319f58  after-shuffle.jpg
+07:32:56.477 38bad2ca3c436c013bfe5470c410df39de4f8ba9f845e04d885a885f80300205  cards.jpg
+07:33:44.793 28a384d7b798d3b2f0849bcc955d83307cc306f3910a4da4affe34bb9a963782  deal.jpg
+07:36:08.185 d0afa19789e6a451ea34fb226df3430fcdfccf0f1d205b19cc1b0e0b9a28d40f  round.jpg
 ```
