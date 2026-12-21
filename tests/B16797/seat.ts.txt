@@ -1,0 +1,209 @@
+import { startNight } from "../../src/capture/worldtake";
+import { config } from "../../src/core/config";
+import type { HandSide, Inputs, InputSource, Thing, Vec3, World } from "../../src/core/world";
+import { scriptedHands } from "../../src/hands/sources/scripted";
+import { tablePort } from "../../src/hands/table-port";
+import { TABLE } from "../../src/scenes/table/layout";
+import type { BallBack } from "../../src/shop/ballback";
+import { KEEP, keepStep, newKeepMemory, vinceKeptOf, type VinceKept } from "../../src/shop/vincekeeps";
+import { aimedTurn, standOff } from "../../tests/shop.spray-aim";
+
+interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3 }
+const nightByHands = (press: string) => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  let n = 0;
+  let lead: Lead | null = null;
+  const extra: string[] = [];
+  const source = {
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      if (n === 30) inputs.presses.push(press);
+      if (extra.length > 0) inputs.presses.push(...extra.splice(0, extra.length));
+      if (lead && n >= lead.from && n < lead.from + 2 * lead.ticks + lead.hold) {
+        const k = n - lead.from;
+        const u = k < lead.ticks ? (k + 1) / lead.ticks : k < lead.ticks + lead.hold ? 1 : 1 - (k - lead.ticks - lead.hold + 1) / lead.ticks;
+        const hand = inputs.hands[lead.side];
+        const p = hand.wrist.p;
+        if (k >= lead.ticks && k < lead.ticks + lead.hold) {
+          const h = (k - lead.ticks) / lead.hold;
+          hand.pinch = h >= 1 / 6 && h < 1 / 3 ? 1 : 0;
+        }
+        const q = u >= 0.5 ? aimedTurn(w, lead.side, lead.to, "Vince") ?? hand.wrist.q : hand.wrist.q;
+        hand.wrist = { p: [p[0] + (lead.to[0] - p[0]) * u, p[1] + (lead.to[1] - p[1]) * u, p[2] + (lead.to[2] - p[2]) * u], q };
+      }
+      n++;
+      return inputs;
+    },
+  } as unknown as InputSource;
+  night.setSource(source);
+  return { night, world, hands, press: (p: string) => extra.push(p), leadAndWorkOnce: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to }) };
+};
+
+
+import * as THREE from 'three';
+import { makeThing } from '../../src/scenes/table/things';
+import { buildGameScene } from '../../src/capture/gamescene';
+import { opaqueSortByName } from '../../src/capture/api';
+import { sendBonesIfChanged } from '../../src/core/sendonce';
+import { gradeNumbers } from '../../src/world';
+import { Sampler } from '../../src/core/sampler';
+import { clockNumbers, look } from '../../src/core/config';
+import { ticksPerFrame } from '../../src/core/tick';
+import { valueAt } from '../../src/core/random';
+import { drawnThings } from '../../src/shop/things';
+
+// Script and inputs above from tests/shop.vincekeeps.test.ts on the recorded SHA.
+function route(){
+  const n = nightByHands("shop.buy:hairspray");
+  const { night, world, hands } = n;
+  const before = new Set(world.things.list.map((t) => t.id));
+  let id: string | null = null;
+  for (let i = 0; i < 2400 && id === null; i++) {
+    night.engine.step(1);
+    const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+    if (t && t.asleep) id = t.id;
+  }
+  if (id === null) throw new Error("the hairspray was not served in 2,400 ticks");
+  night.engine.step(120);
+  hands.add([{ do: "take", hand: "left", thing: id }]);
+  night.engine.step(150);
+  const short = standOff(world, "Vince");
+  const thing = (): Thing => world.things.list.find((x) => x.id === id)!;
+
+  const snap=[], ledger=[], supplied=[];
+  const awake=new Set();
+  let prior,priorThing;
+  function monitor(){
+    if(!supplied.length)return;
+    const active=world.things.list.filter(t=>t.data?.made && (!t.asleep||t.where!=='table'||t.heldBy||t.v.some(Boolean)||t.w.some(Boolean)));
+    active.forEach(t=>awake.add(t.id));
+    const overflow=world.shop.kept?.find(k=>k.id===id)?.overflow??world.shop.back?.find(k=>k.id===id)?.overflow;
+    if(prior && !overflow) {
+      const t=world.things.list.find(t=>t.id===prior.id);
+      ledger.push(structuredClone({tick:world.tick-1,where:thing().where,prior,priorThing,t,active:active.map(t=>t.id),back:world.shop.back,kept:world.shop.kept,happened:world.things.happened.filter(h=>h.id===prior.id),holds:[world.hands.left.holds,world.hands.right.holds]}));
+    }
+    prior=overflow;
+    if(prior)priorThing=structuredClone(world.things.list.find(t=>t.id===prior.id));
+  }
+  let since, back;
+  const stock=()=> {
+    // Supplied pressure only. No claim a player purchased these extras.
+    for (let row=0;row<9 && supplied.length<48;row++) for(let col=0;col<21 && supplied.length<48;col++){
+      const p=[-.31+.031*col, TABLE.feltY+.008, -.19+.082*row];
+      if(Math.hypot(p[0],p[2])>.44 || world.things.list.some(t=>t.where!=="away" && !t.data?.made && Math.hypot(t.p[0]-p[0],t.p[2]-p[2])<.10)) continue;
+      const k='made.'+(supplied.length+1);
+
+      supplied.push({id:k,p});
+    }
+    for(const {id:k,p} of supplied)makeThing(world.things,'firecracker',p,{id:k,where:'table',owner:'You',data:{made:k,path:false}});
+    console.log('stock',world.tick, supplied.length,thing().where);
+    if(supplied.length!==48)throw Error('crowd short');
+  };
+  function capture(label){
+    const inventory=world.things.list.filter(t=>t.data?.made).map(t=>({id:t.id,where:t.where,asleep:t.asleep,heldBy:t.heldBy,p:t.p}));
+    const row={label,tick:world.tick-1,stateTick:world.tick,where:thing().where,inventory,
+      heldBy:thing().heldBy, holds:world.hands.left.holds,can:thing().p,
+      Vince:world.men.Vince.handR,kept:world.shop.kept,back:world.shop.back,ordinary:drawnThings(world.things.list).map(t=>t.id)};
+    console.log('sample',JSON.stringify(row));
+    snap.push(structuredClone({world,wrists:night.wristsBefore(),row}));
+  }
+  for(let round=0;round<3;round++){
+    n.leadAndWorkOnce("left",short,40,90);
+    for(let i=0;i<400;i++){
+      if(round===2 && i===44)stock();
+      night.engine.step(1);
+      monitor();
+      if(world.shop.taken?.includes(id))since=world.tick-1;
+    }
+  }
+  if(since===undefined)throw Error('no take');
+  for(let i=0;i<6000;i++){
+    const pend = world.game.pending;
+    if(i%60===0 && pend && pend.actor==='You')n.press(pend.what==='draw'?'move:{"do":"knock"}':pend.what==='ante'?'move:{"do":"push_stacks","stacks":1}':'move:{"do":"cards_past_line","cards":[0,1,2,3,4]}');
+    night.engine.step(1);
+    monitor();
+    const tick=world.tick-1;
+    if(tick===2780)capture('last-reserved');
+    if(tick===5823)capture('last-kept');
+    if(world.shop.back?.some(b=>b.id===id)){back=world.tick-1;capture('return');}
+    if(tick===back+6)capture('flight');
+    if(tick>back && thing().where!=='air' && thing().where!=='away'){
+      capture('landing');
+      break;
+    }
+  }
+  return {snap,night,report:{ledger,awake:[...awake],id,since,back,supplied,events:night.set.shop.dispatchedEvents().filter(e=>e.event?.includes("vince")).map(e=>[e.tick,e.event])}};
+}
+
+export async function observe(tier,W,H,labels){
+  const {snap,night,report}=route();
+  if(report.back!==5824||report.since!==1954||report.ledger[0]?.tick!==2781)throw Error('route drift');
+  await window.record('route.json',JSON.stringify({...report,rows:snap.map(s=>s.row)},null,2));
+  const canvas=document.createElement('canvas');document.body.append(canvas);
+  const gl=canvas.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+  const r=new THREE.WebGLRenderer({canvas,context:gl});sendBonesIfChanged();
+  r.setPixelRatio(1);r.setSize(W,H,false);r.outputColorSpace=THREE.SRGBColorSpace;
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;r.info.autoReset=false;r.setOpaqueSort(opaqueSortByName);
+  const sampler=new Sampler(r);sampler.setSize(W,H);
+  const g=await buildGameScene(night.engine.systems,night.engine.ctx,tier);
+  const turned={...g.views['vince.seat'],aim:[-.40,1.04,.15]};
+  console.log('built',tier,JSON.stringify(turned),JSON.stringify(g.standIns()));
+  if(!g.scene.getObjectByName('vince.built'))throw Error('Vince missing');
+  const tpf=ticksPerFrame(clockNumbers()),samples=config.tiers[tier].samples;
+  for(const label of labels){
+    const wanted=label==='comparison'?'return':label==='alternate'?'landing':label;
+    const sample=snap.find(s=>s.row.label===wanted);
+    if(!sample)continue;
+    const {row,world,wrists}=sample;
+    const view=label==='comparison'?turned:label==='alternate'?{...turned,aim:row.can}:null;
+    const info={tick:world.tick,shutter:0,next:null,frame:Math.floor(world.tick/tpf),seed:world.seed,tier,diagnostic:'none',captions:false,wristsBefore:wrists};
+    g.aim(view,world,W/H);g.draw(world,info);
+    const props=g.scene.getObjectByName('shop.active.props');
+    const models=props.children.filter(x=>x.visible&&x.userData.thingId);
+    const ids=models.map(c=>c.userData.thingId);
+    const can=models.find(c=>c.userData.thingId===report.id);
+    if((!can && label!=='last-kept') || ids.length!==48 || new Set(ids).size!==48)console.log('invalid',label,ids.length,!!can);
+    const opt={label,tier,W,H,samples,ids,view,head:world.hands.head,camera:g.camera.position.toArray(),quaternion:g.camera.quaternion.toArray(),fov:g.camera.fov,standins:g.standIns()};
+    const tag=label+'-'+row.tick;
+    function draw(on){
+      r.info.reset();
+      const turn=Math.floor(world.tick/tpf);
+      sampler.render({scene:g.scene,camera:g.camera,samples,msaaSamples:0,grade:gradeNumbers(),lens:look.lens,
+        rotate:[31,32,33].map(channel=>valueAt(world.seed,channel,turn)),
+        beforeSample:({shutter})=>{g.draw(world,{...info,shutter});if(!on)can.visible=false;}});
+      const pixels=new Uint8Array(W*H*4);gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+      if(gl.isContextLost())throw Error('context lost');
+      return pixels;
+    }
+    const on=draw(true);
+    await window.record(tag+'.png',canvas.toDataURL('image/png').split(',')[1]);
+    if(!can){
+      await window.record(tag+'.json',JSON.stringify({...row,...opt,absent:true},null,2));
+      continue;
+    }
+    const box=new THREE.Box3().setFromObject(can,true);
+    const corners=Array.from({length:8},(_,i)=>new THREE.Vector3(...['x','y','z'].map((a,k)=>box[i&(1<<k)?'max':'min'][a])).project(g.camera));
+    const xs=corners.map(p=>(p.x+1)*W/2), ys=corners.map(p=>(1-p.y)*H/2);
+    const bounds=[Math.floor(Math.min(...xs)),Math.floor(Math.min(...ys)),Math.ceil(Math.max(...xs)),Math.ceil(Math.max(...ys))];
+    const meta={...row,...opt,bounds,box,triangles:r.info.render.triangles,calls:r.info.render.calls,standins:g.standIns(),camera:g.camera.position.toArray(),canCenter:box.getCenter(new THREE.Vector3()).toArray()};
+    const off=draw(false);can.visible=true;
+    let changed=0,inside=0,high=0,x0=W,y0=H,x1=-1,y1=-1;
+    for(let i=0;i<on.length;i+=4){
+      const d=Math.max(...[0,1,2].map(k=>Math.abs(on[i+k]-off[i+k])));
+      if(d<12)continue;
+      changed++;
+      const x=(i/4)%W,y=H-1-Math.floor(i/(4*W));
+      if(x<bounds[0]||x>bounds[2]||y<bounds[1]||y>bounds[3])continue;
+      inside++;if(d>=40)high++;
+      x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+    }
+    const diff={changed,inside,high,range:[x0,y0,x1,y1]};
+    console.log('diff',tag,JSON.stringify(diff));
+    await window.record(tag+'.json',JSON.stringify({...meta,diff},null,2));
+    if(label==='landing' && inside>=100)break;
+  }
+}
