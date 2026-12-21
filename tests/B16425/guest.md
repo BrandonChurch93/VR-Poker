@@ -35,3 +35,5 @@ JPEGs are direct game-area crops. Times are rounded file-save times, not exact i
 - 06:36:37 [Watch down](welcome.jpg). Both hands had returned to the table. The backquote panel remained visible throughout.
 - 06:40:53 [Table talk](table-talk.jpg). Donnie: “The one who... yeah, that one.” This followed Sal's “The one with the money?”.
 - 06:48:27 [Sal introduces Vince](greeting.jpg). At 06:49:42 the panel then showed “Vince: Pal.”, still Hand 0, $0 pot and $200 held. This was dialogue, not an ante prompt. No poker input yet.
+- 06:58:26 [Conversation](conversation.jpg). Donnie: “Sure he's got a name.” The passive panel-reading loop reached its own execution limit at about 07:00. This did not reload or interrupt the game; observation continued in the same frame.
+- 07:04:10 [Introduction](introduction.jpg). Sal: “New guy it is.” The welcome was still in progress nearly 29 minutes after seating on this sandbox. All times are wall clock, not simulated game time.
