@@ -1,0 +1,76 @@
+Mon Dec 21 16:30:01 UTC 2026
+6904f45205fafc96e6fc5adff685987da4db7a12
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   13G  49% /
+TSC:0
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/vr[39m
+
+[90mstdout[2m | tests/B16737/cuff.test.ts[2m > [22m[2msynthetic start H-1
+[22m[39mB16737 start H-1 {"H":121,"hits":[121],"reserved":true,"impact":{"t":121,"image":122,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"air","ask":false,"held":false,"temper":0},"ack":{"t":122,"image":123,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"air","ask":false,"held":false,"temper":1},"held":0,"posed":0,"last":{"t":145,"image":146,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"floor","ask":false,"held":false,"temper":1},"sounds":[{"id":"darts.bounce","tick":122,"source":"Vince"},{"id":"darts.bounce","tick":141,"source":"floor"}],"board":[],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":122,"dispatchedTick":122,"givenTick":null,"miss":true}]}
+
+[90mstdout[2m | tests/B16737/cuff.test.ts[2m > [22m[2msynthetic start H
+[22m[39mB16737 start H {"H":120,"hits":[120],"reserved":false,"impact":{"t":120,"image":121,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"air","ask":true,"held":false,"temper":0},"ack":{"t":121,"image":122,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"away","ask":false,"held":true,"throwTick":145,"temper":1},"held":24,"posed":0,"last":{"t":144,"image":145,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"away","ask":false,"held":true,"throwTick":145,"temper":1},"sounds":[{"id":"catch.palm","tick":121,"source":"Vince"},{"id":"darts.board","tick":157,"source":"thing:bought.4.2"}],"board":[{"id":"bought.4.2","p":[-0.466084500319629,1.7279025729325408,-1.9120161456909794],"q":[-0.9463694054668685,0.26832196461497654,0,0.17996741844413067],"on":"dartboard","tick":157,"by":"Vince","from":[-0.6790347385245742,0.9768288000000003,0.15010138080487564],"fromTick":145}],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":121,"dispatchedTick":121,"givenTick":null,"miss":false}]}
+
+[90mstdout[2m | tests/B16737/cuff.test.ts[2m > [22m[2msynthetic start H+1
+[22m[39mB16737 start H+1 {"H":119,"hits":[119],"reserved":false,"impact":{"t":119,"image":120,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"air","ask":true,"held":false,"temper":0},"ack":{"t":120,"image":121,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"away","ask":false,"held":true,"throwTick":144,"temper":1},"held":24,"posed":0,"last":{"t":143,"image":144,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"away","ask":false,"held":true,"throwTick":144,"temper":1},"sounds":[{"id":"catch.palm","tick":120,"source":"Vince"},{"id":"darts.board","tick":156,"source":"thing:bought.4.2"}],"board":[{"id":"bought.4.2","p":[-0.47501679606825314,1.7263209603838,-1.9119798757364495],"q":[-0.949280097699612,0.258401865402082,0,0.17915292927591067],"on":"dartboard","tick":156,"by":"Vince","from":[-0.6790347385245742,0.9768288000000003,0.15010138080487564],"fromTick":144}],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":120,"dispatchedTick":120,"givenTick":null,"miss":false}]}
+
+[90mstdout[2m | tests/B16737/cuff.test.ts[2m > [22m[2msynthetic end H+1
+[22m[39mB16737 end H+1 {"H":215,"hits":[215],"reserved":false,"impact":{"t":215,"image":216,"action":"idle","start":216,"end":220,"busy":null,"free":true,"where":"air","ask":true,"held":false,"temper":0},"ack":{"t":216,"image":217,"action":"idle","start":216,"end":221,"busy":null,"free":true,"where":"away","ask":false,"held":true,"throwTick":240,"line":"G3.05","share":0.12962962962962962,"temper":1},"held":24,"posed":24,"firstPose":{"t":216,"image":217,"action":"idle","start":216,"end":221,"busy":null,"free":true,"where":"away","ask":false,"held":true,"throwTick":240,"line":"G3.05","share":0.12962962962962962,"temper":1},"last":{"t":239,"image":240,"action":"idle","start":216,"end":244,"busy":null,"free":true,"where":"away","ask":false,"held":true,"throwTick":240,"line":"G3.05","share":1,"temper":1},"sounds":[{"id":"catch.palm","tick":216,"source":"Vince"},{"id":"darts.board","tick":252,"source":"thing:bought.4.2"}],"board":[{"id":"bought.4.2","p":[-0.4710154962557712,1.7337291497241412,-1.9120559790329592],"q":[-0.9483460497203384,0.2606343447236294,0,0.18085770188276157],"on":"dartboard","tick":252,"by":"Vince","from":[-0.6790347385245742,0.9768288000000003,0.15010138080487564],"fromTick":240}],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":216,"dispatchedTick":216,"givenTick":null,"miss":false}]}
+
+[90mstdout[2m | tests/B16737/cuff.test.ts[2m > [22m[2msynthetic end H+21
+[22m[39mB16737 end H+21 {"H":195,"hits":[195],"reserved":false,"impact":{"t":195,"image":196,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"air","ask":true,"held":false,"temper":0},"ack":{"t":196,"image":197,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"away","ask":false,"held":true,"throwTick":220,"temper":1},"held":24,"posed":5,"firstPose":{"t":215,"image":216,"action":"idle","start":216,"end":220,"busy":null,"free":true,"where":"away","ask":false,"held":true,"throwTick":220,"line":"G3.05","share":1,"temper":1},"last":{"t":219,"image":220,"action":"idle","start":216,"end":224,"busy":null,"free":true,"where":"away","ask":false,"held":true,"throwTick":220,"line":"G3.05","share":1,"temper":1},"sounds":[{"id":"catch.palm","tick":196,"source":"Vince"},{"id":"darts.board","tick":232,"source":"thing:bought.4.2"}],"board":[{"id":"bought.4.2","p":[-0.47448340590061594,1.7255976585674804,-1.9119747204041468],"q":[-0.9490655119033898,0.25926908282308325,0,0.17903685879626516],"on":"dartboard","tick":232,"by":"Vince","from":[-0.6790347385245742,0.9768288000000003,0.15010138080487564],"fromTick":220}],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":196,"dispatchedTick":196,"givenTick":null,"miss":false}]}
+
+[90mstdout[2m | tests/B16737/cuff.test.ts[2m > [22m[2msynthetic end H+24
+[22m[39mB16737 end H+24 {"H":192,"hits":[192],"reserved":false,"impact":{"t":192,"image":193,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"air","ask":true,"held":false,"temper":0},"ack":{"t":193,"image":194,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"away","ask":false,"held":true,"throwTick":217,"temper":1},"held":24,"posed":2,"firstPose":{"t":215,"image":216,"action":"idle","start":216,"end":220,"busy":null,"free":true,"where":"away","ask":false,"held":true,"throwTick":217,"line":"G3.05","share":1,"temper":1},"last":{"t":216,"image":217,"action":"idle","start":216,"end":221,"busy":null,"free":true,"where":"away","ask":false,"held":true,"throwTick":217,"line":"G3.05","share":1,"temper":1},"sounds":[{"id":"catch.palm","tick":193,"source":"Vince"},{"id":"darts.board","tick":229,"source":"thing:bought.4.2"}],"board":[{"id":"bought.4.2","p":[-0.47563275190360876,1.7297565591391233,-1.912009090653024],"q":[-0.9496586306918819,0.25654845335405246,0,0.1798092773859668],"on":"dartboard","tick":229,"by":"Vince","from":[-0.6790347385245742,0.9768288000000003,0.15010138080487564],"fromTick":217}],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":193,"dispatchedTick":193,"givenTick":null,"miss":false}]}
+
+[90mstdout[2m | tests/B16737/cuff.test.ts[2m > [22m[2msynthetic end H+25
+[22m[39mB16737 end H+25 {"H":191,"hits":[191],"reserved":true,"impact":{"t":191,"image":192,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"air","ask":false,"held":false,"temper":0},"ack":{"t":192,"image":193,"action":"shoot his cuffs","start":120,"end":216,"busy":null,"free":false,"where":"air","ask":false,"held":false,"temper":1},"held":0,"posed":0,"last":{"t":215,"image":216,"action":"idle","start":216,"end":220,"busy":null,"free":true,"where":"floor","ask":false,"held":false,"temper":1},"sounds":[{"id":"darts.bounce","tick":192,"source":"Vince"},{"id":"darts.bounce","tick":211,"source":"floor"}],"board":[],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":192,"dispatchedTick":192,"givenTick":null,"miss":true}]}
+
+[90mstdout[2m | tests/B16737/cuff.test.ts[2m > [22m[2msynthetic free short lead
+[22m[39mB16737 free short lead {"H":119,"hits":[119],"reserved":false,"impact":{"t":119,"image":120,"action":"idle","start":0,"end":124,"busy":null,"free":true,"where":"air","ask":true,"held":false,"temper":0},"ack":{"t":120,"image":121,"action":"idle","start":0,"end":125,"busy":null,"free":true,"where":"away","ask":false,"held":true,"throwTick":144,"line":"G3.05","share":0.12962962962962962,"temper":1},"held":24,"posed":24,"firstPose":{"t":120,"image":121,"action":"idle","start":0,"end":125,"busy":null,"free":true,"where":"away","ask":false,"held":true,"throwTick":144,"line":"G3.05","share":0.12962962962962962,"temper":1},"last":{"t":143,"image":144,"action":"idle","start":0,"end":148,"busy":null,"free":true,"where":"away","ask":false,"held":true,"throwTick":144,"line":"G3.05","share":1,"temper":1},"sounds":[{"id":"catch.palm","tick":120,"source":"Vince"},{"id":"darts.board","tick":156,"source":"thing:bought.4.2"}],"board":[{"id":"bought.4.2","p":[-0.47501679606825314,1.7263209603838,-1.9119798757364495],"q":[-0.949280097699612,0.258401865402082,0,0.17915292927591067],"on":"dartboard","tick":156,"by":"Vince","from":[-0.6790347385245742,0.9768288000000003,0.15010138080487564],"fromTick":144}],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":120,"dispatchedTick":120,"givenTick":null,"miss":false}]}
+
+[90mstdout[2m | tests/B16737/cuff.test.ts[2m > [22m[2mone real purchase and controller stroke late in natural cuffs
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+B16737 served {"seed":16889,"tick":1158,"spends":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"darts","tick":31,"hand":0}],"actions":[["ante",904,1008,1614],["idle",1008,1024,1614]],"order":[{"uid":"bought.1","item":"darts","tick":1157}],"darts":[["bought.1","table",[0.2,0.746,0.15]],["bought.1.2","table",[0.22,0.746,0.15]],["bought.1.3","table",[0.24,0.746,0.15]]]}
+B16737 grip {"id":"bought.1","holds":"bought.1.2","tick":1302,"p":[0.2,0.746,0.15]}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16737/cuff.test.ts [2m([22m[2m9 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 3308[2mms[22m[39m
+   [32m✓[39m synthetic start H-1[32m 45[2mms[22m[39m
+   [32m✓[39m synthetic start H[32m 9[2mms[22m[39m
+   [32m✓[39m synthetic start H+1[32m 8[2mms[22m[39m
+   [32m✓[39m synthetic end H+1[32m 7[2mms[22m[39m
+   [32m✓[39m synthetic end H+21[32m 7[2mms[22m[39m
+   [32m✓[39m synthetic end H+24[32m 5[2mms[22m[39m
+   [32m✓[39m synthetic end H+25[32m 13[2mms[22m[39m
+   [32m✓[39m synthetic free short lead[32m 6[2mms[22m[39m
+[31m   [31m×[31m one real purchase and controller stroke late in natural cuffs[39m[33m 3207[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16737/cuff.test.ts[2m > [22mone real purchase and controller stroke late in natural cuffs
+[31m[1mAssertionError[22m: expected 'bought.1.2' to be 'bought.1' // Object.is equality[39m
+
+Expected: [32m"bought.1"[39m
+Received: [31m"bought.1[7m.2[27m"[39m
+
+[36m [2m❯[22m tests/B16737/cuff.test.ts:[2m156:30[22m[39m
+    [90m154|[39m   [34mmove[39m(start[33m,[39m[34m36[39m[33m,[39m[[34m0[39m[33m,[39m[34m0[39m[33m,[39m[33m-[39m[34m.22[39m])[33m;[39m [34mstep[39m([34m6[39m)[33m;[39m
+    [90m155|[39m   print("grip",{id,holds:w.hands.left.holds,taken:d.data.takenTick,tic…
+    [90m156|[39m   [34mexpect[39m(w[33m.[39mhands[33m.[39mleft[33m.[39mholds)[33m.[39m[34mtoBe[39m(id)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m157|[39m   while(w.tick<4100&&!(s.action===cuffs&&s.actionUntil-w.tick===28)) s…
+    [90m158|[39m   print("window",{tick:w.tick,actions,action:s.action,since:s.actionSi…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m8 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 16:30:06
+[2m   Duration [22m 7.90s[2m (transform 3.54s, setup 0ms, import 4.43s, tests 3.31s, environment 0ms)[22m
+
+VITEST:1
+Mon Dec 21 16:30:14 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   13G  49% /
