@@ -37,3 +37,7 @@ How a row is written: a number, the date and time in Mountain Time, who asks, wh
    What: the blade must lower the existing tonic shell where newly cut, not always through the middle.
    Why: match the clippers and tonic in kit/addenda/001-shop-lines.md.
    State: open; gameplay only.
+9. Dec 20, 2026, 9:07 PM MT. Asks: the shop builder (B15458) through the lead. Whose folder: `src/faces/` (B15459, temporarily assigned exclusive playback owner under kit/05).
+   What: on Vince's slicked hair, lay each new strip where the clippers passed and keep the earlier strips until regrowth or reset.
+   Why: kit/13-SHOP.md section 5, clippers and tonic; G5.06 offers the other side.
+   State: open; gameplay only.
