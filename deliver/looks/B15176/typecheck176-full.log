@@ -1,0 +1,8 @@
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m8.510s
+user	0m27.165s
+sys	0m3.653s
