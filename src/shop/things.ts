@@ -72,8 +72,37 @@ export const madeRowOf = (t: Thing | null | undefined): string | null => {
   return typeof said === "string" && said.length > 0 ? said : null;
 };
 
+// Only a full draw list needs a choice. A pile of loose change or unthrown
+// singles can outnumber the slots without counting against the purchase cap.
+const drawPriority = (t: Thing): number => {
+  if (t.heldBy != null || t.where === "hand") return 3;
+  if (t.kind === "print" || boughtUidOf(t) !== null) return 2;
+  if (t.asleep && (t.where === "table" || t.where === "floor") && t.data.path !== true &&
+      typeof t.data.quarterWith !== "string" && typeof t.data.quarterThrow !== "string") return 0;
+  return 1;
+};
+
+/** Append in table order. On overflow give up the last lowest-priority
+ * slot, keeping earlier ties. A launched rocket must still get its slot. */
+export const appendDrawnThing = (out: Thing[], t: Thing, launched = false): void => {
+  if (out.length >= MAX_DRAWN_THINGS) {
+    let below = launched ? 4 : drawPriority(t);
+    let drop = -1;
+    for (let i = out.length - 1; i >= 0 && below > 0; i--) {
+      const priority = drawPriority(out[i]);
+      if (priority < below) {
+        below = priority;
+        drop = i;
+      }
+    }
+    if (drop < 0) return;
+    out.splice(drop, 1);
+  }
+  out.push(t);
+};
+
 /**
- * The things the shop draws: every bought thing, and every thing a use of one made, that is in the room and of a
+ * The things the shop draws: up to MAX_DRAWN_THINGS bought or made things that are in the room and of a
  * kind the table's list knows, in the order of the table's list. What a use makes (a loose quarter, a print, one cracker off the string) has its
  * own model (src/shop/props3d.ts, buildShopKindMesh).
  */
@@ -82,8 +111,7 @@ export const drawnThings = (list: readonly Thing[] | null | undefined): Thing[] 
   if (!Array.isArray(list)) return out;
   for (const t of list) {
     if (!inTheRoom(t) || (boughtUidOf(t) === null && madeRowOf(t) === null) || !own(KINDS, t.kind)) continue;
-    out.push(t);
-    if (out.length >= MAX_DRAWN_THINGS) break;
+    appendDrawnThing(out, t);
   }
   return out;
 };
