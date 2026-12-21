@@ -1,0 +1,274 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8210497536 17917304832  32% /
+85658fa25194c42d091736c035587dc20d5594aa
+ src/shop/engine.ts | 7 +++++--
+ src/shop/system.ts | 2 +-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+[shell startup environment omitted]
++ node_modules/.bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --types node,vite/client --resolveJsonModule --isolatedModules src/core/facts.d.ts src/shop/engine.ts src/shop/system.ts tests/B16630/vince.test.ts
++ types=0
++ node --input-type=module -e 'import {startVitest} from "vitest/node"; const v=await startVitest("test",process.argv.slice(1),{config:false,watch:false,run:true,maxWorkers:2,silent:false,reporters:["verbose"],testTimeout:120000});await v.close()' tests/B16630/vince.test.ts tests/shop.catch.test.ts tests/shop.stuck.test.ts tests/shop.bounces.test.ts tests/shop.darts-live-gap.test.ts tests/hands.mouse-dartboard.test.ts
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/shop.catch.test.ts > the catch by its own steps (sticksStep; no night) > (3) Vince: caught, held holdSeconds, then in the air flySeconds on the straight way from where he caught it, and it stands in the bull with its point in the face
+MEASURED Vince's throw: from -0.95, 1.25, -0.35 to the board 1.70 m in 12 ticks (8.5 m/s); held 24 ticks; hit to board 37 ticks (0.62 s; his line G3.05 lands "a beat", 0.75 s, after the hit)
+
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (2) the real night, the table as it is: the dart is named in world.shop.usedUp once, on the tick its middle goes through the dartboard's face; the shop holds to what the table then does
+MEASURED: named at tick 48; the dartboard's face is at z -1.970, the room's back wall at z -2.000. THE TABLE'S OWN ROW: hit on "wall" at tick 48, 9.06 m/s, at -0.419 1.717 -1.994: 0.024 m behind the board's face
+MEASURED the table of this tree: a dart named in world.shop.usedUp alone is taken away: the dart sticks
+
+ ✓ tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (1) the pose: straight into the back wall the point stands deepM in it and the shaft in the room; flatter than slantDeg it does not stick; the turn brings the point to the way 3ms
+ ✓ tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (2) the real night, the table as it is: the dart is named in world.shop.usedUp once, on the tick its middle goes through the dartboard's face; the shop holds to what the table then does 1009ms
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (3) with the table's half played by the test's hand: stuck in the dartboard on the tick after, its point deepM behind the board's face and on the board, kept; darts.board is asked for once; the drawer's list has it at that pose
+MEASURED stuck: middle -0.404 1.716 -1.909, point -0.416 1.716 -1.978 (the board's face at z -1.970, its middle -0.465 1.750 -1.985): 60 mm from the bull
+
+ ✓ tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (3) with the table's half played by the test's hand: stuck in the dartboard on the tick after, its point deepM behind the board's face and on the board, kept; darts.board is asked for once; the drawer's list has it at that pose 219ms
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (4) with the table's half played by the test's hand: one in the board and one in the plaster, each with its own sound; a lob is not asked; nor a dart in a hand; nor one going out from behind the face; nor a glance
+MEASURED the lob (1.9 m/s at the board): not asked; it is floor at -0.45 0.01 -1.96
+
+ ✓ tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (4) with the table's half played by the test's hand: one in the board and one in the plaster, each with its own sound; a lob is not asked; nor a dart in a hand; nor one going out from behind the face; nor a glance 282ms
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (6) the bullseye, with the table's half played by the test's hand: a dart stuck within the board's painted outer bull raises use.darts.bull once, on the tick it sticks; one elsewhere in the board raises none; the share is the room's own
+MEASURED the bull: the point stands 5.2 mm from the board's middle (the bull's radius 19.7 mm); events [{"event":"use.darts.bull","tick":35,"moment":"G3.m02"}]
+
+ ✓ tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (6) the bullseye, with the table's half played by the test's hand: a dart stuck within the board's painted outer bull raises use.darts.bull once, on the tick it sticks; one elsewhere in the board raises none; the share is the room's own 322ms
+stdout | tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (4) the table AS IT IS (from the table's 519fbec2f8): the dart is named once and taken away, use.darts.hit.<man> once, and the catch is heard (catch.palm)
+MEASURED the table as it is, a dart at Sal: hit on Sal@1100; named on 1100; events use.darts.hit.sal@1101; sounds catch.palm@1101; the dart ended "away"
+MEASURED the table as it is, a dart at Vince: hit on Vince@1103; named on 1103; events use.darts.hit.vince@1104; sounds catch.palm@1104, darts.board@1140; the dart ended "away"
+
+ ✓ tests/shop.catch.test.ts > the catch by its own steps (sticksStep; no night) > (1) Sal: the dart is named on the tick it is asked; set away by the next, it is caught; left where it is, it is missed; a dart in a hand or away is not asked 5ms
+ ✓ tests/shop.catch.test.ts > the catch by its own steps (sticksStep; no night) > (2) Donnie catches nothing: a dart at him is not asked of the table 0ms
+ ✓ tests/shop.catch.test.ts > the catch by its own steps (sticksStep; no night) > (3) Vince: caught, held holdSeconds, then in the air flySeconds on the straight way from where he caught it, and it stands in the bull with its point in the face 3ms
+ ✓ tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (4) the table AS IT IS (from the table's 519fbec2f8): the dart is named once and taken away, use.darts.hit.<man> once, and the catch is heard (catch.palm) 5263ms
+stdout | tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (5) the table's half played: Sal catches it (catch.palm on the tick after the hit, use.darts.hit.sal once, no darts.bounce off him, the dart gone and not drawn again)
+MEASURED the table's half played, a dart at Sal: hit@1100; named on 1100; events use.darts.hit.sal@1101; sounds catch.palm@1101
+
+ ✓ tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (5) the table's half played: Sal catches it (catch.palm on the tick after the hit, use.darts.hit.sal once, no darts.bounce off him, the dart gone and not drawn again) 1605ms
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (7) thrown by the player's own hand in the real night: the dart leaves the hand point first at over 6 m/s, comes to the dartboard's face and is named ONCE; with the table's half played by the test's hand it sticks in the board with the roll it flew with, and the other two of the order stay
+MEASURED the hand's throw: let go at 6.68 m/s, v -0.74 2.71 -6.06, its point toward -0.26 0.05 -0.96; named in world.shop.usedUp on tick(s) 1244; the table of this tree left it away
+MEASURED stuck by the hand's throw: point -0.530 1.752 -1.978, 65 mm from the board's middle (radius 252 mm); turned 13.5 degrees as it stuck, its point by 13.5
+
+ ✓ tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (7) thrown by the player's own hand in the real night: the dart leaves the hand point first at over 6 m/s, comes to the dartboard's face and is named ONCE; with the table's half played by the test's hand it sticks in the board with the roll it flew with, and the other two of the order stay 5279ms
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (8) a crate, on the real table with nothing played by the test: a dart thrown low into the side of the crate at the player's left is hit there by the table's own row, named, taken away and stands in the crate; darts.wall is asked for once
+MEASURED a dart at the crate's side (9 m/s from 0.1 0.25 0.8): the table's rows hit on "crate" at tick 34, 8.99 m/s, at -0.426 0.248 0.800; named bought.7@34; stuck bought.7 in crate at -0.370 0.250 0.800; sounds darts.wall@35
+
+stdout | tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (9) the rail, on the real table with nothing played by the test: a dart thrown down into the rail at 6 m/s is named by the table's own row (landed on rail), taken away and stands in the rail point down; one let fall from 0.3 m over the rail (2.4 m/s) is not asked and lies there
+MEASURED a dart thrown down into the rail (6 m/s): named bought.7@35; stuck bought.7 in rail at 0.300 0.814 0.470, its point at y 0.744; sounds darts.wall@36; the one let fall is table on "rail" at -0.300 0.758 0.470; the rail's top is at y 0.752. (The top of the crate at the player's left is not played: MEASURED, a dart thrown down over it at -0.7 0.8 hits the beer case that stands on it, the table's row "hit on beer_case", and falls.)
+
+ ✓ tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (8) a crate, on the real table with nothing played by the test: a dart thrown low into the side of the crate at the player's left is hit there by the table's own row, named, taken away and stands in the crate; darts.wall is asked for once 70ms
+ ✓ tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (9) the rail, on the real table with nothing played by the test: a dart thrown down into the rail at 6 m/s is named by the table's own row (landed on rail), taken away and stands in the rail point down; one let fall from 0.3 m over the rail (2.4 m/s) is not asked and lies there 104ms
+ ✓ tests/shop.stuck.test.ts > a dart that sticks: the shop's half > (5) a night in which no dart flies: world.shop has no `stuck` and no `usedUp` on any of 300 ticks 190ms
+stdout | tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (6) the table's half played: Vince catches it and throws it into the bull (catch.palm, then darts.board when it stands; no use.darts.bull; drawn on its way and in the board)
+MEASURED the table's half played, a dart at Vince: hit@1103; named on 1103; events use.darts.hit.vince@1104; sounds catch.palm@1104, darts.board@1140; rows seen@1128 from tick 1128 stands 1140; drawn on 300 ticks from 1128
+MEASURED Vince's throw in the night: caught 2.21 m from where it stands; hit 1103, in the board 1140: 0.62 s
+
+ ✓ tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (6) the table's half played: Vince catches it and throws it into the bull (catch.palm, then darts.board when it stands; no use.darts.bull; drawn on its way and in the board) 1482ms
+stdout | tests/hands.mouse-dartboard.test.ts > in-game mouse play of the pub dartboard from the seat (B9187) > aiming at the bullseye and letting go flies through the room, sticks in the bull, sounds darts.board and raises use.darts.bull
+bullseye throw: left right at tick +47, speed 7.92 m/s, flight 21 ticks, stuck at +69, miss 7.1 mm, wristMost 0.560 m, uses use.darts.bull
+
+ ✓ tests/hands.mouse-dartboard.test.ts > in-game mouse play of the pub dartboard from the seat (B9187) > aiming at the bullseye and letting go flies through the room, sticks in the bull, sounds darts.board and raises use.darts.bull 5831ms
+stdout | tests/hands.mouse-dartboard.test.ts > in-game mouse play of the pub dartboard from the seat (B9187) > aiming off-center on the dartboard lands near that aimed spot without forcing a bullseye
+off-center throw: left right at tick +46, speed 7.97 m/s, flight 21 ticks, miss 6.8 mm, bull=false, uses 
+
+ ✓ tests/hands.mouse-dartboard.test.ts > in-game mouse play of the pub dartboard from the seat (B9187) > aiming off-center on the dartboard lands near that aimed spot without forcing a bullseye 3667ms
+stdout | tests/hands.mouse-dartboard.test.ts > in-game mouse play of the pub dartboard from the seat (B9187) > an aimed press and let go on the board from a latched grip uses the same event path and sticks on the board
+latched press/release throw: left right at tick +46, speed 7.76 m/s, flight 21 ticks, miss 13.8 mm
+
+ ✓ tests/hands.mouse-dartboard.test.ts > in-game mouse play of the pub dartboard from the seat (B9187) > an aimed press and let go on the board from a latched grip uses the same event path and sticks on the board 3322ms
+ ✓ tests/hands.mouse-dartboard.test.ts > in-game mouse play of the pub dartboard from the seat (B9187) > pointer on Sal still throws the dart at Sal with existing man-throw speed, and pointer on the felt lays it down 6159ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > dart sticks in exposed plaster left of rim, not in the board or a man 3193ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > dart sticks in exposed plaster above rim, not in the board or a man 3162ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > dart sticks in exposed plaster right of rim, not in the board or a man 3000ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > dart sticks in exposed plaster below rim, not in the board or a man 2910ms
+stdout | tests/shop.darts-live-gap.test.ts > buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again
+MEASURED {
+  shots: [
+    { id: 'bought.1', tick: 2937, speed: 3.1439249864899805 },
+    { id: 'bought.1.2', tick: 3393, speed: 2.9347440309072526 },
+    { id: 'bought.1.3', tick: 3805, speed: 2.416204370310121 },
+    { id: 'bought.2', tick: 5160, speed: 7.922148592919263 },
+    { id: 'bought.2.2', tick: 5572, speed: 1.1221924463589095 },
+    { id: 'bought.3', tick: 11756, speed: 2.3614204801794982 }
+  ],
+  contact: [
+    {
+      id: 'bought.1',
+      what: 'hit',
+      on: 'Sal',
+      speed: 2.424492759214355,
+      tick: 2959
+    },
+    {
+      id: 'bought.1.2',
+      what: 'hit',
+      on: 'Vince',
+      speed: 2.6708334154077473,
+      tick: 3408
+    },
+    {
+      id: 'bought.1.3',
+      what: 'hit',
+      on: 'Donnie',
+      speed: 2.2369091797230665,
+      tick: 3816
+    },
+    {
+      id: 'bought.1.3',
+      what: 'landed',
+      on: 'floor',
+      speed: 4.501560000000002,
+      tick: 3838
+    },
+    {
+      id: 'bought.1.3',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.44359489206899255,
+      tick: 3841
+    },
+    {
+      id: 'bought.2',
+      what: 'hit',
+      on: 'wall',
+      speed: 7.238018732239235,
+      tick: 5181
+    },
+    {
+      id: 'bought.2.2',
+      what: 'landed',
+      on: 'rail',
+      speed: 2.1509549999999997,
+      tick: 5581
+    },
+    {
+      id: 'bought.2.2',
+      what: 'landed',
+      on: 'floor',
+      speed: 3.84225,
+      tick: 5610
+    },
+    {
+      id: 'bought.2.2',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.3377948311173281,
+      tick: 5612
+    },
+    {
+      id: 'bought.3',
+      what: 'landed',
+      on: 'rail',
+      speed: 3.083054975,
+      tick: 11761
+    }
+  ],
+  seen: 40,
+  mixed: 12,
+  swept: [ [ 'bought.2.2', 8767 ], [ 'bought.1.3', 8783 ] ],
+  antes: 2,
+  paid: 3
+}
+
+ ✓ tests/shop.darts-live-gap.test.ts > buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again 30675ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > dart sticks in exposed plaster above the crate, not in the board or a man 2872ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > dart sticks in exposed plaster over the board, not in the board or a man 2930ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > dart sticks in exposed plaster between Sal and the board, not in the board or a man 3008ms
+stdout | tests/shop.darts-live-gap.test.ts > re-grab a floor dart and throw it into the bull; a fast throw sticks in the rail
+MEASURED recovery {
+  shots: [
+    { id: 'bought.1', tick: 2956, speed: 1.3828547417328658 },
+    { id: 'bought.1', tick: 3597, speed: 7.922162250105043 },
+    { id: 'bought.1.2', tick: 4013, speed: 2.3614207356883328 }
+  ],
+  contact: [
+    {
+      id: 'bought.1',
+      what: 'landed',
+      on: 'floor',
+      speed: 4.4128453750000025,
+      tick: 2979
+    },
+    {
+      id: 'bought.1',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.9263213081640712,
+      tick: 2982
+    },
+    {
+      id: 'bought.1',
+      what: 'hit',
+      on: 'wall',
+      speed: 7.238033477368285,
+      tick: 3618
+    },
+    {
+      id: 'bought.1.2',
+      what: 'landed',
+      on: 'rail',
+      speed: 3.08305475,
+      tick: 4018
+    }
+  ]
+}
+
+ ✓ tests/shop.darts-live-gap.test.ts > re-grab a floor dart and throw it into the bull; a fast throw sticks in the rail 9830ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball bounces off plaster above the crate and travels back toward the seat 3336ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says
+MEASURED the ball let fall 0.3 m on the felt: the table's rows: hit on dice.0 at 2.37, landed on felt at 0.57, landed on felt at 0.39; sounds: G3.07@838, ball.table@850, ball.table@855, fan.tick@879, hit.body@917, fan.tick@959, A1.10@998
+
+ ✓ tests/shop.bounces.test.ts > what the table says happened to the ball and to a dart > the ball on the floor, on the felt or the rail, off the wall: its three sounds; slower than ballSpeedMps, on a man or on anything else: none 4ms
+ ✓ tests/shop.bounces.test.ts > what the table says happened to the ball and to a dart > each of the four is a sound the sound's own list holds 0ms
+ ✓ tests/shop.bounces.test.ts > a thrown thing that hits a man, by its kind > one loose quarter is the quarters' own use; the paper roll thrown whole is any other thing 0ms
+ ✓ tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says 1679ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall beside the table: ball.floor is asked for
+MEASURED the ball let fall beside the table: the table's rows: landed on floor at 4.33, landed on floor at 3.21, landed on floor at 2.42, landed on floor at 1.78, landed on floor at 1.28, landed on floor at 0.92, left_table on floor at 0.69, landed on floor at 0.62, landed on floor at 0.44; sounds: G3.07@838, ball.floor@854, fan.tick@879, ball.floor@893, hit.body@917, ball.floor@923, ball.floor@945, fan.tick@959, ball.floor@961, ball.floor@972, ball.floor@980, ball.floor@986, A1.10@998, fan.tick@1039
+
+ ✓ tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall beside the table: ball.floor is asked for 983ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > a dart let fall beside the table: darts.bounce is asked for
+MEASURED a dart let fall beside the table: the table's rows: landed on floor at 4.41, left_table on floor at 0.22; sounds: G3.01@838, darts.bounce@854, fan.tick@879, cloth.satin@906, chair.creak@912, darts.bounce@917, fan.tick@959, fan.tick@1039, A1.10@1042
+
+ ✓ tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > a dart let fall beside the table: darts.bounce is asked for 788ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball bounces off plaster above the board and travels back toward the seat 3535ms
+stdout | tests/B16630/vince.test.ts > Vince's return sounds once where it stands, not where he caught it
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"id":"bought.1","retired":[-0.6615370031776489,0.860240675,0.11451650344008206],"landed":{"id":"bought.1","p":[-0.46963379919145304,1.730583272563528,-1.913240514705097],"q":[-0.9556854205904031,0.21072057684825296,0,0.20557775989557803],"on":"dartboard","tick":1163,"by":"Vince","from":[-0.6615370031776489,0.860240675,0.11451650344008206],"fromTick":1151},"board":[{"tick":1163,"action":"play","id":"darts.board","kind":"sound","at":[-0.46963379919145304,1.730583272563528,-1.913240514705097],"source":"dart","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ tests/B16630/vince.test.ts > Vince's return sounds once where it stands, not where he caught it 3093ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball bounces off plaster beside Sal and travels back toward the seat 3286ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > darts: reaches the exposed wall at (2, 1.1) without clipping a man or overextending the arm 3174ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > darts: reaches the exposed wall at (2.3, 1.1) without clipping a man or overextending the arm 3231ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > darts: reaches the exposed wall at (-0.465, 2.45) without clipping a man or overextending the arm 3056ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > darts: reaches the exposed wall at (0.77, 2.5) without clipping a man or overextending the arm 3147ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > darts: a left-hand throw on a 4:3 screen hits the same patch over the board 2979ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > darts: aiming at Sal still uses the short throw 2948ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > darts: aiming at Vince still uses the short throw 2905ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > darts: aiming at Donnie still uses the short throw 3214ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > darts: a quiet release over the crate does not throw through to the plaster 2914ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > darts: a quiet release over the doorway does not throw through to the plaster 3014ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > darts: a quiet release over the felt does not throw through to the plaster 2954ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball: reaches the exposed wall at (2, 1.1) without clipping a man or overextending the arm 3189ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball: reaches the exposed wall at (2.3, 1.1) without clipping a man or overextending the arm 3193ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball: reaches the exposed wall at (-0.465, 2.45) without clipping a man or overextending the arm 2961ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball: reaches the exposed wall at (0.77, 2.5) without clipping a man or overextending the arm 3172ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball: a left-hand throw on a 4:3 screen hits the same patch over the board 3255ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball: aiming at Sal still uses the short throw 3030ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball: aiming at Vince still uses the short throw 2894ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball: aiming at Donnie still uses the short throw 3251ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball: a quiet release over the crate does not throw through to the plaster 2712ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball: a quiet release over the doorway does not throw through to the plaster 2867ms
+ ✓ tests/hands.mouse-dartboard.test.ts > mouse releases on the back wall, through a man and over cover (B11407) > ball: a quiet release over the felt does not throw through to the plaster 2674ms
+
+ Test Files  6 passed (6)
+      Tests  60 passed (60)
+   Start at  15:37:03
+   Duration  130.07s (transform 7.13s, setup 0ms, import 12.30s, tests 179.90s, environment 1ms)
+
++ tests=0
++ echo tsc=0 vitest=0
+tsc=0 vitest=0
++ exit 0
+
+real	2m13.039s
+user	4m7.845s
+sys	0m5.160s
