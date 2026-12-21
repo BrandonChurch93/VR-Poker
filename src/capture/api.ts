@@ -95,6 +95,8 @@ export interface StageOptions {
   gag?: string | null;
   /** Called after each frame drawn in live play, with the game's world (null on the Phase 0 test scene) and the frame's own time stamp. */
   onDrawn?: (world: World | null, stampMs: number) => void;
+  /** A seated desktop turn advanced behind a pending picture. Not a drawn frame. */
+  onFencedAdvance?: (world: World) => void;
   /** Called if the first frame cannot be drawn (uncaught throw on first draw, or WebGL context lost before frame 0 and unrecovered past the hold bound; B2633 (2)). */
   onFirstDrawFailed?: (error: unknown) => void;
   /** Called when a headset session has ended, by the night's end, by the player leaving, or by the headset's own button. */
@@ -712,6 +714,9 @@ export const createStage = (o: StageOptions) => {
               // Never wait for the GPU to hear a short line, and never submit a second picture.
               if (night && desktopSeat() && !take && !worldTake) {
                 syncFencedSound(night.engine, followed, { tier, diagnostic, captions });
+                if (followed > 0 && !stepped && o.mode === "live" && !night.engine.world.hands.autoplay) {
+                  o.onFencedAdvance?.(night.engine.world);
+                }
               }
               return;
             }

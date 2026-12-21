@@ -147,6 +147,9 @@ const makeStage = (): Api => {
       showFailedStart();
       if (noteBox) noteBox.textContent = copy.page.failedStart;
     },
+    onFencedAdvance: (w) => {
+      if (!noteBox.hidden && !address.stats && w === world && !pageShutDown()) writeNote(w);
+    },
     onDrawn: (w, stampMs) => {
       if (livePage && pageShutDown()) return;
       world = w;
