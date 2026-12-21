@@ -1,0 +1,27 @@
+6cf47b8229171a37245ea944032205d64e3581d0
+85f24483e4683c71d9af0235e95890f283e007ca
+bb3279ccee4b9cdeed73d2771e4c36364836395f
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8226742272 17901060096  32% /
+safe copy 15/15; start B15737 #2/3; estimate 10s hard 20s
+c862591b4d248ad4efe3b0fbcab3100a0a72d45e2ac84b1039ae1fafa4cad40a  tests/B15737/quiet.test.ts
+0a57784901b8fc502ab37659e1c23db27648bedf33948b91041e094f123d458f  src/faces/wordless.ts
+Mon Dec 21 06:13:54 UTC 2026
+timeout -s KILL 20 npm test -- --maxWorkers=1 tests/B15737/quiet.test.ts
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15737/quiet.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b15677[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15737/quiet.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 06:13:56
+[2m   Duration [22m 2.85s[2m (transform 2.08s, setup 0ms, import 2.65s, tests 34ms, environment 0ms)[22m
+
+RC=0
+elapsed_s=5.11
+Mon Dec 21 06:13:59 UTC 2026
