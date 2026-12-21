@@ -316,10 +316,10 @@ export const foldOne = (feed, answer) => {
 export const foldOf = (feed, ears) => ({ left: foldOne(feed, ears.left), right: foldOne(feed, ears.right) });
 
 /**
- * Where a placed sound sits between the ears of a listener facing -z, and how far it is. Equal power.
+ * Equal power in the listener's horizontal plane. With no head turn this is world XZ, facing -z.
  * A sound with no place: `noPlace` says which of the two ways it is played (NO_PLACE, above).
  */
-export const placeOf = (at, listener, referenceM = null, noPlace = "middle") => {
+export const placeOf = (at, listener, referenceM = null, noPlace = "middle", q = null) => {
   if (!at) {
     if (noPlace !== "middle" && noPlace !== "page") throw new Error(`A row with no place is played "middle" or "page" (NO_PLACE of tools/lib/mixer.mjs), never "${noPlace}".`);
     return { left: NO_PLACE[noPlace].each, right: NO_PLACE[noPlace].each, distanceM: null, fall: 1 };
@@ -331,8 +331,19 @@ export const placeOf = (at, listener, referenceM = null, noPlace = "middle") => 
   const dy = at[1] - listener[1];
   const dz = at[2] - listener[2];
   const distanceM = Math.hypot(dx, dy, dz);
-  const flat = Math.hypot(dx, dz);
-  const pan = flat > 1e-9 ? dx / flat : 0; // -1 hard left, +1 hard right
+  // Project the world offset onto the head's right and back axes. Only the
+  // direct split turns: distance and the fixed-place calibration stay in world space.
+  let right = dx, back = dz;
+  if (Array.isArray(q) && q.length === 4 && q.every(Number.isFinite)) {
+    const length = Math.hypot(q[0], q[1], q[2], q[3]);
+    if (length > 0 && Number.isFinite(length)) {
+      const x = q[0] / length, y = q[1] / length, z = q[2] / length, w = q[3] / length;
+      right = dx * (1 - 2 * (y*y + z*z)) + dy * 2 * (x*y + z*w) + dz * 2 * (x*z - y*w);
+      back = dx * 2 * (x*z + y*w) + dy * 2 * (y*z - x*w) + dz * (1 - 2 * (x*x + y*y));
+    }
+  }
+  const flat = Math.hypot(right, back);
+  const pan = flat > 1e-9 ? right / flat : 0; // -1 hard left, +1 hard right
   const angle = ((pan + 1) * Math.PI) / 4;
   return { left: Math.cos(angle), right: Math.sin(angle), distanceM, fall: Math.min(1, referenceM / Math.max(distanceM, 1e-9)) };
 };
@@ -575,7 +586,8 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   // head model sits after the room's feed. The split between the ears stays equal power.
   if (noPlace !== "middle" && noPlace !== "page") throw new Error(`A row with no place is played "middle" or "page" (NO_PLACE of tools/lib/mixer.mjs), never "${noPlace}".`);
   const placedAt = (at, tick, db = at ? placedDb(at) : 0) => {
-    const p = placeOf(at, listener(tick), referenceDistanceM, noPlace);
+    const head = listener(tick);
+    const p = placeOf(at, head.p ?? head, referenceDistanceM, noPlace, head.q);
     if (!Number.isFinite(db)) throw new Error("The gain on a placed row is a number of decibels: placedDbOf of tools/lib/mixer.mjs.");
     const lift = Math.pow(10, db / 20);
     return { ...p, left: p.left * lift, right: p.right * lift, placedDb: db };

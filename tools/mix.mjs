@@ -295,7 +295,7 @@ export const pieceOf = (samples, { cut = null, gainDb = 0, seconds = null } = {}
 };
 
 /** Where the player's head is at a tick: the take's head when it has one, else the seat. */
-export const listenerOf = (take, cfg) => {
+export const listenerOf = (take, cfg, withPose = false) => {
   const head = take.tracks?.head;
   if (head && head.width >= 3) return (tick) => { const i = Math.min(Math.max(tick, 0), take.ticks) * head.width; return [head.rows[i], head.rows[i + 1], head.rows[i + 2]]; };
   // A take of the game keeps world.hands each tick it changed: [tick, hands], and hands.head.p is the head.
@@ -308,7 +308,8 @@ export const listenerOf = (take, cfg) => {
         if (slices[mid][0] <= tick) lo = mid;
         else hi = mid - 1;
       }
-      return slices[lo][1].head.p.slice(0, 3);
+      const pose = slices[lo][1].head;
+      return withPose && take.format === "vr-poker-world-take" ? pose : pose.p.slice(0, 3);
     };
   }
   const seat = [0, cfg.seat.eyeHeightM, cfg.seat.tableDiameterM / 2 + 0.3];
@@ -550,7 +551,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), trackOf: flameTrackOf(take), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck, tape ? cfg.music?.tape?.id : null), ...leastFadeArgs() });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg, true), trackOf: flameTrackOf(take), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck, tape ? cfg.music?.tape?.id : null), ...leastFadeArgs() });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {
@@ -591,9 +592,13 @@ const run = async (argv) => {
     everyLineOverRest: byLine === null ? null : byLine.all,
     songsAfterBand: songs === null ? null : songs.within,
   };
+  const listener = take.tracks?.head?.width >= 3 ? "the take's head, facing -z"
+    : !take.slices?.hands?.some(s => Array.isArray(s?.[1]?.head?.p)) ? "the seat, facing -z"
+    : take.format === "vr-poker-world-take" ? "the take's head, oriented by head.q where valid, otherwise facing -z"
+    : "the take's head, facing -z";
   writeJson(`${out}.record.json`, await recordOf(import.meta.url, {
     what: "mix", take: { file: shown(file), sha256: sha256(text), preset: take.preset, seed: take.seed, ticks: take.ticks, tickHz: take.clock.tickHz },
-    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, leastFade: m.leastFade, tape: m.tape, place: { referenceDistanceM, from: "TUNING.pannerRefDistanceM of src/sound/tuning.ts, read through tsx", falls: "a plain sound falls as 1/distance beyond it; a voice, a bed and the radio keep their level (fallsWithDistance)" }, room: roomOf(cfg.mix), underAVoice: { on: m.stats.duck.on, turnedDb: cfg.mix.voiceOverRestMinDb, turnedFrom: "mix.voiceOverRestMinDb of config/showcase.json", rampSeconds: SOUND_TUNING.duckSeconds, rampFrom: "TUNING.duckSeconds of src/sound/tuning.ts, read through tsx", rows: m.turnedBy, how: "STATED: while a line sounds the plain sounds and their share of the room are turned down by turnedDb, in a straight ramp of the gain down and up; the beds, the radio and the tape's hiss are not turned. Depth and speed are starting numbers (M35). What it sounds like is UNKNOWN." }, levelRule: { by: m.rule, reads: "a row's loudness and a voice's peak are the list's (public/audio/manifest.json) where it has them; else measured on the source, and stats.levels says \"measured, not listed\" for that row" }, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
+    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, leastFade: m.leastFade, tape: m.tape, place: { referenceDistanceM, from: "TUNING.pannerRefDistanceM of src/sound/tuning.ts, read through tsx", falls: "a plain sound falls as 1/distance beyond it; a voice, a bed and the radio keep their level (fallsWithDistance)" }, room: roomOf(cfg.mix), underAVoice: { on: m.stats.duck.on, turnedDb: cfg.mix.voiceOverRestMinDb, turnedFrom: "mix.voiceOverRestMinDb of config/showcase.json", rampSeconds: SOUND_TUNING.duckSeconds, rampFrom: "TUNING.duckSeconds of src/sound/tuning.ts, read through tsx", rows: m.turnedBy, how: "STATED: while a line sounds the plain sounds and their share of the room are turned down by turnedDb, in a straight ramp of the gain down and up; the beds, the radio and the tape's hiss are not turned. Depth and speed are starting numbers (M35). What it sounds like is UNKNOWN." }, levelRule: { by: m.rule, reads: "a row's loudness and a voice's peak are the list's (public/audio/manifest.json) where it has them; else measured on the source, and stats.levels says \"measured, not listed\" for that row" }, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener, takeFormat: take.format, startTick: take.startTick ?? 0,
     whole: s.skipped === 0, stats: s, checks, theSongsAfterTheBand: songs, theLinesOverTheRest: byLine === null ? null : { ...byLine, blocks: "The share of 0.4 s blocks with a voice (stats.voiceBlocks) is for knowing and fails nothing." }, list: m.list ?? "none: public/audio/manifest.json is not there or cannot be read", mixedFrom: m.mixedFrom, roads: roadsOf(m.used), used: m.used, missing: m.missing, played: m.played, skipped: m.skipped, notes: m.notes,
     output: { path: shown(out), bytes: bytes.length, sha256: sha256(bytes), rate: RATE, channels: 2, bits: 16, samples: m.left.length },
     heard: "UNKNOWN: nobody in the build can hear (mix.note)",
