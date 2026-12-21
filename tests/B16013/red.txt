@@ -1,0 +1,66 @@
+
+ RUN  v4.1.12 /home/user/workspace/grunt
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: direct
+{"mode":"direct","result":{"state":"loaded","silent":false,"decodes":1,"starts":1},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":52,"resident":1}
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: none
+{"mode":"none","result":{"state":"waiting","silent":false,"decodes":0,"starts":0},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":52,"resident":0}
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: missing
+{"mode":"missing","result":{"state":"waiting","silent":true,"decodes":0,"starts":0},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":52,"resident":0}
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: capture
+{"mode":"capture","result":{"state":"waiting","silent":false,"decodes":0,"starts":0},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":0,"resident":0}
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: exit
+{"mode":"exit","result":{"state":"waiting","silent":true,"decodes":0,"starts":0},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":52,"resident":0}
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: live
+{"mode":"live","result":{"state":"waiting","silent":true,"decodes":0,"starts":0},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":52,"resident":0}
+
+ ❯ |unit| tests/B16013/gesture.test.ts (6 tests | 1 failed) 848ms
+   ✓ Vince raises, four ordinary effect decodes held: direct  731ms
+   ✓ Vince raises, four ordinary effect decodes held: none 24ms
+   ✓ Vince raises, four ordinary effect decodes held: missing 18ms
+   ✓ Vince raises, four ordinary effect decodes held: capture 22ms
+   ✓ Vince raises, four ordinary effect decodes held: exit 18ms
+   × Vince raises, four ordinary effect decodes held: live 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: live
+AssertionError: expected { Object (state, silent, ...) } to deeply equal { Object (state, silent, ...) }
+
+- Expected
++ Received
+
+  {
+-   "decodes": 1,
+-   "silent": false,
+-   "starts": 1,
+-   "state": "loaded",
++   "decodes": 0,
++   "silent": true,
++   "starts": 0,
++   "state": "waiting",
+  }
+
+ ❯ check tests/B16013/gesture.test.ts:164:20
+    162|       reads:reader.mock.calls.length, resident:resident.mock.calls.len…
+    163|     const plays = mode === "direct" || mode === "live";
+    164|     expect(result).toEqual({ state:plays ? "loaded":"waiting", silent:…
+       |                    ^
+    165|       decodes:plays ? 1:0, starts:plays ? 1:0 });
+    166|   } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  09:01:14
+   Duration  3.89s (transform 2.14s, setup 0ms, import 2.86s, tests 848ms, environment 0ms)
+
+wall 5.97928909500024 pgid 31101 status 1
+group gone
