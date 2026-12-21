@@ -1495,6 +1495,7 @@ export class ShopEngine {
         decks: this.savedDecks(),
         hair: {
           salBald: this.recovery.hair.salBald,
+          ...(this.recovery.hair.salSidesCut ? { salSidesMask: this.recovery.hair.salSidesMask ?? 6 } : {}),
           ...(this.recovery.hair.donnieMulletCut === true ? { donnieMulletMask: this.recovery.hair.donnieMulletMask ?? 7 } : {}),
           donnieMustacheWhole: this.recovery.hair.donnieMustacheWhole,
         },
@@ -1608,6 +1609,10 @@ export class ShopEngine {
         doors: snap.decks.doors.map(({ boughtAt, ...door }) => ({ ...door, uid: ids.get(boughtAt)! })) };
     }
     this.recovery.hair.salBald = snap.hair.salBald;
+    if (snap.hair.salSidesMask !== undefined) {
+      this.recovery.hair.salSidesCut = true;
+      this.recovery.hair.salSidesMask = snap.hair.salSidesMask;
+    }
     if (snap.hair.donnieMulletMask !== undefined) {
       this.recovery.hair.donnieMulletCut = true;
       this.recovery.hair.donnieMulletMask = snap.hair.donnieMulletMask;
@@ -1966,6 +1971,8 @@ export class ShopEngine {
     const nowHair = this.nowHair;
     nowHair.salBald = hair.salBald;
     nowHair.salSidesCut = hair.salSidesCut;
+    if (hair.salSidesMask !== undefined) nowHair.salSidesMask = hair.salSidesMask;
+    else if (nowHair.salSidesMask !== undefined) delete nowHair.salSidesMask;
     nowHair.salNewHairCut = hair.salNewHairCut;
     if (hair.salNewHairMask !== undefined) nowHair.salNewHairMask = hair.salNewHairMask;
     else if (nowHair.salNewHairMask !== undefined) delete nowHair.salNewHairMask;
