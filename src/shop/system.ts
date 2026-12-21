@@ -1101,7 +1101,15 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         orders.clear();
         streams.length = 0;
         let workedClippers = false;
-        for (const heard of worksHeard(world, inputs, workMemory, engine.config, orders, streams, engine.buying.looseItems)) {
+        const works = worksHeard(world, inputs, workMemory, engine.config, orders, streams, engine.buying.looseItems);
+        // Both hands saw the same burning wick. Resolve its contact before the first blast
+        // puts it out, not as a new flame just because the horn was in the left hand.
+        if (works.length === 2 && engine.recovery.room.lighterLit && !engine.extinguisherBlasting &&
+            works[0]!.item === "extinguisher" && works[0]!.kind === "squeeze" &&
+            works[1]!.item === "lighter" && works[1]!.kind === "flame_at_man") {
+          works.reverse();
+        }
+        for (const heard of works) {
           // The launch's name of the thing held to the flame goes beside the use, not in it (B6023 (3)).
           const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
           const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
