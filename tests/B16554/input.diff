@@ -1,0 +1,30 @@
+diff --git a/tests/B16554/stream.test.ts b/tests/B16554/deep.test.ts
+index 69c0cb876c..fa8d92e507 100644
+--- a/tests/B16554/stream.test.ts
++++ b/tests/B16554/deep.test.ts
+@@ -26,6 +26,7 @@ it("live: a flowing purchase taken by Vince ends once, never starts from his cus
+   const audio: SoundEvent[] = [], flow: number[] = [], freeFlow: number[] = [];
+   const cues: { tick: number; cue: string; at: unknown; on: unknown }[] = [];
+   let tilt: { from: number; to: Vec3 } | undefined;
++  let deepen: { axis: Vec3; wrist: Quat; remaining: number } | undefined;
+   let aim: { p: Vec3; q: Quat; share: number } | undefined;
+   n.setSource({ name: "scripted", at(tick, world) {
+     const frame = hands.at(tick, world), h = frame.hands.left;
+@@ -34,6 +35,17 @@ it("live: a flowing purchase taken by Vince ends once, never starts from his cus
+       const k = tick - tilt.from, { p, q } = h.wrist;
+       h.wrist = { p: lerp3(p, tilt.to, Math.min(1, (k + 1) / 40)),
+         q: k < 100 ? q : qMul(q, qAxis(rot(q, [0, 0, -1]), 2 * Math.PI / 3)) };
++      if (k >= 110) {
++        // Deepen the same lean in room space, at 75 degrees/second.
++        if (!deepen) {
++          const up = rot(thing(id).q, [0, 1, 0]);
++          const angle = Math.acos(Math.max(-1, Math.min(1, up[1])));
++          deepen = { axis: norm([up[2], 0, -up[0]]), wrist: [...world.hands.left.wrist.q],
++            remaining: Math.max(0, 80 * Math.PI / 180 - angle) };
++        }
++        const turn = Math.min(deepen.remaining, (k - 109) * 1.25 * Math.PI / 180);
++        h.wrist.q = qMul(qAxis(deepen.axis, turn), deepen.wrist);
++      }
+     } else if (aim) {
+       // As in sound.realhands, guide the wrist, never the vessel or its liquid.
+       const rim = rimOf(thing("glass.You"));

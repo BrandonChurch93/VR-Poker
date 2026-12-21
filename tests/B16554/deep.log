@@ -1,0 +1,46 @@
+
+ RUN  v4.1.12 /home/user/workspace/intercept
+
+stdout | tests/B16554/deep.test.ts > live: a flowing purchase taken by Vince ends once, never starts from his custody or the idle spare
+{"t":31,"what":"game","data":{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"whiskey_bottle","tick":31,"hand":0}}
+{"t":849,"what":"served","data":["bought.1","whiskey_bottle",750]}
+{"t":912,"what":"game","data":{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"whiskey_bottle","tick":912,"hand":1}}
+{"t":1444,"what":"served","data":["bought.2","whiskey_bottle",750]}
+{"t":1655,"what":"floor//false/true/false","data":{"p":[0.352,0.14,0.86],"ml":750,"spare":750}}
+{"t":1732,"what":"hand/left/false/false/false","data":{"p":[0.352,0.14,0.86],"ml":750,"spare":750}}
+{"t":1905,"what":"sound","data":{"tick":1905,"action":"play","id":"liquid.poured","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"Vince","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+{"t":1905,"what":"sound","data":{"tick":1905,"action":"play","id":"pour.stream","kind":"sound","at":[-0.6079848,1.3722388,0.1219108],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"pour.stream","offsetTicks":0,"fadeTicks":3}}
+{"t":1905,"what":"hand/left/true/false/false","data":{"p":[-0.6079848,1.3722388,0.1219108],"ml":749.2085941292486,"neck":0.014724226713393325,"pourTick":1905,"spare":750}}
+{"t":2111,"what":"take","data":{"taken":["bought.2"],"kept":[{"id":"bought.2","man":"Vince","since":2111,"away":false,"source":[-0.5509834,1.3479032,0.1537143],"p":[-0.45872514480183546,0.79,-0.3212028043565858],"slot":0}],"held":true,"running":true,"neck":0.34601170771533285,"ml":547.2545614376878}}
+{"t":2112,"what":"away//false/false/false","data":{"p":[-0.5509834,1.3479032,0.1537143],"ml":547.2545614376878,"neck":0.34601170771533285,"pourTick":2111,"spare":750}}
+{"t":2126,"what":"sound","data":{"tick":2126,"action":"stop","id":"pour.stream","kind":"sound","at":null,"source":null,"gain":0,"take":0,"rate":1,"loop":false,"key":"pour.stream","offsetTicks":0,"fadeTicks":3}}
+{"t":2126,"what":"sound","data":{"tick":2126,"action":"play","id":"pour.end","kind":"sound","at":[-0.5509834,1.3479032,0.1537143],"source":"thing:bought.2","gain":0.37715,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+{"t":2234,"what":"first","data":{"hz":60,"hold":15,"taken":2111,"away":2112,"flow":[1905,1906,1907,1908,1909,1910,1911,1912,1913,1914,1915,1916,1917,1918,1919,1920,1921,1922,1923,1924,1925,1926,1927,1928,1929,1930,1931,1932,1933,1934,1935,1936,1937,1938,1939,1940,1941,1942,1943,1944,1945,1946,1947,1948,1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1962,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2029,2030,2031,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049,2050,2051,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070,2071,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081,2082,2083,2084,2085,2086,2087,2088,2089,2090,2091,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102,2103,2104,2105,2106,2107,2108,2109,2110,2111],"loops":[[1905,"play","pour.stream","thing:bought.2"],[2126,"stop","pour.stream","pour.stream"],[2126,"play","pour.end","thing:bought.2"]]}}
+{"t":3110,"what":"game","data":{"kind":"move","seat":"You","round":"before_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":true,"stacksSlidBack":0,"why":null,"tick":3110,"hand":1}}
+{"t":5729,"what":"game","data":{"kind":"pot_pushed","to":["Vince"],"tick":5729,"hand":1}}
+{"t":5868,"what":"game","data":{"kind":"hand_ended","dollarsAfter":{"Donnie":170,"You":150,"Vince":270,"Sal":170},"tick":5868,"hand":1}}
+{"t":5868,"what":"return","data":[{"id":"bought.2","p":[-0.18,0.771,0.02],"v":[0.8101042226195452,0,0.6797581544152174]}]}
+{"t":5869,"what":"table//true/false/false","data":{"p":[-0.1672810646216531,0.8807999999999999,0.030672453984938525],"ml":546.2545614376878,"neck":0.34501170771533285,"pourTick":5869,"spare":750}}
+{"t":5906,"what":"table//false/true/false","data":{"p":[-0.1856375581048405,0.88,-0.0011023712351380804],"ml":510.25456143768776,"neck":0,"pourTick":5905,"spare":750}}
+{"t":5922,"what":"custody and free return","data":{"watched":4268,"custody":3757,"taken":2111,"ended":5868,"back":5868,"freeFlow":[5869,5870,5871,5872,5873,5874,5875,5876,5877,5878,5879,5880,5881,5882,5883,5884,5885,5886,5887,5888,5889,5890,5891,5892,5893,5894,5895,5896,5897,5898,5899,5900,5901,5902,5903,5904,5905],"where":"table","ml":510.25456143768776,"loops":[[1905,"play","pour.stream","thing:bought.2"],[2126,"stop","pour.stream","pour.stream"],[2126,"play","pour.end","thing:bought.2"]]}}
+{"t":6007,"what":"hand/left/false/false/false","data":{"p":[-0.1856376,0.88,-0.0011023],"ml":510.25456143768776,"neck":0,"pourTick":5905,"spare":750}}
+{"t":6122,"what":"pickup","data":["bought.2","left",510.25456143768776]}
+{"t":6226,"what":"sound","data":{"tick":6226,"action":"play","id":"pour.stream","kind":"sound","at":[0.1076825,0.9634335,0.328],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"pour.stream","offsetTicks":0,"fadeTicks":3}}
+{"t":6226,"what":"hand/left/true/false/false","data":{"p":[0.1076825,0.9634335,0.328],"ml":509.8581893117848,"neck":0.01934693062922055,"pourTick":6226,"spare":750}}
+{"t":6257,"what":"sound","data":{"tick":6257,"action":"play","id":"pour.glug","kind":"sound","at":[0.238,0.825,0.328],"source":null,"gain":0.348413,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+{"t":6257,"what":"table","data":{"what":"activity","cue":"pour.own","id":"bought.2","at":[0.238,0.825,0.328],"speed":0.06,"on":"You"}}
+{"t":6347,"what":"sound","data":{"tick":6347,"action":"play","id":"pour.overflow","kind":"sound","at":[0.238,0.825,0.328],"source":null,"gain":0.400309,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+{"t":6347,"what":"table","data":{"what":"activity","cue":"pour.overfill","id":"bought.2","at":[0.238,0.825,0.328],"speed":0.06,"on":"You"}}
+{"t":6431,"what":"hand/left/false/false/false","data":{"p":[0.1013168,0.9729333,0.328],"ml":308.5094731006508,"neck":0,"pourTick":6430,"spare":750}}
+{"t":6445,"what":"sound","data":{"tick":6445,"action":"stop","id":"pour.stream","kind":"sound","at":null,"source":null,"gain":0,"take":0,"rate":1,"loop":false,"key":"pour.stream","offsetTicks":0,"fadeTicks":3}}
+{"t":6445,"what":"sound","data":{"tick":6445,"action":"play","id":"pour.end","kind":"sound","at":[0.1344221,1.0061943,0.3279999],"source":"thing:bought.2","gain":0.2978,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+{"t":6562,"what":"second","data":{"next":[6226,6227,6228,6229,6230,6231,6232,6233,6234,6235,6236,6237,6238,6239,6240,6241,6242,6243,6244,6245,6246,6247,6248,6249,6250,6251,6252,6253,6254,6255,6256,6257,6258,6259,6260,6261,6262,6263,6264,6265,6266,6267,6268,6269,6270,6271,6272,6273,6274,6275,6276,6277,6278,6279,6280,6281,6282,6283,6284,6285,6286,6287,6288,6289,6290,6291,6292,6293,6294,6295,6296,6297,6298,6299,6300,6301,6302,6303,6304,6305,6306,6307,6308,6309,6310,6311,6312,6313,6314,6315,6316,6317,6318,6319,6320,6321,6322,6323,6324,6325,6326,6327,6328,6329,6330,6331,6332,6333,6334,6335,6336,6337,6338,6339,6340,6341,6342,6343,6344,6345,6346,6347,6348,6349,6350,6351,6352,6353,6354,6355,6356,6357,6358,6359,6360,6361,6362,6363,6364,6365,6366,6367,6368,6369,6370,6371,6372,6373,6374,6375,6376,6377,6378,6379,6380,6381,6382,6383,6384,6385,6386,6387,6388,6389,6390,6391,6392,6393,6394,6395,6396,6397,6398,6399,6400,6401,6402,6403,6404,6405,6406,6407,6408,6409,6410,6411,6412,6413,6414,6415,6416,6417,6418,6419,6420,6421,6422,6423,6424,6425,6426,6427,6428,6429,6430],"watched":4908,"ml":308.5094731006508,"spare":750,"cues":[{"tick":6257,"cue":"pour.own","at":[0.238,0.825,0.328],"on":"You"},{"tick":6347,"cue":"pour.overfill","at":[0.238,0.825,0.328],"on":"You"}],"loops":[[1905,"play","pour.stream","thing:bought.2"],[2126,"stop","pour.stream","pour.stream"],[2126,"play","pour.end","thing:bought.2"],[6226,"play","pour.stream","thing:bought.2"],[6445,"stop","pour.stream","pour.stream"],[6445,"play","pour.end","thing:bought.2"]]}}
+
+ ✓ |unit| tests/B16554/deep.test.ts (1 test) 17142ms
+   ✓ live: a flowing purchase taken by Vince ends once, never starts from his custody or the idle spare  17140ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:11:42
+   Duration  21.63s (transform 3.41s, setup 0ms, import 4.28s, tests 17.14s, environment 0ms)
+
