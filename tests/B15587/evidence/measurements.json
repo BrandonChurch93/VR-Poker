@@ -1,0 +1,1442 @@
+{
+  "status": "partial",
+  "error": "Farewell/lobby reserve",
+  "elapsed": 185.426,
+  "build": {
+    "source": "c6e277ac2f0ae7e401d3239bec64d5bab8d86732",
+    "tree": "7cd0eaf60f7c9d6e40dcbc72d71c73601e602fed",
+    "pinSha256": "b512c25a00c06685129c84cda5bc86fb294c287138617ebcf966e434ddce039a",
+    "siteHash": "0685e5442f6ffb2e40b4b3ae5d25e1045fa8c6b087ac1148276619d2ae23be62",
+    "freeStart": 549750697984
+  },
+  "device": "Tesla T4, 620.70.10",
+  "renderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+  "minFree": 549735251968,
+  "checks": 13359,
+  "invalid": false,
+  "contextLoss": false,
+  "pageErrorCount": 0,
+  "http": {
+    "200": 103
+  },
+  "events": [
+    {
+      "kind": "cards_swapped",
+      "tick": 5178,
+      "seat": "Donnie",
+      "tried": null
+    },
+    {
+      "kind": "cards_swapped",
+      "tick": 5749,
+      "seat": "You",
+      "tried": null
+    },
+    {
+      "kind": "cards_swapped",
+      "tick": 5945,
+      "seat": "Vince",
+      "tried": null
+    },
+    {
+      "kind": "cards_swapped",
+      "tick": 6091,
+      "seat": "Sal",
+      "tried": null
+    },
+    {
+      "kind": "hand_shown",
+      "tick": 7508,
+      "seat": "Donnie",
+      "tried": null
+    },
+    {
+      "kind": "hand_shown",
+      "tick": 7824,
+      "seat": "You",
+      "tried": null
+    },
+    {
+      "kind": "hand_shown",
+      "tick": 8112,
+      "seat": "Sal",
+      "tried": null
+    },
+    {
+      "kind": "pot_ended",
+      "tick": 8202,
+      "seat": null,
+      "tried": null
+    },
+    {
+      "kind": "pot_pushed",
+      "tick": 9229,
+      "seat": null,
+      "tried": null
+    }
+  ],
+  "inputs": [
+    {
+      "tick": 0,
+      "step": 1,
+      "what": "start_hand",
+      "type": "pointerdown",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 640,
+      "y": 636.5,
+      "buttons": 1,
+      "trusted": true
+    },
+    {
+      "tick": 0,
+      "step": 1,
+      "what": "start_hand",
+      "type": "pointerup",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 640,
+      "y": 636.5,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 0,
+      "step": 1,
+      "what": "start_hand",
+      "type": "click",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 640,
+      "y": 636,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 3611,
+      "step": 5,
+      "what": "ante",
+      "type": "keydown",
+      "code": "KeyA",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 3617,
+      "step": 6,
+      "what": "shuffle",
+      "type": "keyup",
+      "code": "KeyA",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 4527,
+      "step": 11,
+      "what": "turn",
+      "type": "keydown",
+      "code": "KeyK",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 4535,
+      "step": 11,
+      "what": "turn",
+      "type": "keyup",
+      "code": "KeyK",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 5249,
+      "step": 16,
+      "what": "draw",
+      "type": "pointerdown",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 640,
+      "y": 700.9544067382812,
+      "buttons": 1,
+      "trusted": true
+    },
+    {
+      "tick": 5338,
+      "step": 16,
+      "what": "draw",
+      "type": "keydown",
+      "code": "KeyF",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 5345,
+      "step": 16,
+      "what": "draw",
+      "type": "keyup",
+      "code": "KeyF",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 5414,
+      "step": 16,
+      "what": "draw",
+      "type": "keydown",
+      "code": "Tab",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 5421,
+      "step": 16,
+      "what": "draw",
+      "type": "keyup",
+      "code": "Tab",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 5422,
+      "step": 16,
+      "what": "draw",
+      "type": "pointerup",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 640,
+      "y": 700.9544067382812,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 5422,
+      "step": 16,
+      "what": "draw",
+      "type": "click",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 640,
+      "y": 700,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 5474,
+      "step": 16,
+      "what": "draw",
+      "type": "pointerdown",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 928.7510986328125,
+      "y": 489.34906005859375,
+      "buttons": 1,
+      "trusted": true
+    },
+    {
+      "tick": 5630,
+      "step": 16,
+      "what": "draw",
+      "type": "pointerup",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 611.0501098632812,
+      "y": 538.9340209960938,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 5630,
+      "step": 16,
+      "what": "draw",
+      "type": "click",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 611,
+      "y": 538,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 6617,
+      "step": 21,
+      "what": "turn",
+      "type": "keydown",
+      "code": "Tab",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 6624,
+      "step": 21,
+      "what": "turn",
+      "type": "keyup",
+      "code": "Tab",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 6666,
+      "step": 21,
+      "what": "turn",
+      "type": "pointerdown",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 640,
+      "y": 700.9544067382812,
+      "buttons": 1,
+      "trusted": true
+    },
+    {
+      "tick": 6743,
+      "step": 21,
+      "what": "turn",
+      "type": "pointerup",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 711.7897338867188,
+      "y": 687.6922607421875,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 6743,
+      "step": 21,
+      "what": "turn",
+      "type": "click",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 711,
+      "y": 687,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 6820,
+      "step": 21,
+      "what": "turn",
+      "type": "keydown",
+      "code": "KeyA",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 6826,
+      "step": 22,
+      "what": "turn",
+      "type": "keyup",
+      "code": "KeyA",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 7586,
+      "step": 26,
+      "what": "show",
+      "type": "pointerdown",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 640,
+      "y": 700.9544067382812,
+      "buttons": 1,
+      "trusted": true
+    },
+    {
+      "tick": 7678,
+      "step": 26,
+      "what": "show",
+      "type": "keydown",
+      "code": "ShiftLeft",
+      "shift": true,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 7680,
+      "step": 26,
+      "what": "show",
+      "type": "wheel",
+      "code": null,
+      "shift": true,
+      "dx": 0,
+      "dy": -100,
+      "x": 640,
+      "y": 700,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 7744,
+      "step": 26,
+      "what": "show",
+      "type": "wheel",
+      "code": null,
+      "shift": true,
+      "dx": 0,
+      "dy": -100,
+      "x": 640,
+      "y": 700,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 7751,
+      "step": 26,
+      "what": "show",
+      "type": "keyup",
+      "code": "ShiftLeft",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 7833,
+      "step": 27,
+      "what": "show",
+      "type": "pointerup",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 640,
+      "y": 700.9544067382812,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 7833,
+      "step": 27,
+      "what": "show",
+      "type": "click",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 640,
+      "y": 700,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 9772,
+      "step": 35,
+      "what": "ante",
+      "type": "keydown",
+      "code": "KeyW",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 9778,
+      "step": 35,
+      "what": "ante",
+      "type": "keyup",
+      "code": "KeyW",
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": null,
+      "y": null,
+      "buttons": null,
+      "trusted": true
+    },
+    {
+      "tick": 9931,
+      "step": 35,
+      "what": "ante",
+      "type": "pointerdown",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 746.9521484375,
+      "y": 554.8419799804688,
+      "buttons": 1,
+      "trusted": true
+    },
+    {
+      "tick": 9931,
+      "step": 35,
+      "what": "ante",
+      "type": "pointerup",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 746.9521484375,
+      "y": 554.8419799804688,
+      "buttons": 0,
+      "trusted": true
+    },
+    {
+      "tick": 9931,
+      "step": 35,
+      "what": "ante",
+      "type": "click",
+      "code": null,
+      "shift": false,
+      "dx": null,
+      "dy": null,
+      "x": 746,
+      "y": 554,
+      "buttons": 0,
+      "trusted": true
+    }
+  ],
+  "frames": [
+    {
+      "name": "seated",
+      "state": {
+        "tick": 18,
+        "step": 1,
+        "night": 1,
+        "hand": 0,
+        "what": "start_hand",
+        "held": [],
+        "hands": [
+          null,
+          null
+        ],
+        "pot": 0,
+        "dollars": {
+          "Donnie": 200,
+          "You": 200,
+          "Vince": 200,
+          "Sal": 200
+        },
+        "watch": false,
+        "help": false,
+        "physical": []
+      }
+    },
+    {
+      "name": "pulled",
+      "state": {
+        "tick": 5570,
+        "step": 16,
+        "night": 1,
+        "hand": 1,
+        "what": "draw",
+        "held": [
+          "card.22",
+          "card.10",
+          "card.6",
+          "card.14"
+        ],
+        "hands": [
+          "card.3",
+          "fan.You"
+        ],
+        "pot": 40,
+        "dollars": {
+          "Donnie": 190,
+          "You": 190,
+          "Vince": 190,
+          "Sal": 190
+        },
+        "watch": false,
+        "help": false,
+        "physical": [
+          "stack.Donnie.14",
+          "stack.Sal.14",
+          "stack.Vince.14",
+          "stack.You.14"
+        ]
+      }
+    },
+    {
+      "name": "exchanged",
+      "state": {
+        "tick": 6609,
+        "step": 21,
+        "night": 1,
+        "hand": 1,
+        "what": "turn",
+        "held": [
+          "card.22",
+          "card.10",
+          "card.6",
+          "card.14"
+        ],
+        "hands": [
+          null,
+          "fan.You"
+        ],
+        "pot": 60,
+        "dollars": {
+          "Donnie": 170,
+          "You": 190,
+          "Vince": 190,
+          "Sal": 190
+        },
+        "watch": false,
+        "help": false,
+        "physical": [
+          "stack.Donnie.12",
+          "stack.Donnie.13",
+          "stack.Donnie.14",
+          "stack.Sal.14",
+          "stack.Vince.14",
+          "stack.You.14"
+        ]
+      }
+    },
+    {
+      "name": "prompt",
+      "state": {
+        "tick": 7549,
+        "step": 26,
+        "night": 1,
+        "hand": 1,
+        "what": "show",
+        "held": [],
+        "hands": [
+          null,
+          null
+        ],
+        "pot": 100,
+        "dollars": {
+          "Donnie": 170,
+          "You": 170,
+          "Vince": 190,
+          "Sal": 170
+        },
+        "watch": false,
+        "help": false,
+        "physical": [
+          "stack.Donnie.12",
+          "stack.Donnie.13",
+          "stack.Donnie.14",
+          "stack.Sal.12",
+          "stack.Sal.13",
+          "stack.Sal.14",
+          "stack.Vince.14",
+          "stack.You.12",
+          "stack.You.13",
+          "stack.You.14"
+        ]
+      }
+    },
+    {
+      "name": "turned",
+      "state": {
+        "tick": 7754,
+        "step": 26,
+        "night": 1,
+        "hand": 1,
+        "what": "show",
+        "held": [
+          "card.22",
+          "card.10",
+          "card.33",
+          "card.6",
+          "card.14"
+        ],
+        "hands": [
+          null,
+          "fan.You"
+        ],
+        "pot": 100,
+        "dollars": {
+          "Donnie": 170,
+          "You": 170,
+          "Vince": 190,
+          "Sal": 170
+        },
+        "watch": false,
+        "help": false,
+        "physical": [
+          "stack.Donnie.12",
+          "stack.Donnie.13",
+          "stack.Donnie.14",
+          "stack.Sal.12",
+          "stack.Sal.13",
+          "stack.Sal.14",
+          "stack.Vince.14",
+          "stack.You.12",
+          "stack.You.13",
+          "stack.You.14"
+        ]
+      }
+    },
+    {
+      "name": "show",
+      "state": {
+        "tick": 7826,
+        "step": 27,
+        "night": 1,
+        "hand": 1,
+        "what": "show",
+        "held": [
+          "card.22",
+          "card.10",
+          "card.33",
+          "card.6",
+          "card.14"
+        ],
+        "hands": [
+          null,
+          "fan.You"
+        ],
+        "pot": 100,
+        "dollars": {
+          "Donnie": 170,
+          "You": 170,
+          "Vince": 190,
+          "Sal": 170
+        },
+        "watch": false,
+        "help": false,
+        "physical": [
+          "stack.Donnie.12",
+          "stack.Donnie.13",
+          "stack.Donnie.14",
+          "stack.Sal.12",
+          "stack.Sal.13",
+          "stack.Sal.14",
+          "stack.Vince.14",
+          "stack.You.12",
+          "stack.You.13",
+          "stack.You.14"
+        ]
+      }
+    },
+    {
+      "name": "named",
+      "state": {
+        "tick": 8205,
+        "step": 29,
+        "night": 1,
+        "hand": 1,
+        "what": "push_pot",
+        "held": [],
+        "hands": [
+          null,
+          null
+        ],
+        "pot": 100,
+        "dollars": {
+          "Donnie": 170,
+          "You": 170,
+          "Vince": 190,
+          "Sal": 170
+        },
+        "watch": false,
+        "help": false,
+        "physical": [
+          "stack.Donnie.12",
+          "stack.Donnie.13",
+          "stack.Donnie.14",
+          "stack.Sal.12",
+          "stack.Sal.13",
+          "stack.Sal.14",
+          "stack.Vince.14",
+          "stack.You.12",
+          "stack.You.13",
+          "stack.You.14"
+        ]
+      }
+    },
+    {
+      "name": "payout",
+      "state": {
+        "tick": 9234,
+        "step": 30,
+        "night": 1,
+        "hand": 1,
+        "what": "end_hand",
+        "held": [],
+        "hands": [
+          null,
+          null
+        ],
+        "pot": 0,
+        "dollars": {
+          "Donnie": 170,
+          "You": 170,
+          "Vince": 190,
+          "Sal": 270
+        },
+        "watch": false,
+        "help": false,
+        "physical": []
+      }
+    },
+    {
+      "name": "next-ante",
+      "state": {
+        "tick": 9764,
+        "step": 35,
+        "night": 1,
+        "hand": 2,
+        "what": "ante",
+        "held": [],
+        "hands": [
+          null,
+          null
+        ],
+        "pot": 30,
+        "dollars": {
+          "Donnie": 160,
+          "You": 170,
+          "Vince": 180,
+          "Sal": 260
+        },
+        "watch": false,
+        "help": false,
+        "physical": [
+          "stack.Donnie.10",
+          "stack.Sal.14",
+          "stack.Vince.12"
+        ]
+      }
+    },
+    {
+      "name": "watch",
+      "state": {
+        "tick": 9899,
+        "step": 35,
+        "night": 1,
+        "hand": 2,
+        "what": "ante",
+        "held": [],
+        "hands": [
+          null,
+          null
+        ],
+        "pot": 30,
+        "dollars": {
+          "Donnie": 160,
+          "You": 170,
+          "Vince": 180,
+          "Sal": 260
+        },
+        "watch": true,
+        "help": false,
+        "physical": [
+          "stack.Donnie.10",
+          "stack.Sal.14",
+          "stack.Vince.12"
+        ]
+      }
+    },
+    {
+      "name": "guide",
+      "state": {
+        "tick": 10084,
+        "step": 35,
+        "night": 1,
+        "hand": 2,
+        "what": "ante",
+        "held": [],
+        "hands": [
+          null,
+          null
+        ],
+        "pot": 30,
+        "dollars": {
+          "Donnie": 160,
+          "You": 170,
+          "Vince": 180,
+          "Sal": 260
+        },
+        "watch": true,
+        "help": true,
+        "physical": [
+          "stack.Donnie.10",
+          "stack.Sal.14",
+          "stack.Vince.12"
+        ]
+      }
+    }
+  ],
+  "visitorCards": [
+    [
+      "7h",
+      "4h",
+      "2s",
+      "3h",
+      "5h"
+    ],
+    [
+      "7h",
+      "4h",
+      "10d",
+      "3h",
+      "5h"
+    ]
+  ],
+  "change": {
+    "tick": 5749,
+    "source": "cards_swapped"
+  },
+  "call": [
+    {
+      "tick": 6820,
+      "move": "call",
+      "stacks": 2
+    }
+  ],
+  "show": [
+    {
+      "tick": 7549,
+      "step": 26,
+      "held": [],
+      "given": false,
+      "facing": -1,
+      "shortcut": null
+    },
+    {
+      "tick": 7678,
+      "step": 26,
+      "held": [
+        "card.22",
+        "card.10",
+        "card.33",
+        "card.6",
+        "card.14"
+      ],
+      "given": false,
+      "facing": -1,
+      "shortcut": null
+    },
+    {
+      "tick": 7754,
+      "step": 26,
+      "held": [
+        "card.22",
+        "card.10",
+        "card.33",
+        "card.6",
+        "card.14"
+      ],
+      "given": false,
+      "facing": 7752,
+      "shortcut": null
+    },
+    {
+      "tick": 7825,
+      "step": 27,
+      "held": [
+        "card.22",
+        "card.10",
+        "card.33",
+        "card.6",
+        "card.14"
+      ],
+      "given": true,
+      "facing": 7752,
+      "shortcut": null
+    }
+  ],
+  "winner": [
+    "Sal"
+  ],
+  "oldStacks": [
+    {
+      "tick": 8204,
+      "stacks": [
+        {
+          "id": "stack.Donnie.12",
+          "spot": "pot",
+          "owner": null,
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Donnie.13",
+          "spot": "pot",
+          "owner": null,
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Donnie.14",
+          "spot": "pot",
+          "owner": null,
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Sal.12",
+          "spot": "pot",
+          "owner": null,
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Sal.13",
+          "spot": "pot",
+          "owner": null,
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Sal.14",
+          "spot": "pot",
+          "owner": null,
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Vince.14",
+          "spot": "pot",
+          "owner": null,
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.You.12",
+          "spot": "pot",
+          "owner": null,
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.You.13",
+          "spot": "pot",
+          "owner": null,
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.You.14",
+          "spot": "pot",
+          "owner": null,
+          "path": false,
+          "asleep": true
+        }
+      ]
+    },
+    {
+      "tick": 9233,
+      "stacks": [
+        {
+          "id": "stack.Donnie.12",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": true,
+          "asleep": false
+        },
+        {
+          "id": "stack.Donnie.13",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": true,
+          "asleep": false
+        },
+        {
+          "id": "stack.Donnie.14",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": true,
+          "asleep": false
+        },
+        {
+          "id": "stack.Sal.12",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": true,
+          "asleep": false
+        },
+        {
+          "id": "stack.Sal.13",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": true,
+          "asleep": false
+        },
+        {
+          "id": "stack.Sal.14",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": true,
+          "asleep": false
+        },
+        {
+          "id": "stack.Vince.14",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": true,
+          "asleep": false
+        },
+        {
+          "id": "stack.You.12",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": true,
+          "asleep": false
+        },
+        {
+          "id": "stack.You.13",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": true,
+          "asleep": false
+        },
+        {
+          "id": "stack.You.14",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": true,
+          "asleep": false
+        }
+      ]
+    },
+    {
+      "tick": 9764,
+      "stacks": [
+        {
+          "id": "stack.Donnie.12",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Donnie.13",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Donnie.14",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Sal.12",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Sal.13",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Sal.14",
+          "spot": "pot",
+          "owner": null,
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.Vince.14",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.You.12",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.You.13",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": false,
+          "asleep": true
+        },
+        {
+          "id": "stack.You.14",
+          "spot": "pile",
+          "owner": "Sal",
+          "path": false,
+          "asleep": true
+        }
+      ]
+    }
+  ],
+  "potTimeline": [
+    {
+      "tick": 0,
+      "night": 1,
+      "hand": 0,
+      "pot": 0,
+      "physical": [],
+      "value": 0
+    },
+    {
+      "tick": 2078,
+      "night": 1,
+      "hand": 1,
+      "pot": 0,
+      "physical": [],
+      "value": 0
+    },
+    {
+      "tick": 3509,
+      "night": 1,
+      "hand": 1,
+      "pot": 10,
+      "physical": [
+        "stack.Donnie.14"
+      ],
+      "value": 10
+    },
+    {
+      "tick": 3539,
+      "night": 1,
+      "hand": 1,
+      "pot": 20,
+      "physical": [
+        "stack.Donnie.14",
+        "stack.Vince.14"
+      ],
+      "value": 20
+    },
+    {
+      "tick": 3569,
+      "night": 1,
+      "hand": 1,
+      "pot": 30,
+      "physical": [
+        "stack.Donnie.14",
+        "stack.Sal.14",
+        "stack.Vince.14"
+      ],
+      "value": 30
+    },
+    {
+      "tick": 3612,
+      "night": 1,
+      "hand": 1,
+      "pot": 40,
+      "physical": [
+        "stack.Donnie.14",
+        "stack.Sal.14",
+        "stack.Vince.14",
+        "stack.You.14"
+      ],
+      "value": 40
+    },
+    {
+      "tick": 6563,
+      "night": 1,
+      "hand": 1,
+      "pot": 60,
+      "physical": [
+        "stack.Donnie.12",
+        "stack.Donnie.13",
+        "stack.Donnie.14",
+        "stack.Sal.14",
+        "stack.Vince.14",
+        "stack.You.14"
+      ],
+      "value": 60
+    },
+    {
+      "tick": 6821,
+      "night": 1,
+      "hand": 1,
+      "pot": 80,
+      "physical": [
+        "stack.Donnie.12",
+        "stack.Donnie.13",
+        "stack.Donnie.14",
+        "stack.Sal.14",
+        "stack.Vince.14",
+        "stack.You.12",
+        "stack.You.13",
+        "stack.You.14"
+      ],
+      "value": 80
+    },
+    {
+      "tick": 7153,
+      "night": 1,
+      "hand": 1,
+      "pot": 100,
+      "physical": [
+        "stack.Donnie.12",
+        "stack.Donnie.13",
+        "stack.Donnie.14",
+        "stack.Sal.12",
+        "stack.Sal.13",
+        "stack.Sal.14",
+        "stack.Vince.14",
+        "stack.You.12",
+        "stack.You.13",
+        "stack.You.14"
+      ],
+      "value": 100
+    },
+    {
+      "tick": 9230,
+      "night": 1,
+      "hand": 1,
+      "pot": 0,
+      "physical": [],
+      "value": 0
+    },
+    {
+      "tick": 9470,
+      "night": 1,
+      "hand": 2,
+      "pot": 0,
+      "physical": [],
+      "value": 0
+    },
+    {
+      "tick": 9664,
+      "night": 1,
+      "hand": 2,
+      "pot": 10,
+      "physical": [
+        "stack.Donnie.10"
+      ],
+      "value": 10
+    },
+    {
+      "tick": 9694,
+      "night": 1,
+      "hand": 2,
+      "pot": 20,
+      "physical": [
+        "stack.Donnie.10",
+        "stack.Vince.12"
+      ],
+      "value": 20
+    },
+    {
+      "tick": 9724,
+      "night": 1,
+      "hand": 2,
+      "pot": 30,
+      "physical": [
+        "stack.Donnie.10",
+        "stack.Sal.14",
+        "stack.Vince.12"
+      ],
+      "value": 30
+    }
+  ],
+  "watchTarget": [
+    746.9521314042945,
+    554.8420078980232
+  ],
+  "touches": [
+    {
+      "tick": 0,
+      "hit": null
+    },
+    {
+      "tick": 9982,
+      "hit": "watch"
+    },
+    {
+      "tick": 10001,
+      "hit": null
+    }
+  ]
+}
