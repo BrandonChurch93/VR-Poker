@@ -1,0 +1,19 @@
+{
+  "before": 0,
+  "after": {
+    "tick": 0,
+    "say": "",
+    "drawn": {
+      "built": [
+        "sal",
+        "vince",
+        "donnie"
+      ],
+      "fellBack": [],
+      "flagged": 0,
+      "standIns": 23,
+      "registerKnown": true,
+      "continuing": true
+    }
+  }
+}

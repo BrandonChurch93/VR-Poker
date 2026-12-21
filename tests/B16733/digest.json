@@ -1,0 +1,3346 @@
+[
+  {
+    "id": "bought.1",
+    "samples": 102,
+    "begin": 1538,
+    "end": 1639,
+    "irregular": [],
+    "approach": [
+      {
+        "start": 1538,
+        "end": 1562,
+        "value": null
+      },
+      {
+        "start": 1563,
+        "end": 1566,
+        "value": [
+          "incoming",
+          0.2
+        ]
+      },
+      {
+        "start": 1567,
+        "end": 1570,
+        "value": [
+          "incoming",
+          0.4
+        ]
+      },
+      {
+        "start": 1571,
+        "end": 1574,
+        "value": [
+          "incoming",
+          0.6
+        ]
+      },
+      {
+        "start": 1575,
+        "end": 1577,
+        "value": [
+          "incoming",
+          0.8
+        ]
+      },
+      {
+        "start": 1578,
+        "end": 1578,
+        "value": [
+          "asked",
+          0.8
+        ]
+      },
+      {
+        "start": 1579,
+        "end": 1602,
+        "value": [
+          "held",
+          1
+        ]
+      },
+      {
+        "start": 1603,
+        "end": 1639,
+        "value": null
+      }
+    ],
+    "vince": [
+      {
+        "start": 1538,
+        "end": 1639,
+        "value": {
+          "action": "idle",
+          "args": [],
+          "busyUntil": null,
+          "queue": [],
+          "awaits": [],
+          "inbox": [],
+          "gesture": null,
+          "carried": [],
+          "replies": null,
+          "catchMotion": null,
+          "handback": null,
+          "replacingPick": null
+        }
+      }
+    ],
+    "directFaces": [
+      {
+        "start": 1538,
+        "end": 1578,
+        "value": 132
+      },
+      {
+        "start": 1579,
+        "end": 1602,
+        "value": 0
+      },
+      {
+        "start": 1603,
+        "end": 1615,
+        "value": 132
+      },
+      {
+        "start": 1616,
+        "end": 1639,
+        "value": 0
+      }
+    ],
+    "events": [
+      {
+        "tick": 1579,
+        "action": "play",
+        "id": "catch.palm",
+        "kind": "sound",
+        "at": [
+          -0.6790347385245742,
+          0.9768287999999998,
+          0.15010138080487564
+        ],
+        "source": "Vince",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      {
+        "tick": 1615,
+        "action": "play",
+        "id": "darts.board",
+        "kind": "sound",
+        "at": [
+          -0.46741648647822553,
+          1.725407026203452,
+          -1.9119905289929173
+        ],
+        "source": "dart",
+        "gain": 0.926994,
+        "take": 1,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      }
+    ],
+    "held": {
+      "id": "bought.1",
+      "man": "Vince",
+      "from": [
+        -0.6790347385245742,
+        0.9768287999999998,
+        0.15010138080487564
+      ],
+      "q": [
+        -0.07890050107214656,
+        -0.09424650128067708,
+        0.4757496064647664,
+        0.8709504118349882
+      ],
+      "since": 1579,
+      "throwTick": 1603
+    },
+    "stuck": {
+      "id": "bought.1",
+      "p": [
+        -0.46741648647822553,
+        1.725407026203452,
+        -1.9119905289929173
+      ],
+      "q": [
+        -0.9466773787781559,
+        0.26761960892835895,
+        0,
+        0.17939254562760396
+      ],
+      "on": "dartboard",
+      "tick": 1615,
+      "by": "Vince",
+      "from": [
+        -0.6790347385245742,
+        0.9768287999999998,
+        0.15010138080487564
+      ],
+      "fromTick": 1603
+    },
+    "palmMm": 0,
+    "fromMm": 0,
+    "boardMm": 0,
+    "referenceTick": 1578,
+    "bounds": {
+      "expected": [
+        -8.492571134869358,
+        -6,
+        -70,
+        8.492571134869358,
+        10.985142269738716,
+        70
+      ],
+      "actual": [
+        -8.492570638414895,
+        -6.000000000000024,
+        -70.00000000000001,
+        8.492570638414955,
+        10.985141121212573,
+        70.00000000000001
+      ],
+      "maxErrorMm": 0.000001148526143524009
+    },
+    "heldRows": [
+      {
+        "tick": 1579,
+        "image": 1580,
+        "holderMm": 0,
+        "wristMm": 175.44704530272017,
+        "indexMm": 0.00005310826238406189,
+        "thumbMm": 102.8928302355597,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 79.15455390468765,
+            "handFace": 566,
+            "dartFace": 16,
+            "labels": [
+              "thumb_2_R",
+              "thumb_2_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1580,
+        "image": 1581,
+        "holderMm": 0,
+        "wristMm": 175.44704530272017,
+        "indexMm": 0.00005310826238406189,
+        "thumbMm": 102.8928302355597,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 79.15455390468765,
+            "handFace": 566,
+            "dartFace": 16,
+            "labels": [
+              "thumb_2_R",
+              "thumb_2_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1581,
+        "image": 1582,
+        "holderMm": 0,
+        "wristMm": 175.44704530272017,
+        "indexMm": 0.00005310826238406189,
+        "thumbMm": 102.8928302355597,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 79.15455390468765,
+            "handFace": 566,
+            "dartFace": 16,
+            "labels": [
+              "thumb_2_R",
+              "thumb_2_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1582,
+        "image": 1583,
+        "holderMm": 0,
+        "wristMm": 175.44704920381093,
+        "indexMm": 0.0000533450066245343,
+        "thumbMm": 102.89283161191395,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 53,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 53,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 77.89713052886039,
+            "handFace": 567,
+            "dartFace": 14,
+            "labels": [
+              "thumb_2_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1583,
+        "image": 1584,
+        "holderMm": 0,
+        "wristMm": 175.447049190712,
+        "indexMm": 0.00005332188183411669,
+        "thumbMm": 102.89283161594321,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 53,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 53,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 77.89713053864601,
+            "handFace": 567,
+            "dartFace": 14,
+            "labels": [
+              "thumb_2_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1584,
+        "image": 1585,
+        "holderMm": 0,
+        "wristMm": 175.447049190712,
+        "indexMm": 0.00005332188183411669,
+        "thumbMm": 102.89283161594321,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 53,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 53,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 77.89713053864601,
+            "handFace": 567,
+            "dartFace": 14,
+            "labels": [
+              "thumb_2_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1585,
+        "image": 1586,
+        "holderMm": 0,
+        "wristMm": 175.447049190712,
+        "indexMm": 0.00005332188183411669,
+        "thumbMm": 102.89283161594321,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 53,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 53,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 77.89713053864601,
+            "handFace": 567,
+            "dartFace": 14,
+            "labels": [
+              "thumb_2_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1586,
+        "image": 1587,
+        "holderMm": 0,
+        "wristMm": 175.4470527292842,
+        "indexMm": 0.00005310931282139065,
+        "thumbMm": 102.89283380022034,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.27354970307968,
+            "handFace": 554,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1587,
+        "image": 1588,
+        "holderMm": 0,
+        "wristMm": 175.4470527240815,
+        "indexMm": 0.00005308081891114736,
+        "thumbMm": 102.8928338026054,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.27354971240706,
+            "handFace": 554,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1588,
+        "image": 1589,
+        "holderMm": 0,
+        "wristMm": 175.4470527240815,
+        "indexMm": 0.00005308081891114736,
+        "thumbMm": 102.8928338026054,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.27354971240706,
+            "handFace": 554,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1589,
+        "image": 1590,
+        "holderMm": 0,
+        "wristMm": 175.4470527240815,
+        "indexMm": 0.00005308081891114736,
+        "thumbMm": 102.8928338026054,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 16,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.27354971240706,
+            "handFace": 554,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1590,
+        "image": 1591,
+        "holderMm": 0,
+        "wristMm": 175.4470529615476,
+        "indexMm": 0.00005192201426357221,
+        "thumbMm": 102.89283583294468,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.60537181505063,
+            "handFace": 555,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1591,
+        "image": 1592,
+        "holderMm": 0,
+        "wristMm": 175.44705296554824,
+        "indexMm": 0.00005188367947936675,
+        "thumbMm": 102.89283583526289,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.60537182498304,
+            "handFace": 555,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1592,
+        "image": 1593,
+        "holderMm": 0,
+        "wristMm": 175.44705296554824,
+        "indexMm": 0.00005188367947936675,
+        "thumbMm": 102.89283583526289,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.60537182498304,
+            "handFace": 555,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1593,
+        "image": 1594,
+        "holderMm": 0,
+        "wristMm": 175.44705296554824,
+        "indexMm": 0.00005188367947936675,
+        "thumbMm": 102.89283583526289,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.60537182498304,
+            "handFace": 555,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1594,
+        "image": 1595,
+        "holderMm": 0,
+        "wristMm": 175.44704981220275,
+        "indexMm": 0.00005042171699161209,
+        "thumbMm": 102.89283704130852,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.72618619377904,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1595,
+        "image": 1596,
+        "holderMm": 0,
+        "wristMm": 175.44704982470958,
+        "indexMm": 0.000050362182278169124,
+        "thumbMm": 102.89283704491068,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.72618620051871,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1596,
+        "image": 1597,
+        "holderMm": 0,
+        "wristMm": 175.44704982470958,
+        "indexMm": 0.000050362182278169124,
+        "thumbMm": 102.89283704491068,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.72618620051871,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1597,
+        "image": 1598,
+        "holderMm": 0,
+        "wristMm": 175.44704982470958,
+        "indexMm": 0.000050362182278169124,
+        "thumbMm": 102.89283704491068,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.72618620051871,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1598,
+        "image": 1599,
+        "holderMm": 0,
+        "wristMm": 175.44704598472978,
+        "indexMm": 0.00005060827977735314,
+        "thumbMm": 102.8928372528014,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 74.0702636966229,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1599,
+        "image": 1600,
+        "holderMm": 0,
+        "wristMm": 175.44704600107767,
+        "indexMm": 0.00005052024254259875,
+        "thumbMm": 102.89283725556314,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 74.07026370655323,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1600,
+        "image": 1601,
+        "holderMm": 0,
+        "wristMm": 175.44704600107767,
+        "indexMm": 0.00005052024254259875,
+        "thumbMm": 102.89283725556314,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 74.07026370655323,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1601,
+        "image": 1602,
+        "holderMm": 0,
+        "wristMm": 175.44704600107767,
+        "indexMm": 0.00005052024254259875,
+        "thumbMm": 102.89283725556314,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 74.07026370655323,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 1602,
+        "image": 1603,
+        "holderMm": 0,
+        "wristMm": 175.44704600107767,
+        "indexMm": 0.00005052024254259875,
+        "thumbMm": 102.89283725556314,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 74.07026370655323,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "bought.1.2",
+    "samples": 102,
+    "begin": 2060,
+    "end": 2161,
+    "irregular": [],
+    "approach": [
+      {
+        "start": 2060,
+        "end": 2084,
+        "value": null
+      },
+      {
+        "start": 2085,
+        "end": 2088,
+        "value": [
+          "incoming",
+          0.2
+        ]
+      },
+      {
+        "start": 2089,
+        "end": 2092,
+        "value": [
+          "incoming",
+          0.4
+        ]
+      },
+      {
+        "start": 2093,
+        "end": 2096,
+        "value": [
+          "incoming",
+          0.6
+        ]
+      },
+      {
+        "start": 2097,
+        "end": 2099,
+        "value": [
+          "incoming",
+          0.8
+        ]
+      },
+      {
+        "start": 2100,
+        "end": 2100,
+        "value": [
+          "asked",
+          0.8
+        ]
+      },
+      {
+        "start": 2101,
+        "end": 2124,
+        "value": [
+          "held",
+          1
+        ]
+      },
+      {
+        "start": 2125,
+        "end": 2161,
+        "value": null
+      }
+    ],
+    "vince": [
+      {
+        "start": 2060,
+        "end": 2101,
+        "value": {
+          "action": "idle",
+          "args": [],
+          "busyUntil": null,
+          "queue": [],
+          "awaits": [],
+          "inbox": [],
+          "gesture": null,
+          "carried": [],
+          "replies": null,
+          "catchMotion": null,
+          "handback": null,
+          "replacingPick": null
+        }
+      },
+      {
+        "start": 2102,
+        "end": 2102,
+        "value": {
+          "action": "idle",
+          "args": [],
+          "busyUntil": null,
+          "queue": [],
+          "awaits": [],
+          "inbox": [
+            {
+              "action": "lean in",
+              "args": [
+                "temper.vince.2"
+              ],
+              "look": "You"
+            }
+          ],
+          "gesture": null,
+          "carried": [],
+          "replies": [
+            {
+              "id": "H2.04",
+              "event": "temper.vince.2",
+              "cue": 2101,
+              "until": 2487
+            }
+          ],
+          "catchMotion": null,
+          "handback": null,
+          "replacingPick": null
+        }
+      },
+      {
+        "start": 2103,
+        "end": 2126,
+        "value": {
+          "action": "lean in",
+          "args": [
+            "temper.vince.2"
+          ],
+          "busyUntil": null,
+          "queue": [],
+          "awaits": [],
+          "inbox": [],
+          "gesture": {
+            "id": "H2.04",
+            "event": "temper.vince.2",
+            "cue": 2101,
+            "until": 2487
+          },
+          "carried": [],
+          "replies": [],
+          "catchMotion": null,
+          "handback": null,
+          "replacingPick": null
+        }
+      },
+      {
+        "start": 2127,
+        "end": 2161,
+        "value": {
+          "action": "lean in",
+          "args": [
+            "temper.vince.2"
+          ],
+          "busyUntil": null,
+          "queue": [],
+          "awaits": [],
+          "inbox": [],
+          "gesture": {
+            "id": "H2.04",
+            "event": "temper.vince.2",
+            "cue": 2101,
+            "until": 2487,
+            "since": 2128
+          },
+          "carried": [],
+          "replies": [],
+          "catchMotion": null,
+          "handback": null,
+          "replacingPick": null
+        }
+      }
+    ],
+    "directFaces": [
+      {
+        "start": 2060,
+        "end": 2100,
+        "value": 132
+      },
+      {
+        "start": 2101,
+        "end": 2124,
+        "value": 0
+      },
+      {
+        "start": 2125,
+        "end": 2137,
+        "value": 132
+      },
+      {
+        "start": 2138,
+        "end": 2161,
+        "value": 0
+      }
+    ],
+    "events": [
+      {
+        "tick": 2101,
+        "action": "play",
+        "id": "catch.palm",
+        "kind": "sound",
+        "at": [
+          -0.6789767440303949,
+          0.9768375000000006,
+          0.15003216624414728
+        ],
+        "source": "Vince",
+        "gain": 1,
+        "take": 1,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      {
+        "tick": 2137,
+        "action": "play",
+        "id": "darts.board",
+        "kind": "sound",
+        "at": [
+          -0.4711930312654619,
+          1.7337191072322236,
+          -1.912055475305455
+        ],
+        "source": "dart",
+        "gain": 0.874363,
+        "take": 3,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      }
+    ],
+    "held": {
+      "id": "bought.1.2",
+      "man": "Vince",
+      "from": [
+        -0.6789767440303949,
+        0.9768375000000006,
+        0.15003216624414728
+      ],
+      "q": [
+        -0.07995299599145711,
+        -0.09617319517823725,
+        0.47557387615651225,
+        0.8707397563443793
+      ],
+      "since": 2101,
+      "throwTick": 2125
+    },
+    "stuck": {
+      "id": "bought.1.2",
+      "p": [
+        -0.4711930312654619,
+        1.7337191072322236,
+        -1.912055475305455
+      ],
+      "q": [
+        -0.9484217692558298,
+        0.26036647554919345,
+        0,
+        0.18084647083018499
+      ],
+      "on": "dartboard",
+      "tick": 2137,
+      "by": "Vince",
+      "from": [
+        -0.6789767440303949,
+        0.9768375000000006,
+        0.15003216624414728
+      ],
+      "fromTick": 2125
+    },
+    "palmMm": 0,
+    "fromMm": 0,
+    "boardMm": 0,
+    "referenceTick": 2100,
+    "bounds": {
+      "expected": [
+        -8.492571134869358,
+        -6,
+        -70,
+        8.492571134869358,
+        10.985142269738716,
+        70
+      ],
+      "actual": [
+        -8.492570638414872,
+        -5.999999999999969,
+        -70.00000000000001,
+        8.492570638414977,
+        10.985141121212559,
+        69.99999999999999
+      ],
+      "maxErrorMm": 0.0000011485261577348638
+    },
+    "heldRows": [
+      {
+        "tick": 2101,
+        "image": 2102,
+        "holderMm": 0,
+        "wristMm": 175.44705000574183,
+        "indexMm": 0.00005153670844587534,
+        "thumbMm": 102.89283391142403,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 18,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 18,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 78.58578374980344,
+            "handFace": 567,
+            "dartFace": 16,
+            "labels": [
+              "thumb_2_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2102,
+        "image": 2103,
+        "holderMm": 0,
+        "wristMm": 175.44705000574183,
+        "indexMm": 0.00005153670844587534,
+        "thumbMm": 102.89283391142403,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 18,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 18,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 78.58578374980344,
+            "handFace": 567,
+            "dartFace": 16,
+            "labels": [
+              "thumb_2_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2103,
+        "image": 2104,
+        "holderMm": 0,
+        "wristMm": 175.44704288334148,
+        "indexMm": 0.00001594736693264946,
+        "thumbMm": 102.89285829079256,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 18,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 18,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 78.58636617976518,
+            "handFace": 567,
+            "dartFace": 16,
+            "labels": [
+              "thumb_2_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2104,
+        "image": 2105,
+        "holderMm": 0,
+        "wristMm": 175.44704489376107,
+        "indexMm": 0.000014318123135225556,
+        "thumbMm": 102.89285899147751,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 55,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 55,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 77.30186533439287,
+            "handFace": 576,
+            "dartFace": 13,
+            "labels": [
+              "thumb_2_R",
+              "thumb_2_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2105,
+        "image": 2106,
+        "holderMm": 0,
+        "wristMm": 175.44704489376107,
+        "indexMm": 0.000014318123135225556,
+        "thumbMm": 102.89285899147751,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 55,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 55,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 77.30186533439287,
+            "handFace": 576,
+            "dartFace": 13,
+            "labels": [
+              "thumb_2_R",
+              "thumb_2_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2106,
+        "image": 2107,
+        "holderMm": 0,
+        "wristMm": 175.44704489376107,
+        "indexMm": 0.000014318123135225556,
+        "thumbMm": 102.89285899147751,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 55,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 55,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 77.30186533439287,
+            "handFace": 576,
+            "dartFace": 13,
+            "labels": [
+              "thumb_2_R",
+              "thumb_2_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2107,
+        "image": 2108,
+        "holderMm": 0,
+        "wristMm": 175.44708798365738,
+        "indexMm": 0.0000372481055833888,
+        "thumbMm": 102.89287158278734,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 55,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 55,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 77.36572056439873,
+            "handFace": 567,
+            "dartFace": 14,
+            "labels": [
+              "thumb_2_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2108,
+        "image": 2109,
+        "holderMm": 0,
+        "wristMm": 175.447086076592,
+        "indexMm": 0.00004235832637823053,
+        "thumbMm": 102.89287097045656,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 29,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 29,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.90155559488582,
+            "handFace": 554,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2109,
+        "image": 2110,
+        "holderMm": 0,
+        "wristMm": 175.447086076592,
+        "indexMm": 0.00004235832637823053,
+        "thumbMm": 102.89287097045656,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 29,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 29,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.90155559488582,
+            "handFace": 554,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2110,
+        "image": 2111,
+        "holderMm": 0,
+        "wristMm": 175.447086076592,
+        "indexMm": 0.00004235832637823053,
+        "thumbMm": 102.89287097045656,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 29,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 29,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.90155559488582,
+            "handFace": 554,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2111,
+        "image": 2112,
+        "holderMm": 0,
+        "wristMm": 175.44714051293218,
+        "indexMm": 0.00008304062089412121,
+        "thumbMm": 102.89287479924427,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 29,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 80,
+            "dartFace": 29,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.93137980230965,
+            "handFace": 554,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2112,
+        "image": 2113,
+        "holderMm": 0,
+        "wristMm": 175.44713231540322,
+        "indexMm": 0.00009009858136078044,
+        "thumbMm": 102.8928767475372,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.37473398985239,
+            "handFace": 555,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2113,
+        "image": 2114,
+        "holderMm": 0,
+        "wristMm": 175.44713231540322,
+        "indexMm": 0.00009009858136078044,
+        "thumbMm": 102.8928767475372,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.37473398985239,
+            "handFace": 555,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2114,
+        "image": 2115,
+        "holderMm": 0,
+        "wristMm": 175.44713231540322,
+        "indexMm": 0.00009009858136078044,
+        "thumbMm": 102.8928767475372,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.37473398985239,
+            "handFace": 555,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2115,
+        "image": 2116,
+        "holderMm": 0,
+        "wristMm": 175.44715557909845,
+        "indexMm": 0.00009525245132489268,
+        "thumbMm": 102.89290434564063,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 78,
+            "dartFace": 14,
+            "labels": [
+              "index_1_R",
+              "index_1_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 76.37666862532376,
+            "handFace": 555,
+            "dartFace": 31,
+            "labels": [
+              "thumb_1_R",
+              "thumb_1_R",
+              "thumb_1_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2116,
+        "image": 2117,
+        "holderMm": 0,
+        "wristMm": 175.44715069334143,
+        "indexMm": 0.0001071290117768217,
+        "thumbMm": 102.89291490308634,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.89683319161409,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2117,
+        "image": 2118,
+        "holderMm": 0,
+        "wristMm": 175.44715069334143,
+        "indexMm": 0.0001071290117768217,
+        "thumbMm": 102.89291490308634,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.89683319161409,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2118,
+        "image": 2119,
+        "holderMm": 0,
+        "wristMm": 175.44715069334143,
+        "indexMm": 0.0001071290117768217,
+        "thumbMm": 102.89291490308634,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.89683319161409,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2119,
+        "image": 2120,
+        "holderMm": 0,
+        "wristMm": 175.44716012485833,
+        "indexMm": 0.00008905698686952429,
+        "thumbMm": 102.89296419117146,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 75.89570909289978,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2120,
+        "image": 2121,
+        "holderMm": 0,
+        "wristMm": 175.44716694763792,
+        "indexMm": 0.000096505368036304,
+        "thumbMm": 102.8929686310554,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 74.24312843476392,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2121,
+        "image": 2122,
+        "holderMm": 0,
+        "wristMm": 175.44716694763792,
+        "indexMm": 0.000096505368036304,
+        "thumbMm": 102.8929686310554,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 74.24312843476392,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2122,
+        "image": 2123,
+        "holderMm": 0,
+        "wristMm": 175.44716694763792,
+        "indexMm": 0.000096505368036304,
+        "thumbMm": 102.8929686310554,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 74.24312843476392,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2123,
+        "image": 2124,
+        "holderMm": 0,
+        "wristMm": 175.44716602582824,
+        "indexMm": 0.00009805734979601819,
+        "thumbMm": 102.89296907143707,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 74.24336988941096,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      },
+      {
+        "tick": 2124,
+        "image": 2125,
+        "holderMm": 0,
+        "wristMm": 175.44716602582824,
+        "indexMm": 0.00009805734979601819,
+        "thumbMm": 102.89296907143707,
+        "direct": {
+          "dartFaces": 0,
+          "whole": {
+            "count": 994,
+            "mm": null
+          },
+          "index": {
+            "count": 154,
+            "mm": null
+          },
+          "thumb": {
+            "count": 118,
+            "mm": null
+          }
+        },
+        "estimated": {
+          "dartFaces": 132,
+          "whole": {
+            "count": 994,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "index": {
+            "count": 154,
+            "mm": 0,
+            "handFace": 90,
+            "dartFace": 12,
+            "labels": [
+              "index_2_R",
+              "index_2_R",
+              "index_1_R"
+            ]
+          },
+          "thumb": {
+            "count": 118,
+            "mm": 74.24336988941096,
+            "handFace": 614,
+            "dartFace": 125,
+            "labels": [
+              "thumb_3_R",
+              "thumb_3_R",
+              "thumb_3_R"
+            ]
+          }
+        }
+      }
+    ]
+  }
+]
