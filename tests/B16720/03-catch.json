@@ -1,0 +1,607 @@
+{
+  "before": 2877,
+  "after": {
+    "tick": 2877,
+    "say": "",
+    "drawn": {
+      "built": [
+        "sal",
+        "vince",
+        "donnie"
+      ],
+      "fellBack": [],
+      "flagged": 0,
+      "standIns": 23,
+      "registerKnown": true,
+      "continuing": true
+    }
+  },
+  "state": {
+    "tick": 2877,
+    "seed": 41,
+    "view": {
+      "tick": 2861,
+      "seed": 41,
+      "nightNumber": 4,
+      "nightOver": false,
+      "nightEndReason": null,
+      "handNumber": 1,
+      "phase": "early",
+      "stage": "before_draw",
+      "round": "before_draw",
+      "keysHand": false,
+      "potStacks": 5,
+      "potDollars": 50,
+      "turn": "You",
+      "turnStartedTick": 2467,
+      "toCallStacks": 1,
+      "toCallDollars": 10,
+      "betStacks": 1,
+      "raisesMadeThisRound": 0,
+      "raisesLeftThisRound": 2,
+      "lastBetOrRaiseBy": "Donnie",
+      "betOnPlayerFirstTime": true,
+      "lastMove": {
+        "tick": 2467,
+        "seat": "Donnie",
+        "move": "bet",
+        "stacks": 1,
+        "why": {
+          "code": "pair_bets",
+          "words": "he holds one pair and bets it: this is one of his loose hands"
+        }
+      },
+      "showdown": null,
+      "seats": {
+        "Donnie": {
+          "name": "Donnie",
+          "isMan": true,
+          "dollars": 180,
+          "stacks": 18,
+          "inHand": true,
+          "folded": false,
+          "putInThisRoundStacks": 1,
+          "putInThisHandStacks": 2,
+          "cards": [
+            {
+              "rank": 8,
+              "suit": "s"
+            },
+            {
+              "rank": 6,
+              "suit": "c"
+            },
+            {
+              "rank": 2,
+              "suit": "d"
+            },
+            {
+              "rank": 4,
+              "suit": "c"
+            },
+            {
+              "rank": 6,
+              "suit": "h"
+            }
+          ],
+          "handKind": "pair",
+          "handName": "pair of sixes",
+          "strength": "pair",
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "You": {
+          "name": "You",
+          "isMan": false,
+          "dollars": 170,
+          "stacks": 17,
+          "inHand": true,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 1,
+          "cards": [
+            {
+              "rank": 12,
+              "suit": "d"
+            },
+            {
+              "rank": 14,
+              "suit": "s"
+            },
+            {
+              "rank": 12,
+              "suit": "h"
+            },
+            {
+              "rank": 7,
+              "suit": "h"
+            },
+            {
+              "rank": 12,
+              "suit": "c"
+            }
+          ],
+          "handKind": "three_of_a_kind",
+          "handName": "three queens",
+          "strength": "strong",
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "Vince": {
+          "name": "Vince",
+          "isMan": true,
+          "dollars": 190,
+          "stacks": 19,
+          "inHand": true,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 1,
+          "cards": [
+            {
+              "rank": 2,
+              "suit": "c"
+            },
+            {
+              "rank": 3,
+              "suit": "d"
+            },
+            {
+              "rank": 10,
+              "suit": "h"
+            },
+            {
+              "rank": 5,
+              "suit": "d"
+            },
+            {
+              "rank": 7,
+              "suit": "c"
+            }
+          ],
+          "handKind": "high_card",
+          "handName": "ten high",
+          "strength": "weak",
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "Sal": {
+          "name": "Sal",
+          "isMan": true,
+          "dollars": 190,
+          "stacks": 19,
+          "inHand": true,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 1,
+          "cards": [
+            {
+              "rank": 9,
+              "suit": "h"
+            },
+            {
+              "rank": 3,
+              "suit": "h"
+            },
+            {
+              "rank": 8,
+              "suit": "c"
+            },
+            {
+              "rank": 7,
+              "suit": "s"
+            },
+            {
+              "rank": 4,
+              "suit": "s"
+            }
+          ],
+          "handKind": "high_card",
+          "handName": "nine high",
+          "strength": "weak",
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        }
+      },
+      "order": [
+        "Donnie",
+        "You",
+        "Vince",
+        "Sal"
+      ],
+      "stillIn": [
+        "Donnie",
+        "You",
+        "Vince",
+        "Sal"
+      ],
+      "player": {
+        "rolls": 1,
+        "looseStacks": 12,
+        "allIn": false,
+        "stacksPastTheLine": 0,
+        "hasKeys": true,
+        "showedAfterWin": false,
+        "cardsSeenBy": [],
+        "winsInARow": 0,
+        "lossesInARow": 0,
+        "foldsInARow": 0,
+        "potsWonTonight": 0
+      },
+      "totalDollars": 800
+    },
+    "pending": {
+      "actor": "You",
+      "what": "turn"
+    },
+    "card": {
+      "view": "grid",
+      "category": "Fun and games",
+      "selected": null,
+      "hovered": null,
+      "focus": null,
+      "dollars": 170
+    },
+    "bought": [
+      {
+        "uid": "bought.1",
+        "item": "darts",
+        "tick": 1184
+      }
+    ],
+    "holds": [
+      null,
+      null
+    ],
+    "things": [
+      {
+        "id": "house_card",
+        "p": [
+          0.005,
+          0.7404999999999999,
+          0.286
+        ],
+        "kind": "house_card",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          644,
+          619
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.0",
+        "p": [
+          -0.3301593000729897,
+          0.743,
+          0.28531046780252733
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          392,
+          617
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.1",
+        "p": [
+          -0.2693659281763248,
+          0.743,
+          0.34620203520031645
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          419,
+          650
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.2",
+        "p": [
+          -0.32658618533491046,
+          0.749,
+          0.2830764951169071
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          395,
+          612
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.3",
+        "p": [
+          -0.27051485931198826,
+          0.749,
+          0.34695548978831914
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          417,
+          646
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.4",
+        "p": [
+          -0.32746451452877373,
+          0.755,
+          0.2842526427000761
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          394,
+          608
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.5",
+        "p": [
+          -0.2721596486444543,
+          0.755,
+          0.34608228665954205
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          416,
+          641
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.6",
+        "p": [
+          -0.32762812941095854,
+          0.761,
+          0.2857531384483623
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          393,
+          605
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.7",
+        "p": [
+          -0.2702152066207251,
+          0.761,
+          0.3447870411204948
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          417,
+          636
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.8",
+        "p": [
+          -0.32775269394312057,
+          0.767,
+          0.28519939391138033
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          393,
+          600
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.9",
+        "p": [
+          -0.26908489990814194,
+          0.767,
+          0.34410270415927946
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          418,
+          631
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.10",
+        "p": [
+          -0.3289203580318928,
+          0.773,
+          0.2850106782349148
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          391,
+          596
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.11",
+        "p": [
+          -0.27024763531610374,
+          0.773,
+          0.3455637749228626
+        ],
+        "kind": "stack",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          416,
+          628
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.12",
+        "p": [
+          0,
+          0.743,
+          -0.499
+        ],
+        "kind": "stack",
+        "where": "away",
+        "owner": "You",
+        "xy": [
+          640,
+          432
+        ],
+        "asleep": true
+      },
+      {
+        "id": "stack.You.14",
+        "p": [
+          0,
+          0.743,
+          -0.499
+        ],
+        "kind": "stack",
+        "where": "away",
+        "owner": "You",
+        "xy": [
+          640,
+          432
+        ],
+        "asleep": true
+      },
+      {
+        "id": "bought.1",
+        "p": [
+          -0.6790192324516723,
+          0.9768304999999999,
+          0.15008288046776164
+        ],
+        "kind": "dart",
+        "where": "away",
+        "owner": "You",
+        "xy": [
+          191,
+          418
+        ],
+        "asleep": false,
+        "bought": "bought.1"
+      },
+      {
+        "id": "bought.1.2",
+        "p": [
+          0.22,
+          0.746,
+          0.15
+        ],
+        "kind": "dart",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          778,
+          558
+        ],
+        "asleep": true,
+        "bought": "bought.1"
+      },
+      {
+        "id": "bought.1.3",
+        "p": [
+          0.24,
+          0.746,
+          0.15
+        ],
+        "kind": "dart",
+        "where": "table",
+        "owner": "You",
+        "xy": [
+          791,
+          558
+        ],
+        "asleep": true,
+        "bought": "bought.1"
+      }
+    ],
+    "vince": [
+      132,
+      191
+    ],
+    "held": [
+      {
+        "id": "bought.1",
+        "man": "Vince",
+        "from": [
+          -0.6790192324516723,
+          0.9768304999999999,
+          0.15008288046776164
+        ],
+        "q": [
+          -0.07916970392758853,
+          -0.0947391046999825,
+          0.4757049235995982,
+          0.870896943204972
+        ],
+        "since": 2860,
+        "throwTick": 2884
+      }
+    ],
+    "stuck": [],
+    "say": "",
+    "events": [
+      {
+        "tick": 2860,
+        "action": "play",
+        "id": "catch.palm",
+        "kind": "sound",
+        "at": [
+          -0.6790192324516723,
+          0.9768304999999999,
+          0.15008288046776164
+        ],
+        "source": "Vince",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      }
+    ]
+  }
+}
