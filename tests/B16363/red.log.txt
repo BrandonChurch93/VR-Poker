@@ -1,0 +1,426 @@
+Mon Dec 21 12:35:36 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8323317760 17804484608  32% /
+ed81312f4c2af5a649c7c136b704a5bbe1854d3d
+a28eb3e2aea2bad5627f83117c0fa41aad44a85d
+946
+40M	public/audio/opus
+Mon Dec 21 12:35:38 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8399822848 17727979520  33% /
+
+ RUN  v4.1.12 /home/user/workspace/voice
+
+stdout | tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{
+  seed: 16363,
+  files: 946,
+  first: 'packs/audio-2.58815cdf.bin',
+  bytes: 7290503,
+  effects: 'packs/audio-3.f3a21145.bin',
+  prefix: 150
+}
+
+stdout | tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+{"mode":"normal","checks":{"D1":[3796,60,35],"A6":[4530,60,35]},"firstAll":2,"selected":{"deal":[[4197630974,2810903382,1316899369,2252821345]],"man.Donnie":[[2212527207,3674302312,3828532078,2429950342]],"man.Sal":[[1596297419,686256714,1793365681,3926787845]],"man.Vince":[[4269568568,2137775770,2865774695,1291640352]],"pace":[[3105031505,3010300159,2041969828,3462533062]],"player":[[1900404746,891914136,644753128,2964616645]],"talk":[[3065602419,2857242859,4153781647,1844144297]]},"streams":41,"before":["audio/manifest.json","packs/manifest.json","packs/audio-index.ccd42394.json","packs/audio-0.4b152eda.bin","packs/audio-1.a97f341f.bin","packs/audio-4.9d7c64c0.bin","packs/audio-2.58815cdf.bin","packs/audio-3.f3a21145.bin","packs/audio-5.b5a218a3.bin"],"calls":["audio/manifest.json","packs/manifest.json","packs/audio-index.ccd42394.json","packs/audio-0.4b152eda.bin","packs/audio-1.a97f341f.bin","packs/audio-4.9d7c64c0.bin","packs/audio-2.58815cdf.bin","packs/audio-3.f3a21145.bin","packs/audio-5.b5a218a3.bin","packs/audio-6.97409e0f.bin"],"decoded":208,"peak":0,"order":"926c4e1fb667882497dcba4371480da365605e77acd5b0a313825e24916d3527","span":[[0,"A2.01"],[5252,"B6.01"]],"pcm":95.46954345703125,"ante":3569,"lines":["E1.01:0:239:ready","E1.02:251:315:ready","E1.03:360:533:ready","E1.04:545:895:ready","E1.05:907:963:ready","E1.06:1008:1055:ready","E1.07:1067:1216:ready","E1.08:1228:1375:ready","E1.09:1420:1530:ready","E1.10:1542:1648:ready","E1.11:1693:1752:ready","E1.12:1872:1988:ready","E1.13:2000:2077:ready","E1.14:2122:2385:ready","E1.19:2397:2510:ready","E1.20:2522:2660:ready","E1.21:2672:2794:ready","E1.22:2839:3095:ready","E1.23:3140:3220:ready","E2.01:3220:3508:ready","D4.05:3520:3663:ready","D4.03:3708:3796:ready","D1.08:3798:3944:ready","D1.09:3956:4016:ready","D1.10:4061:4151:ready","A6.23:4542:4590:ready","E2.03:4632:5003:ready","B6.01:5250:5333:ready"],"starts":["E1.01:2:0","E1.02:252:0","E1.03:362:0","E1.04:547:0","E1.05:910:0","E1.06:1010:0","E1.07:1070:0","E1.08:1230:0","E1.09:1422:0","E1.10:1543:0","E1.11:1697:0","E1.12:1873:0","E1.13:2002:0","E1.14:2123:0","E1.19:2400:0","E1.20:2523:0","E1.21:2673:0","E1.22:2840:0","E1.23:3142:0","E2.01:3222:0","D4.05:3522:0","D4.03:3710:0","D1.08:3800:0","D1.09:3957:0","D1.10:4062:0","A6.23:4543:0","E2.03:4633:0","B6.01:5253:0"],"captions":["D1.08:3803:3944","D1.09:3966:4016","D1.10:4071:4151","A6.23:4552:4590"],"states":{"game":"6b9ada81e47c825c35e06c16da20d02d367c2f3c0d3b875efb079dad2016dd78","hands":"c2925e998e882ac9a3897c99848f646741b3a16da14e4a6bef6b6a17e7afb7b9","talk":"f183daa822222ed26d62c713c1492dce7b62b78ec8b6cc3343519b816d142375","captions":"f4c2648e8e6a0f53c63ff0ca71257abf7bab5c826077e82396e146a24dea9b72","inputs":"34da1af1b9e84fb18a6c685caa3b426e2c32c5f0daf26b8d6ca4aef20d665789"},"events":"8cbb36e5c72368cb84922e8ca4b6da2413a10d01f726332ef4c536080513ba94","sound":"02cdc131cf2adfcb8c967419954fe472b24920bc3f88dcb3694f3fe25eeee722","rng":"8612434c339673d8c44b9e958635042031cd3f8e56f279986cd9d1ad5873a322","seats":"8a27f688ddbc80b411d72973390fddb267fc37ae74336ed5b0f85bca737b0e70","pot":50}
+
+stdout | tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+{"mode":"slow","checks":{"D1":[3796,0,0],"A6":[4532,0,0]},"firstAll":-1,"selected":{"deal":[[4197630974,2810903382,1316899369,2252821345]],"man.Donnie":[[2212527207,3674302312,3828532078,2429950342]],"man.Sal":[[1596297419,686256714,1793365681,3926787845]],"man.Vince":[[4269568568,2137775770,2865774695,1291640352]],"pace":[[3105031505,3010300159,2041969828,3462533062]],"player":[[1900404746,891914136,644753128,2964616645]],"talk":[[3065602419,2857242859,4153781647,1844144297]]},"streams":41,"before":["audio/manifest.json","packs/manifest.json","packs/audio-index.ccd42394.json","packs/audio-0.4b152eda.bin","packs/audio-1.a97f341f.bin","packs/audio-4.9d7c64c0.bin","packs/audio-2.58815cdf.bin","packs/audio-3.f3a21145.bin"],"calls":["audio/manifest.json","packs/manifest.json","packs/audio-index.ccd42394.json","packs/audio-0.4b152eda.bin","packs/audio-1.a97f341f.bin","packs/audio-4.9d7c64c0.bin","packs/audio-2.58815cdf.bin","packs/audio-3.f3a21145.bin","packs/audio-6.97409e0f.bin"],"decoded":0,"peak":0,"order":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","span":[null,null],"pcm":20.10772705078125,"ante":3569,"lines":["E1.01:0:239:ready","E1.02:251:315:ready","E1.03:360:533:ready","E1.04:545:895:ready","E1.05:907:963:ready","E1.06:1008:1055:ready","E1.07:1067:1216:ready","E1.08:1228:1375:ready","E1.09:1420:1530:ready","E1.10:1542:1648:ready","E1.11:1693:1752:ready","E1.12:1872:1988:ready","E1.13:2000:2077:ready","E1.14:2122:2385:ready","E1.19:2397:2510:ready","E1.20:2522:2660:ready","E1.21:2672:2794:ready","E1.22:2839:3095:ready","E1.23:3140:3220:ready","E2.01:3220:3508:ready","D4.05:3520:3663:ready","D4.03:3708:3796:ready","D1.08:3798:3934:silent","D1.09:3946:4018:silent","D1.10:4063:4139:silent","A6.23:4544:4616:silent","E2.03:4634:5005:ready","B6.01:5252:5324:silent"],"starts":["E1.01:2:0","E1.02:252:0","E1.03:362:0","E1.04:547:0","E1.05:910:0","E1.06:1010:0","E1.07:1070:0","E1.08:1230:0","E1.09:1422:0","E1.10:1543:0","E1.11:1697:0","E1.12:1873:0","E1.13:2002:0","E1.14:2123:0","E1.19:2400:0","E1.20:2523:0","E1.21:2673:0","E1.22:2840:0","E1.23:3142:0","E2.01:3222:0","D4.05:3522:0","D4.03:3710:0","E2.03:4637:0"],"captions":["D1.08:3803:3934","D1.09:3956:4018","D1.10:4073:4139","A6.23:4554:4616"],"states":{"game":"93801addd2d16d05480cc54e99df6f167189ff829fb60dd9ed893f190f32a1e3","hands":"71d005b82568d37c63987d79899ab59db1815c49e32544bc6d276a2f02909ba7","talk":"df4c5be05bbb9febf6a53666a016988c938b1ed3dae29f0c67c951b205ee6ad1","captions":"3610a243ed9ea728d7e0b00e12b39623cef28b350647c14cda8da260b27887de","inputs":"34da1af1b9e84fb18a6c685caa3b426e2c32c5f0daf26b8d6ca4aef20d665789"},"events":"221c18847e09bf8f4c0bbfaf8876cb4104ac13a9890ecb6abea9fa3b4a3bf203","sound":"341e1f268fe9d2391e37816bbb138d9f0af70572ac2d99a6d17e80f682cfcd41","rng":"8612434c339673d8c44b9e958635042031cd3f8e56f279986cd9d1ad5873a322","seats":"8a27f688ddbc80b411d72973390fddb267fc37ae74336ed5b0f85bca737b0e70","pot":50}
+
+stdout | tests/B16363/prefix.test.ts > boundaries: partial
+{ mode: 'partial', count: 0, pcm: 20.10772705078125 }
+
+ × |unit| tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects 13935ms
+   → expected false to be true // Object.is equality
+   → expected -1 to be greater than or equal to 0
+   → expected [ +0, +0 ] to deeply equal [ 60, 35 ]
+   → expected [] to deeply equal [ 'A2.01', 'A2.03', 'A2.07', …(147) ]
+   → expected +0 to be 1 // Object.is equality
+   → expected { ante: 3569, lines: [ …(28) ], …(8) } to deeply equal { ante: 3569, lines: [ …(28) ], …(8) }
+stdout | tests/B16363/prefix.test.ts > boundaries: tiny
+{ mode: 'tiny', count: 0, pcm: 0.999755859375 }
+
+ × |unit| tests/B16363/prefix.test.ts > boundaries: partial 289ms
+   → expected 0 to be greater than 0
+ ✓ |unit| tests/B16363/prefix.test.ts > boundaries: tiny 249ms
+stdout | tests/B16363/prefix.test.ts > boundaries: priority
+{ mode: 'priority', count: 1, pcm: 21.02325439453125 }
+
+ × |unit| tests/B16363/prefix.test.ts > boundaries: priority 226ms
+   → expected 0 to be greater than 0
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ play tests/B16363/prefix.test.ts:227:75
+    225|     expect.soft(checks.D1?.slice(1)).toEqual([60,35]);
+    226|     expect.soft(lines.some(l => l.startsWith("D1."))).toBe(true);
+    227|     if (mode === "normal") expect.soft(decoded.every(([at]) => at === …
+       |                                                                           ^
+    228|     else {
+    229|       expect.soft(rows).toEqual(prefix);
+ ❯ tests/B16363/prefix.test.ts:244:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |unit| tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+AssertionError: expected -1 to be greater than or equal to 0
+ ❯ play tests/B16363/prefix.test.ts:223:27
+    221|     expect.soft(stats.decodedLineMegabytes).toBeLessThanOrEqual(96);
+    222|     expect.soft(new Set(site.calls).size).toEqual(site.calls.length);
+    223|     expect.soft(firstAll).toBeGreaterThanOrEqual(0);
+       |                           ^
+    224|     expect.soft(firstAll).toBeLessThan(ante);
+    225|     expect.soft(checks.D1?.slice(1)).toEqual([60,35]);
+ ❯ tests/B16363/prefix.test.ts:244:47
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |unit| tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+AssertionError: expected [ +0, +0 ] to deeply equal [ 60, 35 ]
+
+- Expected
++ Received
+
+  [
+-   60,
+-   35,
++   0,
++   0,
+  ]
+
+ ❯ play tests/B16363/prefix.test.ts:225:38
+    223|     expect.soft(firstAll).toBeGreaterThanOrEqual(0);
+    224|     expect.soft(firstAll).toBeLessThan(ante);
+    225|     expect.soft(checks.D1?.slice(1)).toEqual([60,35]);
+       |                                      ^
+    226|     expect.soft(lines.some(l => l.startsWith("D1."))).toBe(true);
+    227|     if (mode === "normal") expect.soft(decoded.every(([at]) => at === …
+ ❯ tests/B16363/prefix.test.ts:244:47
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |unit| tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+AssertionError: expected [] to deeply equal [ 'A2.01', 'A2.03', 'A2.07', …(147) ]
+
+- Expected
++ Received
+
+- [
+-   "A2.01",
+-   "A2.03",
+-   "A2.07",
+-   "D1.01",
+-   "D1.02",
+-   "D1.03",
+-   "D1.04",
+-   "D1.05",
+-   "D1.06",
+-   "D1.07",
+-   "D1.08",
+-   "D1.09",
+-   "D1.10",
+-   "D1.11",
+-   "D1.12",
+-   "D1.13",
+-   "D1.14",
+-   "D1.15",
+-   "D1.16",
+-   "D1.17",
+-   "D1.18",
+-   "D1.19",
+-   "D1.20",
+-   "D1.21",
+-   "D1.22",
+-   "D1.42",
+-   "D1.43",
+-   "D1.44",
+-   "D1.45",
+-   "D1.46",
+-   "D1.47",
+-   "D1.56",
+-   "D1.57",
+-   "D1.58",
+-   "D1.59",
+-   "D1.60",
+-   "D1.79",
+-   "D1.80",
+-   "D1.81",
+-   "D1.82",
+-   "D1.99",
+-   "D1.100",
+-   "D1.105",
+-   "D1.106",
+-   "D1.107",
+-   "D1.124",
+-   "D1.125",
+-   "D1.126",
+-   "D1.127",
+-   "D1.149",
+-   "D1.150",
+-   "D1.154",
+-   "D1.155",
+-   "D1.156",
+-   "D1.157",
+-   "D1.158",
+-   "D1.159",
+-   "D1.164",
+-   "D1.165",
+-   "D1.166",
+-   "D1.r01",
+-   "D1.r02",
+-   "D1.r03",
+-   "C2.01",
+-   "C2.03",
+-   "C2.04",
+-   "C2.05",
+-   "C2.09",
+-   "C2.10",
+-   "C2.12",
+-   "A6.01",
+-   "A6.04",
+-   "A6.05",
+-   "A6.07",
+-   "A6.08",
+-   "A6.11",
+-   "A6.12",
+-   "A6.15",
+-   "A6.16",
+-   "A6.18",
+-   "A6.22",
+-   "A6.23",
+-   "A6.27",
+-   "A6.29",
+-   "A6.33",
+-   "A6.34",
+-   "A6.38",
+-   "A6.39",
+-   "A6.43",
+-   "A6.45",
+-   "A6.48",
+-   "A6.50",
+-   "A6.53",
+-   "A6.54",
+-   "A6.56",
+-   "A6.58",
+-   "A6.60",
+-   "A6.63",
+-   "A6.64",
+-   "A6.66",
+-   "A6.70",
+-   "A6.73",
+-   "A6.76",
+-   "A6.79",
+-   "A6.82",
+-   "A3.01",
+-   "A3.02",
+-   "A3.07",
+-   "A3.10",
+-   "A3.13",
+-   "A3.16",
+-   "A3.19",
+-   "B1.01",
+-   "B1.03",
+-   "B1.04",
+-   "B1.06",
+-   "B1.07",
+-   "B1.09",
+-   "B1.10",
+-   "B1.11",
+-   "B1.13",
+-   "B1.15",
+-   "B7.01",
+-   "B7.02",
+-   "B7.03",
+-   "B7.07",
+-   "B7.11",
+-   "B7.16",
+-   "B7.17",
+-   "A5.01",
+-   "A5.05",
+-   "A5.07",
+-   "A5.08",
+-   "A5.09",
+-   "A5.11",
+-   "A5.13",
+-   "A5.14",
+-   "A5.15",
+-   "A5.16",
+-   "A5.18",
+-   "A5.20",
+-   "A5.21",
+-   "A5.22",
+-   "A5.24",
+-   "A5.26",
+-   "A5.27",
+-   "A5.28",
+-   "A5.31",
+-   "A5.32",
+-   "A5.33",
+- ]
++ []
+
+ ❯ play tests/B16363/prefix.test.ts:229:25
+    227|     if (mode === "normal") expect.soft(decoded.every(([at]) => at === …
+    228|     else {
+    229|       expect.soft(rows).toEqual(prefix);
+       |                         ^
+    230|       expect.soft(site.peak()).toBe(1);
+    231|       expect.soft(site.calls.filter(url => !site.before.includes(url))…
+ ❯ tests/B16363/prefix.test.ts:244:47
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |unit| tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ play tests/B16363/prefix.test.ts:230:32
+    228|     else {
+    229|       expect.soft(rows).toEqual(prefix);
+    230|       expect.soft(site.peak()).toBe(1);
+       |                                ^
+    231|       expect.soft(site.calls.filter(url => !site.before.includes(url))…
+    232|         Object.entries(index.entries).some(([key, v]) => key.includes(…
+ ❯ tests/B16363/prefix.test.ts:244:47
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |unit| tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+AssertionError: expected { ante: 3569, lines: [ …(28) ], …(8) } to deeply equal { ante: 3569, lines: [ …(28) ], …(8) }
+
+- Expected
++ Received
+
+@@ -1,14 +1,14 @@
+  {
+    "ante": 3569,
+    "captions": [
+-     "D1.08:3803:3944",
+-     "D1.09:3966:4016",
+-     "D1.10:4071:4151",
+-     "A6.23:4552:4590",
++     "D1.08:3803:3934",
++     "D1.09:3956:4018",
++     "D1.10:4073:4139",
++     "A6.23:4554:4616",
+    ],
+-   "events": "8cbb36e5c72368cb84922e8ca4b6da2413a10d01f726332ef4c536080513ba94",
++   "events": "221c18847e09bf8f4c0bbfaf8876cb4104ac13a9890ecb6abea9fa3b4a3bf203",
+    "lines": [
+      "E1.01:0:239:ready",
+      "E1.02:251:315:ready",
+      "E1.03:360:533:ready",
+      "E1.04:545:895:ready",
+@@ -28,21 +28,21 @@
+      "E1.22:2839:3095:ready",
+      "E1.23:3140:3220:ready",
+      "E2.01:3220:3508:ready",
+      "D4.05:3520:3663:ready",
+      "D4.03:3708:3796:ready",
+-     "D1.08:3798:3944:ready",
+-     "D1.09:3956:4016:ready",
+-     "D1.10:4061:4151:ready",
+-     "A6.23:4542:4590:ready",
+-     "E2.03:4632:5003:ready",
+-     "B6.01:5250:5333:ready",
++     "D1.08:3798:3934:silent",
++     "D1.09:3946:4018:silent",
++     "D1.10:4063:4139:silent",
++     "A6.23:4544:4616:silent",
++     "E2.03:4634:5005:ready",
++     "B6.01:5252:5324:silent",
+    ],
+    "pot": 50,
+    "rng": "8612434c339673d8c44b9e958635042031cd3f8e56f279986cd9d1ad5873a322",
+    "seats": "8a27f688ddbc80b411d72973390fddb267fc37ae74336ed5b0f85bca737b0e70",
+-   "sound": "02cdc131cf2adfcb8c967419954fe472b24920bc3f88dcb3694f3fe25eeee722",
++   "sound": "341e1f268fe9d2391e37816bbb138d9f0af70572ac2d99a6d17e80f682cfcd41",
+    "starts": [
+      "E1.01:2:0",
+      "E1.02:252:0",
+      "E1.03:362:0",
+      "E1.04:547:0",
+@@ -62,20 +62,15 @@
+      "E1.22:2840:0",
+      "E1.23:3142:0",
+      "E2.01:3222:0",
+      "D4.05:3522:0",
+      "D4.03:3710:0",
+-     "D1.08:3800:0",
+-     "D1.09:3957:0",
+-     "D1.10:4062:0",
+-     "A6.23:4543:0",
+-     "E2.03:4633:0",
+-     "B6.01:5253:0",
++     "E2.03:4637:0",
+    ],
+    "states": {
+-     "captions": "f4c2648e8e6a0f53c63ff0ca71257abf7bab5c826077e82396e146a24dea9b72",
+-     "game": "6b9ada81e47c825c35e06c16da20d02d367c2f3c0d3b875efb079dad2016dd78",
+-     "hands": "c2925e998e882ac9a3897c99848f646741b3a16da14e4a6bef6b6a17e7afb7b9",
++     "captions": "3610a243ed9ea728d7e0b00e12b39623cef28b350647c14cda8da260b27887de",
++     "game": "93801addd2d16d05480cc54e99df6f167189ff829fb60dd9ed893f190f32a1e3",
++     "hands": "71d005b82568d37c63987d79899ab59db1815c49e32544bc6d276a2f02909ba7",
+      "inputs": "34da1af1b9e84fb18a6c685caa3b426e2c32c5f0daf26b8d6ca4aef20d665789",
+-     "talk": "f183daa822222ed26d62c713c1492dce7b62b78ec8b6cc3343519b816d142375",
++     "talk": "df4c5be05bbb9febf6a53666a016988c938b1ed3dae29f0c67c951b205ee6ad1",
+    },
+  }
+
+ ❯ tests/B16363/prefix.test.ts:245:16
+    243|   expect(index.entries[voice("A6.08")][0]).toBe(group);
+    244|   const normal = await play("normal"), slow = await play("slow");
+    245|   expect(slow).toEqual(normal);
+       |                ^
+    246| }, 140000);
+    247|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |unit| tests/B16363/prefix.test.ts > boundaries: partial
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/B16363/prefix.test.ts:284:35
+    282|       expect(isPackedAudioReady(voice("D1.01"))).toBe(true);
+    283|       for (let i = 0; i < 10; i++) await draw();
+    284|       expect.soft(decoded.length).toBeGreaterThan(0);
+       |                                   ^
+    285|       expect(decoded.length).toBeLessThan(d1.length);
+    286|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |unit| tests/B16363/prefix.test.ts > boundaries: priority
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/B16363/prefix.test.ts:266:35
+    264|     for (let i = 0; i < 45; i++) await draw();
+    265|     if (mode === "priority") {
+    266|       expect.soft(decoded.length).toBeGreaterThan(0);
+       |                                   ^
+    267|       const count = decoded.length;
+    268|       w.shop.bought = [{ uid: "first", item: "ball", tick: w.tick }];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  12:35:40
+   Duration  20.34s (transform 3.95s, setup 0ms, import 5.38s, tests 14.70s, environment 0ms)
+
+Mon Dec 21 12:36:01 UTC 2026
+exit 1

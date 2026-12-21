@@ -1,0 +1,51 @@
+Mon Dec 21 12:37:26 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9568366592 16559435776  37% /
+
+ RUN  v4.1.12 /home/user/workspace/voice
+
+stdout | tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+common face seeds [
+  [ 'Donnie', -456376671 ],
+  [ 'Sal', 1292565761 ],
+  [ 'Vince', 572634059 ]
+]
+{
+  seed: 16363,
+  files: 946,
+  first: 'packs/audio-2.58815cdf.bin',
+  bytes: 7290503,
+  effects: 'packs/audio-3.f3a21145.bin',
+  prefix: 150
+}
+
+stdout | tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+{"mode":"normal","checks":{"D1":[3796,60,35],"A6":[4530,60,35]},"firstAll":2,"maxPcm":95.94561767578125,"peak":1,"count":556,"groupPeak":1,"reads":0,"groupReads":0,"unique":0,"selected":{"deal":[[4197630974,2810903382,1316899369,2252821345]],"man.Donnie":[[2212527207,3674302312,3828532078,2429950342]],"man.Sal":[[1596297419,686256714,1793365681,3926787845]],"man.Vince":[[4269568568,2137775770,2865774695,1291640352]],"pace":[[3105031505,3010300159,2041969828,3462533062]],"player":[[1900404746,891914136,644753128,2964616645]],"talk":[[3065602419,2857242859,4153781647,1844144297]]},"streams":41,"before":["audio/manifest.json","packs/manifest.json","packs/audio-index.ccd42394.json","packs/audio-0.4b152eda.bin","packs/audio-1.a97f341f.bin","packs/audio-4.9d7c64c0.bin","packs/audio-2.58815cdf.bin","packs/audio-3.f3a21145.bin","packs/audio-5.b5a218a3.bin"],"calls":["audio/manifest.json","packs/manifest.json","packs/audio-index.ccd42394.json","packs/audio-0.4b152eda.bin","packs/audio-1.a97f341f.bin","packs/audio-4.9d7c64c0.bin","packs/audio-2.58815cdf.bin","packs/audio-3.f3a21145.bin","packs/audio-5.b5a218a3.bin","packs/audio-6.97409e0f.bin"],"decoded":208,"order":"926c4e1fb667882497dcba4371480da365605e77acd5b0a313825e24916d3527","span":[[0,"A2.01"],[5252,"B6.01"]],"pcm":95.46954345703125,"ante":3569,"lines":["E1.01:0:239:ready","E1.02:251:315:ready","E1.03:360:533:ready","E1.04:545:895:ready","E1.05:907:963:ready","E1.06:1008:1055:ready","E1.07:1067:1216:ready","E1.08:1228:1375:ready","E1.09:1420:1530:ready","E1.10:1542:1648:ready","E1.11:1693:1752:ready","E1.12:1872:1988:ready","E1.13:2000:2077:ready","E1.14:2122:2385:ready","E1.19:2397:2510:ready","E1.20:2522:2660:ready","E1.21:2672:2794:ready","E1.22:2839:3095:ready","E1.23:3140:3220:ready","E2.01:3220:3508:ready","D4.05:3520:3663:ready","D4.03:3708:3796:ready","D1.08:3798:3944:ready","D1.09:3956:4016:ready","D1.10:4061:4151:ready","A6.23:4542:4590:ready","E2.03:4632:5003:ready","B6.01:5250:5333:ready"],"starts":["E1.01:2:0","E1.02:252:0","E1.03:362:0","E1.04:547:0","E1.05:910:0","E1.06:1010:0","E1.07:1070:0","E1.08:1230:0","E1.09:1422:0","E1.10:1543:0","E1.11:1697:0","E1.12:1873:0","E1.13:2002:0","E1.14:2123:0","E1.19:2400:0","E1.20:2523:0","E1.21:2673:0","E1.22:2840:0","E1.23:3142:0","E2.01:3222:0","D4.05:3522:0","D4.03:3710:0","D1.08:3800:0","D1.09:3957:0","D1.10:4062:0","A6.23:4543:0","E2.03:4633:0","B6.01:5253:0"],"captions":["D1.08:3803:3944","D1.09:3966:4016","D1.10:4071:4151","A6.23:4552:4590"],"states":{"game":"6b9ada81e47c825c35e06c16da20d02d367c2f3c0d3b875efb079dad2016dd78","hands":"c2925e998e882ac9a3897c99848f646741b3a16da14e4a6bef6b6a17e7afb7b9","talk":"f183daa822222ed26d62c713c1492dce7b62b78ec8b6cc3343519b816d142375","captions":"f4c2648e8e6a0f53c63ff0ca71257abf7bab5c826077e82396e146a24dea9b72","inputs":"34da1af1b9e84fb18a6c685caa3b426e2c32c5f0daf26b8d6ca4aef20d665789"},"events":"8cbb36e5c72368cb84922e8ca4b6da2413a10d01f726332ef4c536080513ba94","sound":"02cdc131cf2adfcb8c967419954fe472b24920bc3f88dcb3694f3fe25eeee722","rng":"8612434c339673d8c44b9e958635042031cd3f8e56f279986cd9d1ad5873a322","seats":"8a27f688ddbc80b411d72973390fddb267fc37ae74336ed5b0f85bca737b0e70","pot":50}
+
+stdout | tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects
+{"mode":"slow","checks":{"D1":[3796,60,35],"A6":[4530,60,35]},"firstAll":412,"maxPcm":95.94561767578125,"peak":1,"count":259,"groupPeak":1,"reads":365,"groupReads":362,"unique":365,"selected":{"deal":[[4197630974,2810903382,1316899369,2252821345]],"man.Donnie":[[2212527207,3674302312,3828532078,2429950342]],"man.Sal":[[1596297419,686256714,1793365681,3926787845]],"man.Vince":[[4269568568,2137775770,2865774695,1291640352]],"pace":[[3105031505,3010300159,2041969828,3462533062]],"player":[[1900404746,891914136,644753128,2964616645]],"talk":[[3065602419,2857242859,4153781647,1844144297]]},"streams":41,"before":["audio/manifest.json","packs/manifest.json","packs/audio-index.ccd42394.json","packs/audio-0.4b152eda.bin","packs/audio-1.a97f341f.bin","packs/audio-4.9d7c64c0.bin","packs/audio-2.58815cdf.bin","packs/audio-3.f3a21145.bin"],"calls":["audio/manifest.json","packs/manifest.json","packs/audio-index.ccd42394.json","packs/audio-0.4b152eda.bin","packs/audio-1.a97f341f.bin","packs/audio-4.9d7c64c0.bin","packs/audio-2.58815cdf.bin","packs/audio-3.f3a21145.bin","packs/audio-6.97409e0f.bin"],"decoded":208,"order":"926c4e1fb667882497dcba4371480da365605e77acd5b0a313825e24916d3527","span":[[62,"A2.01"],[5252,"B6.01"]],"pcm":95.46954345703125,"ante":3569,"lines":["E1.01:0:239:ready","E1.02:251:315:ready","E1.03:360:533:ready","E1.04:545:895:ready","E1.05:907:963:ready","E1.06:1008:1055:ready","E1.07:1067:1216:ready","E1.08:1228:1375:ready","E1.09:1420:1530:ready","E1.10:1542:1648:ready","E1.11:1693:1752:ready","E1.12:1872:1988:ready","E1.13:2000:2077:ready","E1.14:2122:2385:ready","E1.19:2397:2510:ready","E1.20:2522:2660:ready","E1.21:2672:2794:ready","E1.22:2839:3095:ready","E1.23:3140:3220:ready","E2.01:3220:3508:ready","D4.05:3520:3663:ready","D4.03:3708:3796:ready","D1.08:3798:3944:ready","D1.09:3956:4016:ready","D1.10:4061:4151:ready","A6.23:4542:4590:ready","E2.03:4632:5003:ready","B6.01:5250:5333:ready"],"starts":["E1.01:2:0","E1.02:252:0","E1.03:362:0","E1.04:547:0","E1.05:910:0","E1.06:1010:0","E1.07:1070:0","E1.08:1230:0","E1.09:1422:0","E1.10:1543:0","E1.11:1697:0","E1.12:1873:0","E1.13:2002:0","E1.14:2123:0","E1.19:2400:0","E1.20:2523:0","E1.21:2673:0","E1.22:2840:0","E1.23:3142:0","E2.01:3222:0","D4.05:3522:0","D4.03:3710:0","D1.08:3800:0","D1.09:3957:0","D1.10:4062:0","A6.23:4543:0","E2.03:4633:0","B6.01:5253:0"],"captions":["D1.08:3803:3944","D1.09:3966:4016","D1.10:4071:4151","A6.23:4552:4590"],"states":{"game":"6b9ada81e47c825c35e06c16da20d02d367c2f3c0d3b875efb079dad2016dd78","hands":"c2925e998e882ac9a3897c99848f646741b3a16da14e4a6bef6b6a17e7afb7b9","talk":"f183daa822222ed26d62c713c1492dce7b62b78ec8b6cc3343519b816d142375","captions":"f4c2648e8e6a0f53c63ff0ca71257abf7bab5c826077e82396e146a24dea9b72","inputs":"34da1af1b9e84fb18a6c685caa3b426e2c32c5f0daf26b8d6ca4aef20d665789"},"events":"8cbb36e5c72368cb84922e8ca4b6da2413a10d01f726332ef4c536080513ba94","sound":"02cdc131cf2adfcb8c967419954fe472b24920bc3f88dcb3694f3fe25eeee722","rng":"8612434c339673d8c44b9e958635042031cd3f8e56f279986cd9d1ad5873a322","seats":"8a27f688ddbc80b411d72973390fddb267fc37ae74336ed5b0f85bca737b0e70","pot":50}
+
+ ✓ |unit| tests/B16363/prefix.test.ts > real packed first night: complete option pools and same play with slow effects 13882ms
+stdout | tests/B16363/prefix.test.ts > boundaries: partial
+{ mode: 'partial', count: 10, pcm: 24.15618896484375 }
+
+ ✓ |unit| tests/B16363/prefix.test.ts > boundaries: partial 250ms
+stdout | tests/B16363/prefix.test.ts > boundaries: tiny
+{ mode: 'tiny', count: 0, pcm: 0.999755859375 }
+
+ ✓ |unit| tests/B16363/prefix.test.ts > boundaries: tiny 187ms
+stdout | tests/B16363/prefix.test.ts > boundaries: priority
+{ mode: 'priority', count: 31, pcm: 31.94915771484375 }
+
+ ✓ |unit| tests/B16363/prefix.test.ts > boundaries: priority 221ms
+ ✓ |unit| tests/B16363/prefix.test.ts > blocked slot stops on resume 191ms
+ ✓ |unit| tests/B16363/prefix.test.ts > blocked slot stops on reset 83ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  12:37:28
+   Duration  19.72s (transform 3.39s, setup 0ms, import 4.66s, tests 14.82s, environment 0ms)
+
+Mon Dec 21 12:37:48 UTC 2026
+exit 0
