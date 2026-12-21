@@ -1,0 +1,41 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/tmp/b15491/run[39m
+
+[90mstdout[2m | tests/B15682/beer.test.ts[2m > [22m[2mVince takes only the paid bottle still in hand on the third real pour and gives it back
+[22m[39mB15682 {"taken":[],"away":-1,"dodge":1910,"controls":[["stock",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["mismatch",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["broken",[]],["released",[]]],"back":[],"ends":[],"h2":[],"answers":[],"loose":[{"uid":"bought.1","itemId":"beer","spawnedAtTick":920,"inView":true,"onTable":false,"confiscatedByVince":false,"broken":false,"flags":{}}],"where":"hand","tick":2505,"debits":[10],"locked":1031,"pending":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,190]","arm":0.4901722395582092,"maxLean":0.44729967583265695,"speed":0.7654707199727399,"stock":0.355,"remaining":0.060278176504594126,"episodes":[{"flow":[1185,1339,155],"hits":[1270,1296,27],"lost":0.12562574639773097,"quiet":120,"wet":1750,"temper":1},{"flow":[1541,1654,114],"hits":[1589,1623,35],"lost":0.09174493908167183,"quiet":120,"wet":2069,"temper":2},{"flow":[1866,1971,106],"hits":[1909,1937,29],"lost":0.07735113801600305,"quiet":0,"wet":null,"temper":0}],"errors":[],"samples":[{"tick":1270,"lip":[-0.7166776530054323,1.5368848883568713,0.11174633634483244],"head":[-0.8312706811644196,1.3256530342198105,0.02002801922314099],"entry":0.1494453318200796,"loss":0.0008333333333333526,"neck":0.285180008023317,"tilt":1.5949999741263743,"fresh":false},{"tick":1589,"lip":[-0.7135464530054323,1.5362162883568713,0.11749133634483244],"head":[-0.8312706811644196,1.329813261667886,0.02002801922314099],"entry":0.1699192344476905,"loss":0.0008333333333333248,"neck":0.1903442345887865,"tilt":1.5949999741263743,"fresh":false},{"tick":1909,"lip":[-0.7135464530054323,1.5404746883568714,0.11749133634483244],"head":[-0.8312706811644196,1.333392323262193,0.02002801922314099],"entry":0.17059857285338392,"loss":0.0007809400200989719,"neck":0.10305508508915118,"tilt":1.5949999741263743,"fresh":false}],"peak":3,"contacts":[1270,1589,1909],"shots":[["hands.drink.vince",1270],["hands.drink.vince",1589],["hands.drink.vince",1909]]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15682/beer.test.ts[2m > [22mVince takes only the paid bottle still in hand on the third real pour and gives it back[33m 7895[2mms[22m[39m
+[31m   → expected [] to deeply equal [ [ Any<Number>, 'bought.1' ] ][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15682/beer.test.ts[2m > [22mVince takes only the paid bottle still in hand on the third real pour and gives it back
+[31m[1mAssertionError[22m: expected [] to deeply equal [ [ Any<Number>, 'bought.1' ] ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   [[39m
+[32m-     Any<Number>,[39m
+[32m-     "bought.1",[39m
+[32m-   ],[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m tests/B15682/beer.test.ts:[2m225:19[22m[39m
+    [90m223|[39m     [34mexpect[39m([w[33m.[39mshop[33m.[39mtemper[33m.[39m[33mSal[39m[33m,[39mw[33m.[39mshop[33m.[39mtemper[33m.[39m[33mDonnie[39m])[33m.[39m[34mtoEqual[39m([[34m0[39m[33m,[39m[34m0[39m])[33m;[39m
+    [90m224|[39m     [34mexpect[39m([34mvolume[39m(beer))[33m.[39m[34mtoBeGreaterThan[39m([34m.005[39m)[33m;[39m
+    [90m225|[39m     [34mexpect[39m(taken)[33m.[39m[34mtoEqual[39m([[expect[33m.[39m[34many[39m([33mNumber[39m)[33m,[39mbeer[33m.[39mid]])[33m;[39m
+    [90m   |[39m                   [31m^[39m
+    [90m226|[39m     [35mconst[39m when[33m=[39mtaken[[34m0[39m][33m![39m[[34m0[39m][33m;[39m
+    [90m227|[39m     [34mexpect[39m(when)[33m.[39m[34mtoBeGreaterThan[39m(expected[[34m2[39m][33m![39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 05:51:21
+[2m   Duration [22m 12.01s[2m (transform 3.11s, setup 0ms, import 3.90s, tests 7.94s, environment 0ms)[22m
+
