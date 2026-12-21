@@ -8,7 +8,7 @@ No final film is drawn by this plan (`kit/09-QA-GAUNTLET.md`). The final resolut
 
 ## 1. Running `capture` at the film tier
 
-Use the full recording build (`npm run build`), not the smaller player-only build. The latter only has the rough tier. In `capture` the program steps the clock and requests individual frames. Replay with the same take, frame, format, tier and camera to reproduce a picture (STATED: `src/capture/api.ts` and `kit/05-ARCHITECTURE.md`, Determinism).
+Use the full recording build (`npm run build`) and open its own local page. The smaller player-only build (`npm run build:play`) offers only the rough tier and omits the actor and grip studies. Opening the shared game proves neither film capture nor replay. In `capture` the program steps the clock and requests individual frames. Replay with the same take, frame, format, tier and camera to reproduce a picture (STATED: `src/capture/api.ts` and `kit/05-ARCHITECTURE.md`, Determinism).
 
 The numbers, from `config/showcase.json` (STATED):
 
@@ -24,7 +24,9 @@ The numbers, from `config/showcase.json` (STATED):
 
 Use Node 20.19 or later in the 20.x line, or Node 22.12 or later. You need a WebGL2 browser and the full Tripo assets. The build and local tools use Chrome or Chromium (`VRPOKER_BROWSER` selects the executable); clips also need FFmpeg and ffprobe. No headset is needed.
 
-The full clone includes the cast in `public/assets/men/`: a head and a body for each of Sal, Vince and Donnie, each in rough and film versions (12 GLB files). Use those files, not trial exports. The [Tripo technical record](https://github.com/BrandonChurch93/VR-Poker/blob/4e3f70bef42423a8c6f0386d831ed5b135acb978/deliver/looks/B15048/technical-record.md) identifies the head files. Builds F (`47fb7b45d`) and T (`8d86c9561`) share the same cast directory, but the shared player does not include the recording tiers.
+The full clone includes the cast in `public/assets/men/`: a head and a body for each of Sal, Vince and Donnie, each in rough and film versions (12 GLB files). Use those files, not trial exports. The [Tripo technical record](https://github.com/BrandonChurch93/VR-Poker/blob/4e3f70bef42423a8c6f0386d831ed5b135acb978/deliver/looks/B15048/technical-record.md) identifies the head files.
+
+MEASURED December 20, 2026: source revisions X (`39a6153eb82cbdbd89e0dfbcfd0e8b23f7c702eb`) and Y (`002c1c618a2938d7a835dbedce59ed511c4816b4`) had the same cast directory (Git tree `6e058b53f86ef6042cb16dca6e057697a6d1b2fc`). This comparison covers the source assets, not the files included in a player package. Record the exact revision used for each take.
 
 Build from a full Git clone. The build automatically prepares and verifies an independent picture copy under `out/work/` using local Git objects. Leave `VRPOKER_REFERENCE_COPY` unset unless you already have a verified copy for this commit under `out/` or `deliver/` (see **Run** in `README.md`). A missing or damaged copy stops the build. Serve only the prebuilt `dist/` contents.
 
@@ -32,7 +34,7 @@ By address. Run `npm ci`, then `npm run build`. Serve `dist/` locally, for examp
 
 `?mode=capture&tier=film&w=1920&h=1080&preset=hand.whole&seed=1987&captions=0`
 
-Wait for `window.vrPoker.ready` (section 2). Check `vrPoker.info()`: expect `mode: "capture"`, `tier: "film"`, `sceneTier: "film"`, 16 samples and the requested dimensions. Check each entry in `men` for `drawn: "built"` and `set: "film"`. The player-only build (`npm run build:play`) cannot switch to film; an unsupported `setTier` request keeps the old tier.
+Wait for `window.vrPoker.ready` (section 2). Check `vrPoker.info()`: expect `mode: "capture"`, `tier: "film"`, `sceneTier: "film"`, 16 samples and the requested dimensions. Check each entry in `men` for `drawn: "built"` and `set: "film"`. If the tier is still rough, check which build you served before recording. An unsupported `setTier` request keeps the old tier.
 
 The rendering tools run a local copy in a headless browser. Recording inputs with `phase7take.mjs`, checking the result with `previewcheck.mjs` and mixing a saved take do not require a running site. The following commands are STATED unless marked MEASURED.
 
@@ -61,7 +63,7 @@ The rendering tools run a local copy in a headless browser. Recording inputs wit
 - `npm run mix -- --take FILE.take.json --out FILE.wav`: the offline mix of a take's sound events alone. Also `--from-tick N`, `--ticks N`, `--no-reverb`, `--no-duck`, `--shipped`.
 - `npm run determinism -- --preset hand.whole`: compare the full text of two takes by hash, then check whether replay order changes a sampled frame. Save the existing `out/work/determinism/determinism.json` before running it again. See section 6 for the measured result.
 
-Always supply a game `--preset` to `take`, `still`, `seq` and `clip`; their default is the `phase0.throw` test scene. For a line or chosen cards, use the address and `window.vrPoker`, then save `take.text` unchanged as a `.take.json` file. Both `seq` and `clip` accept `--take FILE` instead of a preset and seed.
+Choose a game `--preset` explicitly for `take`, `still`, `seq` and `clip`. Without one, the default scene is `phase0.throw`, except that `still` defaults to `hand.before-draw` for actor and grip studies and prepares the selected study automatically. Both `seq` and `clip` accept `--take FILE` instead of a preset and seed. For a line or chosen cards, use the address and `window.vrPoker`, then save `take.text` unchanged as a `.take.json` file.
 
 ### Keeping the whole-hand preview
 
@@ -117,6 +119,7 @@ One object on the page, `window.vrPoker` (`src/capture/api.ts`). STATED unless m
 | `await vrPoker.loadTake(text)` | Loads a take; gives `{ preset, seed, ticks, frames }`. |
 | `await vrPoker.frame(i)` | Draws the loaded take and returns `{ index, tick }`. Zero-based frame `i` is tick `2 * i` relative to the start. Check the returned index: out-of-range requests are clamped. |
 | `vrPoker.png()` | The picture on the canvas as a PNG data address. |
+| `await vrPoker.prepareStudy("sal.sheet")` | On the full build in capture mode with a game preset, prepare the named study before calling `vrPoker.still("sal.sheet")`. Prepare it again after changing tiers. Actor and grip study names are in `src/capture/studies/names.json`. |
 | `vrPoker.still(view, i)` | Draws a fixed view at frame `i` and gives the PNG. Views (`src/capture/views.ts`; `vrPoker.info().views` lists them): `eyes`; the room's three, `room.v1`, `room.v2`, `room.v3`; `table.top`, `table.player`, `table.side` (the side table), `table.crate`; from the seat `hands.seat` (the men and both hands), `sal.seat`, `vince.seat`, `donnie.seat`; one man close, `sal.close`, `vince.close`, `donnie.close`; `shop.things` (the eighteen things in rows; use `--preset show.things --frame 4`). |
 | `vrPoker.setCamera(place, aim, fieldOfView)` | The free camera. `place` and `aim` are `[x, y, z]` in metres in room space; `fieldOfView` is the upright angle in degrees (left out: 70). `vrPoker.setCamera(null)` gives the camera back to the player's eyes from the take. |
 | `vrPoker.events()` | Sound events through the selected game frame. The full log is `JSON.parse(take.text).sound`; subtract the take’s `startTick` from event ticks for the shot timeline. |
@@ -278,7 +281,7 @@ Preserve the previous records and pictures first. Run `node tools/lib/filming-ch
 
 ### December 20, 2026: separate GPU capture at 1280x720
 
-MEASURED on O (`51cc0f740`), not T: the [Tesla T4 capture record](https://github.com/BrandonChurch93/VR-Poker/blob/9889206e4bfe9afade15f7faaef97d51b4dfcce0/deliver/looks/B15212/README.md) covers 17 offline frames at 1280x720. For the 12 film-tier frames of `hand.deal` numbered 24 through 35, the median synchronized draw took 204.60 ms (range 169.90 to 655.60 ms). Readback and JPEG export were timed separately. Do not compare this draw time directly with the software PNG totals above or use it as a live frame rate.
+Historical measurement on O (`51cc0f740`) only. The [Tesla T4 capture record](https://github.com/BrandonChurch93/VR-Poker/blob/9889206e4bfe9afade15f7faaef97d51b4dfcce0/deliver/looks/B15212/README.md) covers 17 offline frames at 1280x720. For the 12 film-tier frames of `hand.deal` numbered 24 through 35, the median synchronized draw took 204.60 ms (range 169.90 to 655.60 ms). Readback and JPEG export were timed separately. Do not compare this draw time directly with the software PNG totals above or use it as a live frame rate.
 
 ### December 15, 2026: historical benchmark and projections
 
@@ -311,7 +314,7 @@ What these figures are not:
 
 ## 6. MEASURED and UNKNOWN
 
-MEASURED December 20, 2026, on `015aba992e7f` (tree `fc2a4bed1eda`, `src` `b217c1160284`). The replay and frame check use seed 1987. Individual grip checks and guide examples use their own settings.
+Historical results MEASURED December 20, 2026, on `015aba992e7f` (tree `fc2a4bed1eda`, `src` `b217c1160284`). These checks do not establish replay, timing or event playback on X or Y. The replay and frame check use seed 1987. Individual grip checks and guide examples use their own settings.
 
 - **Whole-hand replay:** `npm run determinism -- --preset hand.whole` passed all six checks in 76 seconds. Two fresh page loads produced 6,840 ticks and 104,506,190 characters each, both SHA-256 `40d4d42d893daabc7d76e52cabee130e0546a05e8712ce1bdccbf512f40465bc`. The tool read both takes in full, in chunks. Compare takes from the same revision and settings, not a newer recording against this hash.
 - **Frame check:** At 640x360 on the rough tier, frame 33 had identical PNG bytes on a fresh load, after frame 20, at the end of frames 30 to 33 and on a second consecutive draw. Frames 20 and 33 differed. This checks a sample, not every frame or the film tier.
