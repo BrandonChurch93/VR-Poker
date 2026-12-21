@@ -1,0 +1,185 @@
+{
+  "base": "23b952f879a9ccd169fb1210838e245cfa0cd090",
+  "ledgerSHA256": "7874af3c477b28700b0bcd231bd84796afa88d2283f0607101d8d6cf9def1998",
+  "manifestSHA256": "82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f",
+  "cap": 26400,
+  "spent": 25526,
+  "open": 0,
+  "stock": {
+    "perCodec": {
+      "sfx": {
+        "items": 132,
+        "pieces": 305
+      },
+      "voice": {
+        "items": 635,
+        "pieces": 635
+      },
+      "music": {
+        "items": 5,
+        "pieces": 5
+      }
+    },
+    "verifiedAudioFiles": 1890,
+    "voiceTimingFiles": 1270,
+    "method": "Both codecs: matched item stem, Git blob, byte length and manifest SHA256 prefix. Music supplied. Decode probes outside inventory."
+  },
+  "rule": "Count a charged row once if any piece ships from its take. Not kept means no stock output, not necessarily discarded. Actual gameplay use and listening unknown.",
+  "evidence": "pipeline/sound/lib/plan.mjs:337-364; pipeline/sound/sound.mjs:1972-1989; pipeline/sound/rest/out-on-the-leads-word.json; audio/records/B16967.csv; audio/records/tape.load.T{1,2,3}.md",
+  "total": {
+    "all": {
+      "rows": 859,
+      "credits": 25526
+    },
+    "charged": {
+      "rows": 858,
+      "credits": 25526
+    },
+    "notKept": {
+      "rows": 134,
+      "credits": 4281
+    },
+    "notKeptLessHeld": {
+      "rows": 118,
+      "credits": 4168
+    },
+    "partition": {
+      "charged_no_file": {
+        "rows": 1,
+        "credits": 28
+      },
+      "excluded": {
+        "rows": 1,
+        "credits": 5
+      },
+      "held": {
+        "rows": 16,
+        "credits": 113
+      },
+      "stock": {
+        "rows": 724,
+        "credits": 21245
+      },
+      "superseded_pass": {
+        "rows": 20,
+        "credits": 767
+      },
+      "unshipped_negative_check": {
+        "rows": 96,
+        "credits": 3368
+      },
+      "zero": {
+        "rows": 1,
+        "credits": 0
+      }
+    }
+  },
+  "byModel": {
+    "eleven_text_to_sound_v3": {
+      "all": {
+        "rows": 344,
+        "credits": 8531
+      },
+      "charged": {
+        "rows": 344,
+        "credits": 8531
+      },
+      "notKept": {
+        "rows": 44,
+        "credits": 1763
+      },
+      "notKeptLessHeld": {
+        "rows": 41,
+        "credits": 1730
+      },
+      "partition": {
+        "charged_no_file": {
+          "rows": 1,
+          "credits": 28
+        },
+        "held": {
+          "rows": 3,
+          "credits": 33
+        },
+        "stock": {
+          "rows": 300,
+          "credits": 6768
+        },
+        "superseded_pass": {
+          "rows": 13,
+          "credits": 530
+        },
+        "unshipped_negative_check": {
+          "rows": 27,
+          "credits": 1172
+        }
+      }
+    },
+    "eleven_v4": {
+      "all": {
+        "rows": 515,
+        "credits": 16995
+      },
+      "charged": {
+        "rows": 514,
+        "credits": 16995
+      },
+      "notKept": {
+        "rows": 90,
+        "credits": 2518
+      },
+      "notKeptLessHeld": {
+        "rows": 77,
+        "credits": 2438
+      },
+      "partition": {
+        "excluded": {
+          "rows": 1,
+          "credits": 5
+        },
+        "held": {
+          "rows": 13,
+          "credits": 80
+        },
+        "stock": {
+          "rows": 424,
+          "credits": 14477
+        },
+        "superseded_pass": {
+          "rows": 7,
+          "credits": 237
+        },
+        "unshipped_negative_check": {
+          "rows": 69,
+          "credits": 2196
+        },
+        "zero": {
+          "rows": 1,
+          "credits": 0
+        }
+      }
+    }
+  },
+  "heldRows": [
+    843,
+    844,
+    845,
+    846,
+    848,
+    849,
+    850,
+    851,
+    852,
+    853,
+    854,
+    855,
+    856,
+    857,
+    858,
+    859
+  ],
+  "excludedRows": [
+    840
+  ],
+  "audit": "Full row order matched repository notKept(). Negative check means final ledger check wording, not permanent rejection. Superseded pass has a different stock take for the same ID."
+}
