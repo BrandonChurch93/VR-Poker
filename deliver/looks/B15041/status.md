@@ -1,0 +1,11 @@
+# B15041 — approach harness only, not yet run on D
+
+December 20 2026 MT. D df7cd43343ac660a526380394ec247e0c1c9a1b0. Original B15035 test at b536e9801e550e7c1e1b5d31f5730071dbca3237, blob f71ac16c2328e2298135a36d11ff3e71f5772f4d. Corrected D harness b119d52281fb54dc06d5e3a04ce9d4773efb79c6 blob 8618e64c65bb368f2e4e612d85cc0bde96506e1d differs only in title and an additive soft assertion on every free tick for both hands, both dice and both tiers. Held and return checks unchanged.
+
+Install 58482 (60/120 s) passed. Attempt 1 of 3 for the new D gate: 12361 (50/100 s, red.log) transform failed on copied line prefixes; no tests ran. Fixed prefixes and verified diff against C. Next preflight (before.log) refused launch with 4516208 KiB available, below 5242880. No D route result, no code fix. Do not mistake red.log for a reproduced intersection. Original C diagnostic raw blob 13bf772e51967dac4167a03eb848ea25bbfff920 contains eight free-contact rows, including right index tip 8.140863 mm inside the mate on world 950. Its two C held-route measurements were not repeated here.
+
+## Proposal for the next owner
+
+In src/hands/system.ts use the existing table port (all, settledOnTable) to find nearby settled table dice once per step, independent of target or ownership request. Include relevant pose changes in the still-hand skip decision. Only in the empty hand's clay collision pass, evaluate skinPoints at shownCurls and actual thumb wrap against each die's oriented padHalf box. For intersecting spheres, solve for vertical clearance over the supporting face including edge and corner distances; retain a rounding margin for tidy3. Feed that lift through the existing keepOut passes and shorten retries so other solids stay authoritative. Do not alter measured controller pose, velocity, candidate distance or grip blend. Confirm no lost grab or new wrist jump.
+
+On an adequately provisioned checkout run node_modules/.bin/vitest run --project unit tests/B15041 --maxWorkers=1 --reporter=verbose --no-color on D and after the correction. Budget two more launches total counting the transform failure. Include B15028, adjacent grip, dice, keepoff, reach and still-skip regressions with the final check. No builds or further tests authorized in this sandbox.
