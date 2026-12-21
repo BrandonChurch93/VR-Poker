@@ -1,0 +1,41 @@
+c56bdfa4e40ab17526dc10ad0607139862a9e0ad
+e5270b8a2e3a8f0f89de265abded2f3b04885168
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8198897664 17928904704  32% /
+15 MANIFEST.sha256
+245e4c14b179037f6ba19d39c5f1621db4283e3cee839e4d31c2a5bc518c9d4e  tests/B15689/neck.test.ts
+cf6ba2930232a5f6eb2c7c6ac35d8915a3b3327dc6014247794396802d962ca0  src/scenes/table/pour.ts
+Mon Dec 21 05:54:03 UTC 2026
+timeout 90 npm test -- --maxWorkers=1 tests/B15689/neck.test.ts
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15689/neck.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b15677[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15689/neck.test.ts [2m([22m[2m0 test[22m[2m)[22m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15689/neck.test.ts[2m [ tests/B15689/neck.test.ts ][22m
+[31m[1mError[22m: Cannot find module '../../audio/FORMAT.json' imported from /home/user/workspace/b15677/src/sound/index.ts[39m
+[36m [2m❯[22m src/sound/index.ts:[2m21:1[22m[39m
+    [90m 19|[39m //   3. `system` is registered in the slot "sound". Its draw plays the…
+    [90m 20|[39m //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine(…
+    [90m 21|[39m [35mimport[39m format [35mfrom[39m [32m"../../audio/FORMAT.json"[39m[33m;[39m
+    [90m   |[39m [31m^[39m
+    [90m 22|[39m [35mimport[39m { clockNumbers[33m,[39m config [35mas[39m theConfig } [35mfrom[39m [32m"../core/config"[39m[33m;[39m
+    [90m 23|[39m [35mimport[39m type { [33mAudioPackNotice[39m } [35mfrom[39m [32m"../core/packs"[39m[33m;[39m
+[90m [2m❯[22m src/talk/system.ts:[2m11:1[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 05:54:05
+[2m   Duration [22m 3.11s[2m (transform 2.35s, setup 0ms, import 0ms, tests 0ms, environment 0ms)[22m
+
+exit=1
+Mon Dec 21 05:54:08 UTC 2026
