@@ -27,6 +27,7 @@ All amounts and turns were read from live game state. Adjacent browser screensho
 | player-pair.jpg | 20:07:26 | 858×458 | c41befd40352683868b3473c353409d821cf2f12 | 67669facb1468b7b7d980ba4b74b469a74354cfb77b7011779853d8fcd7307d0 |
 | winner.jpg | 20:18:39 | 858×458 | 1ce5444d55b706f8dd8b0c9eace21126773e0c29 | 1b46d9f04df97d8d53e5b8601abb651227c14c61985f2a42d0ab744093f4e50a |
 | kid-takes-it.jpg | 20:19:17 | 858×458 | 9cefbb7c6a6e1a51d173d6e4c9c9be34fd303c1c | 00e027c829b79eee004357d2a8a8cf7569f82d926e8880ff5d1c15cf470d3b0f |
+| reaction.jpg | 20:29:32 | 858×458 | 7e92cb6aebe75a1d427b3115d6a5ac9d1804319d | 44a31bb0bedcf4ccf0b159856353eb81b8899316dcccf1126bb7dcc32ad8149e |
 
 ## Facing the raise and showing
 
@@ -37,3 +38,5 @@ MEASURED: At 4556 the showdown was waiting on Donnie, and at 4668 it was explici
 ## Hand result and announcement
 
 MEASURED: At 4910 Sal said “Pair for the new guy.” At 5210, after all three live hands showed, Donnie had a pair of nines, the player a pair of threes and Sal ace high. Vince folded. At 5394 the game recorded showdown, sole winner Donnie, 20 stacks and $200 pot. At 5750 Sal said “Kid takes it.” The announcement did not itself settle the pot. At 5946 the pot was still $200, Donnie $140, You $140, Vince $180, Sal $140, total $800.
+
+MEASURED: At tick 6462 the table was still reacting to the result, with Sal's line “Ohh, that one stung. I felt it from here.” At the last passive read (2026-12-21T03:30:38.952Z, tick 6546, hand 1), the pending step was end_hand, pot $0, Donnie $340, You $140, Vince $180, Sal $140, total $800. The $200 transfer was confirmed. No second ante was played. Of 98 frame resource timings, 0 were HTTP 400 or above. App failure flag: false. This is not a console audit. The same browser remained open without further input.
