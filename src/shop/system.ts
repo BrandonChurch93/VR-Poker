@@ -56,6 +56,7 @@ import { coinsStep, newCoinMemory, writeCoins } from "./coins";
 import { gestureFree, handFree } from "../scenes/men/gesture";
 import { PUSH_KINDS } from "../scenes/men/reach";
 import { stepsOnMove } from "../scenes/table/onmove";
+import { cardIdOf, handOf, PATH, pathEnd } from "../scenes/table/cards";
 import { serveAfterOf } from "./serveafter";
 import { TAKE_ACTIONS } from "../scenes/table/handsteps";
 import { askBallCatch, ballCatchHand, ballHitAt, ballStep, newBallMemory, type FeltKinds } from "./ballback";
@@ -455,6 +456,45 @@ const pushingThroughThrow = (world: Readonly<World>, caught: number, hz: number)
       on.steps.touch <= caught && on.steps.letGo >= thrown;
   });
 };
+
+// The mandatory first look blocks gestures until all five arrive, even while
+// busyUntil only promises one puppet step. See sal/puppet/system.ts: hasHisCards
+// and CARDS_WAIT_AT_MOST_SECONDS (private there): the first await expires them all.
+const waitingThroughThrow = (world: Readonly<World>, caught: number, hz: number): boolean => {
+  const v = world.men.Vince, view = world.game.view;
+  const look = (r: { action?: string; cards?: string }) => r.action === "look at his cards" && r.cards === "held";
+  if (!v.awaits.some(look) && !v.inbox.some(r => r.must && r.when === "cards" && look(r))) return false;
+  const ticks = (seconds: number) => Math.max(1, Math.round(seconds * hz));
+  const hold = ticks(CATCH.holdSeconds);
+  if (caught + hold >= (v.awaits[0]?.since ?? caught) + ticks(8)) return false;
+  if (!view?.seats.Vince.inHand) return false;
+  const ids = view.seats.Vince.cards.map(cardIdOf);
+  if (ids.length !== 5 || new Set(ids).size !== 5) return false;
+
+  const row = handOf(world.things, "Vince");
+  if (!row.length) {
+    // The table reads deal_done one tick later, then dealWaiting commits
+    // every slot together. Even an immediate deal needs both legs of startPath.
+    const w = world.things.waitingDeal;
+    const named = world.game.happenings.some(e => e.kind === "deal_done" &&
+      e.hand === view.handNumber && e.seatsDealt.includes("Vince"));
+    const pending = w?.order.includes("Vince") && w.hands.Vince?.length === 5 &&
+      w.hands.Vince.every((c, i) => cardIdOf(c) === ids[i]);
+    return (named || !!pending) && ticks(PATH.flyLeastSeconds) + ticks(PATH.slideSeconds) > hold &&
+      ids.every(id => world.things.list.some(t => t.kind === "card" && t.id === id && t.data.spot === "deck" && t.owner === null));
+  }
+  // Their flights are staggered. Match the whole deal, including slots
+  // already at rest, but count only a still-open path strictly past release.
+  const first = row[0].data.mvFirst;
+  return row.length === 5 && typeof first === "number" && first <= world.tick &&
+    row.every((t, i) => t.id === ids[i] && t.owner === "Vince" && t.data.spot === "row" &&
+      t.data.slot === i && t.data.mvKind === "deal" && t.data.mvFirst === first) &&
+    row.some(t => t.data.path && pathEnd(t) > caught + hold);
+};
+
+/** Vince's scheduling decision at shop entry. No contact, inventory or catch is needed to read it. */
+export const vinceDartReserved = (world: Readonly<World>, caught: number, hz: number): boolean =>
+  pushingThroughThrow(world, caught, hz) || waitingThroughThrow(world, caught, hz);
 
 /**
  * A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held.
@@ -1086,7 +1126,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
               (world.shop.salDartBounces ??= []).push({ id: thrown.thing, hit: safeTick });
               // As with a refused stick, no second request on the rebound.
               stickMemory.refused.add(thrown.thing);
-            } else if (thrown.man === "Vince" && pushingThroughThrow(world, safeTick + 1, engine.config.clock.tickHz)) {
+            } else if (thrown.man === "Vince" && vinceDartReserved(world, safeTick + 1, engine.config.clock.tickHz)) {
               (world.shop.vinceDartBounces ??= []).push({ id: thrown.thing, hit: safeTick });
               stickMemory.refused.add(thrown.thing);
             } else askCatch(stickMemory, thrown.thing, thrown.man);

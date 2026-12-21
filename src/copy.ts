@@ -53,7 +53,7 @@ export const copy = {
     title: "How to play",
     intro: "Five-card draw with Sal, Vince and Donnie. You play with your two hands, and the men say what is happening and what it costs.",
     pokerTitle: "At a desktop: poker keys",
-    pokerIntro: "Use these on your turn instead of moving the cards or cash. The backquote key (`) shows your cards, the pot and your marks below the table. Press it again to hide them.",
+    pokerIntro: `Use these keys on your turn. Press backquote (\`, left of 1 on a US keyboard) to show or hide whose turn it is, your cards, the pot and your marks below the table. After the welcome, wait for “You: ante”. Then tap A once to pay ${betSize(config.game.anteStacks)}.`,
     pokerKeys: [
       ["A", "Pay the ante or call. Put down held cash on your side and let any partial payment settle first. Missing cash? Look away from it and your pile. If it returns, retry A only on your turn."],
       ["Space", "Check with a free hand when you owe nothing."],
