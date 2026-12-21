@@ -1,0 +1,208 @@
+Before 12514488320 2026-12-21 09:47:06.690801+00:00 group 21465 120/240s
+
+> vr-poker@0.0.0 test
+> vitest run --project unit tests/sound.pour-space-b16107.test.ts tests/sound.pour.test.ts tests/sound.pourmiss.test.ts tests/sound.drinks.test.ts tests/sound.sipdown.test.ts tests/livesound.levels.test.ts tests/livesound.places.test.ts tests/livesound.log.test.ts tests/B15213/payment-feedback.test.ts tests/page.headset-hint-b15665.test.ts tests/sound.mix-shipped.test.ts --maxWorkers=2 --retry=0 --no-cache --reporter=verbose
+
+
+ RUN  v4.1.12 /home/user/workspace/Y
+
+ ✓ |unit| tests/livesound.levels.test.ts > the gain of a piece, by its class > brings a voice to mix.voiceLufs by its listed loudness 3ms
+ ✓ |unit| tests/livesound.levels.test.ts > the gain of a piece, by its class > never gives a voice a gain that puts its own peak over mix.truePeakMaxDb (decision B50) 0ms
+ ✓ |unit| tests/livesound.levels.test.ts > the gain of a piece, by its class > brings a bed to mix.bedsBelowVoiceDb under the voices, whatever level its file has 0ms
+ ✓ |unit| tests/livesound.levels.test.ts > the gain of a piece, by its class > brings the radio to mix.radioBelowVoiceDb under the voices by the whole file's listed loudness 0ms
+ ✓ |unit| tests/livesound.levels.test.ts > the gain of a piece, by its class > leaves a plain sound as loud as its file, with or without a number 0ms
+ ✓ |unit| tests/livesound.levels.test.ts > the gain of a piece, by its class > says so when a number is missing, and never answers a silent 0 for a class with a level 1ms
+ ✓ |unit| tests/livesound.levels.test.ts > the gain of a piece, by its class > names the level of each class from the config alone 0ms
+ ✓ |unit| tests/livesound.levels.test.ts > which rows are beds, and which class a row is > takes the rows of the group beds of sound/sounds.json, and no other (decision B60) 1ms
+ ✓ |unit| tests/livesound.levels.test.ts > which rows are beds, and which class a row is > reads a line as a voice, music as the radio, a bed as a bed, the rest as plain sounds 0ms
+ ✓ |unit| tests/livesound.levels.test.ts > which rows are beds, and which class a row is > lets only a plain sound fall with its distance from the head (decision B61) 0ms
+ ✓ |unit| tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > fails on one row that is over 1.5 dB apart, and on no row at 1.5 dB (the check of the check) 2ms
+ ✓ |unit| tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > has the mixer's gain of a row to read: tools/mix.mjs exports mixerGainOf 848ms
+stdout | tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > gives every bed, every loop and every music item on the list a gain within 1.5 dB of the mixer's
+M31: 27 rows of beds, loops and music on the list; 19 compared, 8 skipped for no lufs on the list (pour.stream piece 1, lighter.flame piece 1, tape.hiss piece 1, spray.stream piece 1, flare.burn piece 1, ext.blast piece 1, clip.buzz piece 1, clip.cut piece 1); the widest 0.000 dB apart.
+
+ ✓ |unit| tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > calls the same rows beds as the mixer does: the ten of group beds (decision B60) 1ms
+ ✓ |unit| tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > gives every bed, every loop and every music item on the list a gain within 1.5 dB of the mixer's 614ms
+stdout | tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > B89: a song through the radio's band, the tape and the static get one gain in the two players, both read from lufsAfterBand (M39)
+B89, the two players through the band, MEASURED from the list: radio.apero_hour: live -9.41 dB, mixer -9.41 dB, the mixer's loudness -27.59 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -27.59, lufs -22; radio.last_kiss_goodnight: live -12.29 dB, mixer -12.29 dB, the mixer's loudness -24.71 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -24.71, lufs -22.1; radio.in_your_arms: live -16.57 dB, mixer -16.57 dB, the mixer's loudness -20.43 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -20.43, lufs -21.6; radio.niles_blues: live -10.48 dB, mixer -10.48 dB, the mixer's loudness -26.52 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -26.52, lufs -21.3; tape.donnie: live -6.15 dB, mixer -14.15 dB, the mixer's loudness -22.85 (listed, after its band (lufsAfterBand)) through [90,9000], the list's lufsAfterBand -22.85, lufs -23.4; bed.radio_static: live -1.13 dB, mixer -1.13 dB, the mixer's loudness -41.87 (listed, after its band (lufsAfterBand)) through [300,3400], the list's lufsAfterBand -41.87, lufs -43.2.
+
+ ✓ |unit| tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > B89: a song through the radio's band, the tape and the static get one gain in the two players, both read from lufsAfterBand (M39) 205ms
+stdout | tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > finds lufsAfterBand on the list for every piece that plays through a band and is set by a loudness, so no row of a night stops the player
+M39, the list: 6 pieces play through a band and are set by a loudness (bed.radio_static -43.2 before, -41.87 after; radio.last_kiss_goodnight -22.1 before, -24.71 after; radio.in_your_arms -21.6 before, -20.43 after; radio.apero_hour -22 before, -27.59 after; radio.niles_blues -21.3 before, -26.52 after; tape.donnie -23.4 before, -22.85 after); without lufsAfterBand: none.
+
+ ✓ |unit| tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > reads a row's piece by the same number as the mixer: the place in the list is the piece's index 24ms
+ ✓ |unit| tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > keeps the two bands as they are: the radio's [300, 3400] Hz, the tape's [90, 9000] Hz 0ms
+ ✓ |unit| tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > reads lufsAfterBand, not lufs, for a piece that plays through a band, and changes nothing else 0ms
+ ✓ |unit| tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > stops with an error that names the row where a piece plays through a band and the list gives no lufsAfterBand 2ms
+ ✓ |unit| tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > says which rows play through a band: the songs and the static through the radio's, the tape through its own, nothing else 0ms
+ ✓ |unit| tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > finds lufsAfterBand on the list for every piece that plays through a band and is set by a loudness, so no row of a night stops the player 29ms
+ ✓ |unit| tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > the check at load: the real list passes; a list with a song, the static or the tape through a band and no lufsAfterBand stops with the error that names the row 26ms
+ ✓ |unit| tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > the check at load, in the page's own start: prepare() stops with that error and says it to the log; with the number it is ready 114ms
+stdout | tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > the check of M39: after the band and the gain the four songs of the radio lie within 0.5 dB of one another, at the radio's place under the voices
+M39, the four songs, from the list's numbers and the live player's rule: radio.last_kiss_goodnight: -22.1 LUFS before the band, -24.71 after, gain -12.29 dB, heard at -37.00 LUFS; radio.in_your_arms: -21.6 LUFS before the band, -20.43 after, gain -16.57 dB, heard at -37.00 LUFS; radio.apero_hour: -22 LUFS before the band, -27.59 after, gain -9.41 dB, heard at -37.00 LUFS; radio.niles_blues: -21.3 LUFS before the band, -26.52 after, gain -10.48 dB, heard at -37.00 LUFS. Apart: 0.00 dB. By the rule before M39 they were 6.76 dB apart.
+
+ ✓ |unit| tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > the check of M39: after the band and the gain the four songs of the radio lie within 0.5 dB of one another, at the radio's place under the voices 28ms
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > the whiskey_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick
+MEASURED, whiskey_bottle: 27 "spill" rows on ticks 492 to 518 (0.45 s); drink left the mouth on 251 ticks, to 742; the stream 265 ticks (4.42 s), gain 1.000; pour.end on tick 757, gain 0.377
+
+ ✓ |unit| tests/sound.pour.test.ts > the four are on the list, have left the plan and wait with what a loose thing plays > each has its pieces, no entry of the plan, a place on the loader's list of loose things and none ahead of the lines 4ms
+ ✓ |unit| tests/sound.pour.test.ts > the bottle poured from the player's hand > the whiskey_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick 2033ms
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > the beer_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick
+MEASURED, beer_bottle: 27 "spill" rows on ticks 492 to 518 (0.45 s); drink left the mouth on 221 ticks, to 712; the stream 235 ticks (3.92 s), gain 1.000; pour.end on tick 727, gain 0.377
+
+ ✓ |unit| tests/sound.pour.test.ts > the bottle poured from the player's hand > the beer_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick 1289ms
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > drink that stops running for less than POUR.holdSeconds is one pour; for longer it is two, each with its stop row and its end
+MEASURED, still 384 steps: drink ran [[409,951]], a gap of 8 ticks inside it; still 424 steps: [[409,797],[845,991]]
+
+ ✓ |unit| tests/sound.pour.test.ts > the bottle poured from the player's hand > drink that stops running for less than POUR.holdSeconds is one pour; for longer it is two, each with its stop row and its end 2183ms
+ ✓ |unit| tests/sound.pour.test.ts > the bottle poured from the player's hand > only a bottle in a hand of the player pours: a glass in his hand, and a bottle no hand holds, do not 381ms
+stdout | tests/sound.pour.test.ts > the ranking card picked up and put down > sounds once on the tick a hand takes it, not while it is carried, and once on the tick it is at rest on the table again
+MEASURED, the ranking card: taken on tick 300, let go from 0.12 m on tick 390, at rest on the table on tick 395 (0 "landed" rows of the table's); card.ranking on ticks 300 and 395
+
+ ✓ |unit| tests/sound.pour.test.ts > the ranking card picked up and put down > sounds once on the tick a hand takes it, not while it is carried, and once on the tick it is at rest on the table again 492ms
+stdout | tests/sound.pour.test.ts > the dice shaken in the hand > back and forth at 1.2 m/s, a turn every 3 ticks: dice.shake on the third turn, then not again inside DICE_SHAKE.restSeconds
+MEASURED, the die shaken for 240 ticks from tick 300: dice.shake on ticks 310, 382, 454, 526
+
+ ✓ |unit| tests/sound.pour.test.ts > the dice shaken in the hand > back and forth at 1.2 m/s, a turn every 3 ticks: dice.shake on the third turn, then not again inside DICE_SHAKE.restSeconds 460ms
+ ✓ |unit| tests/sound.pour.test.ts > the dice shaken in the hand > a die held still, carried slowly back and forth, or carried fast one way is not shaken 948ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > is the same for the same night, twice over 75ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > is the same in live play as in capture 26ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > differs for another seed 20ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > holds a tick, an id, a piece, a place and a level in every row, in the order of the ticks 25ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > starts the beds on the first tick and never starts one twice 9ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > ticks the fan once on every turn 9ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > makes the neon louder when the lamp goes off 9ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > follow the force: a harder event is louder, and takes a higher piece 3ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > follow the speed: faster is more force, up to the full force of that sound 0ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > are written into the log: soft and hard deals differ in level and in piece 3ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > never give the same piece twice running where the sound has more than one 37ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > leave out an id that is not on the list, and say so 0ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > keep a loop under its key until it is made quiet 1ms
+ ✓ |unit| tests/livesound.log.test.ts > the lines in the log > start from the man's mouth on the tick the talk started them 0ms
+ ✓ |unit| tests/livesound.log.test.ts > the lines in the log > stop when a line is cut off or talked over, and only then 0ms
+ ✓ |unit| tests/livesound.log.test.ts > the radio in the log > plays the four in a seeded order, each once a round, with a gap between 1ms
+ ✓ |unit| tests/livesound.log.test.ts > the radio in the log > puts each piece in the log once, as music from the radio's place, with static only in the gap (M57) 73ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > How to play: 'private denied' 71ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > How to play: 'public denied' 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > How to play: 'normal top page' 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > explicit top denial, still pending 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > explicit top denial beats positive 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > desktop denial 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > desktop without API 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > headset without API 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unreadable API 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, rejected 6ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > allowed narrow headset 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > allowed frame 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, pending 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, supported 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > probe is not live 9ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > private denied 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > public denied 7ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > ignores a stale opposite answer after true 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > ignores a stale opposite answer after false 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > keeps farewell and focus as current support changes 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > late support never replaces a refusal or starts another session 12ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > support changes never unlock a loading seat 57ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves failedStart 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves noSound 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves noWebgl 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves phone 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > ignores answers and drops devicechange on permanent exit 5ms
+stdout | tests/B15213/payment-feedback.test.ts > parks a real grip through Tab, only shows the second refusal, then takes exactly one new A
+{
+  first: 506,
+  second: 521,
+  expired: 701,
+  bottom: 49.134344518147365,
+  degrees: 1.4536980097088632,
+  drag: 914,
+  retry: 1144,
+  payments: [ 1144 ]
+}
+
+ ✓ |unit| tests/B15213/payment-feedback.test.ts > parks a real grip through Tab, only shows the second refusal, then takes exactly one new A 5028ms
+stdout | tests/B15213/payment-feedback.test.ts > resets at the new turn, then accepts a fresh call but never a held key or an old ante stamp
+{ call: 2, first: 1348, retry: 1380, bank: 19 }
+
+ ✓ |unit| tests/B15213/payment-feedback.test.ts > does not count repeat, leave, stale, mixed, headset or pending physical input as another refusal 7ms
+ ✓ |unit| tests/B15213/payment-feedback.test.ts > leaves dealer change and required off-table returns to their existing guards 5ms
+ ✓ |unit| tests/B15213/payment-feedback.test.ts > shares the count with a real refusal but never replaces or extends its live explanation 68ms
+ ✓ |unit| tests/B15213/payment-feedback.test.ts > resets at the new turn, then accepts a fresh call but never a held key or an old ante stamp 30ms
+stdout | tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > C6.09: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's
+B2933 (3), MEASURED: C6.09 shipped opus as decoded: sample peak -5.138 dB, the list's -5.1 dB, apart -0.038 dB; 2.310 s (the list's 2.31 s)
+
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > names its two roads 2ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > C6.09: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's 284ms
+stdout | tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > H2.07: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's
+B2933 (3), MEASURED: H2.07 shipped opus as decoded: sample peak -1.195 dB, the list's -1.2 dB, apart 0.005 dB; 3.980 s (the list's 3.98 s)
+
+stdout | tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > D3.23: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's
+B2933 (3), MEASURED: D3.23 shipped opus as decoded: sample peak -2.454 dB, the list's -2.5 dB, apart 0.046 dB; 2.770 s (the list's 2.77 s)
+
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > H2.07: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's 54ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > D3.23: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's 52ms
+stdout | tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > D2.r04: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's
+B2933 (3), MEASURED: D2.r04 shipped opus as decoded: sample peak -11.415 dB, the list's -11.4 dB, apart -0.015 dB; 0.740 s (the list's 0.74 s)
+
+stdout | tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > H2.05: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's
+B2933 (3), MEASURED: H2.05 shipped opus as decoded: sample peak -2.073 dB, the list's -2.1 dB, apart 0.027 dB; 2.090 s (the list's 2.09 s)
+
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > D2.r04: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's 47ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > H2.05: with --shipped the mixer's input is the shipped opus file as decoded, its sample peak within 0.1 dB of the list's 49ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > C6.09: without --shipped the input is the list's source, as it was (the first road stays) 63ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > H2.07: without --shipped the input is the list's source, as it was (the first road stays) 62ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > D3.23: without --shipped the input is the list's source, as it was (the first road stays) 61ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > D2.r04: without --shipped the input is the list's source, as it was (the first road stays) 57ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > H2.05: without --shipped the input is the list's source, as it was (the first road stays) 59ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > a mix of a take says which files it was mixed from, and each sound's record names the file 931ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > a loop from the shipped files is the list's stretch of the file, the one the page loops (bed.room_tone) 264ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > a piece of music is read from the shipped file on both roads (Decision B64) 1171ms
+ ✓ |unit| tests/sound.mix-shipped.test.ts > the mix from the shipped files (B2933 (3)) > the levels' count measures, in its record's file block, the file the mix read (D2.r04, both roads) 7431ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > moves the original live player panner to the other bottle and tracks it without another row 138ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > hands off left to right inside the hold without a restart 4ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > hands off right to left inside the hold without a restart 2ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > keeps the pouring owner across overlap, then switches once when only the other runs 1ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > does not re-place the same bottle after a pause or take ownership from a sip 2ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > a short splash ends its own stream without pour.end 2ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > keeps the second vessel's glug at its glass and ends once 4ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > the first bottle's late short cue cannot consume the second bottle's end 2ms
+stdout | tests/sound.pourmiss.test.ts > a pour that misses every glass > the whiskey tipped over no glass: the drink lands wet, no glass gains, and the sound is the stream and its end alone
+MEASURED night.later seed 1987: drink left the bottle on 251 ticks (492 to 742), landed wet on 251 ticks (492 to 742) on felt; sound rows: 492 play pour.stream; 757 stop pour.stream; 757 play pour.end
+
+ ✓ |unit| tests/sound.pourmiss.test.ts > a pour that misses every glass > the whiskey tipped over no glass: the drink lands wet, no glass gains, and the sound is the stream and its end alone 1879ms
+stdout | tests/sound.sipdown.test.ts > a man's glass set down sounds once, on the tick the glass drawn of him is back on the felt > seed 2, 32,000 ticks: every glass back on the felt is one row on that tick; whole sips on their `back` step; Sal's interrupted returns; no sound before a grab
+MEASURED seed 2 [seat name, since, until, performance, up, down, cut] and [source, tick] {"timeline":[["Sal",5268,5568,"sal.action.sip.2",5328,5380,5355],["Donnie",6760,6912,"donnie.action.sip.3",6788,6884,null],["Donnie",10168,10312,"donnie.action.sip.1",10196,10284,null],["Sal",10628,10880,"sal.action.sip.1",10680,10808,10751],["Donnie",11564,11700,"donnie.action.sip.2",11588,11676,null],["Vince",17712,17916,"vince.action.sip.3",17764,17868,null],["Sal",20844,21144,"",null,null,20855],["Donnie",21424,21568,"donnie.action.sip.1",21452,21540,null],["Donnie",22688,22824,"donnie.action.sip.2",22712,22800,null],["Sal",24440,24672,"",null,null,24447],["Vince",24732,24936,"vince.action.sip.1",24784,24888,24931],["Donnie",26464,26608,"donnie.action.sip.1",26492,26580,null],["Sal",27764,28016,"sal.action.sip.1",27816,27820,27819],["Donnie",30544,30680,"donnie.action.sip.2",30568,30656,null],["Vince",31392,31608,"vince.action.sip.2",31444,31548,null]],"returns":[["seat:Sal",5380],["seat:Donnie",6884],["seat:Donnie",10284],["seat:Sal",10808],["seat:Donnie",11676],["seat:Vince",17868],["seat:Donnie",21540],["seat:Donnie",22800],["seat:Vince",24888],["seat:Donnie",26580],["seat:Sal",27820],["seat:Donnie",30656],["seat:Vince",31548]]}
+MEASURED seed 2, 32,000 ticks: 15 sips; 13 glass.down_felt rows, each on the tick the drawn glass is back. Whole: Donnie sip.3 +124, Donnie sip.1 +116, Donnie sip.2 +112, Vince sip.3 +156, Donnie sip.1 +116, Donnie sip.2 +112, Donnie sip.1 +116, Donnie sip.2 +112, Vince sip.2 +156. Cut in the hand: Sal sip.2 of 5268, cut 5355, down 5380; Sal sip.1 of 10628, cut 10751, down 10808; Sal sip.1 of 27764, cut 27819, down 27820. Cut before the grab, silent: Sal 20844 cut 20855, Sal 24440 cut 24447
+
+ ✓ |unit| tests/sound.sipdown.test.ts > a man's glass set down sounds once, on the tick the glass drawn of him is back on the felt > the rows are the three bodies' own: nine sips, each with its grab under its back; every man's glass is asked for by its id 3ms
+ ✓ |unit| tests/sound.sipdown.test.ts > a man's glass set down sounds once, on the tick the glass drawn of him is back on the felt > seed 2, 32,000 ticks: every glass back on the felt is one row on that tick; whole sips on their `back` step; Sal's interrupted returns; no sound before a grab 32998ms
+stdout | tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.sal, the whole night of the gag: one play row of the drink's sound, at Sal, with a gain and a piece of the list
+MEASURED, hands.drink.sal: liquid.thrown on tick 917 of 1740, source Sal, gain 1.000, piece 0 of 2, at (0.00, 0.74, -0.40)
+
+ ✓ |unit| tests/sound.drinks.test.ts > a drink on a man sounds > both are on the list with their pieces, have left the plan, and wait with what only the shop plays (not ahead of the first night's lines) 3ms
+ ✓ |unit| tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.sal, the whole night of the gag: one play row of the drink's sound, at Sal, with a gain and a piece of the list 2921ms
+stdout | tests/sound.sipdown.test.ts > a man's glass set down sounds once, on the tick the glass drawn of him is back on the felt > seed 1987, 6,000 ticks: Sal's two sips cut with the glass in his hand are each heard once, where it is home
+MEASURED seed 1987, 6,000 ticks: 3 glass.down_felt rows; Sal's cut sips: sip.2 of 3476, cut 3643, down 3708; sip.3 of 5344, cut 5443, down 5484
+
+ ✓ |unit| tests/sound.sipdown.test.ts > a man's glass set down sounds once, on the tick the glass drawn of him is back on the felt > seed 1987, 6,000 ticks: Sal's two sips cut with the glass in his hand are each heard once, where it is home 5468ms
+stdout | tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.vince, the whole night of the gag: one play row of the drink's sound, at Vince, with a gain and a piece of the list
+MEASURED, hands.drink.vince: liquid.poured on tick 917 of 1740, source Vince, gain 1.000, piece 0 of 1, at (-0.40, 0.74, 0.00)
+
+ ✓ |unit| tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.vince, the whole night of the gag: one play row of the drink's sound, at Vince, with a gain and a piece of the list 1974ms
+stdout | tests/sound.sipdown.test.ts > a man's glass set down sounds once, on the tick the glass drawn of him is back on the felt > the sound alone: a whole sip is one row on its `back` step; cut before the grab none; the glass taken from his hand none; no glass of his, the mark as before; no row in the table, nothing
+MEASURED the sound alone, ticks of the sip: Sal sip.1 +180 (the mark was +214), Sal sip.2 +232 (the mark was +240), Sal sip.3 +176 (the mark was +144), Vince sip.1 +156 (the mark was +173), Vince sip.2 +156 (the mark was +173), Vince sip.3 +156 (the mark was +126), Donnie sip.1 +116 (the mark was +122), Donnie sip.2 +112 (the mark was +109), Donnie sip.3 +124 (the mark was +94); cut before the grab 0 rows; glass taken from the hand 0 rows
+
+ ✓ |unit| tests/sound.sipdown.test.ts > a man's glass set down sounds once, on the tick the glass drawn of him is back on the felt > the sound alone: a whole sip is one row on its `back` step; cut before the grab none; the glass taken from his hand none; no glass of his, the mark as before; no row in the table, nothing 304ms
+ ✓ |unit| tests/livesound.places.test.ts > the table of head shapes, asked for at load > makes one panner of the head's kind before Sit down, keeps it, and joins it to nothing 139ms
+stdout | tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.donnie, the whole night of the gag: one play row of the drink's sound, at Donnie, with a gain and a piece of the list
+MEASURED, hands.drink.donnie: liquid.poured on tick 917 of 1740, source Donnie, gain 1.000, piece 0 of 1, at (0.40, 0.74, 0.00)
+
+ ✓ |unit| tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.donnie, the whole night of the gag: one play row of the drink's sound, at Donnie, with a gain and a piece of the list 1990ms
+
+ Test Files  11 passed (11)
+      Tests  114 passed (114)
+   Start at  09:47:09
+   Duration  44.35s (transform 5.45s, setup 0ms, import 12.09s, tests 73.82s, environment 1ms)
+
+After 12502487040 wall 46.8946038819995 exit 0

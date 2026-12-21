@@ -1,0 +1,23 @@
+Before 13586501632 2026-12-21 09:46:34.846540+00:00 group 20981 90/180s
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16113 -> FETCH_HEAD
+be61dcd31b388503a3d80c32b745618ba23bf5f3 50f01b38c448aaff52d2571f04426ffd458b272e 6a079079debe33207f3134b72289507f734b856f
+Preparing worktree (detached HEAD be61dcd)
+HEAD is now at be61dcd Carry a single pour between bottles and index recorded takes (B16113)
+Verified files 8686
+Verified source fixture paths 310
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13156589568 12971212800  51% /
+v20.20.2
+10.8.2
+@iwsdk/core 1.1.0
+three 0.185.0
+@types/node 20.19.43
+iwer 2.9.2
+playwright-core 1.65.2
+tsx 4.23.15
+typescript 7.0.2
+vite 8.4.1
+vitest 4.1.12
+/home/user/workspace/Y/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 15
+After 12514492416 wall 15.535844066000209 exit 0
