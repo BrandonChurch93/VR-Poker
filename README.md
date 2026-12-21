@@ -111,7 +111,7 @@ Lower the watch before using `Tab` or `Q` to switch hands without passing an ite
 
 To reset your view or leave, set everything down and release the mouse button. With the watch up and Help open, hold `R` to recenter without restarting, or `L` to leave the table. Keep holding for one second of game time after your finger touches the label. Let go early to cancel. After leaving, wait for the farewell and the light to fade, then choose **Sit down** to play another night.
 
-In the local build, you can also use the mouse. With both hands empty and the right hand active, press and hold **Set my seat again** or **Leave the table** on the open Help card. Hold for one second of game time from fingertip contact. Release early or move off the label to cancel.
+In the local build, you can also use the mouse. With both hands empty and the right hand active, aim at the dot on the small pad to the right of **Set my seat again** or **Leave the table** on the open Help card, not the words. Press and hold the mouse button for one second of game time after your fingertip touches the pad. Release early or move the pointer off the pad to cancel.
 
 With your right hand free, press `H` or click the raised dial again to close Help. The worn card on your side of the table lists the hands from best to worst.
 
