@@ -112,13 +112,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 1:41 PM MT
+- Tick: Dec 21, 2026, 2:29 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 361 h 12 min (open); phase 4 361 h 12 min (open); phase 5 361 h 12 min (open); phase 6 136 h 27 min (open); phase 7 136 h 27 min (open).
-- Last status: Dec 21, 2026, 1:40 PM MT, 1 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 361 h 60 min (open); phase 4 361 h 60 min (open); phase 5 361 h 60 min (open); phase 6 137 h 15 min (open); phase 7 137 h 15 min (open).
+- Last status: Dec 21, 2026, 1:40 PM MT, 49 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -195,6 +195,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 21, 2:29 PM MT, B17148/49/51. MEASURED: the private sound list includes Vince's F1.28 and F1.30. Dry checks ran for five test pieces against lossless, Opus and MP3 and 35 structural negatives; separate late and overlong examples correctly missed. Through the player, sip starts at tick 5140 and pick at 5297 on both 48 kHz Opus and 44.1 kHz MP3. Unsigned, absent, unmatched, changed and late inputs did not start or replay. D4.03 at 3708, six Donnie taps from 4316 and the full non-Vince trace hash 7999fe5256a928f108a49226bc020e4e9cd0c24aca24846ab1e677bef564b9d3 agree. Test fixtures only. No file or approval installed. Ledger through 859, SHA256 7874af3c477b28700b0bcd231bd84796afa88d2283f0607101d8d6cf9def1998: 515 eleven_v4 and 344 sound calls, 25,526 charged, zero open, 874 left, 134 charges worth 4,281 not in stock. First piece reservation below is NOT a charge.
 
 - Dec 21 1:40 PM MT, B17066 to B17086. MEASURED: 859 charges, 515 eleven_v4 and 344 effects. Reserve 400, spend guard at 25,999, switches off. U 273a5bf3e4ab88ba2baed98d365de4e10a5a502e has the two private pulses and three independent cassette regions. J 0d99420567d5f508a54a8609cc84e811f0a2f2c1 adds three derivative voice rows as data only, 640 packaged entries including 12 cues. J gate reports 126 noncontributing charges worth 4,215; not the stock figure. In B17082 seed 1987, Donnie F1.42 tick 1695, 30,720 samples, Sal F1.14 tick 2220, 56,640 samples, native 48 kHz. Test exited 1: seed 2 and a pending-occupancy assertion unresolved. Not signoff. B17085 reports all 598 spoken IDs routed; A11.01 needs an accurate review label, not a new performance.
 
@@ -391,6 +393,10 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- B17152, Dec 21 2:29 PM MT. Under decision 8, "you may finish the games audio", B4155, B4173 and addendum 007, lift the hold on **vince.toothpick_click piece 1 of 3, first only**. F1.28 has a playable act and a measured real-time opening. The three-piece set still needs distinct complete events. Keep every internal silence in the two or three ticks, no internal cuts. Exact text: "A thin wooden toothpick tapped lightly against front teeth, two or three small dry ticks. One time only: a single event, then silence. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices." Duration 0.5 seconds, prompt influence 0.6, loop false, eleven_text_to_sound_v3, pcm_48000. NO sip, additional piece, voice, retry, remake or automatic follow-up. One request only. No playback authorization.
+- B17152 binding: independent lead recomputation of B17145 fingerprint 1f3059c696994053ceaafc23cd29c415c07afaa41cce97c658bf92348f1ae4a1, request SHA256 ab31ad448d23b92cb7db7e078fc2e318186cb1f518e6f7d985c6003fafa98cf9, catalog 4941005e1f8ad9d7459f32355cb9dcbaedcd2a3bf496aa192566c9146adab248, buyer tip 23b952f879a9ccd169fb1210838e245cfa0cd090, exact closed ledger through 859 above. Reserve 6, from 25,526 to at most 25,532 planned, 467 left to the 25,999 guard, 868 to hard cap 26,400. Preserve at least 400. No other reservation. Full five-piece first set projected at 86 total, not authorized here.
+- B17152 control: only voice_hearing_engineer. Keep all general switches closed. Pin this journal commit and raw digest. A separate claim-only instruction allows exclusive local marker and create-only refs/heads/agent/claim-vince-p1-first at this commit. Never move, delete or reuse either. Only after independent lead readback and a separate explicit live instruction may the buyer write the planned ledger row, consume the marker and send once. Read balances before and after, close and publish the receipt and raw evidence even on a failed measurement. On error or ambiguity do not resubmit. Reconcile before any other call.
 
 - B17077/80/82/86, Dec 21. Retain J offline. Exclude Donnie's F1.37 wince from the active set: no clean full span in the tested controls. Trial .10, .43, .42, .14 in that priority, only at the original onset with a whole quiet opening, unchanged approval file. Load what fits behind essential speech and recheck spare room after release. Never change pitch, speed, turn timing or the 96 MiB budget. A silent or busy channel is not permission to change the picture. New tests on the actual joined tree are required.
 
@@ -900,6 +906,16 @@ none
 
 ## Running jobs
 
+- Dec 21, 2:29 PM MT. B17148 mono prep checks and B17149 cold starts, TypeScript and three replays passed. B17150 found an outdated test that tried to supply an already installed row. Fixed only the fixture. B17151 on the actual catalog finished in 49.13 s (150/300 s). B17152 first toothpick piece reservation and independent readback (30/60 s per journal check). B17120 private bundle assembly (45/90 s). B17117 and B17126 continue in parallel, see below.
+
+- Dec 21 2:25 PM MT. B17142: three 9,000-tick mouse replays, 27 identical dialogue events each, short and maximum complete-file witnesses for two sips and two picks. One earlier pick would run into a reply. B17141 18/18. B17144 stopped at 1/2 when worker exited; B6.01 not confirmed on this tree. B17147 five stereo pieces and 35 negatives measured, failed during the mono dry recheck (scratch volume full), did not run B17125. Retired only two verified transform caches; B17148 mono and preparation rerun with scratch isolated and child cache disabled (60/120 s). B17149 assembled cold starts, types and replays (110/220 s). B17150 integrated player dry run with two codecs and silent controls (190/380 s). No purchases as of this entry.
+
+- Dec 21 2:22 PM MT. B17133 TypeScript exit 0 (5.96 s). B17134 stopped at 24.1 s: its child discarded TMPDIR and could not write /tmp, not a codec verdict. B17143 verified every regular file and its actual local Git object at b6b2cce8a178f4eb644718705596b2bd78d17590 (9, 2,510 and 2); retired three ignored work archives only, 44,452 KiB free immediately afterwards. B17141 and B17144 serial on restored paths. B17142 injected vs natural mouse nights as logged. B17147 offline child directory and synthetic codec rerun 110 s expected / 220 s cap. No charge.
+
+- Dec 21 2:20 PM MT. B17131 completed 20/21, missing tap WAV now checked against its blob; B17132 completed in 169.53 s, 172/174 passed, file presence failed before restoration and B17110 lost its worker. Both B17116 tap tests, both full-night quiet regressions and the 65 timing cases passed. Counted 1,902 reachable manifest files including both probes after restoring test stock. No change to the public page. B17133 then B17134 run serially as budgeted. B17141 ship and Donnie on restored paths (50 s expected / 100 s cap); B17142 production vs injected timing, mouse seed 2 (170/340); B17143 compare archive contents to immutable object trees without extraction (60/120). B17144 ordinary loader alone (80/160). No new ElevenLabs claims.
+
+- Dec 21 2:14 PM MT, B17120. Private combined Donnie rail-contact, Vince effects, ordinary voice loading. Prior parallel Vitest 137, TypeScript and codec 124: incomplete, NOT passes. Split after verified rehydration. B17131 solo Tripo and game checks (100 s expected / 200 s cap), B17132 plan, stock and reservations (90/180), B17133 standalone TypeScript (80/160) and B17134 stereo/encoding (110/220). Single worker, separate temporary transform cache. No purchase or release. B17057 was on Q ac362073, not U 273a5bf3. The older job label is wrong.
+
 - Dec 21 1:41 PM MT, supersedes earlier job lists. B17057 U full checks still running, B17058 guide and return, B17084 empty-hand ranking card jump, B17087 label, B17088 dry timing (35/70 s setup, 100/200 s probe, 45/90 s check), B17089 held-lines (60/120 s setup). B17062 finished 638 s against 840/1680 s on the motion base. B17082 two browser attempts not green. B17085 and B17086 returned. Lead B17090 integration and focused checks, estimate 120/240 s per check batch; no paid job, final render or release running.
 
 - Dec 21 1:28 PM MT supersedes earlier lists. B17057 combined build and checks, B17058 production build J2 160/320 s then real seat, B17059 comparison WAVs, B17060 .07/.11/.38/.41 dry live replays, B17054 whole act checks, B17044 card and pot paths, B17062 dice/history, B17065 first Sal derivative J1 6/12 min. Three starts per question including setup, double estimates hard limits. B17034/41/42/45/49/50/51/52/55/61/63/64 returned. Local lead: B17066 path joins, reports and verification 8/16 min, checkpoint 60/120 s; use isolated workspaces for large work. B17046 comparison rendered. No paid call, T4 job or deployment running here.
@@ -963,6 +979,16 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 21, 2:29 PM MT. B17117 native audio and B17126 build suite active. B17152 reserved for voice_hearing_engineer only, claim and live instruction separately required; 20-minute heartbeat, return what exists within 120 minutes. No general purchasing, public page changes, or main build join.
+
+- Dec 21 2:25 PM MT. B17122, B17127, B17135, B17136/46, B17137, B17139, B17140 returned private work on I or documented increments. B17126 build_suite_operator and B17117 audio_join_verifier remain active. B17145 buyer offline, no open claim. Checks, actual use and branch verification are distinct from hearing or release.
+
+- Dec 21 2:22 PM MT. B17145 offline-only check received, hash verified. B17136 observed a wrist jump and one red check; B17146 scoped follow-up to voice_package_engineer (45 s/90 s, one job, same 4:19 deadline). B17117 44.1 kHz MP3 .43 early stop before A6.45; B17139 addressing the known next reply. Others as at 2:20. No buyer open.
+
+- Dec 21 2:20 PM MT, supersedes earlier assignments. Lead plus build_suite_operator B17126 (J2 reports four red, J3 running to 3:24:57 hard stop), guide_recovery_engineer B17122 to 4:06, audio_join_verifier B17117 to 4:02; fan_integration_verifier B17135 dice pair, voice_package_engineer B17136 cash return, wordless_catalog_engineer B17137 private test provider only, gesture_pulse_engineer B17139 native reaction clock, face_handoff_engineer B17140 Sal puff and exhale bounds to 4:19. MT. Isolated, private handoffs at most 20 min apart, three starts incl setup, 2x hard caps. B17127/28/29 handed off; voice_hearing_engineer B17138 dry check incomplete at cap, sparse source absent. Buyer idle. .43 seed 96 reportedly reaches within six samples of A6.45 on native Opus 44.1 kHz; .14 on MP3 has cleanup after EOF. Check before assuming either is a pass. No releases or payment authority.
+
+- Dec 21 2:14 PM MT, supersedes prior lists. Lead plus build_suite_operator B17126 (I gameplay regression) and guide_recovery_engineer B17122 (I whole hand) to 4:06; audio_join_verifier B17117 (native 44.1 and 48) to 4:02; fan_integration_verifier B17127 (carried and non-carried hands), wordless_catalog_engineer B17129 (guarded Vince proof path), voice_package_engineer B17128 (real Vince routes) to 4:13 PM MT. B17123 gesture_pulse_engineer and B17130 face_handoff_engineer returned. Hold cassette_parts_verifier B17125 and voice_hearing_engineer B17111 for verified prep only. Count nine other windows including idle. 20-minute checks, 120 minutes total, three starts including setup, twice stated estimate. No spending, activation or deployment.
 
 - Dec 21 1:41 PM MT. Lead with build_suite_operator B17057 and guide_recovery_engineer B17058 to 3:25, fan_integration_verifier B17084 to 3:37, wordless_catalog_engineer B17087, voice_package_engineer B17088 and face_handoff_engineer B17089 to 3:41 PM MT. 20-minute heartbeats, maximum three starts including setup; private results only. gesture_pulse_engineer B17062, audio_join_verifier B17082 and cassette_parts_verifier B17086 finished. Retest with the next verified bundle.
 
