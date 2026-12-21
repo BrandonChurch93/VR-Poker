@@ -1,0 +1,113 @@
+2026-12-21T10:40:29,441397084+00:00
+04558ed03a54a82bb3687d14c869b74be0e0c641
+102dab14859aff35d4e47778cfc1f4b4ae4134a2
+9a39343b12515505fcd8cb11b4c45b3a9e29d3ca9b45815f2f29ce1fba76563b  tests/B16218/knock.test.ts
+15
+17313435648
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16218/knock.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/hc[39m
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / obscured: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"obscured","start":4810,"blocked":[5055,5056,5842,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / strike: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"strike","start":4810,"blocked":[5055,5842],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / middle: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"middle","start":4810,"blocked":[5056,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / lift: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"lift","start":4810,"blocked":[5058,5845],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / after: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"after","start":4810,"blocked":[5059,5846],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / viewer: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"viewer","start":4810,"blocked":[],"gaps":[5058,5845],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / obscured: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"obscured","start":4810,"blocked":[5055,5056,5842,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / strike: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"strike","start":4810,"blocked":[5055,5842],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / middle: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"middle","start":4810,"blocked":[5056,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / lift: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"lift","start":4810,"blocked":[5058,5845],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / after: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"after","start":4810,"blocked":[5059,5846],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / viewer: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"viewer","start":4810,"blocked":[],"gaps":[5058,5845],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16218/knock.test.ts [2m([22m[2m12 tests[22m[2m | [22m[31m8 failed[39m[2m)[22m[33m 91692[2mms[22m[39m
+[31m   [31m×[31m controller / obscured: only an uninterrupted tap checks or keeps five[39m[33m 10551[2mms[22m[39m
+[31m   [31m×[31m controller / strike: only an uninterrupted tap checks or keeps five[39m[33m 8023[2mms[22m[39m
+[31m   [31m×[31m controller / middle: only an uninterrupted tap checks or keeps five[39m[33m 7624[2mms[22m[39m
+[31m   [31m×[31m controller / lift: only an uninterrupted tap checks or keeps five[39m[33m 7335[2mms[22m[39m
+   [33m[2m✓[22m[39m controller / after: only an uninterrupted tap checks or keeps five [33m 7181[2mms[22m[39m
+   [33m[2m✓[22m[39m controller / viewer: only an uninterrupted tap checks or keeps five [33m 7193[2mms[22m[39m
+[31m   [31m×[31m tracked / obscured: only an uninterrupted tap checks or keeps five[39m[33m 7395[2mms[22m[39m
+[31m   [31m×[31m tracked / strike: only an uninterrupted tap checks or keeps five[39m[33m 7290[2mms[22m[39m
+[31m   [31m×[31m tracked / middle: only an uninterrupted tap checks or keeps five[39m[33m 7381[2mms[22m[39m
+[31m   [31m×[31m tracked / lift: only an uninterrupted tap checks or keeps five[39m[33m 7193[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked / after: only an uninterrupted tap checks or keeps five [33m 7192[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked / viewer: only an uninterrupted tap checks or keeps five [33m 7287[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 8 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16218/knock.test.ts[2m > [22mcontroller / obscured: only an uninterrupted tap checks or keeps five
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16218/knock.test.ts[2m > [22mcontroller / strike: only an uninterrupted tap checks or keeps five
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16218/knock.test.ts[2m > [22mcontroller / middle: only an uninterrupted tap checks or keeps five
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16218/knock.test.ts[2m > [22mcontroller / lift: only an uninterrupted tap checks or keeps five
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16218/knock.test.ts[2m > [22mtracked / obscured: only an uninterrupted tap checks or keeps five
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16218/knock.test.ts[2m > [22mtracked / strike: only an uninterrupted tap checks or keeps five
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16218/knock.test.ts[2m > [22mtracked / middle: only an uninterrupted tap checks or keeps five
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16218/knock.test.ts[2m > [22mtracked / lift: only an uninterrupted tap checks or keeps five
+[31m[1mAssertionError[22m: visibility must cancel only unfinished taps
++ actual - expected
+
+  [
++   false,
++   false
+-   true,
+-   true
+  ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   true,[39m
+[32m-   true,[39m
+[31m+   false,[39m
+[31m+   false,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16218/knock.test.ts:[2m149:12[22m[39m
+    [90m147|[39m     assert.deepEqual(blocked,trials.flatMap(({at}) => edge === "viewer…
+    [90m148|[39m       [at[33m,[39mat[33m+[39m[34m1[39m] [33m:[39m [at[33m+[39m({strike[33m:[39m[34m0[39m[33m,[39mmiddle[33m:[39m[34m1[39m[33m,[39mlift[33m:[39m[34m3[39m[33m,[39mafter[33m:[39m[34m4[39m})[edge]]))[33m;[39m
+    [90m149|[39m     assert.deepEqual(trials.map(t => t.interrupted),[negative,negative…
+    [90m   |[39m            [31m^[39m
+    [90m150|[39m   } [35mfinally[39m {
+    [90m151|[39m     console.log("B16218 " + JSON.stringify({kind,edge,start:n.startTic…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 10:40:32
+[2m   Duration [22m 95.78s[2m (transform 3.13s, setup 0ms, import 3.92s, tests 91.69s, environment 0ms)[22m
+
+
+real	1m38.657s
+user	1m57.012s
+sys	0m2.468s

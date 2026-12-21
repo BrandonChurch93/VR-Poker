@@ -1,0 +1,136 @@
+04558ed03a54a82bb3687d14c869b74be0e0c641
+102dab14859aff35d4e47778cfc1f4b4ae4134a2
+9a39343b12515505fcd8cb11b4c45b3a9e29d3ca9b45815f2f29ce1fba76563b  tests/B16218/knock.test.ts
+1ada364dcf73be487686a0f52b5dffca23d71aae78cac0573134f96ba383575c  src/hands/system.ts
+7203d8fbf85c7b2977316b222d3609564e6fe8344b0b4a583f67565707906db9  src/hands/state.ts
+2026-12-21T10:42:14,961826264+00:00
+15
+17313423360
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m9.291s
+user	0m29.003s
+sys	0m4.267s
+2026-12-21T10:42:24,493328233+00:00
+15
+17313423360
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16218/knock.test.ts tests/hands.gestures.test.ts tests/hands.knock-or-take.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/hc[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.gestures.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2685[2mms[22m[39m
+     [33m[2m✓[22m[39m detects glance angle and distance thresholds accurately for watch.up [33m 1086[2mms[22m[39m
+     [33m[2m✓[22m[39m produces bit-exact identical world.hands, world.things, moves, and presses across two independent full gesture runs [33m 649[2mms[22m[39m
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / obscured: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"obscured","start":4810,"blocked":[5055,5056,5842,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / strike: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"strike","start":4810,"blocked":[5055,5842],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / middle: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"middle","start":4810,"blocked":[5056,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / lift: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"lift","start":4810,"blocked":[5058,5845],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / after: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"after","start":4810,"blocked":[5059,5846],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mcontroller / viewer: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"controller","edge":"viewer","start":4810,"blocked":[],"gaps":[5058,5845],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / obscured: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"obscured","start":4810,"blocked":[5055,5056,5842,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / strike: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"strike","start":4810,"blocked":[5055,5842],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / middle: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"middle","start":4810,"blocked":[5056,5843],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / lift: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"lift","start":4810,"blocked":[5058,5845],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":true,"fresh":5099},{"what":"draw","at":5842,"interrupted":true,"fresh":5886}],"contacts":[5055,5099,5842,5886],"sounds":[5055,5099,5842,5886],"lifts":[5102,5889],"moves":[5102,5889],"decisions":[[5102,"check"],[5889,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / after: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"after","start":4810,"blocked":[5059,5846],"gaps":[],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+[90mstdout[2m | tests/B16218/knock.test.ts[2m > [22m[2mtracked / viewer: only an uninterrupted tap checks or keeps five
+[22m[39mB16218 {"kind":"tracked","edge":"viewer","start":4810,"blocked":[],"gaps":[5058,5845],"trials":[{"what":"turn","at":5055,"interrupted":false,"fresh":null},{"what":"draw","at":5842,"interrupted":false,"fresh":null}],"contacts":[5055,5842],"sounds":[5055,5842],"lifts":[5058,5845],"moves":[5058,5845],"decisions":[[5058,"check"],[5845,"swap:0"]]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16218/knock.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 93355[2mms[22m[39m
+   [33m[2m✓[22m[39m controller / obscured: only an uninterrupted tap checks or keeps five [33m 10779[2mms[22m[39m
+   [33m[2m✓[22m[39m controller / strike: only an uninterrupted tap checks or keeps five [33m 8443[2mms[22m[39m
+   [33m[2m✓[22m[39m controller / middle: only an uninterrupted tap checks or keeps five [33m 7551[2mms[22m[39m
+   [33m[2m✓[22m[39m controller / lift: only an uninterrupted tap checks or keeps five [33m 7233[2mms[22m[39m
+   [33m[2m✓[22m[39m controller / after: only an uninterrupted tap checks or keeps five [33m 7327[2mms[22m[39m
+   [33m[2m✓[22m[39m controller / viewer: only an uninterrupted tap checks or keeps five [33m 7309[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked / obscured: only an uninterrupted tap checks or keeps five [33m 7491[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked / strike: only an uninterrupted tap checks or keeps five [33m 7677[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked / middle: only an uninterrupted tap checks or keeps five [33m 7190[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked / lift: only an uninterrupted tap checks or keeps five [33m 7397[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked / after: only an uninterrupted tap checks or keeps five [33m 7423[2mms[22m[39m
+   [33m[2m✓[22m[39m tracked / viewer: only an uninterrupted tap checks or keeps five [33m 7489[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.knock-or-take.test.ts [2m([22m[2m51 tests[22m[2m)[22m[33m 181774[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist brought down on the felt beside the player's glass knocks and takes nothing, however the fist is made [33m 1058[2mms[22m[39m
+     [33m[2m✓[22m[39m a hand that closes on the glass from over the same spots takes it, stopped or still arriving [33m 937[2mms[22m[39m
+     [33m[2m✓[22m[39m beside the player's cards, the house card and his roll: the fist knocks, the hand that closes on the thing takes it [33m 1722[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: left box, the near half [33m 5317[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: left box, the far half [33m 5521[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: right box, the near half [33m 5316[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: right box, the far half [33m 5129[2mms[22m[39m
+     [33m[2m✓[22m[39m a reach at the knock's speed for a stack of his, his cards, the house card, his roll and his glass sends no knock move [33m 419[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the near half [33m 4739[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes and stays down sends none, at every spot: left box, the near half [33m 4146[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the far half [33m 3554[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes and stays down sends none, at every spot: left box, the far half [33m 4099[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the near half [33m 3530[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes and stays down sends none, at every spot: right box, the near half [33m 4116[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the far half [33m 3305[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes and stays down sends none, at every spot: right box, the far half [33m 4141[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the near half [33m 5797[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist that strikes and stays down sends none, at every spot: left box, the near half [33m 6445[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the far half [33m 5501[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist that strikes and stays down sends none, at every spot: left box, the far half [33m 6305[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the near half [33m 5465[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist that strikes and stays down sends none, at every spot: right box, the near half [33m 6308[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the far half [33m 5471[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist that strikes and stays down sends none, at every spot: right box, the far half [33m 6322[2mms[22m[39m
+     [33m[2m✓[22m[39m a fist rapped on the same bare felt sends exactly one, on the lift and not on the strike [33m 369[2mms[22m[39m
+     [33m[2m✓[22m[39m the move follows the lift: a hand down longer comes later, and a lift later than the time sends none [33m 10221[2mms[22m[39m
+     [33m[2m✓[22m[39m a hand lowered through the table to the lap sends none, open or fist; one that dips under the felt and comes back above it sends one [33m 1021[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: left box, the near half [33m 6919[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: left box, the far half [33m 7171[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: right box, the near half [33m 6190[2mms[22m[39m
+     [33m[2m✓[22m[39m an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: right box, the far half [33m 6539[2mms[22m[39m
+       [33m[2m✓[22m[39m rapped on the middle of each of his five cards and of the house card and lifted: one knock move, on the lift [33m 506[2mms[22m[39m
+       [33m[2m✓[22m[39m an open hand tapped on the same cards and lifted sends none [33m 318[2mms[22m[39m
+       [33m[2m✓[22m[39m a fist that raps a card and stays down, or lifts late, sends none [33m 1422[2mms[22m[39m
+       [33m[2m✓[22m[39m a card that moves more than 2 mm under the fist between the strike and the lift: none; 1 mm: one [33m 1123[2mms[22m[39m
+     [33m[2m✓[22m[39m a touch on a card of his, or a slide of it past the line, sends no knock move, the hand landing on the card or on the felt beside it [33m 7123[2mms[22m[39m
+     [33m[2m✓[22m[39m while a check would be legal, names the hand for one tick, on the lift, and sends no move: every spot of the left box that lands on a card of his [33m 5431[2mms[22m[39m
+     [33m[2m✓[22m[39m while a check would be legal, names the hand for one tick, on the lift, and sends no move: every spot of the right box that lands on a card of his [33m 5383[2mms[22m[39m
+     [33m[2m✓[22m[39m raises nothing while no check is legal: a bet to answer, another man's turn, no turn at all [33m 8211[2mms[22m[39m
+     [33m[2m✓[22m[39m a touch (the hand set down on a card for 6 ticks and lifted) is the same movement: named once while a check is legal, never while it is not; a slide past the line is never named [33m 3526[2mms[22m[39m
+     [33m[2m✓[22m[39m a hand that stays down on his cards, comes up late or closes there is not named; a fist's rap there still sends its one move and is not named [33m 3134[2mms[22m[39m
+     [33m[2m✓[22m[39m a tap that lands on bare felt beside his cards with a fingertip on one sends no move, and is named once while a check is legal and never while it is not [33m 1613[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m73 passed[39m[22m[90m (73)[39m
+[2m   Start at [22m 10:42:27
+[2m   Duration [22m 185.29s[2m (transform 6.90s, setup 0ms, import 10.21s, tests 277.81s, environment 0ms)[22m
+
+
+real	3m7.705s
+user	5m14.973s
+sys	0m4.836s
+2026-12-21T10:45:32,400678548+00:00
+
+real	3m17.551s
+user	5m44.320s
+sys	0m9.286s
