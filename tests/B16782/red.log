@@ -1,0 +1,89 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/joint[39m
+
+[90mstdout[2m | tests/B16782/chain.test.ts[2m > [22m[2mD1.m07 protects the third turn: normal
+[22m[39m{
+  mode: [32m'normal'[39m,
+  due: [ [33m0[39m, [33m146[39m, [33m211[39m ],
+  times: [ [33m72[39m, [33m187.99999999999997[39m, [33m211[39m ],
+  last: [33m226.81999999999996[39m,
+  first: [33m217.06[39m,
+  gapTicks: [33m-9.759999999999962[39m,
+  waiting: [33m0[39m
+}
+
+[90mstdout[2m | tests/B16782/chain.test.ts[2m > [22m[2mD1.m07 protects the third turn: sparse
+[22m[39m{
+  mode: [32m'sparse'[39m,
+  due: [ [33m0[39m, [33m146[39m, [33m211[39m ],
+  times: [ [33m72[39m, [33m187.99999999999997[39m, [33m211[39m ],
+  last: [33m226.81999999999996[39m,
+  first: [33m217.06[39m,
+  gapTicks: [33m-9.759999999999962[39m,
+  waiting: [33m0[39m
+}
+
+[90mstdout[2m | tests/B16782/chain.test.ts[2m > [22m[2mB12.m01 protects the third turn: normal
+[22m[39m{
+  mode: [32m'normal'[39m,
+  due: [ [33m0[39m, [33m148[39m, [33m438[39m ],
+  times: [ [33m90[39m, [33m193[39m, [33m438[39m ],
+  last: [33m463.59999999999997[39m,
+  first: [33m439.8[39m,
+  gapTicks: [33m-23.799999999999955[39m,
+  waiting: [33m1[39m
+}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16782/chain.test.ts [2m([22m[2m18 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 197[2mms[22m[39m
+[31m   [31m×[31m D1.m07 protects the third turn: normal[39m[32m 131[2mms[22m[39m
+[31m   [31m×[31m D1.m07 protects the third turn: sparse[39m[32m 5[2mms[22m[39m
+   [32m✓[39m D1.m07 does not defer the third turn: cancel[32m 4[2mms[22m[39m
+   [32m✓[39m D1.m07 does not defer the third turn: silent[32m 3[2mms[22m[39m
+   [32m✓[39m D1.m07 does not defer the third turn: other[32m 3[2mms[22m[39m
+   [32m✓[39m D1.m07 does not defer the third turn: interrupt[32m 3[2mms[22m[39m
+   [32m✓[39m D1.m07 does not defer the third turn: caughtUp[32m 3[2mms[22m[39m
+   [32m✓[39m D1.m07 leaves the decoded exchange on time[32m 3[2mms[22m[39m
+[31m   [31m×[31m B12.m01 protects the third turn: normal[39m[32m 5[2mms[22m[39m
+   [32m✓[39m B12.m01 does not defer the third turn: cancel[32m 3[2mms[22m[39m
+   [32m✓[39m B12.m01 does not defer the third turn: silent[32m 3[2mms[22m[39m
+   [32m✓[39m B12.m01 does not defer the third turn: other[32m 7[2mms[22m[39m
+   [32m✓[39m B12.m01 does not defer the third turn: interrupt[32m 3[2mms[22m[39m
+   [32m✓[39m B12.m01 does not defer the third turn: caughtUp[32m 4[2mms[22m[39m
+   [32m✓[39m B12.m01 leaves the decoded exchange on time[32m 3[2mms[22m[39m
+   [32m✓[39m a scripted B2.02 cut-in stays put[32m 2[2mms[22m[39m
+   [32m✓[39m B12 tail with no verified causal speech chain: ordinary[32m 4[2mms[22m[39m
+   [32m✓[39m B12 tail with no verified causal speech chain: unchecked[32m 8[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16782/chain.test.ts[2m > [22mD1.m07 protects the third turn: normal
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16782/chain.test.ts[2m > [22mD1.m07 protects the third turn: sparse
+[31m[1mAssertionError[22m: expected -9.759999999999962 to be greater than or equal to -1e-8[39m
+[36m [2m❯[22m tests/B16782/chain.test.ts:[2m81:26[22m[39m
+    [90m 79|[39m       [34mexpect[39m(times[[34m0[39m])[33m.[39m[34mtoBeCloseTo[39m(c[33m.[39mdecode[33m,[39m [34m8[39m)[33m;[39m
+    [90m 80|[39m       [34mexpect[39m(times[[34m1[39m])[33m.[39m[34mtoBeCloseTo[39m(c[33m.[39mmiddle[33m,[39m [34m8[39m)[33m;[39m
+    [90m 81|[39m       [34mexpect[39m(first[33m-[39mlast)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([33m-[39m[34m1e-8[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m 82|[39m       [34mexpect[39m(first[33m-[39mlast)[33m.[39m[34mtoBeLessThan[39m([34m1[39m)[33m;[39m
+    [90m 83|[39m       starts[33m.[39m[34mforEach[39m((s[33m,[39mi) [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16782/chain.test.ts[2m > [22mB12.m01 protects the third turn: normal
+[31m[1mAssertionError[22m: expected -23.799999999999955 to be greater than or equal to -1e-8[39m
+[36m [2m❯[22m tests/B16782/chain.test.ts:[2m81:26[22m[39m
+    [90m 79|[39m       [34mexpect[39m(times[[34m0[39m])[33m.[39m[34mtoBeCloseTo[39m(c[33m.[39mdecode[33m,[39m [34m8[39m)[33m;[39m
+    [90m 80|[39m       [34mexpect[39m(times[[34m1[39m])[33m.[39m[34mtoBeCloseTo[39m(c[33m.[39mmiddle[33m,[39m [34m8[39m)[33m;[39m
+    [90m 81|[39m       [34mexpect[39m(first[33m-[39mlast)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([33m-[39m[34m1e-8[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m 82|[39m       [34mexpect[39m(first[33m-[39mlast)[33m.[39m[34mtoBeLessThan[39m([34m1[39m)[33m;[39m
+    [90m 83|[39m       starts[33m.[39m[34mforEach[39m((s[33m,[39mi) [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m15 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 17:16:06
+[2m   Duration [22m 2.87s[2m (transform 1.96s, setup 0ms, import 2.51s, tests 197ms, environment 0ms)[22m
+

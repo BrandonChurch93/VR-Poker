@@ -1,0 +1,62 @@
+
+ RUN  v4.1.12 /home/user/workspace/joint
+
+stdout | tests/B16782/chain.test.ts > D1.m07 protects the third turn: normal
+{
+  mode: [32m'normal'[39m,
+  due: [ [33m0[39m, [33m146[39m, [33m211[39m ],
+  times: [ [33m72[39m, [33m187.99999999999997[39m, [33m221[39m ],
+  last: [33m226.81999999999996[39m,
+  first: [33m227.06[39m,
+  gapTicks: [33m0.24000000000003752[39m,
+  waiting: [33m0[39m
+}
+
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 protects the third turn: normal 127ms
+stdout | tests/B16782/chain.test.ts > D1.m07 protects the third turn: sparse
+{
+  mode: [32m'sparse'[39m,
+  due: [ [33m0[39m, [33m146[39m, [33m211[39m ],
+  times: [ [33m72[39m, [33m187.99999999999997[39m, [33m221[39m ],
+  last: [33m226.81999999999996[39m,
+  first: [33m227.06[39m,
+  gapTicks: [33m0.24000000000003752[39m,
+  waiting: [33m0[39m
+}
+
+stdout | tests/B16782/chain.test.ts > B12.m01 protects the third turn: normal
+{
+  mode: [32m'normal'[39m,
+  due: [ [33m0[39m, [33m148[39m, [33m438[39m ],
+  times: [ [33m90[39m, [33m193[39m, [33m462[39m ],
+  last: [33m463.59999999999997[39m,
+  first: [33m463.8[39m,
+  gapTicks: [33m0.20000000000004547[39m,
+  waiting: [33m1[39m
+}
+
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 protects the third turn: sparse 4ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 does not defer the third turn: cancel 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 does not defer the third turn: silent 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 does not defer the third turn: other 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 does not defer the third turn: interrupt 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 does not defer the third turn: caughtUp 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 leaves the decoded exchange on time 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 protects the third turn: normal 5ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 does not defer the third turn: cancel 7ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 does not defer the third turn: silent 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 does not defer the third turn: other 5ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 does not defer the third turn: interrupt 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 does not defer the third turn: caughtUp 5ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 leaves the decoded exchange on time 5ms
+ ✓ |unit| tests/B16782/chain.test.ts > a scripted B2.02 cut-in stays put 4ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12 tail with no verified causal speech chain: ordinary 5ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12 tail with no verified causal speech chain: unchecked 7ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  10:16:35
+   Duration  3.05s (transform 2.07s, setup 0ms, import 2.67s, tests 201ms, environment 0ms)
+
+vitest=0
+tsc=0
