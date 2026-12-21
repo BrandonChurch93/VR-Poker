@@ -1,0 +1,173 @@
+Mon Dec 21 12:53:52 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16471592960 9656209408  64% /
+457cd2e72cf32e5102dbb8ace374dcd413c9cbea
+100644 blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532	public/assets/men/vince-head.film.glb
+100644 blob b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896	public/assets/men/vince-head.rough.glb
+cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f  public/assets/men/vince-head.rough.glb
+29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843  public/assets/men/vince-head.film.glb
+0bcd2f5a90fb7dbee58d2509cc6a41c17b9a58574c4939bacc5f203efc2892cd  /tmp/B16387-final.log
+5b548232b91d2606a52e1a5b38d5481555feb0bd0e0753a226778bff59989622  tests/B16392/contact.test.ts
+b6f17f103778613061981e92fbd4b022b94a242cfa3699dd89ed9187b6af2ba0  tests/B16392/mesh.test.ts
+89dd0c3c1b32bb539d71d914e6a2d8d96b073a1d2b6bbd08b28eb36753976596  tests/B16392/poses.ts
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Mon Dec 21 12:53:52 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16485130240 9642672128  64% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16392 --maxWorkers=1 --reporter=verbose --no-color
+
+
+ RUN  v4.1.12 /home/user/workspace/B16355
+
+stdout | tests/B16392/mesh.test.ts > rough: archived metal enters Vince's actual side hair
+rough triangles [33m633[39m matrix [ [33m1[39m, [33m0[39m, [33m0[39m, [33m0[39m, [33m0[39m, [33m1[39m, [33m0[39m, [33m0[39m, [33m0[39m, [33m0[39m, [33m1[39m, [33m0[39m, [33m0[39m, [33m0[39m, [33m0.10773000121116638[39m, [33m1[39m ]
+metal {"tier":"rough","tick":1165,"nearest":0.026828332076610756,"depth":-0.026747365737151377,"witness":{"i":5019,"p":[-0.11959735785007476,0.05465408532381058,-0.0010285794520378116],"ball":{"p":{"x":-0.14825812256778434,"y":0.05237976028240128,"z":0.006606456874133802},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1166,"nearest":0.02269125675884584,"depth":-0.02261094932953271,"witness":{"i":5019,"p":[-0.1192134512735301,0.053413608828308465,-0.000012936063535187378],"ball":{"p":{"x":-0.14369083493246979,"y":0.05187826483931096,"z":0.007364132026730334},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1167,"nearest":0.01859156687783936,"depth":-0.018508698973597117,"witness":{"i":5019,"p":[-0.11873845418325313,0.05243066833508268,0.0013022878148523903],"ball":{"p":{"x":-0.1391240577724301,"y":0.05170642264612779,"z":0.008123340961088936},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1168,"nearest":0.014519801536758149,"depth":-0.014436933632515903,"witness":{"i":5019,"p":[-0.11803021446935591,0.0517920681629794,0.003351148941190303],"ball":{"p":{"x":-0.13455666347864292,"y":0.05120492786093489,"z":0.008880923250682123},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1169,"nearest":0.010448074386405017,"depth":-0.010365206482162784,"witness":{"i":5019,"p":[-0.11732194545565067,0.05115346877167089,0.005400097716714661],"ball":{"p":{"x":-0.1299892760816138,"y":0.05070343257057009,"z":0.009638605300886362},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1170,"nearest":0.006394876154939999,"depth":-0.00629553753015499,"witness":{"i":5019,"p":[-0.11666667095628556,0.05042537535085859,0.007281163204681571],"ball":{"p":{"x":-0.12542188178782673,"y":0.05020193778537719,"z":0.010396187590479524},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1171,"nearest":0.004904994683299631,"depth":-0.0047843365866346585,"witness":{"i":5815,"p":[-0.11608166681317375,0.05038254483974186,0.008654064756914381],"ball":{"p":{"x":-0.12324216023890439,"y":0.05043841011959488,"z":0.011706950124004713},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1172,"nearest":0.005155739606067798,"depth":-0.00501356328669301,"witness":{"i":5816,"p":[-0.11521946043671498,0.05180616775809376,0.011115483655757315],"ball":{"p":{"x":-0.1227816535042088,"y":0.05063515512591066,"z":0.013494382975831633},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1173,"nearest":0.005202204275335555,"depth":-0.005063203054675971,"witness":{"i":5816,"p":[-0.11469083941446638,0.051873105034709606,0.012828846887175433],"ball":{"p":{"x":-0.12227170065916702,"y":0.05085680418260466,"z":0.015380888984700967},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1174,"nearest":0.005297850252863786,"depth":-0.005154742517982043,"witness":{"i":5002,"p":[-0.11389451553589405,0.052590166422442575,0.015563994420170466],"ball":{"p":{"x":-0.12170570230651355,"y":0.05110552582081871,"z":0.01737535552527708},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1175,"nearest":0.0049830229029200375,"depth":-0.004839915168038306,"witness":{"i":5002,"p":[-0.11350592582688596,0.053188526606521055,0.017730153672910972],"ball":{"p":{"x":-0.12101554878657127,"y":0.05176120301585094,"z":0.0194715841805457},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1176,"nearest":0.005169298634657542,"depth":-0.0050261908997758144,"witness":{"i":5002,"p":[-0.11395736723366552,0.05293787217351301,0.015577946207719932],"ball":{"p":{"x":-0.12164541820971395,"y":0.05147663549315001,"z":0.01736075295924594},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1177,"nearest":0.00509673953467477,"depth":-0.00496158657699329,"witness":{"i":5816,"p":[-0.11476654441635377,0.05204087331082328,0.012670775014748777],"ball":{"p":{"x":-0.12221259199239018,"y":0.05122170569406068,"z":0.015367476839943687},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1178,"nearest":0.00504491067173452,"depth":-0.004902734352359734,"witness":{"i":5816,"p":[-0.11526610037599119,0.052148966812267834,0.011135964470924315],"ball":{"p":{"x":-0.12272370703555278,"y":0.0509941494826577,"z":0.013481963211431521},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1179,"nearest":0.004794334019853371,"depth":-0.0046736759231883855,"witness":{"i":5815,"p":[-0.11606756047219928,0.05110002647652716,0.00867402163116756],"ball":{"p":{"x":-0.12312626167141513,"y":0.05115509758607892,"z":0.011683507754611657},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1180,"nearest":0.0064059315486482814,"depth":-0.006286410769899737,"witness":{"i":5019,"p":[-0.1168315455878847,0.05127724622693375,0.006878863880322588],"ball":{"p":{"x":-0.12542389592529418,"y":0.05127782391152924,"z":0.010401496465876955},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1181,"nearest":0.010415439480857505,"depth":-0.010332571576615272,"witness":{"i":5019,"p":[-0.11735489043874849,0.05222825600803509,0.005415756098859841],"ball":{"p":{"x":-0.1299912902190813,"y":0.05177931869672214,"z":0.00964391417628382},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1182,"nearest":0.014487166631210609,"depth":-0.014404298726968363,"witness":{"i":5019,"p":[-0.11806315945245373,0.05286685539934358,0.0033668073233354924],"ball":{"p":{"x":-0.13455867761611037,"y":0.05228081398708694,"z":0.008886232126079582},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"rough","tick":1183,"nearest":0.018547503221219983,"depth":-0.018464635316977736,"witness":{"i":5019,"p":[-0.1187829365066488,0.053881846297066945,0.0013234297658549828],"ball":{"p":{"x":-0.13912677726127984,"y":0.05315908432934435,"z":0.008130509005813549},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+rough proven ticks [33m0[39m
+
+stdout | tests/B16392/mesh.test.ts > film: archived metal enters Vince's actual side hair
+film triangles [33m2738[39m matrix [ [33m1[39m, [33m0[39m, [33m0[39m, [33m0[39m, [33m0[39m, [33m1[39m, [33m0[39m, [33m0[39m, [33m0[39m, [33m0[39m, [33m1[39m, [33m0[39m, [33m0[39m, [33m0[39m, [33m0.10773000121116638[39m, [33m1[39m ]
+metal {"tier":"film","tick":1165,"nearest":0.02683948300955705,"depth":-0.026826136938950168,"witness":{"i":21971,"p":[-0.11898823093431132,0.05143420089668528,0.00095156466350426],"ball":{"p":{"x":-0.14825812256778434,"y":0.05237976028240128,"z":0.006606456874133802},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1166,"nearest":0.022488355701722165,"depth":-0.02247729739486641,"witness":{"i":21971,"p":[-0.11876065491031286,0.050618721625407426,0.002265861976838485],"ball":{"p":{"x":-0.14369083493246979,"y":0.05187826483931096,"z":0.007364132026730334},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1167,"nearest":0.01818245018479301,"depth":-0.01817125068893412,"witness":{"i":21971,"p":[-0.11855793222161609,0.049892299977180275,0.003436626279794581],"ball":{"p":{"x":-0.1391240577724301,"y":0.05170642264612779,"z":0.008123340961088936},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1168,"nearest":0.013966620409859869,"depth":-0.013930331632332225,"witness":{"i":21795,"p":[-0.1183960712057497,0.04983961677783314,0.004022187590408697],"ball":{"p":{"x":-0.13455666347864292,"y":0.05120492786093489,"z":0.008880923250682123},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1169,"nearest":0.009792159757183169,"depth":-0.009750756954175615,"witness":{"i":21795,"p":[-0.11780414808390285,0.04995766850146342,0.005957804499825833],"ball":{"p":{"x":-0.1299892760816138,"y":0.05070343257057009,"z":0.009638605300886362},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1170,"nearest":0.005630391012172195,"depth":-0.005583026667640425,"witness":{"i":21796,"p":[-0.11721306171141534,0.04997648023613048,0.00789963223879601],"ball":{"p":{"x":-0.12542188178782673,"y":0.05020193778537719,"z":0.010396187590479524},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1171,"nearest":0.003936885433676859,"depth":-0.0038861809494918223,"witness":{"i":21795,"p":[-0.11665713874472115,0.05018642528509429,0.00970857987966292],"ball":{"p":{"x":-0.12324216023890439,"y":0.05043841011959488,"z":0.011706950124004713},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1172,"nearest":0.004217117514311552,"depth":-0.004004575095888966,"witness":{"i":21623,"p":[-0.11640891074857224,0.05134310535198919,0.010674626156206055],"ball":{"p":{"x":-0.1227816535042088,"y":0.05063515512591066,"z":0.013494382975831633},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1173,"nearest":0.004538674216520284,"depth":-0.004322933330102059,"witness":{"i":21623,"p":[-0.1157014467339881,0.05169629365905228,0.01225800997091827],"ball":{"p":{"x":-0.12227170065916702,"y":0.05085680418260466,"z":0.015380888984700967},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1174,"nearest":0.004839087621458499,"depth":-0.004630334902673524,"witness":{"i":21625,"p":[-0.1148710045942096,0.051763517897884144,0.014047298384105364],"ball":{"p":{"x":-0.12170570230651355,"y":0.05110552582081871,"z":0.01737535552527708},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1175,"nearest":0.005226775599360654,"depth":-0.005012422299699294,"witness":{"i":21625,"p":[-0.1144472818348966,0.051357472542240004,0.014837201392158623],"ball":{"p":{"x":-0.12298480695671131,"y":0.05199189248179461,"z":0.019743053038241164},"r":0.004854654483152485}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1176,"nearest":0.004747927772349411,"depth":-0.004545506693809402,"witness":{"i":21625,"p":[-0.11493081049380718,0.051820828739083925,0.013935808361553684],"ball":{"p":{"x":-0.12164541820971395,"y":0.05147663549315001,"z":0.01736075295924594},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1177,"nearest":0.0044369600996631555,"depth":-0.004222348714498031,"witness":{"i":21623,"p":[-0.11573258420707006,0.05204966430951508,0.012287492329090295],"ball":{"p":{"x":-0.12221259199239018,"y":0.05122170569406068,"z":0.015367476839943687},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1178,"nearest":0.004118676030982926,"depth":-0.003912163922934765,"witness":{"i":21623,"p":[-0.11637677184211302,0.0516257693101305,0.010818228963924847],"ball":{"p":{"x":-0.12272370703555278,"y":0.0509941494826577,"z":0.013481963211431521},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1179,"nearest":0.0038042106383632457,"depth":-0.003783441224997852,"witness":{"i":21798,"p":[-0.1164633274608994,0.05104164565656508,0.010415631096955643],"ball":{"p":{"x":-0.12312626167141513,"y":0.05115509758607892,"z":0.011683507754611657},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1180,"nearest":0.005701787283688766,"depth":-0.005669162456537192,"witness":{"i":21795,"p":[-0.11718311299252772,0.050169076427144285,0.00794903782836051],"ball":{"p":{"x":-0.12542389592529418,"y":0.05127782391152924,"z":0.010401496465876955},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1181,"nearest":0.009893310626042054,"depth":-0.009860685798890469,"witness":{"i":21795,"p":[-0.11776610461822198,0.05013449394018149,0.006005696513389488],"ball":{"p":{"x":-0.1299912902190813,"y":0.05177931869672214,"z":0.00964391417628382},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1182,"nearest":0.014084799255313,"depth":-0.014052174428161413,"witness":{"i":21795,"p":[-0.11834912234492218,0.050099916398040095,0.004062265257948471],"ball":{"p":{"x":-0.13455867761611037,"y":0.05228081398708694,"z":0.008886232126079582},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+metal {"tier":"film","tick":1183,"nearest":0.018356428837666482,"depth":-0.018335795168719488,"witness":{"i":21971,"p":[-0.1186674116895527,0.05028460069130754,0.0028043603317115407],"ball":{"p":{"x":-0.13912677726127984,"y":0.05315908432934435,"z":0.008130509005813549},"r":0.0030000000000000027}},"hits":[],"boxes":0,"front":0}
+film proven ticks [33m0[39m
+
+ × |unit| tests/B16392/mesh.test.ts > rough: archived metal enters Vince's actual side hair 105ms
+   → expected 0 to be greater than 0
+ × |unit| tests/B16392/mesh.test.ts > film: archived metal enters Vince's actual side hair 201ms
+   → expected 0 to be greater than 0
+stdout | tests/B16392/contact.test.ts > Vince outside the centre gate: inward
+reader {"test":"inward","start":603,"uses":[],"loops":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}}
+
+stdout | tests/B16392/contact.test.ts > Vince outside the centre gate: outside
+reader {"test":"outside","start":603,"uses":[],"loops":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}}
+
+stdout | tests/B16392/contact.test.ts > Vince outside the centre gate: skin
+reader {"test":"skin","start":603,"uses":[],"loops":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}}
+
+stdout | tests/B16392/contact.test.ts > Vince outside the centre gate: off
+reader {"test":"off","start":603,"uses":[],"loops":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}}
+
+stdout | tests/B16392/contact.test.ts > Vince outside the centre gate: standing
+reader {"test":"standing","start":603,"uses":[],"loops":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}}
+
+stdout | tests/B16392/contact.test.ts > Vince outside the centre gate: withdrawal
+reader {"test":"withdrawal","start":603,"uses":[],"loops":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}}
+
+stdout | tests/B16392/contact.test.ts > Vince outside the centre gate: missing
+reader {"test":"missing","start":603,"uses":[],"loops":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}}
+
+stdout | tests/B16392/contact.test.ts > Vince outside the centre gate: unsettled
+reader {"test":"unsettled","start":603,"uses":[],"loops":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}}
+
+ × |unit| tests/B16392/contact.test.ts > Vince outside the centre gate: inward 36ms
+   → expected [] to deeply equal [ 'use.clippers.hair.vince' ]
+ ✓ |unit| tests/B16392/contact.test.ts > Vince outside the centre gate: outside 8ms
+ ✓ |unit| tests/B16392/contact.test.ts > Vince outside the centre gate: skin 6ms
+ ✓ |unit| tests/B16392/contact.test.ts > Vince outside the centre gate: off 8ms
+ ✓ |unit| tests/B16392/contact.test.ts > Vince outside the centre gate: standing 6ms
+ ✓ |unit| tests/B16392/contact.test.ts > Vince outside the centre gate: withdrawal 5ms
+ ✓ |unit| tests/B16392/contact.test.ts > Vince outside the centre gate: missing 4ms
+ ✓ |unit| tests/B16392/contact.test.ts > Vince outside the centre gate: unsettled 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16392/contact.test.ts > Vince outside the centre gate: inward
+AssertionError: expected [] to deeply equal [ 'use.clippers.hair.vince' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "use.clippers.hair.vince",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ tests/B16392/contact.test.ts:70:34
+     68|     console.log("reader",JSON.stringify({test,start,uses,loops,hair:w.…
+     69|     const yes=test==="inward";
+     70|     expect(uses.map(r=>r.event)).toEqual(yes?[event]:[]);
+       |                                  ^
+     71|     expect(w.shop.hair.vinceHairCut).toBe(yes);
+     72|     expect(w.shop.hair.vinceHairMask).toBe(yes?2:undefined);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/B16392/mesh.test.ts > rough: archived metal enters Vince's actual side hair
+ FAIL  |unit| tests/B16392/mesh.test.ts > film: archived metal enters Vince's actual side hair
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/B16392/mesh.test.ts:78:18
+     76|   }
+     77|   console.log(tier,"proven ticks",proven);
+     78|   expect(proven).toBeGreaterThan(0);
+       |                  ^
+     79| },90000);
+     80|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 7 passed (10)
+   Start at  12:53:55
+   Duration  4.34s (transform 2.52s, setup 0ms, import 3.62s, tests 386ms, environment 0ms)
+
+test exit 1
+Mon Dec 21 12:53:59 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16485089280 9642713088  64% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit 0
+Mon Dec 21 12:54:08 UTC 2026
