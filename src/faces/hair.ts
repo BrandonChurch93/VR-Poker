@@ -2,7 +2,7 @@
 // "A strip of hair is gone where they pass: Donnie's mullet and mustache, Vince's slicked hair, the grey at the
 // sides of Sal's head"; "Cut hair grows back. On Sal it grows a full head of luxurious hair").
 //
-// One call a draw, `applyHair(head, world.shop?.hair)`. It reads the six flags of `ShopHair`, and writes a head
+// One call a draw, `applyHair(head, world.shop?.hair)`. It reads the flags and strip mask of `ShopHair`, and writes a head
 // only on the draw a flag of that man changed: a night no clippers and no tonic touch writes nothing, keeps no
 // copy and leaves the head as its file has it (no rest look is changed by this file). Whatever it lays it takes
 // off again from the copy it kept, so the tonic and a new night give back the file's own points and colours.
@@ -13,7 +13,7 @@
 //   Donnie, mustache cut     his left half of the mustache: its paint turned to skin, its rise taken down
 //   Sal, salSidesCut         the hair at the sides of his head: its paint turned to skin, its rise taken down
 //   Sal, grown (not bald)    a shell of hair raised from his own scalp, on his head's own material
-//   Sal, salNewHairCut       a strip front to back through that shell
+//   Sal, salNewHairCut       the clipped strips of that shell (middle only in older nights)
 // Hair with a `_PART` of its own is found by it; hair that is paint alone is found by the masks of
 // hair.regions.json (hair.regions.tool.py reads them from the heads' pictures). No mesh is hidden and no point
 // of a face is moved but the mustache's and the sides' own.
@@ -76,7 +76,7 @@ const smooth = (a: number, b: number, x: number): number => {
 };
 
 interface KeptMesh { position: Float32Array; colorWas: THREE.BufferAttribute | THREE.InterleavedBufferAttribute | null; color: THREE.BufferAttribute | null }
-interface Kept { key: string; meshes: Map<THREE.Mesh, KeptMesh>; grown: THREE.Mesh | null; grownKey: string; unlaid: string[] }
+interface Kept { key: string; mask: number; meshes: Map<THREE.Mesh, KeptMesh>; grown: THREE.Mesh | null; grownMask: number; unlaid: string[] }
 const kept = new WeakMap<Head, Kept>();
 
 /** What is laid on this head now ("" as the file), and what was asked for that the head could not carry. */
@@ -233,7 +233,7 @@ const layPaintCut = (k: Kept, head: Head, mask: "mustacheCut" | "sides", inM: nu
 };
 
 /** Sal's new hair: his own scalp's triangles raised into a shell, thin at its rim, on his head's material. */
-const laySalGrown = (k: Kept, head: Head, strip: boolean): boolean => {
+const laySalGrown = (k: Kept, head: Head, mask: number): boolean => {
   const mesh = headMeshOf(head);
   if (!mesh) return false;
   const g = mesh.geometry;
@@ -244,8 +244,7 @@ const laySalGrown = (k: Kept, head: Head, strip: boolean): boolean => {
   const index = g.getIndex();
   const n = g.getAttribute("normal");
   if (!row || !scalp || !index || !n || !row.hairOverSkin) return false;
-  const key = strip ? "strip" : "whole";
-  if (!k.grown || k.grownKey !== key) {
+  if (!k.grown || k.grownMask !== mask) {
     const rest = k.meshes.get(mesh)?.position;
     const at = (i: number, c: 0 | 1 | 2): number => (rest ? rest[i * 3 + c]! : c === 0 ? p.getX(i) : c === 1 ? p.getY(i) : p.getZ(i));
     // The shell's own points, and its triangles: those of the scalp whose three corners are all scalp.
@@ -300,7 +299,12 @@ const laySalGrown = (k: Kept, head: Head, strip: boolean): boolean => {
       const up = smooth(-0.02, 0.09, y);
       const rise = Number.isFinite(far[j]!) ? Math.max(h.rimLeast, smooth(0, h.rim, far[j]!)) : 1;
       let tall = rise * (h.side + h.top * up + h.quiff * up * smooth(-0.05, 0.05, z) + h.comb * Math.sin(x * h.combPerM));
-      const cut = strip ? 1 - smooth(s.flatHalfWidth, s.halfWidth, Math.abs(x)) : 0;
+      // B15438: use the rest scalp's x, not the raised point or the turned head.
+      // Each side complements the original middle taper. Adjacent cuts leave no ridge.
+      const middle = (mask & 1) !== 0;
+      const side = (mask & (x < 0 ? 2 : 4)) !== 0;
+      const taper = smooth(s.flatHalfWidth, s.halfWidth, Math.abs(x));
+      const cut = middle ? (side ? 1 : 1 - taper) : (side ? taper : 0);
       tall = tall + (Math.min(tall, s.left) - tall) * cut;
       let dx = n.getX(i), dy = n.getY(i) + h.lift * up, dz = n.getZ(i);
       const len = Math.hypot(dx, dy, dz) || 1;
@@ -338,21 +342,21 @@ const laySalGrown = (k: Kept, head: Head, strip: boolean): boolean => {
     }
     // Which point of his head each point of the shell was raised from (a test reads it).
     k.grown.userData.fromPoints = from;
-    k.grownKey = key;
+    k.grownMask = mask;
   }
   k.grown.material = mesh.material;
   k.grown.visible = true;
   return true;
 };
 
-const lay = (k: Kept, head: Head, change: HairChange): boolean => {
+const lay = (k: Kept, head: Head, change: HairChange, mask: number): boolean => {
   switch (change) {
     case "vince.strip": return layVinceStrip(k, head);
     case "donnie.mullet": return layDonnieMullet(k, head);
     case "donnie.mustache": return layPaintCut(k, head, "mustacheCut", HAIR.donnie.mustacheIn, HAIR.donnie.mustacheShade);
     case "sal.sides": return layPaintCut(k, head, "sides", HAIR.sal.sidesIn, HAIR.sal.sidesShade);
-    case "sal.grown": return laySalGrown(k, head, false);
-    case "sal.grown.strip": return laySalGrown(k, head, true);
+    case "sal.grown":
+    case "sal.grown.strip": return laySalGrown(k, head, mask);
   }
 };
 
@@ -360,16 +364,22 @@ const lay = (k: Kept, head: Head, change: HairChange): boolean => {
  * Puts the shop's hair on a head. Writes only when what this man's flags ask for is not what the head shows;
  * returns whether it wrote. With no flag of his changed since his file was loaded it keeps nothing and writes nothing.
  */
-export const applyHair = (head: Head, hair: Readonly<ShopHair> | null | undefined): boolean => {
+export const applyHair = (head: Head, hair: Readonly<ShopHair & { salNewHairMask?: number }> | null | undefined): boolean => {
   const wanted = hairOf(head.man, hair);
   const key = wanted.join("+");
+  // Keep hairShown's public key stable. A saved cut with no location is the old centre strip.
+  let mask = 0;
+  if (wanted.includes("sal.grown.strip")) {
+    const bits = hair?.salNewHairMask ?? 1;
+    mask = Number.isInteger(bits) && bits >= 1 && bits <= 7 ? bits : 1;
+  }
   let k = kept.get(head);
   if (!k) {
     if (key === "") return false;
-    k = { key: "", meshes: new Map(), grown: null, grownKey: "", unlaid: [] };
+    k = { key: "", mask: 0, meshes: new Map(), grown: null, grownMask: 0, unlaid: [] };
     kept.set(head, k);
   }
-  if (k.key === key) {
+  if (k.key === key && k.mask === mask) {
     // His new hair wears whatever his head wears now (the marks' paint may have changed the head's material).
     if (k.grown?.visible) {
       const mesh = k.grown.parent as THREE.Mesh | null;
@@ -380,8 +390,8 @@ export const applyHair = (head: Head, hair: Readonly<ShopHair> | null | undefine
   restore(k);
   k.unlaid = [];
   // "sal.grown.strip" is the grown shell with its strip: one lay, not two.
-  const steps = wanted.includes("sal.grown.strip") ? wanted.filter((c) => c !== "sal.grown") : wanted;
-  for (const change of steps) if (!lay(k, head, change)) k.unlaid.push(change);
+  const steps = mask ? wanted.filter((c) => c !== "sal.grown") : wanted;
+  for (const change of steps) if (!lay(k, head, change, mask)) k.unlaid.push(change);
   for (const [mesh, m] of k.meshes) {
     const g = mesh.geometry;
     g.getAttribute("position").needsUpdate = true;
@@ -390,5 +400,6 @@ export const applyHair = (head: Head, hair: Readonly<ShopHair> | null | undefine
     g.computeBoundingBox();
   }
   k.key = key;
+  k.mask = mask;
   return true;
 };

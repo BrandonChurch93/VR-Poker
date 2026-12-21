@@ -33,3 +33,7 @@ How a row is written: a number, the date and time in Mountain Time, who asks, wh
    What: two numbers that set how high a man sits are not in the config: `NOT_IN_CONFIG.vinceStandingM` (1.8, `picture.ts`) and `SEAT_HEIGHT_M` (0.45, `layout.ts`, line 139). Both go under the config key `seat`, each with its unit and reason, and the two files read them from there.
    Why: a number that places a man lives in the config (kit/05, The config); the built body, the stand-in and the table must sit a man by the same numbers.
    State: open; the lead adds the keys, the engine's owner changes the two reads.
+8. Dec 20, 2026, 9:00 PM MT. Asks: the shop builder (B15438) through the lead. Whose folder: `src/faces/` (B15441, temporarily assigned exclusive playback owner under kit/05).
+   What: the blade must lower the existing tonic shell where newly cut, not always through the middle.
+   Why: match the clippers and tonic in kit/addenda/001-shop-lines.md.
+   State: open; gameplay only.
