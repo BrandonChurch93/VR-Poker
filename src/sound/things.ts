@@ -466,6 +466,11 @@ export const stepPour = (world: World, ctx: Ctx): void => {
 export const DICE_SHAKE = { speedMps: 0.9, turns: 3, windowSeconds: 0.7, restSeconds: 1.2 } as const;
 
 interface HandMemory {
+  /** Only the physical board can finish a laydown. A new sound log starts with no grip. */
+  board?: {
+    card: Thing; side: "left" | "right"; tick: number; released?: number; landed?: boolean;
+    length: number; tail: SoundEvent | undefined;
+  };
   /** Physical grips, including the ones that made no sound. A change of owner is not a new grip. */
   stacks: Set<string>;
   /** The ranking cards that are up: a hand took each and it has not come to rest on the table since. */
@@ -480,6 +485,57 @@ interface HandMemory {
   back: Set<string>;
 }
 const handMemory = new WeakMap<object, HandMemory>();
+
+// B15799: “picked up from a table and laid back down” (sound/build_sounds.py:304–306).
+// Shop owns pickup. Closing the grid is not a sound, and even a lost controller gives
+// shop.card.put. Remember the last low grip, not the speed of the ensuing impact.
+const boardDown = (world: World, ctx: Ctx, mem: HandMemory, card?: Thing): SoundEvent | null => {
+  const prior = mem.board;
+  if (prior) delete mem.board; // only consecutive, valid observations carry over
+  if (!card || card.owner !== "You" || card.id !== "house_card" || !card.data || card.data.path ||
+      world.game?.over || world.game?.view?.nightOver || !Array.isArray(card.p) ||
+      card.p.length !== 3 || !card.p.every(Number.isFinite)) return null;
+  const tick = world.tick;
+  const log = world.sound.events;
+  const side = card.heldBy ?? prior?.side;
+  if (side !== "left" && side !== "right") return null;
+  const hand = world.hands?.[side], more = world.hands?.more?.[side];
+  if (!hand?.tracked || !more || more.recoveryStep || more.recovering) return null;
+  if (card.where === "hand") {
+    // The stock put aims 30 mm over felt; allow for clearance of the actual grip.
+    const height = card.p[1] - ctx.config.seat.tableHeightM;
+    if (card.heldBy === side && hand.holds === card.id && world.shop?.cardOpen && height >= 0 && height <= 0.06)
+      mem.board = { card, side, tick, length: log.length, tail: log[log.length - 1] };
+    return null;
+  }
+  if (!prior || prior.card !== card || prior.tick !== tick - 1 || card.heldBy !== null ||
+      log.length < prior.length || log[prior.length - 1] !== prior.tail ||
+      hand.holds !== null || world.shop?.cardOpen !== false || (card.where !== "air" && card.where !== "table")) return null;
+  if (prior.released === undefined) {
+    // The table can cap even a fast throw to a vertical drop. Require a quiet
+    // wrist on every throw sample, including opening (table/index.ts:825–828).
+    const motion = world.things.handWas?.[side]?.moved;
+    if (more.lastHeld !== card.id || more.letGoAt !== tick || more.sentTo || !Array.isArray(motion) ||
+        motion.length !== 4 || !motion.every(v => Array.isArray(v) && v.length === 3 && Math.hypot(...v) < 0.35)) return null;
+    prior.released = tick;
+  }
+  if (tick - prior.released > ctx.clock.tickHz / 2 || !Array.isArray(world.things.happened)) return null;
+  for (const h of world.things.happened) {
+    if (h.id !== card.id && h.on !== card.id) continue;
+    if (prior.landed || h.id !== card.id || h.what !== "landed" || h.on !== "felt" || !(h.speed > 0)) return null;
+    prior.landed = true;
+  }
+  if (soundedWithin(log, "menu.pick", tick, tick - prior.released + 1)) return null;
+  if (card.where === "table" && card.asleep && !card.data?.letGo) {
+    if (!prior.landed || card.data?.on !== "felt") return null;
+    return sounding(world, ctx, { id: "menu.pick", source: card.id, at: [...card.p] });
+  }
+  prior.tick = tick;
+  prior.length = log.length;
+  prior.tail = log[log.length - 1];
+  mem.board = prior;
+  return null;
+};
 
 /**
  * A GLASS OR A BOTTLE THE PLAYER'S HAND SETS DOWN (the lead's B8418, Dec 16, 2026: "fix missing triggers at
@@ -562,6 +618,7 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
   if (!mem) handMemory.set(log, (mem = { stacks: new Set(), cards: new Set(), vessels: new Set(), dice: new Map(), shookAt: -Infinity, back: new Set() }));
   const list = world.things?.list;
   if (!Array.isArray(list)) {
+    delete mem.board;
     mem.stacks.clear();
     return written;
   }
@@ -580,9 +637,18 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
   const hz = ctx.clock.tickHz;
   const dice = new Set<string>();
   let shaken: Thing | null = null;
+  let board: Thing | undefined;
+  let invalidBoard = false;
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
-    if (!t || typeof t !== "object" || typeof t.id !== "string") continue;
+    if (!t || typeof t !== "object" || typeof t.id !== "string") {
+      invalidBoard = true;
+      continue;
+    }
+    if (t.kind === "house_card") {
+      if (board) invalidBoard = true;
+      board = t;
+    }
     // B15732: the player's pile has no pot.take receipt. The receipt wins if
     // both hands lift together; a suppressed grip never sounds a tick later.
     if (t.kind === "stack" && t.where === "hand" && held(t) && !mem.stacks.has(t.id)) {
@@ -678,6 +744,8 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
       was.way = v;
     }
   }
+  const laid = boardDown(world, ctx, mem, invalidBoard ? undefined : board);
+  if (laid) written.push(laid);
   for (const id of mem.dice.keys()) if (!dice.has(id)) mem.dice.delete(id);
   if (shaken && world.tick - mem.shookAt >= DICE_SHAKE.restSeconds * hz) {
     mem.shookAt = world.tick;
