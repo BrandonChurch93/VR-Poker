@@ -1,0 +1,4 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": ["controller.test.ts", "../../src/sound/tape-window.ts", "../../src/**/*.d.ts", "../../src/scenes/sal/puppet/system.ts"]
+}
