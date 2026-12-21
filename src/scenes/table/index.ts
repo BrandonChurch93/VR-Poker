@@ -911,7 +911,17 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
         }
         if (hand.holds !== null) {
           // (A die's pair's other die lying beside it comes up with it: dice.ts; B8056.)
-          const mate = dieMateNear(things, hand.holds);
+          const opposite = side === "left" ? "right" : "left";
+          const otherWas: typeof was = things.handWas[opposite];
+          const otherGrip = world.hands.more?.[opposite];
+          const mate = dieMateNear(things, hand.holds,
+            claim?.kind === "die" && claim.data.path === true && hand.tracked &&
+            more?.grabbedAt === safeTick && inputs.hands[side]?.holds === undefined ? {
+              tick: safeTick, shop: world.shop, otherHold: world.hands[opposite].holds,
+              otherInput: inputs.hands[opposite],
+              otherClose: otherGrip?.wasClosed && otherWas.slideClose?.closedAt === otherGrip.closedAt
+                ? otherWas.slideClose?.id : undefined,
+            } : undefined);
           const coins = quartersNear(world, side, hand.holds, inputs.hands[side], grip);
           if (hold(things, hand.holds, side, grip)) {
             takeQuarters(things, hand.holds, side, grip, coins);
