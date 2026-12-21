@@ -1,0 +1,197 @@
+
+ RUN  v4.1.12 /home/user/workspace/audit48
+
+stdout | tests/men.salswap.test.ts > Sal's own exchange on rough: the cards he gives up, as drawn (B8546, B8682, B8698) > seed 2: each card he gives up is in his left hand until its let go, then goes to the pile inside the house bars
+MEASURED seed 2 card.51 from its let go, mm/degrees a tick: 22/16 22/16 22/16 22/16 23/16 23/16 24/11 26/1 27/1 29/1 30/1 32/2 37/1 40/1 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 2 card.10 from its let go, mm/degrees a tick: 22/16 21/16 21/16 21/16 22/16 23/16 24/11 25/2 26/3 28/3 29/3 31/4 36/2 38/2 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 2 card.37 from its let go, mm/degrees a tick: 22/16 18/16 18/16 18/16 18/17 19/17 20/12 22/6 23/6 25/7 27/7 29/8 37/2 40/2 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 2, his exchange of 3 on tick 6051 (action 6052 to 6132): card.51 in his hand 2 ticks while his hold went 5 mm, let go +1, alone 358 mm, lies +32; card.10 in his hand 3 ticks while his hold went 5 mm, let go +2, alone 341 mm, lies +33; card.37 in his hand 4 ticks while his hold went 5 mm, let go +3, alone 307 mm, lies +34. Most off his hold in hand 0.00 mm; most step 39.7 mm a tick (bar 60); most turn 16.6 degrees a tick (bar 30).
+
+stdout | tests/men.salswap.test.ts > Sal's own exchange on rough: the cards he gives up, as drawn (B8546, B8682, B8698) > seed 1987: each card he gives up is in his left hand until its let go, then goes to the pile inside the house bars
+MEASURED seed 1987 card.8 from its let go, mm/degrees a tick: 24/16 24/16 24/16 24/16 25/16 25/16 26/11 27/2 29/2 30/2 32/3 34/3 38/1 40/1 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 1987 card.19 from its let go, mm/degrees a tick: 23/16 22/16 22/16 22/16 23/16 24/16 25/11 26/0 27/0 29/0 30/1 32/1 37/2 39/2 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 1987 card.44 from its let go, mm/degrees a tick: 23/16 20/16 19/17 19/17 20/17 21/17 22/12 23/7 25/7 27/8 29/8 31/9 38/2 40/2 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 1987, his exchange of 3 on tick 6332 (action 6332 to 6412): card.8 in his hand 1 ticks while his hold went 0 mm, let go +1, alone 374 mm, lies +32; card.19 in his hand 2 ticks while his hold went 0 mm, let go +2, alone 349 mm, lies +33; card.44 in his hand 3 ticks while his hold went 0 mm, let go +3, alone 320 mm, lies +34. Most off his hold in hand 0.00 mm; most step 40.2 mm a tick (bar 60); most turn 16.7 degrees a tick (bar 30).
+
+stdout | tests/men.salswap.test.ts > Sal's own exchange on rough: the cards he gives up, as drawn (B8546, B8682, B8698) > seed 2: with the switch on and off the game, his actions, the cards he keeps and his fresh cards are the same on every tick; off, nothing waits
+MEASURED seed 2, on against off: 69 happenings and 34 actions of his on the same ticks; 2 kept and 3 fresh cards drawn the same on 107 ticks (most 6.0e-8).
+
+stdout | tests/men.salswap.test.ts > Sal's own exchange on film: the cards he gives up, as drawn (B8546, B8682, B8698) > seed 2: each card he gives up is in his left hand until its let go, then goes to the pile inside the house bars
+MEASURED seed 2 card.51 from its let go, mm/degrees a tick: 22/16 22/16 22/16 22/16 23/16 23/16 24/11 26/1 27/1 29/1 30/1 32/2 37/1 40/1 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 2 card.10 from its let go, mm/degrees a tick: 22/16 21/16 21/16 21/16 22/16 23/16 24/11 25/2 26/3 28/3 29/3 31/4 36/2 38/2 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 2 card.37 from its let go, mm/degrees a tick: 22/16 18/16 18/16 18/16 18/17 19/17 20/12 22/6 24/6 25/7 27/7 29/8 37/2 40/2 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 2, his exchange of 3 on tick 6051 (action 6052 to 6132): card.51 in his hand 2 ticks while his hold went 6 mm, let go +1, alone 358 mm, lies +32; card.10 in his hand 3 ticks while his hold went 6 mm, let go +2, alone 341 mm, lies +33; card.37 in his hand 4 ticks while his hold went 6 mm, let go +3, alone 307 mm, lies +34. Most off his hold in hand 0.00 mm; most step 39.7 mm a tick (bar 60); most turn 16.6 degrees a tick (bar 30).
+
+stdout | tests/men.salswap.test.ts > Sal's own exchange on film: the cards he gives up, as drawn (B8546, B8682, B8698) > seed 1987: each card he gives up is in his left hand until its let go, then goes to the pile inside the house bars
+MEASURED seed 1987 card.8 from its let go, mm/degrees a tick: 23/16 24/16 24/16 24/16 25/16 25/16 26/11 27/2 29/2 30/2 32/3 34/3 38/1 40/1 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 1987 card.19 from its let go, mm/degrees a tick: 23/16 22/16 22/16 22/16 23/16 24/16 25/11 26/0 27/0 29/0 30/1 32/1 37/2 39/2 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 1987 card.44 from its let go, mm/degrees a tick: 23/16 20/16 19/17 19/17 20/17 21/17 22/12 23/7 25/7 27/8 29/8 31/9 38/2 40/2 8/0 8/0 7/0 7/0 6/0 6/0 5/0 5/0 4/0 4/0 3/0 3/0 2/0 2/0 1/0 1/0
+MEASURED seed 1987, his exchange of 3 on tick 6332 (action 6332 to 6412): card.8 in his hand 1 ticks while his hold went 0 mm, let go +1, alone 375 mm, lies +32; card.19 in his hand 2 ticks while his hold went 0 mm, let go +2, alone 349 mm, lies +33; card.44 in his hand 3 ticks while his hold went 0 mm, let go +3, alone 320 mm, lies +34. Most off his hold in hand 0.00 mm; most step 40.2 mm a tick (bar 60); most turn 16.7 degrees a tick (bar 30).
+
+stdout | tests/men.salswap.test.ts > Sal's own exchange on film: the cards he gives up, as drawn (B8546, B8682, B8698) > seed 2: with the switch on and off the game, his actions, the cards he keeps and his fresh cards are the same on every tick; off, nothing waits
+MEASURED seed 2, on against off: 69 happenings and 34 actions of his on the same ticks; 2 kept and 3 fresh cards drawn the same on 107 ticks (most 6.0e-8).
+
+ ✓ |unit| tests/men.salswap.test.ts (10 tests) 72906ms
+     ✓ seed 2: each card he gives up is in his left hand until its let go, then goes to the pile inside the house bars  6593ms
+     ✓ seed 1987: each card he gives up is in his left hand until its let go, then goes to the pile inside the house bars  5894ms
+     ✓ seed 2: with the switch on and off the game, his actions, the cards he keeps and his fresh cards are the same on every tick; off, nothing waits  9769ms
+     ✓ seed 2: a night drawn only on some ticks draws them as the night drawn on every tick  9323ms
+     ✓ seed 2: his action cut before a let go: what is left in his hand is let go on that tick  4343ms
+     ✓ seed 2: each card he gives up is in his left hand until its let go, then goes to the pile inside the house bars  4834ms
+     ✓ seed 1987: each card he gives up is in his left hand until its let go, then goes to the pile inside the house bars  5231ms
+     ✓ seed 2: with the switch on and off the game, his actions, the cards he keeps and his fresh cards are the same on every tick; off, nothing waits  9704ms
+     ✓ seed 2: a night drawn only on some ticks draws them as the night drawn on every tick  8794ms
+     ✓ seed 2: his action cut before a let go: what is left in his hand is let go on that tick  4123ms
+stdout | tests/men.drawheight.test.ts > the height a draw card is carried at in Sal's deal of the draw (6:35 AM Dec 16, 2026; B8636) > rough, seed 3: every card riding his hand in a deal of the draw is carried no higher than the cap and drawn no higher than 160 mm over the felt; the cap is live; each is let go on its own tick, a step of his body
+MEASURED draw height, rough, seed 3, deal the draw ["Donnie",1] since 5676, card.41: touch +20, let go +56, rode 37 ticks; carried at most 156.0 mm over the felt (at the cap on 3 ticks), drawn at most 156.0 mm (tick +54), at the let go 156.0 mm; against his DRAWN right hold at the let go (a print, no bar): 50.2 mm beside, 11.0 mm under
+MEASURED draw height, rough, seed 3, deal the draw ["Vince",3] since 5804, card.4: touch +20, let go +72, rode 53 ticks; carried at most 70.1 mm over the felt (at the cap on 0 ticks), drawn at most 70.1 mm (tick +32), at the let go 63.0 mm; against his DRAWN right hold at the let go (a print, no bar): 69.7 mm beside, 50.4 mm under
+MEASURED draw height, rough, seed 3, deal the draw ["Vince",3] since 5804, card.34: touch +20, let go +40, rode 21 ticks; carried at most 70.1 mm over the felt (at the cap on 0 ticks), drawn at most 70.1 mm (tick +32), at the let go 63.0 mm; against his DRAWN right hold at the let go (a print, no bar): 22.1 mm beside, 55.5 mm under
+MEASURED draw height, rough, seed 3, deal the draw ["Vince",3] since 5804, card.51: touch +20, let go +56, rode 37 ticks; carried at most 70.1 mm over the felt (at the cap on 0 ticks), drawn at most 70.1 mm (tick +32), at the let go 63.0 mm; against his DRAWN right hold at the let go (a print, no bar): 46.0 mm beside, 52.6 mm under
+MEASURED draw height, rough, seed 3, dealer draws [3] since 6012, card.23: touch +20, let go +72, rode 53 ticks; carried at most 96.4 mm over the felt (at the cap on 0 ticks), drawn at most 96.4 mm (tick +72), at the let go 96.4 mm; against his DRAWN right hold at the let go (a print, no bar): 15.8 mm beside, 20.4 mm under
+MEASURED draw height, rough, seed 3, dealer draws [3] since 6012, card.27: touch +20, let go +56, rode 37 ticks; carried at most 96.4 mm over the felt (at the cap on 0 ticks), drawn at most 96.4 mm (tick +56), at the let go 96.4 mm; against his DRAWN right hold at the let go (a print, no bar): 15.8 mm beside, 23.4 mm under
+MEASURED draw height, rough, seed 3, dealer draws [3] since 6012, card.43: touch +20, let go +40, rode 21 ticks; carried at most 96.4 mm over the felt (at the cap on 0 ticks), drawn at most 96.4 mm (tick +40), at the let go 96.4 mm; against his DRAWN right hold at the let go (a print, no bar): 15.8 mm beside, 26.5 mm under
+MEASURED draw height, rough, seed 3, deal the draw ["Donnie",3] since 10036, card.12: touch +20, let go +72, rode 53 ticks; carried at most 156.0 mm over the felt (at the cap on 3 ticks), drawn at most 156.0 mm (tick +70), at the let go 156.0 mm; against his DRAWN right hold at the let go (a print, no bar): 50.2 mm beside, 11.3 mm under
+MEASURED draw height, rough, seed 3, deal the draw ["Donnie",3] since 10036, card.19: touch +20, let go +56, rode 37 ticks; carried at most 156.0 mm over the felt (at the cap on 3 ticks), drawn at most 156.0 mm (tick +54), at the let go 156.0 mm; against his DRAWN right hold at the let go (a print, no bar): 50.2 mm beside, 14.1 mm under
+MEASURED draw height, rough, seed 3, deal the draw ["Donnie",3] since 10036, card.37: touch +20, let go +40, rode 21 ticks; carried at most 156.0 mm over the felt (at the cap on 3 ticks), drawn at most 156.0 mm (tick +38), at the let go 156.0 mm; against his DRAWN right hold at the let go (a print, no bar): 50.0 mm beside, 16.2 mm under
+MEASURED draw height, rough, seed 3, deal the draw ["Vince",3] since 10260, card.1: touch +20, let go +72, rode 53 ticks; carried at most 70.1 mm over the felt (at the cap on 0 ticks), drawn at most 70.1 mm (tick +32), at the let go 63.0 mm; against his DRAWN right hold at the let go (a print, no bar): 68.9 mm beside, 57.8 mm under
+MEASURED draw height, rough, seed 3, deal the draw ["Vince",3] since 10260, card.18: touch +20, let go +40, rode 21 ticks; carried at most 70.1 mm over the felt (at the cap on 0 ticks), drawn at most 70.1 mm (tick +32), at the let go 63.0 mm; against his DRAWN right hold at the let go (a print, no bar): 30.8 mm beside, 62.6 mm under
+MEASURED draw height, rough, seed 3, deal the draw ["Vince",3] since 10260, card.32: touch +20, let go +56, rode 37 ticks; carried at most 70.1 mm over the felt (at the cap on 0 ticks), drawn at most 70.1 mm (tick +32), at the let go 63.0 mm; against his DRAWN right hold at the let go (a print, no bar): 16.7 mm beside, 60.6 mm under
+MEASURED draw height, rough, seed 3, dealer draws [3] since 10432, card.10: touch +20, let go +56, rode 37 ticks; carried at most 96.4 mm over the felt (at the cap on 0 ticks), drawn at most 96.4 mm (tick +56), at the let go 96.4 mm; against his DRAWN right hold at the let go (a print, no bar): 15.8 mm beside, 30.0 mm under
+MEASURED draw height, rough, seed 3, dealer draws [3] since 10432, card.23: touch +20, let go +40, rode 21 ticks; carried at most 96.4 mm over the felt (at the cap on 0 ticks), drawn at most 96.4 mm (tick +40), at the let go 96.4 mm; against his DRAWN right hold at the let go (a print, no bar): 15.8 mm beside, 27.8 mm under
+MEASURED draw height, rough, seed 3, dealer draws [3] since 10432, card.49: touch +20, let go +72, rode 53 ticks; carried at most 96.4 mm over the felt (at the cap on 0 ticks), drawn at most 96.4 mm (tick +72), at the let go 96.4 mm; against his DRAWN right hold at the let go (a print, no bar): 15.8 mm beside, 31.0 mm under
+
+ ✓ |unit| tests/men.drawheight.test.ts (2 tests) 12375ms
+     ✓ rough, seed 3: every card riding his hand in a deal of the draw is carried no higher than the cap and drawn no higher than 160 mm over the felt; the cap is live; each is let go on its own tick, a step of his body  12371ms
+stdout | tests/B15058/self-draw.test.ts > rough: Sal takes three without the hands crossing on a played night
+wrist over 60 mm hand_L 6452 131.16759177608387
+wrist over 60 mm hand_L 6460 80.44360735099512
+6460 palms L/R, holds L/R and riding cards mm [ -67, 832, -402 ] [ -153, 936, -346 ] [ -71, 810, -430 ] [ -155, 905, -363 ] [
+  [ 'card.5', [ -27, 747, -367 ], 37 ],
+  [ 'card.17', [ -27, 748, -367 ], 37 ],
+  [ 'card.51', [ -27, 748, -367 ], 37 ]
+]
+6472 palms L/R, holds L/R and riding cards mm [ -13, 845, -440 ] [ -85, 951, -328 ] [ -8, 810, -444 ] [ -97, 923, -347 ] [
+  [ 'card.5', [ -78, 829, -371 ], 17 ],
+  [ 'card.17', [ -78, 829, -371 ], 17 ],
+  [ 'card.51', [ -78, 829, -371 ], 17 ]
+]
+wrist over 60 mm hand_L 6480 78.43926800650671
+wrist over 60 mm hand_R 6480 65.9334072453217
+6480 palms L/R, holds L/R and riding cards mm [ -38, 836, -516 ] [ -112, 878, -339 ] [ -28, 802, -515 ] [ -126, 854, -361 ] [
+  [ 'card.5', [ -78, 829, -371 ], 31 ],
+  [ 'card.17', [ -117, 836, -375 ], 24 ],
+  [ 'card.51', [ -78, 829, -371 ], 31 ]
+]
+wrist over 60 mm hand_L 6484 78.34979238094353
+wrist over 60 mm hand_R 6484 65.47452377426849
+wrist over 60 mm hand_L 6496 78.3748490641047
+wrist over 60 mm hand_R 6496 65.6044664951528
+6496 palms L/R, holds L/R and riding cards mm [ -38, 836, -516 ] [ -112, 878, -339 ] [ -28, 802, -515 ] [ -126, 853, -361 ] [
+  [ 'card.5', [ -78, 829, -371 ], 30 ],
+  [ 'card.51', [ -117, 836, -375 ], 24 ]
+]
+wrist over 60 mm hand_L 6500 78.41428019400729
+wrist over 60 mm hand_R 6500 65.80666964189736
+wrist over 60 mm hand_L 6512 78.314092928203
+wrist over 60 mm hand_R 6512 65.28736551506998
+6512 palms L/R, holds L/R and riding cards mm [ -38, 837, -516 ] [ -112, 879, -339 ] [ -28, 803, -515 ] [ -126, 855, -361 ] [ [ 'card.5', [ -117, 836, -375 ], 25 ] ]
+wrist over 60 mm hand_L 6516 78.47462554188846
+wrist over 60 mm hand_R 6516 66.11094860873685
+{"tier":"rough","start":6440,"swaps":3,"seen":80,"releases":[40,56,72],"closestMm":146.2846399375907,"crossings":[],"dealTicks":288,"dealCrossings":20,"maxGrip":0.03737783313107441,"maxRelease":0.024153889609322386,"maxCard":0.007997457028419646,"maxWrist":0.13116759177608386,"cards":"fa3330fa74c41cdb472b9106b455fca48dba59d296d768b028f92ec6e27b4f46","deal":"13039b73c9881a59af7c2b9f58749554bc868718f5ba2c731b9331aa3f036783"}
+
+stdout | tests/B15058/self-draw.test.ts > film: Sal takes three without the hands crossing on a played night
+wrist over 60 mm hand_L 6448 67.74076149087182
+wrist over 60 mm hand_L 6456 61.804448387587755
+wrist over 60 mm hand_L 6460 80.44360735099512
+6460 palms L/R, holds L/R and riding cards mm [ -67, 832, -402 ] [ -153, 936, -346 ] [ -71, 810, -430 ] [ -155, 905, -363 ] [
+  [ 'card.5', [ -27, 747, -367 ], 33 ],
+  [ 'card.17', [ -27, 748, -367 ], 33 ],
+  [ 'card.51', [ -27, 748, -367 ], 33 ]
+]
+6472 palms L/R, holds L/R and riding cards mm [ -13, 845, -440 ] [ -85, 951, -328 ] [ -8, 810, -444 ] [ -97, 923, -347 ] [
+  [ 'card.5', [ -78, 829, -371 ], 6 ],
+  [ 'card.17', [ -78, 829, -371 ], 6 ],
+  [ 'card.51', [ -78, 829, -371 ], 6 ]
+]
+wrist over 60 mm hand_L 6480 78.43926800650671
+wrist over 60 mm hand_R 6480 65.9334072453217
+6480 palms L/R, holds L/R and riding cards mm [ -38, 836, -516 ] [ -112, 878, -339 ] [ -28, 802, -515 ] [ -126, 854, -361 ] [
+  [ 'card.5', [ -78, 829, -371 ], 24 ],
+  [ 'card.17', [ -117, 836, -375 ], 22 ],
+  [ 'card.51', [ -78, 829, -371 ], 24 ]
+]
+wrist over 60 mm hand_L 6484 78.34979238094353
+wrist over 60 mm hand_R 6484 65.47452377426849
+wrist over 60 mm hand_L 6496 78.3748490641047
+wrist over 60 mm hand_R 6496 65.6044664951528
+6496 palms L/R, holds L/R and riding cards mm [ -38, 836, -516 ] [ -112, 878, -339 ] [ -28, 802, -515 ] [ -126, 853, -361 ] [
+  [ 'card.5', [ -78, 829, -371 ], 24 ],
+  [ 'card.51', [ -117, 836, -375 ], 22 ]
+]
+wrist over 60 mm hand_L 6500 78.41428019400729
+wrist over 60 mm hand_R 6500 65.80666964189736
+wrist over 60 mm hand_L 6512 78.314092928203
+wrist over 60 mm hand_R 6512 65.28736551506998
+6512 palms L/R, holds L/R and riding cards mm [ -38, 837, -516 ] [ -112, 879, -339 ] [ -28, 803, -515 ] [ -126, 855, -361 ] [ [ 'card.5', [ -117, 836, -375 ], 23 ] ]
+wrist over 60 mm hand_L 6516 78.47462554188846
+wrist over 60 mm hand_R 6516 66.11094860873685
+{"tier":"film","start":6440,"swaps":3,"seen":80,"releases":[40,56,72],"closestMm":146.2846399375907,"crossings":[],"dealTicks":288,"dealCrossings":20,"maxGrip":0.03327184829166417,"maxRelease":0.024153889609322386,"maxCard":0.007997457028419646,"maxWrist":0.08044360735099512,"cards":"fa3330fa74c41cdb472b9106b455fca48dba59d296d768b028f92ec6e27b4f46","deal":"3fb60d5063732fd3fb7291fbff880bd8eba6c8151241a0eee6ae0b91d583b5d9"}
+
+ ❯ |unit| tests/B15058/self-draw.test.ts (2 tests | 2 failed) 15205ms
+   × rough: Sal takes three without the hands crossing on a played night 7935ms
+   × film: Sal takes three without the hands crossing on a played night 7268ms
+stdout | tests/men.drawseats.test.ts > rough: every replacement comes off the correct hand for its seat, once, and none for a pat
+MEASURED rough 24 releases, 660 steps of recovery. Max mm: touch, card, wrist, release, recovery 24.219 48.727 78.505 15.132 56.992 Sal/3 step 10 hand_L
+
+stdout | tests/men.drawseats.test.ts > film: every replacement comes off the correct hand for its seat, once, and none for a pat
+MEASURED film 24 releases, 660 steps of recovery. Max mm: touch, card, wrist, release, recovery 24.219 48.727 78.505 15.132 56.992 Sal/3 step 10 hand_L
+
+ ❯ |unit| tests/men.drawseats.test.ts (2 tests | 2 failed) 3114ms
+   × rough: every replacement comes off the correct hand for its seat, once, and none for a pat 1580ms
+   × film: every replacement comes off the correct hand for its seat, once, and none for a pat 1533ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.drawseats.test.ts > rough: every replacement comes off the correct hand for its seat, once, and none for a pat
+ FAIL  |unit| tests/men.drawseats.test.ts > film: every replacement comes off the correct hand for its seat, once, and none for a pat
+AssertionError: Sal/3 step 10 hand_L: expected 0.0785053590558491 to be less than or equal to 0.06
+ ❯ tests/men.drawseats.test.ts:142:25
+    140|     expect(jump).toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
+    141|     expect(releaseError).toBeLessThanOrEqual(STEPS.touchMostM);
+    142|     expect(wrist, high).toBeLessThanOrEqual(0.06);
+       |                         ^
+    143|     expect(recovery, recoveryHigh).toBeLessThanOrEqual(0.06);
+    144|   } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/B15058/self-draw.test.ts > rough: Sal takes three without the hands crossing on a played night
+AssertionError: expected 0.13116759177608386 to be less than or equal to 0.06
+ ❯ tests/B15058/self-draw.test.ts:146:27
+    144|     expect.soft(crossings).toEqual([]);
+    145|     expect.soft(maxRelease).toBeLessThanOrEqual(.030);
+    146|     expect.soft(maxWrist).toBeLessThanOrEqual(.060);
+       |                           ^
+    147|   } finally {
+    148|     off();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/B15058/self-draw.test.ts > film: Sal takes three without the hands crossing on a played night
+AssertionError: expected 0.08044360735099512 to be less than or equal to 0.06
+ ❯ tests/B15058/self-draw.test.ts:146:27
+    144|     expect.soft(crossings).toEqual([]);
+    145|     expect.soft(maxRelease).toBeLessThanOrEqual(.030);
+    146|     expect.soft(maxWrist).toBeLessThanOrEqual(.060);
+       |                           ^
+    147|   } finally {
+    148|     off();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  4 failed | 12 passed (16)
+   Start at  01:13:39
+   Duration  110.36s (transform 3.40s, setup 0ms, import 6.08s, tests 103.60s, environment 0ms)
+

@@ -1,0 +1,103 @@
+
+ RUN  v4.1.12 /home/user/workspace/audit48
+
+stdout | tests/B15058/self-draw.test.ts > rough: Sal takes three without the hands crossing on a played night
+6460 palms L/R, holds L/R and riding cards mm [ -67, 832, -402 ] [ -149, 937, -356 ] [ -71, 810, -430 ] [ -152, 906, -373 ] [
+  [ 'card.5', [ -27, 747, -367 ], 37 ],
+  [ 'card.17', [ -27, 748, -367 ], 37 ],
+  [ 'card.51', [ -27, 748, -367 ], 37 ]
+]
+6472 palms L/R, holds L/R and riding cards mm [ -52, 829, -444 ] [ -95, 950, -328 ] [ -46, 794, -447 ] [ -107, 923, -348 ] [
+  [ 'card.5', [ -78, 829, -371 ], 14 ],
+  [ 'card.17', [ -78, 829, -371 ], 14 ],
+  [ 'card.51', [ -78, 829, -371 ], 14 ]
+]
+6480 palms L/R, holds L/R and riding cards mm [ -41, 833, -426 ] [ -99, 878, -345 ] [ -35, 798, -429 ] [ -114, 854, -367 ] [
+  [ 'card.5', [ -78, 829, -371 ], 13 ],
+  [ 'card.17', [ -117, 836, -375 ], 12 ],
+  [ 'card.51', [ -78, 829, -371 ], 13 ]
+]
+6496 palms L/R, holds L/R and riding cards mm [ -41, 833, -426 ] [ -99, 878, -345 ] [ -35, 798, -429 ] [ -114, 853, -367 ] [
+  [ 'card.5', [ -78, 829, -371 ], 13 ],
+  [ 'card.51', [ -117, 836, -375 ], 12 ]
+]
+6512 palms L/R, holds L/R and riding cards mm [ -41, 834, -426 ] [ -99, 879, -345 ] [ -35, 799, -429 ] [ -114, 855, -367 ] [ [ 'card.5', [ -117, 836, -375 ], 11 ] ]
+{"tier":"rough","start":6440,"swaps":3,"seen":80,"releases":[40,56,72],"closestMm":109.79179891366445,"crossings":[40,41,42,43,56,57,58,59,72,73,74,75],"dealTicks":288,"dealCrossings":20,"maxGrip":0.03737783313107441,"maxRelease":0.019931886929888308,"maxCard":0.007997457028419646,"maxWrist":0.13116759177608386,"cards":"fa3330fa74c41cdb472b9106b455fca48dba59d296d768b028f92ec6e27b4f46","deal":"13039b73c9881a59af7c2b9f58749554bc868718f5ba2c731b9331aa3f036783"}
+
+stdout | tests/B15058/self-draw.test.ts > film: Sal takes three without the hands crossing on a played night
+6460 palms L/R, holds L/R and riding cards mm [ -67, 832, -402 ] [ -149, 937, -356 ] [ -71, 810, -430 ] [ -152, 906, -373 ] [
+  [ 'card.5', [ -27, 747, -367 ], 33 ],
+  [ 'card.17', [ -27, 748, -367 ], 33 ],
+  [ 'card.51', [ -27, 748, -367 ], 33 ]
+]
+6472 palms L/R, holds L/R and riding cards mm [ -52, 829, -444 ] [ -95, 950, -328 ] [ -46, 794, -447 ] [ -107, 923, -348 ] [
+  [ 'card.5', [ -78, 829, -371 ], 6 ],
+  [ 'card.17', [ -78, 829, -371 ], 6 ],
+  [ 'card.51', [ -78, 829, -371 ], 6 ]
+]
+6480 palms L/R, holds L/R and riding cards mm [ -41, 833, -426 ] [ -99, 878, -345 ] [ -35, 798, -429 ] [ -114, 854, -367 ] [
+  [ 'card.5', [ -78, 829, -371 ], 3 ],
+  [ 'card.17', [ -117, 836, -375 ], 13 ],
+  [ 'card.51', [ -78, 829, -371 ], 3 ]
+]
+6496 palms L/R, holds L/R and riding cards mm [ -41, 833, -426 ] [ -99, 878, -345 ] [ -35, 798, -429 ] [ -114, 853, -367 ] [
+  [ 'card.5', [ -78, 829, -371 ], 3 ],
+  [ 'card.51', [ -117, 836, -375 ], 13 ]
+]
+6512 palms L/R, holds L/R and riding cards mm [ -41, 834, -426 ] [ -99, 879, -345 ] [ -35, 799, -429 ] [ -114, 855, -367 ] [ [ 'card.5', [ -117, 836, -375 ], 12 ] ]
+{"tier":"film","start":6440,"swaps":3,"seen":80,"releases":[40,56,72],"closestMm":109.79179891366445,"crossings":[40,41,42,43,56,57,58,59,72,73,74,75],"dealTicks":288,"dealCrossings":20,"maxGrip":0.03327184829166417,"maxRelease":0.019931886929888308,"maxCard":0.007997457028419646,"maxWrist":0.08044360735099512,"cards":"fa3330fa74c41cdb472b9106b455fca48dba59d296d768b028f92ec6e27b4f46","deal":"3fb60d5063732fd3fb7291fbff880bd8eba6c8151241a0eee6ae0b91d583b5d9"}
+
+ ❯ |unit| tests/B15058/self-draw.test.ts (2 tests | 2 failed) 15810ms
+   × rough: Sal takes three without the hands crossing on a played night 8291ms
+   × film: Sal takes three without the hands crossing on a played night 7517ms
+stdout | tests/men.drawseats.test.ts > rough: every replacement comes off the correct hand for its seat, once, and none for a pat
+MEASURED rough 24 releases, 660 steps of recovery. Max mm: touch, card, wrist, release, recovery 24.219 48.727 58.552 6.998 56.992 Donnie/1 step 4 hand_L
+
+stdout | tests/men.drawseats.test.ts > film: every replacement comes off the correct hand for its seat, once, and none for a pat
+MEASURED film 24 releases, 660 steps of recovery. Max mm: touch, card, wrist, release, recovery 24.219 48.727 58.552 6.998 56.992 Donnie/1 step 4 hand_L
+
+ ✓ |unit| tests/men.drawseats.test.ts (2 tests) 3087ms
+   ✓ rough: every replacement comes off the correct hand for its seat, once, and none for a pat  1559ms
+   ✓ film: every replacement comes off the correct hand for its seat, once, and none for a pat  1527ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15058/self-draw.test.ts > rough: Sal takes three without the hands crossing on a played night
+ FAIL  |unit| tests/B15058/self-draw.test.ts > film: Sal takes three without the hands crossing on a played night
+AssertionError: expected [ Array(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   40,
++   41,
++   42,
++   43,
++   56,
++   57,
++   58,
++   59,
++   72,
++   73,
++   74,
++   75,
++ ]
+
+ ❯ tests/B15058/self-draw.test.ts:139:23
+    137|     expect([swaps, seen, releases]).toEqual([3, 80, [40, 56, 72]]);
+    138|     expect(maxCard).toBeLessThanOrEqual(.060);
+    139|     expect(crossings).toEqual([]);
+       |                       ^
+    140|     expect(maxRelease).toBeLessThanOrEqual(.030);
+    141|   } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 2 passed (4)
+   Start at  01:13:02
+   Duration  23.70s (transform 3.17s, setup 0ms, import 4.48s, tests 18.90s, environment 0ms)
+
