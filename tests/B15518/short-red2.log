@@ -1,0 +1,43 @@
+
+> vr-poker@0.0.0 test
+> vitest run --project unit --maxWorkers=1 tests/B15518/short-after-price.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/night-flow
+
+stdout | tests/B15518/short-after-price.test.ts > a fresh A can confirm the last settled stack after Sal takes the other for a purchase
+B15518 {"offer":"stack.You.3","receipt":[{"tick":11224,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"quarters","spent":11100,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":0}],"at":11812,"moves":[],"confirmed":false,"after":{"actor":"You","what":"turn"}}
+B15518 transfer {"tick":12547,"paid":1,"refunds":[{"seat":"Donnie","stacks":1,"dollars":10}],"id":"stack.You.3","destinations":["Donnie"],"pot":12,"seats":[["Donnie",16],["You",0],["Vince",19],["Sal",17]]}
+B15518 completion [{"kind":"move","seat":"You","round":"after_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":true,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":12547,"hand":1}]
+
+ ❯ |unit| tests/B15518/short-after-price.test.ts (2 tests | 1 failed) 29557ms
+   × a fresh A can confirm the last settled stack after Sal takes the other for a purchase 29537ms
+   ✓ keeps a normal zero, an old prompt, moving cash and a folded hand out of the pot 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15518/short-after-price.test.ts > a fresh A can confirm the last settled stack after Sal takes the other for a purchase
+AssertionError: A should confirm an already settled all-in without a physical withdrawal and re-offer: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/B15518/short-after-price.test.ts:202:110
+    200|   console.log("B15518 completion", JSON.stringify(calls()));
+    201|   expect(night.result().refereeProblems).toEqual([]);
+    202|   expect(confirmed, "A should confirm an already settled all-in withou…
+       |                                                                                                              ^
+    203|   expect(calls()[0].tick).toBe(at);
+    204| }, 90000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  04:40:38
+   Duration  33.61s (transform 3.11s, setup 0ms, import 3.88s, tests 29.56s, environment 0ms)
+
