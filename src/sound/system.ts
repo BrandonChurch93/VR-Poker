@@ -520,7 +520,7 @@ const stepGame = (world: World, ctx: Ctx) => {
     // src/sound/things.ts): one knock, one sound. A move with no hand in it (a key, a script) sounds here as before.
     if (s && s.id === HAND_KNOCK.id && s.source === "seat:You" && handKnockHeard(world, ctx.clock.tickHz)) continue;
     // The keys the player's own hand laid past the line already sounded where and when they came down (KEYS_HAND).
-    if (s && e.kind === "keys_staked" && s.id === KEYS_HAND.down && keysDownHeard(world, ctx.clock.tickHz)) continue;
+    if (s && e.kind === "keys_staked" && s.id === KEYS_HAND.down && keysDownHeard(world, ctx.clock.tickHz, "stake")) continue;
     if (s) sounding(world, ctx, s);
   }
   stepShuffle(world, ctx);
