@@ -9,6 +9,7 @@ import { ROOT } from "../faces/faces.mjs";
 import { fromSrc } from "../../tools/lib/src.mjs";
 import { stageGesture } from "./gesture-ship.mjs";
 import { writeManifest, listenFirstOf } from "./lib/ship.mjs";
+import { checkGestureMotion } from "./lib/gesture-motion.mjs";
 
 const { values: args } = parseArgs({ options: {
   out: { type: "string" }, cuts: { type: "string", default: "audio/voice/cuts" },
@@ -125,11 +126,15 @@ for (const r of selected) {
   assert.equal(perf.timing.sha, sum(target(timing)).slice(0, 16));
   assert.deepEqual(faces.rows[stem], { man: perf.man, silent: false, seconds: perf.seconds,
     bytes: bytes(target(face)).length, checked: perf.timing.checked });
-  const jaw = Buffer.from(perf.curves.jawOpen, "base64");
-  assert.equal(jaw.length, perf.frames);
-  assert.ok(jaw.some(Boolean) && !jaw[0] && !jaw.at(-1));
+  const proposal = { id, cut: r.wav, man: perf.man, role: ["F1.12", "F1.13"].includes(id) ? "breath-only" : "wordless" };
+  const rawPath = path.join(cuts, id + ".wav");
+  checkGestureMotion(proposal, perf, () => ({
+    rawPath, pcmPath: e.source === "audio/voice/cuts/" + id + ".wav" ? rawPath : target(e.source),
+    source: e.source, side, timingSha: sum(target(timing)).slice(0, 16),
+    item: manifest.items[id], record: json(target(record(r))),
+  }));
   assert.ok(!next.listenFirst.find(x => x.row === id).order.includes("another word"));
-  proposals.push({ id, cut: r.wav, man: perf.man, role: ["F1.12", "F1.13"].includes(id) ? "breath-only" : "wordless" });
+  proposals.push(proposal);
   const gain = gainDbOf("voice", manifest.items[id].pieces[0], mix);
   assert.equal(gain.missing, null);
   for (const [codec, file, meta] of [["opus", opus, timing], ["mp3", mp3, alt]]) {
