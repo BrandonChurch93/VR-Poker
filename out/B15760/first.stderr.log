@@ -1,0 +1,31 @@
+✘ [ERROR] Could not resolve "../../audio/FORMAT.json"
+
+    src/sound/index.ts:21:19:
+      21 │ import format from "../../audio/FORMAT.json";
+         ╵                    ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/home/user/node_modules/esbuild/lib/main.js:1752
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 1 error:
+src/sound/index.ts:21:19: ERROR: Could not resolve "../../audio/FORMAT.json"
+    at failureErrorWithLog (/home/user/node_modules/esbuild/lib/main.js:1752:15)
+    at /home/user/node_modules/esbuild/lib/main.js:1211:25
+    at runOnEndCallbacks (/home/user/node_modules/esbuild/lib/main.js:1592:47)
+    at buildResponseToResult (/home/user/node_modules/esbuild/lib/main.js:1209:7)
+    at /home/user/node_modules/esbuild/lib/main.js:1236:16
+    at responseCallbacks.<computed> (/home/user/node_modules/esbuild/lib/main.js:886:9)
+    at handleIncomingPacket (/home/user/node_modules/esbuild/lib/main.js:941:12)
+    at Socket.readFromStdout (/home/user/node_modules/esbuild/lib/main.js:864:7)
+    at Socket.emit (node:events:524:28)
+    at addChunk (node:internal/streams/readable:561:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v20.20.2
+
+real	0m0.903s
+user	0m0.726s
+sys	0m0.102s

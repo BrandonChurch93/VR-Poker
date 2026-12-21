@@ -1,0 +1,4518 @@
+{
+  "head": "af4cf90019887b7b75e977caed933be780d09d7c",
+  "tree": "93480ebae9fd295edd21fe0db9b58cbb6c62767d",
+  "base": "570624497894a5f88d80ea0c329435096ed11d2f",
+  "player": "9844fb992645ce0e813654615c3b1cd1933ebfa0",
+  "freeAtStart": 18124730368,
+  "node": "v20.20.2",
+  "sha256": {
+    "public/audio/manifest.json": "60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a",
+    "public/audio/opus/decode-test.ogg": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "public/audio/opus/sfx/bed.room_tone.ogg": "c47a6c606a6b3698599795c2c3638d64b1a7a3b14b9fe5e499b82926ff46cf07",
+    "public/audio/opus/sfx/street.siren_pass.ogg": "edf3dea7e207ed470ddbe8181a159a25d987330621e7fd6b91b582186c76c3e1",
+    "public/audio/opus/voice/A5.31.ogg": "3caac73b958e481a6f96a5839ff76b53e9a9c89f562012bee0fa73ef57748e79",
+    "public/audio/opus/voice/B7.02.ogg": "b26ae45abc09df3034610cb3ab646a448af7f403069b051374384d6c3ebc483c",
+    "public/audio/mp3/decode-test.mp3": "283895f86c2c5a0ab746582d74be9f046af24797977eb89823403611e0df550f",
+    "public/audio/mp3/sfx/bed.room_tone.mp3": "6abc11ea8725843b4dc46695df3ad5582dbb8f754f516896fb5ea60af9ed4b93",
+    "public/audio/mp3/sfx/street.siren_pass.mp3": "a50dc81e017a0c1437794c2f189714de846b5135f5043edd79c7355319e91a3d",
+    "public/audio/mp3/voice/A5.31.mp3": "11cb751675c2bd97d8a0ea0464ce1795a02d3b9fd00dd50de15f4c800cef011c",
+    "public/audio/mp3/voice/B7.02.mp3": "fa9f0544c027a6f33f451ff1a49ae7250760451a110b327a28876c689b4dfc68"
+  },
+  "listening": "UNKNOWN",
+  "liveTab": "UNKNOWN",
+  "browser": "159.0.8154.6",
+  "sets": [
+    {
+      "fallback": false,
+      "route": {
+        "state": "ready",
+        "set": "first",
+        "reason": "the first set is loaded (ogg)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "decoded"
+          }
+        ]
+      },
+      "requests": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/bed.room_tone.ogg",
+        "audio/opus/sfx/street.siren_pass.ogg",
+        "audio/opus/voice/A5.31.ogg",
+        "audio/opus/voice/B7.02.ogg"
+      ],
+      "assets": {
+        "bed.room_tone": {
+          "file": "sfx/bed.room_tone",
+          "frames": 1488000,
+          "channels": 2,
+          "rate": 48000
+        },
+        "street.siren_pass": {
+          "file": "sfx/street.siren_pass",
+          "frames": 576000,
+          "channels": 2,
+          "rate": 48000
+        },
+        "A5.31": {
+          "file": "voice/A5.31",
+          "frames": 168000,
+          "channels": 1,
+          "rate": 48000
+        },
+        "B7.02": {
+          "file": "voice/B7.02",
+          "frames": 178560,
+          "channels": 1,
+          "rate": 48000
+        }
+      },
+      "trace": {
+        "starts": [
+          {
+            "lineId": "A5.31",
+            "speaker": "Sal",
+            "what": "line",
+            "startTick": 47,
+            "setOffTick": 47,
+            "endTick": 257,
+            "cutTick": null,
+            "momentId": null
+          },
+          {
+            "lineId": "B7.02",
+            "speaker": "Vince",
+            "what": "line",
+            "startTick": 239,
+            "setOffTick": 239,
+            "endTick": 462,
+            "cutTick": null,
+            "momentId": null
+          }
+        ],
+        "rows": [
+          {
+            "tick": 47,
+            "action": "play",
+            "id": "A5.31",
+            "kind": "line",
+            "at": [
+              0,
+              0.9259999999999999,
+              -0.8999999999999999
+            ],
+            "source": "Sal.mouth",
+            "gain": 1,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Sal",
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          },
+          {
+            "tick": 239,
+            "action": "stop",
+            "id": "A5.31",
+            "kind": "line",
+            "at": null,
+            "source": null,
+            "gain": 0,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Sal",
+            "offsetTicks": 0,
+            "fadeTicks": 4
+          },
+          {
+            "tick": 239,
+            "action": "play",
+            "id": "B7.02",
+            "kind": "line",
+            "at": [
+              -0.8999999999999999,
+              1.13,
+              0
+            ],
+            "source": "Vince.mouth",
+            "gain": 1,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Vince",
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          }
+        ]
+      },
+      "faults": [
+        "immediate expired feed",
+        "immediate early ear 0",
+        "immediate early ear 1",
+        "delayed expired feed",
+        "delayed early ear 0",
+        "delayed early ear 1"
+      ],
+      "arms": [
+        {
+          "name": "continuous",
+          "free": 18123706368,
+          "calls": [],
+          "stats": {
+            "started": 1,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4559,
+              "last": 307199,
+              "peakFrame": 97276,
+              "peak": 0.011035338044166565,
+              "peakDb": -39.14428717217151,
+              "rmsDb": -50.47762074254812
+            },
+            {
+              "first": 4562,
+              "last": 307199,
+              "peakFrame": 205847,
+              "peak": 0.010226384736597538,
+              "peakDb": -39.80555744588385,
+              "rmsDb": -50.67564458467792
+            }
+          ],
+          "postVoice": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "truePeakDb": -39.140809767246125
+        },
+        {
+          "name": "bed",
+          "free": 18123706368,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 1,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4559,
+              "last": 307199,
+              "peakFrame": 97276,
+              "peak": 0.011035338044166565,
+              "peakDb": -39.14428717217151,
+              "rmsDb": -50.47762074254812
+            },
+            {
+              "first": 4562,
+              "last": 307199,
+              "peakFrame": 205847,
+              "peak": 0.010226384736597538,
+              "peakDb": -39.80555744588385,
+              "rmsDb": -50.67564458467792
+            }
+          ],
+          "postVoice": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "truePeakDb": -39.140809767246125
+        },
+        {
+          "name": "siren",
+          "free": 18123685888,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 2,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "street.siren_pass",
+              "kind": "sound",
+              "at": [
+                0,
+                1.2,
+                2.2
+              ],
+              "source": "street",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4559,
+              "last": 307199,
+              "peakFrame": 278407,
+              "peak": 0.017654936760663986,
+              "peakDb": -35.0626766745001,
+              "rmsDb": -49.167755825490474
+            },
+            {
+              "first": 4562,
+              "last": 307199,
+              "peakFrame": 306348,
+              "peak": 0.01751990243792534,
+              "peakDb": -35.129366331838945,
+              "rmsDb": -49.22386963142217
+            }
+          ],
+          "postVoice": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "truePeakDb": -35.05576614124107
+        },
+        {
+          "name": "natural",
+          "free": 18123685888,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 2,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "A5.31",
+              "kind": "line",
+              "at": [
+                0,
+                0.9259999999999999,
+                -0.8999999999999999
+              ],
+              "source": "Sal.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4559,
+              "last": 307199,
+              "peakFrame": 75350,
+              "peak": 0.7243093252182007,
+              "peakDb": -2.8015184676069316,
+              "rmsDb": -27.40389647648868
+            },
+            {
+              "first": 4562,
+              "last": 307199,
+              "peakFrame": 75884,
+              "peak": 0.7019665241241455,
+              "peakDb": -3.073671966372938,
+              "rmsDb": -27.354899529436537
+            }
+          ],
+          "postVoice": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "truePeakDb": -2.7780184725654267
+        },
+        {
+          "name": "immediate",
+          "free": 18123685888,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 3,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 3,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 3,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "A5.31",
+              "kind": "line",
+              "at": [
+                0,
+                0.9259999999999999,
+                -0.8999999999999999
+              ],
+              "source": "Sal.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            },
+            {
+              "tick": 239,
+              "action": "stop",
+              "id": "A5.31",
+              "kind": "line",
+              "at": null,
+              "source": null,
+              "gain": 0,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 4
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4559,
+              "last": 307199,
+              "peakFrame": 146526,
+              "peak": 0.8560518026351929,
+              "peakDb": -1.349999077534153,
+              "rmsDb": -19.63635505173632
+            },
+            {
+              "first": 4562,
+              "last": 307199,
+              "peakFrame": 75884,
+              "peak": 0.7019665241241455,
+              "peakDb": -3.073671966372938,
+              "rmsDb": -22.450411122750253
+            }
+          ],
+          "postVoice": {
+            "first": 76800,
+            "last": 226143,
+            "peakFrame": 147095,
+            "peak": 0.843413233757019,
+            "peakDb": -1.4791917775315255,
+            "rmsDb": -21.73968245352399
+          },
+          "truePeakDb": -1.303648914208453
+        },
+        {
+          "name": "immediateVince",
+          "free": 18123358208,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 2,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4559,
+              "last": 307199,
+              "peakFrame": 146526,
+              "peak": 0.8560516834259033,
+              "peakDb": -1.3500002870857264,
+              "rmsDb": -20.475152398917075
+            },
+            {
+              "first": 4562,
+              "last": 307199,
+              "peakFrame": 147522,
+              "peak": 0.5501784086227417,
+              "peakDb": -5.189929144066468,
+              "rmsDb": -24.271364671555183
+            }
+          ],
+          "postVoice": {
+            "first": 76802,
+            "last": 226143,
+            "peakFrame": 147095,
+            "peak": 0.843413233757019,
+            "peakDb": -1.4791917775315255,
+            "rmsDb": -21.81280313579552
+          },
+          "truePeakDb": -1.3036500031235454
+        },
+        {
+          "name": "delayed",
+          "free": 18123120640,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 282,
+            "nativeFrame": 81664,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 3,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 3,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "A5.31",
+              "kind": "line",
+              "at": [
+                0,
+                0.9259999999999999,
+                -0.8999999999999999
+              ],
+              "source": "Sal.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            },
+            {
+              "tick": 239,
+              "action": "stop",
+              "id": "A5.31",
+              "kind": "line",
+              "at": null,
+              "source": null,
+              "gain": 0,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 4
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4559,
+              "last": 307199,
+              "peakFrame": 146285,
+              "peak": 0.8560517430305481,
+              "peakDb": -1.3499996823099187,
+              "rmsDb": -19.651888136959624
+            },
+            {
+              "first": 4562,
+              "last": 307199,
+              "peakFrame": 75884,
+              "peak": 0.7019665241241455,
+              "peakDb": -3.073671966372938,
+              "rmsDb": -22.39076896591971
+            }
+          ],
+          "postVoice": {
+            "first": 76800,
+            "last": 226207,
+            "peakFrame": 147159,
+            "peak": 0.843413233757019,
+            "peakDb": -1.4791917775315255,
+            "rmsDb": -21.676217734667333
+          },
+          "truePeakDb": -1.3039575531403953
+        },
+        {
+          "name": "delayedVince",
+          "free": 18123112448,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 282,
+            "nativeFrame": 81664,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 2,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4559,
+              "last": 307199,
+              "peakFrame": 211447,
+              "peak": 0.8560518026351929,
+              "peakDb": -1.349999077534153,
+              "rmsDb": -20.61244352829697
+            },
+            {
+              "first": 4562,
+              "last": 307199,
+              "peakFrame": 147586,
+              "peak": 0.5506795644760132,
+              "peakDb": -5.182020794687948,
+              "rmsDb": -24.440824080226466
+            }
+          ],
+          "postVoice": {
+            "first": 81755,
+            "last": 226207,
+            "peakFrame": 147159,
+            "peak": 0.843413233757019,
+            "peakDb": -1.4791917775315255,
+            "rmsDb": -21.939976441651314
+          },
+          "truePeakDb": -1.303957820387591
+        },
+        {
+          "name": "current",
+          "free": 18123112448,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 3,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 3,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 3,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "A5.31",
+              "kind": "line",
+              "at": [
+                0,
+                0.9259999999999999,
+                -0.8999999999999999
+              ],
+              "source": "Sal.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            },
+            {
+              "tick": 239,
+              "action": "stop",
+              "id": "A5.31",
+              "kind": "line",
+              "at": null,
+              "source": null,
+              "gain": 0,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 4
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4559,
+              "last": 307199,
+              "peakFrame": 240183,
+              "peak": 0.8560516834259033,
+              "peakDb": -1.3500002870857264,
+              "rmsDb": -18.71970381900639
+            },
+            {
+              "first": 4562,
+              "last": 307199,
+              "peakFrame": 75884,
+              "peak": 0.7019665241241455,
+              "peakDb": -3.073671966372938,
+              "rmsDb": -21.652402629842527
+            }
+          ],
+          "postVoice": {
+            "first": 76800,
+            "last": 254943,
+            "peakFrame": 175895,
+            "peak": 0.843413233757019,
+            "peakDb": -1.4791917775315255,
+            "rmsDb": -20.702773407172728
+          },
+          "truePeakDb": -1.305471509491617
+        },
+        {
+          "name": "currentVince",
+          "free": 18123112448,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 2,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4559,
+              "last": 307199,
+              "peakFrame": 240183,
+              "peak": 0.8560517430305481,
+              "peakDb": -1.3499996823099187,
+              "rmsDb": -19.38831756077488
+            },
+            {
+              "first": 4562,
+              "last": 307199,
+              "peakFrame": 176322,
+              "peak": 0.5460719466209412,
+              "peakDb": -5.255002678432826,
+              "rmsDb": -23.101289635013096
+            }
+          ],
+          "postVoice": {
+            "first": 76903,
+            "last": 254943,
+            "peakFrame": 175895,
+            "peak": 0.843413233757019,
+            "peakDb": -1.4791917775315255,
+            "rmsDb": -20.75795414113705
+          },
+          "truePeakDb": -1.3054716649246583
+        }
+      ],
+      "controls": [
+        {
+          "bed": {
+            "first": 76800,
+            "last": 307199,
+            "peakFrame": 97276,
+            "peak": 0.011035338044166565,
+            "peakDb": -39.14428717217151,
+            "rmsDb": -50.22524436926567
+          },
+          "drift": {
+            "start": 76800,
+            "end": 307200,
+            "correlation": 1,
+            "gainDb": 0,
+            "residual": 0
+          },
+          "siren": {
+            "first": 108023,
+            "last": 307199,
+            "peakFrame": 296859,
+            "peak": 0.012295166961848736,
+            "peakDb": -38.20531138792819,
+            "rmsDb": -53.11540414612885
+          },
+          "before": {
+            "first": 39468,
+            "last": 76799,
+            "peakFrame": 75350,
+            "peak": 0.7231958508491516,
+            "peakDb": -2.814881483576626,
+            "rmsDb": -18.508301313525596
+          },
+          "tail": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": 108003,
+            "peak": 0.000009584706276655197,
+            "peakDb": -100.36842383074686,
+            "rmsDb": -125.8244836501272
+          }
+        },
+        {
+          "bed": {
+            "first": 76800,
+            "last": 307199,
+            "peakFrame": 205847,
+            "peak": 0.010226384736597538,
+            "peakDb": -39.80555744588385,
+            "rmsDb": -50.446423570285475
+          },
+          "drift": {
+            "start": 76800,
+            "end": 307200,
+            "correlation": 1,
+            "gainDb": 0,
+            "residual": 0
+          },
+          "siren": {
+            "first": 108044,
+            "last": 307199,
+            "peakFrame": 306219,
+            "peak": 0.01244277972728014,
+            "peakDb": -38.10165174119673,
+            "rmsDb": -52.7876764339354
+          },
+          "before": {
+            "first": 39468,
+            "last": 76799,
+            "peakFrame": 75884,
+            "peak": 0.7041147351264954,
+            "peakDb": -3.047131340671794,
+            "rmsDb": -18.466791250730267
+          },
+          "tail": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": 108228,
+            "peak": 0.000014730263501405716,
+            "peakDb": -96.63578968475917,
+            "rmsDb": -121.10626315645308
+          }
+        }
+      ],
+      "pre": {
+        "start": 43200,
+        "end": 76800,
+        "correlation": 0.9999999999999869,
+        "gainDb": 2.521501918441602e-7,
+        "residual": 5.960464477539063e-8
+      },
+      "results": {
+        "current": {
+          "draw": 76800,
+          "age": 0,
+          "end": 80000,
+          "firstQuantum": {
+            "first": 76800,
+            "last": 76927,
+            "peakFrame": 76808,
+            "peak": 0.2317216694355011,
+            "peakDb": -12.700667025864728,
+            "rmsDb": -19.724885858842217
+          },
+          "firstSample": [
+            0.021456409245729446,
+            0.021456409245729446
+          ],
+          "beforeDraw": null,
+          "ramp": {
+            "start": 76800,
+            "end": 80000,
+            "correlation": 0.9999999999998342,
+            "gainDb": -0.0000014230217633132855,
+            "residual": 8.344650268554688e-7
+          },
+          "oldFeed": {
+            "first": 76800,
+            "last": 79989,
+            "peakFrame": 77616,
+            "peak": 0.5614690780639648,
+            "peakDb": -5.013483135191295,
+            "rmsDb": -39.555867869067335
+          },
+          "afterFade": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "vince": {
+            "start": 81600,
+            "end": 307200,
+            "correlation": 0.9999999999999936,
+            "gainDb": 2.1832938085667896e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "cleanPair": {
+            "start": 81600,
+            "end": 307200,
+            "correlation": 0.9999999999999936,
+            "gainDb": 2.1832938085667896e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "vinceDuringFade": {
+            "first": 76903,
+            "last": 79999,
+            "peakFrame": 79989,
+            "peak": 0.1854581981897354,
+            "peakDb": -14.635079277996928,
+            "rmsDb": -28.9330804538716
+          },
+          "ears": [
+            {
+              "beforeDraw": null,
+              "early": {
+                "first": 77181,
+                "last": 96349,
+                "peakFrame": 77510,
+                "peak": 0.5102548599243164,
+                "peakDb": -5.844257003055607,
+                "rmsDb": -29.54714995093922
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108034,
+                "peak": 0.00001078099012374878,
+                "peakDb": -99.34682703616909,
+                "rmsDb": -128.85290020247297
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999999952354,
+                "gainDb": 2.09809455324223e-7,
+                "residual": 0.00001078099012374878
+              },
+              "freshPeak": {
+                "first": 77646,
+                "last": 262688,
+                "peakFrame": 175021,
+                "peak": 0.858915388584137,
+                "peakDb": -1.3209923247927613,
+                "rmsDb": -18.1464765921427
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 95917,
+                "peakFrame": 77078,
+                "peak": 0.5102556943893433,
+                "peakDb": -5.844242798261547,
+                "rmsDb": -29.54708809485762
+              }
+            },
+            {
+              "beforeDraw": null,
+              "early": {
+                "first": 77181,
+                "last": 95625,
+                "peakFrame": 77510,
+                "peak": 0.5114980936050415,
+                "peakDb": -5.823119611992577,
+                "rmsDb": -29.636600176861293
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108410,
+                "peak": 0.00000881776213645935,
+                "peakDb": -101.09283241324782,
+                "rmsDb": -127.52444525615893
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999999845725,
+                "gainDb": -5.983827807614752e-7,
+                "residual": 0.00000881776213645935
+              },
+              "freshPeak": {
+                "first": 77847,
+                "last": 262796,
+                "peakFrame": 176322,
+                "peak": 0.5485184788703918,
+                "peakDb": -5.216174740590834,
+                "rmsDb": -21.86711100372898
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 95193,
+                "peakFrame": 77078,
+                "peak": 0.5114973783493042,
+                "peakDb": -5.8231317579552275,
+                "rmsDb": -29.63653701282896
+              }
+            }
+          ]
+        },
+        "immediate": {
+          "draw": 76800,
+          "age": 36,
+          "end": 80000,
+          "firstQuantum": {
+            "first": 76800,
+            "last": 76927,
+            "peakFrame": 76808,
+            "peak": 0.2317216694355011,
+            "peakDb": -12.700667025864728,
+            "rmsDb": -19.724885833703524
+          },
+          "firstSample": [
+            0.021456409245729446,
+            0.021456409245729446
+          ],
+          "beforeDraw": null,
+          "ramp": {
+            "start": 76800,
+            "end": 80000,
+            "correlation": 0.9999999999998311,
+            "gainDb": -0.0000014201951483602276,
+            "residual": 8.344650268554688e-7
+          },
+          "oldFeed": {
+            "first": 76800,
+            "last": 79989,
+            "peakFrame": 77616,
+            "peak": 0.5614690780639648,
+            "peakDb": -5.013483135191295,
+            "rmsDb": -39.55586786624072
+          },
+          "afterFade": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "vince": {
+            "start": 81600,
+            "end": 307200,
+            "correlation": 0.9999999999999981,
+            "gainDb": 2.1768255243875816e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "cleanPair": {
+            "start": 81600,
+            "end": 307200,
+            "correlation": 0.9999999999999981,
+            "gainDb": 2.1768255243875816e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "vinceDuringFade": {
+            "first": 76802,
+            "last": 79999,
+            "peakFrame": 79057,
+            "peak": 0.4204685688018799,
+            "peakDb": -7.525329267527946,
+            "rmsDb": -19.042426874352753
+          },
+          "ears": [
+            {
+              "beforeDraw": null,
+              "early": {
+                "first": 77181,
+                "last": 96349,
+                "peakFrame": 77510,
+                "peak": 0.5102550983428955,
+                "peakDb": -5.8442529445406475,
+                "rmsDb": -29.54715002097688
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108034,
+                "peak": 0.000010892748832702637,
+                "peakDb": -99.25725020611301,
+                "rmsDb": -128.8398635495143
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999999945087,
+                "gainDb": 1.1046108376327666e-7,
+                "residual": 0.000010892748832702637
+              },
+              "freshPeak": {
+                "first": 77429,
+                "last": 233888,
+                "peakFrame": 146526,
+                "peak": 0.8579176664352417,
+                "peakDb": -1.3310877798225995,
+                "rmsDb": -19.229547004524285
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 95917,
+                "peakFrame": 77078,
+                "peak": 0.5102556347846985,
+                "peakDb": -5.844243812888924,
+                "rmsDb": -29.54708805587686
+              }
+            },
+            {
+              "beforeDraw": null,
+              "early": {
+                "first": 77181,
+                "last": 95625,
+                "peakFrame": 77510,
+                "peak": 0.5114979147911072,
+                "peakDb": -5.823122648481648,
+                "rmsDb": -29.63660034977108
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108407,
+                "peak": 0.000008782371878623962,
+                "peakDb": -101.12776354364215,
+                "rmsDb": -127.53801121940052
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999999821311,
+                "gainDb": 1.0531998858069857e-9,
+                "residual": 0.000008782371878623962
+              },
+              "freshPeak": {
+                "first": 77473,
+                "last": 233996,
+                "peakFrame": 147522,
+                "peak": 0.5486749410629272,
+                "peakDb": -5.2136974866784165,
+                "rmsDb": -23.027333524890572
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 95193,
+                "peakFrame": 77078,
+                "peak": 0.5114973783493042,
+                "peakDb": -5.8231317579552275,
+                "rmsDb": -29.636537014238215
+              }
+            }
+          ]
+        },
+        "delayed": {
+          "draw": 81664,
+          "age": 42,
+          "end": 84864,
+          "firstQuantum": {
+            "first": 76800,
+            "last": 76927,
+            "peakFrame": 76808,
+            "peak": 0.2323024421930313,
+            "peakDb": -12.67892448885263,
+            "rmsDb": -19.556775212233447
+          },
+          "firstSample": [
+            0.021456409245729446,
+            0.021456409245729446
+          ],
+          "beforeDraw": {
+            "start": 76800,
+            "end": 81664,
+            "correlation": 0.9999999999999958,
+            "gainDb": 2.5665566271312584e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "ramp": {
+            "start": 81664,
+            "end": 84864,
+            "correlation": 0.9999999999998626,
+            "gainDb": -0.0000016580678814167035,
+            "residual": 1.1175870895385742e-7
+          },
+          "oldFeed": {
+            "first": 76800,
+            "last": 84847,
+            "peakFrame": 78473,
+            "peak": 0.7773202657699585,
+            "peakDb": -2.188000190278971,
+            "rmsDb": -33.972480061634045
+          },
+          "afterFade": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "vince": {
+            "start": 86464,
+            "end": 307200,
+            "correlation": 0.9999999999999972,
+            "gainDb": 2.176539582014365e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "cleanPair": {
+            "start": 86464,
+            "end": 307200,
+            "correlation": 0.9999999999999972,
+            "gainDb": 2.176539582014365e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "vinceDuringFade": {
+            "first": 81755,
+            "last": 84863,
+            "peakFrame": 84468,
+            "peak": 0.29619115591049194,
+            "peakDb": -10.568558267856929,
+            "rmsDb": -28.788358446802672
+          },
+          "ears": [
+            {
+              "beforeDraw": {
+                "first": 77181,
+                "last": 81663,
+                "peakFrame": 79226,
+                "peak": 0.536713182926178,
+                "peakDb": -5.405154745953689,
+                "rmsDb": -16.997677131017515
+              },
+              "early": {
+                "first": 77181,
+                "last": 100318,
+                "peakFrame": 79226,
+                "peak": 0.536713182926178,
+                "peakDb": -5.405154745953689,
+                "rmsDb": -24.73494364838563
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108492,
+                "peak": 0.00003851205110549927,
+                "peakDb": -88.28806701519603,
+                "rmsDb": -115.17886229789617
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999998731414,
+                "gainDb": 1.91996826916587e-8,
+                "residual": 0.00003851205110549927
+              },
+              "freshPeak": {
+                "first": 82480,
+                "last": 233952,
+                "peakFrame": 146908,
+                "peak": 0.8604647517204285,
+                "peakDb": -1.3053383102578364,
+                "rmsDb": -19.272344606782738
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 99886,
+                "peakFrame": 78794,
+                "peak": 0.5367145538330078,
+                "peakDb": -5.40513255993218,
+                "rmsDb": -24.734922765486687
+              }
+            },
+            {
+              "beforeDraw": {
+                "first": 77181,
+                "last": 81663,
+                "peakFrame": 79226,
+                "peak": 0.5442546010017395,
+                "peakDb": -5.28395781693734,
+                "rmsDb": -17.080488128692057
+              },
+              "early": {
+                "first": 77181,
+                "last": 100444,
+                "peakFrame": 79226,
+                "peak": 0.5442546010017395,
+                "peakDb": -5.28395781693734,
+                "rmsDb": -24.805614268334008
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108213,
+                "peak": 0.000029391609132289886,
+                "peakDb": -90.63553273030425,
+                "rmsDb": -116.8403701396056
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999997904732,
+                "gainDb": -4.234374545105508e-7,
+                "residual": 0.000029391609132289886
+              },
+              "freshPeak": {
+                "first": 82520,
+                "last": 234060,
+                "peakFrame": 147586,
+                "peak": 0.5508754253387451,
+                "peakDb": -5.178932023139068,
+                "rmsDb": -23.103271166959544
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 100012,
+                "peakFrame": 78794,
+                "peak": 0.5442550778388977,
+                "peakDb": -5.283950206982166,
+                "rmsDb": -24.805593152322587
+              }
+            }
+          ]
+        }
+      },
+      "rate": 48000,
+      "hz": 60,
+      "begin": 48,
+      "freeze": 96,
+      "cut": 240,
+      "retry": 276,
+      "wake": 76800,
+      "clear": 108000,
+      "length": 307200,
+      "floor": 0.00017782794100389227
+    },
+    {
+      "fallback": true,
+      "route": {
+        "state": "ready",
+        "set": "second",
+        "reason": "the second set is loaded (mp3; the first set's probe audio/opus/decode-test.ogg not decoded; the second set's probe audio/mp3/decode-test.mp3 decoded)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "not decoded"
+          },
+          {
+            "set": "second",
+            "url": "audio/mp3/decode-test.mp3",
+            "result": "decoded"
+          }
+        ]
+      },
+      "requests": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/bed.room_tone.mp3",
+        "audio/mp3/sfx/street.siren_pass.mp3",
+        "audio/mp3/voice/A5.31.mp3",
+        "audio/mp3/voice/B7.02.mp3"
+      ],
+      "assets": {
+        "bed.room_tone": {
+          "file": "sfx/bed.room_tone",
+          "frames": 1488000,
+          "channels": 2,
+          "rate": 48000
+        },
+        "street.siren_pass": {
+          "file": "sfx/street.siren_pass",
+          "frames": 576000,
+          "channels": 2,
+          "rate": 48000
+        },
+        "A5.31": {
+          "file": "voice/A5.31",
+          "frames": 168000,
+          "channels": 1,
+          "rate": 48000
+        },
+        "B7.02": {
+          "file": "voice/B7.02",
+          "frames": 178560,
+          "channels": 1,
+          "rate": 48000
+        }
+      },
+      "trace": {
+        "starts": [
+          {
+            "lineId": "A5.31",
+            "speaker": "Sal",
+            "what": "line",
+            "startTick": 47,
+            "setOffTick": 47,
+            "endTick": 257,
+            "cutTick": null,
+            "momentId": null
+          },
+          {
+            "lineId": "B7.02",
+            "speaker": "Vince",
+            "what": "line",
+            "startTick": 239,
+            "setOffTick": 239,
+            "endTick": 462,
+            "cutTick": null,
+            "momentId": null
+          }
+        ],
+        "rows": [
+          {
+            "tick": 47,
+            "action": "play",
+            "id": "A5.31",
+            "kind": "line",
+            "at": [
+              0,
+              0.9259999999999999,
+              -0.8999999999999999
+            ],
+            "source": "Sal.mouth",
+            "gain": 1,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Sal",
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          },
+          {
+            "tick": 239,
+            "action": "stop",
+            "id": "A5.31",
+            "kind": "line",
+            "at": null,
+            "source": null,
+            "gain": 0,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Sal",
+            "offsetTicks": 0,
+            "fadeTicks": 4
+          },
+          {
+            "tick": 239,
+            "action": "play",
+            "id": "B7.02",
+            "kind": "line",
+            "at": [
+              -0.8999999999999999,
+              1.13,
+              0
+            ],
+            "source": "Vince.mouth",
+            "gain": 1,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": "line:Vince",
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          }
+        ]
+      },
+      "faults": [
+        "immediate expired feed",
+        "immediate early ear 0",
+        "immediate early ear 1",
+        "delayed expired feed",
+        "delayed early ear 0",
+        "delayed early ear 1"
+      ],
+      "arms": [
+        {
+          "name": "continuous",
+          "free": 18123112448,
+          "calls": [],
+          "stats": {
+            "started": 1,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4561,
+              "last": 307199,
+              "peakFrame": 97277,
+              "peak": 0.011034306138753891,
+              "peakDb": -39.14509942056697,
+              "rmsDb": -50.73150582308791
+            },
+            {
+              "first": 4566,
+              "last": 307199,
+              "peakFrame": 205847,
+              "peak": 0.010272672399878502,
+              "peakDb": -39.766331230209346,
+              "rmsDb": -50.923597038624266
+            }
+          ],
+          "postVoice": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "truePeakDb": -39.12884231740715
+        },
+        {
+          "name": "bed",
+          "free": 18123112448,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 1,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4561,
+              "last": 307199,
+              "peakFrame": 97277,
+              "peak": 0.011034306138753891,
+              "peakDb": -39.14509942056697,
+              "rmsDb": -50.73150582308791
+            },
+            {
+              "first": 4566,
+              "last": 307199,
+              "peakFrame": 205847,
+              "peak": 0.010272672399878502,
+              "peakDb": -39.766331230209346,
+              "rmsDb": -50.923597038624266
+            }
+          ],
+          "postVoice": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "truePeakDb": -39.12884231740715
+        },
+        {
+          "name": "siren",
+          "free": 18123112448,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 2,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "street.siren_pass",
+              "kind": "sound",
+              "at": [
+                0,
+                1.2,
+                2.2
+              ],
+              "source": "street",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4561,
+              "last": 307199,
+              "peakFrame": 278407,
+              "peak": 0.017522357404232025,
+              "peakDb": -35.12814931178739,
+              "rmsDb": -49.42209900793458
+            },
+            {
+              "first": 4566,
+              "last": 307199,
+              "peakFrame": 306348,
+              "peak": 0.0164717398583889,
+              "peakDb": -35.66521050477762,
+              "rmsDb": -49.47824679133711
+            }
+          ],
+          "postVoice": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "truePeakDb": -35.121035223719275
+        },
+        {
+          "name": "natural",
+          "free": 18123112448,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 2,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "A5.31",
+              "kind": "line",
+              "at": [
+                0,
+                0.9259999999999999,
+                -0.8999999999999999
+              ],
+              "source": "Sal.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4561,
+              "last": 307199,
+              "peakFrame": 75350,
+              "peak": 0.6907777786254883,
+              "peakDb": -3.213232830764208,
+              "rmsDb": -27.808986076824084
+            },
+            {
+              "first": 4566,
+              "last": 307199,
+              "peakFrame": 75884,
+              "peak": 0.6898126602172852,
+              "peakDb": -3.2253767847001584,
+              "rmsDb": -27.76421603819131
+            }
+          ],
+          "postVoice": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "truePeakDb": -3.1828524061706265
+        },
+        {
+          "name": "immediate",
+          "free": 18123112448,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 3,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 3,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 3,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "A5.31",
+              "kind": "line",
+              "at": [
+                0,
+                0.9259999999999999,
+                -0.8999999999999999
+              ],
+              "source": "Sal.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            },
+            {
+              "tick": 239,
+              "action": "stop",
+              "id": "A5.31",
+              "kind": "line",
+              "at": null,
+              "source": null,
+              "gain": 0,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 4
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4561,
+              "last": 307199,
+              "peakFrame": 146844,
+              "peak": 0.8560516238212585,
+              "peakDb": -1.3500008918615762,
+              "rmsDb": -20.000376316104678
+            },
+            {
+              "first": 4566,
+              "last": 307199,
+              "peakFrame": 75884,
+              "peak": 0.6898126602172852,
+              "peakDb": -3.2253767847001584,
+              "rmsDb": -22.838069247319865
+            }
+          ],
+          "postVoice": {
+            "first": 76800,
+            "last": 226147,
+            "peakFrame": 210640,
+            "peak": 0.8024848103523254,
+            "peakDb": -1.9112635857540063,
+            "rmsDb": -22.139045668810134
+          },
+          "truePeakDb": -1.2902872900105082
+        },
+        {
+          "name": "immediateVince",
+          "free": 18123112448,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 2,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4561,
+              "last": 307199,
+              "peakFrame": 146844,
+              "peak": 0.8560516238212585,
+              "peakDb": -1.3500008918615762,
+              "rmsDb": -20.831183455784817
+            },
+            {
+              "first": 4566,
+              "last": 307199,
+              "peakFrame": 146554,
+              "peak": 0.5413439273834229,
+              "peakDb": -5.330534612578002,
+              "rmsDb": -24.648282917788084
+            }
+          ],
+          "postVoice": {
+            "first": 76802,
+            "last": 226147,
+            "peakFrame": 210640,
+            "peak": 0.8024848103523254,
+            "peakDb": -1.9112635857540063,
+            "rmsDb": -22.213927308383127
+          },
+          "truePeakDb": -1.2902872900105082
+        },
+        {
+          "name": "delayed",
+          "free": 18123071488,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 282,
+            "nativeFrame": 81664,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 3,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 3,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "A5.31",
+              "kind": "line",
+              "at": [
+                0,
+                0.9259999999999999,
+                -0.8999999999999999
+              ],
+              "source": "Sal.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            },
+            {
+              "tick": 239,
+              "action": "stop",
+              "id": "A5.31",
+              "kind": "line",
+              "at": null,
+              "source": null,
+              "gain": 0,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 4
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4561,
+              "last": 307199,
+              "peakFrame": 211447,
+              "peak": 0.8560516238212585,
+              "peakDb": -1.3500008918615762,
+              "rmsDb": -20.009333782063553
+            },
+            {
+              "first": 4566,
+              "last": 307199,
+              "peakFrame": 75884,
+              "peak": 0.6898126602172852,
+              "peakDb": -3.2253767847001584,
+              "rmsDb": -22.770804997604905
+            }
+          ],
+          "postVoice": {
+            "first": 76800,
+            "last": 226211,
+            "peakFrame": 210704,
+            "peak": 0.8024848103523254,
+            "peakDb": -1.9112635857540063,
+            "rmsDb": -22.073570833782917
+          },
+          "truePeakDb": -1.2906240485435807
+        },
+        {
+          "name": "delayedVince",
+          "free": 18123071488,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 276,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 282,
+            "nativeFrame": 81664,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 2,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4561,
+              "last": 307199,
+              "peakFrame": 146285,
+              "peak": 0.8560516834259033,
+              "peakDb": -1.3500002870857264,
+              "rmsDb": -20.95936485667682
+            },
+            {
+              "first": 4566,
+              "last": 307199,
+              "peakFrame": 146618,
+              "peak": 0.5462726950645447,
+              "peakDb": -5.251810135018883,
+              "rmsDb": -24.806315515444407
+            }
+          ],
+          "postVoice": {
+            "first": 81759,
+            "last": 226211,
+            "peakFrame": 210704,
+            "peak": 0.8024848103523254,
+            "peakDb": -1.9112635857540063,
+            "rmsDb": -22.33821229546793
+          },
+          "truePeakDb": -1.2906234931954765
+        },
+        {
+          "name": "current",
+          "free": 18123071488,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone",
+              "line:Sal"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 3,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 3,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 3,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "A5.31",
+              "kind": "line",
+              "at": [
+                0,
+                0.9259999999999999,
+                -0.8999999999999999
+              ],
+              "source": "Sal.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            },
+            {
+              "tick": 239,
+              "action": "stop",
+              "id": "A5.31",
+              "kind": "line",
+              "at": null,
+              "source": null,
+              "gain": 0,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Sal",
+              "offsetTicks": 0,
+              "fadeTicks": 4
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4561,
+              "last": 307199,
+              "peakFrame": 175644,
+              "peak": 0.8560517430305481,
+              "peakDb": -1.3499996823099187,
+              "rmsDb": -19.077978624965752
+            },
+            {
+              "first": 4566,
+              "last": 307199,
+              "peakFrame": 75884,
+              "peak": 0.689812421798706,
+              "peakDb": -3.225379786787454,
+              "rmsDb": -22.050920465195915
+            }
+          ],
+          "postVoice": {
+            "first": 76800,
+            "last": 254947,
+            "peakFrame": 239440,
+            "peak": 0.8024848103523254,
+            "peakDb": -1.9112635857540063,
+            "rmsDb": -21.068017524515508
+          },
+          "truePeakDb": -1.292183382884904
+        },
+        {
+          "name": "currentVince",
+          "free": 18123071488,
+          "calls": [
+            "hide:suspended",
+            "show:rejected",
+            "retry:accepted"
+          ],
+          "before": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "hide": true,
+          "restore": false,
+          "refused": {
+            "tick": 96,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "waiting": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": true,
+            "gesture": true,
+            "keys": [
+              "bed.room_tone"
+            ],
+            "started": 1,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "accepted": true,
+          "recovered": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "draw": {
+            "tick": 240,
+            "nativeFrame": 76800,
+            "nativeState": "suspended",
+            "owned": false,
+            "gesture": false,
+            "keys": [
+              "bed.room_tone",
+              "line:Vince"
+            ],
+            "started": 2,
+            "waitingFile": 0,
+            "waitingLine": 0
+          },
+          "stats": {
+            "started": 2,
+            "late": 0,
+            "notLoaded": 0,
+            "unknown": 0,
+            "skipped": [],
+            "limiter": "on",
+            "limiterWhy": null,
+            "finalKeys": [
+              "bed.room_tone"
+            ]
+          },
+          "rows": [
+            {
+              "tick": 0,
+              "action": "play",
+              "id": "bed.room_tone",
+              "kind": "sound",
+              "at": null,
+              "source": "room",
+              "gain": 0.501187,
+              "take": 0,
+              "rate": 1,
+              "loop": true,
+              "key": "bed.room_tone",
+              "offsetTicks": 0,
+              "fadeTicks": 30
+            },
+            {
+              "tick": 239,
+              "action": "play",
+              "id": "B7.02",
+              "kind": "line",
+              "at": [
+                -0.8999999999999999,
+                1.13,
+                0
+              ],
+              "source": "Vince.mouth",
+              "gain": 1,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": "line:Vince",
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "stereo": [
+            {
+              "first": 4561,
+              "last": 307199,
+              "peakFrame": 175644,
+              "peak": 0.8560516238212585,
+              "peakDb": -1.3500008918615762,
+              "rmsDb": -19.739244468594833
+            },
+            {
+              "first": 4566,
+              "last": 307199,
+              "peakFrame": 175354,
+              "peak": 0.5408037900924683,
+              "peakDb": -5.339205468159881,
+              "rmsDb": -23.496239511599786
+            }
+          ],
+          "postVoice": {
+            "first": 76895,
+            "last": 254947,
+            "peakFrame": 239440,
+            "peak": 0.8024848103523254,
+            "peakDb": -1.9112635857540063,
+            "rmsDb": -21.123702646390985
+          },
+          "truePeakDb": -1.2921858556568901
+        }
+      ],
+      "controls": [
+        {
+          "bed": {
+            "first": 76800,
+            "last": 307199,
+            "peakFrame": 97277,
+            "peak": 0.011034306138753891,
+            "peakDb": -39.14509942056697,
+            "rmsDb": -50.4705191500561
+          },
+          "drift": {
+            "start": 76800,
+            "end": 307200,
+            "correlation": 1,
+            "gainDb": 0,
+            "residual": 0
+          },
+          "siren": {
+            "first": 108025,
+            "last": 307199,
+            "peakFrame": 296859,
+            "peak": 0.011958306655287743,
+            "peakDb": -38.446606277070174,
+            "rmsDb": -53.371007386135005
+          },
+          "before": {
+            "first": 39489,
+            "last": 76799,
+            "peakFrame": 75350,
+            "peak": 0.6893314123153687,
+            "peakDb": -3.2314386116223903,
+            "rmsDb": -18.90475645018227
+          },
+          "tail": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": 108217,
+            "peak": 0.000009503215551376343,
+            "peakDb": -100.44258839963368,
+            "rmsDb": -126.21863667597364
+          }
+        },
+        {
+          "bed": {
+            "first": 76800,
+            "last": 307199,
+            "peakFrame": 205847,
+            "peak": 0.010272672399878502,
+            "peakDb": -39.766331230209346,
+            "rmsDb": -50.69091882806702
+          },
+          "drift": {
+            "start": 76800,
+            "end": 307200,
+            "correlation": 1,
+            "gainDb": 0,
+            "residual": 0
+          },
+          "siren": {
+            "first": 108045,
+            "last": 307199,
+            "peakFrame": 306219,
+            "peak": 0.012148330919444561,
+            "peakDb": -38.309667728998235,
+            "rmsDb": -53.062093082382646
+          },
+          "before": {
+            "first": 39489,
+            "last": 76799,
+            "peakFrame": 75884,
+            "peak": 0.6916183829307556,
+            "peakDb": -3.202669437537576,
+            "rmsDb": -18.86765837713166
+          },
+          "tail": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": 108229,
+            "peak": 0.000013723154552280903,
+            "peakDb": -97.2509209108151,
+            "rmsDb": -121.64006192095619
+          }
+        }
+      ],
+      "pre": {
+        "start": 43200,
+        "end": 76800,
+        "correlation": 0.9999999999999912,
+        "gainDb": 2.5645158016875216e-7,
+        "residual": 5.960464477539063e-8
+      },
+      "results": {
+        "current": {
+          "draw": 76800,
+          "age": 0,
+          "end": 80000,
+          "firstQuantum": {
+            "first": 76800,
+            "last": 76927,
+            "peakFrame": 76809,
+            "peak": 0.22210703790187836,
+            "peakDb": -13.068753595034712,
+            "rmsDb": -20.35892125043678
+          },
+          "firstSample": [
+            0.012418131344020367,
+            0.012418130412697792
+          ],
+          "beforeDraw": null,
+          "ramp": {
+            "start": 76800,
+            "end": 80000,
+            "correlation": 0.9999999999998277,
+            "gainDb": -0.0000014432515102123013,
+            "residual": 8.344650268554688e-7
+          },
+          "oldFeed": {
+            "first": 76800,
+            "last": 79994,
+            "peakFrame": 77616,
+            "peak": 0.5304710865020752,
+            "peakDb": -5.506765649571603,
+            "rmsDb": -39.890570914424586
+          },
+          "afterFade": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "vince": {
+            "start": 81600,
+            "end": 307200,
+            "correlation": 0.999999999999979,
+            "gainDb": 2.1648793781708402e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "cleanPair": {
+            "start": 81600,
+            "end": 307200,
+            "correlation": 0.999999999999979,
+            "gainDb": 2.1648793781708402e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "vinceDuringFade": {
+            "first": 76895,
+            "last": 79999,
+            "peakFrame": 78783,
+            "peak": 0.1615448296070099,
+            "peakDb": -15.834138748479665,
+            "rmsDb": -29.363563112194964
+          },
+          "ears": [
+            {
+              "beforeDraw": null,
+              "early": {
+                "first": 77182,
+                "last": 95787,
+                "peakFrame": 77510,
+                "peak": 0.5020879507064819,
+                "peakDb": -5.984404017224325,
+                "rmsDb": -29.933389668389665
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108033,
+                "peak": 0.00001008063554763794,
+                "peakDb": -99.93024172659739,
+                "rmsDb": -129.0990941670606
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999999950933,
+                "gainDb": 1.7384676683577409e-7,
+                "residual": 0.00001008063554763794
+              },
+              "freshPeak": {
+                "first": 77637,
+                "last": 262688,
+                "peakFrame": 175021,
+                "peak": 0.8591721653938293,
+                "peakDb": -1.3183960251547777,
+                "rmsDb": -18.49750838643946
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 95355,
+                "peakFrame": 77078,
+                "peak": 0.5020887851715088,
+                "peakDb": -5.984389581376788,
+                "rmsDb": -29.933330198996813
+              }
+            },
+            {
+              "beforeDraw": null,
+              "early": {
+                "first": 77182,
+                "last": 95624,
+                "peakFrame": 77510,
+                "peak": 0.5036026835441589,
+                "peakDb": -5.958239286719759,
+                "rmsDb": -30.023047793380037
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108270,
+                "peak": 0.000008955597877502441,
+                "peakDb": -100.95810830521543,
+                "rmsDb": -127.77825104876203
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999999841197,
+                "gainDb": -5.280625438482372e-7,
+                "residual": 0.000008955597877502441
+              },
+              "freshPeak": {
+                "first": 77862,
+                "last": 262793,
+                "peakFrame": 175354,
+                "peak": 0.5429635047912598,
+                "peakDb": -5.304587209343738,
+                "rmsDb": -22.261886593463345
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 95192,
+                "peakFrame": 77078,
+                "peak": 0.5036023855209351,
+                "peakDb": -5.958244426878227,
+                "rmsDb": -30.022987319530415
+              }
+            }
+          ]
+        },
+        "immediate": {
+          "draw": 76800,
+          "age": 36,
+          "end": 80000,
+          "firstQuantum": {
+            "first": 76800,
+            "last": 76927,
+            "peakFrame": 76809,
+            "peak": 0.22210703790187836,
+            "peakDb": -13.068753595034712,
+            "rmsDb": -20.358921233063132
+          },
+          "firstSample": [
+            0.012418131344020367,
+            0.012418130412697792
+          ],
+          "beforeDraw": null,
+          "ramp": {
+            "start": 76800,
+            "end": 80000,
+            "correlation": 0.9999999999998236,
+            "gainDb": -0.0000014119069211912886,
+            "residual": 8.344650268554688e-7
+          },
+          "oldFeed": {
+            "first": 76800,
+            "last": 79994,
+            "peakFrame": 77616,
+            "peak": 0.5304710865020752,
+            "peakDb": -5.506765649571603,
+            "rmsDb": -39.89057088308
+          },
+          "afterFade": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "vince": {
+            "start": 81600,
+            "end": 307200,
+            "correlation": 0.9999999999999912,
+            "gainDb": 2.1539978880222332e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "cleanPair": {
+            "start": 81600,
+            "end": 307200,
+            "correlation": 0.9999999999999912,
+            "gainDb": 2.1539978880222332e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "vinceDuringFade": {
+            "first": 76802,
+            "last": 79998,
+            "peakFrame": 79057,
+            "peak": 0.40464872121810913,
+            "peakDb": -7.8584365547698045,
+            "rmsDb": -19.528164354731217
+          },
+          "ears": [
+            {
+              "beforeDraw": null,
+              "early": {
+                "first": 77182,
+                "last": 95787,
+                "peakFrame": 77510,
+                "peak": 0.5020879507064819,
+                "peakDb": -5.984404017224325,
+                "rmsDb": -29.93338966424413
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108033,
+                "peak": 0.000010147690773010254,
+                "peakDb": -99.87265550701451,
+                "rmsDb": -129.12761388035
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999999944806,
+                "gainDb": 1.3782592445129896e-8,
+                "residual": 0.000010147690773010254
+              },
+              "freshPeak": {
+                "first": 77430,
+                "last": 233888,
+                "peakFrame": 146526,
+                "peak": 0.8577000498771667,
+                "peakDb": -1.3332912933431464,
+                "rmsDb": -19.58580376917604
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 95355,
+                "peakFrame": 77078,
+                "peak": 0.5020887851715088,
+                "peakDb": -5.984389581376788,
+                "rmsDb": -29.933330171528112
+              }
+            },
+            {
+              "beforeDraw": null,
+              "early": {
+                "first": 77182,
+                "last": 95624,
+                "peakFrame": 77510,
+                "peak": 0.5036025047302246,
+                "peakDb": -5.9582423708144745,
+                "rmsDb": -30.023047820914925
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108270,
+                "peak": 0.000008955597877502441,
+                "peakDb": -100.95810830521543,
+                "rmsDb": -127.78361546008855
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999999817458,
+                "gainDb": -1.1530395512590698e-7,
+                "residual": 0.000008955597877502441
+              },
+              "freshPeak": {
+                "first": 77542,
+                "last": 233993,
+                "peakFrame": 146554,
+                "peak": 0.5452409982681274,
+                "peakDb": -5.268229914701008,
+                "rmsDb": -23.404290458842013
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 95192,
+                "peakFrame": 77078,
+                "peak": 0.5036024451255798,
+                "peakDb": -5.958243398846291,
+                "rmsDb": -30.022987334698882
+              }
+            }
+          ]
+        },
+        "delayed": {
+          "draw": 81664,
+          "age": 42,
+          "end": 84864,
+          "firstQuantum": {
+            "first": 76800,
+            "last": 76927,
+            "peakFrame": 76809,
+            "peak": 0.2227334976196289,
+            "peakDb": -13.044289261711793,
+            "rmsDb": -20.187710755881906
+          },
+          "firstSample": [
+            0.012418131344020367,
+            0.012418130412697792
+          ],
+          "beforeDraw": {
+            "start": 76800,
+            "end": 81664,
+            "correlation": 0.9999999999999976,
+            "gainDb": 2.686689183422061e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "ramp": {
+            "start": 81664,
+            "end": 84864,
+            "correlation": 0.9999999999998556,
+            "gainDb": -0.0000016210049299291384,
+            "residual": 9.685754776000977e-8
+          },
+          "oldFeed": {
+            "first": 76800,
+            "last": 84854,
+            "peakFrame": 78449,
+            "peak": 0.7164380550384521,
+            "peakDb": -2.8964270758273516,
+            "rmsDb": -34.35543487157422
+          },
+          "afterFade": {
+            "first": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          },
+          "vince": {
+            "start": 86464,
+            "end": 307200,
+            "correlation": 0.9999999999999947,
+            "gainDb": 2.1523155416523374e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "cleanPair": {
+            "start": 86464,
+            "end": 307200,
+            "correlation": 0.9999999999999947,
+            "gainDb": 2.1523155416523374e-7,
+            "residual": 5.960464477539063e-8
+          },
+          "vinceDuringFade": {
+            "first": 81759,
+            "last": 84863,
+            "peakFrame": 84468,
+            "peak": 0.2761478126049042,
+            "peakDb": -11.177167850354678,
+            "rmsDb": -29.116322471159826
+          },
+          "ears": [
+            {
+              "beforeDraw": {
+                "first": 77182,
+                "last": 81663,
+                "peakFrame": 79204,
+                "peak": 0.5119385719299316,
+                "peakDb": -5.81564294737222,
+                "rmsDb": -17.374986007512508
+              },
+              "early": {
+                "first": 77182,
+                "last": 100252,
+                "peakFrame": 79204,
+                "peak": 0.5119385719299316,
+                "peakDb": -5.81564294737222,
+                "rmsDb": -25.111610452802434
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108493,
+                "peak": 0.000036988407373428345,
+                "peakDb": -88.63868735791614,
+                "rmsDb": -115.51113553787525
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999998732327,
+                "gainDb": -7.698931798022767e-8,
+                "residual": 0.000036988407373428345
+              },
+              "freshPeak": {
+                "first": 82484,
+                "last": 233952,
+                "peakFrame": 146908,
+                "peak": 0.8602330088615417,
+                "peakDb": -1.3076779342812783,
+                "rmsDb": -19.618795963375447
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 99820,
+                "peakFrame": 78772,
+                "peak": 0.511939287185669,
+                "peakDb": -5.815630811877069,
+                "rmsDb": -25.111590489794793
+              }
+            },
+            {
+              "beforeDraw": {
+                "first": 77182,
+                "last": 81663,
+                "peakFrame": 79226,
+                "peak": 0.5138407349586487,
+                "peakDb": -5.783429396235284,
+                "rmsDb": -17.451905372387056
+              },
+              "early": {
+                "first": 77182,
+                "last": 100444,
+                "peakFrame": 79226,
+                "peak": 0.5138407349586487,
+                "peakDb": -5.783429396235284,
+                "rmsDb": -25.176110829771503
+              },
+              "later": {
+                "first": -1,
+                "last": -1,
+                "peakFrame": 108058,
+                "peak": 0.000027880072593688965,
+                "peakDb": -91.09412199527002,
+                "rmsDb": -117.18508719864951
+              },
+              "isolated": {
+                "start": 108000,
+                "end": 307200,
+                "correlation": 0.9999999997907127,
+                "gainDb": -4.9633384044112e-7,
+                "residual": 0.000027880072593688965
+              },
+              "freshPeak": {
+                "first": 82525,
+                "last": 234057,
+                "peakFrame": 146618,
+                "peak": 0.5451348423957825,
+                "peakDb": -5.269921181437022,
+                "rmsDb": -23.467649727001813
+              },
+              "preGuard": {
+                "first": 76800,
+                "last": 100012,
+                "peakFrame": 78794,
+                "peak": 0.5138413310050964,
+                "peakDb": -5.783419320757982,
+                "rmsDb": -25.176090607774047
+              }
+            }
+          ]
+        }
+      },
+      "rate": 48000,
+      "hz": 60,
+      "begin": 48,
+      "freeze": 96,
+      "cut": 240,
+      "retry": 276,
+      "wake": 76800,
+      "clear": 108000,
+      "length": 307200,
+      "floor": 0.00017782794100389227
+    }
+  ],
+  "console": [],
+  "passed": false
+}
