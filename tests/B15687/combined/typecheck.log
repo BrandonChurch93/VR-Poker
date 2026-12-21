@@ -1,0 +1,10 @@
+B15687 AY, Dec 20 2026 MT. Stock typecheck. Only start; no retry.
+Clean detached tree; 14 keys, 15 digests, 16 external copy blobs verified.
+Package manifests unchanged, copied dependencies matched; free space above 5 GiB.
+Estimate 60 s, hard cap 120 s. Start 22:52:16.281, end 22:52:26.505.
+npm run typecheck
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+exit=0
+Clean after. No compiler diagnostics.
