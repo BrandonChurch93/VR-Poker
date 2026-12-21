@@ -1,0 +1,33 @@
+2026-12-21T05:40:57,141618523+00:00
+## agent/preoffer-b15654...origin/agent/preoffer-b15654
+?? tests/B15654/proof/
+8746ef04034c5c33bbcd9b52ffbe7c3b463c7fda
+8a6b0070684c03e7ed5c41383b48175e1d385f5243b35634a8cc92f01439795e  tests/B15654/preoffer.test.ts
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  7.6G   17G  32% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15654/preoffer.test.ts --no-cache --reporter=verbose --maxWorkers=1 --retry=0
+
+failed to load config from /home/user/workspace/vite.config.ts
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Startup Error [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯⎯[39m
+Error: BLOCKED: Missing local picture objects. Use a full Git clone.
+    at blocked (file:///home/user/workspace/node_modules/.vite-temp/vite.config.ts.timestamp-1797831657672-9eededb7e8e4d.mjs:110:8)
+    at materialize (file:///home/user/workspace/node_modules/.vite-temp/vite.config.ts.timestamp-1797831657672-9eededb7e8e4d.mjs:191:159)
+    at prepareReferences (file:///home/user/workspace/node_modules/.vite-temp/vite.config.ts.timestamp-1797831657672-9eededb7e8e4d.mjs:219:38)
+    at file:///home/user/workspace/node_modules/.vite-temp/vite.config.ts.timestamp-1797831657672-9eededb7e8e4d.mjs:228:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async loadConfigFromBundledFile (file:///home/user/workspace/node_modules/vite/dist/node/chunks/node.js:38808:12)
+    at async bundleAndLoadConfigFile (file:///home/user/workspace/node_modules/vite/dist/node/chunks/node.js:38654:21)
+    at async loadConfigFromFile (file:///home/user/workspace/node_modules/vite/dist/node/chunks/node.js:38614:42)
+    at async resolveConfig (file:///home/user/workspace/node_modules/vite/dist/node/chunks/node.js:38213:22)
+
+
+
+exit=1
+2026-12-21T05:40:57,784989065+00:00
+8a6b0070684c03e7ed5c41383b48175e1d385f5243b35634a8cc92f01439795e  tests/B15654/preoffer.test.ts
+## agent/preoffer-b15654...origin/agent/preoffer-b15654
+?? tests/B15654/proof/
