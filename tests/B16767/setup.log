@@ -1,0 +1,33 @@
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch              lead/join-b16766 -> FETCH_HEAD
+ * branch              main             -> FETCH_HEAD
+ * [new branch]        lead/join-b16766 -> origin/lead/join-b16766
+ * [new branch]        main             -> origin/main
+040000 tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798	references/approved
+100644 blob 2711c8ef8df9cac46f3d4573daa3ab9b33e768d0	MANIFEST.sha256
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+HEAD is now at f36fc40a Keep a dart from sounding caught when Vince is adjusting his cuffs (B16766)
+f36fc40a05832a91e4353d21fe4fe67fd445319c
+23029a520f27f572bf1197df3a23e3105066fa73
+tests/B16747/dual.test.ts
+tests/B16762/reservation.test.ts
+tests/men.catches.test.ts
+tests/room.shaders.test.ts
+tests/shop.darts-live-gap.test.ts
+tests/shop.dartsapart.browser.test.ts
+tests/shop.dartserve.test.ts
+Mon Dec 21 17:00:02 UTC 2026

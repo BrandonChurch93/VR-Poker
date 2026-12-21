@@ -1,0 +1,79 @@
+Mon Dec 21 17:03:38 UTC 2026
+f36fc40a05832a91e4353d21fe4fe67fd445319c
+23029a520f27f572bf1197df3a23e3105066fa73
+clean
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15059730432 11068071936  58% /
+++ timeout --kill-after=8 592 node_modules/.bin/vitest run tests/room.shaders.test.ts --maxWorkers=1 --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn 28998ms
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn 176112ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:03:40
+   Duration  210.94s (transform 3.15s, setup 0ms, import 5.67s, tests 205.11s, environment 0ms)
+
+++ v=0
+++ set +x
+room.shaders status=0
+Mon Dec 21 17:07:11 UTC 2026
+Mon Dec 21 17:07:11 UTC 2026
+f36fc40a05832a91e4353d21fe4fe67fd445319c
+23029a520f27f572bf1197df3a23e3105066fa73
+clean
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15059734528 11068067840  58% /
+++ timeout --kill-after=8 352 node_modules/.bin/vitest run tests/shop.dartsapart.browser.test.ts --maxWorkers=1 --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > film: three darts are drawn, and the reading finds each one's flights as the maker builds them
+MEASURED film, shop.darts, tick 1080: bought.1: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2000, 0.7484, 0.0800) to (0.2001, 0.7484, 0.1089); bought.1.2: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2200, 0.7484, 0.0800) to (0.2201, 0.7484, 0.1089); bought.1.3: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2400, 0.7484, 0.0800) to (0.2401, 0.7484, 0.1089); the maker's dart is 22.0 mm across
+
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > film: CLOTH SHOWS BETWEEN THE FLIGHTS OF EACH TWO NEIGHBOURING DARTS, from the seat
+MEASURED film, shop.darts, tick 1080, from the seat at 1360x765: between the flights of bought.1 and bought.1.2: 3 cloth px of 113; between the flights of bought.1.2 and bought.1.3: 3 cloth px of 112
+
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > film: no corner of a dart as drawn lies further out of the order's outline than the maker's dart as the table lays it
+MEASURED film, shop.darts, tick 1080: the order's outline is 52.0 by 140.0 mm; the maker's dart as the table lays it is 5.00 mm out of it; the furthest corner drawn is 2.49 mm out (bought.1)
+
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > rough: three darts are drawn, and the reading finds each one's flights as the maker builds them
+MEASURED rough, shop.darts, tick 1080: bought.1: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2000, 0.7484, 0.0800) to (0.2001, 0.7484, 0.1089); bought.1.2: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2200, 0.7484, 0.0800) to (0.2201, 0.7484, 0.1089); bought.1.3: flights 22.3 mm from corner to corner across, 28.9 mm long, their middle line from (0.2400, 0.7484, 0.0800) to (0.2401, 0.7484, 0.1089); the maker's dart is 22.0 mm across
+
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > rough: CLOTH SHOWS BETWEEN THE FLIGHTS OF EACH TWO NEIGHBOURING DARTS, from the seat
+MEASURED rough, shop.darts, tick 1080, from the seat at 1360x765: between the flights of bought.1 and bought.1.2: 3 cloth px of 112; between the flights of bought.1.2 and bought.1.3: 4 cloth px of 112
+
+stdout | tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > rough: no corner of a dart as drawn lies further out of the order's outline than the maker's dart as the table lays it
+MEASURED rough, shop.darts, tick 1080: the order's outline is 52.0 by 140.0 mm; the maker's dart as the table lays it is 5.00 mm out of it; the furthest corner drawn is 2.49 mm out (bought.1)
+
+ ✓  browser  tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > film: three darts are drawn, and the reading finds each one's flights as the maker builds them 13ms
+ ✓  browser  tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > film: CLOTH SHOWS BETWEEN THE FLIGHTS OF EACH TWO NEIGHBOURING DARTS, from the seat 9ms
+ ✓  browser  tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > film: no corner of a dart as drawn lies further out of the order's outline than the maker's dart as the table lays it 4ms
+ ✓  browser  tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > rough: three darts are drawn, and the reading finds each one's flights as the maker builds them 2ms
+ ✓  browser  tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > rough: CLOTH SHOWS BETWEEN THE FLIGHTS OF EACH TWO NEIGHBOURING DARTS, from the seat 1ms
+ ✓  browser  tests/shop.dartsapart.browser.test.ts > the three darts of one order on the cloth, from the seat: cloth shows between their flights (B4430, B4576 (3)) > rough: no corner of a dart as drawn lies further out of the order's outline than the maker's dart as the table lays it 3ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  17:07:13
+   Duration  119.64s (transform 1.83s, setup 0ms, import 2.72s, tests 116.77s, environment 0ms)
+
+++ v=0
+++ set +x
+shop.dartsapart.browser status=0
+Mon Dec 21 17:09:13 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15059734528 11068067840  58% /

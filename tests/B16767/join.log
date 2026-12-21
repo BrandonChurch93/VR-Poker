@@ -1,0 +1,617 @@
++ PPLX_TOOL_SHIM_DOMAIN=e2b.prod-2.p.perplexity.ai
++ date -u
+Mon Dec 21 17:00:20 UTC 2026
++ git rev-parse HEAD 'HEAD^{tree}'
+f36fc40a05832a91e4353d21fe4fe67fd445319c
+23029a520f27f572bf1197df3a23e3105066fa73
+++ git status --porcelain
++ test -z ''
++ df -B1 .
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15059644416 11068157952  58% /
++ node_modules/.bin/tsc --noEmit
++ a=0
++ echo tsc=0
+tsc=0
++ date -u
+Mon Dec 21 17:00:30 UTC 2026
++ node_modules/.bin/vitest run tests/B16762/reservation.test.ts tests/B16747/dual.test.ts tests/men.catches.test.ts tests/shop.darts-live-gap.test.ts tests/shop.dartserve.test.ts --maxWorkers=1 --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the shop asks his body's own plan of the serve's way home: one function, not a copy (B12327) 2ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (1) Sal takes a price, five cards in his left: hit +153
+MEASURED (1) Sal takes a price, five cards in his left: hit +153
+  the toss asked on 1756, his take 1756 to 2056; the hit on 1909 (+153): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@1909[Sal]
+  events: use.darts.hit.sal@1908; the shop's temper of Sal: 0, steps 1909: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 0.0 mm (tick 1928), sal_hold_R 44.8 mm (tick 1936); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 48.3 mm (tick 1824); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], G3.04@1984[Sal, G3.m03], B1.04@2178[Sal, B1.m02], G3.07@2296[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (1) Sal takes a price, five cards in his left: hit +153 7468ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (2) Sal takes a price, five cards in his left: the toss 110 ticks later
+MEASURED (2) Sal takes a price, five cards in his left: the toss 110 ticks later
+  the toss asked on 1866, his take 1756 to 2056; the hit on 2019 (+263): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2019[Sal]
+  events: use.darts.hit.sal@2018; the shop's temper of Sal: 0, steps 2019: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 39.5 mm (tick 2056); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (2) Sal takes a price, five cards in his left: the toss 110 ticks later 6360ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (3) control: Sal idle, five cards in his left: his right hand catches
+MEASURED (3) control: Sal idle, five cards in his left: his right hand catches
+  the toss asked on 1752; the hit on 1905: his action "turn to the player" since 1792 to 1936, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@1906[Sal]
+  events: use.darts.hit.sal@1905; the shop's temper of Sal: 0, steps 1906: 0 to 1
+  the dart: held by Sal on 60 ticks from 1906 (side R; nearest sal_hold_L 285.9 mm, sal_hold_R 93.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 44 of the 60 held ticks, first on 1922; the nearer hold 258.9 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 2.4 mm (tick 1920), sal_hold_R 33.0 mm (tick 1910); over all 573 ticks read: sal_hold_L 18.0 mm (tick 2280), sal_hold_R 33.0 mm (tick 1910); not drawn on 0 ticks
+  his acts: 1753 "idle", 1792 "turn to the player", 1908 "answer use.darts.hit.sal", 2016 "idle"; his answer to the dart on 108 ticks from 1908; his fan when the take ended -1
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], G3.04@1984[Sal, G3.m03], B1.04@2178[Sal, B1.m02]
+  paid: bought ["darts"]; the shop's spends []; touches of his take 0 (); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (3) control: Sal idle, five cards in his left: his right hand catches 5435ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (4) control: Sal takes a price, no card in his left: his left hand catches
+MEASURED (4) control: Sal takes a price, no card in his left: his left hand catches
+  the toss asked on 1084, his take 1084 to 1384; the hit on 1237 (+153): his action "take the money" since 1084 to 1384, his cards "none", his fan 0, carried [], left free true, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@1238[Sal]
+  events: use.darts.hit.sal@1237; the shop's temper of Sal: 0, steps 1238: 0 to 1
+  the dart: held by Sal on 60 ticks from 1238 (side L; nearest sal_hold_L 104.3 mm, sal_hold_R 236.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 48 of the 60 held ticks, first on 1250; the nearer hold 259.8 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 40.6 mm (tick 1242), sal_hold_R 44.8 mm (tick 1264); over all 573 ticks read: sal_hold_L 45.8 mm (tick 1612), sal_hold_R 103.5 mm (tick 1088); not drawn on 0 ticks
+  his acts: 1081 "idle", 1084 "take the money", 1384 "idle", 1436 "deal"; his answer to the dart on 0 ticks; his fan when the take ended 0
+  lines started: G3.04@1239[Sal, G3.m03]
+  paid: bought ["darts"]; the shop's spends [1082:ball:1:house]; touches of his take 1 (1204:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (4) control: Sal takes a price, no card in his left: his left hand catches 4283ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (5) control: Vince idle: he catches it and it stands in the bull
+MEASURED (5) control: Vince idle: he catches it and it stands in the bull
+  the toss asked on 1752; the hit on 1908: his action "turn to the player" since 1792 to 1936, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@1909[Vince], darts.board@1945[dart]
+  events: use.darts.hit.vince@1908; the shop's temper of Vince: 0, steps 1909: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 1 (by Vince); still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 2.9 mm (tick 1924), sal_hold_R 5.1 mm (tick 1916); over all 576 ticks read: sal_hold_L 21.3 mm (tick 2112), sal_hold_R 21.7 mm (tick 2112); not drawn on 0 ticks
+  his acts: 1753 "idle", 1792 "turn to the player", 1936 "idle"; his answer to the dart on 0 ticks; his fan when the take ended -1
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], G3.05@1984[Vince, G3.m04], D1.105@2074[Sal, D1.m11], B1.06@2167[Sal, B1.m02]
+  paid: bought ["darts"]; the shop's spends []; touches of his take 0 (); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (5) control: Vince idle: he catches it and it stands in the bull 5538ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (6) Sal takes a price, five cards: the hit on the take's last tick but one
+MEASURED (6) Sal takes a price, five cards: the hit on the take's last tick but one
+  the toss asked on 1901, his take 1756 to 2056; the hit on 2054 (+298): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2054[Sal]
+  events: use.darts.hit.sal@2053; the shop's temper of Sal: 0, steps 2054: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 39.5 mm (tick 2056); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (6) Sal takes a price, five cards: the hit on the take's last tick but one 5808ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (7) Sal takes a price, five cards: the hit on the take's last tick
+MEASURED (7) Sal takes a price, five cards: the hit on the take's last tick
+  the toss asked on 1902, his take 1756 to 2056; the hit on 2055 (+299): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2055[Sal]
+  events: use.darts.hit.sal@2054; the shop's temper of Sal: 0, steps 2055: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 39.5 mm (tick 2056); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (7) Sal takes a price, five cards: the hit on the take's last tick 6271ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins
+MEASURED (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins
+  the toss asked on 1903, his take 1756 to 2056; the hit on 2056 (+300): his action "idle" since 2056 to 2072, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "reaching_under" after it
+  sounds: darts.bounce@2056[Sal]
+  events: use.darts.hit.sal@2055; the shop's temper of Sal: 0, steps 2056: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 2.7 mm (tick 2066); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins 6684ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (9) Sal has taken a price, the reach under begun, his body not yet in the serve
+MEASURED (9) Sal has taken a price, the reach under begun, his body not yet in the serve
+  the toss asked on 1904, his take 1756 to 2056; the hit on 2057 (+301): his action "idle" since 2056 to 2072, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "reaching_under" before this tick's step and "reaching_under" after it
+  sounds: darts.bounce@2057[Sal]
+  events: use.darts.hit.sal@2056; the shop's temper of Sal: 0, steps 2057: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 2.7 mm (tick 2066); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (9) Sal has taken a price, the reach under begun, his body not yet in the serve 7112ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (10) Sal serves, the reach under
+MEASURED (10) Sal serves, the reach under
+  the toss asked on 1911, his take 1756 to 2056; the hit on 2064 (+308): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "reaching_under" before this tick's step and "reaching_under" after it
+  sounds: darts.bounce@2064[Sal]
+  events: use.darts.hit.sal@2063; the shop's temper of Sal: 0, steps 2064: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 2.7 mm (tick 2066); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (10) Sal serves, the reach under 7029ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (11) Sal serves, the slide's last tick but one
+MEASURED (11) Sal serves, the slide's last tick but one
+  the toss asked on 2129, his take 1756 to 2056; the hit on 2283 (+527): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "sliding" before this tick's step and "sliding" after it
+  sounds: darts.bounce@2283[Sal], darts.bounce@2304[floor]
+  events: use.darts.hit.sal@2282; the shop's temper of Sal: 0, steps 2283: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "floor", asleep true, 794.8 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 29.5 mm (tick 2304), sal_hold_R 5.8 mm (tick 2304); over all 574 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 47.3 mm (tick 2684); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (11) Sal serves, the slide's last tick but one 6712ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home
+MEASURED (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home
+  the toss asked on 2130, his take 1756 to 2056; the hit on 2284 (+528): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "sliding" before this tick's step and "none" after it
+  sounds: darts.bounce@2284[Sal], darts.bounce@2305[floor]
+  events: use.darts.hit.sal@2283; the shop's temper of Sal: 0, steps 2284: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "floor", asleep true, 795.6 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 29.5 mm (tick 2304), sal_hold_R 5.8 mm (tick 2304); over all 574 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 47.3 mm (tick 2684); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home 6741ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (13) his body still in the serve, the shop's serve over, his hand not home
+MEASURED (13) his body still in the serve, the shop's serve over, his hand not home
+  the toss asked on 2142, his take 1756 to 2056; the hit on 2296 (+540): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2296[Sal], darts.bounce@2318[floor]
+  events: use.darts.hit.sal@2295; the shop's temper of Sal: 0, steps 2296: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "floor", asleep true, 813.5 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 29.5 mm (tick 2304), sal_hold_R 5.8 mm (tick 2304); over all 574 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 47.3 mm (tick 2684); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (13) his body still in the serve, the shop's serve over, his hand not home 7194ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (14) control: after the serve, idle: his right hand catches
+MEASURED (14) control: after the serve, idle: his right hand catches
+  the toss asked on 2203, his take 1756 to 2056; the hit on 2356 (+600): his action "idle" since 2344 to 2360, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@2357[Sal]
+  events: use.darts.hit.sal@2356; the shop's temper of Sal: 0, steps 2357: 0 to 1
+  the dart: held by Sal on 60 ticks from 2357 (side R; nearest sal_hold_L 287.5 mm, sal_hold_R 93.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 44 of the 60 held ticks, first on 2373; the nearer hold 263.8 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 0.8 mm (tick 2384), sal_hold_R 35.0 mm (tick 2361); over all 573 ticks read: sal_hold_L 136.5 mm (tick 2206), sal_hold_R 131.4 mm (tick 2206); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2360 "answer use.darts.hit.sal", 2468 "idle", 2676 "call", 2728 "idle"; his answer to the dart on 108 ticks from 2360; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (14) control: after the serve, idle: his right hand catches 7565ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (15) his body still in the serve, the last tick the serve's plan has his hand out
+MEASURED (15) his body still in the serve, the last tick the serve's plan has his hand out
+  the toss asked on 2189, his take 1756 to 2056; the hit on 2342 (+586): his action "serve" since 2060 to 2344, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2342[Sal]
+  events: use.darts.hit.sal@2341; the shop's temper of Sal: 0, steps 2342: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 7.6 mm (tick 2343), sal_hold_R 1.3 mm (tick 2343); over all 573 ticks read: sal_hold_L 136.5 mm (tick 2206), sal_hold_R 131.4 mm (tick 2206); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call", 2728 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (15) his body still in the serve, the last tick the serve's plan has his hand out 7429ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches
+MEASURED (16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches
+  the toss asked on 2190, his take 1756 to 2056; the hit on 2343 (+587): his action "serve" since 2060 to 2344, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@2344[Sal]
+  events: use.darts.hit.sal@2343; the shop's temper of Sal: 0, steps 2344: 0 to 1
+  the dart: held by Sal on 60 ticks from 2344 (side R; nearest sal_hold_L 287.3 mm, sal_hold_R 93.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 44 of the 60 held ticks, first on 2360; the nearer hold 263.9 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 0.8 mm (tick 2388), sal_hold_R 35.1 mm (tick 2348); over all 573 ticks read: sal_hold_L 136.5 mm (tick 2206), sal_hold_R 131.4 mm (tick 2206); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2348 "answer use.darts.hit.sal", 2456 "idle", 2676 "call", 2728 "idle"; his answer to the dart on 108 ticks from 2348; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches 7086ms
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (1) Sal takes a price, five cards in his left: hit +153: no catch is played for a dart that was not caught 1ms
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (2) Sal takes a price, five cards in his left: the toss 110 ticks later: no catch is played for a dart that was not caught 0ms
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (6) Sal takes a price, five cards: the hit on the take's last tick but one: no catch is played for a dart that was not caught 0ms
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (7) Sal takes a price, five cards: the hit on the take's last tick: no catch is played for a dart that was not caught 0ms
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins: no catch is played for a dart that was not caught 0ms
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (9) Sal has taken a price, the reach under begun, his body not yet in the serve: no catch is played for a dart that was not caught 0ms
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (10) Sal serves, the reach under: no catch is played for a dart that was not caught 0ms
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (11) Sal serves, the slide's last tick but one: no catch is played for a dart that was not caught 0ms
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home: no catch is played for a dart that was not caught 0ms
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (13) his body still in the serve, the shop's serve over, his hand not home: no catch is played for a dart that was not caught 0ms
+ ✓  unit  tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (15) his body still in the serve, the last tick the serve's plan has his hand out: no catch is played for a dart that was not caught 0ms
+stdout | tests/shop.darts-live-gap.test.ts > buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again
+MEASURED {
+  shots: [
+    { id: 'bought.1', tick: 2937, speed: 3.1439249864899805 },
+    { id: 'bought.1.2', tick: 3393, speed: 2.9347440309072526 },
+    { id: 'bought.1.3', tick: 3805, speed: 2.416204370310121 },
+    { id: 'bought.2', tick: 5160, speed: 7.922148592919263 },
+    { id: 'bought.2.2', tick: 5572, speed: 1.1221924463589095 },
+    { id: 'bought.3', tick: 11756, speed: 2.3614204801794982 }
+  ],
+  contact: [
+    {
+      id: 'bought.1',
+      what: 'hit',
+      on: 'Sal',
+      speed: 2.424492759214355,
+      tick: 2959
+    },
+    {
+      id: 'bought.1.2',
+      what: 'hit',
+      on: 'Vince',
+      speed: 2.6708334154077473,
+      tick: 3408
+    },
+    {
+      id: 'bought.1.3',
+      what: 'hit',
+      on: 'Donnie',
+      speed: 2.2369091797230665,
+      tick: 3816
+    },
+    {
+      id: 'bought.1.3',
+      what: 'landed',
+      on: 'floor',
+      speed: 4.501560000000002,
+      tick: 3838
+    },
+    {
+      id: 'bought.1.3',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.44359489206899255,
+      tick: 3841
+    },
+    {
+      id: 'bought.2',
+      what: 'hit',
+      on: 'wall',
+      speed: 7.238018732239235,
+      tick: 5181
+    },
+    {
+      id: 'bought.2.2',
+      what: 'landed',
+      on: 'rail',
+      speed: 2.1509549999999997,
+      tick: 5581
+    },
+    {
+      id: 'bought.2.2',
+      what: 'landed',
+      on: 'floor',
+      speed: 3.84225,
+      tick: 5610
+    },
+    {
+      id: 'bought.2.2',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.3377948311173281,
+      tick: 5612
+    },
+    {
+      id: 'bought.3',
+      what: 'landed',
+      on: 'rail',
+      speed: 3.083054975,
+      tick: 11761
+    }
+  ],
+  seen: 40,
+  mixed: 12,
+  swept: [ [ 'bought.2.2', 8767 ], [ 'bought.1.3', 8783 ] ],
+  antes: 2,
+  paid: 3
+}
+
+ ✓  unit  tests/shop.darts-live-gap.test.ts > buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again 29894ms
+stdout | tests/shop.darts-live-gap.test.ts > re-grab a floor dart and throw it into the bull; a fast throw sticks in the rail
+MEASURED recovery {
+  shots: [
+    { id: 'bought.1', tick: 2956, speed: 1.3828547417328658 },
+    { id: 'bought.1', tick: 3597, speed: 7.922162250105043 },
+    { id: 'bought.1.2', tick: 4013, speed: 2.3614207356883328 }
+  ],
+  contact: [
+    {
+      id: 'bought.1',
+      what: 'landed',
+      on: 'floor',
+      speed: 4.4128453750000025,
+      tick: 2979
+    },
+    {
+      id: 'bought.1',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.9263213081640712,
+      tick: 2982
+    },
+    {
+      id: 'bought.1',
+      what: 'hit',
+      on: 'wall',
+      speed: 7.238033477368285,
+      tick: 3618
+    },
+    {
+      id: 'bought.1.2',
+      what: 'landed',
+      on: 'rail',
+      speed: 3.08305475,
+      tick: 4018
+    }
+  ]
+}
+
+ ✓  unit  tests/shop.darts-live-gap.test.ts > re-grab a floor dart and throw it into the bull; a fast throw sticks in the rail 9788ms
+stdout | tests/B16762/reservation.test.ts > reserves the puppet image at shop entry, never an expired or future cuff
+B16762 H to reservation [[3214,false],[3215,true],[3216,true],[3217,true],[3219,true],[3228,true],[3250,true],[3251,false],[3252,false]]
+
+stdout | tests/B16762/reservation.test.ts > separate R occupancy, new cuff, live cuff, expiration and no-dart controls
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16762/reservation.test.ts > separate R occupancy, new cuff, live cuff, expiration and no-dart controls
+B16762 pair contact {"t":2912,"hit":{"what":"hit","id":"bought.2","at":[-0.6536845618647962,1.0074722750000003,0.14263790121615397],"speed":3.439091352011165,"on":"Vince"},"reserved":false,"ballR":false,"action":"idle","since":0,"until":16,"free":true}
+B16762 pair contact {"t":2930,"hit":{"what":"hit","id":"bought.1.3","at":[-0.6585417881121367,0.9859705000000001,0.10436716575015575],"speed":3.4345086262986766,"on":"Vince"},"reserved":false,"ballR":true,"action":"idle","since":0,"until":16,"free":true}
+B16762 pair {"due":4000,"starts":[],"hits":[2912,2930],"pre":false,"held":[],"poses":[],"asked":[],"peak":39.86822357847225,"miss":0,"cues":[["catch.palm",2913],["darts.bounce",2931]],"board":[],"rows":[{"kind":"thing_done","name":"use.ball.catch.vince","man":"Vince","happenedTick":2913,"tick":2914,"hand":0},{"kind":"thing_done","name":"use.darts.hit.vince","man":"Vince","happenedTick":2931,"tick":2932,"hand":0}],"marker":[true],"talk":[{"what":"line","lineId":"G3.10","tick":2925,"endTick":3015,"setOffTick":2913,"lands":"right away"}],"legacy":[{"what":"line","lineId":"G3.10","tick":2925,"endTick":3015,"setOffTick":2913,"lands":"right away"},{"what":"line","lineId":"G3.05","tick":3015,"endTick":3077,"setOffTick":2931,"lands":"a beat"}],"stream":[416018539,2585509068,4042326621,222422280],"frames":[{"t":2903,"T":2904,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501114182769491,0.8099999235794841,0.20612198547951072],"tip":[-0.49316835742155113,0.7874211290976844,0.1310171233738493],"veto":false},{"t":2907,"T":2908,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.649170881279233,0.8103801477527747,0.20515018286253975],"tip":[-0.49257021320757716,0.7878013532709857,0.1293339877903207],"veto":false},{"t":2911,"T":2912,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6464381711367522,0.8107569285572154,0.20227575069113798],"tip":[-0.4908601858713067,0.7881781340754566,0.12438252110397449],"veto":false},{"t":2912,"T":2913,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6464381711367522,0.8107569285572154,0.20227575069113798],"tip":[-0.4908601858713067,0.7881781340754566,0.12438252110397449],"veto":false},{"t":2915,"T":2916,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6689435436990593,0.8390243424198863,0.1999885645336546],"tip":[-0.50927192330214,0.8274555041909298,0.12820553968718715],"pose":"G3.10","veto":false},{"t":2919,"T":2920,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6995689494030465,0.8601871576356835,0.19965739524165158],"tip":[-0.535333627356835,0.8625064361568209,0.13798854431408278],"pose":"G3.10","veto":false},{"t":2923,"T":2924,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7322826640503347,0.8686381914297416,0.20337255618011138],"tip":[-0.5637825451880658,0.8832852237821759,0.1567373635253185],"pose":"G3.10","veto":false},{"t":2927,"T":2928,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7447665505272414,0.8781297349014214,0.2001477376497654],"tip":[-0.5729275088089207,0.8938823424670682,0.16844813160239971],"pose":"G3.10","veto":false},{"t":2930,"T":2931,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7327205170770589,0.8871636416945554,0.19444507321550739],"tip":[-0.5600571991048542,0.8956639789772228,0.16449864643333198],"pose":"G3.10","veto":false},{"t":2931,"T":2932,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7286360608396523,0.889655342780749,0.1925284102527117],"tip":[-0.5557670959072701,0.8957202841438415,0.16318215143421994],"pose":"G3.10","veto":false},{"t":2935,"T":2936,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7119430230753016,0.8969848255469075,0.1847915555928775],"tip":[-0.5386066833263567,0.8932576366028597,0.15791617165484179],"pose":"G3.10","veto":false},{"t":2939,"T":2940,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6946736048653007,0.9000216046665346,0.17696006201918457],"tip":[-0.5214462709706256,0.886494399631168,0.1526501921709374],"pose":"G3.10","veto":false},{"t":2943,"T":2944,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6768310499494117,0.8986682705724941,0.16905977702766917],"tip":[-0.5042858587683603,0.875430573277447,0.14738421287612685],"pose":"G3.10","veto":false},{"t":2947,"T":2948,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6584354137765774,0.8928313634312913,0.16111822186583183],"tip":[-0.48712544657095824,0.8600661571981247,0.142118233776358],"pose":"G3.10","veto":false},{"t":2951,"T":2952,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6395219585880325,0.8824257320444306,0.15316320019572988],"tip":[-0.4699650345977682,0.840401152350971,0.13685225467430084],"pose":"G3.10","veto":false},{"t":2955,"T":2956,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6201384521835369,0.8673780138042151,0.14522145950433452],"tip":[-0.4528046229603468,0.8164355591938353,0.13158627540844706],"pose":"G3.10","veto":false},{"t":2959,"T":2960,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6005082718215712,0.8478130758805411,0.1373831920207483],"tip":[-0.43578721515229635,0.7884226993462204,0.12636417899465774],"pose":"G3.10","veto":false},{"t":2963,"T":2964,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.5963382676274851,0.843110814783453,0.13574325072831112],"tip":[-0.43221212953010085,0.7820000712789125,0.12526709986200954],"pose":"G3.10","veto":false}]}
+B16762 free contact {"t":3219,"hit":{"what":"hit","id":"bought.1.2","at":[-0.6710676168989058,1.0101205,0.12552856002497434],"speed":3.437372076034261,"on":"Vince"},"reserved":false,"ballR":false,"action":"idle","since":680,"until":696,"free":true}
+B16762 free {"due":4000,"starts":[],"hits":[3219],"pre":true,"held":[3220,3221,3222,3223,3224,3225,3226,3227,3228,3229,3230,3231,3232,3233,3234,3235,3236,3237,3238,3239,3240,3241,3242,3243],"poses":[3224,3228,3232,3236,3240,3244],"asked":[3219],"peak":44.63001697942543,"miss":0.000057187173496692564,"cues":[["catch.palm",3220],["darts.board",3256]],"board":[["bought.1.2",3244,3256]],"rows":[{"kind":"thing_done","name":"use.darts.hit.vince","man":"Vince","happenedTick":3220,"tick":3221,"hand":0}],"marker":[false],"talk":[{"what":"line","lineId":"G3.05","tick":3265,"endTick":3327,"setOffTick":3220,"lands":"a beat"}],"stream":[1623326319,3671623930,3154562562,222422286],"frames":[{"t":3195,"T":3196,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6375619650486186,0.8124725595253772,0.19238069562817783],"tip":[-0.4856116967402124,0.7898937650437075,0.10762822774765783],"veto":false},{"t":3199,"T":3200,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6431905080747397,0.8127602396259622,0.19875761558797145],"tip":[-0.4888838111205577,0.7901814451442375,0.11837535362688135],"veto":false},{"t":3203,"T":3204,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6474490825229522,0.8130229218771102,0.20334803198337906],"tip":[-0.4914878782114823,0.7904441273953403,0.12622496507151887],"veto":false},{"t":3207,"T":3208,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6497982191479301,0.8132582273877098,0.20579935402817606],"tip":[-0.49296863891450693,0.7906794329059136,0.13045781548043445],"veto":false},{"t":3211,"T":3212,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6560022306257938,0.8379763370865699,0.21299739306804966],"tip":[-0.516464651966331,0.8663842053656072,0.11050873342470198],"pose":"G3.05","phase":"incoming","veto":true},{"t":3215,"T":3216,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6618930461187568,0.8550758484421801,0.21987280721570696],"tip":[-0.5563180562199991,0.9310995382704246,0.102161342987488],"pose":"G3.05","phase":"incoming","veto":true},{"t":3219,"T":3220,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6677838616214868,0.8645799092412912,0.22674822104848846],"tip":[-0.6086986607447384,0.9791986844761713,0.10778123739262924],"pose":"G3.05","phase":"asked","veto":true},{"t":3220,"T":3221,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6736746771373349,0.8665132326081171,0.23362363463308652],"tip":[-0.6680901265032131,1.0061267801507128,0.12751739275198976],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3223,"T":3224,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6990522699815575,0.8762855419336246,0.2413781142146888],"tip":[-0.6680901306580799,1.0061267820071194,0.12751739241816992],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3227,"T":3228,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7357703380683275,0.8974176124214097,0.24744808827264164],"tip":[-0.6680901356861086,1.0061267857007825,0.1275173891150619],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3231,"T":3232,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7697471281152449,0.9263277394993572,0.24617501874256076],"tip":[-0.6680901380393458,1.0061267906622562,0.12751738159430542],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3235,"T":3236,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7952731718659471,0.9575836009767,0.2381957358083722],"tip":[-0.6680901367582678,1.0061267978310555,0.12751737019204512],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3239,"T":3240,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.8080672776872221,0.9792080663061871,0.22980835492299717],"tip":[-0.6680901349937398,1.0061268065433246,0.12751736017515908],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3243,"T":3244,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.8080672776859322,0.9792080663195147,0.22980835492337867],"tip":[-0.6680901350024919,1.0061268065715274,0.12751736017248813],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3247,"T":3248,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7860729692194662,0.9859783691158458,0.22034397047342047],"tip":[-0.6580901341605128,1.0161268106732924,0.10418402562452442],"pose":"G3.05","veto":false},{"t":3251,"T":3252,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7553398407280391,0.9956840770494112,0.20502834609406423],"tip":[-0.6447567994456469,1.0294601479701164,0.07307291336294652],"pose":"G3.05","veto":false},{"t":3255,"T":3256,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7241351272339029,1.0062182654915421,0.1863517927723621],"tip":[-0.6314234646612691,1.0427934845219833,0.041961800890379215],"pose":"G3.05","veto":false},{"t":3259,"T":3260,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6934951525523627,1.0175235108943705,0.16449162031398615],"tip":[-0.6180901302725406,1.056126820967538,0.010850687910535065],"pose":"G3.05","veto":false}]}
+B16762 pick contact {"t":3219,"hit":{"what":"hit","id":"bought.1.2","at":[-0.6710676168989058,1.0101205,0.12552856002497434],"speed":3.437372076034261,"on":"Vince"},"reserved":false,"ballR":false,"action":"idle","since":680,"until":696,"free":true}
+B16762 pick {"due":3216,"starts":[],"hits":[3219],"pre":true,"held":[3220,3221,3222,3223,3224,3225,3226,3227,3228,3229,3230,3231,3232,3233,3234,3235,3236,3237,3238,3239,3240,3241,3242,3243],"poses":[3224,3228,3232,3236,3240,3244],"asked":[3219],"peak":44.63001697942543,"miss":0.000057187173496692564,"cues":[["catch.palm",3220],["darts.board",3256]],"board":[["bought.1.2",3244,3256]],"rows":[{"kind":"thing_done","name":"use.darts.hit.vince","man":"Vince","happenedTick":3220,"tick":3221,"hand":0}],"marker":[false],"talk":[{"what":"line","lineId":"G3.05","tick":3265,"endTick":3327,"setOffTick":3220,"lands":"a beat"}],"stream":[2624790669,1389582297,777399901,222422288],"frames":[{"t":3195,"T":3196,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6375619650486186,0.8124725595253772,0.19238069562817783],"tip":[-0.4856116967402124,0.7898937650437075,0.10762822774765783],"veto":false},{"t":3199,"T":3200,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6431905080747397,0.8127602396259622,0.19875761558797145],"tip":[-0.4888838111205577,0.7901814451442375,0.11837535362688135],"veto":false},{"t":3203,"T":3204,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6474490825229522,0.8130229218771102,0.20334803198337906],"tip":[-0.4914878782114823,0.7904441273953403,0.12622496507151887],"veto":false},{"t":3207,"T":3208,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6497982191479301,0.8132582273877098,0.20579935402817606],"tip":[-0.49296863891450693,0.7906794329059136,0.13045781548043445],"veto":false},{"t":3211,"T":3212,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6560022306257938,0.8379763370865699,0.21299739306804966],"tip":[-0.516464651966331,0.8663842053656072,0.11050873342470198],"pose":"G3.05","phase":"incoming","veto":true},{"t":3215,"T":3216,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6618930461187568,0.8550758484421801,0.21987280721570696],"tip":[-0.5563180562199991,0.9310995382704246,0.102161342987488],"pose":"G3.05","phase":"incoming","veto":true},{"t":3219,"T":3220,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6677838616214868,0.8645799092412912,0.22674822104848846],"tip":[-0.6086986607447384,0.9791986844761713,0.10778123739262924],"pose":"G3.05","phase":"asked","veto":true},{"t":3220,"T":3221,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6736746771373349,0.8665132326081171,0.23362363463308652],"tip":[-0.6680901265032131,1.0061267801507128,0.12751739275198976],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3223,"T":3224,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6990522699815575,0.8762855419336246,0.2413781142146888],"tip":[-0.6680901306580799,1.0061267820071194,0.12751739241816992],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3227,"T":3228,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7357703380683275,0.8974176124214097,0.24744808827264164],"tip":[-0.6680901356861086,1.0061267857007825,0.1275173891150619],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3231,"T":3232,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7697471281152449,0.9263277394993572,0.24617501874256076],"tip":[-0.6680901380393458,1.0061267906622562,0.12751738159430542],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3235,"T":3236,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7952731718659471,0.9575836009767,0.2381957358083722],"tip":[-0.6680901367582678,1.0061267978310555,0.12751737019204512],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3239,"T":3240,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.8080672776872221,0.9792080663061871,0.22980835492299717],"tip":[-0.6680901349937398,1.0061268065433246,0.12751736017515908],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3243,"T":3244,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.8080672776859322,0.9792080663195147,0.22980835492337867],"tip":[-0.6680901350024919,1.0061268065715274,0.12751736017248813],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3247,"T":3248,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7860729692194662,0.9859783691158458,0.22034397047342047],"tip":[-0.6580901341605128,1.0161268106732924,0.10418402562452442],"pose":"G3.05","veto":false},{"t":3251,"T":3252,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7553398407280391,0.9956840770494112,0.20502834609406423],"tip":[-0.6447567994456469,1.0294601479701164,0.07307291336294652],"pose":"G3.05","veto":false},{"t":3255,"T":3256,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7241351272339029,1.0062182654915421,0.1863517927723621],"tip":[-0.6314234646612691,1.0427934845219833,0.041961800890379215],"pose":"G3.05","veto":false},{"t":3259,"T":3260,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6934951525523627,1.0175235108943705,0.16449162031398615],"tip":[-0.6180901302725406,1.056126820967538,0.010850687910535065],"pose":"G3.05","veto":false}]}
+B16762 prior contact {"t":3219,"hit":{"what":"hit","id":"bought.1.2","at":[-0.6710676168989058,1.0101205,0.12552856002497434],"speed":3.437372076034261,"on":"Vince"},"reserved":true,"ballR":false,"action":"shoot his cuffs","since":3204,"until":3240,"free":false}
+B16762 prior {"due":3204,"starts":[{"T":3204,"action":"shoot his cuffs","since":3204,"until":3240},{"T":3240,"action":"idle","since":3240,"until":3256}],"hits":[3219],"pre":false,"held":[],"poses":[],"asked":[],"peak":8.510485568449225,"miss":0,"cues":[["darts.bounce",3220]],"board":[],"rows":[{"kind":"thing_done","name":"use.darts.hit.vince","man":"Vince","happenedTick":3220,"tick":3221,"hand":0}],"marker":[true],"talk":[],"stream":[2624790669,1389582297,777399901,222422288],"frames":[{"t":3195,"T":3196,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6375619650486186,0.8124725595253772,0.19238069562817783],"tip":[-0.4856116967402124,0.7898937650437075,0.10762822774765783],"veto":false},{"t":3199,"T":3200,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6431905080747397,0.8127602396259622,0.19875761558797145],"tip":[-0.4888838111205577,0.7901814451442375,0.11837535362688135],"veto":false},{"t":3203,"T":3204,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6440670506807873,0.8130229218773801,0.19971837544534574],"tip":[-0.48941108996750676,0.7904441273956464,0.1200101665483238],"veto":false},{"t":3207,"T":3208,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.6068,0.858,-0.1549],"wrist":[-0.6449477770349281,0.8132582273880938,0.20067530153026664],"tip":[-0.48994549698910916,0.7906794329063509,0.12164266322671335],"veto":false},{"t":3211,"T":3212,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.6102,0.8339,-0.1742],"wrist":[-0.645832670369402,0.8134640251949594,0.2016283756242408],"tip":[-0.49048702201102573,0.790885230713207,0.12327281258166635],"veto":false},{"t":3215,"T":3216,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.6501,0.8298,-0.1713],"wrist":[-0.6467217138371153,0.8136384515611692,0.20257757958211103],"tip":[-0.4910356547234007,0.7910596570794073,0.12490058357748866],"veto":false},{"t":3219,"T":3220,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5948,0.8246,0.0166],"wrist":[-0.6476148905119616,0.8137799268545387,0.20352289533240234],"tip":[-0.4915913846810574,0.791201132372767,0.12652594522376714],"veto":false},{"t":3220,"T":3221,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5948,0.8246,0.0166],"wrist":[-0.6476148905119616,0.8137799268545387,0.20352289533240234],"tip":[-0.4915913846810574,0.791201132372767,0.12652594522376714],"veto":false},{"t":3223,"T":3224,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5478,0.8263,0.1777],"wrist":[-0.6485121833891447,0.8138871698529033,0.2044643048776654],"tip":[-0.49215420130369897,0.7913083753711216,0.1281488665759587],"veto":false},{"t":3227,"T":3228,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6494135753855015,0.8139592093470625,0.2054017902948192],"tip":[-0.492724093876108,0.7913804148652706,0.1297693167359799],"veto":false},{"t":3231,"T":3232,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501215580788581,0.8139953929362149,0.20613241439104135],"tip":[-0.49317483220212033,0.7914165984544151,0.13103521138718294],"veto":false},{"t":3235,"T":3236,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501114182771215,0.8139953929362159,0.2061219854797629],"tip":[-0.49316835742172355,0.7914165984544161,0.13101712337410149],"veto":false},{"t":3239,"T":3240,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501202759606941,0.8139592261403805,0.20613110722511122],"tip":[-0.49317401495997915,0.7913804392935185,0.13103294710835667],"veto":false},{"t":3243,"T":3244,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501185963649376,0.8138871866461513,0.2061293797892704],"tip":[-0.4931729424254673,0.7913083997992894,0.1310299509994212],"veto":false},{"t":3247,"T":3248,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501169087155949,0.8137799436477162,0.206127644042312],"tip":[-0.49317186476361274,0.7912011568008543,0.1310269404904581],"veto":false},{"t":3251,"T":3252,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5503,0.79,0.1689],"wrist":[-0.6501152130608004,0.8136384683542758,0.20612590003333814],"tip":[-0.4931707820053731,0.791059681507414,0.13102391566684576],"veto":false},{"t":3255,"T":3256,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501135019806699,0.8134640251946215,0.2061241286777076],"tip":[-0.49316968792714005,0.7908852307128217,0.1310208405148472],"veto":false},{"t":3259,"T":3260,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501117904610847,0.813258227387685,0.20612236829355327],"tip":[-0.4931685950702885,0.7906794329058853,0.1310177873208009],"veto":false}]}
+B16762 expired contact {"t":3219,"hit":{"what":"hit","id":"bought.1.2","at":[-0.6710676168989058,1.0101205,0.12552856002497434],"speed":3.437372076034261,"on":"Vince"},"reserved":false,"ballR":false,"action":"idle","since":3192,"until":3208,"free":true}
+B16762 expired {"due":3156,"starts":[{"T":3156,"action":"shoot his cuffs","since":3156,"until":3192},{"T":3192,"action":"idle","since":3192,"until":3208}],"hits":[3219],"pre":true,"held":[3220,3221,3222,3223,3224,3225,3226,3227,3228,3229,3230,3231,3232,3233,3234,3235,3236,3237,3238,3239,3240,3241,3242,3243],"poses":[3224,3228,3232,3236,3240,3244],"asked":[3219],"peak":44.630016978194774,"miss":0.000057187173496692564,"cues":[["catch.palm",3220],["darts.board",3256]],"board":[["bought.1.2",3244,3256]],"rows":[{"kind":"thing_done","name":"use.darts.hit.vince","man":"Vince","happenedTick":3220,"tick":3221,"hand":0}],"marker":[false],"talk":[{"what":"line","lineId":"G3.05","tick":3265,"endTick":3327,"setOffTick":3220,"lands":"a beat"}],"stream":[2624790669,1389582297,777399901,222422288],"frames":[{"t":3195,"T":3196,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6361143382096768,0.8124725763188544,0.19067979965089027],"tip":[-0.4848034321709564,0.7898937894721343,0.10479107850063803],"veto":false},{"t":3199,"T":3200,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6369557021686845,0.8127602564198313,0.19167151192308687],"tip":[-0.48527147747000243,0.7901814695731036,0.10644382469129311],"veto":false},{"t":3203,"T":3204,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5503,0.79,0.1689],"wrist":[-0.6378013852656124,0.8130229386712505,0.19265954362351204],"tip":[-0.4857467297559589,0.7904441518245151,0.10809451292248849],"veto":false},{"t":3207,"T":3208,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.638651365273091,0.8132582273886056,0.19364385669790773],"tip":[-0.4862291759258936,0.7906794329069258,0.1097430758436283],"veto":false},{"t":3211,"T":3212,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6480478950062472,0.837976335432271,0.204374257401278],"tip":[-0.5131084614375616,0.8658577962036188,0.09576651321374945],"pose":"G3.05","phase":"incoming","veto":true},{"t":3215,"T":3216,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6570194271613469,0.8550758464713211,0.21461248968700436],"tip":[-0.5549815719841911,0.9303089311910683,0.09332799672628642],"pose":"G3.05","phase":"incoming","veto":true},{"t":3219,"T":3220,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6655627512508334,0.8645799070173463,0.22436134395455065],"tip":[-0.6083037262551435,0.9785784638142654,0.10391466949161422],"pose":"G3.05","phase":"asked","veto":true},{"t":3220,"T":3221,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6736746764698394,0.8665132300881194,0.23362363694366559],"tip":[-0.6680901262792498,1.0061267786348382,0.12751739270143592],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3223,"T":3224,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6990522697754848,0.8762855411316259,0.24137811481965865],"tip":[-0.6680901305504162,1.0061267812389154,0.12751739216003719],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3227,"T":3228,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7357703380686591,0.8974176124228753,0.2474480882716319],"tip":[-0.6680901356864489,1.0061267857027933,0.1275173891155646],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3231,"T":3232,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7697471281152449,0.9263277394993572,0.24617501874256076],"tip":[-0.6680901380393458,1.0061267906622562,0.12751738159430542],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3235,"T":3236,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7952731718659471,0.9575836009767,0.2381957358083722],"tip":[-0.6680901367582678,1.0061267978310555,0.12751737019204512],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3239,"T":3240,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.8080672776872221,0.9792080663061871,0.22980835492299717],"tip":[-0.6680901349937398,1.0061268065433246,0.12751736017515908],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3243,"T":3244,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.8080672776859322,0.9792080663195147,0.22980835492337867],"tip":[-0.6680901350024919,1.0061268065715274,0.12751736017248813],"held":"bought.1.2","pose":"G3.05","phase":"held","veto":true},{"t":3247,"T":3248,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7860729692194662,0.9859783691158458,0.22034397047342047],"tip":[-0.6580901341605128,1.0161268106732924,0.10418402562452442],"pose":"G3.05","veto":false},{"t":3251,"T":3252,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7553398407280391,0.9956840770494112,0.20502834609406423],"tip":[-0.6447567994456469,1.0294601479701164,0.07307291336294652],"pose":"G3.05","veto":false},{"t":3255,"T":3256,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.7241351272339029,1.0062182654915421,0.1863517927723621],"tip":[-0.6314234646612691,1.0427934845219833,0.041961800890379215],"pose":"G3.05","veto":false},{"t":3259,"T":3260,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6934951525523627,1.0175235108943705,0.16449162031398615],"tip":[-0.6180901302725406,1.056126820967538,0.010850687910535065],"pose":"G3.05","veto":false}]}
+B16762 no throw {"due":3216,"starts":[{"T":3216,"action":"shoot his cuffs","since":3216,"until":3252},{"T":3252,"action":"idle","since":3252,"until":3268}],"hits":[],"pre":false,"held":[],"poses":[],"asked":[],"peak":8.510485568449225,"miss":0,"cues":[],"board":[],"rows":[],"marker":[],"talk":[],"stream":[2624790669,1389582297,777399901,222422288],"frames":[{"t":3195,"T":3196,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6375619650486186,0.8124725595253772,0.19238069562817783],"tip":[-0.4856116967402124,0.7898937650437075,0.10762822774765783],"veto":false},{"t":3199,"T":3200,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6431905080747397,0.8127602396259622,0.19875761558797145],"tip":[-0.4888838111205577,0.7901814451442375,0.11837535362688135],"veto":false},{"t":3203,"T":3204,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6474490825229522,0.8130229218771102,0.20334803198337906],"tip":[-0.4914878782114823,0.7904441273953403,0.12622496507151887],"veto":false},{"t":3207,"T":3208,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6497982191479301,0.8132582273877098,0.20579935402817606],"tip":[-0.49296863891450693,0.7906794329059136,0.13045781548043445],"veto":false},{"t":3211,"T":3212,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501114182770985,0.8134640251946216,0.20612198547972937],"tip":[-0.49316835742170057,0.7908852307128218,0.13101712337406796],"veto":false},{"t":3215,"T":3216,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501202684889154,0.8136384515609012,0.20613108808837366],"tip":[-0.49317400870223005,0.7910596570791014,0.13103291100384776],"veto":false},{"t":3219,"T":3220,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.6068,0.858,-0.1549],"wrist":[-0.6501185888940493,0.8137799268543419,0.20612936065323392],"tip":[-0.4931729361684832,0.7912011323725421,0.131029914896172],"veto":false},{"t":3220,"T":3221,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.6068,0.858,-0.1549],"wrist":[-0.6501185888940493,0.8137799268543419,0.20612936065323392],"tip":[-0.4931729361684832,0.7912011323725421,0.131029914896172],"veto":false},{"t":3223,"T":3224,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.6102,0.8339,-0.1742],"wrist":[-0.6501169012456004,0.8138871698527775,0.20612762490697856],"tip":[-0.49317185850739687,0.7913083753709778,0.13102690438847223],"veto":false},{"t":3227,"T":3228,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.6501,0.8298,-0.1713],"wrist":[-0.6501152055917019,0.8139592093470074,0.20612588089870937],"tip":[-0.4931707757499277,0.7913804148652076,0.13102387956612627],"veto":false},{"t":3231,"T":3232,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5948,0.8246,0.0166],"wrist":[-0.6501135019806928,0.8139953929362156,0.20612412867774113],"tip":[-0.49316968792716304,0.7914165984544158,0.13102084051488072],"veto":false},{"t":3235,"T":3236,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5478,0.8263,0.1777],"wrist":[-0.6501117904611164,0.8139953929362157,0.20612236829359978],"tip":[-0.49316859507032024,0.7914165984544159,0.13101778732084743],"veto":false},{"t":3239,"T":3240,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501114182771199,0.8139592093470077,0.20612198547976063],"tip":[-0.493168357421722,0.7913804148652079,0.1310171233740992],"veto":false},{"t":3243,"T":3244,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501114182771168,0.813887169852778,0.20612198547975608],"tip":[-0.4931683574217189,0.7913083753709782,0.13101712337409466],"veto":false},{"t":3247,"T":3248,"action":"shoot his cuffs","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501114182771122,0.8137799268543425,0.2061219854797493],"tip":[-0.4931683574217142,0.7912011323725427,0.13101712337408788],"veto":false},{"t":3251,"T":3252,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501202759606801,0.8136384683542752,0.2061311072250909],"tip":[-0.49317401495996516,0.7910596815074132,0.13103294710833635],"veto":false},{"t":3255,"T":3256,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501185963649191,0.8134640419879949,0.20612937978924364],"tip":[-0.49317294242544885,0.790885255141133,0.13102995099939443],"veto":false},{"t":3259,"T":3260,"action":"idle","clip":"vince.action.idle-at-the-table.1","R":[-0.5504,0.79,0.1689],"wrist":[-0.6501169087155722,0.813258244181059,0.20612764404227904],"tip":[-0.49317186476359,0.7906794573341971,0.13102694049042513],"veto":false}]}
+B16762 scheduler only {"live":[{"what":"line","lineId":"G3.10","tick":2925,"endTick":3015,"setOffTick":2913,"lands":"right away"},{"what":"line","lineId":"G3.05","tick":3265,"endTick":3327,"setOffTick":3220,"lands":"a beat"}],"firstIdentityLost":[{"what":"line","lineId":"G3.10","tick":2925,"endTick":3015,"setOffTick":2913,"lands":"right away"},{"what":"line","lineId":"G3.05","tick":3015,"endTick":3077,"setOffTick":2931,"lands":"a beat"},{"what":"act","lineId":"G3.05","tick":3221,"endTick":3221,"setOffTick":3220,"lands":"a beat"}]}
+
+ ✓  unit  tests/B16762/reservation.test.ts > reserves the puppet image at shop entry, never an expired or future cuff 4ms
+ ✓  unit  tests/B16762/reservation.test.ts > separate R occupancy, new cuff, live cuff, expiration and no-dart controls 1050ms
+stdout | tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > rough: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+MEASURED rough G3.04 {
+  hit: 1123,
+  word: 1226,
+  end: 1420,
+  letGo: 1184,
+  held: 15,
+  full: 10,
+  follow: true,
+  peak: 25.14020081073189,
+  at: 1192,
+  miss: 1.5363515252072092e-7,
+  low: 0.1563142052609784,
+  clearance: 0.0713142052609784
+}
+MEASURED rough G3.05 {
+  hit: 1126,
+  word: 1226,
+  end: 1288,
+  letGo: 1151,
+  held: 6,
+  full: 1,
+  follow: true,
+  peak: 39.299923152419495,
+  at: 1168,
+  miss: 2.773044683892167e-8,
+  low: 0.045721193680793304,
+  clearance: 0.10532306799216848
+}
+MEASURED rough G3.06 {
+  hit: 1100,
+  word: 1226,
+  end: 1466,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 17.492688486530692,
+  at: 1208,
+  miss: 0,
+  low: 0.06041871451309522,
+  clearance: 0.0992687824691939
+}
+MEASURED rough G3.09 {
+  hit: 1142,
+  word: -1,
+  end: -1,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 54.12979136658156,
+  at: 1176,
+  miss: 0,
+  low: 0.14574052235560186,
+  clearance: 0.07062364485307956
+}
+MEASURED rough G3.08 {
+  hit: 1124,
+  word: 1225,
+  end: 1479,
+  letGo: 1480,
+  held: 89,
+  full: 86,
+  follow: true,
+  peak: 36.82066531413191,
+  at: 1156,
+  miss: 0.004000012793825072,
+  low: 0.08842827414298426,
+  clearance: 0.1490572462864809
+}
+MEASURED rough G3.10 {
+  hit: 1145,
+  word: 1225,
+  end: 1315,
+  letGo: 1194,
+  held: 12,
+  full: 9,
+  follow: true,
+  peak: 51.421090088090864,
+  at: 1192,
+  miss: 0.003599315892547375,
+  low: 0.04199997502485897,
+  clearance: 0.10532306799196209
+}
+
+ ✓  unit  tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > rough: both wrists, hand to prop, recovery, time of speech and out-of-order seek 12763ms
+stdout | tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > film: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+MEASURED film G3.04 {
+  hit: 1123,
+  word: 1226,
+  end: 1420,
+  letGo: 1184,
+  held: 15,
+  full: 10,
+  follow: true,
+  peak: 25.14020081073189,
+  at: 1192,
+  miss: 1.5363515252072092e-7,
+  low: 0.1563142052609784,
+  clearance: 0.0713142052609784
+}
+MEASURED film G3.05 {
+  hit: 1126,
+  word: 1226,
+  end: 1288,
+  letGo: 1151,
+  held: 6,
+  full: 1,
+  follow: true,
+  peak: 39.299923152419495,
+  at: 1168,
+  miss: 2.773044683892167e-8,
+  low: 0.045721193680793304,
+  clearance: 0.10532306799216848
+}
+MEASURED film G3.06 {
+  hit: 1100,
+  word: 1226,
+  end: 1466,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 17.49268849783758,
+  at: 1208,
+  miss: 0,
+  low: 0.06041871451309522,
+  clearance: 0.09926878246812401
+}
+MEASURED film G3.09 {
+  hit: 1142,
+  word: -1,
+  end: -1,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 54.12979136658156,
+  at: 1176,
+  miss: 0,
+  low: 0.14574052235560186,
+  clearance: 0.07062364485307956
+}
+MEASURED film G3.08 {
+  hit: 1124,
+  word: 1225,
+  end: 1479,
+  letGo: 1480,
+  held: 89,
+  full: 86,
+  follow: true,
+  peak: 36.82066531413191,
+  at: 1156,
+  miss: 0.004000012793824972,
+  low: 0.08842827414298426,
+  clearance: 0.14905724628581174
+}
+MEASURED film G3.10 {
+  hit: 1145,
+  word: 1225,
+  end: 1315,
+  letGo: 1194,
+  held: 12,
+  full: 9,
+  follow: true,
+  peak: 51.421090088090864,
+  at: 1192,
+  miss: 0.003599315892547375,
+  low: 0.04199997502485897,
+  clearance: 0.10532306799196209
+}
+
+ ✓  unit  tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > film: both wrists, hand to prop, recovery, time of speech and out-of-order seek 10824ms
+stdout | tests/B16747/dual.test.ts > two independent channels through hold, throw and roll recovery at 120
+B16747 channels {"ask":120,"held":24,"paired":79,"missing":0}
+
+stdout | tests/B16747/dual.test.ts > two independent channels through hold, throw and roll recovery at 156
+B16747 channels {"ask":156,"held":24,"paired":43,"missing":0}
+
+ ✓  unit  tests/B16747/dual.test.ts > roll owns R until release; a new R dart never displaces same-side recovery 29ms
+ ✓  unit  tests/B16747/dual.test.ts > a request, a stale object, an occupied wrist and a cuff are not spare-hand permission 8ms
+ ✓  unit  tests/B16747/dual.test.ts > two independent channels through hold, throw and roll recovery at 120 43ms
+ ✓  unit  tests/B16747/dual.test.ts > two independent channels through hold, throw and roll recovery at 156 31ms
+stdout | tests/B16747/dual.test.ts > the puppet carries a cut glass on R, the ball goes left, a completed check frees R
+B16747 puppet {"tag":"before shop","t":63,"action":"idle","since":64,"until":80,"carried":[{"what":"glass","hand":"R","from":[-0.6625,1.2792,0.0015]}]}
+B16747 puppet {"tag":"before shop","t":352,"action":"idle","since":64,"until":80,"carried":[{"what":"glass","hand":"R","from":[-0.6625,1.2792,0.0015]}]}
+B16747 puppet {"tag":"after shop","t":355,"action":"idle","since":64,"until":80,"carried":[{"what":"glass","hand":"R","from":[-0.6625,1.2792,0.0015]}],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"before shop","t":355,"action":"knock","since":356,"until":420,"carried":[],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"before shop","t":401,"action":"knock","since":356,"until":420,"carried":[],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"after shop","t":402,"action":"knock","since":356,"until":420,"carried":[],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"before shop","t":441,"action":"idle","since":420,"until":436,"carried":[],"side":"L","release":401}
+B16747 puppet {"tag":"after shop","t":443,"action":"idle","since":420,"until":436,"carried":[],"side":"L","release":401,"dart":442}
+
+stdout | tests/B16747/dual.test.ts > rough built arms match isolated solves on identical ticks
+B16747 matrices {"tier":"rough","count":79,"maxL":0,"maxR":0,"shared":0,"peak":39.299921772054915}
+
+ ✓  unit  tests/B16747/dual.test.ts > the puppet carries a cut glass on R, the ball goes left, a completed check frees R 50ms
+ ✓  unit  tests/B16747/dual.test.ts > rough built arms match isolated solves on identical ticks 394ms
+stdout | tests/B16747/dual.test.ts > film built arms match isolated solves on identical ticks
+B16747 matrices {"tier":"film","count":79,"maxL":0,"maxR":0,"shared":0,"peak":39.299921772054915}
+
+ ✓  unit  tests/B16747/dual.test.ts > film built arms match isolated solves on identical ticks 364ms
+
+ Test Files  5 passed (5)
+      Tests  41 passed (41)
+   Start at  17:00:32
+   Duration  178.69s (transform 3.98s, setup 0ms, import 7.82s, tests 170.00s, environment 0ms)
+
++ b=0
++ echo vitest=0
+vitest=0
++ date -u
+Mon Dec 21 17:03:31 UTC 2026
++ df -B1 .
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15059722240 11068080128  58% /
++ git status --porcelain
++ exit 0
