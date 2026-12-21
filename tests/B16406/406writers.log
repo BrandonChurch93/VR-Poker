@@ -1,0 +1,43 @@
+2026-12-21T06:14:26,792620209-07:00
+5c327cdfdd59428c6cf23eae729c89abb648b800 6a4a74b3f5d3b3480d1176da8f12eb598be09c21
+porcelain empty
+2026-12-21T06:14:26,869727988-07:00
+free=11914567680 npm run sound:played
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 89 rows, 89 played today by a line of the code, 0 planned (RULED by the lead), 0 UNKNOWN, 28 writer calls with no id read, 558 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 0 rows name more than one): . By phase: . Plan entries 0: RULED 0, PROPOSED 0, UNKNOWN 0; faults 0.
+2026-12-21T06:14:28,530068492-07:00
+exit=0
+2026-12-21T06:14:28,533672856-07:00
+free=11914575872 npm run sound:played -- --shop-music
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md written: 49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 558 files read.
+2026-12-21T06:14:30,964021429-07:00
+exit=0
+ M src/sound/PLAYED-SHOP-MUSIC.md
+ M src/sound/PLAYED.md
+ src/sound/PLAYED-SHOP-MUSIC.md | 14 +++++++-------
+ src/sound/PLAYED.md            |  6 +++---
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+[eval]:1
+const fs=require("fs"), git=(...a)=>require("child_process").execFileSync("git",a,{encoding:"utf8"}), names=["src/sound/PLAYED-SHOP-MUSIC.md","src/sound/PLAYED.md"]; if(git("diff","--name-only").trim()!==names.join("\n"))throw Error("unexpected paths");for(const f of names){const a=git("show","HEAD:"+f),b=fs.readFileSync(f,"utf8");const norm=x=>x.replace(/(src\/[\w./-]+\.ts:)\d+/g,"$1#"); if(a===b||norm(a)!==norm(b))throw Error("not just citations "+f); const matcher=/src\/[\w./-]+\.ts:\d+/g, l=a.match(matcher),r=b.match(matcher); const changed=r.map((v,i)=>v===l[i]?null:[l[i],v]).filter(Boolean); console.log(f,git("hash-object",f).trim(),changed.length,"citation changes",changed)}
+                                                                                                                                                                                                                                                                                                                                                                                                                                    ^
+
+Error: not just citations src/sound/PLAYED-SHOP-MUSIC.md
+    at [eval]:1:427
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:118:14
+    at [eval]-wrapper:6:24
+    at runScript (node:internal/process/execution:101:62)
+    at evalScript (node:internal/process/execution:133:3)
+    at node:internal/main/eval_string:51:3
+
+Node.js v20.20.2
+exit=1
+2026-12-21T06:14:31,183046068-07:00
