@@ -1,0 +1,153 @@
+import { createHash } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { Mesh, Triangle, Vector3 } from "three";
+import { expect, it } from "vitest";
+import { config } from "../../src/core/config";
+import { createEngine } from "../../src/core/engine";
+import { makeSystems } from "../../src/core/systems";
+import type { World, Vec3 } from "../../src/core/world";
+import { marksOf } from "../../src/scenes/sal/puppet/api";
+import { headPlanAt } from "../../src/scenes/sal/built/headdrawn";
+import { PLAN_BLEND_STEPS } from "../../src/scenes/sal/built/plan";
+import { TRANSITION_BLEND_STEPS, type BuiltSal } from "../../src/scenes/sal/built/man";
+import { registerSalHandSteps } from "../../src/scenes/sal/built/handsteps";
+import { ownDrawnAt as donnie } from "../../src/scenes/donnie/built/played";
+import { ownDrawnAt as vince } from "../../src/scenes/vince/built/played";
+import { seatThree, type Man, type SeatedMen } from "../../src/scenes/men/nightwrists.tool";
+import { drawnOnMove } from "../../src/scenes/table/onmove";
+import { jacketGrabAt } from "../../src/sound/jacket";
+import { readTheList } from "../../src/sound/testing/listread";
+
+const names=["Sal","Vince","Donnie"] as const;
+type Prior="idle"|"lean back"|"sip"|"puff his cigar";
+const say=(data:object)=>console.info("HISTORY",JSON.stringify(data));
+const hash=(x:unknown)=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
+const gap=(v:Vector3,p:Vec3)=>1000*v.distanceTo(new Vector3(...p));
+const snapshot=(w:World):World=>JSON.parse(JSON.stringify(w));
+const save=(key:string,x:object)=>{
+  if(process.env.B16349_SAVE!=="1") return;
+  mkdirSync("out/work/B16349",{recursive:true});
+  writeFileSync("out/work/B16349/"+key+".json.gz",gzipSync(JSON.stringify(x),{level:9}));
+};
+
+// Same time/seed, different inbox at the preceding step. The puppet writes
+// starts/variant/duration, before, cutOf and the two histories. No fake flags.
+function pair(who:Man,old:number,prior:Prior,begin=60){
+  const key=[who,old,prior.replaceAll(" ","-"),begin].join("-");
+  const seed=31+old;
+  const {systems}=makeSystems({config,playerByHands:false});
+  const engine=createEngine({seed,config,mode:"capture",systems:systems.map(system=>system.name!=="game"?system:{
+    ...system,step(w:World,_:unknown,t:number){
+      w.game.happenings=t===begin-2?[{kind:"man_tops_up",man:who,dollars:config.game.menTopUp,firstTonight:true,hand:1,tick:t}]:[];
+    },
+  })});
+  const w=engine.world;
+  let piles=0;
+  w.things.list=w.things.list.filter(a=>a.owner!==who || (a.kind!=="roll" && (a.kind!=="stack" || piles++<old)));
+  w.men[who].nextBusinessAt=1000;
+  const frames:World[]=[];
+  let grab=begin+44,pre:World|undefined;
+  while(w.tick<=grab){
+    if(w.tick===8 && prior!=="idle")
+      w.men[who].inbox.push({action:prior,args:prior==="lean back"?["pleased"]:[]});
+    if(w.tick===begin) pre=snapshot(w);
+    if(w.tick>=begin-4) frames.push(snapshot(w));
+    engine.step();
+    const s=w.men[who];
+    if(s.action==="top up") grab=marksOf(s,who).find(m=>m.mark==="grab")!.tick;
+  }
+  const f=frames.at(-1)!,s=f.men[who],p=pre!.men[who];
+  const rows=w.sound.events.filter(e=>e.id==="money.jacket" && e.action==="play");
+  const stacks=f.things.list.filter(a=>a.data.mvSeat===who && a.data.mvKind==="top_up" && a.data.mvSince===begin);
+  const clean=w.sound.events.map(e=>rows.includes(e)?{...e,at:null}:e);
+  const digest=hash({...w,sound:{...w.sound,events:clean}});
+  say({key,seed,old,grab,pre:hash(pre),digest,prior:[p.action,p.variant,p.args,p.actionSince,p.actionUntil],
+    start:[s.action,s.actionSince,s.actionUntil,s.lookAt,s.lookSince],cut:s.cut,cutOf:s.cutOf,before:s.before,
+    short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carried,stacks:stacks.length,mvCut:stacks[0]?.data.mvCut,rows});
+  save(key,{key,seed,prior,pre,grabWorld:f,rows,digest});
+  expect.soft(p.action,key).toBe(prior);
+  expect.soft(s.actionSince,key).toBe(begin);
+  expect.soft(s.cut,key).toBe(prior!=="idle");
+  if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:p.variant,since:p.actionSince,line:p.lineAtStart,lineSince:p.lineSinceAtStart});
+  expect.soft(stacks.length,key).toBe(20);
+  expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat:"+who]]);
+  return {key,who,prior,old,pre:pre!,frames,f,row:rows[0],ctx:engine.ctx};
+}
+type Run=ReturnType<typeof pair>;
+
+// Separate measure, not the cue target. Closest point on the skinned
+// garment triangles to the *midpoint*, not fabric vs skin penetration.
+function cloth(seat:SeatedMen,who:Man,p:Vector3){
+  const root=seat.men[who].root,tri=new Triangle(),point=new Vector3();
+  const meshes:string[]=[];
+  let mm=Infinity;
+  root.traverse(o=>{
+    if(!(o instanceof Mesh) || !/jacket|sleeves/i.test(o.name)) return;
+    meshes.push(o.name);
+    const a=o.geometry.getAttribute("position"),idx=o.geometry.index;
+    const points=Array.from({length:a.count},(_,i)=>o.getVertexPosition(i,new Vector3()).applyMatrix4(o.matrixWorld));
+    const v=(i:number)=>points[idx?idx.getX(i):i];
+    for(let i=0;i<(idx?.count??a.count);i+=3){
+      tri.set(v(i),v(i+1),v(i+2)).closestPointToPoint(p,point);
+      mm=Math.min(mm,point.distanceTo(p)*1000);
+    }
+  });
+  return {meshes,mm};
+}
+
+function draw(seat:SeatedMen,who:Man,w:World){
+  const m=seat.men[who],s=w.men[who],t=w.tick;
+  const shown=m.drawAt(w,t) as {now:{name:string;step:number;from?:unknown};mix?:unknown;drawn?:{from?:unknown}};
+  m.root.updateMatrixWorld(true);
+  const pos=(id:string)=>m.root.getObjectByName(id)!.getWorldPosition(new Vector3());
+  const palm=pos("hand_R").lerp(pos("middle_1_R"),.5);
+  const plan=who==="Sal"?headPlanAt(s,t,config):null;
+  const other=who==="Sal"?null:(who==="Donnie"?donnie:vince)(s,t,4);
+  const active=!!(shown.mix || shown.now.from || shown.drawn?.from);
+  expect.soft(active).toBe(!!(plan?.chain.length || other?.from));
+  return {palm,active,name:shown.now.name,step:shown.now.step,held:plan?.carryingCutSip,chain:plan?.chain.length};
+}
+
+function compare(seat:SeatedMen,r:Run){
+  const {who,key,frames,f,row}=r,t=f.tick,s=f.men[who],tier=seat.tier;
+  const d=draw(seat,who,f),{palm}=d;
+  const material=cloth(seat,who,palm);
+  const hidden=f.things.list.filter(a=>a.data.mvSeat===who && a.data.mvKind==="top_up" && drawnOnMove(f,a,t)?.hidden).length;
+  const anchor=jacketGrabAt(f,"seat:"+who,config,4);
+  const entry=draw(seat,who,frames[5]);
+  draw(seat,who,frames.at(-3)!);
+  draw(seat,who,r.pre);
+  const seek=1000*palm.distanceTo(draw(seat,who,f).palm);
+  const blends:number[]=[];
+  let along:Vector3|undefined;
+  for(const state of frames){
+    const seen=draw(seat,who,state);
+    if(seen.active && state.tick>s.actionSince) blends.push(state.tick);
+    along=seen.palm;
+  }
+  const forward=1000*palm.distanceTo(along!);
+  say({key,tier,entry:entry.active,blends,grab:t,draw:d,anchor,mm:anchor?gap(palm,anchor):null,
+    publicMm:row?.at?gap(palm,row.at):null,seek,forward,hidden,material});
+  expect.soft(seek,key).toBeLessThan(.01);
+  expect.soft(forward,key).toBeLessThan(.01);
+  if(d.active || d.held) expect.soft(anchor,key).toBeNull();
+  if(r.prior==="idle" || (who==="Sal" && r.prior==="lean back")){
+    expect.soft(d.active,key).toBe(false);
+    expect.soft(d.name,key).toBe(who.toLowerCase()+".action.top-up-his-money.1");
+    expect.soft(hidden,key).toBe(20);
+    expect.soft(row?.at?gap(palm,row.at):Infinity,key).toBeLessThan(5);
+  }
+}
+
+it("distinguishes interrupted entry, residual blend and settled jacket grabs on paired histories",async()=>{
+  await readTheList();
+  expect(PLAN_BLEND_STEPS).toBe(TRANSITION_BLEND_STEPS);
+  const runs=names.flatMap(who=>[0,1,2].flatMap(n=>[pair(who,n,"idle"),pair(who,n,"lean back")]));
+  runs.push(pair("Sal",1,"sip",24),pair("Sal",1,"sip"),pair("Sal",0,"puff his cigar",24));
+  for(const tier of ["rough","film"] as const){
+    const seat=await seatThree(tier),off=registerSalHandSteps(seat.men.Sal as unknown as BuiltSal,config);
+    try{for(const r of runs.slice().reverse()) compare(seat,r);}
+    finally{off();seat.leave();}
+  }
+},180000);

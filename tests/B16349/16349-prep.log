@@ -1,0 +1,26 @@
+2026-12-21T12:22:13,325736242+00:00
+B16349 1/3 pin 90/180s
+15
+free=12613345280
+Switched to a new branch 'agent/b16349-cut-history'
+7d9b356a5f3326a2355761e26543a03d5d67b8e2 f1690d11865187509e6607e1c4bf169d359c08c7 bd0e3a57c570cd43c85cbe808516df32c30cc2d4
+8a13ee8f62e9970b8620bea41d92fd41600edd4f4e2c5c10cba9ae37936ef155  src/sound/jacket.ts
+89a8d5ca682c2d7ccaa3e44d84ab6877902008118750e2424fe4d10996294a12  src/sound/system.ts
+d05135fa7142c54e9793bace88569734627db9637c4a0039d06045b437aefe83  src/scenes/sal/built/man.ts
+1152d18a4572771e16393847cbce62e684a3214f80cf9e18aa62019fcc68ae34  src/scenes/sal/built/plan.ts
+47d7c2a9ef542bab4b4130ff55f4e3bd90d0ef82dfc1236ac7df0d25202874ad  src/scenes/sal/built/headdrawn.ts
+744ca04760002137ea3de90d7e165ae1e8b3aaef0ec17244b05e4323239a2fab  src/scenes/men/drawn.ts
+00eaef15b0c4470e36b9ea239818289e962ee127864f1767d67332853d788ece  src/scenes/sal/puppet/system.ts
+e173dd0daae5b4510e950cfd788098faef8c12c88d55c11b00e3438412981162  public/assets/men/sal-body.film.glb
+0b7ed72fffc0728cd92891320435d749d93b72670f752c3facb3ee686acd3a55  public/assets/men/sal-body.rough.glb
+61eb41df97b45f790b5b9bff88ea70a9288e5a5c07bcb204dbf1a563de1bd5b7  public/assets/men/vince-body.film.glb
+968dadd0f8a57101db1a9c90291b3c24121e2c27530958b3ba929958c6cd67dd  public/assets/men/vince-body.rough.glb
+5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737  public/assets/men/donnie-body.film.glb
+7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c  public/assets/men/donnie-body.rough.glb
+v20.20.2
+
+real	0m0.405s
+user	0m0.263s
+sys	0m0.103s
+2026-12-21T12:22:13,734850824+00:00
+exit=0

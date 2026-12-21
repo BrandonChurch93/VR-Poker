@@ -1,0 +1,895 @@
+2026-12-21T12:22:53,467760584+00:00
+B16349 2/3 paired history + type 120/240s
+8a13ee8f62e9970b8620bea41d92fd41600edd4f4e2c5c10cba9ae37936ef155  src/sound/jacket.ts
+89a8d5ca682c2d7ccaa3e44d84ab6877902008118750e2424fe4d10996294a12  src/sound/system.ts
+5221806eaa7e6bd8907c363fa7f9a95aa3cb649b37b5efe50b594733171e3966  tests/B16349/transition.test.ts
+free=12613332992
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B16257[39m
+
+[90mstdout[2m | tests/B16349/transition.test.ts[2m > [22m[2mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[22m[39mHISTORY {"key":"Sal-0-idle-60","seed":31,"old":0,"grab":100,"pre":"85ce4b95a9809433f7ac54e07ce87f10fded5661342537ce61c52e335804b3d4","digest":"94951fa6a0ed3805c970a3fa969136e63c26d3284ce5ed22ccf28ffe649a7fa0","prior":["top up",0,[],60,220],"start":["top up",60,220,"table",60],"cut":false,"cutOf":null,"before":{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},"short":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16}],"long":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":100,"action":"play","id":"money.jacket","kind":"sound","at":[-0.1214269553558244,0.976446850472958,-0.522787251339907],"source":"seat:Sal","gain":0.316231,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Sal-0-lean-back-60","seed":31,"old":0,"grab":100,"pre":"cc2b048e28f910f27b63a8388a79dee32afba16eef024c09526b3e24483593b1","digest":"9479fd019be62dc4992348c21a5a169ae0778bb50ba4be0d43cadaea8a5e34d7","prior":["top up",0,[],60,220],"start":["top up",60,220,"table",60],"cut":true,"cutOf":{"action":"lean back","variant":0,"since":12,"line":null,"lineSince":0},"before":{"action":"lean back","variant":0,"since":12,"line":null,"lineSince":0,"span":88},"short":[{"action":"lean back","variant":0,"since":12,"line":null,"lineSince":0,"span":88}],"long":[{"action":"lean back","variant":0,"since":12,"line":null,"lineSince":0,"span":88},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":100,"action":"play","id":"money.jacket","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.316231,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Sal-1-idle-60","seed":32,"old":1,"grab":100,"pre":"65aab1a09c12cf795fbe45bf18978012dc9104eaa62b7c9e420a41b56d170f1f","digest":"6b85c5bea1f0375b8df53e6eaade374ab90b6b923140da63e6c560fea8e6c6f9","prior":["top up",0,[],60,220],"start":["top up",60,220,"table",60],"cut":false,"cutOf":null,"before":{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},"short":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16}],"long":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":100,"action":"play","id":"money.jacket","kind":"sound","at":[-0.1214269553558244,0.9689612963737392,-0.522787251339907],"source":"seat:Sal","gain":0.338051,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Sal-1-lean-back-60","seed":32,"old":1,"grab":100,"pre":"76d3728cf6806e66e96d3f17008dffef12245eade35e0b5489a6f90bb6158062","digest":"52408f4ab9a8dbcf7c1ed749fb5be8003638aa78e147fd56379135c06637bc59","prior":["top up",0,[],60,220],"start":["top up",60,220,"table",60],"cut":true,"cutOf":{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0},"before":{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":88},"short":[{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":88}],"long":[{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":88},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":100,"action":"play","id":"money.jacket","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.338051,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Sal-2-idle-60","seed":33,"old":2,"grab":100,"pre":"287efa874d946a43f19fe215234c1a491eb8ff2c7549d1b78b2ea0c17787c964","digest":"903b3f56bb11a116e531b7a51f970e353b723dbd5c80b883b1ff543c95b9805e","prior":["top up",0,[],60,220],"start":["top up",60,220,"table",60],"cut":false,"cutOf":null,"before":{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},"short":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16}],"long":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":100,"action":"play","id":"money.jacket","kind":"sound","at":[-0.1214269553558244,0.9709771334269115,-0.522787251339907],"source":"seat:Sal","gain":0.297885,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Sal-2-lean-back-60","seed":33,"old":2,"grab":100,"pre":"b7f6a8ea2897c94fd80263ac5939ae5619225df05a2b9c174b079c8cb7aeb8bd","digest":"1371d0da71df8a0cf71c5a9b4243d0dd898d9d1a3987e741243b06d437ca2a6c","prior":["top up",0,[],60,220],"start":["top up",60,220,"table",60],"cut":true,"cutOf":{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0},"before":{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":88},"short":[{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":88}],"long":[{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":88},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":100,"action":"play","id":"money.jacket","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.297885,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Vince-0-idle-60","seed":31,"old":0,"grab":86,"pre":"357f4b65608b95349c537e93b511674bdd34281d4f7bab0c5f7e792ae9a7f6cc","digest":"b4e3c6a9762f1f324054b0cc430291a671185cd99b18a7ac7576b352c12d521e","prior":["top up",0,[],60,164],"start":["top up",60,164,"table",60],"cut":false,"cutOf":null,"before":{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},"short":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":86,"action":"play","id":"money.jacket","kind":"sound","at":[-0.7053647524871387,0.8870962044027024,-0.09933810495644105],"source":"seat:Vince","gain":0.316231,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Vince-0-lean-back-60","seed":31,"old":0,"grab":86,"pre":"e1922e7696a7bf09744b113b502400de47a2aa45ffe4693e91865fd821ea8079","digest":"90c003807f8e9d8cd11739d10cb9d89d020bae6c9317c4a15def09c3ab56aef9","prior":["top up",0,[],60,164],"start":["top up",60,164,"table",60],"cut":true,"cutOf":{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0},"before":{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":96},"short":[{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":96},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":96},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":86,"action":"play","id":"money.jacket","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"seat:Vince","gain":0.316231,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Vince-1-idle-60","seed":32,"old":1,"grab":86,"pre":"2e751c77e281b50fb616197ea96413fd20cf02a20596a7384ef8144d16c6206f","digest":"24eb214c6c8c434e87182c4eb6cd080a2f287636bc74be1c8acb13943d809c1f","prior":["top up",0,[],60,164],"start":["top up",60,164,"table",60],"cut":false,"cutOf":null,"before":{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},"short":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":86,"action":"play","id":"money.jacket","kind":"sound","at":[-0.7053647524871387,0.8870962044027024,-0.09933810495644105],"source":"seat:Vince","gain":0.338051,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Vince-1-lean-back-60","seed":32,"old":1,"grab":86,"pre":"3b0b8bce818cebcaf9b82df82d2d09a4f090ca2839b81eea041124b68e2ce1a0","digest":"3768f526aac19237ad50dd3bacae181c52086e3259c2da71e5be4777c1ee23d2","prior":["top up",0,[],60,164],"start":["top up",60,164,"table",60],"cut":true,"cutOf":{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0},"before":{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":96},"short":[{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":96},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":96},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":86,"action":"play","id":"money.jacket","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"seat:Vince","gain":0.338051,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Vince-2-idle-60","seed":33,"old":2,"grab":86,"pre":"922cbd6c6514a1ededed0c06a6f599ab0a1383dd7210e57d7dabbadd9c52ecd5","digest":"17972781c6e4d14262392fa4ad2a86df6b5d4ecfad20b5ed928a6e02e4abae5e","prior":["top up",0,[],60,164],"start":["top up",60,164,"table",60],"cut":false,"cutOf":null,"before":{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},"short":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":86,"action":"play","id":"money.jacket","kind":"sound","at":[-0.7053647524871387,0.8870962044027024,-0.09933810495644105],"source":"seat:Vince","gain":0.297885,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Vince-2-lean-back-60","seed":33,"old":2,"grab":86,"pre":"5bfdc8821cb8d97ae579847b4764c45457bb35cb05b0dd8cd46b787da39763c3","digest":"1520883ded2729ae270f299b8d1eed75a62efe7328619ae20b70a51a01b6e0a8","prior":["top up",0,[],60,164],"start":["top up",60,164,"table",60],"cut":true,"cutOf":{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0},"before":{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":96},"short":[{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":96},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"lean back","variant":2,"since":12,"line":null,"lineSince":0,"span":96},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":86,"action":"play","id":"money.jacket","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"seat:Vince","gain":0.297885,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Donnie-0-idle-60","seed":31,"old":0,"grab":81,"pre":"5d1a4e30e2d93b58f7b9288465db75ee036bd1f15decd6ace8034d0e18929374","digest":"54f7a86cdc45028b47fad4890c4bccdd43c9af6272451eaf2233cff673363de3","prior":["top up",0,[],60,144],"start":["top up",60,144,"table",60],"cut":false,"cutOf":null,"before":{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},"short":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":81,"action":"play","id":"money.jacket","kind":"sound","at":[0.6794646922441346,0.6739596556187002,-0.18388489895622723],"source":"seat:Donnie","gain":0.316231,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Donnie-0-lean-back-60","seed":31,"old":0,"grab":81,"pre":"86be9da177658eb0da96153243d0767ab77a5f198d108de86820c6a62dcd8a73","digest":"22982cc0d533ace3108e0f2eec98c92fdd3bed7f4a9705f59723b94fe5895432","prior":["top up",0,[],60,144],"start":["top up",60,144,"table",60],"cut":true,"cutOf":{"action":"lean back","variant":0,"since":12,"line":"E1.01","lineSince":0},"before":{"action":"lean back","variant":0,"since":12,"line":"E1.01","lineSince":0,"span":116},"short":[{"action":"lean back","variant":0,"since":12,"line":"E1.01","lineSince":0,"span":116},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"lean back","variant":0,"since":12,"line":"E1.01","lineSince":0,"span":116},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":81,"action":"play","id":"money.jacket","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"seat:Donnie","gain":0.316231,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Donnie-1-idle-60","seed":32,"old":1,"grab":81,"pre":"426e63b5f6fb73017156833f7f75b297591283b63af1ab3dc1bc5899e1f80eef","digest":"1f15451815a70ac2844c6fc115d2352beaebeb53bef785e18be9c0a2ac7b26f6","prior":["top up",0,[],60,144],"start":["top up",60,144,"table",60],"cut":false,"cutOf":null,"before":{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},"short":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":81,"action":"play","id":"money.jacket","kind":"sound","at":[0.6794646922441346,0.6743478860771458,-0.18388489895622723],"source":"seat:Donnie","gain":0.338051,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Donnie-1-lean-back-60","seed":32,"old":1,"grab":81,"pre":"c44d3d720217a103438b89a931f365c984446094b4aeaecbe19a741b55b84892","digest":"3a990e7edea1160e58062f957c1f8ccb758d2400ab14b355fa045dc96f580343","prior":["top up",0,[],60,144],"start":["top up",60,144,"table",60],"cut":true,"cutOf":{"action":"lean back","variant":0,"since":12,"line":"E1.01","lineSince":0},"before":{"action":"lean back","variant":0,"since":12,"line":"E1.01","lineSince":0,"span":116},"short":[{"action":"lean back","variant":0,"since":12,"line":"E1.01","lineSince":0,"span":116},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"lean back","variant":0,"since":12,"line":"E1.01","lineSince":0,"span":116},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":81,"action":"play","id":"money.jacket","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"seat:Donnie","gain":0.338051,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Donnie-2-idle-60","seed":33,"old":2,"grab":81,"pre":"9c71649518fad7aea2bc624da6c88f150b2cdf886da079a1cf6ee0fd128bf7fc","digest":"aca82a253aab57506a27d3aa4d4374e9a38664d007ef0ea891649a65f2199c28","prior":["top up",0,[],60,144],"start":["top up",60,144,"table",60],"cut":false,"cutOf":null,"before":{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},"short":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":81,"action":"play","id":"money.jacket","kind":"sound","at":[0.6794646922441346,0.6753587651406099,-0.18388489895622723],"source":"seat:Donnie","gain":0.297885,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Donnie-2-lean-back-60","seed":33,"old":2,"grab":81,"pre":"68fdff460156bf8a44ddfcc01eed04d53868b732537c8f814eb03f8a47f680e7","digest":"05119c58be273126f4bd2408acc64aa46e546eed4d38c72aa7279e15f0997ccc","prior":["top up",0,[],60,144],"start":["top up",60,144,"table",60],"cut":true,"cutOf":{"action":"lean back","variant":1,"since":12,"line":"E1.01","lineSince":0},"before":{"action":"lean back","variant":1,"since":12,"line":"E1.01","lineSince":0,"span":100},"short":[{"action":"lean back","variant":1,"since":12,"line":"E1.01","lineSince":0,"span":100},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"lean back","variant":1,"since":12,"line":"E1.01","lineSince":0,"span":100},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":81,"action":"play","id":"money.jacket","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"seat:Donnie","gain":0.297885,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Sal-1-sip-24","seed":32,"old":1,"grab":64,"pre":"774e9e2daa701524e2a265b53936621358de89fabc732b05b9660a122702e36d","digest":"4c087da52374ff1645014d5dff240c4617df673af08125a158fb564ca5bf96f6","prior":["top up",0,[],24,184],"start":["top up",24,184,"table",24],"cut":true,"cutOf":{"action":"sip","variant":2,"since":12,"line":null,"lineSince":0},"before":{"action":"sip","variant":2,"since":12,"line":null,"lineSince":0,"span":232},"short":[{"action":"sip","variant":2,"since":12,"line":null,"lineSince":0,"span":232},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"sip","variant":2,"since":12,"line":null,"lineSince":0,"span":232},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"homing":{"action":"sip","variant":2,"since":12,"line":null,"lineSince":0,"cutAt":24},"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":64,"action":"play","id":"money.jacket","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.338051,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Sal-1-sip-60","seed":32,"old":1,"grab":100,"pre":"9b4fd26065d7fe25874775efa5ba5312b60bd4b74a6fac59f8edf1ea6845ca8f","digest":"c092e8fa3b459e5480a9a71d695fc84cd73a8fd3d4f2b6564ae558e43413b3fe","prior":["top up",0,[],60,220],"start":["top up",60,220,"table",60],"cut":true,"cutOf":{"action":"sip","variant":2,"since":12,"line":null,"lineSince":0},"before":{"action":"sip","variant":2,"since":12,"line":null,"lineSince":0,"span":232},"short":[{"action":"sip","variant":2,"since":12,"line":null,"lineSince":0,"span":232}],"long":[{"action":"sip","variant":2,"since":12,"line":null,"lineSince":0,"span":232},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"homing":{"action":"sip","variant":2,"since":12,"line":null,"lineSince":0,"cutAt":60},"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":100,"action":"play","id":"money.jacket","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.338051,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+HISTORY {"key":"Sal-0-puff-his-cigar-24","seed":31,"old":0,"grab":64,"pre":"35f70f1f8ca655686813906315e61046f247d171d513ae156e97e77f2f4e4498","digest":"8a7b46f1e492c4c49f7d514f003b78a7c0678d53daf41609b745d3f4146fd583","prior":["top up",0,[],24,184],"start":["top up",24,184,"table",24],"cut":true,"cutOf":{"action":"puff his cigar","variant":0,"since":12,"line":null,"lineSince":0},"before":{"action":"puff his cigar","variant":0,"since":12,"line":null,"lineSince":0,"span":176},"short":[{"action":"puff his cigar","variant":0,"since":12,"line":null,"lineSince":0,"span":176},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"long":[{"action":"puff his cigar","variant":0,"since":12,"line":null,"lineSince":0,"span":176},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0,"span":16},{"action":"idle","variant":0,"since":0,"line":null,"lineSince":0}],"carried":[],"stacks":20,"mvCut":null,"rows":[{"tick":64,"action":"play","id":"money.jacket","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.316231,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+[90mstdout[2m | tests/B16349/transition.test.ts[2m > [22m[2mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[22m[39mHISTORY {"key":"Sal-0-puff-his-cigar-24","tier":"rough","entry":true,"blends":[25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59],"grab":64,"draw":{"palm":{"x":-0.12142690572222983,"y":0.969936603304246,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":null,"mm":null,"publicMm":287.5595449489531,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.38046283624685}}
+HISTORY {"key":"Sal-1-sip-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100],"grab":100,"draw":{"palm":{"x":-0.05902711716610708,"y":0.999013254280898,"z":-0.5042513641906583},"active":true,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":1},"anchor":null,"mm":null,"publicMm":285.3776679940737,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":75.40102964562709}}
+HISTORY {"key":"Sal-1-sip-24","tier":"rough","entry":true,"blends":[25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59],"grab":64,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9748376491803044,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":null,"mm":null,"publicMm":291.4933478223585,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.38046283624685}}
+HISTORY {"key":"Donnie-2-lean-back-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79],"grab":81,"draw":{"palm":{"x":0.6794672161847082,"y":0.6753585947798693,"z":-0.18388888618803684},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":null,"mm":null,"publicMm":340.7279833743339,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_sleeves"],"mm":48.196835475790074}}
+HISTORY {"key":"Donnie-2-idle-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":81,"draw":{"palm":{"x":0.6794672161847082,"y":0.6753585947798693,"z":-0.18388888618803684},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":[0.6794646922441346,0.6753587651406099,-0.18388489895622723],"mm":0.004722003420612361,"publicMm":0.004722003420612361,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_sleeves"],"mm":48.196835475790074}}
+HISTORY {"key":"Donnie-1-lean-back-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":81,"draw":{"palm":{"x":0.6794672161300261,"y":0.6743477156874509,"z":-0.18388888612756982},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":null,"mm":null,"publicMm":340.9212075658551,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_sleeves"],"mm":48.760616037119874}}
+HISTORY {"key":"Donnie-1-idle-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":81,"draw":{"palm":{"x":0.6794672161300261,"y":0.6743477156874509,"z":-0.18388888612756982},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":[0.6794646922441346,0.6743478860771458,-0.18388489895622723],"mm":0.004721924179466512,"publicMm":0.004721924179466512,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_sleeves"],"mm":48.760616037119874}}
+HISTORY {"key":"Donnie-0-lean-back-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":81,"draw":{"palm":{"x":0.6794672161090122,"y":0.6739594852178672,"z":-0.18388888610434306},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":null,"mm":null,"publicMm":340.996183123956,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_sleeves"],"mm":48.97713734300579}}
+HISTORY {"key":"Donnie-0-idle-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":81,"draw":{"palm":{"x":0.6794672161090122,"y":0.6739594852178672,"z":-0.18388888610434306},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":[0.6794646922441346,0.6739596556187002,-0.18388489895622723],"mm":0.004721893736792066,"publicMm":0.004721893736792066,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_sleeves"],"mm":48.97713734300579}}
+HISTORY {"key":"Vince-2-lean-back-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83],"grab":86,"draw":{"palm":{"x":-0.7053559094222865,"y":0.8870964155907064,"z":-0.09932069948646635},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":null,"mm":null,"publicMm":353.1914328593298,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.0028946880330249034}}
+HISTORY {"key":"Vince-2-idle-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":86,"draw":{"palm":{"x":-0.7053652333034528,"y":0.8870964155825853,"z":-0.0993357593754877},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":[-0.7053647524871387,0.8870962044027024,-0.09933810495644105],"mm":0.002403649575027338,"publicMm":0.002403649575027338,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.0018534348623722148}}
+HISTORY {"key":"Vince-1-lean-back-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83],"grab":86,"draw":{"palm":{"x":-0.7053559094222865,"y":0.8870964155907064,"z":-0.09932069948646635},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":null,"mm":null,"publicMm":353.1914328593298,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.0028946880330249034}}
+HISTORY {"key":"Vince-1-idle-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":86,"draw":{"palm":{"x":-0.7053652333034528,"y":0.8870964155825853,"z":-0.0993357593754877},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":[-0.7053647524871387,0.8870962044027024,-0.09933810495644105],"mm":0.002403649575027338,"publicMm":0.002403649575027338,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.0018534348623722148}}
+HISTORY {"key":"Vince-0-lean-back-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83],"grab":86,"draw":{"palm":{"x":-0.7053559094222865,"y":0.8870964155907064,"z":-0.09932069948646635},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":null,"mm":null,"publicMm":353.1914328593298,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.0028946880330249034}}
+HISTORY {"key":"Vince-0-idle-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":86,"draw":{"palm":{"x":-0.7053652333034528,"y":0.8870964155825853,"z":-0.0993357593754877},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":[-0.7053647524871387,0.8870962044027024,-0.09933810495644105],"mm":0.002403649575027338,"publicMm":0.002403649575027338,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.0018534348623722148}}
+HISTORY {"key":"Sal-2-lean-back-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9709535623524792,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":null,"mm":null,"publicMm":288.3733661686794,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.38046283624685}}
+HISTORY {"key":"Sal-2-idle-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9709535623524792,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":[-0.1214269553558244,0.9709771334269115,-0.522787251339907],"mm":0.024403888474327468,"publicMm":0.024403888474327468,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.38046283624685}}
+HISTORY {"key":"Sal-1-lean-back-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9689377252993068,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":null,"mm":null,"publicMm":286.7614555992064,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.38046283624685}}
+HISTORY {"key":"Sal-1-idle-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9689377252993068,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":[-0.1214269553558244,0.9689612963737392,-0.522787251339907],"mm":0.024403888474434705,"publicMm":0.024403888474434705,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.38046283624685}}
+HISTORY {"key":"Sal-0-lean-back-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9764232793985257,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":null,"mm":null,"publicMm":292.7722961513062,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.38046283624685}}
+HISTORY {"key":"Sal-0-idle-60","tier":"rough","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9764232793985257,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":[-0.1214269553558244,0.976446850472958,-0.522787251339907],"mm":0.024403888474327468,"publicMm":0.024403888474327468,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.38046283624685}}
+
+[90mstdout[2m | tests/B16349/transition.test.ts[2m > [22m[2mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[22m[39mHISTORY {"key":"Sal-0-puff-his-cigar-24","tier":"film","entry":true,"blends":[25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59],"grab":64,"draw":{"palm":{"x":-0.12142690572222983,"y":0.969936603304246,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":null,"mm":null,"publicMm":287.5595449489531,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.76451248040802}}
+HISTORY {"key":"Sal-1-sip-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100],"grab":100,"draw":{"palm":{"x":-0.05902711716610708,"y":0.999013254280898,"z":-0.5042513641906583},"active":true,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":1},"anchor":null,"mm":null,"publicMm":285.3776679940737,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":75.56886069848521}}
+HISTORY {"key":"Sal-1-sip-24","tier":"film","entry":true,"blends":[25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59],"grab":64,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9748376491803044,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":null,"mm":null,"publicMm":291.4933478223585,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.76451248040802}}
+HISTORY {"key":"Donnie-2-lean-back-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79],"grab":81,"draw":{"palm":{"x":0.6794672161847082,"y":0.6753585947798693,"z":-0.18388888618803684},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":null,"mm":null,"publicMm":340.7279833743339,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_jacket_body","donnie_jacket_rib","donnie_sleeves"],"mm":45.82171541987073}}
+HISTORY {"key":"Donnie-2-idle-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":81,"draw":{"palm":{"x":0.6794672161847082,"y":0.6753585947798693,"z":-0.18388888618803684},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":[0.6794646922441346,0.6753587651406099,-0.18388489895622723],"mm":0.004722003420612361,"publicMm":0.004722003420612361,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_jacket_body","donnie_jacket_rib","donnie_sleeves"],"mm":45.82171541987073}}
+HISTORY {"key":"Donnie-1-lean-back-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":81,"draw":{"palm":{"x":0.6794672161300261,"y":0.6743477156874509,"z":-0.18388888612756982},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":null,"mm":null,"publicMm":340.9212075658551,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_jacket_body","donnie_jacket_rib","donnie_sleeves"],"mm":45.82015075934722}}
+HISTORY {"key":"Donnie-1-idle-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":81,"draw":{"palm":{"x":0.6794672161300261,"y":0.6743477156874509,"z":-0.18388888612756982},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":[0.6794646922441346,0.6743478860771458,-0.18388489895622723],"mm":0.004721924179466512,"publicMm":0.004721924179466512,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_jacket_body","donnie_jacket_rib","donnie_sleeves"],"mm":45.82015075934722}}
+HISTORY {"key":"Donnie-0-lean-back-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":81,"draw":{"palm":{"x":0.6794672161090122,"y":0.6739594852178672,"z":-0.18388888610434306},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":null,"mm":null,"publicMm":340.996183123956,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_jacket_body","donnie_jacket_rib","donnie_sleeves"],"mm":45.81953683194246}}
+HISTORY {"key":"Donnie-0-idle-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":81,"draw":{"palm":{"x":0.6794672161090122,"y":0.6739594852178672,"z":-0.18388888610434306},"active":false,"name":"donnie.action.top-up-his-money.1","step":5},"anchor":[0.6794646922441346,0.6739596556187002,-0.18388489895622723],"mm":0.004721893736792066,"publicMm":0.004721893736792066,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["donnie_jacket_body","donnie_jacket_rib","donnie_sleeves"],"mm":45.81953683194246}}
+HISTORY {"key":"Vince-2-lean-back-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83],"grab":86,"draw":{"palm":{"x":-0.7053559094222865,"y":0.8870964155907064,"z":-0.09932069948646635},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":null,"mm":null,"publicMm":353.1914328593298,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.171156285228465}}
+HISTORY {"key":"Vince-2-idle-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":86,"draw":{"palm":{"x":-0.7053652333034528,"y":0.8870964155825853,"z":-0.0993357593754877},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":[-0.7053647524871387,0.8870962044027024,-0.09933810495644105],"mm":0.002403649575027338,"publicMm":0.002403649575027338,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.17203028246592125}}
+HISTORY {"key":"Vince-1-lean-back-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83],"grab":86,"draw":{"palm":{"x":-0.7053559094222865,"y":0.8870964155907064,"z":-0.09932069948646635},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":null,"mm":null,"publicMm":353.1914328593298,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.171156285228465}}
+HISTORY {"key":"Vince-1-idle-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":86,"draw":{"palm":{"x":-0.7053652333034528,"y":0.8870964155825853,"z":-0.0993357593754877},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":[-0.7053647524871387,0.8870962044027024,-0.09933810495644105],"mm":0.002403649575027338,"publicMm":0.002403649575027338,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.17203028246592125}}
+HISTORY {"key":"Vince-0-lean-back-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83],"grab":86,"draw":{"palm":{"x":-0.7053559094222865,"y":0.8870964155907064,"z":-0.09932069948646635},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":null,"mm":null,"publicMm":353.1914328593298,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.171156285228465}}
+HISTORY {"key":"Vince-0-idle-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],"grab":86,"draw":{"palm":{"x":-0.7053652333034528,"y":0.8870964155825853,"z":-0.0993357593754877},"active":false,"name":"vince.action.top-up-his-money.1","step":6},"anchor":[-0.7053647524871387,0.8870962044027024,-0.09933810495644105],"mm":0.002403649575027338,"publicMm":0.002403649575027338,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["vince_jacket"],"mm":0.17203028246592125}}
+HISTORY {"key":"Sal-2-lean-back-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9709535623524792,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":null,"mm":null,"publicMm":288.3733661686794,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.76451248040802}}
+HISTORY {"key":"Sal-2-idle-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9709535623524792,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":[-0.1214269553558244,0.9709771334269115,-0.522787251339907],"mm":0.024403888474327468,"publicMm":0.024403888474327468,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.76451248040802}}
+HISTORY {"key":"Sal-1-lean-back-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9689377252993068,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":null,"mm":null,"publicMm":286.7614555992064,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.76451248040802}}
+HISTORY {"key":"Sal-1-idle-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9689377252993068,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":[-0.1214269553558244,0.9689612963737392,-0.522787251339907],"mm":0.024403888474434705,"publicMm":0.024403888474434705,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.76451248040802}}
+HISTORY {"key":"Sal-0-lean-back-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9764232793985257,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":null,"mm":null,"publicMm":292.7722961513062,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.76451248040802}}
+HISTORY {"key":"Sal-0-idle-60","tier":"film","entry":true,"blends":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95],"grab":100,"draw":{"palm":{"x":-0.12142690572222983,"y":0.9764232793985257,"z":-0.5227809305995009},"active":false,"name":"sal.action.top-up-his-money.1","step":10,"held":false,"chain":0},"anchor":[-0.1214269553558244,0.976446850472958,-0.522787251339907],"mm":0.024403888474327468,"publicMm":0.024403888474327468,"seek":0,"forward":0,"hidden":20,"material":{"meshes":["sal_jacket"],"mm":76.76451248040802}}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16349/transition.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 8010[2mms[22m[39m
+[31m   [31m×[31m distinguishes interrupted entry, residual blend and settled jacket grabs on paired histories[39m[33m 8009[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-0-idle-60: expected 'top up' to be 'idle' // Object.is equality[39m
+
+Expected: [32m"idle"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:53[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-0-lean-back-60: expected 'top up' to be 'lean back' // Object.is equality[39m
+
+Expected: [32m"lean back"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-0-lean-back-60: expected { action: 'lean back', …(4) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "lean back",[39m
+[2m    "line": null,[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 60,[39m
+[31m+   "since": 12,[39m
+[2m    "variant": 0,[22m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-1-idle-60: expected 'top up' to be 'idle' // Object.is equality[39m
+
+Expected: [32m"idle"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:53[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-1-lean-back-60: expected 'top up' to be 'lean back' // Object.is equality[39m
+
+Expected: [32m"lean back"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-1-lean-back-60: expected { action: 'lean back', …(4) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "lean back",[39m
+[2m    "line": null,[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 60,[39m
+[32m-   "variant": 0,[39m
+[31m+   "since": 12,[39m
+[31m+   "variant": 2,[39m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-2-idle-60: expected 'top up' to be 'idle' // Object.is equality[39m
+
+Expected: [32m"idle"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:53[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-2-lean-back-60: expected 'top up' to be 'lean back' // Object.is equality[39m
+
+Expected: [32m"lean back"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-2-lean-back-60: expected { action: 'lean back', …(4) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "lean back",[39m
+[2m    "line": null,[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 60,[39m
+[32m-   "variant": 0,[39m
+[31m+   "since": 12,[39m
+[31m+   "variant": 2,[39m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Vince-0-idle-60: expected 'top up' to be 'idle' // Object.is equality[39m
+
+Expected: [32m"idle"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:53[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Vince-0-lean-back-60: expected 'top up' to be 'lean back' // Object.is equality[39m
+
+Expected: [32m"lean back"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Vince-0-lean-back-60: expected { action: 'lean back', …(4) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "lean back",[39m
+[2m    "line": null,[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 60,[39m
+[32m-   "variant": 0,[39m
+[31m+   "since": 12,[39m
+[31m+   "variant": 2,[39m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Vince-1-idle-60: expected 'top up' to be 'idle' // Object.is equality[39m
+
+Expected: [32m"idle"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:53[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Vince-1-lean-back-60: expected 'top up' to be 'lean back' // Object.is equality[39m
+
+Expected: [32m"lean back"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Vince-1-lean-back-60: expected { action: 'lean back', …(4) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "lean back",[39m
+[2m    "line": null,[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 60,[39m
+[32m-   "variant": 0,[39m
+[31m+   "since": 12,[39m
+[31m+   "variant": 2,[39m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Vince-2-idle-60: expected 'top up' to be 'idle' // Object.is equality[39m
+
+Expected: [32m"idle"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:53[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Vince-2-lean-back-60: expected 'top up' to be 'lean back' // Object.is equality[39m
+
+Expected: [32m"lean back"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Vince-2-lean-back-60: expected { action: 'lean back', …(4) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "lean back",[39m
+[2m    "line": null,[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 60,[39m
+[32m-   "variant": 0,[39m
+[31m+   "since": 12,[39m
+[31m+   "variant": 2,[39m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Donnie-0-idle-60: expected 'top up' to be 'idle' // Object.is equality[39m
+
+Expected: [32m"idle"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:53[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Donnie-0-lean-back-60: expected 'top up' to be 'lean back' // Object.is equality[39m
+
+Expected: [32m"lean back"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Donnie-0-lean-back-60: expected { action: 'lean back', …(4) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "lean back",[39m
+[2m    "line": "E1.01",[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 60,[39m
+[31m+   "since": 12,[39m
+[2m    "variant": 0,[22m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Donnie-1-idle-60: expected 'top up' to be 'idle' // Object.is equality[39m
+
+Expected: [32m"idle"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:53[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Donnie-1-lean-back-60: expected 'top up' to be 'lean back' // Object.is equality[39m
+
+Expected: [32m"lean back"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Donnie-1-lean-back-60: expected { action: 'lean back', …(4) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "lean back",[39m
+[2m    "line": "E1.01",[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 60,[39m
+[31m+   "since": 12,[39m
+[2m    "variant": 0,[22m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Donnie-2-idle-60: expected 'top up' to be 'idle' // Object.is equality[39m
+
+Expected: [32m"idle"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:53[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Donnie-2-lean-back-60: expected 'top up' to be 'lean back' // Object.is equality[39m
+
+Expected: [32m"lean back"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Donnie-2-lean-back-60: expected { action: 'lean back', …(4) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "lean back",[39m
+[2m    "line": "E1.01",[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 60,[39m
+[32m-   "variant": 0,[39m
+[31m+   "since": 12,[39m
+[31m+   "variant": 1,[39m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:72[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:41[22m[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m146:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-1-sip-24: expected 'top up' to be 'sip' // Object.is equality[39m
+
+Expected: [32m"[7msi[27mp"[39m
+Received: [31m"[7mtop u[27mp"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m147:13[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-1-sip-24: expected { action: 'sip', variant: 2, …(3) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "sip",[39m
+[2m    "line": null,[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 24,[39m
+[32m-   "variant": 0,[39m
+[31m+   "since": 12,[39m
+[31m+   "variant": 2,[39m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m147:13[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-1-sip-60: expected 'top up' to be 'sip' // Object.is equality[39m
+
+Expected: [32m"[7msi[27mp"[39m
+Received: [31m"[7mtop u[27mp"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m147:36[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-1-sip-60: expected { action: 'sip', variant: 2, …(3) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "sip",[39m
+[2m    "line": null,[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 60,[39m
+[32m-   "variant": 0,[39m
+[31m+   "since": 12,[39m
+[31m+   "variant": 2,[39m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m147:36[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-0-puff-his-cigar-24: expected 'top up' to be 'puff his cigar' // Object.is equality[39m
+
+Expected: [32m"puff his cigar"[39m
+Received: [31m"top up"[39m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m69:29[22m[39m
+    [90m 67|[39m     short:s.befores,long:s.beforesLong,homing:s.homing,carried:s.carri…
+    [90m 68|[39m   [34msave[39m(key[33m,[39m{key[33m,[39mseed[33m,[39mprior[33m,[39mpre[33m,[39mgrabWorld[33m:[39mf[33m,[39mrows[33m,[39mdigest})[33m;[39m
+    [90m 69|[39m   expect[33m.[39m[34msoft[39m(p[33m.[39maction[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m147:56[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-0-puff-his-cigar-24: expected { action: 'puff his cigar', …(4) } to deeply equal { action: 'top up', variant: +0, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "action": "top up",[39m
+[31m+   "action": "puff his cigar",[39m
+[2m    "line": null,[22m
+[2m    "lineSince": 0,[22m
+[32m-   "since": 24,[39m
+[31m+   "since": 12,[39m
+[2m    "variant": 0,[22m
+[2m  }[22m
+
+[36m [2m❯[22m pair tests/B16349/transition.test.ts:[2m72:38[22m[39m
+    [90m 70|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mactionSince[33m,[39mkey)[33m.[39m[34mtoBe[39m(begin)[33m;[39m
+    [90m 71|[39m   expect[33m.[39m[34msoft[39m(s[33m.[39mcut[33m,[39mkey)[33m.[39m[34mtoBe[39m(prior[33m!==[39m[32m"idle"[39m)[33m;[39m
+    [90m 72|[39m   if(s.cut) expect.soft(s.cutOf,key).toEqual({action:p.action,variant:…
+    [90m   |[39m                                      [31m^[39m
+    [90m 73|[39m   expect[33m.[39m[34msoft[39m(stacks[33m.[39mlength[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m 74|[39m   expect.soft(rows.map(e=>[e.tick,e.source]),key).toEqual([[grab,"seat…
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m147:56[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-2-lean-back-60: expected 288.3733661686794 to be less than 5[39m
+[36m [2m❯[22m compare tests/B16349/transition.test.ts:[2m139:56[22m[39m
+    [90m137|[39m     expect.soft(d.name,key).toBe(who.toLowerCase()+".action.top-up-his…
+    [90m138|[39m     expect[33m.[39m[34msoft[39m(hidden[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m139|[39m     expect[33m.[39m[34msoft[39m(row[33m?.[39mat[33m?[39m[34mgap[39m(palm[33m,[39mrow[33m.[39mat)[33m:[39m[33mInfinity[39m[33m,[39mkey)[33m.[39m[34mtoBeLessThan[39m([34m5[39m)[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m140|[39m   }
+    [90m141|[39m }
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m150:48[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-1-lean-back-60: expected 286.7614555992064 to be less than 5[39m
+[36m [2m❯[22m compare tests/B16349/transition.test.ts:[2m139:56[22m[39m
+    [90m137|[39m     expect.soft(d.name,key).toBe(who.toLowerCase()+".action.top-up-his…
+    [90m138|[39m     expect[33m.[39m[34msoft[39m(hidden[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m139|[39m     expect[33m.[39m[34msoft[39m(row[33m?.[39mat[33m?[39m[34mgap[39m(palm[33m,[39mrow[33m.[39mat)[33m:[39m[33mInfinity[39m[33m,[39mkey)[33m.[39m[34mtoBeLessThan[39m([34m5[39m)[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m140|[39m   }
+    [90m141|[39m }
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m150:48[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/39]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16349/transition.test.ts[2m > [22mdistinguishes interrupted entry, residual blend and settled jacket grabs on paired histories
+[31m[1mAssertionError[22m: Sal-0-lean-back-60: expected 292.7722961513062 to be less than 5[39m
+[36m [2m❯[22m compare tests/B16349/transition.test.ts:[2m139:56[22m[39m
+    [90m137|[39m     expect.soft(d.name,key).toBe(who.toLowerCase()+".action.top-up-his…
+    [90m138|[39m     expect[33m.[39m[34msoft[39m(hidden[33m,[39mkey)[33m.[39m[34mtoBe[39m([34m20[39m)[33m;[39m
+    [90m139|[39m     expect[33m.[39m[34msoft[39m(row[33m?.[39mat[33m?[39m[34mgap[39m(palm[33m,[39mrow[33m.[39mat)[33m:[39m[33mInfinity[39m[33m,[39mkey)[33m.[39m[34mtoBeLessThan[39m([34m5[39m)[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m140|[39m   }
+    [90m141|[39m }
+[90m [2m❯[22m tests/B16349/transition.test.ts:[2m150:48[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/39]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 12:22:55
+[2m   Duration [22m 12.82s[2m (transform 3.64s, setup 0ms, import 4.57s, tests 8.01s, environment 0ms)[22m
+
+
+real	0m15.244s
+user	0m20.449s
+sys	0m1.993s
+vitest=1
+free=12612800512
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m9.454s
+user	0m31.335s
+sys	0m4.484s
+typecheck=0
+
+real	0m24.750s
+user	0m51.811s
+sys	0m6.479s
+2026-12-21T12:23:18,227240348+00:00
+exit=1
