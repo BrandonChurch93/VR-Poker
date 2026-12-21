@@ -724,7 +724,7 @@ export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[
 };
 
 // ---- a man's glass set down where it is drawn set down (the lead's B9191 and B9192, Dec 16, 2026) ----
-// The row of MARK_SOUNDS above says THAT a man's glass set down after his sip is heard (glass.down_felt, at his seat).
+// The row of MARK_SOUNDS above says THAT a man's glass set down after his sip is heard (glass.down_felt, his seat's row).
 // WHEN: the puppet's `release` mark is not the glass that is drawn. MEASURED, night.first of seed 2, the drawn step on
 // the mark's tick against the step his body's file has the glass back on (built/glass.json, `back`): Donnie's sip.3
 // heard on step 23, back on 31; Vince's sip.3 on 31, back on 39; Vince's sip.1 on 43, back on 39. And a sip CUT with
@@ -732,7 +732,7 @@ export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[
 // The table already answers, tick by tick and with nothing drawn, whether a man has his glass in his hand
 // (src/scenes/table/glasshold.ts, `carriedGlassAt`: what is drawn of him, between `grab` and `back` of the sip he
 // plays or walks home). The sound asks that once a tick after the men and the table have stepped, and writes
-//   his glass in his hand on the tick before, at its rest on this one   glass.down_felt at his seat, that tick
+//   his glass in his hand on the tick before, at its rest on this one   glass.down_felt at the glass, that tick
 //   a sip cut before its `grab`: the glass never left the felt           NO ROW
 //   the glass taken, tipped or knocked off while he carried it           NO ROW: it was not set down
 // One row a carry, whole sip or cut. Held so for a man whose own glass stands among the table's things in a night
@@ -779,7 +779,12 @@ export const stepGlassDown = (world: World, ctx: Ctx): SoundEvent[] => {
     ups!.delete(man);
     // Not in his hand now because it is no longer a glass standing at its place: nothing was set down.
     if (!standsOnFelt(glass)) continue;
-    const row = sounding(world, ctx, { id: GLASS_DOWN, source: `seat:${man}`, force: TUNING.plainForce });
+    // Keep the seat as owner. Snapshot the glass's rest now: a later grab must not move the logged sound.
+    // With no usable point, sounding resolves the seat as before.
+    const p = glass.p;
+    const at: Vec3 | undefined = p?.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2])
+      ? [p[0], p[1], p[2]] : undefined;
+    const row = sounding(world, ctx, { id: GLASS_DOWN, source: `seat:${man}`, at, force: TUNING.plainForce });
     if (row) out.push(row);
   }
   return out;

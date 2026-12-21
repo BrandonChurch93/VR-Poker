@@ -213,6 +213,8 @@ interface State {
   feltTap?: { side: HandSide; id: string; start: number; target: string; open: boolean; eye: Vec3; lean?: Vec3 };
   /** Down on the raised glass, awaiting an up there; never a queued reach. */
   glassDown?: boolean;
+  /** Only the initial W lift. A spent down still owns its up; a confirmed click waits for the wrist. */
+  dialLift?: "rising" | "down" | "spent" | "wait";
   looking: boolean;
   yaw: number;
   pitch: number;
@@ -842,9 +844,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const forward = rot(qAxis(right, s.pitch), yawed);
     return { forward, right, up: cross(right, forward) };
   };
-  const ray = (): Vec3 => {
+  const ray = (x = s.x, y = s.y): Vec3 => {
     const cam = camera();
-    return norm(add(cam.forward, add(scale(cam.right, s.x * tanHalf * aspect), scale(cam.up, s.y * tanHalf))));
+    return norm(add(cam.forward, add(scale(cam.right, x * tanHalf * aspect), scale(cam.up, y * tanHalf))));
   };
   const screenOf = (point: Vec3): [number, number] | null => {
     if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1]) || !Number.isFinite(point[2])) return null;
@@ -6089,18 +6091,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   /** The watch is up before him and the right hand is free to press it. */
   const watchReady = (): boolean => s.watchUp && s.right.mode === "free" && s.right.line.length === 0 && dist(s.left.p, watchPose(c, headAt).p) < 0.004;
   // Intersect the visible dial, not the whole cuff or a fixed patch of the screen.
-  const onGlass = (world: Readonly<World>): boolean => {
-    if (!watchReady() || !world.ui.watchUp || s.active !== "right" || s.looking || s.seatReturn ||
+  const hitsGlass = (world: Readonly<World>, x = s.x, y = s.y): boolean => {
+    if (!world.ui.watchUp || s.active !== "right" || s.looking || s.seatReturn ||
         s.right.holds !== null || world.hands.right.holds !== null || world.hands.left.holds !== null) return false;
     const wrist = world.hands.left.wrist;
     const button = watchButton(wrist, c);
     const center = add(wrist.p, rot(wrist.q, button.at));
     const normal = rot(wrist.q, button.out);
-    const d = ray(), facing = dot(d, normal);
+    const d = ray(x, y), facing = dot(d, normal);
     if (facing >= -1e-6) return false;
     const t = dot(sub(center, headAt), normal) / facing;
     return t > 0 && dist(add(headAt, scale(d, t)), center) <= WATCH_SEAT.dialDiameterMm / 2000;
   };
+  const onGlass = (world: Readonly<World>) => watchReady() && hitsGlass(world);
   const press = (item: "watch" | "seat" | "leave", stays: boolean) => {
     const h = s.right;
     if (item === "watch") s.watchAway = true;
@@ -6180,6 +6183,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return null;
   };
   const padOccupied = (w: Readonly<World>) => s.left.holds || s.right.holds || w.hands.left.holds || w.hands.right.holds;
+  // Like a printed pad, only accept the actual seated view. Never borrow a busy hand
+  // or wait for something to be dropped. The one thing allowed to move is the dial.
+  const freeLift = (w: Readonly<World>) =>
+    s.tick === w.tick && w.mode === "live" && w.ui.screen === "seated" && !w.game.over &&
+    !w.hands.autoplay && w.hands.left.tracked && w.hands.right.tracked && !w.hands.more.bodyWithHead &&
+    !w.hands.more.watch.waitForClear && !w.hands.more.watch.touching && !w.ui.helpOpen &&
+    options.fovDegrees === fovDeg && options.aspect === aspect && dist(w.hands.head.p, headAt) <= 1e-5 &&
+    qAngle(w.hands.head.q, headTurn()) <= 0.002 && !s.looking && !s.seatReturn && !s.xrReturn &&
+    !s.leanTo && !len(s.lean) && !s.recline && !s.button && !s.pressReach && !s.feltTap &&
+    !s.pad && !s.watchKey && !s.watchAway && !s.watchWaits && !s.helpWaits && !s.gripDown &&
+    s.watchUp && s.active === "right" && s.left.mode === "watch" && s.right.mode === "free" &&
+    !s.left.line.length && !s.right.line.length && !s.left.stroke && !s.right.stroke && !padOccupied(w);
+  const dropLift = () => {
+    if (s.dialLift === "down") s.dialLift = "spent";
+    else if (s.dialLift !== "spent") delete s.dialLift;
+  };
   const disarmPad = () => {
     if (!s.pad || s.pad === "spent") return;
     releaseWatch();
@@ -6381,6 +6400,26 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return shape;
   };
   const take = (world: Readonly<World>, event: MouseEvent) => {
+    if (s.dialLift) {
+      if (event.type === "cancel") delete s.dialLift;
+      else if (event.type === "wheel" || (event.type === "key" && event.down)) dropLift();
+      else if (event.type === "down") {
+        if (s.dialLift === "down" || s.dialLift === "spent") return;
+        if (s.dialLift === "rising" && !event.shift && !watchReady() && freeLift(world) && hitsGlass(world)) {
+          s.dialLift = "down";
+          return; // No grab or look through the dial.
+        }
+        dropLift();
+      } else if (event.type === "move") {
+        if (s.dialLift === "down" && (event.padPath?.some(p => !hitsGlass(world, p.x, p.y)) ||
+            !hitsGlass(world, event.x, event.y))) dropLift();
+        if (s.dialLift === "wait" && (event.x !== s.x || event.y !== s.y)) dropLift();
+      } else if (event.type === "up" && (s.dialLift === "down" || s.dialLift === "spent")) {
+        if (s.dialLift === "down" && freeLift(world) && hitsGlass(world)) s.dialLift = "wait";
+        else delete s.dialLift;
+        return;
+      }
+    }
     if (s.pad) {
       if (event.type === "move") {
         // Only an armed pad observes intermediate samples. Once disarmed,
@@ -6948,6 +6987,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           s.left.mode = "free";
         } else if (s.left.holds === null && s.left.line.length === 0 && s.right.line.length === 0 && s.right.holds === null) {
           raiseWatch();
+          if (!s.dialLift && freeLift(world)) s.dialLift = "rising";
         } else if (!s.button && canWait(world)) {
           s.watchWaits = true;
         }
@@ -7726,6 +7766,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         delete s.pad;
       }
       if (s.pad) checkPad(world);
+      if (s.dialLift && (!freeLift(world) || (s.dialLift !== "rising" && !world.ui.watchUp))) dropLift();
       const beforeX = s.x, beforeY = s.y;
       while (queue.length > 0 && queue[0].tick <= s.tick) {
         const event = queue.shift()!.event;
@@ -8084,6 +8125,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       // a help press that waited for the hand: made now that the watch is up and the hand is free
       if (s.watchAway && !s.right.line.length) delete s.watchAway;
+      // Only a completed click follows the moving wrist. Aim the normal fingertip
+      // approach once, from the same reading pose as H, never from the rising pose.
+      if (s.dialLift === "rising" || s.dialLift === "wait") {
+        if (!freeLift(world)) dropLift();
+        else if (watchReady()) {
+          if (s.dialLift === "wait") press("watch", false);
+          delete s.dialLift;
+        }
+      }
       if (!s.watchUp) {
         if (!s.watchWaits) s.helpWaits = false;
         delete s.watchKey;
