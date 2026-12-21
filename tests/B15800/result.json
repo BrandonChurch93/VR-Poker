@@ -1,0 +1,296 @@
+{
+  "node": "v20.20.2",
+  "bj": "4a10bf02ab98a2ebabcd87501f71d7cbc8ed8487",
+  "gates": [
+    {
+      "label": "bundle",
+      "free": 15557738496,
+      "mem": 7490191360,
+      "ms": 594
+    },
+    {
+      "label": "launch",
+      "free": 15557738496,
+      "mem": 7195303936,
+      "ms": 910
+    },
+    {
+      "label": "warm-up",
+      "free": 15556698112,
+      "mem": 7019143168,
+      "ms": 1285
+    },
+    {
+      "label": "first",
+      "free": 15556087808,
+      "mem": 7004397568,
+      "ms": 3291
+    },
+    {
+      "label": "second",
+      "free": 15556071424,
+      "mem": 6734704640,
+      "ms": 5070
+    }
+  ],
+  "inputs": {
+    "audio/manifest.json": "60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a",
+    "audio/opus/voice/E1.01.json": "171641aa01c3d994ea2bf520c54b29831a28842c54d6a357ceb08b9fe00fe85d",
+    "audio/opus/sfx/bed.room_tone.ogg": "c47a6c606a6b3698599795c2c3638d64b1a7a3b14b9fe5e499b82926ff46cf07",
+    "audio/opus/sfx/bed.fan_motor.ogg": "d1650b620e8f9bad9f65a0f1edd2f6663f7135beea1cb23ed6e5970e2fc54e4c",
+    "audio/opus/sfx/bed.neon.ogg": "a0915bd0b8c0f1beeb8bd4161928a27b9e715c9bc0a847d399cfa5c4564c5292",
+    "audio/opus/sfx/bed.street.ogg": "03e0cff4263e2d8721a7349d24527ca71807d8e002a0947471c6e3fab0ae6886",
+    "audio/opus/music/radio.apero_hour.ogg": "d71765f6597c8c5499a3a8aa19ebe69e8ce336abf4357fb921e0c2fdc16d1ed6",
+    "audio/opus/voice/E1.01.ogg": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c",
+    "audio/opus/sfx/fan.tick.3.ogg": "cfdfd95762777d0de423cc76e43cd237f362dd3d8efe2dd6c123eceab3072365",
+    "audio/opus/sfx/fan.tick.1.ogg": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "audio/opus/sfx/fan.tick.2.ogg": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "audio/mp3/voice/E1.01.json": "171641aa01c3d994ea2bf520c54b29831a28842c54d6a357ceb08b9fe00fe85d",
+    "audio/mp3/sfx/bed.room_tone.mp3": "6abc11ea8725843b4dc46695df3ad5582dbb8f754f516896fb5ea60af9ed4b93",
+    "audio/mp3/sfx/bed.fan_motor.mp3": "34faf99a04a21e6f9b5e8a2b865b01e8391bd141d9f84584397c4f1dcde42627",
+    "audio/mp3/sfx/bed.neon.mp3": "3ebb4ba55f0085fcad2a20c16ddb1ee757d110e08bdcfb2bdc02bc34bc73667e",
+    "audio/mp3/sfx/bed.street.mp3": "2019c575c7b078158ce1a73706b44992bc24f283c72a3dc63be9f5f6297ecd5b",
+    "audio/mp3/music/radio.apero_hour.mp3": "f45a11ff81dcac4f9737503987fa288e94679233fcdd5bb887dac9335e79f16e",
+    "audio/mp3/voice/E1.01.mp3": "3aa26e94aaa669e1785dbeb5fc16089bfba1e05339c34057bbf3574c79aa9a77",
+    "audio/mp3/sfx/fan.tick.3.mp3": "45c98b89533fa4d7197a19d595d4b784ea5237aaf7fcd939dd60ec9538f3ee2b",
+    "audio/mp3/sfx/fan.tick.1.mp3": "283895f86c2c5a0ab746582d74be9f046af24797977eb89823403611e0df550f",
+    "audio/mp3/sfx/fan.tick.2.mp3": "e3b7c0c5fe096c5addfc0abb96d42e812577566e727bb6192afe398871a9b50e"
+  },
+  "measurement": [
+    {
+      "set": "first",
+      "a": {
+        "preset": "night.first",
+        "seed": 2,
+        "ticks": 251,
+        "seconds": 4.2,
+        "frames": 201600,
+        "rows": 9,
+        "files": 9,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 9,
+          "playing": 5,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 0,
+          "guardHeldSeconds": 0,
+          "guardDeepestDb": 0,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -8.291770692388516,
+          -2.6189503902655704
+        ],
+        "peakTick": 77,
+        "soundingAtPeak": [
+          "bed.fan_motor",
+          "bed.neon",
+          "bed.room_tone",
+          "bed.street",
+          "line:Donnie",
+          "radio"
+        ],
+        "overFullScale": 0
+      },
+      "requests": [
+        "/prefix.json",
+        "/audio/manifest.json",
+        "/audio/opus/sfx/bed.room_tone.ogg",
+        "/audio/opus/sfx/bed.fan_motor.ogg",
+        "/audio/opus/sfx/bed.neon.ogg",
+        "/audio/opus/sfx/bed.street.ogg",
+        "/audio/opus/music/radio.apero_hour.ogg",
+        "/audio/opus/sfx/fan.tick.3.ogg",
+        "/audio/opus/voice/E1.01.ogg",
+        "/audio/opus/sfx/fan.tick.1.ogg",
+        "/audio/opus/sfx/fan.tick.2.ogg"
+      ],
+      "pre": {
+        "ears": [
+          {
+            "truePeakDb": -8.27567691285357,
+            "topSampleDb": -8.291772709706011,
+            "samplesOver": 0,
+            "hash": "8445fc6444c2e00e3564c378ea5ffd2805e49adad62a994428eb94b84f7d3a48"
+          },
+          {
+            "truePeakDb": -2.5407128960382686,
+            "topSampleDb": -2.6189489904465466,
+            "samplesOver": 0,
+            "hash": "7bfa147aa559e7d1e4d29d5ff9a10db3c23ed6fe8ce39e8d91c853932c98e412"
+          }
+        ],
+        "truePeakDb": -2.5407128960382686,
+        "headroomDb": 1.5407128960382686,
+        "topSampleDb": -2.6189489904465466
+      },
+      "post": {
+        "ears": [
+          {
+            "truePeakDb": -8.275675657463843,
+            "topSampleDb": -8.291770692388516,
+            "samplesOver": 0,
+            "hash": "29a5afe087b38a84399237523020460c433b8874efd6dc12609cda4f9a115223"
+          },
+          {
+            "truePeakDb": -2.5407145279608105,
+            "topSampleDb": -2.6189503902655704,
+            "samplesOver": 0,
+            "hash": "85f875ee288f28a01c37fae4e4e58410abe4e318ec9188cd4fb009cc7f339a70"
+          }
+        ],
+        "truePeakDb": -2.5407145279608105,
+        "headroomDb": 1.5407145279608105,
+        "topSampleDb": -2.6189503902655704
+      },
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -1.5407145279608105,
+        "sampleOverDb": -1.6189503902655704,
+        "hair": false,
+        "exit": 0
+      },
+      "complete": true
+    },
+    {
+      "set": "second",
+      "a": {
+        "preset": "night.first",
+        "seed": 2,
+        "ticks": 251,
+        "seconds": 4.2,
+        "frames": 201600,
+        "rows": 9,
+        "files": 9,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 9,
+          "playing": 5,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 0,
+          "guardHeldSeconds": 0,
+          "guardDeepestDb": 0,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -9.673167150003279,
+          -2.978033529220015
+        ],
+        "peakTick": 77,
+        "soundingAtPeak": [
+          "bed.fan_motor",
+          "bed.neon",
+          "bed.room_tone",
+          "bed.street",
+          "line:Donnie",
+          "radio"
+        ],
+        "overFullScale": 0
+      },
+      "requests": [
+        "/prefix.json",
+        "/audio/manifest.json",
+        "/audio/mp3/sfx/bed.room_tone.mp3",
+        "/audio/mp3/sfx/bed.fan_motor.mp3",
+        "/audio/mp3/sfx/bed.neon.mp3",
+        "/audio/mp3/sfx/bed.street.mp3",
+        "/audio/mp3/music/radio.apero_hour.mp3",
+        "/audio/mp3/voice/E1.01.mp3",
+        "/audio/mp3/sfx/fan.tick.1.mp3",
+        "/audio/mp3/sfx/fan.tick.3.mp3",
+        "/audio/mp3/sfx/fan.tick.2.mp3"
+      ],
+      "pre": {
+        "ears": [
+          {
+            "truePeakDb": -9.65914849726659,
+            "topSampleDb": -9.673167150003279,
+            "samplesOver": 0,
+            "hash": "8f2a407146f6d183d5f677bfa5ac7c6cace5684c849d55125cc2cf1ddf681d15"
+          },
+          {
+            "truePeakDb": -2.976975924167184,
+            "topSampleDb": -2.9780342586709843,
+            "samplesOver": 0,
+            "hash": "906592f43f31878e6b61847c74e6113f603257533edc454e10a56900e6451c0a"
+          }
+        ],
+        "truePeakDb": -2.976975924167184,
+        "headroomDb": 1.976975924167184,
+        "topSampleDb": -2.9780342586709843
+      },
+      "post": {
+        "ears": [
+          {
+            "truePeakDb": -9.65914628759489,
+            "topSampleDb": -9.673167150003279,
+            "samplesOver": 0,
+            "hash": "dc090e157d509652bad86178546633024dfdc0f7e8a15e6b750f3928dc94fe2a"
+          },
+          {
+            "truePeakDb": -2.9769756338669833,
+            "topSampleDb": -2.9780335292200144,
+            "samplesOver": 0,
+            "hash": "fa8bc650eb94f9531177e42331f4233c29a4955ad7de81cfaddb33b6e6bdc2d0"
+          }
+        ],
+        "truePeakDb": -2.9769756338669833,
+        "headroomDb": 1.9769756338669833,
+        "topSampleDb": -2.9780335292200144
+      },
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -1.9769756338669833,
+        "sampleOverDb": -1.9780335292200144,
+        "hair": false,
+        "exit": 0
+      },
+      "complete": true
+    }
+  ],
+  "prefix": "6e779a43bdbadfb82000fb4c39465d0257539039241911e46681fab81f7d10bb",
+  "bundle": "e5eb77bdd582617086f6bb3562859c5e9e5174ff442446428d76a64c8a894d97",
+  "browser": "159.0.8154.6",
+  "limits": {
+    "guard": true,
+    "takeMaxDb": -1,
+    "pageTruePeakMaxDb": -1,
+    "hairDb": 0.00001
+  },
+  "warmupMs": 1.599999999627471,
+  "errors": [],
+  "pass": true,
+  "elapsedMs": 6432
+}
