@@ -1,0 +1,25 @@
+2026-12-21T02:03:43-07:00
+62ea64950b87937bc13a0f4f854dc91ccbe690c6
+3179ec48918fe621db431981d08963f45164fb12
+f3b79897658efe130548fd129c7c14ef3d238f87
+free=5869748224
+PR_SET_CHILD_SUBREAPER ./node_modules/.bin/vitest run --project unit tests/B16006/keys-feedback.test.ts -t 'home then Y: one stake, one cue for that stake$' --maxWorkers=1 --retry=0 --reporter=verbose --reporter=json --outputFile=../out/B16019/home.json --no-color
+
+ RUN  v4.1.12 /home/user/workspace/b15956
+
+stdout | tests/B16006/keys-feedback.test.ts > home then Y: one stake, one cue for that stake
+{"route":"home then Y","start":49517,"bank":0,"inputs":[49881],"stakes":[49881],"y":49881,"drops":[{"tick":49821,"source":null,"at":[-0.2901419,0.744,0.2075418]},{"tick":49881,"source":"seat:You","at":[0,0.74,0.39999999999999997]}],"other":[],"trace":[{"what":"offer","tick":49547,"where":"table","held":null,"asleep":true,"at":[-0.39,0.744,0.2],"over":false,"owner":"You","heard":false},{"what":"pickup","tick":49659,"where":"hand","held":"left","asleep":false,"at":[-0.3899358,0.7576223,0.2002366],"over":false,"owner":"You","heard":false},{"what":"held","tick":49794,"where":"hand","held":"left","asleep":false,"at":[-0.2991162,0.8165169,0.1863649],"over":false,"owner":"You","heard":false},{"what":"drop","tick":49822,"where":"table","held":null,"asleep":false,"at":[-0.2901419,0.744,0.2075418],"over":false,"owner":"You","heard":true},{"what":"prior to Y","tick":49881,"where":"table","held":null,"asleep":true,"at":[-0.2901419,0.744,0.2075418],"over":false,"owner":"You","heard":true},{"what":"after","tick":50091,"where":"table","held":null,"asleep":true,"at":[-0.105,0.744,0.032],"over":true,"owner":null,"spot":"pot","heard":false}]}
+
+ ↓ |unit| tests/B16006/keys-feedback.test.ts > Y: one stake, one cue for that stake
+ ↓ |unit| tests/B16006/keys-feedback.test.ts > past: one stake, one cue for that stake
+ ✓ |unit| tests/B16006/keys-feedback.test.ts > home then Y: one stake, one cue for that stake 71738ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 2 skipped (3)
+   Start at  02:03:46
+   Duration  75.92s (transform 3.14s, setup 0ms, import 3.95s, tests 71.80s, environment 0ms)
+
+JSON report written to /home/user/workspace/out/B16019/home.json
+all children reaped, seconds 78.18789682599981
+rc=0
+2026-12-21T02:05:02-07:00
