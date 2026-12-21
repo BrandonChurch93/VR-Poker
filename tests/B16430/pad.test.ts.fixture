@@ -1,0 +1,223 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { afterEach, beforeAll, expect, it, vi } from "vitest";
+import { eyesFovDegrees, gameViews } from "../../src/capture/views";
+import { startNight } from "../../src/capture/worldtake";
+import { clockNumbers, config } from "../../src/core/config";
+import type { Ctx, FrameInfo, World } from "../../src/core/world";
+import { sub } from "../../src/hands/math";
+import { mouseHands } from "../../src/hands/sources/mouse";
+import { tablePort } from "../../src/hands/table-port";
+import { SAL } from "../../src/scenes/sal/character";
+import { builtSal } from "../../src/scenes/sal/built";
+import { salCashPoseAt } from "../../src/scenes/sal/built/cashreach";
+import { joinFromDisk } from "../../src/scenes/sal/built/testing";
+import { system } from "../../src/scenes/table";
+import { buildTable, disposeTable } from "../../src/scenes/table/draw";
+import { halfOf } from "../../src/scenes/table/things";
+import { readTheList } from "../../src/sound/testing/listread";
+import { LOADER_GLOBALS } from "../table.helpers";
+import * as cashLayer from "../../src/scenes/sal/built/cashreach";
+import * as lineLayer from "../../src/scenes/men/lineplay";
+import * as sipLayer from "../../src/scenes/sal/built/sip";
+import * as payLayer from "../../src/scenes/sal/built/pay";
+import * as wristLayer from "../../src/scenes/sal/built/wrist";
+
+// Input ticks and viewport-relative pointer positions from B16422 gift.json,
+// trace.trusted (dac33f2f). No placed stack, injected hits, cues or arm poses.
+const seed = 16422, id = "stack.You.14", clock = clockNumbers();
+const K = Math.round(clock.tickHz / clock.puppetStepHz);
+const frames = new Map<number, World>();
+const cash = (w: World) => w.things.list.find(t => t.id === id)!;
+beforeAll(async () => {
+  await readTheList();
+  const n = startNight({ preset: "night.later", mode: "live", seed, byHands: true, autoplay: false });
+  const { aim, from } = gameViews["room.v1"], aspect = 16 / 9;
+  const mouse = mouseHands(config, tablePort, { ahead: sub(aim, from), aspect, fovDegrees: eyesFovDegrees(config, aspect) });
+  n.setSource(mouse);
+  const point = (tick: number, x: number, y: number) =>
+    mouse.push(tick, { type: "move", x: x / 640 - 1, y: 1 - y / 360 });
+  point(412,389.268310546875,588.4043579101562);
+  point(458,389.268310546875,588.4043579101562);
+  mouse.push(458,{type:"down"});
+  point(548,653.4713745117188,264.27691650390625);
+  for (const down of [true,false]) mouse.push(594,{type:"key",code:"KeyT",down,shift:down});
+  point(594,653.4713745117188,264.27691650390625);
+  mouse.push(594,{type:"up"});
+  const w = n.engine.world, hit: number[] = [], spend: number[] = [];
+  while(w.tick < 766) {
+    const tick = w.tick;
+    n.engine.step(1);
+    if (w.things.happened.some(e=>e.what==="hit" && e.on==="Sal" && e.id===id)) hit.push(tick);
+    for (const e of w.game.happenings) if(e.kind==="money_spent") {
+      assert.deepEqual([e.what,e.to,e.stacks,e.dollars],["hands.cash:"+id,"Sal",1,10]);
+      spend.push(tick);
+    }
+    if(w.tick >= 645) frames.set(w.tick,structuredClone(w));
+  }
+  const cues = w.sound.events.filter(e=>e.id==="catch.palm").map(e=>[e.tick,e.at]);
+  const t = cash(frames.get(648)!);
+  console.log(JSON.stringify({hit,spend,cues,kept:t.data.keptTick,launch:t.data.keptLeaves,owner:t.owner}));
+  assert.deepEqual([hit, spend, t.owner, t.data.keptTick, t.data.keptLeaves],[[645],[646],"Sal",647,735]);
+  assert.deepEqual(cues,[[647,t.p]]);
+  assert.equal(cash(w).asleep,true);
+},60000);
+
+afterEach(()=>{ disposeTable(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+for(const tier of ["rough","film"] as const) it(tier+": the accepted ten rides Sal's actual pad until full share",async()=>{
+  const scene=new THREE.Scene(),root=new THREE.Group();
+  scene.add(root);
+  const stage={scene,root,tier,camera:new THREE.PerspectiveCamera(),standIn:()=>{}};
+  const ctx={config,clock} as Ctx;
+  // Observe by multiplying fresh local transforms: don't update the rig's
+  // cached matrices between its layers or change a single input or return.
+  let tracing=false;
+  let trace:unknown[]=[];
+  const matrix=(name:string)=>{
+    const m=new THREE.Matrix4();
+    for(let o=root.getObjectByName(name);o && o!==root;o=o.parent??undefined)
+      m.premultiply(new THREE.Matrix4().compose(o.position,o.quaternion,o.scale));
+    return m.elements;
+  };
+  const arm=()=>({w:matrix("hand_R"),p:matrix("index_3_R")});
+  const log=(name:string,value:unknown)=>{
+    if(!tracing)return;
+    const a=arm();
+    trace.push([name,value,a.w.slice(12,15),a.p.slice(12,15)]);
+  };
+  const cashMake=cashLayer.makeCashReach,lineMake=lineLayer.makeLinePlay,sipMake=sipLayer.makeSipRig;
+  const payMake=payLayer.makePayArm,wristMake=wristLayer.makeWristGuard;
+  vi.spyOn(cashLayer,"makeCashReach").mockImplementation((...a)=>{
+    const run=cashMake(...a);
+    return (...b)=>{log("cash-in",b[1]);const r=run(...b);log("cash-out",r);return r;};
+  });
+  vi.spyOn(lineLayer,"makeLinePlay").mockImplementation((...a)=>{
+    const run=lineMake(...a);
+    return (...b)=>{const r=run(...b);log("line",r?.id??null);return r;};
+  });
+  vi.spyOn(payLayer,"makePayArm").mockImplementation((...a)=>{
+    const run=payMake(...a);
+    return run && ((...b)=>{const r=run(...b);log("pay",r);return r;});
+  });
+  vi.spyOn(sipLayer,"makeSipRig").mockImplementation((...a)=>{
+    const rig=sipMake(...a),run=rig.clearRightStandingProps.bind(rig);
+    rig.clearRightStandingProps=(...b)=>{log("clear-in",b[1]?.map(t=>t.id));const r=run(...b);log("clear-out",r);return r;};
+    return rig;
+  });
+  vi.spyOn(wristLayer,"makeWristGuard").mockImplementation((...a)=>{
+    const rig=wristMake(...a),run=rig.apply.bind(rig);
+    rig.apply=(...b)=>{const r=run(...b);log("guard",true);return r;};
+    return rig;
+  });
+  const man=await joinFromDisk(tier);
+  const drawer=await builtSal({load:async()=>man})(SAL,stage,ctx);
+  try {
+    vi.stubGlobal("window",{});
+    for(const [key,value] of Object.entries(LOADER_GLOBALS)) vi.stubGlobal(key,value);
+    vi.spyOn(GLTFLoader.prototype,"loadAsync").mockImplementation(async url=>{
+      const name=url.includes("table_props.")?"table_props":"table";
+      return new GLTFLoader().parseAsync(Uint8Array.from(readFileSync("public/models/table/"+name+"."+tier+".glb")).buffer,"");
+    });
+    await buildTable(stage,ctx);
+    const drawAt=man.drawAt.bind(man);
+    man.drawAt=(...a)=>{
+      const r=drawAt(...a);
+      if(tracing)trace.push({at:a[1],order:r.order,now:r.now,cigar:r.cigar,mix:r.mix,...arm()});
+      return r;
+    };
+    const bone=(name:string)=>root.worldToLocal(man.root.getObjectByName(name)!.getWorldPosition(new THREE.Vector3()));
+    const draw=(w:World,phase="live")=>{
+      const frame:FrameInfo={tick:w.tick,frame:-1,seed,tier,diagnostic:"none",shutter:0,next:null,captions:false};
+      const t=cash(w), stamp=JSON.stringify([t,w.men.Sal.action,w.sound.events]);
+      trace=[];tracing=true;
+      system.draw!(w,frame);
+      const table=arm();
+      trace.push("end-table");
+      drawer.draw(w,frame);
+      const final=arm();
+      tracing=false;
+      const s=w.men.Sal;
+      console.log("OBS "+JSON.stringify({tier,tick:w.tick,phase,action:s.action,args:s.args,since:s.actionSince,before:s.before,
+        carried:s.carried,awaits:s.awaits,queue:s.queue,cards:s.cards,busyUntil:s.busyUntil,
+        hands:[w.hands.left.holds,w.hands.right.holds],owner:t.owner,heldBy:t.heldBy,table,final,trace}));
+      const rows:THREE.Vector3[]=[];
+      root.traverseVisible(o=>{
+        if(o.name!=="every stack")return;
+        const mesh=o as THREE.InstancedMesh;
+        for(let i=0;i<mesh.count;i++) if(mesh.userData.rows[i]===id) {
+          const m=new THREE.Matrix4();
+          mesh.getMatrixAt(i,m);
+          const p=new THREE.Vector3().setFromMatrixPosition(m);
+          rows.push(p);
+          const q=new THREE.Matrix4().compose(p,new THREE.Quaternion(...t.q),new THREE.Vector3(1,1,1));
+          assert(m.elements.every((v,j)=>Math.abs(v-q.elements[j])<1e-6 && Math.abs(v-mesh.userData.place(i)[j])<1e-6));
+        }
+      });
+      assert.equal(stamp,JSON.stringify([t,w.men.Sal.action,w.sound.events]));
+      assert.equal(rows.length,1,"row count at "+w.tick);
+      const pad=bone("index_3_R");pad.y-=halfOf(t);
+      return {p:rows[0],pad,wrist:bone("hand_R"),fixed:new THREE.Vector3(...t.p),final};
+    };
+    const seen=new Map<number,THREE.Vector3>();
+    const poses=new Map<number,ReturnType<typeof arm>>();
+    let held=0,approach=0,full=0,maxGap=0,maxWrist=0,maxStep=0,lateError=0;
+    let prev:ReturnType<typeof draw>|undefined;
+    for(const [tick,w] of frames) {
+      const r=draw(w);
+      seen.set(tick,r.p);
+      poses.set(tick,r.final);
+      const pose=salCashPoseAt(w,tick,K);
+      const waiting=tick>=648 && tick<735;
+      const gap=r.p.distanceTo(r.pad),step=prev?r.p.distanceTo(prev.p):0;
+      if(waiting) {
+        held++;
+        maxGap=Math.max(maxGap,gap);
+        if(tick>648 && prev) {
+          maxWrist=Math.max(maxWrist,prev.wrist.distanceTo(r.wrist));
+          maxStep=Math.max(maxStep,step);
+        }
+        if(pose?.R.share===1)full++;
+        else approach++;
+      }
+      if(!waiting || pose?.R.share===1) lateError=Math.max(lateError,r.fixed.distanceTo(r.p));
+      if(tick<649 || tick%K===0 && waiting || [735,736,737,743,766].includes(tick))
+        console.log(JSON.stringify({tier,tick,where:cash(w).where,action:w.men.Sal.action,event:w.men.Sal.args?.[0],
+          share:pose?.R.share,p:r.p.toArray(),pad:r.pad.toArray(),gap,step}));
+      prev=r;
+    }
+    let seek=0;
+    let matrixError=0,aloneError=0;
+    const error=(a:ReturnType<typeof arm>,b:ReturnType<typeof arm>)=>
+      Math.max(...[...a.w,...a.p].map((v,i)=>Math.abs(v-[...b.w,...b.p][i])));
+    for(const tick of [736,648,766,660,737,648,678,679,675,652,671,678]){
+      const r=draw(frames.get(tick)!,"seek");
+      seek=Math.max(seek,r.p.distanceTo(seen.get(tick)!));
+      matrixError=Math.max(matrixError,error(poses.get(tick)!,r.final));
+    }
+    for(const [tick,w] of frames) {
+      const r=man.drawAt(w,tick);
+      const a=arm();
+      aloneError=Math.max(aloneError,error(poses.get(tick)!,a));
+      console.log("ALONE "+JSON.stringify({tier,tick,order:r.order,...a}));
+    }
+    console.log("COMPARE "+JSON.stringify({tier,aloneError,matrixError,seek}));
+    const negative=(mutate:(w:World)=>void)=>{
+      const w=structuredClone(frames.get(648)!); mutate(w);
+      const r=draw(w,"negative");return r.fixed.distanceTo(r.p);
+    };
+    const busy=negative(w=>w.men.Sal.carried.push({hand:"R",what:"glass",from:[0,0,0]}));
+    const unrelated=negative(w=>{w.men.Sal.args=["hands.cash.vince"];});
+    const newer=negative(w=>{
+      const t=structuredClone(cash(w));t.id="later";t.data.keptTick=648;w.things.list.push(t);
+    });
+    console.log(JSON.stringify({tier,held,approach,full,maxGap,maxWrist,maxStep,lateError,seek,busy,unrelated,newer}));
+    expect(approach).toBeGreaterThan(0);
+    expect(full).toBeGreaterThan(0);
+    expect(Math.max(lateError,seek,busy,unrelated,newer)).toBeLessThan(1e-6);
+    expect(maxWrist).toBeLessThanOrEqual(.06);
+    expect(maxGap,"top of the one visible ten to index_3_R, metres").toBeLessThan(.003);
+  } finally { drawer.dispose?.(); }
+},180000);
