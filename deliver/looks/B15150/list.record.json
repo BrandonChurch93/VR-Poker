@@ -1,0 +1,744 @@
+{
+  "base": "12ae87145f6eddabe405728a8561f56d80172ce5",
+  "proof": "cc9d88be06efcfb0b9111d0fd334052ce88e9ad6",
+  "node": "v20.20.2",
+  "options": {
+    "seed": 1987,
+    "lean": true,
+    "checkSound": false
+  },
+  "cold": {
+    "lines": 657,
+    "linesTimed": 0
+  },
+  "list": {
+    "timed": "the list read",
+    "items": 772,
+    "lines": 657,
+    "linesTimed": 635,
+    "wordRows": 635,
+    "wordKept": 597,
+    "wordTimes": true,
+    "said": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."
+  },
+  "manifest": "60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a",
+  "expanded": "754f314e2e1eeaff9b650dbceb6875cc95b4f4950e6a8ee29c7fc3718e80bb2e",
+  "gzip": "4df4e27b4e2983da34ac349d5df8943046b54fbfff408715b7ea4867a6844f10",
+  "bytes": 41809653,
+  "gzipBytes": 4255523,
+  "measures": {
+    "shot": "flare-strike",
+    "what": "Right index buys a road flare on the card; Sal slides it over; the right hand takes it, holds it within the arm's reach and strikes it.",
+    "seed": 1987,
+    "ticks": 3370,
+    "seconds": 56.17,
+    "boughtItem": "flare",
+    "boughtTick": 1184,
+    "servedTick": 1185,
+    "boughtThingId": "bought.1",
+    "heldTicks": 1964,
+    "heldFromTick": 1406,
+    "notHeldTicks": 0,
+    "useTriggeredTick": 1481,
+    "recoveredTick": 3280,
+    "maxMarkUntil": null,
+    "aimedNozzle": true,
+    "usedHand": "right",
+    "targetMan": null,
+    "work": {
+      "place": {
+        "p": [
+          0.2229,
+          1.02,
+          0.4418
+        ],
+        "fromShoulderM": 0.4592
+      },
+      "kept": {
+        "p": [
+          0.2393,
+          0.96,
+          0.5068
+        ],
+        "fromShoulderM": 0.4032
+      },
+      "turnDeg": 0,
+      "closings": [
+        {
+          "tick": 1481,
+          "thingToHeadM": null,
+          "leanM": 0.0002,
+          "eyesOffDeg": null,
+          "wristFromShoulderM": 0.459,
+          "nozzle": null,
+          "named": null
+        }
+      ],
+      "lowestOverFeltMm": 0,
+      "lowestOverFeltTick": 1407,
+      "lowestByShapeMm": 0,
+      "lowestByShapeTick": 1407
+    },
+    "reach": {
+      "armM": 0.56,
+      "left": {
+        "mostM": 0.5511,
+        "tick": 0,
+        "ticksPastArm": 0,
+        "runsPastArm": []
+      },
+      "right": {
+        "mostM": 0.5511,
+        "tick": 0,
+        "ticksPastArm": 0,
+        "runsPastArm": []
+      },
+      "ledMostM": 0.4592,
+      "ledTick": 1510,
+      "eyesMovedM": 0.15203,
+      "lean": true,
+      "leanMostM": 0.35,
+      "pageAsks": null
+    },
+    "handSliceChanges": 1522,
+    "thingsSliceChanges": 752,
+    "linesSaid": 9,
+    "events": [
+      "buy.card",
+      "buy.flare",
+      "use.flare.strike"
+    ],
+    "soundEvents": 101,
+    "cardSkipped": [],
+    "marksEnd": {
+      "Sal": {
+        "frostUntil": null,
+        "sootUntil": null,
+        "wetUntil": null
+      },
+      "Vince": {
+        "frostUntil": null,
+        "sootUntil": null,
+        "wetUntil": null
+      },
+      "Donnie": {
+        "frostUntil": null,
+        "sootUntil": null,
+        "wetUntil": null
+      }
+    },
+    "soundCheck": null,
+    "faults": []
+  },
+  "errors": [],
+  "issues": [
+    "D5.08 exceeds raw take end"
+  ],
+  "lines": [
+    {
+      "lineId": "E3.04",
+      "speaker": "Donnie",
+      "what": "line",
+      "startTick": 12,
+      "setOffTick": 0,
+      "endTick": 130,
+      "cutTick": null,
+      "momentId": "E3.m01",
+      "level": 2,
+      "lands": "right away",
+      "seconds": 1.96,
+      "ticks": 118,
+      "from": 13.8,
+      "until": 122.4,
+      "fileEnd": 129.6,
+      "words": [
+        {
+          "word": "Pal!",
+          "from": 15.66,
+          "to": 35.04
+        },
+        {
+          "word": "Saved",
+          "from": 62.94,
+          "to": 81.11999999999999
+        },
+        {
+          "word": "your",
+          "from": 83.52,
+          "to": 92.04
+        },
+        {
+          "word": "seat.",
+          "from": 96.83999999999999,
+          "to": 113.82000000000001
+        }
+      ],
+      "next": 1829,
+      "cut": false
+    },
+    {
+      "lineId": "A1.01",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 130,
+      "setOffTick": 120,
+      "endTick": 189,
+      "cutTick": null,
+      "momentId": "A1.m01",
+      "level": 1,
+      "lands": "starts it",
+      "seconds": 0.98,
+      "ticks": 59,
+      "from": 131.8,
+      "until": 170.2,
+      "fileEnd": 188.8,
+      "words": [
+        {
+          "word": "Ante",
+          "from": 138.58,
+          "to": 152.02
+        },
+        {
+          "word": "up.",
+          "from": 160.6,
+          "to": 165.51999999999998
+        }
+      ],
+      "next": 220,
+      "cut": false
+    },
+    {
+      "lineId": "G1.01",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 220,
+      "setOffTick": 56,
+      "endTick": 596,
+      "cutTick": null,
+      "momentId": "G1.m01",
+      "level": 2,
+      "lands": "right away",
+      "seconds": 6.27,
+      "ticks": 376,
+      "from": 221.8,
+      "until": 590.2,
+      "fileEnd": 596.2,
+      "words": [
+        {
+          "word": "House",
+          "from": 223.6,
+          "to": 235.6
+        },
+        {
+          "word": "card.",
+          "from": 240.46,
+          "to": 256.06
+        },
+        {
+          "word": "Anything",
+          "from": 281.32,
+          "to": 299.32
+        },
+        {
+          "word": "on",
+          "from": 307.72,
+          "to": 310.12
+        },
+        {
+          "word": "it,",
+          "from": 314.98,
+          "to": 318.58
+        },
+        {
+          "word": "I",
+          "from": 337.78,
+          "to": 338.98
+        },
+        {
+          "word": "got",
+          "from": 344.98,
+          "to": 354.64
+        },
+        {
+          "word": "it",
+          "from": 358.24,
+          "to": 360.64
+        },
+        {
+          "word": "under",
+          "from": 365.44,
+          "to": 375.03999999999996
+        },
+        {
+          "word": "the",
+          "from": 377.44,
+          "to": 382.24
+        },
+        {
+          "word": "table.",
+          "from": 385.84,
+          "to": 403.9
+        },
+        {
+          "word": "No",
+          "from": 425.5,
+          "to": 432.76
+        },
+        {
+          "word": "refunds,",
+          "from": 438.76,
+          "to": 468.82000000000005
+        },
+        {
+          "word": "no",
+          "from": 479.62,
+          "to": 486.82
+        },
+        {
+          "word": "receipts,",
+          "from": 491.62,
+          "to": 518.0799999999999
+        },
+        {
+          "word": "no",
+          "from": 538.48,
+          "to": 544.54
+        },
+        {
+          "word": "questions.",
+          "from": 551.74,
+          "to": 581.8
+        }
+      ],
+      "next": 956,
+      "cut": false
+    },
+    {
+      "lineId": "A1.10",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 956,
+      "setOffTick": 956,
+      "endTick": 1096,
+      "cutTick": null,
+      "momentId": "A1.m02",
+      "level": 1,
+      "lands": "starts it",
+      "seconds": 2.33,
+      "ticks": 140,
+      "from": 957.8,
+      "until": 1088.6,
+      "fileEnd": 1095.8,
+      "words": [
+        {
+          "word": "One",
+          "from": 957.8,
+          "to": 975.2
+        },
+        {
+          "word": "stack",
+          "from": 975.2,
+          "to": 995.6
+        },
+        {
+          "word": "past",
+          "from": 995.6,
+          "to": 1016
+        },
+        {
+          "word": "the",
+          "from": 1016,
+          "to": 1029.2
+        },
+        {
+          "word": "line,",
+          "from": 1029.2,
+          "to": 1048.4
+        },
+        {
+          "word": "new",
+          "from": 1059.2,
+          "to": 1062.8
+        },
+        {
+          "word": "guy.",
+          "from": 1062.8,
+          "to": 1077.2
+        }
+      ],
+      "next": 1481,
+      "cut": false
+    },
+    {
+      "lineId": "G4.12",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 1481,
+      "setOffTick": 1480,
+      "endTick": 1691,
+      "cutTick": null,
+      "momentId": "G4.m08",
+      "level": 2,
+      "lands": "cuts in",
+      "seconds": 3.5,
+      "ticks": 210,
+      "from": 1482.2,
+      "until": 1683.8,
+      "fileEnd": 1691,
+      "words": [
+        {
+          "word": "That",
+          "from": 1487.06,
+          "to": 1500.32
+        },
+        {
+          "word": "is",
+          "from": 1512.38,
+          "to": 1515.98
+        },
+        {
+          "word": "a",
+          "from": 1524.44,
+          "to": 1525.64
+        },
+        {
+          "word": "road",
+          "from": 1534.1,
+          "to": 1552.22
+        },
+        {
+          "word": "flare!",
+          "from": 1560.68,
+          "to": 1584.8
+        },
+        {
+          "word": "You",
+          "from": 1607.72,
+          "to": 1612.58
+        },
+        {
+          "word": "see",
+          "from": 1617.38,
+          "to": 1624.64
+        },
+        {
+          "word": "a",
+          "from": 1630.64,
+          "to": 1631.84
+        },
+        {
+          "word": "road",
+          "from": 1636.7,
+          "to": 1652.36
+        },
+        {
+          "word": "in",
+          "from": 1657.22,
+          "to": 1659.62
+        },
+        {
+          "word": "here?",
+          "from": 1664.42,
+          "to": 1683.8
+        }
+      ],
+      "next": 1691,
+      "cut": false
+    },
+    {
+      "lineId": "A1.11",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 1691,
+      "setOffTick": 1496,
+      "endTick": 1829,
+      "cutTick": null,
+      "momentId": "A1.m03",
+      "level": 1,
+      "lands": "starts it",
+      "seconds": 2.3,
+      "ticks": 138,
+      "from": 1692.8,
+      "until": 1821.8,
+      "fileEnd": 1829,
+      "words": [
+        {
+          "word": "We're",
+          "from": 1693.4,
+          "to": 1703.12
+        },
+        {
+          "word": "all",
+          "from": 1706.72,
+          "to": 1713.98
+        },
+        {
+          "word": "waiting",
+          "from": 1717.64,
+          "to": 1735.76
+        },
+        {
+          "word": "on",
+          "from": 1740.62,
+          "to": 1743.08
+        },
+        {
+          "word": "your",
+          "from": 1746.68,
+          "to": 1753.94
+        },
+        {
+          "word": "ten,",
+          "from": 1760,
+          "to": 1775.72
+        },
+        {
+          "word": "new",
+          "from": 1784.24,
+          "to": 1791.5
+        },
+        {
+          "word": "guy.",
+          "from": 1797.5,
+          "to": 1819.34
+        }
+      ],
+      "cut": false
+    },
+    {
+      "lineId": "G4.13",
+      "speaker": "Donnie",
+      "what": "line",
+      "startTick": 1829,
+      "setOffTick": 1480,
+      "endTick": 1990,
+      "cutTick": null,
+      "momentId": "G4.m08",
+      "level": 2,
+      "lands": "a beat",
+      "seconds": 2.69,
+      "ticks": 161,
+      "from": 1829.6,
+      "until": 1984.4,
+      "fileEnd": 1990.4,
+      "words": [
+        {
+          "word": "Everybody",
+          "from": 1836.2,
+          "to": 1861.52
+        },
+        {
+          "word": "looks",
+          "from": 1866.32,
+          "to": 1879.58
+        },
+        {
+          "word": "so",
+          "from": 1889.24,
+          "to": 1898.84
+        },
+        {
+          "word": "cool",
+          "from": 1916.9,
+          "to": 1941.02
+        },
+        {
+          "word": "right",
+          "from": 1945.82,
+          "to": 1956.68
+        },
+        {
+          "word": "now.",
+          "from": 1961.48,
+          "to": 1974.74
+        }
+      ],
+      "cut": false
+    },
+    {
+      "lineId": "G4.14",
+      "speaker": "Vince",
+      "what": "line",
+      "startTick": 2035,
+      "setOffTick": 1480,
+      "endTick": 2153,
+      "cutTick": null,
+      "momentId": "G4.m08",
+      "level": 2,
+      "lands": "a beat",
+      "seconds": 1.97,
+      "ticks": 118,
+      "from": 2036.8,
+      "until": 2146,
+      "fileEnd": 2153.2,
+      "words": [
+        {
+          "word": "I",
+          "from": 2047.06,
+          "to": 2048.26
+        },
+        {
+          "word": "can't",
+          "from": 2056.72,
+          "to": 2071.18
+        },
+        {
+          "word": "see",
+          "from": 2075.98,
+          "to": 2085.64
+        },
+        {
+          "word": "my",
+          "from": 2090.5,
+          "to": 2095.3
+        },
+        {
+          "word": "cards.",
+          "from": 2104.96,
+          "to": 2135.08
+        }
+      ],
+      "next": 3353,
+      "cut": false
+    },
+    {
+      "lineId": "D5.08",
+      "speaker": "Vince",
+      "what": "line",
+      "startTick": 3353,
+      "setOffTick": 3353,
+      "endTick": 3500,
+      "cutTick": null,
+      "momentId": "D5.m01",
+      "level": 4,
+      "lands": "starts it",
+      "seconds": 2.45,
+      "ticks": 147,
+      "from": 3354.8,
+      "until": 3492.8,
+      "fileEnd": 3500,
+      "words": [
+        {
+          "word": "Kid,",
+          "from": 3402.8,
+          "to": 3417.2
+        },
+        {
+          "word": "you're",
+          "from": 3450.8,
+          "to": 3460.4
+        },
+        {
+          "word": "humming.",
+          "from": 3465.2,
+          "to": 3484.4
+        }
+      ],
+      "cut": false
+    }
+  ],
+  "overlaps": [],
+  "path": {
+    "paid": [
+      {
+        "kind": "money_spent",
+        "to": "house",
+        "stacks": 2,
+        "dollars": 20,
+        "what": "flare",
+        "tick": 652,
+        "hand": 1
+      }
+    ],
+    "strikes": [
+      {
+        "kind": "thing_done",
+        "name": "use.flare.strike",
+        "man": null,
+        "happenedTick": 1480,
+        "tick": 1481,
+        "hand": 1
+      }
+    ],
+    "presses": [],
+    "held": {
+      "id": "bought.1",
+      "kind": "flare",
+      "p": [
+        0.1995791,
+        0.9755917,
+        0.3477085
+      ],
+      "q": [
+        0,
+        0.35130683213011504,
+        0,
+        0.936260385629288
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "asleep": false,
+      "heldBy": "right",
+      "where": "hand",
+      "owner": "You",
+      "data": {
+        "rest": 0,
+        "on": "felt",
+        "bought": "bought.1",
+        "item": "flare",
+        "orderN": 0,
+        "orderOf": 1,
+        "stepX": 0,
+        "stepZ": 0,
+        "path": false,
+        "pathT0": 1105,
+        "pathFly": 62,
+        "pathSlide": 17,
+        "fromX": 0.19101825004738598,
+        "fromY": 0.859,
+        "fromZ": -0.5248183287089299,
+        "landX": 0.24399330648032894,
+        "landZ": 0.09025819307645706,
+        "toX": 0.25,
+        "toZ": 0.16,
+        "arc": 0.09408243363498418,
+        "fromYaw": 1.5707963267948963,
+        "toYaw": 1.5707963267948963,
+        "toFaceUp": true,
+        "turns": 0,
+        "pathThen": "",
+        "byX": 0.27886453322276156,
+        "byZ": 0.17219599856279919,
+        "headX": 0.6218762492560581,
+        "headZ": -0.7831155282659238,
+        "tip": false,
+        "atRail": false
+      }
+    },
+    "grip": "bought.1",
+    "tracked": true,
+    "bought": [
+      {
+        "uid": "bought.1",
+        "item": "flare",
+        "tick": 1184
+      }
+    ]
+  },
+  "replay": {
+    "samples": 3371,
+    "ticks": 3370,
+    "hz": 60,
+    "events": 101,
+    "format": "vr-poker-world-take",
+    "version": 1
+  }
+}
