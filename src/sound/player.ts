@@ -33,6 +33,9 @@ import { LIMITER_NAME, limiterSource, type LimiterOptions } from "./limiter";
 import { placeOf } from "./places";
 import { motorPlace, motorPlay } from "./clipper";
 import { activePressure } from "./pressurized";
+import { activeFlame } from "./flame";
+import { activeFlare } from "./flare-burn";
+import { activePour } from "./things";
 import { bindFlight } from "./flight";
 import { finiteMouth, speakerOfLine } from "./line-mouth";
 import { emberPlay } from "./ember";
@@ -1510,8 +1513,8 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       // file is on its way is; a piece of music the night has passed the end of is let go and not asked for.
       for (const [key, row] of [...givenUp]) {
         // A background completion after pageshow can go straight from failed
-        // to loaded between draws. For a tool the shop must still own
-        // this exact run at its current purchased grip.
+        // to loaded between draws. Only resume the same physical action:
+        // a held lighter, a burning flare (even if dropped), or a live stream.
         // Keep the ordinary loop seek and moving panner, without a new ask.
         const recovered = row.loop && row.kind === "sound" && key === row.id &&
           !radioNoise(row) && loader.fileState(row.id, pieceIndexOf(row)) === "loaded" &&
@@ -1519,7 +1522,8 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
           audio.state === "running" && canResumeBed?.() &&
           (BED_IDS.has(row.id) ||
             (motorPlay(row) && motorPlace(row.tick, world.tick, world.shop, world.things) !== null) ||
-            activePressure(row, world));
+            activePressure(row, world) || activeFlame(row, world) ||
+            activeFlare(row, world) || activePour(row, world));
         if (!recovered && !canCome(row)) continue;
         givenUp.delete(key);
         if (waiting.has(key) || keyed.has(key)) continue;
