@@ -1,0 +1,19 @@
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15109/ -t Sal.*ante
+
+
+ RUN  v4.1.12 /home/user/workspace/dart109
+
+stdout | tests/B15109/paid.test.ts > paid darts 'Sal' 'ante'
+launch {"item":"darts","stage":"ante","man":"Sal","price":20,"served":1048,"receipts":[["darts",2,"house"]],"id":"bought.1.2","ready":1175,"launch":1178,"releaseStage":"ante","aim":[0.0022699735354729245,1.1968711153557514,-0.6712670853863107],"initial":[-0.0237027,0.982483,0.5579328],"from":[-0.01947976393533611,1.1186629899999998,0.35807541617475724],"v":[0.06332688575966668,1.9098564000000002,-2.997049233779125],"changes":[[1113,"bought.1.2"],[1178,null]],"extent":0.3152857440225099,"peakStep":0.060761634585717934,"peakHead":0,"tracking":true,"arms":{"card":0.4665600717705574,"pick":0.4899999999999999,"throw":0.3152857440225099},"maxLean":0.3175499583829802}
+settled {"item":"darts","stage":"ante","man":"Sal","price":20,"served":1048,"receipts":[["darts",2,"house"]],"id":"bought.1.2","ready":1175,"launch":1178,"releaseStage":"ante","aim":[0.0022699735354729245,1.1968711153557514,-0.6712670853863107],"initial":[-0.0237027,0.982483,0.5579328],"from":[-0.01947976393533611,1.1186629899999998,0.35807541617475724],"v":[0.06332688575966668,1.9098564000000002,-2.997049233779125],"changes":[[1113,"bought.1.2"],[1178,null]],"extent":0.3152857440225099,"peakStep":0.060761634585717934,"peakHead":0,"tracking":true,"arms":{"card":0.4665600717705574,"pick":0.4899999999999999,"throw":0.3152857440225099},"maxLean":0.3175499583829802,"flight":[{"what":"hit","id":"bought.1.2","at":[-0.0016801100781006807,1.2580687350000004,-0.48323978685631935],"speed":2.9807777612940245,"on":"Sal","tick":1195}],"hit":{"what":"hit","id":"bought.1.2","at":[-0.0016801100781006807,1.2580687350000004,-0.48323978685631935],"speed":2.9807777612940245,"on":"Sal","tick":1195},"hitStage":"ante","heard":[{"tick":1195,"by":"throw","what":"darts.throw_at_man"}],"dispatch":[{"event":"use.darts.hit.sal","man":"Sal","moment":"G3.m03","raisedTick":1196,"dispatchedTick":1196,"givenTick":1197}],"sound":[[1196,"catch.palm","Sal"]],"caughtBy":{"tick":1196,"id":"bought.1.2","man":"Sal","from":[-0.0016801100781006807,1.2580687350000004,-0.48323978685631935],"q":[-0.08432710055007328,0.10418410067960228,-0.47481780309727933,0.8698176056738987],"since":1196,"awayTick":1256},"game":[{"kind":"thing_done","name":"use.darts.hit.sal","man":"Sal","happenedTick":1196,"tick":1197,"hand":1}],"reply":[{"speaker":"Sal","lineId":"G3.04","startTick":1254}],"phases":[[1,"none"],[121,"ante"],[1904,"deal"],[1905,"before_draw"],[3011,"draw"],[3748,"after_draw"],[4661,"showdown"],[5191,"pot"],[5937,"none"],[6057,"ante"],[6636,"deal"],[6637,"before_draw"]],"pot":160,"winner":["You"],"end":5936,"next":7191}
+
+ ✓ |unit| tests/B15109/paid.test.ts (21 tests | 20 skipped) 14449ms
+   ✓ paid darts 'Sal' 'ante'  14416ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 20 skipped (21)
+   Start at  01:46:47
+   Duration  18.22s (transform 2.90s, setup 0ms, import 3.61s, tests 14.45s, environment 0ms)
+
