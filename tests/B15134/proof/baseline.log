@@ -1,0 +1,49 @@
+RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B15132/slap.test.ts > keeps the arrested reach clear of the cheek
+{"short":true,"start":1184,"end":1276,"extent":0.5395363977115909,"lean":0.4420254777116473,"nearest":0.362198185118455,"blocks":[],"heard":[],"sent":[],"lines":[],"starts":[],"paid":4624,"matched":true,"outcome":[{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":3879,"hand":1},{"kind":"pot_pushed","to":["You"],"tick":4485,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":320,"Vince":160,"Sal":160},"tick":4624,"hand":1}]}
+
+ ✓  unit  tests/B15132/slap.test.ts > keeps the arrested reach clear of the cheek 12606ms
+stdout | tests/B15132/slap.test.ts > distinguishes an open cheek hit during a bet from a near miss and a later sore-cheek rub
+{"short":false,"start":1184,"end":1276,"extent":0.5579999972309766,"lean":0.4420254777116473,"nearest":0.18466066832185526,"blocks":[{"tick":1227,"man":"Donnie","part":"face","speed":4.162365,"hand":"open","y":-0.02919119699265164},{"tick":1228,"man":"Donnie","part":"face","speed":2.9585289,"hand":"open","y":-0.021616448549973206},{"tick":1229,"man":"Donnie","part":"face","speed":0.6602878,"hand":"open","y":-0.019925934452494895},{"tick":1230,"man":"Donnie","part":"face","speed":0,"hand":"open","y":-0.019925934452494895},{"tick":1231,"man":"Donnie","part":"face","speed":0,"hand":"open","y":-0.019718206011960473},{"tick":1232,"man":"Donnie","part":"face","speed":0.021201,"hand":"open","y":-0.019773641014260032},{"tick":1233,"man":"Donnie","part":"face","speed":0.13321,"hand":"open","y":-0.020122073333424056},{"tick":1234,"man":"Donnie","part":"face","speed":0.3179575,"hand":"open","y":-0.020953788580108462},{"tick":1235,"man":"Donnie","part":"face","speed":0.5378709,"hand":"open","y":-0.022071159188955504},{"tick":1236,"man":"Donnie","part":"face","speed":0.7611518,"hand":"open","y":-0.024062107770417913},{"tick":1237,"man":"Donnie","part":"face","speed":0.9617986,"hand":"open","y":-0.026577908312113985},{"tick":1238,"man":"Donnie","part":"face","speed":1.1195696,"hand":"open","y":-0.029506467305806812},{"tick":1239,"man":"Donnie","part":"face","speed":1.2200114,"hand":"open","y":-0.032366495116221916}],"heard":[{"tick":1227,"by":"touch","what":"slap.Donnie"}],"sent":[{"event":"hands.slap.donnie","man":"Donnie","moment":"H1.m03","raisedTick":1227,"dispatchedTick":1227,"givenTick":1228}],"lines":[1420],"starts":[1276],"paid":4624,"matched":true,"outcome":[{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":3879,"hand":1},{"kind":"pot_pushed","to":["You"],"tick":4485,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":320,"Vince":160,"Sal":160},"tick":4624,"hand":1}]}
+{"early":[{"tier":"rough","t":1,"action":"push a bet","cards":"held","same":true,"turn":0,"proxy":0,"L":0,"R":0,"cheek":0.6054159925303867},{"tier":"film","t":1,"action":"push a bet","cards":"held","same":true,"turn":0,"proxy":0,"L":0,"R":0,"cheek":0.6054159925303569},{"tier":"rough","t":5,"action":"push a bet","cards":"held","same":true,"turn":2.9802322387695312e-8,"proxy":0,"L":0,"R":0,"cheek":0.6057230149151851},{"tier":"film","t":5,"action":"push a bet","cards":"held","same":true,"turn":2.9802322387695312e-8,"proxy":0,"L":0,"R":0,"cheek":0.605723014915165},{"tier":"rough","t":9,"action":"push a bet","cards":"held","same":true,"turn":2.9802322387695312e-8,"proxy":0,"L":0,"R":0,"cheek":0.6057230149151851},{"tier":"film","t":9,"action":"push a bet","cards":"held","same":true,"turn":2.9802322387695312e-8,"proxy":0,"L":0,"R":0,"cheek":0.605723014915165},{"tier":"rough","t":13,"action":"push a bet","cards":"held","same":true,"turn":2.9802322387695312e-8,"proxy":0,"L":0,"R":0,"cheek":0.6057230149151851},{"tier":"film","t":13,"action":"push a bet","cards":"held","same":true,"turn":2.9802322387695312e-8,"proxy":0,"L":0,"R":0,"cheek":0.605723014915165},{"tier":"rough","t":17,"action":"push a bet","cards":"held","same":true,"turn":0,"proxy":0,"L":0,"R":0,"cheek":0.5987864169251677},{"tier":"film","t":17,"action":"push a bet","cards":"held","same":true,"turn":0,"proxy":0,"L":0,"R":0,"cheek":0.5987864169251096},{"tier":"rough","t":21,"action":"push a bet","cards":"held","same":true,"turn":0,"proxy":0,"L":0,"R":0,"cheek":0.5914510732415321},{"tier":"film","t":21,"action":"push a bet","cards":"held","same":true,"turn":2.9802322387695312e-8,"proxy":0,"L":0,"R":0,"cheek":0.5914510732414329}],"closest":0.1988595354165135,"maxRight":0.3400580249941186}
+
+ ×  unit  tests/B15132/slap.test.ts > distinguishes an open cheek hit during a bet from a near miss and a later sore-cheek rub 10637ms
+   → expected 0 to be greater than 0.08
+   → expected 2.9802322387695312e-8 to be greater than 0.13
+   → expected 0 to be greater than 0.08
+   → expected 2.9802322387695312e-8 to be greater than 0.13
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B15132/slap.test.ts > distinguishes an open cheek hit during a bet from a near miss and a later sore-cheek rub
+ FAIL   unit  tests/B15132/slap.test.ts > distinguishes an open cheek hit during a bet from a near miss and a later sore-cheek rub
+AssertionError: expected 0 to be greater than 0.08
+ ❯ tests/B15132/slap.test.ts:163:33
+    161|     expect.soft(poses.every(r=>r.same && r.action==="push a bet" && r.…
+    162|     expect.soft(poses.every(r=>Math.abs(r.turn-r.proxy)<.000001 && r.t…
+    163|     expect.soft(poses[0]?.turn).toBeGreaterThan(.08);
+       |                                 ^
+    164|     expect.soft(poses[1]?.turn).toBeGreaterThan(.13);
+    165|     expect.soft(poses.slice(4).every(r=>r.turn<.001)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL   unit  tests/B15132/slap.test.ts > distinguishes an open cheek hit during a bet from a near miss and a later sore-cheek rub
+ FAIL   unit  tests/B15132/slap.test.ts > distinguishes an open cheek hit during a bet from a near miss and a later sore-cheek rub
+AssertionError: expected 2.9802322387695312e-8 to be greater than 0.13
+ ❯ tests/B15132/slap.test.ts:164:33
+    162|     expect.soft(poses.every(r=>Math.abs(r.turn-r.proxy)<.000001 && r.t…
+    163|     expect.soft(poses[0]?.turn).toBeGreaterThan(.08);
+    164|     expect.soft(poses[1]?.turn).toBeGreaterThan(.13);
+       |                                 ^
+    165|     expect.soft(poses.slice(4).every(r=>r.turn<.001)).toBe(true);
+    166|     expect.soft(rub.some(r=>r.tier===tier.tier && r.cheek<.32 && r.R>.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  01:53:12
+   Duration  29.04s (transform 3.57s, setup 0ms, import 4.45s, tests 24.40s, environment 0ms)
