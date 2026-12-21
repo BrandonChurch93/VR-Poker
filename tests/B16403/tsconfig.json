@@ -1,0 +1,4 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": ["paired.test.ts", "../../src/core/facts.d.ts", "../../src/capture/rake-track.ts", "../../src/core/systems.ts", "../../src/sound/player.ts"]
+}
