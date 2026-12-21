@@ -99,8 +99,9 @@ async function check(mode:Scenario){
     case "pending-late":
       advance(10);break;
     case "finish":
-      advance(8);assert(doorShareOf(w)>0);advance(1);
-      assert.equal(BOOM_DOOR.shutTicks,15);assert.equal(doorShareOf(w),0);break;
+      // Play has already stepped the world once before the first draw.
+      advance(7);assert.equal(w.tick-first,14);assert(doorShareOf(w)>0);advance(1);
+      assert.equal(w.tick-first,BOOM_DOOR.shutTicks);assert.equal(doorShareOf(w),0);break;
   }
   draw();
   if(stop){
@@ -120,7 +121,7 @@ async function check(mode:Scenario){
   if(mode.endsWith("reload"))assert(Math.abs(loads().at(-1)!.started!.when-9/hz)<1e-7);
   if(absent)assert(!site.asked.some(s=>s.includes(load)));
   if(mode==="finish"){
-    advance(60);draw();assert(!loads()[0].connected);
+    advance(61);draw();assert(!loads()[0].connected);
     press(a,"stop");draw();assert.equal(loads()[0].stopped,null);
   }
   const events=w.sound.events.map(r=>({...r,tick:r.tick-first}));
@@ -131,6 +132,7 @@ async function check(mode:Scenario){
   if(mode==="stop" || mode==="finish"){
     // A silent buffer tests only the scheduled extent, not listening or levels.
     const m=renderMix({events,ticks:90,tickHz:hz,mix:config.mix,reverb:false,leastFadeSeconds:fade,
+      referenceDistanceM:TUNING.pannerRefDistanceM,
       load:(r:SoundEvent)=>r.id===load?new Float32Array(57600):null,listed:()=>({peakDb:-3})});
     assert.deepEqual(m.played.map((r:{seconds:number})=>r.seconds),[mode==="stop" ? .15 : 1.2]);
   }

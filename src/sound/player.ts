@@ -1341,6 +1341,8 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         if (readLoads.has(row)) return;
         readLoads.add(row);
       }
+      const previous = keyed.get(loadKey);
+      if (previous && previous.endsAt <= audio.currentTime) drop(previous);
       const active = keyed.get(loadKey)?.row ?? waiting.get(loadKey);
       if (active && (incoming || retiresLoad(active, row))) {
         // Use the ordinary keyed stop, including its wait cancellation and fade.
@@ -1349,9 +1351,11 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       if (incoming) {
         // Stop and Play may both precede this draw. Do not start a stale
         // attack just to fade it, or request its file on a return to the seat.
-        const log = world.sound.events;
-        for (let i = cursor + 1; i < log.length; i++) {
-          if (doorLoad(log[i]) || retiresLoad(row, log[i])) return;
+        if (world.tick - row.tick - 1 <= TUNING.lateSeconds * clock.tickHz) {
+          const log = world.sound.events;
+          for (let i = cursor + 1; i < log.length; i++) {
+            if (doorLoad(log[i]) || retiresLoad(row, log[i])) return;
+          }
         }
         return play({ ...row, key: loadKey }, world, fans);
       }
