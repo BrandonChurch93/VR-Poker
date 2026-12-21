@@ -154,7 +154,7 @@ export interface PlayerStats {
 
 export interface PlayerDeps {
   audio: AudioLike;
-  ownsPause?: () => boolean;
+  ownsPause?: (() => boolean) & { refusedWake?: () => boolean };
   loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState"> & Partial<Pick<Loader, "demand" | "lineTiming">>;
   config: ShowcaseConfig;
   clock: ClockNumbers;
@@ -1207,13 +1207,22 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
           if (row.kind !== "line" || row.loop || !source.buffer || v.startedAt > audio.currentTime || stopLater.has(key)) continue;
           const elapsed = row.offsetTicks + Math.max(0, world.tick - row.tick - 1);
           if (elapsed / clock.tickHz * row.rate < source.buffer.duration) continue;
-          // Leave explicit cuts to the existing word and fade rules on return.
-          let cut = false;
+          // An unread cut normally keeps its fall on return. After a refused
+          // wake the old voice can sound before the next draw: retire it here
+          // only if its own ordinary cut has also run out on the game clock.
+          let keepCut = false;
+          let reused = false;
           for (let i = cursor; i < log.length; i++) {
             const next = log[i];
-            if (next.action === "stop" && next.key === key && next.id === row.id) { cut = true; break; }
+            if (next.key !== key) continue;
+            if (next.action === "play") reused = true;
+            if (next.action !== "stop" || next.id !== row.id) continue;
+            const fade = Math.max(next.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds);
+            keepCut = reused || next.kind !== "line" || !!next.atWord || v.behindTicks !== 0 ||
+              !ownsPause.refusedWake?.() || (world.tick - next.tick - 1) / clock.tickHz < fade;
+            break; // Never consume rows here; handle still sees them in order.
           }
-          if (cut) continue;
+          if (keepCut) continue;
           end(v, 0);
           drop(v);
         }

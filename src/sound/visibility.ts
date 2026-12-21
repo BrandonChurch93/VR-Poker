@@ -7,6 +7,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
   const done = Promise.resolve(true);
   let hidden = false;
   let ours = false;
+  let refusedWake: AudioLike | null = null;
   let starting: Promise<boolean> | null = null;
   let canNudge = false;
   let moving: Promise<boolean> | null = null;
@@ -31,6 +32,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
     if (hidden && audio.state !== "running") return done;
     if (!hidden && audio.state === "running") {
       ours = false;
+      refusedWake = null;
       return done;
     }
     if (!hidden && audio.state !== "suspended") return Promise.resolve(false);
@@ -43,6 +45,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
       }
       moving = null;
       if (!active()) return true;
+      refusedWake = !pause && !ok ? audio : null;
       if (ok) ours = pause;
       // Coalesce reversals during the native call. A refused resume keeps ownership for a
       // later visible press; do not spin, and do not hold a user gesture behind a timer.
@@ -55,6 +58,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
       moving = mine;
       return moving;
     } catch {
+      refusedWake = pause ? null : audio;
       return Promise.resolve(false);
     }
   };
@@ -86,6 +90,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
   };
 
   const leave = () => {
+    refusedWake = null;
     moving = starting = denied = null;
     hidden = ours = canNudge = false;
   };
@@ -127,7 +132,10 @@ export const soundVisibility = (active: () => AudioLike | null) => {
       void begin(resume, retry);
     },
     leave,
-    ownsPause: () => ours,
+    ownsPause: Object.assign(() => ours, {
+      // A hidden page or an in-flight resume is not a refused wake.
+      refusedWake: () => ours && !hidden && !moving && !starting && refusedWake !== null && refusedWake === active(),
+    }),
     visibility: Object.assign(visibility, { retryStart, needsGesture }),
   };
 };
