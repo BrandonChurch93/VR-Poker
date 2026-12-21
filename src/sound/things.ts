@@ -466,6 +466,8 @@ export const stepPour = (world: World, ctx: Ctx): void => {
 export const DICE_SHAKE = { speedMps: 0.9, turns: 3, windowSeconds: 0.7, restSeconds: 1.2 } as const;
 
 interface HandMemory {
+  /** Physical grips, including the ones that made no sound. A change of owner is not a new grip. */
+  stacks: Set<string>;
   /** The ranking cards that are up: a hand took each and it has not come to rest on the table since. */
   cards: Set<string>;
   /** The glasses, bottles and car keys that are up: a hand of the player took each and nothing has sounded its coming down since. */
@@ -557,13 +559,23 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
   const written: SoundEvent[] = [];
   const log = world.sound.events;
   let mem = handMemory.get(log);
-  if (!mem) handMemory.set(log, (mem = { cards: new Set(), vessels: new Set(), dice: new Map(), shookAt: -Infinity, back: new Set() }));
+  if (!mem) handMemory.set(log, (mem = { stacks: new Set(), cards: new Set(), vessels: new Set(), dice: new Map(), shookAt: -Infinity, back: new Set() }));
   const list = world.things?.list;
-  if (!Array.isArray(list)) return written;
+  if (!Array.isArray(list)) {
+    mem.stacks.clear();
+    return written;
+  }
   const said = world.things?.happened;
+  let potStack = false;
   if (Array.isArray(said)) for (let i = 0; i < said.length; i++) {
     const h = said[i] as { what?: unknown; id?: unknown };
     if (h.what === "came_back" && typeof h.id === "string") mem.back.add(h.id);
+    if (cueOf(h) === "pot.take" && typeof h.id === "string" && thingOf(list, h.id)?.kind === "stack") potStack = true;
+  }
+  // At most two hands. Forget released or removed stacks even when the list changes.
+  for (const id of mem.stacks) {
+    const t = thingOf(list, id);
+    if (!t || t.kind !== "stack" || t.where !== "hand" || !held(t)) mem.stacks.delete(id);
   }
   const hz = ctx.clock.tickHz;
   const dice = new Set<string>();
@@ -571,6 +583,17 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
     if (!t || typeof t !== "object" || typeof t.id !== "string") continue;
+    // B15732: the player's pile has no pot.take receipt. The receipt wins if
+    // both hands lift together; a suppressed grip never sounds a tick later.
+    if (t.kind === "stack" && t.where === "hand" && held(t) && !mem.stacks.has(t.id)) {
+      mem.stacks.add(t.id);
+      if (!potStack && t.owner === "You" && t.data?.spot === "pile" && t.data.path !== true &&
+          Array.isArray(t.p) && Number.isFinite(t.p[0]) && Number.isFinite(t.p[1]) && Number.isFinite(t.p[2]) &&
+          !soundedWithin(log, "money.handle", world.tick, Math.round(0.5 * hz))) {
+        const row = sounding(world, ctx, { id: "money.handle", at: [t.p[0], t.p[1], t.p[2]] });
+        if (row) written.push(row);
+      }
+    }
     if (t.kind === "ranking_card") {
       // One a man tosses back is up until it lies on the table again: "put down" there (TOSSED_BACK).
       if (mem.back.delete(t.id) && t.where !== "away") mem.cards.add(t.id);
