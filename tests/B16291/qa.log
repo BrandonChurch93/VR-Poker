@@ -1,0 +1,60 @@
+2026-12-21T11:37:58,164338894+00:00
+free=16981458944
+B16291-fire.mp4 11652022
+B16291-fire.mp4.record.json 65553
+1749ac171e9c1be340a56fb0ac70fb39b4c2606215a03c53d154d49c4cbbb07e  B16291-fire.mp4
+f5ea8285134f2acfe03aee316978772e07fb4b4891e3feb0bc2d4c44de1d0804  B16291-fire.mp4.record.json
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "30/1",
+            "start_time": "0.000000",
+            "duration": "8.000000",
+            "nb_frames": "240",
+            "nb_read_frames": "240"
+        },
+        {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "start_time": "0.000000",
+            "duration": "8.000000",
+            "nb_frames": "376",
+            "nb_read_frames": "375"
+        }
+    ]
+}
+decode exit=0
+[{"a":{"f":762,"text":"Careful\nwith that near my hair.","id":"C9.01","seen":1},"b":{"f":818,"text":"Careful\nwith that near my hair.","id":"C9.01","seen":1},"count":57,"min":1},{"a":{"f":819,"text":"There's a lot\nof hairspray in here.","id":"C9.01","seen":1},"b":{"f":872,"text":"There's a lot\nof hairspray in here.","id":"C9.01","seen":1},"count":54,"min":1},{"a":{"f":956,"text":"What are you doing, man?","id":"G4.05","seen":1},"b":{"f":995,"text":"What are you doing, man?","id":"G4.05","seen":1},"count":40,"min":1},{"a":{"f":875,"text":"Whoa, whoa!\nThat's super dangerous!","id":"G4.05","seen":1},"b":{"f":955,"text":"Whoa, whoa!\nThat's super dangerous!","id":"G4.05","seen":1},"count":81,"min":1}]
+{
+  "commit": "a5cafe3",
+  "captions": true,
+  "drawnAlone": true,
+  "standIns": [],
+  "words": "shown whole",
+  "caption": [
+    "asked",
+    "letters",
+    "pageFirst",
+    "pageLast",
+    "plates",
+    "take",
+    "what",
+    "words"
+  ],
+  "roads": {
+    "shipped": 53
+  }
+}
+2026-12-21T11:38:00,314278798+00:00
