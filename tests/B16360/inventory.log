@@ -1,0 +1,25 @@
+Start 2/3 continuation; inputs + stock writers, estimate 20s per command cap 40s
+cad625f48841e03050f4b0cf175cea8fe28b2fcc bcfa2f18181a5693b4161ad54a0eed49c4a389f5
+2026-12-21T05:30:42,538414256-07:00 free=9290653696 node --input-type=module -e import {findBrowser} from "./tools/lib/paths.mjs";import {accessSync} from "node:fs";for(const p of ["package-lock.json","audio/FORMAT.json","public/audio","tools/hooks/pre-commit","pipeline/blender/sal/body.json","pipeline/blender/sal/sal.json","pipeline/blender/donnie/body.json","pipeline/blender/vince/body.json","pipeline/heads/vince/presets.json",findBrowser()])accessSync(p);import {prepareReferences} from "./tools/lib/reference-setup.mjs";import {verifiedNames,sha256File} from "./tools/lib/facts.mjs";const d=prepareReferences();console.log("manifest SHA256",sha256File(d+"/MANIFEST.sha256"),"verified",verifiedNames(d).size);
+manifest SHA256 862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83 verified 15
+2026-12-21T05:30:43,254810315-07:00 exit=0
+2026-12-21T05:30:43,270057645-07:00 free=9290657792 npm run sound:played
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 89 rows, 89 played today by a line of the code, 0 planned (RULED by the lead), 0 UNKNOWN, 28 writer calls with no id read, 555 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 0 rows name more than one): . By phase: . Plan entries 0: RULED 0, PROPOSED 0, UNKNOWN 0; faults 0.
+2026-12-21T05:30:45,113049369-07:00 exit=0
+2026-12-21T05:30:45,121457215-07:00 free=9290653696 npm run sound:played -- --shop-music
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md written: 49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 555 files read.
+2026-12-21T05:30:47,631973044-07:00 exit=0
+ src/sound/PLAYED-SHOP-MUSIC.md | 10 +++---
+ src/sound/PLAYED.md            | 78 +++++++++++++++++++++---------------------
+ 2 files changed, 44 insertions(+), 44 deletions(-)
+ M src/sound/PLAYED-SHOP-MUSIC.md
+ M src/sound/PLAYED.md
