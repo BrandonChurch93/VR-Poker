@@ -130,7 +130,14 @@ it("order a single can by mouse, release it, take and use it again, pay the next
       move(-.9*side,.95,5);button("down",2);move(.9*side,-.95);button("up",12);
     }
     point(can.p,24);
+    const eye:Vec3=[...w.hands.head.p];
+    keyDown("KeyE",true,60);
+    point(can.p,18);
+    point(can.p,6);
+    log("lean",{...info(),lean:dist(w.hands.head.p,eye),eye:w.hands.head.p,position:m.screenOf(can.p)});
     button("down",120);
+    log("pressed",{...info(),wrist:w.hands[m.active()].wrist.p});
+    keyDown("KeyE",false,90);
     log(phase,{...info(),rise:can.p[1]-p[1]});
     identity();
     assert(can.heldBy && w.hands[can.heldBy].holds===id && w.hands[can.heldBy].gripBlend===1);
