@@ -8,7 +8,7 @@ import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Input
 import { HAND_SIDES } from "../core/world";
 import { helpOnWrist, helpSheetAt } from "../ui/help";
 import { eggDepth } from "./egg";
-import { fingerDepthInFlat, highRollSeat, onExtinguisher } from "./grips";
+import { fingerDepthInFlat, highRollSeat, onExtinguisher, padHalf, skinPoints } from "./grips";
 import { glassArms, type GlassArms } from "./glass-arms";
 import { glassPush, outlineOf, outlinesMeet, stackLift, type GlassClearance, type StackClearance } from "./felt-outline";
 import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, facesOut, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
@@ -46,7 +46,35 @@ const CATCH_UP_SHORTER = 0.98;
 /** What the catch-up's step is held under its bar by, metres: the wrist is written in rounded numbers (math.ts, tidy). */
 const CATCH_UP_ROOM_M = 1e-6;
 
-type HandOffset = { d: Vec3; r: number; floorOnly?: true; below?: number; stack?: StackClearance; glass?: GlassClearance };
+type HandOffset = { d: Vec3; r: number; floorOnly?: true; below?: number; stack?: StackClearance; glass?: GlassClearance; dieLift?: (wrist: Vec3) => number };
+
+// Only the empty clay hand. Reuse its skin samples when keepOut slides the
+// wrist sideways or retries a shortened step. The measured hand never moves.
+const clearDice = (offsets: HandOffset[], dice: ThingShape[], side: HandSide, q: Quat, pinch: number, curl: FiveFingers, around: number) => {
+  if (!dice.length) return;
+  let fingers: { d: Vec3; r: number }[] | undefined;
+  offsets[0]!.dieLift = wrist => {
+    let lift = 0;
+    for (const die of dice) {
+      // The longest straight finger, palm and skin fit within 20 cm.
+      if (dist(wrist, die.p) > 0.2 + len(padHalf(die))) continue;
+      fingers ??= shownCurls(pinch, curl).flatMap((c, i) =>
+        skinPoints(side, i, c, around).map(point => ({ d: rot(q, point.at), r: point.skin + CATCH_UP_ROOM_M })));
+      const half = padHalf(die);
+      for (const { d, r } of fingers) {
+        const top = die.p[1] + die.halfHeight - (wrist[1] + d[1]);
+        if (top + r <= lift) continue;
+        // A settled cube has one axis vertical, whichever face is up.
+        // Project onto its middle plane: that local component vanishes.
+        const local = toLocal(die, [wrist[0] + d[0], die.p[1], wrist[2] + d[2]]);
+        let square = r * r;
+        for (let i = 0; i < 3; i++) square -= Math.max(0, Math.abs(local[i]!) - half[i]!) ** 2;
+        if (square > 0) lift = Math.max(lift, top + Math.sqrt(square));
+      }
+    }
+    return lift;
+  };
+};
 
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
 export const keepOut = (
@@ -67,8 +95,8 @@ export const keepOut = (
   let by: { name: string; at: Vec3 } | undefined;
   let byDepth = 0;
   for (let pass = 0; pass < 8; pass++) {
-    let push: Vec3 = [0, 0, 0];
-    let deepest = 0;
+    let deepest = offsets[0]?.dieLift?.(p) ?? 0;
+    let push: Vec3 = [0, deepest, 0];
     let pusher: { name: string; at: Vec3 } | undefined;
     for (const o of offsets) {
       if (!Number.isFinite(o.d[0]) || !Number.isFinite(o.d[1]) || !Number.isFinite(o.d[2]) || !Number.isFinite(o.r)) continue;
@@ -217,7 +245,7 @@ const same3 = (a: Vec3, b: Vec3) => a[0] === b[0] && a[1] === b[1] && a[2] === b
 const samePose = (a: Pose, b: Pose) => same3(a.p, b.p) && a.q[0] === b.q[0] && a.q[1] === b.q[1] && a.q[2] === b.q[2] && a.q[3] === b.q[3];
 const still3 = (v: Vec3) => v[0] === 0 && v[1] === 0 && v[2] === 0;
 /** One number for where the solids are: when it is the same as the tick before, none of them has moved. */
-const solidsSum = (solids: Solid[]): number => {
+const solidsSum = (solids: Solid[], dice: ThingShape[]): number => {
   let sum = 0;
   let k = 1;
   for (const s of solids) {
@@ -225,6 +253,9 @@ const solidsSum = (solids: Solid[]): number => {
     for (const x of v) sum += x * (k += 0.61803398875);
     // a head as drawn turns and has three half sizes: they are in the sum, after the ball's own four
     if (s.kind === "ball" && s.q && s.half) sum += (s.q[0] + 2 * s.q[1] + 3 * s.q[2] + 4 * s.q[3] + 5 * s.half[0] + 6 * s.half[1] + 7 * s.half[2]) * (k + 0.5);
+  }
+  for (const die of dice) {
+    for (const x of [...die.p, ...die.q, ...padHalf(die)]) sum += x * (k += 0.61803398875);
   }
   return sum;
 };
@@ -443,7 +474,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
   };
 
   /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
-  const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx): boolean => {
+  const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx, dice: ThingShape[]): boolean => {
     const st: HandState = world.hands[side];
     const m: HandMore = moreOf(world)[side];
     const wasTracked = st.tracked;
@@ -496,6 +527,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         tidy(clamp01(st.curl?.[4] ?? 0)),
       ];
       const offsets = handColliderOffsets(side, safeQ, st.pinch, st.curl, null, null);
+      clearDice(offsets, dice, side, safeQ, st.pinch, st.curl, m.around ?? 0);
       const solids = port.solids(world);
       const clear = (p: Vec3) => keepOut(p, offsets, layout.feltY, layout.tableRadius, solids, rail);
       // A missing hand can be well beyond the two bones on the last tracked tick.
@@ -542,7 +574,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       clamp01(input.curl?.[4] ?? 0),
     ];
     const solids = port.solids(world);
-    const solidsNow = solidsSum(solids);
+    const solidsNow = solidsSum(solids, dice);
     // An empty hand given exactly what its last whole step was given, with no solid moved, when that step
     // left the hand exactly as it found it (settled: at rest, or held back by the table at the same place):
     // stepping it again would write the same numbers.
@@ -1066,6 +1098,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     }
     const offsetsOf = (curl: FiveFingers) => handColliderOffsets(side, m.real.q, st.pinch, curl, st.holds !== null && !coming ? heldShape : null, m.thingInHand, m.around ?? 0, supports, arms);
     let offsets = offsetsOf(st.curl);
+    if (st.holds === null) clearDice(offsets, dice, side, m.real.q, st.pinch, st.curl, m.around ?? 0);
     let kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     // THE FINGERS CLOSE ON A THING NO FASTER THAN KEEPS THE SOLID HAND'S RISE TO CLOSE_RISE_M A TICK (the lead's
     // B1382, 7: 5 mm a tick on the hand that takes a stack it can reach). MEASURED before this, a stack on the felt
@@ -1450,7 +1483,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       if (handover || isBodied(inputs.hands?.left) || isBodied(inputs.hands?.right)) more.bodyWithHead = true;
       else if (more.bodyWithHead !== undefined) delete more.bodyWithHead;
       let allSkipped = true;
-      for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx)) allSkipped = false;
+      const dice = port.settledOnTable ? port.all(world, "aim").filter(t =>
+        t.kind === "die" && t.where === "table" && port.settledOnTable!(world, t.id)) : [];
+      for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx, dice)) allSkipped = false;
       // the place named is written on the tick the hand let the thing go; named on any other tick (nothing held, the
       // thing still held, another thing taken, or a place that is no pair of numbers on the table) it is dropped and
       // counted (more.sentToDropped: absent until the first one)
