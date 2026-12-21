@@ -216,7 +216,7 @@ export const copy = {
       ],
       foot: "Ace is high. In A 2 3 4 5, it is low.",
     },
-    blockedPayment: { held: "Cash back on your side", moving: "Let the cash settle" },
+    blockedPayment: { held: "Bring cash back to your side", moving: "Let the cash settle" },
     /** Short refusal lines shown for 3 s at the hand-name plate's place after two refused moves in one turn (B397 d). */
     refusal: {
       out_of_turn: "Not your turn yet",
