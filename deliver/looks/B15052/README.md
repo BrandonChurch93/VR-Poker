@@ -1,6 +1,6 @@
 # B15052 · Joined gameplay on F
 
-MEASURED Dec 20, 2026 MT. Clean F 47fb7b45d2ce6a8bf06e8ec5a4a7e8418abf6be0, tree f2bd0276bbd6673a73c63f9642dec609f4c72685. Typecheck passed. The seven files added since C passed 32/32. The 40 earlier additions and stock night are not included in this first receipt.
+MEASURED Dec 20, 2026 MT. Clean F 47fb7b45d2ce6a8bf06e8ec5a4a7e8418abf6be0, tree f2bd0276bbd6673a73c63f9642dec609f4c72685. Typecheck passed. All 47 added files passed 301/301 cases in two batches, without skipped or repeated files. This does not clear earlier failures outside the selection.
 
 ## Inputs
 
@@ -14,6 +14,9 @@ Clean detached game tree, separate proof worktree. Node 20.20.2, npm 10.8.2, Vit
 | --- | --- | --- | --- |
 | 67130 | 18:08:05–18:08:16 | 30 / 60 | npm run typecheck, exit 0, F-ts.log |
 | 19977 | 18:08:19–18:09:06 | 150 / 300 | npm test -- --maxWorkers=2 --reporter=verbose plus seven C-F paths, 44.52 s, 32/32, F-seven.log |
+| 98188 | 18:09:10–18:14:05 | 360 / 720 | Same flags plus 40 G-C paths on F, 291.56 s, 269/269, F-forty.log.gz |
+
+F-counts.log counts passing rows per file from both logs. The sorted unique filenames matched the full G-F additions exactly. The compressed log was compared against its external original after decompression. No standalone prior negative cases were rerun, including broken-cap and seed 2 byHands.
 
 ## Seven-file join check
 
