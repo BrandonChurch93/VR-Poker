@@ -610,6 +610,8 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   };
   const lines = [];
   const ownTops = new Map();
+  // Exclusive dry end by played ordinal. A later use of the key can outlast the file.
+  const dryVoiceEnds = [];
   let turnedRows = 0;
   const { voices, notes, silent: saidSilentRows } = voicesOf(events, ticks);
   const edge = Math.max(1, Math.round(OWN.edgeFadeSeconds * RATE));
@@ -699,7 +701,8 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     // A voice's own highest sample in the mix and when it is, for the record of what holds a file by its peak.
     let ownTop = 0;
     let ownTopAt = -1;
-    for (let n = Math.max(0, start); n < end; n++) {
+    let n = Math.max(0, start);
+    for (; n < end; n++) {
       while (change + 1 < v.changes.length && v.changes[change + 1].tick * perTick <= n) {
         change++;
         place = placedAt(v.changes[change].at, v.changes[change].tick);
@@ -745,6 +748,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       }
     }
     if (turned) turnedRows++;
+    if (cls === "voice") dryVoiceEnds[played.length] = n;
     if (cls === "voice" && ownTopAt >= 0) ownTops.set(`${r.tick}|${r.id}`, { value: ownTop, at: ownTopAt });
     played.push({ tick: r.tick, ...(start > written ? { startSample: start } : {}), id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, ...(duck ? { turnedUnderAVoice: turned } : {}), seconds: Number(((end - Math.max(0, start)) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)), ...(place.placedDb ? { placedDb: Number(place.placedDb.toFixed(2)) } : {}), ...(band ? { bandHz: band } : {}) });
   }
@@ -906,7 +910,11 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     const fade = length - top <= endFade ? (length - top) / endFade : 1;
     const voicePart = bus.voice[topSide][top] * fade * g;
     const restPart = (bus.rest[topSide][top] + (duck ? bus.plain[topSide][top] : 0)) * fade * g;
-    const sounding = played.filter((r) => { const from = Math.max(0, r.startSample ?? r.tick * perTick); return from <= top && top < from + r.seconds * RATE; });
+    const sounding = played.filter((r, i) => {
+      const from = Math.max(0, r.startSample ?? r.tick * perTick);
+      // highest.voices names direct file ownership, not the shared room return.
+      return from <= top && top < (r.class === "voice" ? dryVoiceEnds[i] : from + r.seconds * RATE);
+    });
     highest = {
       seconds: Number((top / RATE).toFixed(4)), side: topSide === 0 ? "left" : "right", sampleDb: dbOf(topValue),
       voicesDb: dbOf(voicePart), restDb: dbOf(restPart), byAVoice: Math.abs(voicePart) > Math.abs(restPart),
