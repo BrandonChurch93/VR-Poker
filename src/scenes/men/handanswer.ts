@@ -20,6 +20,8 @@
 // the share of the step. The poker state is not read and not written. The left hand (his cards) is not moved.
 // A row `<man>.answer.*` of the register is NOT made built by this: it is a made move, a fallback for a clip.
 import * as THREE from "three";
+import type { ManState, ThingsSlice } from "../../core/world";
+import { HIT_PITCH, HIT_ROLL, wagerHit } from "./wagerhit";
 import { directionFor } from "./physicals";
 import type { ShowcaseConfig } from "../../core/config";
 import type { ManName } from "../../game/events";
@@ -132,7 +134,7 @@ export interface HandAnswered {
   /** How far the solved wrist stands from there, metres. */
   off: number;
 }
-interface StateLike {
+interface StateLike extends Pick<ManState, "startledAt" | "startledBefore"> {
   action: string;
   actionSince: number;
   catchMotion?: { kind: string };
@@ -147,7 +149,7 @@ const UP = new THREE.Vector3(0, 1, 0);
  * The maker, for one built man on his seat. `apply` is called by his `drawAt` after his body's pose, his look's
  * turn, his breath and his reach, and before his props; it answers null where nothing was laid.
  */
-export const makeHandAnswer = (root: THREE.Object3D, who: ManName, c: ShowcaseConfig): { apply(s: StateLike, tick: number): HandAnswered | null } => {
+export const makeHandAnswer = (root: THREE.Object3D, who: ManName, c: ShowcaseConfig) => {
   const bone = (name: string): THREE.Object3D | null => {
     let found: THREE.Object3D | null = null;
     root.traverse((o) => {
@@ -174,7 +176,9 @@ export const makeHandAnswer = (root: THREE.Object3D, who: ManName, c: ShowcaseCo
     b.quaternion.copy(_parent.invert()).multiply(_turn.copy(q).multiply(_now));
     b.updateMatrixWorld(true);
   };
-  const apply = (s: StateLike, tick: number): HandAnswered | null => {
+  const apply = (s: StateLike, tick: number, things?: Readonly<ThingsSlice>): HandAnswered | null => {
+    const recoil = wagerHit(s, who, tick, k, things);
+    if (head && recoil) head.rotateX(HIT_PITCH * recoil).rotateZ(HIT_ROLL * recoil);
     if (s.action !== "lean back" && s.action !== "lean in") return null;
     // His body may still recoil, but the marked event owns its arm from
     // approach through release. No second arm over it, even while queued.

@@ -24,7 +24,8 @@
 //     the less of it his drawer lays where an arm does not reach back to where the hand was.
 // It takes nothing from the night's random streams and writes nothing: a function of the world and the tick.
 import { clockNumbers, type ShowcaseConfig } from "../../core/config";
-import type { ManState, Vec3 } from "../../core/world";
+import type { ManState, ThingsSlice, Vec3 } from "../../core/world";
+import { HIT_PITCH, HIT_ROLL, wagerHit } from "./wagerhit";
 import { faceAt, turnAt, type FaceTurn } from "../../faces/face";
 import { liveOf, seatHeadYawBounds } from "../../faces/live";
 import type { Accent, FaceInput, FaceWorld, HeadNumbers, Performance, Seat } from "../../faces/types";
@@ -341,7 +342,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     const toRoom = (v: Readonly<Vec3>): Vec3 => add(qTurn(seatTurn, v), [fr.seat[0], fr.seat[1], fr.seat[2]]);
 
     /** 3. The mount's place and turn on a pose with a face's turn laid (applyBody's sum, the shoulders' yaw about `chest`) and the chest risen; the man's own axes. */
-    const stand = (l: Laid, face: Turned | null, riseM: number): { M: Vec3; Wm: Q } => {
+    const stand = (l: Laid, face: Turned | null, riseM: number, recoil = 0): { M: Vec3; Wm: Q } => {
       const N = add(l.C, qTurn(l.Wc, NECK_AT));
       let Wn = qMul(l.Wc, NECK_Q);
       let Wh = qMul(Wn, HEAD_Q);
@@ -351,6 +352,9 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
         Wn = qMul(qBetween(NONE, turn, share), Wn);
       }
       const H = add(N, qTurn(Wn, HEAD_AT));
+      // The drawer turns only the head bone after aiming. Keep the earlier
+      // reads for the eyes unchanged, but carry the mount, lips and hitbox.
+      if (recoil) Wh = qMul(Wh, qOfLook(HIT_PITCH * recoil, 0, HIT_ROLL * recoil));
       let M = add(H, qTurn(Wh, MOUNT_AT));
       let Wm = qMul(Wh, MOUNT_Q);
       if (face && face.shoulders.yaw !== 0) {
@@ -365,8 +369,9 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
      * shoulders' yaw is on top of it) and takes the laugh's after it; what hangs over `chest` goes with `chest`.
      */
     const standOver = (l: Laid, face: Turned, riseM: number, overs: readonly Over[]): { M: Vec3; Wm: Q } => {
-      if (overs.length === 0) return stand(l, face, riseM);
-      const a = stand(l, face, 0);
+      const recoil = wagerHit(s, man, tick, k, (world as { things?: ThingsSlice }).things);
+      if (overs.length === 0) return stand(l, face, riseM, recoil);
+      const a = stand(l, face, 0, recoil);
       const chestWas = qMul(qAbout(UP, face.shoulders.yaw), l.Wc);
       const back = qBack(chestWas);
       const over = sub(a.M, l.C);

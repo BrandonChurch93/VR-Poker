@@ -752,7 +752,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
 
     // A thing done to him: his right hand's (or his trunk's) made move on the base move's pose, by his body's
     // whole steps (src/scenes/men/handanswer.ts). Not on a bench's own play of a clip.
-    const answered: HandAnswered | null = o.play ? null : handAnswer.apply(s as never, tick);
+    const answered: HandAnswered | null = o.play ? null : handAnswer.apply(s as never, tick, world.things);
     if (answered) order.push("answer");
     // His own bowl at E4.08: his right hand on it while the table has it in his hand (../bowlhand.ts; B8227).
     const bowl: BowlHanded | null = o.play ? null : bowlHand.apply(world, tick);
