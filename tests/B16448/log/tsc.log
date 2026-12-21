@@ -1,0 +1,9 @@
+Mon Dec 21 13:59:54 UTC 2026
+11932233728
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/B15304/first-toss.test.ts(14,17): error TS2307: Cannot find module '../../public/faces/G5.15.json' or its corresponding type declarations.
+Mon Dec 21 14:00:08 UTC 2026
+exit=1

@@ -1,0 +1,81 @@
+Mon Dec 21 13:59:21 UTC 2026
+12010995712
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m<checkout>[39m
+
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: waiting
+[22m[39m{"mode":"waiting","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: loaded
+[22m[39m{"mode":"loaded","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":0,"expected":1.05,"owner":[-0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: both
+[22m[39m{"mode":"both","rows":[[660,"play","thing:beer_bottle.0"]],"tick":665,"starts":0,"expected":1.0666666666666667,"owner":[0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: transfer
+[22m[39m{"mode":"transfer","rows":[[660,"play","thing:beer_bottle.0"],[664,"set","thing:whiskey_bottle.0"]],"tick":665,"starts":0,"expected":1.0666666666666667,"owner":[-0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: paused
+[22m[39m{"mode":"paused","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":0,"expected":1.05,"owner":[-0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: old sip
+[22m[39m{"mode":"old sip","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":0,"expected":1.05,"owner":[-0.22,1.15,0.35]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: waiting[32m 156[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: loaded[32m 14[2mms[22m[39m
+[31m   → expected [] to have a length of 1 but got +0[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: both[32m 6[2mms[22m[39m
+[31m   → expected [] to have a length of 1 but got +0[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: transfer[32m 6[2mms[22m[39m
+[31m   → expected [] to have a length of 1 but got +0[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: paused[32m 7[2mms[22m[39m
+[31m   → expected [] to have a length of 1 but got +0[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: old sip[32m 6[2mms[22m[39m
+[31m   → expected [] to have a length of 1 but got +0[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: hold[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: stopped[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: drinking[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: released[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: away[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: duplicate[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: bad point[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: bad hand[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: wrong kind[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: sealed[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: broken[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: spoof[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: ended[32m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: loaded
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: both
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: transfer
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: paused
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: old sip
+[31m[1mAssertionError[22m: expected [] to have a length of 1 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/B16448/pour-return.test.ts:[2m132:22[22m[39m
+    [90m130|[39m     [34munchanged[39m()[33m;[39m
+    [90m131|[39m     expect(rows().map(r => r.action)).toEqual(mode === "transfer" ? ["…
+    [90m132|[39m     [34mexpect[39m([34mstarts[39m())[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                      [31m^[39m
+    [90m133|[39m     [34mexpect[39m(node[33m.[39mstarted[33m?.[39moffset)[33m.[39m[34mtoBeCloseTo[39m(phase[33m,[39m [34m10[39m)[33m;[39m
+    [90m134|[39m     [34mexpect[39m(node[33m.[39m[34mreaches[39m(audio[33m.[39mdestination))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m14 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 13:59:24
+[2m   Duration [22m 3.38s[2m (transform 2.31s, setup 0ms, import 2.94s, tests 257ms, environment 0ms)[22m
+
+Mon Dec 21 13:59:28 UTC 2026
+exit=1
