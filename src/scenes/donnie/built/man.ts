@@ -8,6 +8,7 @@ import { makeCashHold } from "./cashhold";
 import { makeDip } from "./dip";
 import { makeLoss } from "./loss";
 import { makeDrum } from "./drum";
+import { makeGlassLane, type GlassLane } from "./glasslane";
 import { makeCounter } from "../../men/counterdraw";
 import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
@@ -75,6 +76,8 @@ export interface DrawDonnieOptions {
 }
 
 export interface ShownDonnie {
+  /** Draw-only result of offering a way around an occupied glass guard. */
+  glassLane?: GlassLane;
   /** The size of the laugh laid over the action on this tick (the lead's B1581 (2), (3)); absent: none. */
   laughOver?: number;
   now: Now;
@@ -273,6 +276,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
   const marks = markPainter(root, "Donnie");
   const linePlay = makeLinePlay(root, "Donnie", k);
+  const glassLane = makeGlassLane(root);
   const cashHold = makeCashHold(root, k);
   const coinArm = arm(root, "R");
   const dip = makeDip(root, k);
@@ -722,10 +726,12 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         drawn.name === HOME_PERFORMANCE && drum(world, tick, drawn.from?.name === SWAP)) order.push("drum");
 
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
+    const lane = onLine && onLine.id === "glass.donnie" && !laughOver &&
+      order.at(-1) === "line" ? glassLane(world as ThingsOf, onLine.R) : undefined;
     const propState = props.apply(drawn, clips);
     order.push("props");
     root.updateMatrixWorld(true);
-    return { ...(laughOver > 0 ? { laughOver } : {}), ...(answered ? { answered } : {}), now, drawn, face, props: propState, order, breathM, sipOff: off, reached  };
+    return { ...(lane ? { glassLane: lane } : {}), ...(laughOver > 0 ? { laughOver } : {}), ...(answered ? { answered } : {}), now, drawn, face, props: propState, order, breathM, sipOff: off, reached  };
   };
 
   const dispose = (): void => {
