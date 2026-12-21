@@ -1,0 +1,63 @@
+GIT_NO_LAZY_FETCH=1 timeout 200 node tests/B16816/seat.mjs placed return travel rest
+{
+  name: 'placed',
+  tick: 6030,
+  assets: 'rough',
+  drawn: {
+    built: [ 'sal', 'vince', 'donnie' ],
+    fellBack: [],
+    flagged: 0,
+    standIns: 0,
+    registerKnown: false,
+    continuing: true
+  },
+  missing: { faces: 153, audio: 12 }
+}
+fd91f2ce1f5d0b0578173a2148882d7dae774843ce01350403a5788e369820b9 tests/B16816/placed.png
+{
+  name: 'return',
+  tick: 6092,
+  assets: 'rough',
+  drawn: {
+    built: [ 'sal', 'vince', 'donnie' ],
+    fellBack: [],
+    flagged: 0,
+    standIns: 0,
+    registerKnown: false,
+    continuing: true
+  },
+  missing: { faces: 153, audio: 12 }
+}
+820dd608ca0aefe9d39b8ae06390cbfdf8db9e00038531b55461e9bec8c7f094 tests/B16816/return.png
+{
+  name: 'travel',
+  tick: 6104,
+  assets: 'rough',
+  drawn: {
+    built: [ 'sal', 'vince', 'donnie' ],
+    fellBack: [],
+    flagged: 0,
+    standIns: 0,
+    registerKnown: false,
+    continuing: true
+  },
+  missing: { faces: 153, audio: 12 }
+}
+11e51047d15ef1a6f79e49e24e7e356a648757a4c9009d1e485f712dc2efa87e tests/B16816/travel.png
+{
+  name: 'rest',
+  tick: 6111,
+  assets: 'rough',
+  drawn: {
+    built: [ 'sal', 'vince', 'donnie' ],
+    fellBack: [],
+    flagged: 0,
+    standIns: 0,
+    registerKnown: false,
+    continuing: true
+  },
+  missing: { faces: 153, audio: 12 }
+}
+2114a9dfc8ad70b5afe96c70588fb4c0e2dfd798d56ab2f4412e5ab254fd1f88 tests/B16816/rest.png
+
+exit 0
