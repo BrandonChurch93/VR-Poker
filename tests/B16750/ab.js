@@ -15,13 +15,39 @@ const button=document.querySelector("button"), status=document.querySelector("pr
 const sr=48000, clock=clockNumbers(config);
 const check=(ok,label)=>{if(!ok) report.failures.push(label);};
 // Four independent passive taps in one processor. No samples leave the
-// audio thread; only per-block energies and sample peaks. Output is zero.
+// audio thread; only per-block energies and peaks. Output is zero.
 const code=`
+// tools/lib/mixer.mjs:183–216, four-times peak estimate. Evaluate all
+// phases, without skipping quiet pairs. Carry 12 samples over each seam.
+const phases=[1,2,3].map(p=>Float64Array.from({length:12},(_,i)=>{
+  const t=i-5-p/4;
+  return Math.sin(Math.PI*t)/(Math.PI*t)*(.5+.5*Math.cos(Math.PI*t/6));
+}));
 class Meter extends AudioWorkletProcessor {
+  constructor(){
+    super();
+    this.buffers=Array.from({length:8},()=>new Float32Array(140));
+  }
+  tp(a,n){
+    const buf=this.buffers[n];
+    buf.copyWithin(0,128);
+    if(a)buf.set(a,12);else buf.fill(0,12);
+    let top=0;
+    for(let i=0;i<128;i++){
+      top=Math.max(top,Math.abs(buf[i+12]));
+      for(let j=0;j<3;j++){
+        let sum=0;
+        for(let k=0;k<12;k++)sum+=buf[i+1+k]*phases[j][k];
+        top=Math.max(top,Math.abs(sum));
+      }
+    }
+    return top;
+  }
   process(inputs) {
     const energy=a=>a?a.reduce((s,v)=>s+v*v,0):0;
     const peak=a=>a?a.reduce((s,v)=>Math.max(s,Math.abs(v)),0):0;
-    this.port.postMessage([currentFrame,...inputs.map(([l,r])=>[energy(l),energy(r),Math.max(peak(l),peak(r))])]);
+    this.port.postMessage([currentFrame,...inputs.map(([l,r],i)=>[energy(l),energy(r),Math.max(peak(l),peak(r)),
+      Math.max(this.tp(l,2*i),this.tp(r,2*i+1))])]);
     return true;
   }
 }
@@ -65,10 +91,10 @@ function energy(rows,index) {
   return {rms:Math.sqrt((left+right)/(256*rows.length)),share:left+right?(right-left)/(right+left):0,peak};
 }
 const compact=e=>Object.fromEntries(Object.entries(e).map(([k,v])=>[k,Number(v.toPrecision(8))]));
-async function trial(audio,loader,forced,x) {
-  const codec=forced?"mp3":"opus",tag=codec+"/"+x;
+async function trial(audio,loader,forced,x,mono) {
+  const codec=forced?"mp3":"opus",tag=codec+"/"+x+(mono?"/mono":"/control");
   status.textContent=tag;
-  const out={codec,x,starts:[],stops:[],windows:[]};
+  const out={codec,x,mono,starts:[],stops:[],windows:[]};
   report.trials.push(out);
   const test=(ok,msg)=>check(ok,tag+": "+msg);
   const player=createPlayer({audio,loader,config,clock});
@@ -100,7 +126,11 @@ async function trial(audio,loader,forced,x) {
     return s;
   };
   audio.createPanner=function(){
-    const p=pan.call(this);pans.push(p);return p;
+    const p=pan.call(this);
+    // Only spray events enter this fixture. Never alter the upstream
+    // source, common gain or send; no compensation.
+    if(mono)Object.assign(p,{channelCount:1,channelCountMode:"explicit",channelInterpretation:"speakers"});
+    pans.push(p);return p;
   };
   // Same input model as tests/B16688, but use the real browser audio graph.
   // Real shop step for both presses. Isolate only the sustained key.
@@ -174,6 +204,11 @@ async function trial(audio,loader,forced,x) {
   await until(end+1.35);
   live.tick+=2*hz;sync();
   out.frozen=pans.map(p=>p.positionX.value);
+  test(pans.every(p=>p.channelCount===(mono?1:2)&&p.channelCountMode===(mono?"explicit":"clamped-max")&&
+    p.channelInterpretation==="speakers"&&p.panningModel==="HRTF"),"panner setup");
+  out.truePeakDb=Object.fromEntries(["source","dry","room","master"].map((name,i)=>
+    [name,20*Math.log10(rows.reduce((peak,row)=>Math.max(peak,row[i+1][3]),0))]));
+  test(Object.values(out.truePeakDb).every(Number.isFinite),"true peaks");
   test(pans.length===2&&point(p,x)&&point(pans[1],-x),"frozen fades");
   test(out.starts.length===2&&out.stops.length===2&&out.starts.every(s=>
     s.loop&&s.from===.5&&s.to===4.5&&s.args[1]===.5),"loop timing");
@@ -211,20 +246,33 @@ button.disabled=false;status.textContent="Ready";
 button.onclick=async()=>{
   button.disabled=true;
   const audio=new AudioContext({sampleRate:sr});
-  const watchdog=setTimeout(()=>audio.close(),180000);
+  const watchdog=setTimeout(()=>audio.close(),240000);
   try{
     await audio.resume();
     report.sampleRate=audio.sampleRate;
     await audio.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:"text/javascript"})));
+    report.pairs=[];
     for(const forced of [false,true]) {
       const loader=await load(audio,forced);
-      for(const x of [.57,-.57,0])await trial(audio,loader,forced,x);
+      for(const x of [.57,-.57,0]){
+        const a=await trial(audio,loader,forced,x,false),b=await trial(audio,loader,forced,x,true);
+        const sameEvents=JSON.stringify(a.events)===JSON.stringify(b.events);
+        check(sameEvents,"event mismatch");
+        const pair={codec:a.codec,x,sameEvents};
+        for(const name of ["source","dry","room","master"]){
+          const db=(v,w)=>20*Math.log10(w[name].rms/v[name].rms);
+          const deltas=a.windows.map((v,i)=>db(v,b.windows[i]));
+          pair[name]={loopDb:db(a.loop,b.loop),minDb:Math.min(...deltas),maxDb:Math.max(...deltas),
+            maxShareDelta:Math.max(...a.windows.map((v,i)=>Math.abs(v[name].share-b.windows[i][name].share)))};
+        }
+        report.pairs.push(pair);
+      }
     }
   } catch(e){report.failures.push(String(e)+" "+e.stack);}
   finally{
     clearTimeout(watchdog);
     if(audio.state!=="closed") await audio.close();
-    report.pass=!report.failures.length && report.trials.length===6;
+    report.pass=!report.failures.length && report.trials.length===12;
     await fetch("/result",{method:"POST",body:JSON.stringify(report)});
     status.textContent="Finished: "+(report.pass?"PASS":JSON.stringify(report.failures));
   }
