@@ -118,7 +118,7 @@ const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<st
 // The night clears this map on reset; trackCrackerFlights ages out misses.
 const paidProjectile = (t: Thing) => t.kind === "peanut"
   ? typeof t.data?.from === "string" && orderUidOfThing(t.data.from) !== null
-  : (t.kind === "dart" || t.kind === "ball") && !!boughtUidOf(t);
+  : (t.kind === "dart" || t.kind === "ball" || t.kind === "glass") && !!boughtUidOf(t);
 const flightKey = (t: Thing) => t.kind === "peanut"
   ? JSON.stringify([t.kind, t.id, t.data.from, t.data.madeAt])
   : JSON.stringify([t.kind, t.id, boughtUidOf(t), t.data.takenTick]);
@@ -153,8 +153,10 @@ const recordPaidFlights = (world: Readonly<World>, tick: number, flights: Map<st
       flights.delete(key);
       continue;
     }
-    // A rubber ball may bank off the felt or floor before it reaches a man.
-    const bouncing = t.kind === "ball" && (t.where === "table" || t.where === "floor") && !t.data.rest;
+    // A ball can bank. A thrown glass can graze the rail and splash a
+    // man in the same step (B15105); a gently placed glass is not in flight.
+    const bouncing = (t.kind === "ball" || (t.kind === "glass" && !t.data.broken)) &&
+      (t.where === "table" || t.where === "floor") && !t.data.rest;
     const free = (t.where === "air" || bouncing) && !t.asleep && !t.data.path && t.heldBy === null &&
       !SIDES.some(s => world.hands[s].holds === t.id);
     if (!free) flights.delete(key);
@@ -222,11 +224,11 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
   for (const row of rows) {
     if (!row || (row.what !== "hit" && row.what !== "landed")) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
-    // First contact for a dart or nut, first man for a ball. None can fall
+    // First contact for a dart or nut, first man for a ball or glass. None can fall
     // back to a stale lastHeld after a miss, a catch or a second bounce.
     let paidAt: number | undefined;
     if (flights && thing && paidProjectile(thing)) {
-      if (thing.kind === "ball" && (row.what !== "hit" || !isManName(row.on))) continue;
+      if ((thing.kind === "ball" || thing.kind === "glass") && (row.what !== "hit" || !isManName(row.on))) continue;
       const key = flightKey(thing);
       paidAt = flights.get(key);
       flights.delete(key);

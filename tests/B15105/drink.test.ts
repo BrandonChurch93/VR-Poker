@@ -31,11 +31,13 @@ const play = (intervene: boolean) => {
   night.setSource(xr);
 
   const contacts: (ThingHappening & { tick: number })[] = [];
+  const debits: number[] = [];
   let arm = 0, maxLean = 0;
   const step = (n: number) => {
     for (let i = 0; i < n; i++) {
       const tick = w.tick;
       engine.step(1);
+      for (const e of w.game.happenings) if (e.kind === "money_spent") debits.push(e.dollars);
       for (const h of w.things.happened) if (h.id.startsWith("bought.")) contacts.push({ ...h, tick });
       arm = Math.max(arm, dist(wrist.right.p, add(shoulderOf(side, config), lean)));
       maxLean = Math.max(maxLean, Math.hypot(...lean));
@@ -80,6 +82,8 @@ const play = (intervene: boolean) => {
   const start:Pose = { ...g, p:[.14, .99,.61] };
   move(side,start,30); step(6);
   const before = w.shop.temper.Sal;
+  const turn = () => [w.game.stepNumber, w.game.pending?.what, w.game.pending?.actor, w.game.view?.seats.You.stacks];
+  const pending = turn();
   const startP = [...glass.p];
   const flight = .62;
   // Four equal moving samples followed by the stationary open sample:
@@ -106,6 +110,11 @@ const play = (intervene: boolean) => {
   const hit = contacts.find(h=>h.what==="hit" && h.on==="Sal" && h.tick>=launch);
   const spill = contacts.filter(h=>h.what==="spill" && h.on==="Sal" && h.tick>=launch);
   const after = w.shop.temper.Sal;
+  const events = night.set.shop.dispatchedEvents().map(e => e.event);
+  console.log("account", JSON.stringify({debits, pending, now:turn(), events}));
+  expect(debits).toEqual([10]);
+  expect(turn()).toEqual(pending);
+  expect(events.filter(e=>e.startsWith("hands.drink.") || e.startsWith("hands.throw."))).toEqual(["hands.drink.sal"]);
   console.log("impact",JSON.stringify({intervene, launch, secondAt, grip2,lastHeld, arm,maxLean, before,after,marks,sounds,contacts:contacts.filter(h=>h.tick>=launch).slice(0,6)}));
   expect(arm).toBeLessThanOrEqual(.56);
   expect(maxLean).toBeLessThanOrEqual(.35);
