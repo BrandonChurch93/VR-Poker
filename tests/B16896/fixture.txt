@@ -1,0 +1,54 @@
+2026-12-21T11:46:21-07:00
+0e86e8c17a4c5ebd8f35701ef03ed5b5e4a8e523 067671e52d88148d98cbcf82f05f0f317d3afafe
+## agent/host-b16896
+v20.20.2
+10.8.2
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   11G   15G  42% /
+audio/FORMAT.json
+audio/music/source
+config
+kit
+parts
+pipeline/blender/donnie/body.json
+pipeline/blender/sal/body.json
+pipeline/blender/sal/sal.json
+pipeline/blender/vince/body.json
+pipeline/heads/vince/presets.json
+public
+script
+sound
+src
+tests/B16896
+tools/emulator
+tools/hooks
+tools/lib
+3897
+3897
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+abd8b254df950e791e2830d5fbbd0af87b527c1761d63ad63ccea83dac09f8d0  tests/shop.printpicture.rows.ts
+1f3e79070566e2aba5473db61c407cfe876cded74a31bbad43b39c94745e6cbc  tools/hostcheck.mjs
+43a2a1c53287ec0213a5a34a52392629a0c82a45f99d37b285725aeb3b546dc9  tools/build.mjs
+6591b93e64bea48df5628f01f330eccb2d6e19e491106e4e7d727ab32c2f806c  vite.config.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+26aff5154c9fd856d7f3b127846248fdc68356c8b69778cf8c276eea73b26d2e  config/showcase.json
+248e2bbd81c7f0bc69e4bd1ad95513e640e3eb474872acfd63b8805ed73ea9ea  audio/music/source/Apero Hour.mp3
+3b2c159f21abb801ef564c66739bdfc3f750ae49885253bc20204dd0feb7bea7  audio/music/source/In Your Arms.mp3
+087e60b07fd1a34c4e51788672b20d8a04831125eed8730b66cf69da016eabbf  audio/music/source/Last Kiss Goodnight.mp3
+11d494331d366514f6a6296a7826083e735e0be793fd18dff2835d1f98d4fd87  audio/music/source/Niles Blues.mp3
+0d673da8539cf8fea221593b9d4d1bab63f0f245f4bf43f63ea81a67fb7e61ce  audio/music/source/Two Finger Johnny.mp3
+{
+  path: '/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',
+  version: 'Google Chrome for Testing 159.0.8154.6'
+} {
+  name: 'chromium',
+  revision: '1255',
+  installByDefault: true,
+  browserVersion: '159.0.8154.6',
+  title: 'Chrome for Testing'
+}
+browser sha256 045558b2f167db04624e36d952496705418a85d87ff9b5fb55a8c40cc59201ae
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798/MANIFEST.sha256
+## agent/host-b16896

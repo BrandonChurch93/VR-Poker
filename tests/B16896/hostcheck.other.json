@@ -1,0 +1,787 @@
+{
+  "made": "Dec 21, 2026, 11:45 AM MT",
+  "agent": "lead",
+  "commit": "0e86e8c17",
+  "code": {
+    "tools/hostcheck.mjs": "1f3e79070566e2aba5473db61c407cfe876cded74a31bbad43b39c94745e6cbc",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "26aff5154c9fd856d7f3b127846248fdc68356c8b69778cf8c276eea73b26d2e",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "hostcheck",
+  "pass": true,
+  "cleanBuild": false,
+  "dist": "out/work/play/site",
+  "build": {
+    "ran": false
+  },
+  "budgets": {
+    "totalMb": 400,
+    "largestFileMb": 10,
+    "firstLoadMb": 25,
+    "note": "largestFileMb is the same number as repo.hostedFileMaxMb; the startup check fails if they differ. totalMb and firstLoadMb are the planner's starting numbers (Dec 1, 2026)."
+  },
+  "hostedFileMaxMb": 10,
+  "files": 131,
+  "totalBytes": 143992485,
+  "largest": [
+    {
+      "file": "packs/audio-12.bb8873c3.bin",
+      "bytes": 8276780
+    },
+    {
+      "file": "packs/audio-18.700acfad.bin",
+      "bytes": 8154472
+    },
+    {
+      "file": "packs/audio-6.97409e0f.bin",
+      "bytes": 7596035
+    },
+    {
+      "file": "packs/audio-2.58815cdf.bin",
+      "bytes": 7290503
+    },
+    {
+      "file": "packs/audio-16.f45a11ff.bin",
+      "bytes": 6794516
+    },
+    {
+      "file": "packs/audio-11.0c8c2b44.bin",
+      "bytes": 6646600
+    }
+  ],
+  "firstLoad": {
+    "files": 32,
+    "bytes": 7570722,
+    "ready": true,
+    "why": "",
+    "until": "button",
+    "seconds": 0.52,
+    "list": [
+      {
+        "file": "index.html",
+        "bytes": 9961
+      },
+      {
+        "file": "assets/performances-DHvrrJA6.js",
+        "bytes": 3049442
+      },
+      {
+        "file": "assets/config-DCDQ1phT.js",
+        "bytes": 441
+      },
+      {
+        "file": "assets/world-DhD1oumt.js",
+        "bytes": 4703
+      },
+      {
+        "file": "assets/layout-Cxs5V9kM.js",
+        "bytes": 36715
+      },
+      {
+        "file": "assets/things-CCI-Blc6.js",
+        "bytes": 60467
+      },
+      {
+        "file": "assets/cards-DyjTOLIu.js",
+        "bytes": 118070
+      },
+      {
+        "file": "assets/room-DADUDflG.js",
+        "bytes": 14397
+      },
+      {
+        "file": "assets/showrows-BKHz496R.js",
+        "bytes": 2332
+      },
+      {
+        "file": "assets/skeleton-B1JEsCo-.js",
+        "bytes": 9006
+      },
+      {
+        "file": "assets/things-C9uQY2_d.js",
+        "bytes": 24196
+      },
+      {
+        "file": "assets/built-CHiIEbqU.js",
+        "bytes": 4576
+      },
+      {
+        "file": "assets/pose-BMQJi6vV.js",
+        "bytes": 31595
+      },
+      {
+        "file": "assets/watch-seat-CZSimslY.js",
+        "bytes": 10492
+      },
+      {
+        "file": "assets/baked-C6M2ELTH.js",
+        "bytes": 4857
+      },
+      {
+        "file": "assets/poses-B-rKJump.js",
+        "bytes": 117937
+      },
+      {
+        "file": "assets/drawing-C6HEnUcS.js",
+        "bytes": 669532
+      },
+      {
+        "file": "assets/prefetch-BvLAKhiu.js",
+        "bytes": 16398
+      },
+      {
+        "file": "assets/reach-BvKjajfR.js",
+        "bytes": 91657
+      },
+      {
+        "file": "assets/stockcutter-C-I-aPUH.js",
+        "bytes": 6816
+      },
+      {
+        "file": "assets/peanut-BCP7jF9H.js",
+        "bytes": 435641
+      },
+      {
+        "file": "assets/rolldown-runtime-P3Pd_6ND.js",
+        "bytes": 220
+      },
+      {
+        "file": "assets/sendonce-D-ZaKAP1.js",
+        "bytes": 1092
+      },
+      {
+        "file": "assets/captions-Kwa8JO86.js",
+        "bytes": 5823
+      },
+      {
+        "file": "assets/key-payment-CQtfnFmD.js",
+        "bytes": 11630
+      },
+      {
+        "file": "assets/rocket-CV-fH_pR.js",
+        "bytes": 5032
+      },
+      {
+        "file": "assets/ballback-BhZ72o1i.js",
+        "bytes": 8177
+      },
+      {
+        "file": "assets/parts-CUhQ6PPW.js",
+        "bytes": 188
+      },
+      {
+        "file": "assets/lights-Dw6USkE_.js",
+        "bytes": 52814
+      },
+      {
+        "file": "assets/return-hand-D2qDlktf.js",
+        "bytes": 1486
+      },
+      {
+        "file": "assets/index-DweIvmsD.js",
+        "bytes": 1122019
+      },
+      {
+        "file": "lobby-still.png",
+        "bytes": 1643010
+      }
+    ]
+  },
+  "untilReady": {
+    "files": 104,
+    "bytes": 70642647,
+    "seconds": 8.59,
+    "ready": true,
+    "list": [
+      {
+        "file": "index.html",
+        "bytes": 9961
+      },
+      {
+        "file": "assets/performances-DHvrrJA6.js",
+        "bytes": 3049442
+      },
+      {
+        "file": "assets/config-DCDQ1phT.js",
+        "bytes": 441
+      },
+      {
+        "file": "assets/world-DhD1oumt.js",
+        "bytes": 4703
+      },
+      {
+        "file": "assets/layout-Cxs5V9kM.js",
+        "bytes": 36715
+      },
+      {
+        "file": "assets/things-CCI-Blc6.js",
+        "bytes": 60467
+      },
+      {
+        "file": "assets/cards-DyjTOLIu.js",
+        "bytes": 118070
+      },
+      {
+        "file": "assets/room-DADUDflG.js",
+        "bytes": 14397
+      },
+      {
+        "file": "assets/showrows-BKHz496R.js",
+        "bytes": 2332
+      },
+      {
+        "file": "assets/skeleton-B1JEsCo-.js",
+        "bytes": 9006
+      },
+      {
+        "file": "assets/things-C9uQY2_d.js",
+        "bytes": 24196
+      },
+      {
+        "file": "assets/built-CHiIEbqU.js",
+        "bytes": 4576
+      },
+      {
+        "file": "assets/pose-BMQJi6vV.js",
+        "bytes": 31595
+      },
+      {
+        "file": "assets/watch-seat-CZSimslY.js",
+        "bytes": 10492
+      },
+      {
+        "file": "assets/baked-C6M2ELTH.js",
+        "bytes": 4857
+      },
+      {
+        "file": "assets/poses-B-rKJump.js",
+        "bytes": 117937
+      },
+      {
+        "file": "assets/drawing-C6HEnUcS.js",
+        "bytes": 669532
+      },
+      {
+        "file": "assets/prefetch-BvLAKhiu.js",
+        "bytes": 16398
+      },
+      {
+        "file": "assets/reach-BvKjajfR.js",
+        "bytes": 91657
+      },
+      {
+        "file": "assets/stockcutter-C-I-aPUH.js",
+        "bytes": 6816
+      },
+      {
+        "file": "assets/peanut-BCP7jF9H.js",
+        "bytes": 435641
+      },
+      {
+        "file": "assets/rolldown-runtime-P3Pd_6ND.js",
+        "bytes": 220
+      },
+      {
+        "file": "assets/sendonce-D-ZaKAP1.js",
+        "bytes": 1092
+      },
+      {
+        "file": "assets/captions-Kwa8JO86.js",
+        "bytes": 5823
+      },
+      {
+        "file": "assets/key-payment-CQtfnFmD.js",
+        "bytes": 11630
+      },
+      {
+        "file": "assets/rocket-CV-fH_pR.js",
+        "bytes": 5032
+      },
+      {
+        "file": "assets/ballback-BhZ72o1i.js",
+        "bytes": 8177
+      },
+      {
+        "file": "assets/parts-CUhQ6PPW.js",
+        "bytes": 188
+      },
+      {
+        "file": "assets/lights-Dw6USkE_.js",
+        "bytes": 52814
+      },
+      {
+        "file": "assets/return-hand-D2qDlktf.js",
+        "bytes": 1486
+      },
+      {
+        "file": "assets/index-DweIvmsD.js",
+        "bytes": 1122019
+      },
+      {
+        "file": "lobby-still.png",
+        "bytes": 1643010
+      },
+      {
+        "file": "lobby-still.json",
+        "bytes": 248
+      },
+      {
+        "file": "baked/manifest.json",
+        "bytes": 2892
+      },
+      {
+        "file": "models/hands/left-hand.rough.glb",
+        "bytes": 1826140
+      },
+      {
+        "file": "models/hands/right-hand.rough.glb",
+        "bytes": 1783424
+      },
+      {
+        "file": "models/table/table.rough.glb",
+        "bytes": 1508532
+      },
+      {
+        "file": "models/table/table_props.rough.glb",
+        "bytes": 2355900
+      },
+      {
+        "file": "assets/men/sal-head.rough.glb",
+        "bytes": 3397200
+      },
+      {
+        "file": "assets/men/sal-body.rough.glb",
+        "bytes": 4391100
+      },
+      {
+        "file": "assets/men/vince-head.rough.glb",
+        "bytes": 3539896
+      },
+      {
+        "file": "assets/men/vince-body.rough.glb",
+        "bytes": 1445796
+      },
+      {
+        "file": "assets/men/donnie-head.rough.glb",
+        "bytes": 3406476
+      },
+      {
+        "file": "assets/men/donnie-body.rough.glb",
+        "bytes": 1644264
+      },
+      {
+        "file": "models/room/room.rough.glb",
+        "bytes": 1064560
+      },
+      {
+        "file": "audio/manifest.json",
+        "bytes": 410740
+      },
+      {
+        "file": "baked/layer.clay.512.webp",
+        "bytes": 557580
+      },
+      {
+        "file": "baked/layer.plaster.512.webp",
+        "bytes": 291012
+      },
+      {
+        "file": "baked/layer.wood.512.webp",
+        "bytes": 69816
+      },
+      {
+        "file": "baked/layer.steel.512.webp",
+        "bytes": 113312
+      },
+      {
+        "file": "baked/layer.floor.512.webp",
+        "bytes": 148602
+      },
+      {
+        "file": "baked/layer.wool.512.webp",
+        "bytes": 418916
+      },
+      {
+        "file": "baked/layer.leather.512.webp",
+        "bytes": 318406
+      },
+      {
+        "file": "baked/layer.satin.512.webp",
+        "bytes": 687258
+      },
+      {
+        "file": "baked/layer.knit.512.webp",
+        "bytes": 446050
+      },
+      {
+        "file": "baked/layer.denim.512.webp",
+        "bytes": 466266
+      },
+      {
+        "file": "baked/layer.enamel.512.webp",
+        "bytes": 482448
+      },
+      {
+        "file": "baked/layer.backdrop.512.webp",
+        "bytes": 381750
+      },
+      {
+        "file": "baked/layer.plain.512.webp",
+        "bytes": 474766
+      },
+      {
+        "file": "baked/layer.smoke.512.webp",
+        "bytes": 253570
+      },
+      {
+        "file": "baked/dartboard.256.webp",
+        "bytes": 65234
+      },
+      {
+        "file": "baked/backing.card_685x948_c46_f2ead8.webp",
+        "bytes": 322174
+      },
+      {
+        "file": "baked/backing.card_797x1104_c70_f2ead8.webp",
+        "bytes": 410786
+      },
+      {
+        "file": "baked/backing.card_797x1104_c70_b6aa92.webp",
+        "bytes": 394462
+      },
+      {
+        "file": "baked/backing.card_1007x1272_c70_f2eada.webp",
+        "bytes": 594996
+      },
+      {
+        "file": "baked/backing.soft_1551x401_c70_default.webp",
+        "bytes": 103192
+      },
+      {
+        "file": "packs/manifest.json",
+        "bytes": 2037
+      },
+      {
+        "file": "packs/audio-index.1ed9ac90.json",
+        "bytes": 152870
+      },
+      {
+        "file": "packs/audio-0.4b152eda.bin",
+        "bytes": 1606636
+      },
+      {
+        "file": "packs/faces.caf5b18c.json",
+        "bytes": 2042117
+      },
+      {
+        "file": "packs/audio-1.a97f341f.bin",
+        "bytes": 1096754
+      },
+      {
+        "file": "assets/built-DwtS6NG4.js",
+        "bytes": 2541
+      },
+      {
+        "file": "packs/audio-4.9d7c64c0.bin",
+        "bytes": 709139
+      },
+      {
+        "file": "packs/audio-2.58815cdf.bin",
+        "bytes": 7290503
+      },
+      {
+        "file": "packs/audio-3.f3a21145.bin",
+        "bytes": 6344489
+      },
+      {
+        "file": "packs/audio-5.b5a218a3.bin",
+        "bytes": 4900840
+      },
+      {
+        "file": "assets/draw-BQ-iXnVY.js",
+        "bytes": 65491
+      },
+      {
+        "file": "assets/brokendraw-BzjT4zuc.js",
+        "bytes": 4863
+      },
+      {
+        "file": "assets/words3d-DccHqXJ1.js",
+        "bytes": 26600
+      },
+      {
+        "file": "assets/load-Bb4f2q63.js",
+        "bytes": 1106
+      },
+      {
+        "file": "assets/head-CJCqUEF8.js",
+        "bytes": 6718
+      },
+      {
+        "file": "assets/man-BX2znvAo.js",
+        "bytes": 69031
+      },
+      {
+        "file": "assets/hair-DM6LHRCF.js",
+        "bytes": 12234
+      },
+      {
+        "file": "assets/effects-DypgSRJj.js",
+        "bytes": 5655
+      },
+      {
+        "file": "assets/measure-D-bmhcIp.js",
+        "bytes": 1121
+      },
+      {
+        "file": "assets/back-zdWNBhSF.js",
+        "bytes": 48637
+      },
+      {
+        "file": "assets/laughover-C84THSvo.js",
+        "bytes": 2607
+      },
+      {
+        "file": "assets/handsteps-C8xaf7zu.js",
+        "bytes": 9308
+      },
+      {
+        "file": "assets/load-BRLiVZ4q.js",
+        "bytes": 2377
+      },
+      {
+        "file": "assets/man-_RoWAoS-.js",
+        "bytes": 19236
+      },
+      {
+        "file": "assets/tableguard-DzE1_Vjt.js",
+        "bytes": 10152
+      },
+      {
+        "file": "assets/load-CGf4VaBE.js",
+        "bytes": 2616
+      },
+      {
+        "file": "assets/man-BnpRAqB0.js",
+        "bytes": 19369
+      },
+      {
+        "file": "assets/shapes-FP0ZiluY.js",
+        "bytes": 205663
+      },
+      {
+        "file": "assets/flare3d-Bv6NZjw2.js",
+        "bytes": 12877
+      },
+      {
+        "file": "models/room/room.rough.light.json",
+        "bytes": 1618
+      },
+      {
+        "file": "models/room/room.rough.light.png",
+        "bytes": 1884085
+      },
+      {
+        "file": "assets/draw3d-Dt68RfeE.js",
+        "bytes": 109011
+      },
+      {
+        "file": "assets/Lekton-Bold-C1Wa-41i.ttf",
+        "bytes": 113684
+      },
+      {
+        "file": "assets/PermanentMarker-Regular-DnjE0ONq.ttf",
+        "bytes": 74632
+      },
+      {
+        "file": "assets/ui/portrait-sal.png",
+        "bytes": 388219
+      },
+      {
+        "file": "assets/ui/portrait-vince.png",
+        "bytes": 382941
+      },
+      {
+        "file": "assets/ui/portrait-donnie.png",
+        "bytes": 393428
+      },
+      {
+        "file": "packs/faces-later.decf76b4.json",
+        "bytes": 1272956
+      }
+    ]
+  },
+  "sound": {
+    "strict": true,
+    "manifest": "audio/manifest.json",
+    "shipped": true,
+    "warn": false,
+    "sets": [
+      {
+        "set": "first",
+        "dir": "opus",
+        "ext": "ogg",
+        "probe": "audio/opus/decode-test.ogg",
+        "probeThere": true
+      },
+      {
+        "set": "second",
+        "dir": "mp3",
+        "ext": "mp3",
+        "probe": "audio/mp3/decode-test.mp3",
+        "probeThere": true
+      }
+    ],
+    "named": 1890,
+    "missing": []
+  },
+  "credits": {
+    "read": "the text of the built JavaScript: every .js, .mjs and .html file of the build",
+    "music": 10,
+    "lines": [
+      {
+        "id": "radio.last_kiss_goodnight",
+        "title": "Last Kiss Goodnight",
+        "line": "\"Last Kiss Goodnight\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+        "carried": true,
+        "how": "the pattern, the title and the call that joins them",
+        "lacks": []
+      },
+      {
+        "id": "radio.in_your_arms",
+        "title": "In Your Arms",
+        "line": "\"In Your Arms\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+        "carried": true,
+        "how": "the pattern, the title and the call that joins them",
+        "lacks": []
+      },
+      {
+        "id": "radio.apero_hour",
+        "title": "Apero Hour",
+        "line": "\"Apero Hour\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+        "carried": true,
+        "how": "the pattern, the title and the call that joins them",
+        "lacks": []
+      },
+      {
+        "id": "radio.niles_blues",
+        "title": "Nile's Blues",
+        "line": "\"Nile's Blues\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+        "carried": true,
+        "how": "the pattern, the title and the call that joins them",
+        "lacks": []
+      },
+      {
+        "id": "tape.donnie",
+        "title": "Two Finger Johnny",
+        "line": "\"Two Finger Johnny\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+        "carried": true,
+        "how": "the pattern, the title and the call that joins them",
+        "lacks": []
+      }
+    ],
+    "oldSentence": {
+      "words": "supplied by Brandon Church",
+      "files": []
+    }
+  },
+  "xrCheck": {
+    "feature": "xr-spatial-tracking",
+    "servedAsItsOwnPage": {
+      "href": "http://127.0.0.1:37127/",
+      "title": "VR Poker",
+      "top": true,
+      "feature": "allowed",
+      "xr": true,
+      "secure": true,
+      "canvas": true,
+      "game": true
+    },
+    "liveAddress": {
+      "asked": null,
+      "result": "not asked in this run (give --live); tools/signedout.mjs asks it after every publish"
+    }
+  },
+  "lines": [
+    {
+      "name": "the site has files",
+      "pass": true,
+      "detail": "131 files, index.html among them"
+    },
+    {
+      "name": "the whole site",
+      "pass": true,
+      "detail": "143.99 MB of budgets.site.totalMb 400 MB"
+    },
+    {
+      "name": "the largest file",
+      "pass": true,
+      "detail": "packs/audio-12.bb8873c3.bin, 8.28 MB of budgets.site.largestFileMb 10 MB"
+    },
+    {
+      "name": "the two limits on one file are the same number",
+      "pass": true,
+      "detail": "budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10"
+    },
+    {
+      "name": "no shipped file over the hosted limit",
+      "pass": true,
+      "detail": "none over repo.hostedFileMaxMb 10 MB"
+    },
+    {
+      "name": "the first load",
+      "pass": true,
+      "detail": "32 files, 7.57 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.5 s)"
+    },
+    {
+      "name": "index.html asks only for relative paths",
+      "pass": true,
+      "detail": "every src and href is relative"
+    },
+    {
+      "name": "no outside call and no missing file",
+      "pass": true,
+      "detail": "104 files asked for, all from the site itself"
+    },
+    {
+      "name": "the headset permission xr-spatial-tracking, where the build is served as its own page",
+      "pass": true,
+      "detail": "allowed; the game is the top page; navigator.xr present; secure context true"
+    },
+    {
+      "name": "embedded pack integrity",
+      "pass": true,
+      "detail": "3817 pack-only members, with the face index and both decoder probes also checked on disk"
+    },
+    {
+      "name": "the sound that ships: the manifest, two sets, the start's decode file in each",
+      "pass": true,
+      "detail": "audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site"
+    },
+    {
+      "name": "the music's credit lines are in the build",
+      "pass": true,
+      "detail": "10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address"
+    },
+    {
+      "name": "no file of the build says \"supplied by Brandon Church\"",
+      "pass": true,
+      "detail": "68 text files read, none holds the words"
+    },
+    {
+      "name": "the deploy settings leave the headset permission alone",
+      "pass": true,
+      "detail": "vercel.json sets no Permissions-Policy header"
+    }
+  ]
+}
