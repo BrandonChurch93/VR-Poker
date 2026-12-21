@@ -104,13 +104,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 12:13 PM MT
+- Tick: Dec 21, 2026, 12:21 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 359 h 44 min (open); phase 4 359 h 44 min (open); phase 5 359 h 44 min (open); phase 6 134 h 59 min (open); phase 7 134 h 59 min (open).
-- Last status: Dec 21, 2026, 11:40 AM MT, 33 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 359 h 52 min (open); phase 4 359 h 52 min (open); phase 5 359 h 52 min (open); phase 6 135 h 07 min (open); phase 7 135 h 07 min (open).
+- Last status: Dec 21, 2026, 11:40 AM MT, 41 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -184,6 +184,9 @@ Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 
 
 ## Sound
 
+- Dec 21, 12:15:34 PM MT. B16939/51, call 858, [T2 cassette insertion, take 1](https://github.com/BrandonChurch93/VR-Poker/blob/a4cb864f6ffd730ef845d5c4946593d9669c6273/audio/records/tape.load.T2.md). One submission, HTTP 200. eleven_text_to_sound_v3 sent (response model UNKNOWN), pcm_48000, 1 s, 0.6, loop false. Plan 12, header 11; shared account 51,989 before and immediately after. MEASURED project 25,504 to 25,515 of 26,400. Left 885 hard and 484 to 25,999. [Closed ledger](https://github.com/BrandonChurch93/VR-Poker/blob/a4cb864f6ffd730ef845d5c4946593d9669c6273/audio/LEDGER.csv) e275a6f77e0aed389c116fa58b8f6889c4d86422, 344723 bytes, SHA256 68f28bf6b80cfdfe2bd46c0ca1dd8aa343a84ba67f59e64da1d0c4a01753d670. All 857 earlier rows intact. No open charge. T2 claim at 6f9955bc4cae985b5c9bf5ca96a747b53c681cc3 consumed permanently. No repeat.
+- B16951: independent raw 2bcd175ca9a6cc894496ff9bcb6d8896b56f83418959288099b2399cfd18547f, stereo WAV 3f1b546a98905c5da6d765054a07638c4fe53940f3d7b4a64526018c78bf981a, receipt a8ab96f52db423e24049686cb621bbd7878a1e37b090d8b78f93ac1196f2d58b. Five checks passed separately L, R and fold, -24.8 LUFS and -1.2 dBTP stereo. Blind description NOT RUN: at 12:17 PM MT only paths available to separate neutral reviewers 48, 49, 50, see exact T2.blind.json 69501d8a52d61dc64fd81e89cf5958d42340cfdad57fb10ead634c3a1357a2f9. No hearing result, identity verdict, remake or playback clearance. Preserve first-listen flag. Rebalance the pair before measuring all three.
+
 - Dec 21, 12:03:11 PM MT. B16920/23, call 857. [Cassette door opening T1, take 1](https://github.com/BrandonChurch93/VR-Poker/blob/972dea7b5b09b22cc258c7ea5838497421865f52/audio/records/tape.load.T1.md). One submission, HTTP 200. eleven_text_to_sound_v3 sent, 1 second, 0.6, loop false, pcm_48000. SFX model independently UNKNOWN. Plan 12, charge 11 by header; account 52,000 before and immediately after. MEASURED 25,493 to 25,504 of 26,400, leaving 896 hard and 495 to 25,999. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/972dea7b5b09b22cc258c7ea5838497421865f52/audio/LEDGER.csv) eb4d8827c9116b3694237eb1a654904f7f1ebc53 SHA256 a1ed3acae82be763bc9fff1ff31950dd99a2d6ac820c953eb98c363f439177ab: prior 856 unchanged, 857 closed. Receipt SHA256 c05653f40015e6d7789857d666afa9a885d5107a60c6b5cfadbb92c6aad99885. T1 claim at 1e8212741e28da6f96cab4059e14e834d019f9df permanently consumed. No repeat.
 - T1 WAV 192044 bytes 698b9206544d8ff70f8a7312830999a2f5edb450a582e168bc4e48685ad3bf19. M66 stereo inferred from length only. Five measured checks on each of L, R and mono passed; stereo -30 LUFS, -8.8 dBTP. Three independent "What do you hear?" requests with identical bytes at 12:09:10, :42 and :38 MT: all unavailable, not run under 006/009. Exact answers and UTC stamps bound in T1.blind.json b30921a211a6d8802644392bc43050181f8746dcf767680fd752a1084d5529f9. [B16937](https://github.com/BrandonChurch93/VR-Poker/commit/789081c6907dfeb33c6e57124330ef609d1ed6bf) may use that packet only to measure. Listening UNKNOWN; listen first. Not eligible, not a failure or grounds to regenerate. No new audio shipped.
 
@@ -241,6 +244,8 @@ Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 
 [Earlier sound: Volume 3](journal/PROGRESS-1021-1165.md#sound).
 
 ## Workspace record
+
+- Dec 21, 12:21 PM MT. Only the ignored Q13-men.tar.gz (lead B10237 working copy, 31 MiB) retired after matching all twelve model binaries and their IDs against the local and remote [committed set](https://github.com/BrandonChurch93/VR-Poker/tree/d28a2bba8bd6c301f9743b3d2269c4d97a1161e2/public/assets/men), tree 6e058b53f86ef6042cb16dca6e057697a6d1b2fc. Restore input via git archive d28a2bba8bd6c301f9743b3d2269c4d97a1161e2:public/assets/men piped to gzip -n, concatenated original contents 4123d7893c7019d12766e4c45b0162fd2d37772e8d0a3fca440704a0fa9c9e46. Still only 32 MiB root, 109 MiB /run, 18 MiB /dev/shm. Preserve all originals, evidence, rollback, open files and interrupted checkouts.
 
 - Dec 20, 6:55 AM MT. Lead ran out of disk during a fast-forward checkout in VR-Poker-integration1017: HEAD still 1ae1d2482, 218 modified files starting with an incomplete tests/faces.head.vince.test.ts. Do not build, reset, clean, stage or write in it; use committed objects only, no lazy fetch. No changes to the original working tree. After the earlier nine inactive duplicate scratch names, consolidated 32 more ignored, inactive scratch names in pre-existing dry-restloop A6.23, A6.29, A6.39 answers and the two obsolete packaging index copies B10523/28. Same modes and extended attributes, untracked, no open handles, identical bytes; MEASURED all 32 paths and SHA-256s identical afterwards (digest 9fe5c51c1bb8), four distinct contents, 5.4 MiB saved. Never write through those linked scratch paths. 6,812 KiB free, far below 5 GB. No builds or renders here.
 
@@ -364,6 +369,9 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- B16952, Dec 21, 12:22 PM MT. Under decision 8, B349 (2,3), [M50 point 3](https://github.com/BrandonChurch93/VR-Poker/blob/fad11b8719941ea165d4ee48ca64fdbd952dccc5/kit/journal/PROGRESS-0001-0930.md#L5223) and "you may finish the games audio", lift the hold for tape.load.T3 only, first take. Not T1, T2, a whole take, rocket, voice, retry or remake. [B16915](https://github.com/BrandonChurch93/VR-Poker/commit/755c1ceac6b602c2ddc05c73486592fa10f54bd9) adapted offline for part 3; independently verified binding 9fa528a1574b9449ad2ffec96b7955b414eca491d7eff207fb0d826e87cd2f3c. "The cassette door of a 1980s portable tape player pressed shut, one firm click. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices." 1 second, eleven_text_to_sound_v3, 0.6, loop false, pcm_48000. Reserve 12 against a4cb864f6ffd730ef845d5c4946593d9669c6273 and exact closed 858 ledger above: 25,515 to 25,527 planned, 472 left to 25,999 and 873 to hard cap. Protect at least 400, no competing reservation.
+- B16952 control: only voice_hearing_engineer. Pin this journal commit and raw digest, exact buyer tip and ledger; all general switches stay closed. Separate lead claim-only instruction, exclusive local marker and create-only refs/heads/agent/claim-m50-t3-first at this journal commit. Never overwrite, move, delete or reuse either claim. Only after independent lead readback and a separate explicit live instruction may the buyer persist a plan and consume the marker before sending one request. Read balances on both sides. Preserve raw, receipt, measured checks and closed row even on error. Ambiguity stops purchases, not the build. Independently reconcile, check and record before any later order. No automatic follow-up or playback.
 
 - B16939, Dec 21, 12:13 PM MT. Under decision 8, B349 (2,3), [M50 point 3](https://github.com/BrandonChurch93/VR-Poker/blob/fad11b8719941ea165d4ee48ca64fdbd952dccc5/kit/journal/PROGRESS-0001-0930.md#L5223) and "you may finish the games audio", lift the hold for tape.load.T2 only, first take. Not T1, T3, a whole take, rocket, voice, retry or remake. [B16915](https://github.com/BrandonChurch93/VR-Poker/commit/755c1ceac6b602c2ddc05c73486592fa10f54bd9) adapted offline for part 2. Binding 74846598120c5baa7ea8b159d90b473ec0f38063a24204824f3667776c3c953b. "A cassette tape dropped into the open door of a 1980s portable tape player, one light plastic clatter. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices." 1 second, eleven_text_to_sound_v3, 0.6, loop false, pcm_48000. Reserve 12 against 972dea7b5b09b22cc258c7ea5838497421865f52 and the exact closed 857 ledger above: 25,504 to at most 25,516 planned; 483 left to the lower guard, 884 to hard cap. Protect at least 400, no competing reservation.
 - B16939 control: only voice_hearing_engineer. Pin this journal commit and raw digest, exact buyer tip and ledger, all general switches stay closed. Separate lead claim-only instruction, exclusive local marker and create-only refs/heads/agent/claim-m50-t2-first at this journal commit. Never overwrite, move, delete or reuse either claim. Only after independent lead readback and a separate explicit live instruction may the buyer record a plan and consume the marker before sending one request. Read balances on both sides. Preserve raw, receipt, measured checks and closed row even on error. Ambiguity stops purchases, not the build. Independently reconcile, check and record before any later order. No automatic follow-up or playback.
@@ -852,6 +860,8 @@ none
 
 ## Running jobs
 
+- Dec 21, 12:22 PM MT. Journal 60/120 s. Detached 15 hashes, 14 keys, 16 Git blobs matched; clock not started. B16889 full B16887 suite capped 1:08:50 PM, 53 failures by 12:18:45 (not final). B16948 Sal geometry setup 4/8 min, B16949 free native audio measurement 100/200 s from 12:21:02 after setup, B16950 complete, B16951 T2 calibration setup 3/6 min. B16952 not yet claimed. No new lead render or paid request.
+
 - Dec 21, 12:13 PM MT. Save 60/120 s. Detached copies: all 15 matched, manifest 862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83. Real B16821-safe journal independent of PID 12159 (old window to 12:32). B16889 full npm test on B16887 still running to 1:08:50 at latest; 39 failures in 1,106 observed at 12:10:42, not a final count. B16932 setup 300/600 s then one T4 210/420 s. B16937 tests complete, B16940 setup 2/4 min. B16939 pending claim only. No lead render.
 
 - Dec 21, noon MT. Journal 60/120 s, B16919 private integration 120/240 s. B16889 full npm test on B16887 continues, bound 1:08:50 PM. B16921 packaged grip check, B16925 Tripo draw checks, B16922 queued speech check. B16926 finished, B16918 input ready, B16923 on receipt. No lead render or live order outstanding at this checkpoint. Detached copy keeper 12159 to 12:32.
@@ -905,6 +915,8 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 21, 12:22 PM MT. voice_hearing_engineer sole buyer to 12:54; cassette_parts_verifier B16947/51 to 1:38; tonic_scene_recorder B16943/49 to 1:11; gesture_pulse_engineer B16944/50 returned; build_suite_operator to 1:38; wordless_catalog_engineer B16945/53 to 1:38; face_handoff_engineer B16946/48 to 2:05. audio_join_verifier and guide_recovery_engineer returned. Neutral 48, 49 and 50 finished. Ten concurrent including lead maximum. No worker writes main.
 
 - Dec 21, 12:13 PM MT. Lead plus nine windows at most. voice_hearing_engineer sole buyer to 12:54; cassette_parts_verifier B16937 to 1:38; audio_join_verifier done (window to 12:22); guide_recovery_engineer B16935/41 to 12:32; tonic_scene_recorder B16932 to 1:11; gesture_pulse_engineer B16936 to 12:55; build_suite_operator to 1:38; wordless_catalog_engineer B16938 to 1:38; face_handoff_engineer B16940 to 2:05. MT, no main changes by workers.
 
