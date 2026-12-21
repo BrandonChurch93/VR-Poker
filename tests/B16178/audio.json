@@ -1,0 +1,32 @@
+{
+  "tree": "52c2ca7e1468807d1468c8da4fbdc947368fc2a3",
+  "members": 3162,
+  "packs": 21,
+  "packedBytes": 93489495,
+  "inventory": "356de1b8b4d1ac1274677a51fa1c119e98d6068eb43ffdff76f94e0537bb4fce",
+  "ext": [
+    {
+      "path": "audio/opus/sfx/ext.blast.ogg",
+      "pack": "packs/audio-3.f3a21145.bin",
+      "offset": 2551481,
+      "bytes": 132682,
+      "sha256": "21a7d065645128fa3408309804e61e265d0f07ab24095318436dde7d088e4441",
+      "gitBlob": "97d5859d94984f4aa2dcb84f86a984895f111c8b"
+    },
+    {
+      "path": "audio/mp3/sfx/ext.blast.mp3",
+      "pack": "packs/audio-12.bb8873c3.bin",
+      "offset": 3858384,
+      "bytes": 217172,
+      "sha256": "5e417ab3dc5cdc08ae1b3b431cfe8ed52c2b8a9194ccb24aa2ed21a3af37e9c7",
+      "gitBlob": "4cdf04c514db0c03ddb392c405d3e1e137f6e57f"
+    }
+  ],
+  "sourceManifest": "82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f",
+  "playerManifest": "a3f956b757f518b5709b19b86012c87a32dc8f4775312d209b027da8f14cfe75",
+  "changedPacks": [
+    "packs/audio-3.f3a21145.bin",
+    "packs/audio-12.bb8873c3.bin"
+  ],
+  "audioIndex": "packs/audio-index.1ed9ac90.json"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "file": "B16178-full.tar.gz",
+    "count": 128,
+    "size": 143906791,
+    "archiveBytes": 119924441,
+    "sha256": "d537c00dac753d247fcc08ebe6dd90654c7989264ceeaca89b1a3686b7eae8fc"
+  },
+  {
+    "file": "B16178-from-X.tar.gz",
+    "count": 43,
+    "size": 17813574,
+    "archiveBytes": 15226878,
+    "sha256": "d3e837855dacd9ee21a562b051212cf34d0d842d629a677a44b84ab655e255af"
+  }
+]
