@@ -1,0 +1,141 @@
+import assert from "node:assert/strict";
+import {beforeAll,afterEach,it,vi} from "vitest";
+import {startNight} from "../src/capture/worldtake";
+import {sessionInputs,startHeadsetSession} from "../src/capture/headset";
+import {config} from "../src/core/config";
+import {headsetSource} from "../src/core/headset";
+import {stillInputs} from "../src/core/world";
+import {lerp3,qSlerp,add} from "../src/hands/math";
+import {CURLS,graspPose,carryPose,wristFor,closedFor} from "../src/hands/poses";
+import {gripFor} from "../src/hands/grips";
+import {JOINT_NAMES,jointPlace,jointsOf,jointTurn} from "../src/hands/skeleton";
+import {isClosed} from "../src/hands/system";
+import {tablePort} from "../src/hands/table-port";
+import {HAND,gripPointOf,isPastLineOf} from "../src/scenes/table";
+import {moneyOf,potOf,worthOf,isMoney} from "../src/scenes/table/money";
+import {readTheList} from "../src/sound/testing/listread";
+import {emulatedController} from "../tools/emulator/controllers-map";
+beforeAll(async()=>console.log((await readTheList()).said));
+afterEach(()=>vi.unstubAllGlobals());
+const pose=({p:[x,y,z],q})=>({transform:{position:{x,y,z},orientation:{x:q[0],y:q[1],z:q[2],w:q[3]}}});
+const pad=handedness=>({handedness,gripSpace:{},gamepad:{buttons:[{value:0},{value:0}]}});
+const ctl=h=>emulatedController({wrist:h,pinch:h.pinch,curl:h.curl});
+const paths=new Map();
+for(const kind of ["controller","tracked"]) for(const route of ["visible","blur","high"])
+it(kind+" "+route,async()=>{
+ const n=startNight({mode:"live",preset:"night.first",seed:2,byHands:true,autoplay:false});
+ const {engine}=n,w=engine.world,first=stillInputs(0,config),felt=config.seat.tableHeightM;
+ const rest={...first.hands.left.wrist,pinch:0,curl:CURLS.open},idle=emulatedController(first.hands.right);
+ let h=rest,current,space={getOffsetReferenceSpace:()=>new EventTarget()};
+ const left=pad("left"),right=pad("right"),palm={handedness:"left",hand:new Map(JOINT_NAMES.map((name,i)=>[name,{i}]))};
+ const owner=kind==="controller"?left:palm;
+ const pulses=[];
+ for(const pad of [left,right]){
+   pad.gamepad.hapticActuators=[{pulse:(...args)=>{pulses.push([w.tick,pad.handedness,...args]);return Promise.resolve(true)}}];
+   pad.gamepad.vibrationActuator={playEffect:pad.gamepad.hapticActuators[0].pulse};
+ }
+ const device=Object.assign(new EventTarget(),{visibilityState:"visible",inputSources:[owner,right]});
+ const renderer={xr:{enabled:false,isPresenting:true,setSession:async()=>{},setReferenceSpaceType(){},getReferenceSpace:()=>space,setReferenceSpace:s=>space=s,getFrame:()=>current}};
+ vi.stubGlobal("XRRigidTransform",class {});
+ const xr=await startHeadsetSession({xr:{requestSession:async()=>device},renderer,config,onEnd(){throw Error("ended")}});
+ const reader=headsetSource(()=>xr.latest(),first);
+ n.setSource(sessionInputs(reader,()=>xr.latest()));
+ function frame(){
+  const c=ctl(h),js=kind==="tracked"?jointsOf("left",h,h.pinch,h.curl):[];
+  left.gamepad.buttons[0].value=c.trigger;left.gamepad.buttons[1].value=c.squeeze;
+  current={session:device,getViewerPose:()=>({...pose(first.head),views:[]}),
+    getPose:s=>pose(s===left.gripSpace?c.grip:idle.grip),
+    getJointPose:({i})=>pose({p:jointPlace(js,i),q:jointTurn(js,i)})};
+  return xr.frame(current);
+ }
+ assert.equal(frame(),false);
+ const view=()=>w.game.view, busy=()=>tablePort.playerThingsBusy(w,"money");
+ const ledger=()=>({t:w.tick,stage:view()?.stage,turn:view()?.turn,prompt:w.game.pending?.what,actor:w.game.pending?.actor,call:view()?.toCallStacks,
+   cash:view()?.seats.You.dollars,pot:view()?.potDollars,total:view()?.totalDollars,physical:[worthOf(moneyOf(w.things,"You")),worthOf(potOf(w.things))]});
+ const notes={kind,route,pulses,marks:[],reads:[],events:[],motion:[]},moves=notes.reads,events=notes.events;
+ let observe,blocked=false;
+ function step(count){
+  for(let i=0;i<count;i++){
+   const t=w.tick;assert(frame());engine.step(1);xr.drawn();
+   const input=engine.lastInputs,l=input.hands.left;
+   assert.equal(input.tick,t);assert.equal(reader.kinds().left,kind);assert.equal(device.inputSources[0],owner);
+   assert.equal(!!input.xrWatchBlocked,blocked);assert(!input.xrViewerGap&&!xr.latest().viewerUnavailable&&!xr.latest().handGapSerial?.left);
+   assert(l.tracked&&input.hands.right.tracked&&w.hands.left.tracked&&w.hands.right.tracked&&!w.hands.autoplay);
+   assert(!input.presses.length&&!w.hands.presses.length&&l.sentTo===undefined&&l.holds===undefined);
+   if(observe) observe(t,l);
+  }
+ }
+ const wait=what=>{
+  const ready=()=>w.game.pending?.actor==="You"&&w.game.pending.what===what;
+  for(let i=0;i<120*config.clock.tickHz&&!ready();i++)step(1);
+  step(30);notes.marks.push(ledger());assert(ready());
+ };
+ const go=(to,n)=>{const from=h;for(let i=1;i<=n;i++){h={...to,p:lerp3(from.p,to.p,i/n),q:qSlerp(from.q,to.q,i/n)};step(1)}};
+ const up=(p,y)=>({...p,p:add(p.p,[0,y,0])});
+ function place(at,ante){
+  const obj=moneyOf(w.things,"You").filter(t=>t.kind==="stack"&&t.where==="table").sort((a,b)=>b.p[1]-a.p[1])[0];
+  const sh=tablePort.shape(w,obj.id),p=graspPose("left",config,sh);
+  go(up(p,.12),32);go(p,16);step(6);h={...p,...closedFor(gripFor("left",sh))};step(30);
+  assert.equal(w.hands.left.holds,obj.id);go(up(h,.14),16);
+  const pay=carryPose("left",config,sh,at);
+  go(up(pay,.10),40);go(pay,14);step(20);
+  assert.equal(w.hands.left.holds,obj.id);notes.marks.push({held:obj.id,at:[...obj.p],t:w.tick});
+  h={...h,curl:CURLS.open,pinch:0};step(10);go(up(h,.15),12);
+  if(ante)go(rest,32);return obj;
+ }
+ try{
+  wait("ante");place([0,felt+.045,.09],true);wait("turn");
+  assert.equal(view().stage,"before_draw");assert.equal(view().toCallStacks,0);
+  const prompt=structuredClone(w.game.pending),before=ledger();
+  const obj=place([-.01,felt+.009,.225],false),past=()=>isPastLineOf("You",[obj.p[0],obj.p[2]]);
+  step(35);notes.marks.push({placed:obj.id,p:[...obj.p],asleep:obj.asleep,ledger:ledger()});
+  assert(obj.asleep&&!past()&&!busy()&&obj.owner==="You"&&obj.data.spot==="pile"&&obj.heldBy===null);
+  const p0=[...obj.p],q=[0,0,0,1],at=i=>({q,p:wristFor(q,HAND.gripOffset,[p0[0],felt+.027+(route==="high"?.15:0),p0[2]+.070-.010*i]),pinch:0,curl:CURLS.open});
+  const quiet=()=>{assert.deepEqual(w.game.pending,prompt);assert.deepEqual(obj.p,p0);assert(!busy()&&!past()&&obj.asleep);
+    assert(!w.hands.moves.length&&!w.hands.reading.length);assert.equal(view().seats.You.dollars,before.cash);assert.equal(view().potDollars,before.pot)};
+  observe=quiet;go(up(at(0),.12),32);go(at(0),24);step(80);
+  const start=w.tick,sounds=w.sound.events.length;notes.start={ledger:ledger(),p0,grip:[...w.things.handWas.left.p]};
+  if(route!=="visible"){
+    blocked=true;device.visibilityState="visible-blurred";
+    device.dispatchEvent(Object.assign(new Event("visibilitychange"),{session:device}));
+  }
+  let firstTouch=-1,cross=-1,lastBusy=-1,sleep=-1,settled=-1,firstReading=-1;
+  const path=[];
+  observe=(t,l)=>{
+   const latest=xr.latest().left,g=w.things.handWas.left.p,raw=gripPointOf(l.wrist);
+   assert(!isClosed(l)&&!w.hands.more.left.recoveryStep&&!w.hands.more.left.recovering);
+   assert(w.hands.left.holds===null&&w.hands.right.holds===null&&obj.heldBy===null);
+   assert.equal(view().totalDollars,before.total);assert.equal(worthOf(w.things.list.filter(o=>isMoney(o)&&o.data.spot!=="gone"))*10,before.total);
+   if(t<start+19){
+    const row=[t,latest.grip?.p??jointPlace(latest.joints,0),raw,[...g],[...obj.p],obj.asleep,!!engine.lastInputs.xrWatchBlocked,l.pinch,latest.squeeze];
+    notes.motion.push(row);path.push(row.slice(0,4));
+   }
+   if(firstTouch<0&&!obj.asleep&&obj.data.byX===g[0]&&obj.data.byZ===g[2])firstTouch=t;
+   if(cross<0&&past())cross=t;
+   if(busy()&&!moves.length)lastBusy=t;
+   if(past()&&obj.asleep&&sleep<0)sleep=t;
+   if(past()&&!busy()&&settled<0)settled=t;
+   if(firstReading<0&&w.hands.reading.some(r=>r.input.do==="push_stacks"))firstReading=t;
+   for(const m of w.hands.moves)moves.push([t,structuredClone(m)]);
+   for(const e of w.game.happenings)if(e.kind==="move"&&e.seat==="You"||["stacks_returned","move_refused","money_spent"].includes(e.kind))
+    events.push([t,structuredClone(e),ledger(),obj.data.spot]);
+  };
+  step(2);for(let i=1;i<=14;i++){h=at(i);step(1)}step(180);
+  Object.assign(notes,{firstTouch,cross,lastBusy,sleep,settled,firstReading,final:ledger(),end:[...obj.p],spot:obj.data.spot,
+    sounds:w.sound.events.slice(sounds).filter(e=>e.action==="play").map(e=>[e.tick,e.id,e.source,e.gain,e.at])});
+  if(route==="visible")paths.set(kind,path);
+  if(route==="blur")assert.deepEqual(path,paths.get(kind));
+  assert.equal(pulses.length,0);
+  if(route==="high"){
+   quiet();assert.equal(firstTouch,-1);assert.equal(cross,-1);assert.deepEqual(events,[]);assert.deepEqual(moves,[]);
+  }else{
+   assert(firstTouch>=start&&cross>=firstTouch&&settled>=cross);
+   assert.equal(moves.length,1);assert.deepEqual(moves[0][1],{do:"push_stacks",stacks:1});
+   assert.equal(moves[0][0]-lastBusy,72);assert.equal(events.length,1);
+   const [tick,e,after,spot]=events[0];assert.equal(tick,moves[0][0]);
+   assert.deepEqual([e.kind,e.seat,e.move,e.dollars,e.stacks],["move","You","bet",10,1]);
+   assert.equal(after.cash,before.cash-10);assert.equal(after.pot,before.pot+10);assert.equal(spot,"pot");
+   assert.notEqual(after.turn,"You");
+  }
+ }finally{console.log("TRACE "+JSON.stringify({...notes,ended:ledger()}))}
+});
