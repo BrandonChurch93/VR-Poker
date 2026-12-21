@@ -1,0 +1,19 @@
+checkout s=90 free=9440120832 memKiB=7350912
+2026-12-21T08:59:05,581059977+00:00
+  PID  PGID COMMAND
+ 5671  5670 bash
+Preparing worktree (detached HEAD b77881f3bf)
+HEAD is now at b77881f3bf Honor an elapsed spoken cut before natural expiry after refused wake (B15995)
+b77881f3bf6f14286ebb38533b6c5f55719c441f
+32d0dbaed52761cbe55b52151a0fa79ae377cb89
+9b3d275849ff1fefce3391349e7805eee86095b0
+src/sound/player.ts
+587c7d15011d829331ff00554a92c2a28760744457243766f45a2cf44ae0c289  src/sound/player.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+15
+
+real	0m7.041s
+user	0m1.972s
+sys	0m3.827s
+2026-12-21T08:59:12,625867845+00:00

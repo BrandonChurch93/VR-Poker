@@ -1,0 +1,34 @@
+seal s=50 free=8429445120 memKiB=7334132
+2026-12-21T08:59:44,236253664+00:00
+  PID  PGID COMMAND
+ 6287  6286 bash
+{
+  commit: 'b77881f3bf',
+  files: 128,
+  bytes: 143892751,
+  site: '7f1f1722469890bc12ce7ca48e8f83c6b82a3fb768fb383c9072025034d2e037',
+  inventory: '121c4ab62b57c078e418d12f973ec205e3b13a70bc10ed0f5137ca669ce59217',
+  index: 'bd079936d2c8a0223d8d4ec43482da8a3cb3295cbc5aeba914a9c298bd46558f',
+  audio: 3162,
+  entry: [ 'assets/index-DAP5JOS9.js' ]
+}
+sal-head.rough.glb 3397200 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54
+sal-body.rough.glb 4391100 0b7ed72fffc0728cd92891320435d749d93b72670f752c3facb3ee686acd3a55
+vince-head.rough.glb 3539896 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f
+vince-body.rough.glb 1445796 968dadd0f8a57101db1a9c90291b3c24121e2c27530958b3ba929958c6cd67dd
+donnie-head.rough.glb 3406476 58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1
+donnie-body.rough.glb 1644264 7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c
+{
+  faces: 657,
+  sidecars: 76,
+  credits: 5,
+  code: 7473388,
+  largest: 8276780
+}
+d559ddef092d8224c0a48f0d0dfe05e5358595b036abd4e139a04653c2947693  /home/user/workspace/page54/tests/B16010/seal-P.cjs
+121c4ab62b57c078e418d12f973ec205e3b13a70bc10ed0f5137ca669ce59217  /home/user/workspace/page54/tests/B16010/P.tsv
+
+real	0m1.005s
+user	0m0.676s
+sys	0m0.369s
+2026-12-21T08:59:45,244776210+00:00
