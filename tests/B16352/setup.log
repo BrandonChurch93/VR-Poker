@@ -1,0 +1,120 @@
+Mon Dec 21 05:23:57 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10480476160 15647326208  41% /
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16350 -> FETCH_HEAD
+ddbdcb79534348b946961f86b3e85ccba1a8dfc9
+e55d954833799a4fa0c233eaf4ed95aa0065e47f
+040000 tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798	approved
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+M	src/shop/hears.ts
+M	src/sound/PLAYED-SHOP-MUSIC.md
+M	src/sound/PLAYED.md
+M	src/sound/player.ts
+M	src/sound/system.ts
+A	tests/B16336/contact.test.ts
+A	tests/B16341/thaw.test.ts
+A	tests/B16343/continuity.test.ts
+A	tests/B16343/repair.test.ts
+A	tests/B16348/fallback.test.ts
+A	tests/B16348/teeth.test.ts
+Preparing worktree (new branch 'agent/b16352-stage')
+## agent/b16352-stage
+/*.*
+/kit/
+/config/
+/src/
+/public/
+/audio/FORMAT.json
+/audio/records/
+/audio/LEDGER.csv
+/tools/
+/scripts/
+/script/
+/sound/
+/parts/
+/tests/B16352/
+/audio/music/source/
+/pipeline/blender/sal/body.json
+/pipeline/blender/sal/sal.json
+/pipeline/blender/donnie/body.json
+/pipeline/blender/vince/body.json
+/pipeline/heads/vince/presets.json
+52c2ca7e1468807d1468c8da4fbdc947368fc2a3
+32db6a0b515180eb46200ead3eaf40f857f2bd29
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+6591b93e64bea48df5628f01f330eccb2d6e19e491106e4e7d727ab32c2f806c  vite.config.ts
+45e795ed1ad35c15ce362ed8548267fb4220c263e028a8ac2ff449a7be0c8dd4  index.html
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+46885ae2637ab1ed52509558daf7966048c7e10784399511eff2e6b7432c1f82  kit/notes/third_reader/backed22.ts
+{
+  "commit": "04558ed03a54a82bb3687d14c869b74be0e0c641",
+  "clean": "8eca32acfb633d758a59eaa427054325de28dd13735730dc4d67b8932a7f542f",
+  "rollback": "5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f",
+  "retained": "45ed0282d05b188daafc8c14ea44c61c7e49fe48d886b0cdbc5826b66a015b08",
+  "added": 38,
+  "js": 35,
+  "packs": [
+    "packs/audio-12.59ccbcad.bin",
+    "packs/audio-3.0e723ac1.bin",
+    "packs/audio-index.9d6773ca.json"
+  ],
+  "changed": [
+    "audio/manifest.json",
+    "index.html",
+    "lobby-still.json",
+    "packs/manifest.json",
+    "sw.js"
+  ],
+  "siteHash": "ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512",
+  "manifest": "739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df",
+  "files": 166,
+  "bytes": 161271145,
+  "index": "96892964398a023c387f110bb3a0e48109491d4213d9cbd5a22ed4c3edb291b8"
+}
+X.part00: OK
+X.part01: OK
+X.part02: OK
+stage.part00: OK
+stage.part01: OK
+stage.part02: OK
+AI.tsv: OK
+X.tsv: OK
+stage.tsv: OK
+B16204-X.tar.gz: OK
+B16204-stage.tar.gz: OK
+8eca32acfb633d758a59eaa427054325de28dd13735730dc4d67b8932a7f542f  AI.tsv
+5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f  X.tsv
+739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df  stage.tsv
+b7b130e87ca5f811332b5bbc7c05d60cfec91f95cf19df6bd0a2779e06a7b012  B16204-X.tar.gz
+068ef2c1f318e3c2f750bdb69081ab881c9ea1614b31ffbea378fefdc829ed4c  B16204-stage.tar.gz
+Mon Dec 21 05:24:03 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10906783744 15221018624  42% /
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 5s
+Mon Dec 21 05:24:09 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11273216000 14854586368  44% /
