@@ -1,0 +1,524 @@
+Mon Dec 21 00:55:53 UTC 2026
+df7cd43343ac660a526380394ec247e0c1c9a1b0
+ac53c98b5351fca394098a4934f3709a4f5bcaf0
+## agent/regression-b15039
+3067d8c418e66924f4e36ecb4b01a1507f0b9d79 tests/hands.qa5-pour.test.ts
+4a49015c46e7a1d9907123fad09aa899950bc661 tests/hands.mouse-pour.test.ts
+a492ff02ed761e47cb766afda01e8c4a8bc4e7a1 tests/talk.pourfordonnie.test.ts
+90df49dc4d2c052f002b4451ff5e800d9e1acd0d tests/hands.mouse-lean.test.ts
+2198440167ff1754bc374dbf3f7f91e37ca0b784 tests/hands.mouse-lean-stack.test.ts
+222383b614339d1ca5caa9b5f0ba02159619cc19 tests/table.potfree.test.ts
+aad564fc4a0b442b6ed70e1edb4b6aba2c94d503 tests/table.grabbed.test.ts
+753b5547dbe87a9e5699869dd4a193708bc14d5a tests/table.reconnect-close.test.ts
+dc136780eafeaf5a19eb35e42270b57a41c8e106 tests/hands.mans-thing.test.ts
+5108bc76cb3800220be38b79336d60435c3a8940 tests/hands.glass-side.test.ts
+71728badc581b964adf7b998afcc524ada10c24e tests/guarded-sheet/controllers.test.ts
+63a8e43acc59b74d38122de172e49674289d7885 tests/hands.fan-pinch.test.ts
+98612c1ab8e78d0e2d3d04fdb124d834bda727df tests/hands.qa5-gaze.test.ts
+aa1c28c31e68c5dfa07b5c0fefd583398355e3af tests/hands.qa5-scripted-gaze.test.ts
+268b99cf6493678d5e759814109be6cece2fe267 tests/talk.next.test.ts
+fdec73f02cfd6f3c03a0550ecb085a3e5411a926 tests/B15011/paired-grip.test.ts
+37868ff374ac376c889797ab9c42ab19d1e36477 tests/B15012/last-dollar.test.ts
+de187347ac8b3c2bf498232b06e00bbd29b313c7 tests/B15015/first-only.test.ts
+37f164497b4d3e54b1a4e96ad1cdade1bdfe13a6 tests/B14997/cash-switch.test.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8729677824 17398124544  34% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=2 --reporter=verbose tests/hands.qa5-pour.test.ts tests/hands.mouse-pour.test.ts tests/talk.pourfordonnie.test.ts tests/hands.mouse-lean.test.ts tests/hands.mouse-lean-stack.test.ts tests/table.potfree.test.ts tests/table.grabbed.test.ts tests/table.reconnect-close.test.ts tests/hands.mans-thing.test.ts tests/hands.glass-side.test.ts tests/guarded-sheet/controllers.test.ts tests/hands.fan-pinch.test.ts tests/hands.qa5-gaze.test.ts tests/hands.qa5-scripted-gaze.test.ts tests/talk.next.test.ts tests/B15011/paired-grip.test.ts tests/B15012/last-dollar.test.ts tests/B15015/first-only.test.ts tests/B14997/cash-switch.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+ ✓  unit  tests/table.grabbed.test.ts > a row when the player's hand closes on a man's own thing (B2817, 4) > a fine protects only its stack on its receipt tick; the other hand, another stack and a new close still count 370ms
+stdout | tests/table.grabbed.test.ts > a row when the player's hand closes on a man's own thing (B2817, 4) > his glass, his chips, his roll and his card, each of the three men, a pinch and a fist, either hand: one row of what "grabbed" on the closing tick, naming the thing and the man, at the thing's place; none while the hand stays closed; the thing has not moved and is in no hand
+MEASURED 48 closings on a man's own thing, the hands set by the test:
+  Sal glass glass.Sal: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+  Sal stack stack.Sal.14: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+  Sal roll roll.Sal.0: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+  Sal card card.0: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+  Vince glass glass.Vince: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+  Vince stack stack.Vince.14: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+  Vince roll roll.Vince.0: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+  Vince card card.0: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+  Donnie glass glass.Donnie: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+  Donnie stack stack.Donnie.14: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+  Donnie roll roll.Donnie.0: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+  Donnie card card.0: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm
+
+ ✓  unit  tests/table.grabbed.test.ts > a row when the player's hand closes on a man's own thing (B2817, 4) > his glass, his chips, his roll and his card, each of the three men, a pinch and a fist, either hand: one row of what "grabbed" on the closing tick, naming the thing and the man, at the thing's place; none while the hand stays closed; the thing has not moved and is in no hand 403ms
+stdout | tests/table.grabbed.test.ts > a row when the player's hand closes on a man's own thing (B2817, 4) > no row: an open hand at his glass; a closing 0.3 m over it; a hand carried in closed; a closing on the player's own glass, on the whiskey bottle and on the bowl of peanuts; a closing by a hand that holds the player's glass beside a man's
+MEASURED rows of what "grabbed": an open hand at his glass 0; a closing 0.3 m over it 0; a hand carried in closed 0; a closing on glass.You 0; a closing on whiskey_bottle 0; a closing in the bowl of peanuts 0; a hand that holds the player's glass, closing beside his 0.
+
+stdout | tests/table.grabbed.test.ts > a row when the player's hand closes on a man's own thing (B2817, 4) > of two things in reach the nearer is the one: a thing of the player's (a peanut) lies on the felt 60 mm from the wall of a man's glass; a closing nearer the glass names the glass and the man, a closing nearer the peanut writes no row
+MEASURED of two things in reach:
+  Sal: the peanut 99.5 mm from the glass's axis; closing 15 mm from the glass's wall: glass.Sal on Sal; closing 30 mm over the peanut: no row
+  Vince: the peanut 99.5 mm from the glass's axis; closing 15 mm from the glass's wall: glass.Vince on Vince; closing 30 mm over the peanut: no row
+  Donnie: the peanut 99.5 mm from the glass's axis; closing 15 mm from the glass's wall: glass.Donnie on Donnie; closing 30 mm over the peanut: no row
+
+stdout | tests/table.grabbed.test.ts > a row when the player's hand closes on a man's own thing (B2817, 4) > with the hands' unit stepped as it is on this branch: the right hand closes on each man's glass; one row on the closing tick names the glass and the man, the hand holds it on no tick and the glass has not moved (B2860 (5))
+MEASURED with the hands' unit of this branch stepped before the table (it refuses the hold of a man's thing):
+  Sal: closing tick 60; rows glass.Sal on Sal at tick 60; the hands held the glass 0 ticks; it ended 0.0 mm from where it stood
+  Vince: closing tick 60; rows glass.Vince on Vince at tick 60; the hands held the glass 0 ticks; it ended 0.0 mm from where it stood
+  Donnie: closing tick 60; rows glass.Donnie on Donnie at tick 60; the hands held the glass 0 ticks; it ended 0.0 mm from where it stood
+
+ ✓  unit  tests/table.grabbed.test.ts > a row when the player's hand closes on a man's own thing (B2817, 4) > no row: an open hand at his glass; a closing 0.3 m over it; a hand carried in closed; a closing on the player's own glass, on the whiskey bottle and on the bowl of peanuts; a closing by a hand that holds the player's glass beside a man's 40ms
+ ✓  unit  tests/table.grabbed.test.ts > a row when the player's hand closes on a man's own thing (B2817, 4) > of two things in reach the nearer is the one: a thing of the player's (a peanut) lies on the felt 60 mm from the wall of a man's glass; a closing nearer the glass names the glass and the man, a closing nearer the peanut writes no row 59ms
+ ✓  unit  tests/table.grabbed.test.ts > a row when the player's hand closes on a man's own thing (B2817, 4) > with the hands' unit stepped as it is on this branch: the right hand closes on each man's glass; one row on the closing tick names the glass and the man, the hand holds it on no tick and the glass has not moved (B2860 (5)) 209ms
+stdout | tests/talk.pourfordonnie.test.ts > Donnie's F1.45 after the player's real hand pours a short drink for him in the deal (night.first, seed 8) > the hand pours and nothing else does; C2.12 answers; F1.45 is said once, its whole length, from his mouth, uncut; no line of anyone is cut; the same night twice
+MEASURED seed 8, hand from 4108, lean held 35: bottle in hand 4180, put begun 4472, let go 4508; table: bottle.pickup on You@4180; pour.for on Donnie@4400; game: Donnie@4400; lines: D1.05 Sal 4114..4350; D1.06 Vince 4362..4423; C2.12 Donnie 4452..4645; F1.45: face Donnie 4695..4762, sound 4694 line Donnie.mouth wordless:Donnie, live 67 ticks; held no row; line stops from the hand's start: none; played to 4910
+
+ ✓  unit  tests/talk.pourfordonnie.test.ts > Donnie's F1.45 after the player's real hand pours a short drink for him in the deal (night.first, seed 8) > the hand pours and nothing else does; C2.12 answers; F1.45 is said once, its whole length, from his mouth, uncut; no line of anyone is cut; the same night twice 10496ms
+ ×  unit  tests/talk.pourfordonnie.test.ts > Donnie's F1.45 after the player's real hand pours a short drink for him in the deal (night.first, seed 8) > the page's player plays F1.45's file on that night: once, from the file's start, its whole length, never told to stop; no row skipped, no line never started 10ms
+   → Cannot find module '/pipeline/sound/lib/heldnight.mjs' imported from /home/user/workspace/vr/tests/talk.pourfordonnie.test.ts
+ ×  unit  tests/talk.pourfordonnie.test.ts > Donnie's F1.45 after the player's real hand pours a short drink for him in the deal (night.first, seed 8) > ON TIME: F1.45's file is loaded when its row is read and the player starts it on that tick 0ms
+   → Cannot find module '/pipeline/sound/lib/heldnight.mjs' imported from /home/user/workspace/vr/tests/talk.pourfordonnie.test.ts
+stdout | tests/table.grabbed.test.ts > a row when the player's hand closes on a man's own thing (B2817, 4) > in a night (night.first, seed 2): a closing at the place the world has a card of a man's fan writes one row naming the card and the man, each of the three men; and at a man's glass on a tick he sips the row is written at the glass's place in the world, on the table
+MEASURED in a night, the hand's closing asked of the table at a place (no hands' unit, no drawing):
+  Sal: tick 4405, card.10 at (-0.005, 0.770, -0.278), where man, heldBy null: grabbed card.10 on Sal
+  Vince: tick 4768, card.12 at (-0.260, 0.740, -0.066), where man, heldBy null: grabbed card.12 on Vince
+  Donnie: tick 4458, card.8 at (0.277, 0.769, -0.102), where man, heldBy null: grabbed card.8 on Donnie
+  Sal: tick 5308, 40 ticks into his sip, glass.Sal in the world at (0.219, 0.782, -0.380), where table, heldBy null: grabbed glass.Sal on Sal
+  Vince: tick 17752, 40 ticks into his sip, glass.Vince in the world at (-0.390, 0.782, -0.112), where table, heldBy null: grabbed glass.Vince on Vince
+  Donnie: tick 6800, 40 ticks into his sip, glass.Donnie in the world at (0.398, 0.782, -0.143), where table, heldBy null: grabbed glass.Donnie on Donnie
+  The world has no place of a man's hand: the row is written where the world has the thing. Where the drawing has it (his hand, at a sip; his left hold, for a fan) is not read by the table's step.
+
+ ✓  unit  tests/table.grabbed.test.ts > a row when the player's hand closes on a man's own thing (B2817, 4) > in a night (night.first, seed 2): a closing at the place the world has a card of a man's fan writes one row naming the card and the man, each of the three men; and at a man's glass on a tick he sips the row is written at the glass's place in the world, on the table 10422ms
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took
+[potfree] 15 pieces from the heap's place 0 on: 15 went to their own place potPlace(n), 0 to a later one
+
+ ✓  unit  tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took 422ms
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack
+[potfree] of the heap's first 60 places 20 put a stack's outline nearer than 3 mm to one of the two cards; asked, 0 of the 60 answers are that near; the least gap of an answer 107.9 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place
+[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: stack.Donnie.14 148.9, stack.Donnie.12 15.3, stack.Donnie.13 89.0, stack.Donnie.10 93.2, stack.Donnie.11 8.9, stack.Vince.14 108.2, stack.Vince.12 87.9, stack.Vince.13 11.5, stack.Vince.10 100.6, stack.Vince.11 99.3, stack.Sal.14 102.1, stack.Sal.12 13.6, stack.Sal.13 85.6, stack.Sal.10 7.6, stack.Sal.11 95.1
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks
+[potfree] the keys staked in the middle, 45 stacks pushed by the men: 0 sent nearer than 3 mm to one of the two cards; the least gap 75.3 mm
+
+ ✓  unit  tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack 20ms
+ ✓  unit  tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place 42ms
+ ✓  unit  tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks 246ms
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09)
+[potfree] his own: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 98.9, stack.Donnie.12 39.2, stack.Donnie.13 13.9, stack.Donnie.10 98.9, stack.Donnie.11 39.2, stack.Vince.14 13.9, stack.Vince.12 98.9, stack.Vince.13 39.2, stack.Vince.10 13.9, stack.Vince.11 98.9, stack.Sal.14 39.2, stack.Sal.12 13.9, stack.Sal.13 98.9, stack.Sal.10 39.2, stack.Sal.11 13.9
+[potfree] his own at (0.0, 90.0) mm: the 15 stacks lie on 5 levels; in one another 0 pairs; off the felt the least share carried 1.00
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 98.9, stack.Donnie.12 39.2, stack.Donnie.13 13.9, stack.Donnie.10 98.9, stack.Donnie.11 39.2, stack.Vince.14 13.9, stack.Vince.12 98.9, stack.Vince.13 39.2, stack.Vince.10 13.9, stack.Vince.11 98.9, stack.Sal.14 39.2, stack.Sal.12 13.9, stack.Sal.13 98.9, stack.Sal.10 39.2, stack.Sal.11 13.9
+[potfree] taken where it lies at (0.0, 90.0) mm: the 15 stacks lie on 5 levels; in one another 0 pairs; off the felt the least share carried 1.00
+
+ ✓  unit  tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) 71ms
+ ✓  unit  tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies 73ms
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045)
+[potfree] his own: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 55.1, stack.Donnie.12 16.5, stack.Donnie.13 55.1, stack.Donnie.10 16.5, stack.Donnie.11 55.1, stack.Vince.14 16.5, stack.Vince.12 55.1, stack.Vince.13 16.5, stack.Vince.10 55.1, stack.Vince.11 16.5, stack.Sal.14 55.1, stack.Sal.12 16.5, stack.Sal.13 55.1, stack.Sal.10 16.5, stack.Sal.11 55.1
+[potfree] his own at (110.0, 45.0) mm: the 15 stacks lie on 8 levels; in one another 0 pairs; off the felt the least share carried 1.00
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 55.1, stack.Donnie.12 16.5, stack.Donnie.13 55.1, stack.Donnie.10 16.5, stack.Donnie.11 55.1, stack.Vince.14 16.5, stack.Vince.12 55.1, stack.Vince.13 16.5, stack.Vince.10 55.1, stack.Vince.11 16.5, stack.Sal.14 55.1, stack.Sal.12 16.5, stack.Sal.13 55.1, stack.Sal.10 16.5, stack.Sal.11 55.1
+[potfree] taken where it lies at (110.0, 45.0) mm: the 15 stacks lie on 8 levels; in one another 0 pairs; off the felt the least share carried 1.00
+
+ ✓  unit  tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) 82ms
+ ✓  unit  tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies 73ms
+stdout | tests/hands.fan-pinch.test.ts > a card out of the fan the other hand holds is taken by a pinch alone (rulings B650 (3), B3440 (a)) > 25.1 mm from the grip point: a controller's trigger and a tracked hand's pinch take it; a squeeze alone and a hand closed by its last three fingers with the index out take none
+[fan-pinch] a controller: the trigger alone: pinch 1.00 (the most on the way 1.00), last three fingers 0.30, index 0.25; took the card on tick 5 of the closing
+[fan-pinch] a controller: the trigger with the squeeze: pinch 1.00 (the most on the way 1.00), last three fingers 0.95, index 0.75; took the card on tick 5 of the closing
+[fan-pinch] a controller: the squeeze alone: pinch 0.00 (the most on the way 0.00), last three fingers 0.95, index 0.75; took none in 66 ticks
+[fan-pinch] a tracked hand: thumb and index pinched, the rest loose: pinch 1.00 (the most on the way 1.00), last three fingers 0.12, index 0.69; took the card on tick 3 of the closing
+[fan-pinch] a tracked hand: thumb and index pinched, the rest curled in: pinch 1.00 (the most on the way 1.00), last three fingers 0.90, index 0.69; took the card on tick 3 of the closing
+[fan-pinch] a tracked hand: pointing, as it presses the watch (CURLS.point): pinch 0.00 (the most on the way 0.29), last three fingers 0.85, index 0.09; took none in 66 ticks
+[fan-pinch] a tracked hand: the last three fingers closed, the index a quarter curled: pinch 0.45 (the most on the way 0.58), last three fingers 0.90, index 0.26; took none in 66 ticks
+[fan-pinch] a tracked hand: a whole fist: pinch 0.83 (the most on the way 0.91), last three fingers 0.90, index 0.89; took the card on tick 3 of the closing
+
+ ✓  unit  tests/hands.fan-pinch.test.ts > a card out of the fan the other hand holds is taken by a pinch alone (rulings B650 (3), B3440 (a)) > 25.1 mm from the grip point: a controller's trigger and a tracked hand's pinch take it; a squeeze alone and a hand closed by its last three fingers with the index out take none 162ms
+stdout | tests/hands.fan-pinch.test.ts > a card out of the fan the other hand holds is taken by a pinch alone (rulings B650 (3), B3440 (a)) > a tracked hand that is a whole fist when it closes at the card takes none: its index tip lies in at the palm, 8 mm or more nearer than a pinch's
+[fan-pinch] the index tip's distance from the palm's middle, shut, mm: the whole fist 34.6 (pinch read 0.83), the pinch with the rest loose 48.9, the pinch with the rest curled in 48.9; the fist is 14.3 nearer than the nearer pinch
+[fan-pinch] shut in one tick at the card: the whole fist took none in 66 ticks; the pinch with the rest loose took the card on tick 1; the pinch with the rest curled in took the card on tick 1
+[fan-pinch] closing over 6 ticks at the card (printed, no bar on the fist): the whole fist took the card on tick 3, the hand then at pinch 0.81, its index tip 63.5 mm from the palm's middle; the pinch with the rest loose took the card on tick 3, the hand then at pinch 0.78, its index tip 67.0 mm from the palm's middle; the pinch with the rest curled in took the card on tick 3, the hand then at pinch 0.78, its index tip 67.0 mm from the palm's middle
+
+ ✓  unit  tests/hands.fan-pinch.test.ts > a card out of the fan the other hand holds is taken by a pinch alone (rulings B650 (3), B3440 (a)) > a tracked hand that is a whole fist when it closes at the card takes none: its index tip lies in at the palm, 8 mm or more nearer than a pinch's 56ms
+ ✓  unit  tests/hands.mouse-lean.test.ts > the mouse's lean > losing the pointer and the lean and tip keys keeps the bottle but stops the pour 6162ms
+stdout | tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > beer: the pointer on Donnie, E, T: the bottle at his head on the arm, the shop hears the drink on him
+beer on Donnie, MEASURED: the bottle from his head 0.747 m seated, 0.181 m leaned, 0.171 m at its least with T; the row 1 ticks after T went down, the bottle 0.181 m from his head then; rows hands.drink.donnie; the wrist 0.560 m from its shoulder at the most, the largest step 37.4 mm
+
+ ✓  unit  tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > the two bottles are things brought to the head the pointer is on 3ms
+ ✓  unit  tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > beer: the pointer on Donnie, E, T: the bottle at his head on the arm, the shop hears the drink on him 6215ms
+stdout | tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > beer: the pointer on Vince, E, T: the bottle at his head on the arm, the shop hears the drink on him
+beer on Vince, MEASURED: the bottle from his head 0.978 m seated, 0.318 m leaned, 0.316 m at its least with T; the row 1 ticks after T went down, the bottle 0.318 m from his head then; rows hands.drink.vince; the wrist 0.560 m from its shoulder at the most, the largest step 47.9 mm
+
+ ✓  unit  tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > beer: the pointer on Vince, E, T: the bottle at his head on the arm, the shop hears the drink on him 3509ms
+stdout | tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > whiskey_bottle: the pointer on Donnie, E, T: the bottle at his head on the arm, the shop hears the drink on him
+whiskey_bottle on Donnie, MEASURED: the bottle from his head 0.716 m seated, 0.298 m leaned, 0.282 m at its least with T; the row 1 ticks after T went down, the bottle 0.294 m from his head then; rows hands.drink.donnie; the wrist 0.560 m from its shoulder at the most, the largest step 49.9 mm
+
+ ✓  unit  tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > whiskey_bottle: the pointer on Donnie, E, T: the bottle at his head on the arm, the shop hears the drink on him 3712ms
+stdout | tests/hands.mouse-lean.test.ts > the mouse's lean > the whiskey bottle stands past the arm: pressed from the seat it is not taken; with E held he leans to it, takes it within the arm of the leaned shoulder, and sits back with it in his hand
+the mouse's lean, MEASURED (seed 2, at his ante): the bottle 0.730 m from the seat's right shoulder (the arm 0.56); not taken from the seat; with E the head went 0.230 m at the most, the wrist 0.560 m from the leaned shoulder at the most, the bottle pushed 0.0 mm before the hold, taken and still in the hand after he sat back; the head's ball came no nearer a thing or a man than 481 mm
+
+ ✓  unit  tests/hands.mouse-lean.test.ts > the mouse's lean > the whiskey bottle stands past the arm: pressed from the seat it is not taken; with E held he leans to it, takes it within the arm of the leaned shoulder, and sits back with it in his hand 9746ms
+stdout | tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > sat back (no E), the pointer on Donnie, T: the bottle is not at him and no drink is heard on a man
+beer, sat back, MEASURED: the bottle 0.752 m from his head, 0.681 m at its least with T; rows none
+
+ ✓  unit  tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > sat back (no E), the pointer on Donnie, T: the bottle is not at him and no drink is heard on a man 3189ms
+ ✓  unit  tests/hands.mouse-lean.test.ts > the mouse's lean > the pot: a stack of it lies past the arm from the seat and is taken by leaning 5244ms
+stdout | tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > Sal, across the table: the arm is not made longer; a drink is heard on him only if the bottle came to his head
+beer on Sal, MEASURED: the bottle 0.562 m from his head leaned, 0.479 m at its least with T; rows none; the wrist 0.560 m at the most
+
+ ✓  unit  tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > Sal, across the table: the arm is not made longer; a drink is heard on him only if the bottle came to his head 3263ms
+stdout | tests/B14997/cash-switch.test.ts > controller round trip on the second ten never completes a call
+before switch [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'controller',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3163,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'controller'
+}
+closed handoffs [ null, null ] {
+  from: 'controller',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3165,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'controller'
+}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'controller',
+  marks: { turn: 2862, short: 3045, over: 3163, safe: 3260 },
+  tick: 3443,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'controller'
+}
+
+ ✓  unit  tests/B14997/cash-switch.test.ts > controller round trip on the second ten never completes a call 8955ms
+stdout | tests/hands.mouse-lean.test.ts > the mouse's lean > a man's own thing is closed on for real, by leaning: Donnie's stack by the right hand and Vince's glass by the left are told by the table and stay his; Sal's roll is past arm and lean and is not reached from the seat
+a man's thing by the leaning mouse, MEASURED: stack.Donnie.0 at 0.886 m: row on Donnie (stack.Donnie.12), wrist 0.459 m from the leaned shoulder; glass.Vince at 1.061 m: row on Vince (glass.Vince), wrist 0.557 m from the leaned shoulder; roll.Sal.0 at 1.318 m from the seat's shoulder: no row (arm 0.56 + lean 0.45 m is the seat's limit)
+
+ ✓  unit  tests/hands.mouse-lean.test.ts > the mouse's lean > a man's own thing is closed on for real, by leaning: Donnie's stack by the right hand and Vince's glass by the left are told by the table and stay his; Sal's roll is past arm and lean and is not reached from the seat 13373ms
+stdout | tests/hands.mouse-lean.test.ts > the mouse's lean > Sal's money by a controller: the grip brought to his roll by a body that is there, the trigger pulled from open, is the same closing and the table tells it on Sal
+Sal's money by a controller's trigger at his roll, MEASURED: one row on Sal (stack.Sal.13) 31 ticks after the source was set (the trigger from tick 30); the open hand coming in pushed the roll 130.6 mm; a headset is UNKNOWN
+
+ ✓  unit  tests/hands.mouse-lean.test.ts > the mouse's lean > Sal's money by a controller: the grip brought to his roll by a body that is there, the trigger pulled from open, is the same closing and the table tells it on Sal 1596ms
+stdout | tests/B14997/cash-switch.test.ts > tracked round trip on the second ten never completes a call
+before switch [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'tracked',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3163,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'tracked'
+}
+closed handoffs [ null, null ] {
+  from: 'tracked',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3165,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'tracked'
+}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'tracked',
+  marks: { turn: 2862, short: 3045, over: 3163, safe: 3260 },
+  tick: 3443,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'tracked'
+}
+
+ ✓  unit  tests/B14997/cash-switch.test.ts > tracked round trip on the second ten never completes a call 6292ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.qa5-scripted-gaze.test.ts > turn and sit back: Vince answers only the last sustained look
+{
+  do: 'gaze',
+  yawDegrees: -33,
+  pitchDegrees: 30,
+  backM: 0.45,
+  seconds: 7
+} {
+  events: [
+    '323 stare.start Vince',
+    '335 stare.end Vince',
+    '336 stare.start Vince',
+    '347 stare.end Vince',
+    '348 stare.start Vince',
+    '359 stare.end Vince',
+    '360 stare.start Vince',
+    '375 lean.back',
+    '775 stare.end Vince'
+  ],
+  answers: [ '375 387 Sal C12.m01 C12.01', '660 749 Vince C11.m02 C11.06' ],
+  back: 0.45000000000000007,
+  speed: 0.6934080000000087,
+  turn: 64.89793761636378,
+  arm: 0.4407096549884063
+}
+
+ ✓  unit  tests/hands.qa5-scripted-gaze.test.ts > turn and sit back: Vince answers only the last sustained look 2361ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > turn up to Sal and return
+{ do: 'gaze', yawDegrees: 0, pitchDegrees: 30, backM: 0, seconds: 6 } {
+  events: [ '278 stare.start Sal', '650 stare.end Sal' ],
+  answers: [ '578 578 Sal C11.m01 C11.01' ],
+  back: 0,
+  speed: 0,
+  turn: 175.2433577775154,
+  arm: 0.44070965498840614
+}
+
+ ✓  unit  tests/hands.qa5-scripted-gaze.test.ts > turn up to Sal and return 1009ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > turn right to Donnie and return
+{ do: 'gaze', yawDegrees: 44, pitchDegrees: 30, backM: 0, seconds: 6 } {
+  events: [ '291 stare.start Donnie', '667 stare.end Donnie' ],
+  answers: [ '591 591 Donnie C11.m03 C11.10' ],
+  back: 0,
+  speed: 0,
+  turn: 178.98215132305106,
+  arm: 0.44070965498840614
+}
+
+ ✓  unit  tests/hands.qa5-scripted-gaze.test.ts > turn right to Donnie and return 892ms
+ ✓  unit  tests/hands.mouse-lean-stack.test.ts > drops a short or interrupted reach, including while closing, and never bets a stationary pickup 6123ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > recline without a turn: Sal answers once
+{ do: 'recline', seconds: 2 } {
+  events: [ '375 lean.back' ],
+  answers: [ '375 387 Sal C12.m01 C12.01' ],
+  back: 0.45000000000000007,
+  speed: 0.6934080000000087,
+  turn: 0,
+  arm: 0.4407096549884063
+}
+
+ ✓  unit  tests/hands.qa5-scripted-gaze.test.ts > recline without a turn: Sal answers once 771ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > stay on the pink light for both men
+{ do: 'gaze', yawDegrees: 19, pitchDegrees: 30, backM: 0, seconds: 5 } {
+  events: [ '403 look.pink_light', '622 look.pink_light.end' ],
+  answers: [ '403 415 Sal C12.m02 C12.04', '403 538 Donnie C12.m02 C12.05' ],
+  back: 0,
+  speed: 0,
+  turn: 174.07112797210343,
+  arm: 0.44070965498840614
+}
+
+ ✓  unit  tests/hands.qa5-scripted-gaze.test.ts > stay on the pink light for both men 900ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > leave the light before Donnie: only Sal speaks
+{ do: 'gaze', yawDegrees: 19, pitchDegrees: 30, backM: 0, seconds: 3 } {
+  events: [ '403 look.pink_light', '502 look.pink_light.end' ],
+  answers: [ '403 415 Sal C12.m02 C12.04' ],
+  back: 0,
+  speed: 0,
+  turn: 174.07112797210343,
+  arm: 0.44070965498840614
+}
+
+ ✓  unit  tests/hands.qa5-scripted-gaze.test.ts > leave the light before Donnie: only Sal speaks 698ms
+ ✓  unit  tests/hands.mouse-lean-stack.test.ts > leans in, takes the same ten, sits back within both arm limits and pays only on a deliberate drag 2849ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > glance at Sal: no delayed reply
+{ do: 'gaze', yawDegrees: 0, pitchDegrees: 30, backM: 0, seconds: 0.3 } {
+  events: [ '278 stare.start Sal', '309 stare.end Sal' ],
+  answers: [],
+  back: 0,
+  speed: 0,
+  turn: 175.2433577775154,
+  arm: 0.44070965498840614
+}
+
+ ✓  unit  tests/hands.qa5-scripted-gaze.test.ts > glance at Sal: no delayed reply 590ms
+stdout | tests/hands.qa5-scripted-gaze.test.ts > waiting alone never starts either action
+{ do: 'wait', seconds: 6 } {
+  events: [],
+  answers: [],
+  back: 0,
+  speed: 0,
+  turn: 0,
+  arm: 0.44070965498840614
+}
+
+ ✓  unit  tests/hands.qa5-scripted-gaze.test.ts > waiting alone never starts either action 590ms
+ ✓  unit  tests/hands.qa5-scripted-gaze.test.ts > mouse bounds, same-tick reads and JSON restores across travel, hold and return 182ms
+stdout | tests/B15012/last-dollar.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/guarded-sheet/controllers.test.ts > right pinch on overlapping sheets names the card facing the wrist
+{"close":1560,"grip":[0.53,0.87,0.246],"rows":[[1560,"card.26","Donnie",[0.5558764077932644,0.8366496470613585,0.22725549823665356]]],"sheets":[{"id":"card.26","p":[0.5558764077932644,0.8366496470613585,0.22725549823665356],"over":true,"depth":0.042021685899771996,"gap":0.023025623151467726},{"id":"card.15","p":[0.5513189399753357,0.8458125220249834,0.216306424815786],"over":true,"depth":0.04262168589977211,"gap":0.02362562315146782},{"id":"card.30","p":[0.5467672944842118,0.8524951078874626,0.20368752752641256],"over":true,"depth":0.043221685899772114,"gap":0.024225623151467836},{"id":"card.48","p":[0.5424253957452023,0.8564356158676615,0.18989509077708472],"over":false,"depth":0.04382168589977206,"gap":0.028822655300431262},{"id":"card.23","p":[0.538488806242504,0.8574815751764848,0.17547218429130446],"over":false,"depth":0.044421685899772106,"gap":0.04238552274305521}],"stackGap":0.15710062693637059}
+{"close":1560,"expected":"card.26","rows":[[1560,"card.26","Donnie",[0.5558764077932644,0.8366496470613585,0.22725549823665356]]],"causes":[[1560,"hands.grab.cards.donnie","Donnie"]],"speech":[[1604,"Donnie","B8.06"],[1749,"Sal","B8.10"]],"temper":{"Sal":0,"Vince":0,"Donnie":1}}
+
+ ✓  unit  tests/guarded-sheet/controllers.test.ts > right pinch on overlapping sheets names the card facing the wrist 3994ms
+stdout | tests/guarded-sheet/controllers.test.ts > a nearer stack wins even with a sheet in range
+{"close":1720,"grip":[0.451,0.823,0.14800000000000002],"rows":[[1720,"stack.Donnie.13","Donnie",[0.40710579924006013,0.779,0.08565834179660306]]],"sheets":[{"id":"card.26","p":[0.5080961645929234,0.8549882659105249,0.19983060124631494],"over":false,"depth":0.06253188023455371,"gap":0.05427866832725756},{"id":"card.15","p":[0.5047673838025415,0.8655331771467147,0.18971452173118197],"over":false,"depth":0.06313188023455366,"gap":0.053698054685424754},{"id":"card.30","p":[0.5014999874260121,0.8738078268339985,0.1776536223966626],"over":false,"depth":0.0637318802345536,"gap":0.05353688971590023},{"id":"card.48","p":[0.498447327086446,0.879486741202141,0.1641243136287848],"over":false,"depth":0.06433188023455365,"gap":0.05369670137433168},{"id":"card.23","p":[0.49575419355879885,0.8823479302567651,0.1496615466638505],"over":false,"depth":0.06493188023455368,"gap":0.05407687755618268}],"stackGap":0.04246464869083496}
+{"close":1720,"expected":"stack.Donnie.13","rows":[[1720,"stack.Donnie.13","Donnie",[0.40710579924006013,0.779,0.08565834179660306]]],"causes":[[1720,"hands.grab.money.donnie","Donnie"]],"speech":[[1721,"Donnie","B9.11"]],"temper":{"Sal":0,"Vince":0,"Donnie":1}}
+
+ ✓  unit  tests/guarded-sheet/controllers.test.ts > a nearer stack wins even with a sheet in range 2947ms
+stdout | tests/hands.qa5-gaze.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.qa5-gaze.test.ts > Vince: only the uninterrupted five seconds count; his answer waits for the ante reminder
+Vince [
+  '296 stare.start Vince',
+  '315 stare.end Vince',
+  '316 stare.start Vince',
+  '319 stare.end Vince',
+  '320 stare.start Vince',
+  '323 stare.end Vince',
+  '324 stare.start Vince',
+  '370 lean.back'
+] trigger / start / speaker / moment / line [ '370 382 Sal C12.m01 C12.01', '624 749 Vince C11.m02 C11.06' ]
+
+ ✓  unit  tests/hands.qa5-gaze.test.ts > Vince: only the uninterrupted five seconds count; his answer waits for the ante reminder 2562ms
+stdout | tests/hands.qa5-gaze.test.ts > Sal: five seconds after turning up from the table
+Sal [ '271 stare.start Sal' ] trigger / start / speaker / moment / line [ '571 571 Sal C11.m01 C11.01' ]
+
+ ✓  unit  tests/hands.qa5-gaze.test.ts > Sal: five seconds after turning up from the table 1794ms
+stdout | tests/hands.qa5-gaze.test.ts > Donnie: a sustained turn to the right
+Donnie [ '278 stare.start Donnie' ] trigger / start / speaker / moment / line [ '578 578 Donnie C11.m03 C11.10' ]
+
+ ✓  unit  tests/hands.qa5-gaze.test.ts > Donnie: a sustained turn to the right 1362ms
+stdout | tests/hands.qa5-gaze.test.ts > Shift+E alone: Sal answers the physical lean once
+back [ '360 lean.back' ] trigger / start / speaker / moment / line [ '360 372 Sal C12.m01 C12.01' ]
+
+ ✓  unit  tests/hands.qa5-gaze.test.ts > Shift+E alone: Sal answers the physical lean once 1130ms
+stdout | tests/hands.qa5-gaze.test.ts > pink light: passing Sal does not earn C11; Sal and Donnie answer the same look
+pink [ '270 stare.start Sal', '274 stare.end Sal', '395 look.pink_light' ] trigger / start / speaker / moment / line [ '395 407 Sal C12.m02 C12.04', '395 530 Donnie C12.m02 C12.05' ]
+
+ ✓  unit  tests/hands.qa5-gaze.test.ts > pink light: passing Sal does not earn C11; Sal and Donnie answer the same look 1147ms
+stdout | tests/B15012/last-dollar.test.ts > Donnie and the last stack: ante
+{"route":"ante","seed":6,"spent":190,"total":800,"checked":9921,"ante":[{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":true,"tick":5910,"hand":1}],"lastBuy":4888,"all":[{"kind":"player_all_in","by":"ante","amountStacks":0,"firstTonight":true,"tick":5910,"hand":1}],"fired":[5910],"queued":[5910],"starts":[[5910,5922,6165]],"plays":[[5922,false]],"end":9920,"dollars":0}
+
+stdout | tests/hands.qa5-gaze.test.ts > a brief glance at Sal ends without a delayed answer
+glance [ '271 stare.start Sal', '310 stare.end Sal' ] trigger / start / speaker / moment / line []
+
+ ✓  unit  tests/hands.qa5-gaze.test.ts > a brief glance at Sal ends without a delayed answer 1306ms
+stdout | tests/hands.qa5-gaze.test.ts > scriptedHands: waiting at the ante is not a stare or a lean
+wait [] trigger / start / speaker / moment / line []
+
+ ✓  unit  tests/hands.qa5-gaze.test.ts > scriptedHands: waiting at the ante is not a stare or a lean 645ms
+stdout | tests/B15011/paired-grip.test.ts > both dice from pickup through return: left takes dice.0
+B15011 {"hand":"left","id":"dice.0","held":148,"closed":142,"worst":[0.7673540667233401,0.2275180730433382],"jitter":8.887116597049523e-17,"rest":0.00010000000000287557}
+
+ ✓  unit  tests/B15011/paired-grip.test.ts > both dice from pickup through return: left takes dice.0 1822ms
+stdout | tests/B15011/paired-grip.test.ts > both dice from pickup through return: left takes dice.1
+B15011 {"hand":"left","id":"dice.1","held":152,"closed":146,"worst":[0.7673633068187753,0.22752166980920774],"jitter":8.56180216608916e-17,"rest":0}
+
+ ✓  unit  tests/B15011/paired-grip.test.ts > both dice from pickup through return: left takes dice.1 793ms
+stdout | tests/B15011/paired-grip.test.ts > both dice from pickup through return: right takes dice.0
+B15011 {"hand":"right","id":"dice.0","held":144,"closed":138,"worst":[0.7673633462153169,0.22752441320860253],"jitter":8.846023112723e-17,"rest":0.00010000000000287557}
+
+ ✓  unit  tests/B15011/paired-grip.test.ts > both dice from pickup through return: right takes dice.0 653ms
+stdout | tests/B15011/paired-grip.test.ts > both dice from pickup through return: right takes dice.1
+B15011 {"hand":"right","id":"dice.1","held":145,"closed":139,"worst":[0.767360599357756,0.28729082764554664],"jitter":9.924372670355652e-17,"rest":0}
+
+ ✓  unit  tests/B15011/paired-grip.test.ts > both dice from pickup through return: right takes dice.1 650ms
+ ✓  unit  tests/B15011/paired-grip.test.ts > all 24 cube turns per hand leave both bodies outside the fingers 45ms
+stdout | tests/hands.mans-thing.test.ts > a man's own glass > is not held and not moved by a hand that names it (the scripted hand); the closing is told
+[mans-thing] list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[mans-thing] named, glass.Donnie (owner Donnie): held 0 of 360 ticks, asked on 273; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+[mans-thing] named, glass.Vince (owner Vince): held 0 of 360 ticks, asked on 284; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+[mans-thing] named, glass.Sal (owner Sal): held 0 of 360 ticks, asked on 264; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+
+ ✓  unit  tests/hands.mans-thing.test.ts > a man's own glass > is not held and not moved by a hand that names it (the scripted hand); the closing is told 3460ms
+stdout | tests/hands.mans-thing.test.ts > a man's own glass > is not held and not moved by a hand that only closes on it (no thing named); the closing is told
+[mans-thing] list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+[mans-thing] closing alone, glass.Donnie (owner Donnie): held 0 of 360 ticks, asked on 273; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+[mans-thing] closing alone, glass.Vince (owner Vince): held 0 of 360 ticks, asked on 284; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+[mans-thing] closing alone, glass.Sal (owner Sal): held 0 of 360 ticks, asked on 264; moved 0.2 mm; closings told within 0.19 m: 1; the wrist at the nearest 94 mm; skipped 0
+
+ ✓  unit  tests/hands.mans-thing.test.ts > a man's own glass > is not held and not moved by a hand that only closes on it (no thing named); the closing is told 1762ms
+stdout | tests/B15012/last-dollar.test.ts > Donnie and the last stack: spending
+{"route":"spending","seed":6,"spent":190,"total":800,"checked":10141,"ante":[{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":5244,"hand":1}],"lastBuy":6587,"all":[{"kind":"player_all_in","by":"spending","amountStacks":0,"firstTonight":true,"tick":6587,"hand":1}],"fired":[6587],"queued":[6587],"starts":[[6587,6599,6842]],"plays":[[6599,false]],"end":10140,"dollars":0}
+
+ ✓  unit  tests/B15012/last-dollar.test.ts > Donnie and the last stack: ante 15295ms
+ ✓  unit  tests/table.reconnect-close.test.ts > left trigger: returning closed over stack.Vince.0 costs nothing until one deliberate close 1389ms
+ ✓  unit  tests/table.reconnect-close.test.ts > left trigger: returning closed over peanut_bowl costs nothing until one deliberate close 38ms
+ ✓  unit  tests/table.reconnect-close.test.ts > left trigger: returning closed over beer_case costs nothing until one deliberate close 42ms
+ ✓  unit  tests/table.reconnect-close.test.ts > left squeeze: returning closed over stack.Vince.0 costs nothing until one deliberate close 14ms
+ ✓  unit  tests/table.reconnect-close.test.ts > left squeeze: returning closed over peanut_bowl costs nothing until one deliberate close 17ms
+ ✓  unit  tests/table.reconnect-close.test.ts > left squeeze: returning closed over beer_case costs nothing until one deliberate close 21ms
+ ✓  unit  tests/table.reconnect-close.test.ts > left: a stale fist at the cap cannot run the struggle timer 13ms
+ ✓  unit  tests/table.reconnect-close.test.ts > right trigger: returning closed over stack.Vince.0 costs nothing until one deliberate close 14ms
+ ✓  unit  tests/table.reconnect-close.test.ts > right trigger: returning closed over peanut_bowl costs nothing until one deliberate close 18ms
+ ✓  unit  tests/table.reconnect-close.test.ts > right trigger: returning closed over beer_case costs nothing until one deliberate close 29ms
+ ✓  unit  tests/table.reconnect-close.test.ts > right squeeze: returning closed over stack.Vince.0 costs nothing until one deliberate close 11ms
+ ✓  unit  tests/table.reconnect-close.test.ts > right squeeze: returning closed over peanut_bowl costs nothing until one deliberate close 16ms
+ ✓  unit  tests/table.reconnect-close.test.ts > right squeeze: returning closed over beer_case costs nothing until one deliberate close 19ms
+ ✓  unit  tests/table.reconnect-close.test.ts > right: a stale fist at the cap cannot run the struggle timer 10ms
+stdout | tests/hands.qa5-pour.test.ts > desktop: pour whiskey for Donnie into his glass without taking the poker turn
+QA5 {"sent":[[253,"whiskey_bottle",[0.353084899740175,-0.36759885243578033],24],[287,"KeyE",true],[347,"whiskey_bottle",[0.4445625106810432,-0.4978422745453176],18],[375,"down"],[438,"KeyE",false],[528,"glass.Donnie",[0.29064471750142395,-0.29611154247273624],24],[562,"KeyT",true],[665,"KeyT",false]],"pending":"{\"actor\":\"You\",\"what\":\"ante\"}","changed":0,"start":0.5,"fill":0.6357163808865305,"before":0.4,"after":0.34857075811631005,"ml":32.57193141276732,"cues":["bottle.pickup:You","pour.for:Donnie"],"pours":["Donnie"],"lines":["Sal:A1.10","Donnie:C2.12"],"shop":[],"held":true,"tick":975}
+
+ ✓  unit  tests/hands.qa5-pour.test.ts > desktop: pour whiskey for Donnie into his glass without taking the poker turn 3892ms
+ ✓  unit  tests/talk.next.test.ts > room for a reaction before the next scheduled word or poker move > reads a cancellable timer without choosing a line, even when another man could answer 7ms
+ ✓  unit  tests/talk.next.test.ts > room for a reaction before the next scheduled word or poker move > reads the actual pace draw, not an average or the previous actor's due tick 8ms
+ ✓  unit  tests/talk.next.test.ts > room for a reaction before the next scheduled word or poker move > is world-local, has no effect on moves or speech, and does not appear on a replay copy 1486ms
+ ✓  unit  tests/hands.glass-side.test.ts > a glass reaching the side of another does not jump onto the rim, from every bearing 90ms
+ ✓  unit  tests/hands.glass-side.test.ts > a glass lowered from directly above settles on the other rim without sliding sideways 0ms
+ ✓  unit  tests/hands.glass-side.test.ts > the player's bill roll still supports the glass without moving 0ms
+ ✓  unit  tests/B15015/first-only.test.ts > only the first ante or spend carries its own all-in reply; a move already has a cause 3ms
+ ✓  unit  tests/B15015/first-only.test.ts > a later hand's all-in call cannot repeat the spending reply, even past the lockout 34ms
+stdout | tests/B15012/last-dollar.test.ts > Donnie and the last stack: call
+{"route":"call","seed":6,"spent":180,"total":800,"checked":9849,"ante":[{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":5244,"hand":1}],"lastBuy":2796,"all":[{"kind":"player_all_in","by":"call","amountStacks":1,"firstTonight":true,"tick":6614,"hand":1}],"fired":[6614],"queued":[6614],"starts":[[6614,6764,7007]],"plays":[[6764,false]],"end":9848,"dollars":0}
+
+ ✓  unit  tests/B15012/last-dollar.test.ts > Donnie and the last stack: spending 13729ms
+stdout | tests/B15012/last-dollar.test.ts > Donnie and the last stack: before ante
+{"route":"before ante","seed":1987,"spent":200,"total":800,"checked":5935,"ante":[],"lastBuy":4428,"all":[],"fired":[],"queued":[],"starts":[],"plays":[],"keysAt":4428,"dollars":0}
+
+ ✓  unit  tests/B15012/last-dollar.test.ts > Donnie and the last stack: call 12870ms
+ ✓  unit  tests/B15012/last-dollar.test.ts > Donnie and the last stack: before ante 5401ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/talk.pourfordonnie.test.ts > Donnie's F1.45 after the player's real hand pours a short drink for him in the deal (night.first, seed 8) > the page's player plays F1.45's file on that night: once, from the file's start, its whole length, never told to stop; no row skipped, no line never started
+ FAIL   unit  tests/talk.pourfordonnie.test.ts > Donnie's F1.45 after the player's real hand pours a short drink for him in the deal (night.first, seed 8) > ON TIME: F1.45's file is loaded when its row is read and the player starts it on that tick
+Error: Cannot find module '/pipeline/sound/lib/heldnight.mjs' imported from /home/user/workspace/vr/tests/talk.pourfordonnie.test.ts
+ ❯ tests/talk.pourfordonnie.test.ts:172:29
+    170|   const pageNight = (): Promise<PageRun> => {
+    171|     run ??= (async () => {
+    172|       const { heldNight } = await import("../pipeline/sound/lib/heldni…
+       |                             ^
+    173|       const { createLoader } = await import("../src/sound/loader");
+    174|       const { createPlayer } = await import("../src/sound/player");
+ ❯ tests/talk.pourfordonnie.test.ts:204:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 18 passed (19)
+      Tests  2 failed | 84 passed (86)
+   Start at  00:55:56
+   Duration  111.38s (transform 5.87s, setup 0ms, import 18.04s, tests 192.39s, environment 2ms)
+
+Mon Dec 21 00:57:47 UTC 2026
+## agent/regression-b15039
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8729681920 17398120448  34% /
+rc=1

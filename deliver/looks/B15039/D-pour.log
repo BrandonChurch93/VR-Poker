@@ -1,0 +1,36 @@
+Mon Dec 21 00:57:51 UTC 2026
+df7cd43343ac660a526380394ec247e0c1c9a1b0
+ac53c98b5351fca394098a4934f3709a4f5bcaf0
+## agent/regression-b15039
+a492ff02ed761e47cb766afda01e8c4a8bc4e7a1 tests/talk.pourfordonnie.test.ts
+5043c67d9603c6864bfb5c4a30729ddd837543f0 pipeline/sound/lib/heldnight.mjs
+7231b0180100a0cdb774c6bae7f706ae863ef9cb pipeline/sound/lib/decode-ms.json
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8729788416 17398013952  34% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=2 --reporter=verbose tests/talk.pourfordonnie.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/talk.pourfordonnie.test.ts > Donnie's F1.45 after the player's real hand pours a short drink for him in the deal (night.first, seed 8) > the hand pours and nothing else does; C2.12 answers; F1.45 is said once, its whole length, from his mouth, uncut; no line of anyone is cut; the same night twice
+MEASURED seed 8, hand from 4108, lean held 35: bottle in hand 4180, put begun 4472, let go 4508; table: bottle.pickup on You@4180; pour.for on Donnie@4400; game: Donnie@4400; lines: D1.05 Sal 4114..4350; D1.06 Vince 4362..4423; C2.12 Donnie 4452..4645; F1.45: face Donnie 4695..4762, sound 4694 line Donnie.mouth wordless:Donnie, live 67 ticks; held no row; line stops from the hand's start: none; played to 4910
+
+ ✓  unit  tests/talk.pourfordonnie.test.ts > Donnie's F1.45 after the player's real hand pours a short drink for him in the deal (night.first, seed 8) > the hand pours and nothing else does; C2.12 answers; F1.45 is said once, its whole length, from his mouth, uncut; no line of anyone is cut; the same night twice 10151ms
+stdout | tests/talk.pourfordonnie.test.ts > Donnie's F1.45 after the player's real hand pours a short drink for him in the deal (night.first, seed 8) > the page's player plays F1.45's file on that night: once, from the file's start, its whole length, never told to stop; no row skipped, no line never started
+MEASURED page, seed 8, x1, wants the page's: whole night 109592 ticks; poured (cue read) 4400; F1.45 rows after it: row 4694 read 4695 file loaded started 4695 held 0 into 0 stopAt null file seconds 1.11; player: notLoaded 0, skipped 0, late 0; never started 0; lines held 23 of 598; wordless sounds of the night 13: F1.45@4694 loaded held 0, F1.08@7317 loaded held 0, F1.23@9569 loaded held 0, F1.23@13368 loaded held 0, F1.16@17471 loaded held 0, F1.18@19102 loaded held 0, F1.16@28643 loaded held 0, F1.19@37203 loaded held 0, F1.29@52720 loaded held 0, F1.45@58704 loaded held 0, F1.25@82029 loaded held 0, F1.06@82974 loaded held 0, F1.18@97746 loaded held 0
+
+ ✓  unit  tests/talk.pourfordonnie.test.ts > Donnie's F1.45 after the player's real hand pours a short drink for him in the deal (night.first, seed 8) > the page's player plays F1.45's file on that night: once, from the file's start, its whole length, never told to stop; no row skipped, no line never started 109766ms
+ ✓  unit  tests/talk.pourfordonnie.test.ts > Donnie's F1.45 after the player's real hand pours a short drink for him in the deal (night.first, seed 8) > ON TIME: F1.45's file is loaded when its row is read and the player starts it on that tick 1ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:57:53
+   Duration  123.75s (transform 2.94s, setup 0ms, import 3.63s, tests 119.96s, environment 0ms)
+
+Mon Dec 21 00:59:57 UTC 2026
+## agent/regression-b15039
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8729759744 17398042624  34% /
+rc=0
