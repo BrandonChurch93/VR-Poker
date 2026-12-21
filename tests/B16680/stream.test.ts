@@ -15,11 +15,6 @@ import { controllerHand, controllerHands, GRIP_TO_WRIST } from "../../src/hands/
 import { tablePort } from "../../src/hands/table-port";
 import { getHouseCardLayout } from "../../src/shop/card";
 import { tapPose } from "../../src/shop/cardhands";
-
-
-
-
-
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld, indexTipOf } from "../../src/shop/touch";
 
 // Stock B16571 controller path. Only samples enter the night, no assignments to world state.
@@ -158,8 +153,17 @@ it("tracks two controller-bought cans by order through transfer, tracking loss a
     expect.soft(Math.max(...error)).toBe(0);
     expect.soft(track).not.toBeNull();
   }
-  const pcm = hash(result), stationary = hash(mix(steady));
-  console.log(JSON.stringify({pcm,fixed,stationary,voices:result.played.length}));
+  const pcm = hash(result), still = mix(steady), stationary = hash(still);
+  const shares = (m:Ears) => [rows[0].tick+3,rows[1].tick-5,rows[2].tick+7,rows[3].tick-4,rows[4].tick+4].map(i => {
+    const stride = m.left.length/t.ticks;
+    const power = (x:Float32Array) => x.subarray(i*stride,(i+1)*stride).reduce((sum,v) => sum + v*v,0);
+    const l = power(m.left), r = power(m.right);
+    return (r-l)/(r+l);
+  });
+  console.log(JSON.stringify({pcm,fixed,stationary,voices:result.played.length,moving:shares(result),still:shares(still)}));
+  expect(result.played).toHaveLength(3);
+  expect(shares(result).map(Math.sign)).toEqual([-1,1,1,-1,-1]);
+  expect(shares(still).map(Math.sign)).toEqual([-1,-1,1,1,-1]);
   expect(stationary).toBe(fixed);
   expect.soft(pcm).not.toBe(fixed);
   expect(t).toEqual(original);
@@ -168,7 +172,7 @@ it("tracks two controller-bought cans by order through transfer, tracking loss a
     expect(make({...r,...patch})).toBeNull();
   const bad = structuredClone(t);
   const base = r.tick + 10;
-  for (let i=1;i<=7;i++) {
+  for (let i=1;i<=10;i++) {
     const list = bad.slices.things[base+i]![1].list, can = list.find(x => x.id === id)!;
     if (i===1) can.p[0] = NaN;
     if (i===2) list.push(structuredClone(can));
@@ -177,16 +181,17 @@ it("tracks two controller-bought cans by order through transfer, tracking loss a
     if (i===5) can.where = "away";
     if (i===6) can.data.broken = true;
     if (i===7) list.splice(list.indexOf(can),1);
+    if (i===8) can.heldBy = null;
+    if (i===9) can.owner = "Sal";
+    if (i===10) can.data.item = "extinguisher";
   }
   const path = sourceTrackOf(bad)(r);
   const at = (i:number) => t.slices.things[i]![1].list.find(x => x.id === id)!.p;
-  if (path) {
-    expect(path.at(r.tick,end)).toEqual(r.at);
-    expect(path.at(base,end)).toEqual(at(base));
-    for (let i=1;i<=7;i++) expect(path.at(base+i,end)).toEqual(at(base));
-    expect(path.at(base+8,end)).toEqual(at(base+8));
-    expect(make({...r,tick:-5}).at(base,end)).toEqual(at(base));
-    path.set({...r,action:"set",source:rows[2].source,at:rows[2].at});
-    expect(path.at(base+9,end)).toEqual(at(base+9));
-  }
+  expect(path.at(r.tick,end)).toEqual(r.at);
+  expect(path.at(base,end)).toEqual(at(base));
+  for (let i=1;i<=10;i++) expect(path.at(base+i,end)).toEqual(at(base));
+  expect(path.at(base+11,end)).toEqual(at(base+11));
+  expect(make({...r,tick:-5}).at(base,end)).toEqual(at(base));
+  path.set({...r,action:"set",source:rows[2].source,at:rows[2].at});
+  expect(path.at(base+12,end)).toEqual(at(base+12));
 }, 150000);
