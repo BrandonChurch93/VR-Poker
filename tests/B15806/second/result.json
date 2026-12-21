@@ -1,0 +1,251 @@
+{
+  "attempt": 2,
+  "outcome": "FAIL",
+  "exitCode": 1,
+  "elapsedSeconds": 55.381812295,
+  "limitsSeconds": {
+    "outer": 180,
+    "visit": 145,
+    "click": 40,
+    "draw": 90,
+    "probeHold": 6
+  },
+  "before": {
+    "phase": "before",
+    "pin": {
+      "commit": "7efaebf1373340255014d140fe6ee6024e8f548a",
+      "tree": "bd0e3047e1373d19a6a1603e89b6f0ca9b558141",
+      "index": "44e25c552c8776879978f669ad1a9ed8294829d21747dd06260ab2cf165bc2ca",
+      "siteHash": "8f19222ae2f6e1d764757b0aed11df08baabfd42415bc87d6a7a6ff9ef447f56",
+      "manifest": "7c8de0c6c62be6606320ecfd1b4cb3cb4fa16c8607f6681b339e0592c6f50b91",
+      "files": 128,
+      "bytes": 143878981
+    },
+    "pinSha256": "1d4928a3855c3c21cbb4507b02c804c9988bb49d62b425626e37e32b18b59ca2",
+    "free": 13217062912
+  },
+  "observer": {
+    "driver": "a0cfc2505d857579f54b31247bfcfcf3d09f58dc1b483e6fddaa7e79664289e6",
+    "runner": "51885d4e1e403e13bac450b0e2d0693ec16792923ccefbef408cb13ecfc7d47a",
+    "node": "v20.20.2",
+    "free": 13217058816
+  },
+  "browser": {
+    "browser": "159.0.8154.6",
+    "free": 13216018432
+  },
+  "visit": {
+    "opening": 15.021376000000146,
+    "draw": 8786.005869999999,
+    "click": 10645.521096999999,
+    "seated": 10656.613906999999,
+    "done": 50651.530415999994,
+    "pass": false,
+    "errors": [
+      "click ceiling"
+    ],
+    "failure": {
+      "name": "AssertionError",
+      "line": "160"
+    },
+    "witness": {
+      "E1.01": {
+        "at": 21166.449551,
+        "tick": 0,
+        "world": 8,
+        "time": 21143,
+        "speaking": [
+          "E1.01",
+          "Donnie",
+          0,
+          239,
+          false
+        ],
+        "caption": [
+          "E1.01",
+          "Donnie",
+          6,
+          73,
+          true,
+          true
+        ]
+      }
+    },
+    "last": {
+      "tick": 64,
+      "rows": [
+        [
+          "E1.01",
+          0,
+          "Donnie.mouth",
+          "line:Donnie",
+          false
+        ]
+      ],
+      "time": 50583.59999999963
+    },
+    "requests": [
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "at": 1204.5058740000002,
+        "sent": 8886.782151,
+        "status": 503,
+        "bytes": 0,
+        "end": 8887.30811
+      },
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "at": 8964.272368,
+        "sent": 8964.280611999999,
+        "status": 503,
+        "bytes": 0,
+        "end": 8965.342061
+      },
+      {
+        "p": "packs/audio-9.86bea1c7.bin",
+        "at": 9013.180246,
+        "sent": 15013.749480999999,
+        "status": 200,
+        "bytes": 2800692,
+        "end": 15016.643469999999
+      },
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "at": 10106.990350999999,
+        "sent": 10106.994939999999,
+        "status": 200,
+        "bytes": 1096754,
+        "end": 10110.329086
+      },
+      {
+        "p": "packs/audio-10.93f17205.bin",
+        "at": 15029.433160999999,
+        "sent": 15029.44623,
+        "status": 200,
+        "bytes": 972592,
+        "end": 15030.611965
+      }
+    ],
+    "network": [
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "observedStart": 1205.1924190000002,
+        "status": 503,
+        "headersAt": 8961.949518,
+        "observedEnd": 8974.521416,
+        "timing": {
+          "startTime": 1797836995587.432,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.138,
+          "responseStart": 7684.582,
+          "responseEnd": 7685.394
+        },
+        "finishEpochMs": 1797837003272.826
+      },
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "observedStart": 8962.649921,
+        "status": 503,
+        "headersAt": 8989.438607,
+        "observedEnd": 9025.358054,
+        "timing": {
+          "startTime": 1797837003348.161,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.225,
+          "responseStart": 1.348,
+          "responseEnd": 3.745
+        },
+        "finishEpochMs": 1797837003351.906
+      },
+      {
+        "p": "packs/audio-9.86bea1c7.bin",
+        "observedStart": 9025.290721,
+        "status": 200,
+        "headersAt": 15020.945582999999,
+        "observedEnd": 15028.324187,
+        "timing": {
+          "startTime": 1797837003379.107,
+          "domainLookupStart": 0.084,
+          "domainLookupEnd": 0.187,
+          "connectStart": 0.187,
+          "secureConnectionStart": -1,
+          "connectEnd": 4.315,
+          "requestStart": 5.261,
+          "responseStart": 6019.952,
+          "responseEnd": 6025.687
+        },
+        "finishEpochMs": 1797837009404.794
+      },
+      {
+        "p": "packs/audio-1.a97f341f.bin",
+        "observedStart": 10110.587335,
+        "status": 200,
+        "headersAt": 10112.015045999999,
+        "observedEnd": 10122.366415999999,
+        "timing": {
+          "startTime": 1797837004490.795,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.254,
+          "responseStart": 2.91,
+          "responseEnd": 5.763
+        },
+        "finishEpochMs": 1797837004496.5579
+      },
+      {
+        "p": "packs/audio-10.93f17205.bin",
+        "observedStart": 15030.74157,
+        "status": 200,
+        "headersAt": 15031.238068999999,
+        "observedEnd": 15035.271394,
+        "timing": {
+          "startTime": 1797837009413.5562,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.201,
+          "responseStart": 1.003,
+          "responseEnd": 2.835
+        },
+        "finishEpochMs": 1797837009416.391
+      }
+    ]
+  },
+  "after": {
+    "phase": "after",
+    "pin": {
+      "commit": "7efaebf1373340255014d140fe6ee6024e8f548a",
+      "tree": "bd0e3047e1373d19a6a1603e89b6f0ca9b558141",
+      "index": "44e25c552c8776879978f669ad1a9ed8294829d21747dd06260ab2cf165bc2ca",
+      "siteHash": "8f19222ae2f6e1d764757b0aed11df08baabfd42415bc87d6a7a6ff9ef447f56",
+      "manifest": "7c8de0c6c62be6606320ecfd1b4cb3cb4fa16c8607f6681b339e0592c6f50b91",
+      "files": 128,
+      "bytes": 143878981
+    },
+    "pinSha256": "1d4928a3855c3c21cbb4507b02c804c9988bb49d62b425626e37e32b18b59ca2",
+    "free": 13216735232
+  },
+  "completion": {
+    "complete": false,
+    "name": "AssertionError"
+  },
+  "postHoc": {
+    "retryGapMs": 1142.709739,
+    "donnieAfterProbeSentMs": 6152.700070000003,
+    "observedLoopTailMs": 40006.009319,
+    "explanation": "Click deadline ended observation at tick 64; only E1.01 observed. Retry gap below 1600 ms and Donnie observed after alternate probe sent. Post hoc comparisons, not additional executed assertions. No claim about internal recovery or audible output."
+  }
+}
