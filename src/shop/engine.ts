@@ -976,6 +976,7 @@ export class ShopEngine {
     }
     const resolutions = this.resolveEffectEvents(effect);
     for (const s of effect.sounds) {
+      if (s.id === "tonic.open" && heldItem?.kind === "tonic" && !heldItem.scripted) this.noiseThing.set(s, heldItem.uid);
       this.sounds.push(string && action.kind === "light_string" ? { ...s, source: THING_SOURCE + string.id } : s);
     }
     return { effect, resolutions };
