@@ -1,0 +1,69 @@
+2026-12-21T09:45:28-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12959748096 13168054272  50% /
+3621e09e0629250c6bf2147fc239e8b9a985725f
+d4ed67c608e363686626dd885d42b41a678a3171
+## agent/call-sound-B16755
+   3897 H
+040000 tree 36126f62b77ddde4c0d78d257e7be4cc1716c721	public
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+ed107f375636b3829d4112f28de6105e4a65feee3969ed982dc62dfaacb9fc94  ../out/B16755/visit.mjs
+a8a9bd47af0131c130785584f31f05dba2a1a1a1196e636436ab3ffc955090dd  public/audio/opus/voice/B1.07.ogg
+242f1b5d5a19804874020f0014f5e354cb202b513a129a7485d2ed12e7c93e78  public/audio/opus/voice/B1.09.ogg
+403247f9297d5a845dc2e43c2034ac175a0436f6e4127fbffb5b294bc5200ba6  public/audio/mp3/voice/B1.07.mp3
+f1b33df9d5b388d69650df3c7efd927a35e0d970f0f73f0119eabaef03dc9924  public/audio/mp3/voice/B1.09.mp3
+62296c7c1c05e8a957901e361dac50bff897be11d577242588b94d31ea8f1b95  public/faces/B1.07.json
+0d1282f7314df8c483733bb9fc652cd546f62627bb1772b8dd0ca635457b7f32  public/faces/B1.09.json
+v20.20.2
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13086527488 13041274880  51% /
+2026-12-21T09:45:31-07:00
+BROWSER {"date":"2026-12-21T16:45:33.724Z","url":"http://127.0.0.1:45507/?seed=1&preset=night.later","version":"159.0.8154.6","headless":true,"muted":true}
+PAGE "[vr-poker] VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+LOBBY {"now":12622.200000000186,"tick":0,"mode":"live","seed":1,"auto":false,"seated":false,"pending":{"actor":"Sal","what":"start_hand"},"step":1,"price":0,"focus":"","screen":"page","caption":true,"hand":0,"pot":0,"line":null,"events":[]}
+RESPONSE ["http://127.0.0.1:45507/faces/B1.07.json",200]
+RESPONSE ["http://127.0.0.1:45507/faces/B1.09.json",200]
+RESPONSE ["http://127.0.0.1:45507/audio/opus/voice/B1.07.ogg",200]
+RESPONSE ["http://127.0.0.1:45507/audio/opus/voice/B1.09.ogg",200]
+PAGE "[vr-poker] VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: Pal! Saved your seat.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+PAGE "[vr-poker] VR Poker, still being built.\nHand 1, ante | pot $0 | you $200 | Donnie: ante | Donnie: Pal! Saved your seat.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+PAGE "[vr-poker] VR Poker, still being built.\nHand 1, ante | pot $0 | you $200 | Donnie: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+PAGE "[vr-poker] VR Poker, still being built.\nHand 1, ante | pot $0 | you $200 | Donnie: ante | Sal: Ante up, gentlemen.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+PAGE "[vr-poker] VR Poker, still being built.\nHand 1, ante | pot $10 | you $200 | Vince: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+PAGE "[vr-poker] VR Poker, still being built.\nHand 1, ante | pot $10 | you $200 | Vince: ante | Vince: You came back. Huh.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+PAGE "[vr-poker] VR Poker, still being built.\nHand 1, ante | pot $20 | you $200 | Sal: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+PAGE "[vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+PROMPT {"now":257984.90000000037,"tick":382,"mode":"live","seed":1,"auto":false,"seated":true,"pending":{"actor":"You","what":"ante"},"step":5,"price":0,"focus":"","screen":"seated","caption":true,"hand":1,"pot":3,"line":null,"events":[]}
+ANTE_KEY {"now":258007.2000000002,"tick":383,"mode":"live","seed":1,"auto":false,"seated":true,"pending":{"actor":"Sal","what":"shuffle"},"step":6,"price":0,"focus":"","screen":"seated","caption":true,"hand":1,"pot":4,"line":null,"events":[]}
+PAGE "[vr-poker] VR Poker, still being built.\nHand 1, ante | pot $40 | you $190 | Sal: shuffle\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+PAGE "[vr-poker] VR Poker, still being built.\nHand 1, ante | pot $40 | you $190 | Sal: deal | Sal: Fresh hand, fresh chance to lose to me.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+PAGE "[vr-poker] VR Poker, still being built.\nHand 1, ante | pot $40 | you $190 | Sal: deal\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+PAGE "[vr-poker] VR Poker, still being built.\nHand 1, deal | pot $40 | you $190 | Sal: open round\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 360000ms exceeded.
+    at prompt (/home/user/workspace/out/B16755/visit.mjs:61:16)
+    at /home/user/workspace/out/B16755/visit.mjs:71:19 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v20.20.2
+exit=1
+2026-12-21T09:55:53-07:00
