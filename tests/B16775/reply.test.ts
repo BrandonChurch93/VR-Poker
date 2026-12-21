@@ -53,7 +53,7 @@ async function trial(o: Options = {}) {
   if (hold) sync(hold);
   if (o.stop) {
     w.tick = start + due;
-    addSound(w, { ...first, action: "stop", atWord: o.stop === "word" });
+    addSound(w, { ...first, action: "stop", atWord: o.stop === "word" ? true : undefined });
   }
   if (!o.targetHold) ready.add(target);
   const next = line(target, due, true);
