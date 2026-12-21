@@ -1,0 +1,18 @@
+{
+  "attempts": 1,
+  "browser": "Chrome 159.0.8154.6",
+  "preNavigationProbe": {
+    "renderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "dimensions": [4, 4],
+    "expectedRGBA": [255, 0, 255, 255],
+    "pixelsMatched": 16,
+    "glError": false,
+    "contextLost": false
+  },
+  "navigationStartSeconds": 8.1163,
+  "observationEndSeconds": 8.2016,
+  "outcome": "navigation guard stopped observation before lobby verification",
+  "gameInputs": 0,
+  "gameImages": 0,
+  "observedGameTransitions": 0
+}
