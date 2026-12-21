@@ -1,0 +1,157 @@
+{
+  "subject": "1d8e2c889726695f42a71d37c3591251307f9002",
+  "observer": "2919039347fede8293ae06b0b3f8e9caab91cfe86a1fb0413e8a0340464622bf",
+  "mixer": "cda48b9d3fe9657460421f786f5ecfa76a8a846cd85ccb8f513bcda33dc5a518",
+  "top": 997199,
+  "expected": [
+    "E1.08"
+  ],
+  "actual": [
+    "E1.08"
+  ],
+  "spans": [
+    {
+      "id": "E1.06",
+      "start": 806400,
+      "end": 844320
+    },
+    {
+      "id": "E1.07",
+      "start": 853600,
+      "end": 972640
+    },
+    {
+      "id": "E1.08",
+      "start": 982400,
+      "end": 1099760
+    },
+    {
+      "id": "E1.09",
+      "start": 1136000,
+      "end": 1224320
+    },
+    {
+      "id": "E1.10",
+      "start": 1233600,
+      "end": 1318080
+    },
+    {
+      "id": "E1.11",
+      "start": 1354400,
+      "end": 1401920
+    }
+  ],
+  "highest": {
+    "seconds": 20.775,
+    "side": "right",
+    "sampleDb": -1.14,
+    "voicesDb": -1.14,
+    "restDb": null,
+    "byAVoice": true,
+    "voices": [
+      {
+        "tick": 1228,
+        "id": "E1.08",
+        "ownHighestDb": -1.11,
+        "ownHighestAtSeconds": 20.775,
+        "itsOwnHighestIsThisSample": true
+      }
+    ],
+    "others": [],
+    "voicesAloneTruePeakDb": -1.01,
+    "note": "MEASURED on the mix after its one gain: the sample furthest from zero (not the true peak, which is read between samples), the voices' part and everything else's part of that one sample, the rows that sound at it (a row sounds to the end of its file, its last silence included; for a voice, its own highest sample before the room and when it is), and the true peak of the voices mixed alone at the same gain."
+  },
+  "played": [
+    {
+      "tick": 1008,
+      "id": "E1.06",
+      "kind": "line",
+      "class": "voice",
+      "take": 0,
+      "key": "line:Vince",
+      "turnedUnderAVoice": false,
+      "seconds": 11.4667,
+      "fileGainDb": -2,
+      "gain": 1,
+      "distanceM": 1.116,
+      "placedDb": 1.55
+    },
+    {
+      "tick": 1067,
+      "id": "E1.07",
+      "kind": "line",
+      "class": "voice",
+      "take": 0,
+      "key": "line:Sal",
+      "turnedUnderAVoice": false,
+      "seconds": 5.9333,
+      "fileGainDb": 0.9,
+      "gain": 1,
+      "distanceM": 1.435,
+      "placedDb": 1.55
+    },
+    {
+      "tick": 1228,
+      "id": "E1.08",
+      "kind": "line",
+      "class": "voice",
+      "take": 0,
+      "key": "line:Donnie",
+      "turnedUnderAVoice": false,
+      "seconds": 5.2833,
+      "fileGainDb": 3.7,
+      "gain": 1,
+      "distanceM": 1.12,
+      "placedDb": 1.55
+    },
+    {
+      "tick": 1420,
+      "id": "E1.09",
+      "kind": "line",
+      "class": "voice",
+      "take": 0,
+      "key": "line:Sal",
+      "turnedUnderAVoice": false,
+      "seconds": 1.84,
+      "fileGainDb": -1.5,
+      "gain": 1,
+      "distanceM": 1.435,
+      "placedDb": 1.55
+    },
+    {
+      "tick": 1542,
+      "id": "E1.10",
+      "kind": "line",
+      "class": "voice",
+      "take": 0,
+      "key": "line:Donnie",
+      "turnedUnderAVoice": false,
+      "seconds": 1.76,
+      "fileGainDb": 2.2,
+      "gain": 1,
+      "distanceM": 1.12,
+      "placedDb": 1.55
+    },
+    {
+      "tick": 1693,
+      "id": "E1.11",
+      "kind": "line",
+      "class": "voice",
+      "take": 0,
+      "key": "line:Vince",
+      "turnedUnderAVoice": false,
+      "seconds": 0.99,
+      "fileGainDb": -4.9,
+      "gain": 1,
+      "distanceM": 1.116,
+      "placedDb": 1.55
+    }
+  ],
+  "unchanged": {
+    "left": "830fc26e157b0e3e3538d8362c0fe87938adc0e009e01843d8c9a609155e512f",
+    "right": "3a02388e9a4ac8a5834490187b82367083d6425596fdef398513d4e4487275c2",
+    "played": "482e44ef82ddd4adb1680e4f2a2862acd915bf9a491f8ef38af7d1b20f5b76c7",
+    "statsExceptHighest": "6a08c3df001c51e6bfbef6685a632909f1384ac23a75c144e2137262a21fd9b2",
+    "highestExceptVoices": "22a407c58005b49b0a8935de05bdac040f9fba9b1629af155ef0d690cb8ecd47"
+  }
+}
