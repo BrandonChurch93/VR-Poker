@@ -1,0 +1,49 @@
+PGID= 5653
++ exec node_modules/.bin/vitest run --project unit tests/B16072/response.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+ RUN  v4.1.12 <checkout>
+
+stdout | tests/B16072/response.test.ts > B16072: ranking-card response at first ante, reuse, fold and next paid deal
+ante {"input":249,"published":250,"detail":{"before":"[\"You:ante\",30,3,[[190,19],[200,20],[190,19],[190,19]]]","home":[0,0.7404,0.161],"id":"ranking_card","limit":180,"k":4,"bound":0.71}}
+move {"input":283,"published":284,"detail":{"do":"thing","name":"buy.card","man":null,"happenedTick":282}}
+
+ × |unit| tests/B16072/response.test.ts > B16072: ranking-card response at first ante, reuse, fold and next paid deal 1367ms
+   → {"pending":"You:ante","p":[-0.0040730529451344965,0.7404,0.14873037027775676],"v":[0,0,0],"where":"table","asleep":true,"held":null,"wrist":[0.0377956,0.766093,0.3006547],"exit":-1,"freeExit":-1,"launch":-1,"floor":-1,"pickup":-1,"leaves":-1,"flight":-1,"landed":-1,"reach":0,"returns":0,"rows":[],"skipped":[]}
+
+null !== 'right'
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16072/response.test.ts > B16072: ranking-card response at first ante, reuse, fold and next paid deal
+AssertionError: {"pending":"You:ante","p":[-0.0040730529451344965,0.7404,0.14873037027775676],"v":[0,0,0],"where":"table","asleep":true,"held":null,"wrist":[0.0377956,0.766093,0.3006547],"exit":-1,"freeExit":-1,"launch":-1,"floor":-1,"pickup":-1,"leaves":-1,"flight":-1,"landed":-1,"reach":0,"returns":0,"rows":[],"skipped":[]}
+
+null !== 'right'
+
+
+- Expected:
+"right"
+
++ Received:
+null
+
+ ❯ tests/B16072/response.test.ts:135:10
+    133|   log("ante", { before, home, id, limit, k, bound: BOUND.reachM });
+    134|   play({ do: "take", hand: "right", thing: id });
+    135|   assert.equal(t.heldBy, "right", JSON.stringify(snapshot()));
+       |          ^
+    136|   armed = observing = true;
+    137|   carry([0.22, 0.93, 0.82], 26);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  09:34:03
+   Duration  6.27s (transform 3.80s, setup 0ms, import 4.68s, tests 1.41s, environment 0ms)
+
+
+real	0m8.678s
+user	0m9.227s
+sys	0m1.352s
