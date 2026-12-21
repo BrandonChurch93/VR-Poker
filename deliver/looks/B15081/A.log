@@ -1,0 +1,59 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/f81[39m
+
+[90mstdout[2m | tests/B15081/tonic.test.ts[2m > [22m[2mpaid tonic on 'Sal' during 'ante' through reply and redeal
+[22m[39mtonic {"item":"tonic","man":"Sal","phase":"ante","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1379,"opened":1459,"trigger":1461,"range":0.35500235519652945,"tonic":[{"event":"use.tonic.grow.sal","man":"Sal","moment":"G5.m11","raisedTick":1461,"dispatchedTick":1461,"givenTick":1462},{"event":"use.tonic.shuffle","man":null,"moment":"G5.m12","raisedTick":1908,"dispatchedTick":1908,"givenTick":1909}],"words":[{"id":"G5.10","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m08"},{"id":"G5.13","tick":1631,"cue":1461,"speaker":"Sal","moment":"G5.m11"},{"id":"G5.r02","tick":1998,"cue":1461,"speaker":"Vince","moment":"G5.m11"},{"id":"G5.14","tick":2089,"cue":1461,"speaker":"Donnie","moment":"G5.m11"},{"id":"G5.15","tick":2255,"cue":1908,"speaker":"Sal","moment":"G5.m12"}],"actions":[1464],"peak":0,"end":6184,"next":7439}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'ante' through reply and redeal[33m 24663[2mms[22m[39m
+[90mstderr[2m | tests/B15081/tonic.test.ts[2m > [22m[2mpaid tonic on 'Donnie' during 'ante' through reply and redeal
+[22m[39mtonic failure {"man":"Donnie","phase":"ante","check":"use/effect","tick":1461,"now":1468,"words":[{"id":"G5.10","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m08"}],"actions":[1464]}
+
+[90mstderr[2m | tests/B15081/tonic.test.ts[2m > [22m[2mpaid tonic on 'Vince' during 'ante' through reply and redeal
+[22m[39mtonic failure {"man":"Vince","phase":"ante","check":"use/effect","tick":1461,"now":1468,"words":[{"id":"G5.10","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m08"}],"actions":[1464]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'ante' through reply and redeal[33m 3660[2mms[22m[39m
+[31m   → Cannot read properties of undefined (reading 'share')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'ante' through reply and redeal[33m 3389[2mms[22m[39m
+[31m   → Cannot read properties of undefined (reading 'share')[39m
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'deal' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'deal' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'deal' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'before_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'before_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'before_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'after_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'after_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'after_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'showdown' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'showdown' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'showdown' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'pot' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'pot' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'pot' through reply and redeal
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'ante' through reply and redeal
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'ante' through reply and redeal
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'share')[39m
+[36m [2m❯[22m step tests/B15081/tonic.test.ts:[2m83:73[22m[39m
+    [90m 81|[39m       actions[33m.[39m[34madd[39m(s[33m.[39mgesture[33m.[39msince)[33m;[39m
+    [90m 82|[39m       const pose = linePoseAt(w, man, w.tick, config.clock.tickHz / co…
+    [90m 83|[39m       if (pose?.id === line) peak = Math.max(peak, pose.R.share, pose.…
+    [90m   |[39m                                                                         [31m^[39m
+    [90m 84|[39m     }
+    [90m 85|[39m     [35mfor[39m ([35mconst[39m e [35mof[39m w[33m.[39mgame[33m.[39mhappenings) {
+[90m [2m❯[22m tests/B15081/tonic.test.ts:[2m145:93[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[2m | [22m[33m18 skipped[39m[90m (21)[39m
+[2m   Start at [22m 01:29:36
+[2m   Duration [22m 38.78s[2m (transform 5.59s, setup 0ms, import 6.61s, tests 31.80s, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/f81out/A.json

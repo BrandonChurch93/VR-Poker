@@ -1,0 +1,5 @@
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/B15081/tonic.test.ts(83,66): error TS18048: 'pose.L' is possibly 'undefined'.

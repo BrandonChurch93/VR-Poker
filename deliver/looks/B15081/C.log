@@ -1,0 +1,49 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/f81[39m
+
+[90mstdout[2m | tests/B15081/tonic.test.ts[2m > [22m[2mpaid tonic on 'Sal' during 'draw' through reply and redeal
+[22m[39mtonic {"item":"tonic","man":"Sal","phase":"draw","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1379,"opened":1459,"trigger":2979,"range":0.354741971550929,"tonic":[{"event":"use.tonic.grow.sal","man":"Sal","moment":"G5.m11","raisedTick":2979,"dispatchedTick":2979,"givenTick":2980},{"event":"use.tonic.shuffle","man":null,"moment":"G5.m12","raisedTick":6694,"dispatchedTick":6694,"givenTick":6695}],"words":[{"id":"G5.10","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m08"},{"id":"G5.13","tick":3080,"cue":2979,"speaker":"Sal","moment":"G5.m11"},{"id":"G5.r02","tick":3747,"cue":2979,"speaker":"Vince","moment":"G5.m11"},{"id":"G5.14","tick":4036,"cue":2979,"speaker":"Donnie","moment":"G5.m11"},{"id":"G5.15","tick":6869,"cue":6694,"speaker":"Sal","moment":"G5.m12"}],"actions":[2984],"peak":0,"end":6232,"next":7711}
+
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'ante' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'ante' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'ante' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'deal' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'deal' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'deal' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'before_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'before_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'before_draw' through reply and redeal
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'draw' through reply and redeal[33m 22499[2mms[22m[39m
+[90mstdout[2m | tests/B15081/tonic.test.ts[2m > [22m[2mpaid tonic on 'Donnie' during 'draw' through reply and redeal
+[22m[39mtonic {"item":"tonic","man":"Donnie","phase":"draw","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1379,"opened":1459,"trigger":2979,"range":0.3112737320121943,"tonic":[{"event":"use.tonic.nothing.donnie","man":"Donnie","moment":"G5.m13","raisedTick":2979,"dispatchedTick":2979,"givenTick":2980}],"words":[{"id":"G5.10","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m08"},{"id":"G5.16","tick":3080,"cue":2979,"speaker":"Donnie","moment":"G5.m13"}],"actions":[],"peak":0,"end":6012,"next":7270}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'draw' through reply and redeal[33m 19712[2mms[22m[39m
+[90mstdout[2m | tests/B15081/tonic.test.ts[2m > [22m[2mpaid tonic on 'Vince' during 'draw' through reply and redeal
+[22m[39mtonic {"item":"tonic","man":"Vince","phase":"draw","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1379,"opened":1459,"trigger":2979,"range":0.3033653613945943,"tonic":[{"event":"use.tonic.nothing.vince","man":"Vince","moment":"G5.m14","raisedTick":2979,"dispatchedTick":2979,"givenTick":2980}],"words":[{"id":"G5.10","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m08"},{"id":"G5.17","tick":3080,"cue":2979,"speaker":"Vince","moment":"G5.m14"}],"actions":[2984],"peak":1,"end":5904,"next":7159}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'draw' through reply and redeal[33m 18539[2mms[22m[39m
+[90mstdout[2m | tests/B15081/tonic.test.ts[2m > [22m[2mpaid tonic on 'Sal' during 'after_draw' through reply and redeal
+[22m[39mtonic {"item":"tonic","man":"Sal","phase":"after_draw","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1379,"opened":1459,"trigger":3716,"range":0.3541481224813744,"tonic":[{"event":"use.tonic.grow.sal","man":"Sal","moment":"G5.m11","raisedTick":3716,"dispatchedTick":3716,"givenTick":3717},{"event":"use.tonic.shuffle","man":null,"moment":"G5.m12","raisedTick":6718,"dispatchedTick":6718,"givenTick":6719}],"words":[{"id":"G5.10","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m08"},{"id":"G5.13","tick":3826,"cue":3716,"speaker":"Sal","moment":"G5.m11"},{"id":"G5.r02","tick":4243,"cue":3716,"speaker":"Vince","moment":"G5.m11"},{"id":"G5.14","tick":4567,"cue":3716,"speaker":"Donnie","moment":"G5.m11"},{"id":"G5.15","tick":6893,"cue":6718,"speaker":"Sal","moment":"G5.m12"}],"actions":[3796],"peak":0,"end":6256,"next":7735}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'after_draw' through reply and redeal[33m 18573[2mms[22m[39m
+[90mstdout[2m | tests/B15081/tonic.test.ts[2m > [22m[2mpaid tonic on 'Donnie' during 'after_draw' through reply and redeal
+[22m[39mtonic {"item":"tonic","man":"Donnie","phase":"after_draw","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1379,"opened":1459,"trigger":3716,"range":0.3109977807319339,"tonic":[{"event":"use.tonic.nothing.donnie","man":"Donnie","moment":"G5.m13","raisedTick":3716,"dispatchedTick":3716,"givenTick":3717}],"words":[{"id":"G5.10","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m08"},{"id":"G5.16","tick":3826,"cue":3716,"speaker":"Donnie","moment":"G5.m13"}],"actions":[],"peak":0,"end":6068,"next":7326}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'after_draw' through reply and redeal[33m 19256[2mms[22m[39m
+[90mstdout[2m | tests/B15081/tonic.test.ts[2m > [22m[2mpaid tonic on 'Vince' during 'after_draw' through reply and redeal
+[22m[39mtonic {"item":"tonic","man":"Vince","phase":"after_draw","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1379,"opened":1459,"trigger":3716,"range":0.30303074661570745,"tonic":[{"event":"use.tonic.nothing.vince","man":"Vince","moment":"G5.m14","raisedTick":3716,"dispatchedTick":3716,"givenTick":3717}],"words":[{"id":"G5.10","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m08"},{"id":"G5.17","tick":3826,"cue":3716,"speaker":"Vince","moment":"G5.m14"}],"actions":[],"peak":0,"end":5948,"next":7204}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'after_draw' through reply and redeal[33m 18534[2mms[22m[39m
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'showdown' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'showdown' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'showdown' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'pot' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'pot' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'pot' through reply and redeal
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[2m | [22m[33m15 skipped[39m[90m (21)[39m
+[2m   Start at [22m 01:33:18
+[2m   Duration [22m 120.98s[2m (transform 2.92s, setup 0ms, import 3.66s, tests 117.15s, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/f81out/C.json

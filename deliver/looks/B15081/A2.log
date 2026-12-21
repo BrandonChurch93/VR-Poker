@@ -1,0 +1,37 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/f81[39m
+
+[90mstdout[2m | tests/B15081/tonic.test.ts[2m > [22m[2mpaid tonic on 'Donnie' during 'ante' through reply and redeal
+[22m[39mtonic {"item":"tonic","man":"Donnie","phase":"ante","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1379,"opened":1459,"trigger":1461,"range":0.3112625705106065,"tonic":[{"event":"use.tonic.nothing.donnie","man":"Donnie","moment":"G5.m13","raisedTick":1461,"dispatchedTick":1461,"givenTick":1462}],"words":[{"id":"G5.10","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m08"},{"id":"G5.16","tick":1631,"cue":1461,"speaker":"Donnie","moment":"G5.m13"}],"actions":[1464],"peak":1,"end":5936,"next":7194}
+
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'ante' through reply and redeal
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'ante' through reply and redeal[33m 22851[2mms[22m[39m
+[90mstdout[2m | tests/B15081/tonic.test.ts[2m > [22m[2mpaid tonic on 'Vince' during 'ante' through reply and redeal
+[22m[39mtonic {"item":"tonic","man":"Vince","phase":"ante","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1379,"opened":1459,"trigger":1461,"range":0.3033667973868874,"tonic":[{"event":"use.tonic.nothing.vince","man":"Vince","moment":"G5.m14","raisedTick":1461,"dispatchedTick":1461,"givenTick":1462}],"words":[{"id":"G5.10","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m08"},{"id":"G5.17","tick":1631,"cue":1461,"speaker":"Vince","moment":"G5.m14"}],"actions":[1464],"peak":1,"end":5904,"next":7159}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'ante' through reply and redeal[33m 18723[2mms[22m[39m
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'deal' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'deal' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'deal' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'before_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'before_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'before_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'after_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'after_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'after_draw' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'showdown' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'showdown' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'showdown' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Sal' during 'pot' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Donnie' during 'pot' through reply and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15081/tonic.test.ts[2m > [22mpaid tonic on 'Vince' during 'pot' through reply and redeal
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[2m | [22m[33m19 skipped[39m[90m (21)[39m
+[2m   Start at [22m 01:30:23
+[2m   Duration [22m 48.07s[2m (transform 5.15s, setup 0ms, import 6.19s, tests 41.61s, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/f81out/A2.json
