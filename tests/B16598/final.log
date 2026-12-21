@@ -1,0 +1,103 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8003096576 18124705792  31% /
+7a071dc9ae515ab9bd91cdd1fa66cf5b31c9b18e
+ src/sound/loader.ts                | 31 +++++++++++++++++++++++++------
+ src/sound/player.ts                | 21 +++++++++++++++++++--
+ tests/B16598/line-recovery.test.ts | 24 +++++++++++++++++++-----
+ 3 files changed, 63 insertions(+), 13 deletions(-)
+++ NO_COLOR=1
+++ timeout -k 1 119 node --input-type=module -e 'import {startVitest} from "vitest/node"; const v=await startVitest("test",["tests/B16598/line-recovery.test.ts","tests/livesound.loader.test.ts","tests/livesound.demand.test.ts","tests/livesound.pageshut.test.ts","tests/livesound.return.test.ts"],{config:false,watch:false,run:true,maxWorkers:2,silent:true,reporters:["verbose"],testTimeout:30000}); await v.close()'
+
+ RUN  v4.1.12 /home/user/workspace
+
+ ✓ tests/livesound.pageshut.test.ts > the loader: while the page lives (the control) > first play: a wordless sound wanted before its turn is the next file asked for, and loads on one ask 14ms
+ ✓ tests/livesound.pageshut.test.ts > the loader: while the page lives (the control) > a wordless file that failed once is asked again when its wait is over 23ms
+ ✓ tests/livesound.pageshut.test.ts > the loader: while the page lives (the control) > brought back: a wordless file given up is asked for by nothing until it is wanted, not before the last wait is over, and then loads 8ms
+ ✓ tests/livesound.pageshut.test.ts > the loader: the page shut down for good > a file whose load failed and waits to be asked again is asked for no more 13ms
+ ✓ tests/livesound.pageshut.test.ts > the loader: the page shut down for good > files on their way are interrupted: no other file is asked for, and idle() and buttonReady end though files are left in the queue 4ms
+ ✓ tests/livesound.pageshut.test.ts > the loader: the page shut down for good > files on their way that come WHOLE after the shutdown are not decoded and set off no request 4ms
+ ✓ tests/livesound.pageshut.test.ts > the loader: the page shut down for good > a file never asked for is not asked for after the shutdown, by want, buffer, demand or begin, and its demand ends 2ms
+ ✓ tests/livesound.pageshut.test.ts > the loader: the page shut down for good > a start waiting for its last ask of the list makes no ask when its timer comes after the shutdown, and leaves no timer 7ms
+ ✓ tests/livesound.pageshut.test.ts > the packs: the page shut down for good > CONTROL, the page alive: a pack interrupted twice is asked again after its wait and comes 29ms
+ ✓ tests/livesound.pageshut.test.ts > the packs: the page shut down for good > a pack interrupted earlier, its wait over after the shutdown, is asked for no more 1ms
+ ✓ tests/livesound.pageshut.test.ts > the packs: the page shut down for good > a pack on its way that the shutdown interrupts is not asked for again at once 1ms
+ ✓ tests/livesound.pageshut.test.ts > the packs: the page shut down for good > a pack never asked for is not asked for after the shutdown 1ms
+ ✓ tests/livesound.pageshut.test.ts > the packs: the page shut down for good > where nothing was asked before it, no manifest, index, pack or prefetch is asked for after the shutdown 1ms
+ ✓ tests/livesound.pageshut.test.ts > the packs: the page shut down for good > the first faces file on its way that the shutdown interrupts is not asked for again, and none is asked for anew 1ms
+ ✓ tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > a pack the hiding interrupts is asked again at once and comes; a pack never asked for is asked for after the return 2ms
+ ✓ tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > a pack that failed twice while the page was hidden is asked again after the return, when its wait is over, and comes 1ms
+ ✓ tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > the loader on the packs' own page state: kept, the files the hiding interrupted are asked again and the whole queue loads; shut for good, it stops 20ms
+ ✓ tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > the loader on the packs' own page state: a wordless file given up while the page was hidden has its asks once over at the return, and comes 7ms
+ ✓ tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > empty: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 21ms
+ ✓ tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > cut short: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 14ms
+ ✓ tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > too long: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 20ms
+ ✓ tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > interrupted: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 20ms
+ ✓ tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > 503: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 8ms
+ ✓ tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > the control: on a living page the same decodes come back and their files are loaded 6ms
+ ✓ tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a line's decode that comes back after the shutdown gives no loaded line and no buffer, and nothing follows it 7ms
+ ✓ tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a sound's decode that comes back after the shutdown gives no loaded sound and no buffer 11ms
+ ✓ tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a decode that FAILS after the shutdown (a decoder closed under it) is not written down as a file that does not decode 1ms
+ ✓ tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a line fetched and not yet decoded is given to no decoder after the shutdown, by want or by demand 6ms
+ ✓ tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > the start's probe: its decode that comes back after the shutdown does not make a start that is ready 1ms
+ ✓ tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > drops a late manifest before parsing or decoding it 2ms
+ ✓ tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > drops a late probe before parsing or decoding it 1ms
+ ✓ tests/livesound.loader.test.ts > the list of sounds > gives a file's address in each set from the lead's shape 10ms
+ ✓ tests/livesound.loader.test.ts > the list of sounds > is read without a throw, whatever came off the wire, and names what it left out 4ms
+ ✓ tests/livesound.loader.test.ts > the list of sounds > gives a line's length from the measured length stored with its file 1ms
+ ✓ tests/livesound.loader.test.ts > the list of sounds > ranks a sound's pieces from the softest to the hardest by their measured peak 2ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > is the beds, the played sounds of the game's own, the first night's lines and the game's other sounds, then the rest 7ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > reads the packed replies before any wait on the effects (first set) 19ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > reads the packed replies before any wait on the effects (second set) 8ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > gets every Lou reply right after the introduction without holding Sit down for a reply 11ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > asks the site for the files in that order, after the list and the probe 4ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > puts the game's own sounds that a line of the code plays ahead of the first night's lines, and leaves the sounds nothing plays yet behind them (the lead's B2484 (2)) 6ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > holds as going ahead every sound of rank 2 or 3 that a line of the code plays, and beside them only the street's three (the lead's B2484 (2)) 1288ms
+ ✓ tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > is held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night 143ms
+ ✓ tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > the same man's next line waits by the held line's lag: held 12 ticks, the line plays to its own end and the next starts 12 ticks behind the night, at its own first sample 4ms
+ ✓ tests/livesound.demand.test.ts > a line that waits for the held line before it, and gets a newer row under its key (the lead's B3783 (2)) > is dropped: the newer row takes its place, the dropped line never starts, late or otherwise, and nothing is counted skipped or late 11ms
+ ✓ tests/livesound.demand.test.ts > a row's later lines are asked for at the row's start (the lead's B3771 (2)) > names the later lines by the row's own play: a sequence the lines after it, a pick the lines that answer, a who those and the other men's 1ms
+ ✓ tests/livesound.demand.test.ts > a row's later lines are asked for at the row's start (the lead's B3771 (2)) > while the row's first line is speaking its next line is decoded, a line of no row is not, and the next line starts on its own tick, not held 2ms
+ ✓ tests/livesound.demand.test.ts > a sound asked for before its file is here > is fetched at once, beside the four files on their way and not behind them 3ms
+ ✓ tests/livesound.demand.test.ts > a sound asked for before its file is here > with no key and its file here within TUNING.lateSeconds of its row starts at its first sample; a tick past it, it is counted late and not played (a TRIAL for the lead's B3520 (4), not ruled) 5ms
+ ✓ tests/livesound.demand.test.ts > a sound asked for before its file is here > with no key and its file 14,286 ms behind its row (a line held to 0.35 files a second) is not played: three rows of one piece half a second apart are each counted late, none starts, and the file is loaded for the next asking (the TRIAL; before it all three started in one instant) 3ms
+ ✓ tests/livesound.demand.test.ts > a sound asked for before its file is here > under a key is let go by its stop row: the file comes all the same and nothing starts (seen red on the hunk as it came: started 1) 6ms
+ ✓ tests/livesound.demand.test.ts > a sound asked for before its file is here > under a key and not stopped starts when its file comes, at the place in its file the night has come to, as a loop held for its file does 3ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > asks for every played effect of rank 2 or 3 after the ten opening lines and before other dialogue, at up to 311,429 ms on a line held to 0.35 files a second 232ms
+ ✓ tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the radio's own order here: a piece, the gap, the next piece 3ms
+ ✓ tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > left in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site 674ms
+ ✓ tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard 118ms
+ ✓ tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > is exact at the end: read at the tick its file ends a line is not decoded, read one tick before it is 85ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > fetches nothing but the list and the probe before it is told to begin 1ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > keeps music back until it is wanted, and lets it go again 9ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > brings a sound that is asked for before its place in the queue comes to the front: on a line held to 0.35 files a second its asked piece is loaded no later than 14,286 ms from the asking (the lead's B2472 (4)) 17ms
+ ✓ tests/livesound.loader.test.ts > the order of loading > gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night 2067ms
+ ✓ tests/livesound.loader.test.ts > is this line loaded > is never yes before the line's file is decoded 1ms
+ ✓ tests/livesound.loader.test.ts > is this line loaded > keeps the decoded lines inside their budget: the rest stay as they came and are decoded when wanted 1ms
+ ✓ tests/livesound.loader.test.ts > is this line loaded > lets go no line that is wanted and not yet played while its want is fresh: two wanted at once both stand, one not wanted again for 10 s is let go, a played one at once (the lead's B2359 (7), B2384 (2)) 1ms
+ ✓ tests/livesound.loader.test.ts > is this line loaded > is no for a line the list does not hold; such a line may be called and plays silent 6ms
+ ✓ tests/livesound.loader.test.ts > the button's share and a line's decode (the lead's B3654 A; B2309 (3)) > counts a line toward the button's share when its file is fetched: a decode that never comes back does not hold buttonReady(), and the decode goes on behind it 3ms
+ ✓ tests/livesound.loader.test.ts > a file that is not there > is 'not loaded', logged once, and the rest is loaded 9ms
+ ✓ tests/livesound.loader.test.ts > a file that is not there > is logged once however often it is asked for 9ms
+ ✓ tests/livesound.loader.test.ts > a file that is not there > that does not decode is logged once too, and the game goes on 1ms
+ ✓ tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's 66ms
+ ✓ tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives no timing to a sound, to a line the list has none for, or to a timing that cannot be read 1ms
+ ✓ tests/B16598/line-recovery.test.ts > rejected after trimming: only a later demand retries, sharing one decode 8ms
+ ✓ tests/B16598/line-recovery.test.ts > empty after trimming: only a later demand retries, sharing one decode 2ms
+ ✓ tests/B16598/line-recovery.test.ts > a held line drops on failure; a new spoken row can play from the original bytes 129ms
+ ✓ tests/B16598/line-recovery.test.ts > persistent rejection ends after one extra attempt, including across return 1ms
+ ✓ tests/B16598/line-recovery.test.ts > never retries a first bad line 1ms
+ ✓ tests/B16598/line-recovery.test.ts > proof does not carry over to a replacement under the same name 1ms
+ ✓ tests/B16598/line-recovery.test.ts > shutdown prevents a pending recovery from publishing audio 1ms
+
+ Test Files  5 passed (5)
+      Tests  78 passed (78)
+   Start at  15:24:53
+   Duration  6.96s (transform 4.26s, setup 0ms, import 7.53s, tests 5.26s, environment 1ms)
+
+
+real	0m7.419s
+user	0m12.941s
+sys	0m2.088s
+++ rc=0
+++ set +x
+exit=0

@@ -66,18 +66,32 @@ it("a held line drops on failure; a new spoken row can play from the original by
   const events: SoundEvent[] = [];
   const draw = (tick: number) => player.sync({ tick, sound: { events },
     hands: { head: { p: [0, 1.15, 0.6], q: [0, 0, 0, 1] } }, things: [] } as unknown as World);
-  const say = (tick: number) => events.push({ tick, id, kind: "line", action: "play", take: 0,
-    key: "line:Sal", source: "Sal.mouth", at: [0, 1.2, -0.6], gain: 1, rate: 1, loop: false, offsetTicks: 0, fadeTicks: 0 });
+  const say = (tick: number, change: Partial<SoundEvent> = {}) => events.push({ tick, id, kind: "line", action: "play", take: 0,
+    key: "line:Sal", source: "Sal.mouth", at: [0, 1.2, -0.6], gain: 1, rate: 1, loop: false, offsetTicks: 0, fadeTicks: 0, ...change });
   say(1);
   draw(2);
   await loader.idle();
   draw(3);
   expect(player.stats()).toMatchObject({ started: 0, waitingForFile: 0 });
   expect(counts()).toEqual([2, 1]);
-  say(4);
-  draw(5);
-  await loader.idle();
+  expect(loader.lineReady(id)).toBe(true);
+  events.push(events[0]!);
+  draw(4);
+  say(5, { silent: true });
   draw(6);
+  say(7, { take: 1 });
+  draw(8);
+  say(9);
+  say(10, { action: "stop" });
+  draw(11);
+  say(12);
+  draw(160);
+  await loader.idle();
+  expect(counts()).toEqual([2, 1]);
+  say(161);
+  draw(162);
+  await loader.idle();
+  draw(163);
   expect(player.stats()).toMatchObject({ started: 1, waitingForFile: 0 });
   expect(counts()).toEqual([3, 1]);
 });
