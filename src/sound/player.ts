@@ -1305,11 +1305,14 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
           const { row, source } = v;
           if (row.kind !== "line" || row.loop || !source.buffer || v.startedAt > audio.currentTime || stopLater.has(key)) continue;
           const elapsed = row.offsetTicks + Math.max(0, world.tick - row.tick - 1);
-          if (elapsed / clock.tickHz * row.rate < source.buffer.duration) continue;
+          // A cut and its fade can finish before the uncut file would end.
+          // Until then only a refused wake can retire an unheld voice early.
+          const withinFile = elapsed / clock.tickHz * row.rate < source.buffer.duration;
+          if (withinFile && (v.behindTicks !== 0 || !ownsPause.refusedWake?.())) continue;
           // After a refused wake an expired cut can sound before the next draw.
           // As in handle, atWord needs a word tail only for a delayed voice.
           // Keep every held voice and any fall still due on the game clock.
-          let keepCut = false;
+          let keepCut = withinFile; // No matching stop: keep until natural expiry.
           let reused = false;
           for (let i = cursor; i < log.length; i++) {
             const next = log[i];
