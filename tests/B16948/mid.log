@@ -1,0 +1,353 @@
+RUN  v4.1.12 /home/user/workspace/face
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > the key's own place: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "the key's own place": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 20.4 mm (flat 5.7), at touch 20.4 at let go 17.7; nearest bone of the hand most 20.4 mm; hold's longest step while the plan has him 43.0 mm at age 21 (on the reach 33.0); tied: takes 0, moved false
+KEYS film "the key's own place": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 20.4 mm (flat 5.7), at touch 20.4 at let go 17.7; nearest bone of the hand most 20.4 mm; hold's longest step while the plan has him 43.0 mm at age 21 (on the reach 33.0); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > the key's own place, rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK rough "the key's own place": copies 13698..13834, since 13744, plan 13744..13803, cut -1; 53 parts; cold seek: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; 30 Hz: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; every fourth: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; one dropped: 135 drawn (60 in the plan), 0 differ, most 0.0 mm; seek, then next: 136 drawn (60 in the plan), 0 differ, most 0.0 mm; twice: 136 drawn (60 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: his far right, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: his far right, at the line": side R; ring from -150.0,744.0,0.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13799; drawn first moved 13754 down 13799; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 27.5 mm (flat 15.2), at touch 27.5 at let go 17.7; nearest bone of the hand most 27.5 mm; hold's longest step while the plan has him 41.1 mm at age 21 (on the reach 35.5); tied: takes 0, moved false
+KEYS film "mouse: his far right, at the line": side R; ring from -150.0,744.0,0.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13799; drawn first moved 13754 down 13799; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 27.5 mm (flat 15.2), at touch 27.5 at let go 17.7; nearest bone of the hand most 27.5 mm; hold's longest step while the plan has him 41.1 mm at age 21 (on the reach 35.5); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > the key's own place, film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK film "the key's own place": copies 13698..13834, since 13744, plan 13744..13803, cut -1; 53 parts; cold seek: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; 30 Hz: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; every fourth: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; one dropped: 135 drawn (60 in the plan), 0 differ, most 0.0 mm; seek, then next: 136 drawn (60 in the plan), 0 differ, most 0.0 mm; twice: 136 drawn (60 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: his far left, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: his far left, at the line": side R; ring from 150.0,744.0,0.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 18.7 mm (flat 1.8), at touch 18.2 at let go 17.7; nearest bone of the hand most 18.7 mm; hold's longest step while the plan has him 49.3 mm at age 7 (on the reach 49.3); tied: takes 0, moved false
+KEYS film "mouse: his far left, at the line": side R; ring from 150.0,744.0,0.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 18.7 mm (flat 1.8), at touch 18.2 at let go 17.7; nearest bone of the hand most 18.7 mm; hold's longest step while the plan has him 49.3 mm at age 7 (on the reach 49.3); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: toward the player, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: toward the player, at the line": side R; ring from 0.0,744.0,59.6 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13804; drawn first moved 13754 down 13804; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 19.0 mm (flat 2.4), at touch 17.2 at let go 17.7; nearest bone of the hand most 19.0 mm; hold's longest step while the plan has him 45.0 mm at age 19 (on the reach 40.4); tied: takes 0, moved false
+KEYS film "mouse: toward the player, at the line": side R; ring from 0.0,744.0,59.6 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13804; drawn first moved 13754 down 13804; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 19.0 mm (flat 2.4), at touch 17.2 at let go 17.7; nearest bone of the hand most 19.0 mm; hold's longest step while the plan has him 45.0 mm at age 19 (on the reach 40.4); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > mouse: the player's right corner, rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK rough "mouse: the player's right corner": copies 13698..13834, since 13744, plan 13744..13803, cut -1; 53 parts; cold seek: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; 30 Hz: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; every fourth: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; one dropped: 135 drawn (60 in the plan), 0 differ, most 0.0 mm; seek, then next: 136 drawn (60 in the plan), 0 differ, most 0.0 mm; twice: 136 drawn (60 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: the player's left corner: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: the player's left corner": side R; ring from -106.1,744.8,106.1 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13787; drawn first moved 13754 down 13787; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 18.7 mm (flat 1.2), at touch 16.5 at let go 16.9; nearest bone of the hand most 18.7 mm; hold's longest step while the plan has him 48.9 mm at age 21 (on the reach 41.6); tied: takes 0, moved false
+KEYS film "mouse: the player's left corner": side R; ring from -106.1,744.8,106.1 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13787; drawn first moved 13754 down 13787; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 18.7 mm (flat 1.2), at touch 16.5 at let go 16.9; nearest bone of the hand most 18.7 mm; hold's longest step while the plan has him 48.9 mm at age 21 (on the reach 41.6); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > mouse: the player's right corner, film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK film "mouse: the player's right corner": copies 13698..13834, since 13744, plan 13744..13803, cut -1; 53 parts; cold seek: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; 30 Hz: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; every fourth: 137 drawn (60 in the plan), 0 differ, most 0.0 mm; one dropped: 135 drawn (60 in the plan), 0 differ, most 0.0 mm; seek, then next: 136 drawn (60 in the plan), 0 differ, most 0.0 mm; twice: 136 drawn (60 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: the player's right corner: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: the player's right corner": side R; ring from 106.1,744.8,106.1 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13787; drawn first moved 13754 down 13787; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 18.0 mm (flat 1.7), at touch 16.5 at let go 16.9; nearest bone of the hand most 18.0 mm; hold's longest step while the plan has him 52.8 mm at age 7 (on the reach 52.8); tied: takes 0, moved false
+KEYS film "mouse: the player's right corner": side R; ring from 106.1,744.8,106.1 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13787; drawn first moved 13754 down 13787; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 18.0 mm (flat 1.7), at touch 16.5 at let go 16.9; nearest bone of the hand most 18.0 mm; hold's longest step while the plan has him 52.8 mm at age 7 (on the reach 52.8); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: toward Sal, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: toward Sal, at the line": side R; ring from 0.0,744.0,-150.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13763; cut -1; world first moved 13754 down 13784; drawn first moved 13754 down 13784; cues 13754; plan 13744..13798; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 18.2 mm (flat 0.4), at touch 17.8 at let go 17.7; nearest bone of the hand most 18.2 mm; hold's longest step while the plan has him 41.9 mm at age 17 (on the reach 30.9); tied: takes 0, moved false
+KEYS film "mouse: toward Sal, at the line": side R; ring from 0.0,744.0,-150.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13763; cut -1; world first moved 13754 down 13784; drawn first moved 13754 down 13784; cues 13754; plan 13744..13798; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 18.2 mm (flat 0.4), at touch 17.8 at let go 17.7; nearest bone of the hand most 18.2 mm; hold's longest step while the plan has him 41.9 mm at age 17 (on the reach 30.9); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > cut before the grab (age 3), rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK rough "cut before the grab (age 3)": copies 13698..13790, since 13744, plan 13744..13759, cut 13747; 53 parts; cold seek: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; 30 Hz: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; every fourth: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; one dropped: 91 drawn (16 in the plan), 0 differ, most 0.0 mm; seek, then next: 92 drawn (16 in the plan), 0 differ, most 0.0 mm; twice: 92 drawn (16 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > cut before the grab (age 3), film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK film "cut before the grab (age 3)": copies 13698..13790, since 13744, plan 13744..13759, cut 13747; 53 parts; cold seek: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; 30 Hz: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; every fourth: 93 drawn (16 in the plan), 0 differ, most 0.0 mm; one dropped: 91 drawn (16 in the plan), 0 differ, most 0.0 mm; seek, then next: 92 drawn (16 in the plan), 0 differ, most 0.0 mm; twice: 92 drawn (16 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > mouse: the place of seed 38139: the ring leaves the felt under his hold and rides it to its place, both tiers
+KEYS rough "mouse: the place of seed 38139": side R; ring from -7.5,744.0,57.6 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13803; drawn first moved 13754 down 13803; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 19.0 mm (flat 2.6), at touch 17.5 at let go 17.7; nearest bone of the hand most 19.0 mm; hold's longest step while the plan has him 44.8 mm at age 19 (on the reach 39.4); tied: takes 0, moved false
+KEYS film "mouse: the place of seed 38139": side R; ring from -7.5,744.0,57.6 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut -1; world first moved 13754 down 13803; drawn first moved 13754 down 13803; cues 13754; plan 13744..13803; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 19.0 mm (flat 2.6), at touch 17.5 at let go 17.7; nearest bone of the hand most 19.0 mm; hold's longest step while the plan has him 44.8 mm at age 19 (on the reach 39.4); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > cut while he carries it (age 12), rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK rough "cut while he carries it (age 12)": copies 13698..13802, since 13744, plan 13744..13771, cut 13756; 53 parts; cold seek: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; 30 Hz: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; every fourth: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; one dropped: 103 drawn (28 in the plan), 0 differ, most 0.0 mm; seek, then next: 104 drawn (28 in the plan), 0 differ, most 0.0 mm; twice: 104 drawn (28 in the plan), 0 differ, most 0.0 mm
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > a tied keys hand: no take and the ring where it lay; lost on the deal after, he takes it
+KEYS rough "tied, then lost": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 16236; action 16280..16304; grab 16290 release 16299; touch 16289 letGo 16304; cut -1; world first moved 16290 down 16337; drawn first moved 16290 down 16337; cues 16290; plan 16280..16339; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 19.2 mm (flat 3.1), at touch 19.2 at let go 17.7; nearest bone of the hand most 19.2 mm; hold's longest step while the plan has him 43.1 mm at age 13 (on the reach 33.0); tied: takes 0, moved false
+KEYS film "tied, then lost": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 16236; action 16280..16304; grab 16290 release 16299; touch 16289 letGo 16304; cut -1; world first moved 16290 down 16337; drawn first moved 16290 down 16337; cues 16290; plan 16280..16339; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 19.2 mm (flat 3.1), at touch 19.2 at let go 17.7; nearest bone of the hand most 19.2 mm; hold's longest step while the plan has him 43.1 mm at age 13 (on the reach 33.0); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-seek.test.ts > Sal's take of the keys is drawn the same after any draw (B9620) > cut while he carries it (age 12), film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws
+KEYS-SEEK film "cut while he carries it (age 12)": copies 13698..13802, since 13744, plan 13744..13771, cut 13756; 53 parts; cold seek: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; 30 Hz: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; every fourth: 105 drawn (28 in the plan), 0 differ, most 0.0 mm; one dropped: 103 drawn (28 in the plan), 0 differ, most 0.0 mm; seek, then next: 104 drawn (28 in the plan), 0 differ, most 0.0 mm; twice: 104 drawn (28 in the plan), 0 differ, most 0.0 mm
+
+ ✓  unit  tests/scene.sal.keys-seek.test.ts (8 tests) 74271ms
+     ✓ the key's own place, rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  15975ms
+     ✓ the key's own place, film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  7964ms
+     ✓ mouse: the player's right corner, rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  13967ms
+     ✓ mouse: the player's right corner, film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  6814ms
+     ✓ cut before the grab (age 3), rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  10203ms
+     ✓ cut before the grab (age 3), film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  3639ms
+     ✓ cut while he carries it (age 12), rough: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  10604ms
+     ✓ cut while he carries it (age 12), film: cold seek, 30 Hz, every fourth, one dropped, seek then next and twice draw what tick after tick draws  5101ms
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > cut before the grab: the table sends the ring alone, with no cue, and his hand goes out with no step
+KEYS rough "cut at age 3": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch -1 letGo -1; cut 13747; world first moved 13750 down 13797; drawn first moved 13750 down 13797; cues ; plan 13744..13759; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 0.0 mm (flat 0.0), at touch - at let go -; nearest bone of the hand most 0.0 mm; hold's longest step while the plan has him 57.0 mm at age 16 (on the reach 0.0); tied: takes 0, moved false
+KEYS film "cut at age 3": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch -1 letGo -1; cut 13747; world first moved 13750 down 13797; drawn first moved 13750 down 13797; cues ; plan 13744..13759; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 0.0 mm (flat 0.0), at touch - at let go -; nearest bone of the hand most 0.0 mm; hold's longest step while the plan has him 57.0 mm at age 16 (on the reach 0.0); tied: takes 0, moved false
+
+stdout | tests/scene.sal.keys-take.test.ts > Sal takes the keys the player staked and lost (B9509) > cut while he carries it: the ring leaves his hold on the cut and goes on alone; no step of the hold
+KEYS rough "cut at age 12": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut 13756; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13771; rings in the world 1 (keys), objects in his rig 66; hold to ring from touch to let go: most 20.4 mm (flat 5.7), at touch 20.4 at let go 17.6; nearest bone of the hand most 20.4 mm; hold's longest step while the plan has him 42.9 mm at age 13 (on the reach 33.0); tied: takes 0, moved false
+KEYS film "cut at age 12": side R; ring from -105.0,744.0,32.0 to -35.9,744.0,-465.7 owner Sal; lost 13698; action 13744..13768; grab 13754 release 13763; touch 13753 letGo 13768; cut 13756; world first moved 13754 down 13801; drawn first moved 13754 down 13801; cues 13754; plan 13744..13771; rings in the world 1 (keys), objects in his rig 78; hold to ring from touch to let go: most 20.4 mm (flat 5.7), at touch 20.4 at let go 17.6; nearest bone of the hand most 20.4 mm; hold's longest step while the plan has him 42.9 mm at age 13 (on the reach 33.0); tied: takes 0, moved false
+
+ ✓  unit  tests/scene.sal.keys-take.test.ts (11 tests) 82748ms
+     ✓ the key's own place: the ring leaves the felt under his hold and rides it to its place, both tiers  11422ms
+     ✓ mouse: his far right, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers  8232ms
+     ✓ mouse: his far left, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers  7034ms
+     ✓ mouse: toward the player, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers  6870ms
+     ✓ mouse: the player's left corner: the ring leaves the felt under his hold and rides it to its place, both tiers  6773ms
+     ✓ mouse: the player's right corner: the ring leaves the felt under his hold and rides it to its place, both tiers  6793ms
+     ✓ mouse: toward Sal, at the line: the ring leaves the felt under his hold and rides it to its place, both tiers  7045ms
+     ✓ mouse: the place of seed 38139: the ring leaves the felt under his hold and rides it to its place, both tiers  6903ms
+     ✓ a tied keys hand: no take and the ring where it lay; lost on the deal after, he takes it  8135ms
+     ✓ cut before the grab: the table sends the ring alone, with no cue, and his hand goes out with no step  6664ms
+     ✓ cut while he carries it: the ring leaves his hold on the cut and goes on alone; no step of the hold  6869ms
+stdout | tests/B16948/arm.test.ts > Sal right arm, night.first seed 2
+67636 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 27.038/0.000/15.900 depth 0.000  lift 0.00 R -19/847/-53 -
+67640 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 30.564/0.000/16.998 depth 0.000  lift 0.00 R -46/854/-40 -
+67641 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -46/854/-40 -
+67644 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 33.916/0.000/18.730 depth 0.000  lift 0.00 R -75/860/-24 -
+67648 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 36.920/0.000/21.185 depth 0.000  lift 0.00 R -105/865/-4 -
+67652 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 39.357/0.000/24.000 depth 0.000  lift 0.00 R -137/868/19 -
+67656 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 40.981/0.000/26.710 depth 0.000  lift 0.00 R -169/869/45 -
+67660 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 41.538/0.000/28.837 depth 0.000  lift 0.00 R -199/868/73 -
+67664 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 40.783/0.000/30.003 depth 0.000  lift 0.00 R -228/866/102 -
+67668 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 38.503/0.000/29.864 depth 0.000  lift 0.00 R -254/860/130 -
+67672 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 34.550/0.000/28.166 depth 0.000  lift 0.00 R -275/853/157 -
+67676 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 28.909/0.000/24.850 depth 0.000  lift 0.00 R -291/844/179 -
+67680 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 21.529/0.000/19.579 depth 0.000  lift 0.00 R -300/835/196 -
+67684 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 16.631/0.000/53.237 depth 0.000  lift 0.00 R -306/830/211 -
+67688 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 14.736/0.000/13.072 depth 0.000  lift 0.00 R -311/824/223 -
+67692 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 12.639/0.000/11.186 depth 0.000  lift 0.00 R -316/817/233 -
+67696 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 10.415/0.000/9.142 depth 0.000  lift 0.00 R -319/811/241 -
+67700 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 8.248/0.000/7.272 depth 0.000  lift 0.00 R -321/804/245 -
+67704 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 6.611/0.000/5.344 depth 0.000  lift 0.00 R -322/798/247 -
+67708 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 7.500/0.000/4.888 depth 0.000  lift 0.00 R -322/791/247 -
+67712 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 22.500/0.000/11.548 depth 0.000  lift 0.00 R -322/768/247 -
+67716 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 34.226/0.000/35.210 depth 0.000  lift 0.00 R -318/776/214 -
+67720 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 38.303/0.000/41.040 depth 0.000  lift 17.54 R -313/783/176 -
+67724 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 41.811/0.000/43.423 depth 0.000  lift 0.00 R -309/791/136 -
+67728 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 44.754/0.000/75.318 depth 0.000  lift 0.00 R -303/798/92 -
+67732 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 47.140/0.000/45.870 depth 0.000  lift 0.00 R -298/804/45 -
+67736 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 48.972/0.000/80.877 depth 0.000  lift 0.00 R -292/810/-3 -
+67740 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 50.258/0.000/49.847 depth 0.000  lift 0.00 R -286/815/-53 -
+2 {
+  samples: 121,
+  own: 0,
+  won: 0,
+  drift: 0,
+  reach: 0,
+  contact: 0,
+  carry: 0
+}
+
+stdout | tests/B16948/arm.test.ts > Sal right arm, night.first seed 3
+32304 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 42.592/0.000/41.003 depth 0.000  lift 0.00 R -296/785/149 -
+32308 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 45.590/0.000/47.671 depth 0.000  lift 0.00 R -291/793/104 -
+32312 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 48.018/0.000/85.582 depth 0.000  lift 0.00 R -287/800/56 -
+32316 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 49.882/0.000/52.888 depth 0.000  lift 0.00 R -282/806/7 -
+32320 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 51.187/0.000/50.754 depth 0.000  lift 0.00 R -277/811/-43 -
+32324 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 51.940/0.000/51.564 depth 0.000  lift 0.00 R -272/816/-95 -
+32328 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 52.145/0.000/47.817 depth 0.000  lift 0.00 R -267/819/-147 -
+32332 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 51.804/0.000/59.873 depth 0.000  lift 0.00 R -262/822/-198 -
+32336 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 50.920/0.000/52.362 depth 0.000  lift 0.00 R -257/823/-249 -
+32340 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 49.493/0.000/64.042 depth 0.000  lift 0.00 R -253/824/-298 -
+32344 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 47.521/0.000/72.921 depth 0.000  lift 0.00 R -248/823/-346 -
+32348 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 45.003/0.000/49.477 depth 0.000  lift 0.00 R -244/822/-390 -
+32352 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 41.935/0.000/39.922 depth 0.000  lift 0.00 R -240/820/-432 -
+32356 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 38.315/0.000/33.673 depth 0.000  lift 0.00 R -236/817/-470 -
+32360 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 37.351/0.000/6.435 depth 0.000  lift 0.00 R -230/849/-487 -
+32364 take a fold action/faceAt/applyFace/applyBody/shoulders/breath 44.002/12.068/40.007 depth 0.000  lift 0.00 R -227/890/-470 -
+32368 take a fold action/faceAt/applyFace/applyBody/shoulders/breath 0.620/0.620/0.620 depth 0.000  lift 0.00 R -227/889/-470 -
+32372 take a fold action/faceAt/applyFace/applyBody/shoulders/breath 0.669/0.669/0.669 depth 0.000  lift 0.00 R -227/889/-470 -
+32376 take a fold action/faceAt/applyFace/applyBody/shoulders/breath 0.710/0.710/0.710 depth 0.000  lift 0.00 R -227/888/-470 -
+100607 push the pot action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/895/-142 -
+100608 take the keys action/faceAt/applyFace/applyBody/shoulders/breath 23.208/15.253/23.063 depth 0.000  lift 0.00 R -202/894/-139 R
+100609 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 26.975/51.708/34.721 depth 0.000  lift 0.00 R -179/901/-126 R
+100610 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 29.667/0.000/35.484 depth 0.000  lift 0.00 R -158/901/-106 R
+100611 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 36.880/0.000/43.090 depth 0.000  lift 0.00 R -135/892/-78 R
+100612 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 32.705/13.587/25.840 depth 0.000  lift 0.00 R -121/867/-63 R
+100613 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 29.755/0.000/25.916 depth 0.000  lift 0.00 R -117/849/-40 R
+100614 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 33.401/0.000/36.284 depth 0.000  lift 0.00 R -113/825/-17 R
+100615 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 27.321/0.000/41.512 depth 0.000  lift 0.00 R -114/799/-6 R
+100616 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 33.231/19.592/28.204 depth 0.000  lift 0.00 R -111/773/14 R
+100617 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 6.481/0.000/3.898 depth 0.000  lift 0.00 R -111/767/14 R
+100618 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 7.142/0.000/6.686 depth 0.000  lift 0.00 R -106/765/19 R
+100619 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 16.032/0.000/66.726 depth 0.000  lift 0.00 R -101/769/4 R
+100620 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 35.607/23.191/60.246 depth 0.000  lift 46.70 R -97/777/-30 R
+100621 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 43.074/0.000/66.474 depth 0.000  lift 36.22 R -91/786/-72 R
+100622 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 42.527/0.000/45.842 depth 0.000  lift 17.88 R -85/794/-113 R
+100623 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 42.139/0.000/48.721 depth 0.000  lift 42.36 R -79/799/-155 R
+100624 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 41.998/22.354/33.866 depth 0.000  lift 67.09 R -73/802/-196 R
+100625 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 41.866/0.000/39.814 depth 0.000  lift 89.68 R -67/801/-238 R
+100626 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 41.992/0.000/72.822 depth 0.000  lift 0.00 R -62/799/-279 R
+100627 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 42.201/0.000/38.561 depth 0.000  lift 0.00 R -56/793/-320 R
+100628 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 42.443/35.706/43.199 depth 0.000  lift 0.00 R -50/786/-362 R
+100629 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 42.951/0.000/44.976 depth 0.000  lift 0.00 R -44/777/-403 R
+100630 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 35.945/0.000/35.745 depth 0.000  lift 0.00 R -39/768/-438 R
+100631 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 21.439/0.000/20.563 depth 0.000  lift 0.00 R -37/763/-459 R
+100632 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 7.194/17.199/6.712 depth 0.000  lift 0.00 R -36/762/-466 R
+100633 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 0.642/0.000/0.355 depth 0.000  lift 0.00 R -36/762/-465 R
+100634 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 1.877/0.000/1.048 depth 0.000  lift 0.00 R -37/763/-464 R
+100635 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 3.040/0.000/1.727 depth 0.000  lift 0.00 R -39/765/-463 R
+100636 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 3.859/7.553/2.357 depth 0.000  lift 0.00 R -42/767/-462 R
+100637 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 4.997/0.000/3.001 depth 0.000  lift 0.00 R -46/770/-459 R
+100638 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 5.914/0.000/3.690 depth 0.000  lift 0.00 R -50/773/-457 R
+100639 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 6.760/0.000/4.411 depth 0.000  lift 0.00 R -55/777/-454 R
+100640 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 6.273/12.610/4.377 depth 0.000  lift 0.00 R -60/780/-453 R
+100641 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 7.904/0.000/5.712 depth 0.000  lift 0.00 R -66/784/-450 R
+100642 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 8.511/0.000/6.522 depth 0.000  lift 0.00 R -72/789/-447 R
+100643 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.050/0.000/7.391 depth 0.000  lift 0.00 R -79/794/-443 R
+100644 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 8.030/16.997/5.746 depth 0.000  lift 0.00 R -86/798/-444 R
+100645 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.564/0.000/8.691 depth 0.000  lift 0.00 R -94/803/-441 R
+100646 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.884/0.000/9.667 depth 0.000  lift 0.00 R -101/808/-438 R
+100647 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 10.137/0.000/10.708 depth 0.000  lift 0.00 R -109/814/-434 R
+100648 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 14.474/20.508/3.128 depth 0.000  lift 0.00 R -116/826/-437 R
+100649 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 10.583/0.000/12.218 depth 0.000  lift 0.00 R -124/832/-434 R
+100650 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 10.632/0.000/13.503 depth 0.000  lift 0.00 R -132/839/-431 R
+100651 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 10.610/0.000/14.828 depth 0.000  lift 0.00 R -140/845/-428 R
+100652 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 13.567/22.398/11.184 depth 0.000  lift 0.00 R -148/848/-439 R
+100653 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 10.066/0.000/15.708 depth 0.000  lift 0.00 R -156/854/-437 R
+100654 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.861/0.000/16.800 depth 0.000  lift 0.00 R -164/860/-436 R
+100655 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.590/0.000/17.704 depth 0.000  lift 0.00 R -171/866/-434 R
+100656 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 16.743/21.249/16.694 depth 0.000  lift 0.00 R -179/865/-449 R
+100657 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 8.656/0.000/16.827 depth 0.000  lift 0.00 R -185/870/-448 R
+100658 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 8.203/0.000/12.873 depth 0.000  lift 0.00 R -192/875/-447 R
+100659 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 7.688/0.000/4.094 depth 0.000  lift 0.00 R -198/880/-447 R
+100660 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 14.692/17.324/23.616 depth 0.000  lift 0.00 R -203/890/-456 R
+100661 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 6.489/0.000/14.738 depth 0.000  lift 0.00 R -208/894/-456 R
+100662 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 5.794/0.000/13.405 depth 0.000  lift 0.00 R -212/897/-456 R
+100663 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 5.051/0.000/11.827 depth 0.000  lift 0.00 R -216/900/-456 R
+100664 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.989/11.103/9.704 depth 0.000  lift 0.00 R -218/909/-460 R
+100665 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 5.544/0.000/16.121 depth 0.000  lift 0.00 R -221/914/-460 R
+100666 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 2.948/0.000/21.267 depth 0.000  lift 0.00 R -223/916/-460 R
+100667 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 1.444/0.000/24.894 depth 0.000  lift 0.00 R -225/916/-459 R
+100668 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.946/3.902/28.435 depth 0.000  lift 0.00 R -225/916/-460 -
+100669 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100670 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100671 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100672 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.767/0.767/0.767 depth 0.000  lift 0.00 R -225/916/-460 -
+100673 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100674 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100675 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100676 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.779/0.779/0.779 depth 0.000  lift 0.00 R -225/917/-460 -
+100677 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/917/-460 -
+100678 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/917/-460 -
+100679 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/917/-460 -
+100680 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.781/0.781/0.781 depth 0.000  lift 0.00 R -225/918/-460 -
+100681 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/918/-460 -
+100682 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/918/-460 -
+100683 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/918/-460 -
+100684 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.774/0.774/0.774 depth 0.000  lift 0.00 R -225/919/-460 -
+100685 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100686 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100687 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100688 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.757/0.757/0.757 depth 0.000  lift 0.00 R -225/919/-460 -
+100689 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100690 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100691 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100692 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.730/0.730/0.730 depth 0.000  lift 0.00 R -225/920/-460 -
+100693 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/920/-460 -
+100694 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/920/-460 -
+100695 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/920/-460 -
+100696 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.695/0.695/0.695 depth 0.000  lift 0.00 R -225/921/-460 -
+100697 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/921/-460 -
+100698 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/921/-460 -
+100699 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/921/-460 -
+100700 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.650/0.650/0.650 depth 0.000  lift 0.00 R -225/922/-460 -
+100701 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100702 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100703 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100704 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.598/0.598/0.598 depth 0.000  lift 0.00 R -225/922/-460 -
+100705 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100706 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100707 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100708 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.538/0.538/0.538 depth 0.000  lift 0.00 R -225/923/-460 -
+100709 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100710 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100711 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100712 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.472/0.472/0.472 depth 0.000  lift 0.00 R -225/923/-460 -
+100713 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100714 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100715 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100716 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.399/0.399/0.399 depth 0.000  lift 0.00 R -225/924/-460 -
+100717 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/924/-460 -
+100718 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/924/-460 -
+100719 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/924/-460 -
+100720 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.322/0.322/0.322 depth 0.000  lift 0.00 R -225/924/-460 -
+3 {
+  samples: 212,
+  own: 0,
+  won: 0,
+  drift: 0,
+  reach: 43.0744614239011,
+  contact: 29.58439445775089,
+  carry: 16
+}
+
+stdout | tests/B16948/arm.test.ts > Sal right arm, night.first seed 1987
+26488 deal action/faceAt/applyFace/applyBody/shoulders/breath 17.969/0.000/12.973 depth 0.000  lift 0.00 R 19/894/-285 -
+26492 deal action/faceAt/applyFace/applyBody/shoulders/breath 18.080/8.335/61.373 depth 0.000  lift 0.00 R 2/891/-279 -
+26496 deal action/faceAt/applyFace/applyBody/shoulders/breath 19.829/0.115/16.324 depth 0.000  lift 0.00 R -15/883/-273 -
+26500 deal action/faceAt/applyFace/applyBody/shoulders/breath 28.893/0.000/25.968 depth 0.000  lift 0.00 R -40/889/-287 -
+26504 deal action/faceAt/applyFace/applyBody/shoulders/breath 28.520/0.000/27.575 depth 0.000  lift 0.00 R -65/889/-300 -
+27404 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 10.879/0.000/10.626 depth 0.000  lift 0.00 R -290/799/271 -
+27408 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 8.526/0.000/7.617 depth 0.000  lift 0.00 R -291/792/276 -
+27412 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 6.688/0.000/5.268 depth 0.000  lift 0.00 R -292/786/277 -
+27416 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 7.500/0.000/5.061 depth 0.000  lift 0.00 R -292/779/277 -
+27420 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 22.500/0.000/20.750 depth 0.000  lift 23.17 R -292/756/277 -
+27424 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 35.533/0.000/38.102 depth 0.000  lift 41.51 R -289/764/243 -
+27428 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 39.765/0.000/43.469 depth 0.000  lift 27.37 R -286/772/204 -
+27432 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 43.406/0.000/49.987 depth 0.516 stack.Sal.14 sal_body:3793 lift 26.91 R -283/780/162 -
+27436 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 46.460/0.000/42.665 depth 0.000  lift 15.13 R -280/788/116 -
+27440 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 48.933/0.000/49.710 depth 0.000  lift 0.00 R -276/795/68 -
+27444 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 50.829/0.000/117.433 depth 0.000  lift 0.00 R -272/802/17 -
+27448 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 52.157/0.000/51.618 depth 0.000  lift 0.00 R -268/808/-34 -
+27452 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 52.920/0.000/49.430 depth 0.000  lift 0.00 R -264/813/-87 -
+27456 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 53.124/0.000/49.081 depth 2.238 stack.You.0 sal_jacket:2348 lift 23.06 R -260/817/-140 -
+27460 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 52.771/0.000/57.740 depth 2.429 stack.You.0 sal_body:3772 lift 22.52 R -256/819/-192 -
+27464 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 51.864/0.000/55.855 depth 2.188 stack.You.9 sal_jacket:2378 lift 15.85 R -253/821/-244 -
+27468 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 50.403/0.000/73.474 depth 2.088 stack.Vince.9 sal_body:3772 lift 25.97 R -249/822/-294 -
+27472 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 48.388/0.000/69.416 depth 0.000  lift 0.00 R -245/822/-342 -
+27476 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 45.816/0.000/64.636 depth 0.000  lift 0.00 R -242/821/-388 -
+27480 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 42.685/0.000/37.802 depth 0.000  lift 0.00 R -238/819/-431 -
+27484 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 38.993/0.000/41.091 depth 0.000  lift 0.00 R -235/816/-469 -
+27488 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 44.064/0.000/16.768 depth 0.000  lift 0.00 R -229/857/-484 -
+27492 fold action/faceAt/applyFace/applyBody/shoulders/breath 50.518/11.899/45.733 depth 0.000  lift 0.00 R -226/904/-466 -
+27496 fold action/faceAt/applyFace/applyBody/shoulders/breath 5.264/0.734/5.438 depth 0.000  lift 0.00 R -226/900/-469 -
+27500 fold action/faceAt/applyFace/applyBody/shoulders/breath 5.800/0.256/4.139 depth 0.000  lift 0.00 R -226/895/-471 -
+27504 fold action/faceAt/applyFace/applyBody/shoulders/breath 4.453/0.529/6.096 depth 0.000  lift 0.00 R -224/897/-468 -
+27508 fold action/faceAt/applyFace/applyBody/shoulders/breath 10.003/0.462/14.691 depth 0.000  lift 0.00 R -220/904/-462 -
+1987 {
+  samples: 134,
+  own: 2.154649151426155,
+  won: 2.428593272267629,
+  drift: 0,
+  reach: 0,
+  contact: 0,
+  carry: 0
+}
+
+ ❯  unit  tests/B16948/arm.test.ts (3 tests | 1 failed) 124350ms
+   ✓ Sal right arm, night.first seed 2  40692ms
+   ✓ Sal right arm, night.first seed 3  68826ms
+   × Sal right arm, night.first seed 1987 14830ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16948/arm.test.ts > Sal right arm, night.first seed 1987
+AssertionError: expected 2.154649151426155 to be less than or equal to 2
+ ❯ tests/B16948/arm.test.ts:107:20
+    105|   console.log(id, { samples, own, won, drift, reach, contact, carry });
+    106|   expect(samples).toBeGreaterThan(100);
+    107|   expect.soft(own).toBeLessThanOrEqual(2);
+       |                    ^
+    108|   expect.soft(won).toBeLessThanOrEqual(2);
+    109|   expect.soft(drift).toBeLessThanOrEqual(0.01);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/B16948/arm.test.ts > Sal right arm, night.first seed 1987
+AssertionError: expected 2.428593272267629 to be less than or equal to 2
+ ❯ tests/B16948/arm.test.ts:108:20
+    106|   expect(samples).toBeGreaterThan(100);
+    107|   expect.soft(own).toBeLessThanOrEqual(2);
+    108|   expect.soft(won).toBeLessThanOrEqual(2);
+       |                    ^
+    109|   expect.soft(drift).toBeLessThanOrEqual(0.01);
+    110|   if (id === "3") {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 21 passed (22)
+   Start at  19:23:26
+   Duration  204.26s (transform 6.84s, setup 0ms, import 9.62s, tests 281.37s, environment 0ms)

@@ -1,0 +1,330 @@
+RUN  v4.1.12 /home/user/workspace/face
+
+stdout | tests/B16948/arm.test.ts > Sal right arm, night.first seed 2
+59060 deal action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 1.686 stack.Donnie.36 sal_jacket:2321 lift 7.69 R 2/891/-279 -
+63556 deal action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.147 stack.Donnie.36 sal_jacket:2500 lift 6.15 R 8/839/-289 -
+67636 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 27.038/0.000/15.899 depth 0.000  lift 0.00 R -19/847/-53 -
+67640 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 30.564/0.000/16.983 depth 0.000  lift 0.00 R -46/854/-40 -
+67641 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.040 depth 0.000  lift 0.00 R -46/854/-40 -
+67644 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 33.916/0.000/18.708 depth 0.000  lift 0.00 R -75/860/-24 -
+67648 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 36.920/0.000/21.160 depth 0.000  lift 0.00 R -105/865/-4 -
+67652 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 39.357/0.000/23.969 depth 0.000  lift 0.00 R -137/868/19 -
+67656 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 40.981/0.000/26.694 depth 0.000  lift 0.00 R -169/869/45 -
+67660 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 41.538/0.000/28.818 depth 0.000  lift 0.00 R -199/868/73 -
+67664 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 40.783/0.000/29.981 depth 0.000  lift 0.00 R -228/866/102 -
+67668 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 38.503/0.000/29.841 depth 0.000  lift 0.00 R -254/860/130 -
+67672 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 34.550/0.000/28.166 depth 0.000  lift 0.00 R -275/853/157 -
+67676 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 28.909/0.000/24.850 depth 0.000  lift 0.00 R -291/844/179 -
+67680 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 21.529/0.000/19.579 depth 0.000  lift 0.00 R -300/835/196 -
+67684 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 16.631/0.000/53.237 depth 0.000  lift 0.00 R -306/830/211 -
+67688 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 14.736/0.000/13.072 depth 0.000  lift 0.00 R -311/824/223 -
+67692 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 12.639/0.000/11.186 depth 0.000  lift 0.00 R -316/817/233 -
+67696 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 10.415/0.000/9.142 depth 0.000  lift 0.00 R -319/811/241 -
+67700 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 8.248/0.000/7.272 depth 0.000  lift 0.00 R -321/804/245 -
+67704 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 6.611/0.000/5.344 depth 0.000  lift 0.00 R -322/798/247 -
+67708 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 7.500/0.000/4.888 depth 0.000  lift 0.00 R -322/791/247 -
+67712 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 22.500/0.000/16.720 depth 2.438 stack.Sal.9 sal_jacket:2330 lift 9.60 R -322/768/247 -
+67716 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 34.226/0.000/32.788 depth 1.016 stack.Sal.9 sal_body:3766 lift 4.98 R -318/776/214 -
+67720 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 38.303/0.000/37.751 depth 0.000  lift 17.54 R -313/783/176 -
+67724 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 41.811/0.000/43.423 depth 0.000  lift 0.00 R -309/791/136 -
+67728 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 44.754/0.000/75.318 depth 0.000  lift 0.00 R -303/798/92 -
+67732 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 47.140/0.000/45.870 depth 0.000  lift 0.00 R -298/804/45 -
+67736 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 48.972/0.000/80.877 depth 0.000  lift 0.00 R -292/810/-3 -
+67740 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 50.258/0.000/49.847 depth 0.000  lift 0.00 R -286/815/-53 -
+2 {
+  samples: 121,
+  own: 2.438473853045406,
+  won: 1.6857631591677942,
+  drift: 0.0400072607582883,
+  reach: 0,
+  contact: 0,
+  carry: 0
+}
+
+stdout | tests/B16948/arm.test.ts > Sal right arm, night.first seed 3
+24368 deal action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.995 stack.Vince.2 sal_jacket:2321 lift 11.00 R 2/891/-279 -
+32304 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 42.592/0.000/41.003 depth 0.000  lift 0.00 R -296/785/149 -
+32308 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 45.590/0.000/47.671 depth 0.000  lift 0.00 R -291/793/104 -
+32312 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 48.018/0.000/85.582 depth 0.000  lift 0.00 R -287/800/56 -
+32316 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 49.882/0.000/52.888 depth 0.000  lift 0.00 R -282/806/7 -
+32320 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 51.187/0.000/50.754 depth 0.000  lift 0.00 R -277/811/-43 -
+32324 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 51.940/0.000/51.564 depth 0.000  lift 0.00 R -272/816/-95 -
+32328 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 52.145/0.000/52.510 depth 2.561 stack.Vince.1 sal_jacket:2331 lift 5.24 R -267/819/-147 -
+32332 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 51.804/0.000/52.992 depth 1.923 stack.Vince.0 sal_jacket:2336 lift 4.08 R -262/822/-198 -
+32336 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 50.920/0.000/52.847 depth 2.146 stack.Vince.0 sal_body:3772 lift 4.02 R -257/823/-249 -
+32340 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 49.493/0.000/64.433 depth 2.012 stack.Vince.0 sal_body:3772 lift 8.33 R -253/824/-298 -
+32344 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 47.521/0.000/67.664 depth 0.000  lift 0.00 R -248/823/-346 -
+32348 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 45.003/0.000/49.477 depth 0.000  lift 0.00 R -244/822/-390 -
+32352 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 41.935/0.000/39.922 depth 0.000  lift 0.00 R -240/820/-432 -
+32356 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 38.315/0.000/33.673 depth 0.000  lift 0.00 R -236/817/-470 -
+32360 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 37.351/0.000/6.435 depth 0.000  lift 0.00 R -230/849/-487 -
+32364 take a fold action/faceAt/applyFace/applyBody/shoulders/breath 44.002/12.068/40.007 depth 0.000  lift 0.00 R -227/890/-470 -
+32368 take a fold action/faceAt/applyFace/applyBody/shoulders/breath 0.620/0.620/0.620 depth 0.000  lift 0.00 R -227/889/-470 -
+32372 take a fold action/faceAt/applyFace/applyBody/shoulders/breath 0.669/0.669/0.669 depth 0.000  lift 0.00 R -227/889/-470 -
+32376 take a fold action/faceAt/applyFace/applyBody/shoulders/breath 0.710/0.710/0.710 depth 0.000  lift 0.00 R -227/888/-470 -
+87964 deal action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.634 stack.Sal.7 sal_jacket:2321 lift 6.63 R 2/891/-279 -
+100607 push the pot action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/895/-142 -
+100608 take the keys action/faceAt/applyFace/applyBody/shoulders/breath 23.208/15.253/23.063 depth 0.000  lift 0.00 R -202/894/-139 R
+100609 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 96.599/51.708/116.798 depth 0.000  lift 0.00 R -109/897/-112 R
+100610 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 17.844/0.000/14.499 depth 0.000  lift 0.00 R -109/892/-95 R
+100611 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 22.632/0.000/18.950 depth 0.000  lift 0.00 R -108/883/-74 R
+100612 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 23.539/13.587/27.831 depth 0.000  lift 0.00 R -121/867/-63 R
+100613 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 29.755/0.000/25.916 depth 0.000  lift 0.00 R -117/849/-40 R
+100614 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 33.401/0.000/36.284 depth 0.000  lift 0.00 R -113/825/-17 R
+100615 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 27.321/0.000/41.512 depth 0.000  lift 0.00 R -114/799/-6 R
+100616 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 33.231/19.592/28.204 depth 0.000  lift 0.00 R -111/773/14 R
+100617 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 6.481/0.000/3.898 depth 0.000  lift 0.00 R -111/767/14 R
+100618 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 7.142/0.000/6.686 depth 0.000  lift 0.00 R -106/765/19 R
+100619 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 16.032/0.000/67.274 depth 2.620 stack.Donnie.10 sal_jacket:2500 lift 15.38 R -101/769/4 R
+100620 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 35.607/23.191/42.091 depth 0.186 stack.Sal.19 sal_jacket:2501 lift 45.49 R -97/777/-30 R
+100621 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 43.074/0.000/48.742 depth 2.750 stack.Donnie.4 sal_jacket:2503 lift 34.29 R -91/786/-72 R
+100622 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 42.527/0.000/43.335 depth 0.771 stack.Vince.13 sal_jacket:2503 lift 24.77 R -85/794/-113 R
+100623 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 42.139/0.000/50.445 depth 2.518 stack.Sal.19 sal_jacket:2325 lift 38.52 R -79/799/-155 R
+100624 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 41.998/22.354/37.404 depth 0.181 stack.You.1 sal_jacket:2311 lift 65.82 R -73/802/-196 R
+100625 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 41.866/0.000/39.439 depth 1.233 stack.You.1 sal_jacket:2312 lift 88.48 R -67/801/-238 R
+100626 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 41.992/0.000/75.796 depth 0.000  lift 0.00 R -62/799/-279 R
+100627 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 42.201/0.000/38.561 depth 0.000  lift 0.00 R -56/793/-320 R
+100628 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 42.443/35.706/43.199 depth 0.000  lift 0.00 R -50/786/-362 R
+100629 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 42.951/0.000/44.976 depth 0.000  lift 0.00 R -44/777/-403 R
+100630 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 35.945/0.000/35.745 depth 0.000  lift 0.00 R -39/768/-438 R
+100631 take the keys action/faceAt/applyFace/applyBody/shoulders/breath/slide 21.439/0.000/20.563 depth 0.000  lift 0.00 R -37/763/-459 R
+100632 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 7.194/17.199/6.712 depth 0.000  lift 0.00 R -36/762/-466 R
+100633 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 0.642/0.000/0.355 depth 0.000  lift 0.00 R -36/762/-465 R
+100634 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 1.877/0.000/1.048 depth 0.000  lift 0.00 R -37/763/-464 R
+100635 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 3.040/0.000/1.727 depth 0.000  lift 0.00 R -39/765/-463 R
+100636 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 3.859/7.553/2.357 depth 0.000  lift 0.00 R -42/767/-462 R
+100637 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 4.997/0.000/3.001 depth 0.000  lift 0.00 R -46/770/-459 R
+100638 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 5.914/0.000/3.690 depth 0.000  lift 0.00 R -50/773/-457 R
+100639 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 6.760/0.000/4.411 depth 0.000  lift 0.00 R -55/777/-454 R
+100640 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 6.273/12.610/4.377 depth 0.000  lift 0.00 R -60/780/-453 R
+100641 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 7.904/0.000/5.712 depth 0.000  lift 0.00 R -66/784/-450 R
+100642 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 8.511/0.000/6.522 depth 0.000  lift 0.00 R -72/789/-447 R
+100643 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.050/0.000/7.391 depth 0.000  lift 0.00 R -79/794/-443 R
+100644 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 8.030/16.997/5.746 depth 0.000  lift 0.00 R -86/798/-444 R
+100645 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.564/0.000/8.691 depth 0.000  lift 0.00 R -94/803/-441 R
+100646 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.884/0.000/9.667 depth 0.000  lift 0.00 R -101/808/-438 R
+100647 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 10.137/0.000/10.708 depth 0.000  lift 0.00 R -109/814/-434 R
+100648 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 14.474/20.508/3.128 depth 0.000  lift 0.00 R -116/826/-437 R
+100649 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 10.583/0.000/12.218 depth 0.000  lift 0.00 R -124/832/-434 R
+100650 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 10.632/0.000/13.503 depth 0.000  lift 0.00 R -132/839/-431 R
+100651 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 10.610/0.000/14.828 depth 0.000  lift 0.00 R -140/845/-428 R
+100652 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 13.567/22.398/11.184 depth 0.000  lift 0.00 R -148/848/-439 R
+100653 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 10.066/0.000/15.708 depth 0.000  lift 0.00 R -156/854/-437 R
+100654 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.861/0.000/16.800 depth 0.000  lift 0.00 R -164/860/-436 R
+100655 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.590/0.000/17.704 depth 0.000  lift 0.00 R -171/866/-434 R
+100656 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 16.743/21.249/16.694 depth 0.000  lift 0.00 R -179/865/-449 R
+100657 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 8.656/0.000/16.827 depth 0.000  lift 0.00 R -185/870/-448 R
+100658 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 8.203/0.000/16.779 depth 0.544 stack.You.12 sal_body:1283 lift 2.56 R -192/875/-447 R
+100659 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 7.688/0.000/16.375 depth 1.528 stack.Vince.4 sal_body:1280 lift 4.47 R -198/880/-447 R
+100660 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 14.692/17.324/10.050 depth 0.000  lift 0.00 R -203/890/-456 R
+100661 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 6.489/0.000/14.738 depth 0.000  lift 0.00 R -208/894/-456 R
+100662 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 5.794/0.000/13.405 depth 0.000  lift 0.00 R -212/897/-456 R
+100663 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 5.051/0.000/11.827 depth 0.000  lift 0.00 R -216/900/-456 R
+100664 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 9.989/11.103/9.704 depth 0.000  lift 0.00 R -218/909/-460 R
+100665 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 3.419/0.000/8.339 depth 0.000  lift 0.00 R -221/912/-460 R
+100666 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 2.516/0.000/6.148 depth 0.000  lift 0.00 R -223/913/-460 R
+100667 idle action/faceAt/applyFace/applyBody/shoulders/breath/slide 1.554/0.000/3.799 depth 0.000  lift 0.00 R -224/914/-460 R
+100668 idle action/faceAt/applyFace/applyBody/shoulders/breath 1.854/3.902/107.642 depth 0.000  lift 0.00 R -225/916/-460 -
+100669 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100670 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100671 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100672 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.767/0.767/0.767 depth 0.000  lift 0.00 R -225/916/-460 -
+100673 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100674 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100675 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/916/-460 -
+100676 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.779/0.779/0.779 depth 0.000  lift 0.00 R -225/917/-460 -
+100677 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/917/-460 -
+100678 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/917/-460 -
+100679 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/917/-460 -
+100680 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.781/0.781/0.781 depth 0.000  lift 0.00 R -225/918/-460 -
+100681 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/918/-460 -
+100682 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/918/-460 -
+100683 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/918/-460 -
+100684 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.774/0.774/0.774 depth 0.000  lift 0.00 R -225/919/-460 -
+100685 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100686 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100687 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100688 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.757/0.757/0.757 depth 0.000  lift 0.00 R -225/919/-460 -
+100689 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100690 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100691 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/919/-460 -
+100692 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.730/0.730/0.730 depth 0.000  lift 0.00 R -225/920/-460 -
+100693 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/920/-460 -
+100694 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/920/-460 -
+100695 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/920/-460 -
+100696 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.695/0.695/0.695 depth 0.000  lift 0.00 R -225/921/-460 -
+100697 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/921/-460 -
+100698 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/921/-460 -
+100699 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/921/-460 -
+100700 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.650/0.650/0.650 depth 0.000  lift 0.00 R -225/922/-460 -
+100701 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100702 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100703 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100704 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.598/0.598/0.598 depth 0.000  lift 0.00 R -225/922/-460 -
+100705 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100706 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100707 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/922/-460 -
+100708 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.538/0.538/0.538 depth 0.000  lift 0.00 R -225/923/-460 -
+100709 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100710 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100711 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100712 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.472/0.472/0.472 depth 0.000  lift 0.00 R -225/923/-460 -
+100713 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100714 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100715 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/923/-460 -
+100716 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.399/0.399/0.399 depth 0.000  lift 0.00 R -225/924/-460 -
+100717 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/924/-460 -
+100718 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/924/-460 -
+100719 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.000  lift 0.00 R -225/924/-460 -
+100720 idle action/faceAt/applyFace/applyBody/shoulders/breath 0.322/0.322/0.322 depth 0.000  lift 0.00 R -225/924/-460 -
+3 {
+  samples: 212,
+  own: 2.5182573170744433,
+  won: 2.7497352456005126,
+  drift: 0,
+  reach: 96.59890166297733,
+  contact: 29.58439445775089,
+  carry: 16
+}
+
+stdout | tests/B16948/arm.test.ts > Sal right arm, night.first seed 1987
+9932 deal action/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.273 stack.Donnie.14 sal_jacket:2321 lift 5.73 R 2/891/-279 -
+26488 deal action/faceAt/applyFace/applyBody/shoulders/breath 17.969/0.000/12.973 depth 0.000  lift 0.00 R 19/894/-285 -
+26492 deal action/faceAt/applyFace/applyBody/shoulders/breath 18.080/8.335/60.773 depth 2.540 stack.Donnie.4 sal_jacket:2321 lift 9.46 R 2/891/-279 -
+26496 deal action/faceAt/applyFace/applyBody/shoulders/breath 19.829/0.115/15.156 depth 0.000  lift 0.00 R -15/883/-273 -
+26500 deal action/faceAt/applyFace/applyBody/shoulders/breath 28.893/0.000/25.968 depth 0.000  lift 0.00 R -40/889/-287 -
+26504 deal action/faceAt/applyFace/applyBody/shoulders/breath 28.520/0.000/27.575 depth 0.000  lift 0.00 R -65/889/-300 -
+27400 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 0.000/0.000/0.000 depth 0.332 stack.Sal.14 sal_jacket:2335 lift 0.33 R -287/806/262 -
+27404 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 10.879/0.000/10.217 depth 0.000  lift 0.00 R -290/799/271 -
+27408 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 8.526/0.000/7.617 depth 0.000  lift 0.00 R -291/792/276 -
+27412 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 6.688/0.000/5.268 depth 0.000  lift 0.00 R -292/786/277 -
+27416 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 7.500/0.000/5.061 depth 0.000  lift 0.00 R -292/779/277 -
+27420 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 22.500/0.000/15.560 depth 1.638 stack.Sal.14 sal_body:132 lift 20.51 R -292/756/277 -
+27424 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 35.533/0.000/33.644 depth 2.682 stack.Sal.14 sal_body:130 lift 38.74 R -289/764/243 -
+27428 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 39.765/0.000/36.702 depth 1.285 stack.Sal.14 sal_jacket:2374 lift 30.59 R -286/772/204 -
+27432 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 43.406/0.000/39.200 depth 2.720 stack.Sal.14 sal_body:3791 lift 21.50 R -283/780/162 -
+27436 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 46.460/0.000/46.034 depth 2.394 stack.Sal.14 sal_body:178 lift 13.38 R -280/788/116 -
+27440 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 48.933/0.000/53.892 depth 1.628 stack.Sal.14 sal_body:167 lift 1.63 R -276/795/68 -
+27444 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 50.829/0.000/113.514 depth 0.000  lift 0.00 R -272/802/17 -
+27448 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 52.157/0.000/51.618 depth 0.000  lift 0.00 R -268/808/-34 -
+27452 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 52.920/0.000/52.414 depth 2.581 stack.You.12 sal_body:3770 lift 2.58 R -264/813/-87 -
+27456 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 53.124/0.000/53.159 depth 2.873 stack.You.12 sal_jacket:2375 lift 27.71 R -260/817/-140 -
+27460 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 52.771/0.000/53.448 depth 2.966 stack.You.9 sal_jacket:2507 lift 26.95 R -256/819/-192 -
+27464 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 51.864/0.000/53.191 depth 2.922 stack.You.9 sal_body:1180 lift 22.42 R -253/821/-244 -
+27468 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 50.403/0.000/59.572 depth 2.912 stack.Vince.9 sal_body:3772 lift 25.17 R -249/822/-294 -
+27472 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 48.388/0.000/68.974 depth 2.944 stack.Donnie.4 sal_body:167 lift 9.06 R -245/822/-342 -
+27476 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 45.816/0.000/49.925 depth 2.152 stack.You.12 sal_body:689 lift 3.85 R -242/821/-388 -
+27480 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 42.685/0.000/40.281 depth 2.759 stack.You.12 sal_body:693 lift 5.67 R -238/819/-431 -
+27484 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 38.993/0.000/34.186 depth 2.144 stack.You.9 sal_body:689 lift 2.14 R -235/816/-469 -
+27488 break a roll action/take/faceAt/applyFace/applyBody/shoulders/breath 44.064/0.000/10.398 depth 0.000  lift 0.00 R -229/857/-484 -
+27492 fold action/faceAt/applyFace/applyBody/shoulders/breath 50.518/11.899/45.733 depth 0.000  lift 0.00 R -226/904/-466 -
+27496 fold action/faceAt/applyFace/applyBody/shoulders/breath 5.264/0.734/5.438 depth 0.000  lift 0.00 R -226/900/-469 -
+27500 fold action/faceAt/applyFace/applyBody/shoulders/breath 5.800/0.256/4.139 depth 0.000  lift 0.00 R -226/895/-471 -
+27504 fold action/faceAt/applyFace/applyBody/shoulders/breath 4.453/0.529/6.096 depth 0.000  lift 0.00 R -224/897/-468 -
+27508 fold action/faceAt/applyFace/applyBody/shoulders/breath 10.003/0.462/14.691 depth 0.000  lift 0.00 R -220/904/-462 -
+1987 {
+  samples: 134,
+  own: 2.719723383983183,
+  won: 2.965871405135376,
+  drift: 0,
+  reach: 0,
+  contact: 0,
+  carry: 0
+}
+
+ ❯  unit  tests/B16948/arm.test.ts (3 tests | 3 failed) 122372ms
+   × Sal right arm, night.first seed 2 40200ms
+   × Sal right arm, night.first seed 3 68634ms
+   × Sal right arm, night.first seed 1987 13536ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16948/arm.test.ts > Sal right arm, night.first seed 2
+AssertionError: expected 2.438473853045406 to be less than or equal to 2
+ ❯ tests/B16948/arm.test.ts:107:20
+    105|   console.log(id, { samples, own, won, drift, reach, contact, carry });
+    106|   expect(samples).toBeGreaterThan(100);
+    107|   expect.soft(own).toBeLessThanOrEqual(2);
+       |                    ^
+    108|   expect.soft(won).toBeLessThanOrEqual(2);
+    109|   expect.soft(drift).toBeLessThanOrEqual(0.01);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL   unit  tests/B16948/arm.test.ts > Sal right arm, night.first seed 2
+AssertionError: expected 0.0400072607582883 to be less than or equal to 0.01
+ ❯ tests/B16948/arm.test.ts:109:22
+    107|   expect.soft(own).toBeLessThanOrEqual(2);
+    108|   expect.soft(won).toBeLessThanOrEqual(2);
+    109|   expect.soft(drift).toBeLessThanOrEqual(0.01);
+       |                      ^
+    110|   if (id === "3") {
+    111|     expect(carry).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL   unit  tests/B16948/arm.test.ts > Sal right arm, night.first seed 3
+AssertionError: expected 2.5182573170744433 to be less than or equal to 2
+ ❯ tests/B16948/arm.test.ts:107:20
+    105|   console.log(id, { samples, own, won, drift, reach, contact, carry });
+    106|   expect(samples).toBeGreaterThan(100);
+    107|   expect.soft(own).toBeLessThanOrEqual(2);
+       |                    ^
+    108|   expect.soft(won).toBeLessThanOrEqual(2);
+    109|   expect.soft(drift).toBeLessThanOrEqual(0.01);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL   unit  tests/B16948/arm.test.ts > Sal right arm, night.first seed 3
+AssertionError: expected 2.7497352456005126 to be less than or equal to 2
+ ❯ tests/B16948/arm.test.ts:108:20
+    106|   expect(samples).toBeGreaterThan(100);
+    107|   expect.soft(own).toBeLessThanOrEqual(2);
+    108|   expect.soft(won).toBeLessThanOrEqual(2);
+       |                    ^
+    109|   expect.soft(drift).toBeLessThanOrEqual(0.01);
+    110|   if (id === "3") {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL   unit  tests/B16948/arm.test.ts > Sal right arm, night.first seed 3
+AssertionError: expected 96.59890166297733 to be less than or equal to 60
+ ❯ tests/B16948/arm.test.ts:112:24
+    110|   if (id === "3") {
+    111|     expect(carry).toBeGreaterThan(0);
+    112|     expect.soft(reach).toBeLessThanOrEqual(STEPS.stepMostM * 1000);
+       |                        ^
+    113|     expect.soft(contact).toBeLessThanOrEqual(STEPS.touchMostM * 1000);
+    114|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL   unit  tests/B16948/arm.test.ts > Sal right arm, night.first seed 1987
+AssertionError: expected 2.719723383983183 to be less than or equal to 2
+ ❯ tests/B16948/arm.test.ts:107:20
+    105|   console.log(id, { samples, own, won, drift, reach, contact, carry });
+    106|   expect(samples).toBeGreaterThan(100);
+    107|   expect.soft(own).toBeLessThanOrEqual(2);
+       |                    ^
+    108|   expect.soft(won).toBeLessThanOrEqual(2);
+    109|   expect.soft(drift).toBeLessThanOrEqual(0.01);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL   unit  tests/B16948/arm.test.ts > Sal right arm, night.first seed 1987
+AssertionError: expected 2.965871405135376 to be less than or equal to 2
+ ❯ tests/B16948/arm.test.ts:108:20
+    106|   expect(samples).toBeGreaterThan(100);
+    107|   expect.soft(own).toBeLessThanOrEqual(2);
+    108|   expect.soft(won).toBeLessThanOrEqual(2);
+       |                    ^
+    109|   expect.soft(drift).toBeLessThanOrEqual(0.01);
+    110|   if (id === "3") {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  19:20:42
+   Duration  126.79s (transform 3.40s, setup 0ms, import 4.25s, tests 122.37s, environment 0ms)
