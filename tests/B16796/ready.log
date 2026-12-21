@@ -1,0 +1,30 @@
+/AGENTS.md
+/kit/
+/package*.json
+/tests/B16767/
+/tsconfig.json
+/.gitignore
+/vite.config.ts
+/index.html
+/config/
+/src/
+/tools/
+/tests/
+/script/
+/sound/
+/parts/*.ts
+/parts/*.json
+/pipeline/**/*.ts
+/pipeline/**/*.mjs
+/pipeline/**/*.json
+/public/
+/audio/FORMAT.json
+/audio/music/source/
+/parts/*.mjs
+0fccac00ec4e171909edb92ce905c5602b2c88be
+3c89f091ad92a2ce77190264fac83abe0aebaeb5
+3c89f091ad92a2ce77190264fac83abe0aebaeb5
+   3835 H
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8879341568 17248460800  34% /
+Mon Dec 21 17:23:50 UTC 2026

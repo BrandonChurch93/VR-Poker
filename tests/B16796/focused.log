@@ -1,0 +1,291 @@
+Mon Dec 21 17:23:56 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8879329280 17248473088  34% /
+0fccac00ec4e171909edb92ce905c5602b2c88be
+3c89f091ad92a2ce77190264fac83abe0aebaeb5
+3c89f091ad92a2ce77190264fac83abe0aebaeb5
+CLEAN
+tsc exit 0
+Mon Dec 21 17:24:05 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8879333376 17248468992  34% /
+0fccac00ec4e171909edb92ce905c5602b2c88be
+3c89f091ad92a2ce77190264fac83abe0aebaeb5
+3c89f091ad92a2ce77190264fac83abe0aebaeb5
+CLEAN
+
+ RUN  v4.1.12 <repo>
+
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > plays nothing, and does not wake the audio, before the press 157ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > wakes the audio in the press and plays from then on 31ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > opens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2) 21ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > is silent again when the player stands up, and plays again at the next press 31ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > holds a browser's audio that runs without a press until the press 3ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > starts no source for a capture's world, though the log is written all the same 20ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > makes no audio context at all where the page never asks for the sound, as a capture does not 9ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > reads a line's length for a capture from the list alone, the same as live play has it 5ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > leaves the log untouched: the night played live gives the log of the night captured 168ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > places a voice at the man's mouth and the beds at their things; the room tone is everywhere 17ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > moves the listener with the player's head 31ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > follows a sound carried in a hand 28ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > sets no level on a bus: the four stand at 1, and the row's own gain carries the level of its class 10ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is 15ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > holds a line under mix.truePeakMaxDb by its listed peak, and counts it (decision B50) 16ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > turns the table's sounds down by mix.voiceOverRestMinDb while a voice sounds, and back after 28ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a line to mix.voiceLufs from its measured loudness, and plays a sound at the level in its row 23ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > plays the piece the row names 35ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > loops a bed between the list's loop points 18ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > stops a line that is cut off, and lets go of what has ended 40ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > holds a line that is fetched and not decoded, decodes it, and starts it at its own first sample 21ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > makes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file 10ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > skips a sound whose file is not loaded, counts it, and goes on 13ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the radio as one small speaker: one channel, a narrow band, from its place 21ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57) 385ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list of sounds > gives a file's address in each set from the lead's shape 4ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list of sounds > is read without a throw, whatever came off the wire, and names what it left out 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list of sounds > gives a line's length from the measured length stored with its file 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list of sounds > ranks a sound's pieces from the softest to the hardest by their measured peak 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > is the beds, the played sounds of the game's own, the first night's lines and the game's other sounds, then the rest 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > reads the packed replies before any wait on the effects (first set) 5ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > reads the packed replies before any wait on the effects (second set) 3ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > gets every Lou reply right after the introduction without holding Sit down for a reply 2ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > asks the site for the files in that order, after the list and the probe 2ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > puts the game's own sounds that a line of the code plays ahead of the first night's lines, and leaves the sounds nothing plays yet behind them (the lead's B2484 (2)) 4ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > holds as going ahead every sound of rank 2 or 3 that a line of the code plays, and beside them only the street's three (the lead's B2484 (2)) 1302ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it 21ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > feeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36) 174ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > takes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4) 3ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > names each row it counts late, with why: past its file's end, or read too long after its tick (the manager's call 191, M101) 7ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > gives a sample under mix.truePeakMaxDb back as it is, and never passes its ceiling 101ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > asks for every played effect of rank 2 or 3 after the ten opening lines and before other dialogue, at up to 311,429 ms on a line held to 0.35 files a second 214ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > starts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > is one fixed table between the master and the output, made from the config and the tuning alone 42ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where the browser cannot run it, the graph is master -> curve as before, and the stats line says so 3ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads before "Sit down", the graph is master -> limiter -> curve -> output, with nothing round it 6ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program does not load, the graph is master -> curve as before, and the stats line says why 5ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program fails on the sound's thread, it is taken out at once and the curve stands alone 7ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads only after "Sit down", it is not put in under a sound: the curve alone until the next "Sit down" 30ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts nothing under the threshold, and nothing at it 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts one hold for samples close together, how long it lasted, and how deep the highest sample was taken 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts a stretch handed over twice once, and says how much it never saw 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > reads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line 9ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > M37: the stats take a reading of their own when they are asked for: what came since the last drawn frame is counted, or told as not seen 5ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > keeps no count on a player made without the guard, and says so 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: while the page lives (the control) > first play: a wordless sound wanted before its turn is the next file asked for, and loads on one ask 10ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: while the page lives (the control) > a wordless file that failed once is asked again when its wait is over 11ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: while the page lives (the control) > brought back: a wordless file given up is asked for by nothing until it is wanted, not before the last wait is over, and then loads 4ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: the page shut down for good > a file whose load failed and waits to be asked again is asked for no more 12ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: the page shut down for good > files on their way are interrupted: no other file is asked for, and idle() and buttonReady end though files are left in the queue 2ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: the page shut down for good > files on their way that come WHOLE after the shutdown are not decoded and set off no request 3ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: the page shut down for good > a file never asked for is not asked for after the shutdown, by want, buffer, demand or begin, and its demand ends 2ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: the page shut down for good > a start waiting for its last ask of the list makes no ask when its timer comes after the shutdown, and leaves no timer 6ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > CONTROL, the page alive: a pack interrupted twice is asked again after its wait and comes 22ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > a pack interrupted earlier, its wait over after the shutdown, is asked for no more 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > a pack on its way that the shutdown interrupts is not asked for again at once 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > a pack never asked for is not asked for after the shutdown 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > where nothing was asked before it, no manifest, index, pack or prefetch is asked for after the shutdown 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > the first faces file on its way that the shutdown interrupts is not asked for again, and none is asked for anew 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > a pack the hiding interrupts is asked again at once and comes; a pack never asked for is asked for after the return 2ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > a pack that failed twice while the page was hidden is asked again after the return, when its wait is over, and comes 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > the loader on the packs' own page state: kept, the files the hiding interrupted are asked again and the whole queue loads; shut for good, it stops 11ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > the loader on the packs' own page state: a wordless file given up while the page was hidden has its asks once over at the return, and comes 6ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > empty: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 19ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > cut short: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 10ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > too long: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 18ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > interrupted: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 13ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > 503: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 11ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > the control: on a living page the same decodes come back and their files are loaded 5ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a line's decode that comes back after the shutdown gives no loaded line and no buffer, and nothing follows it 6ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a sound's decode that comes back after the shutdown gives no loaded sound and no buffer 3ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a decode that FAILS after the shutdown (a decoder closed under it) is not written down as a file that does not decode 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a line fetched and not yet decoded is given to no decoder after the shutdown, by want or by demand 5ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > the start's probe: its decode that comes back after the shutdown does not make a start that is ready 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > drops a late manifest before parsing or decoding it 2ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > drops a late probe before parsing or decoding it 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > fetches nothing but the list and the probe before it is told to begin 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > keeps music back until it is wanted, and lets it go again 6ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > brings a sound that is asked for before its place in the queue comes to the front: on a line held to 0.35 files a second its asked piece is loaded no later than 14,286 ms from the asking (the lead's B2472 (4)) 23ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night 1850ms
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 635 lines on the list, 635 with a timing, 3488 words, 0 not passed.
+
+ ✓ |unit| tests/livesound.loader.test.ts > is this line loaded > is never yes before the line's file is decoded 2ms
+ ✓ |unit| tests/livesound.loader.test.ts > is this line loaded > keeps the decoded lines inside their budget: the rest stay as they came and are decoded when wanted 2ms
+ ✓ |unit| tests/livesound.loader.test.ts > is this line loaded > lets go no line that is wanted and not yet played while its want is fresh: two wanted at once both stand, one not wanted again for 10 s is let go, a played one at once (the lead's B2359 (7), B2384 (2)) 2ms
+ ✓ |unit| tests/livesound.loader.test.ts > is this line loaded > is no for a line the list does not hold; such a line may be called and plays silent 3ms
+ ✓ |unit| tests/livesound.loader.test.ts > the button's share and a line's decode (the lead's B3654 A; B2309 (3)) > counts a line toward the button's share when its file is fetched: a decode that never comes back does not hold buttonReady(), and the decode goes on behind it 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > a file that is not there > is 'not loaded', logged once, and the rest is loaded 5ms
+ ✓ |unit| tests/livesound.loader.test.ts > a file that is not there > is logged once however often it is asked for 7ms
+ ✓ |unit| tests/livesound.loader.test.ts > a file that is not there > that does not decode is logged once too, and the game goes on 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's 139ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives no timing to a sound, to a line the list has none for, or to a timing that cannot be read 1ms
+stdout | tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > left in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site
+MEASURED left at tick 17000, back at 17400: 7 sources started in the frame of the return (bed.room_tone, bed.fan_motor, bed.neon, bed.street, bed.radio_static, radio.in_your_arms, D2.01); asked of the site since: 0; counted late 5 (was 0)
+
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the radio's own order here: a piece, the gap, the next piece 3ms
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > left in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site 665ms
+stdout | tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard
+MEASURED 12 lines said, the player away 600 ticks: decodes since the return 1; files fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched loaded
+
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard 119ms
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > is exact at the end: read at the tick its file ends a line is not decoded, read one tick before it is 90ms
+stdout | tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start
+{
+  head: 'A4.07',
+  reply: 'A4.09',
+  leadTicks: 124,
+  ready: true,
+  decoded: [ 'decode-test', 'E1.04', 'A4.07', 'A4.09' ],
+  starts: [
+    { when: 1.6666666666666667, offset: 0 },
+    { when: 3.7333333333333334, offset: 0 }
+  ],
+  waiting: 0
+}
+
+stdout | tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start
+{
+  head: 'A10.22',
+  reply: 'A10.22a',
+  leadTicks: 195,
+  ready: true,
+  decoded: [ 'decode-test', 'E1.04', 'A10.22', 'A10.22a' ],
+  starts: [
+    { when: 1.6666666666666667, offset: 0 },
+    { when: 4.916666666666667, offset: 0 }
+  ],
+  waiting: 0
+}
+
+ ✓ |unit| tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start 139ms
+ ✓ |unit| tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start 5ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: full 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: cut 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: silent 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: capture 2ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: hidden 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: stand 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: other 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A12.09 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A13.01 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > a speculative large result cannot displace the opener or poison readiness 5ms
+ ✓ |unit| tests/B16788/lead.test.ts > a speculative reject result cannot displace the opener or poison readiness 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > a pending decode joins actual demand once without holding the page 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > ordinary demand takes its space back before any real line is evicted 3ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > leaves capture, the lobby, and a context suspended elsewhere alone 135ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > keeps the graph, cursor, live sources and player, even on duplicate events 21ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > waits for a pending Sit down, but not after cancellation 16ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > coalesces show/hide behind a suspend, then a hide behind a resume 4ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > restores a late pause only if still seated and visible 8ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > never resumes after shutdown, even with a return in flight 0ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > does not own a rejected pause; retries a refused resume in the next visible press 6ms
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop
+{
+  reason: 'stop',
+  tick: 127,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop 124ms
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace
+{
+  reason: 'replace',
+  tick: 127,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent
+{
+  reason: 'silent',
+  tick: 127,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural
+{
+  reason: 'natural',
+  tick: 210,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace 3ms
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > checks a pending frame on refusal, not before, without needing another draw 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > keeps a valid frozen reply through a mismatched stop and refused resume 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > does not retire a started held word on the frozen clock 1ms
+ ✓ |unit| tests/B16784/wake.test.ts > normal running cancellation still removes the pending reply 1ms
+stdout | tests/B16782/chain.test.ts > D1.m07 protects the third turn: normal
+{
+  mode: 'normal',
+  due: [ 0, 146, 211 ],
+  times: [ 72, 187.99999999999997, 221 ],
+  last: 226.81999999999996,
+  first: 227.06,
+  gapTicks: 0.24000000000003752,
+  waiting: 0
+}
+
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 protects the third turn: normal 130ms
+stdout | tests/B16782/chain.test.ts > D1.m07 protects the third turn: sparse
+{
+  mode: 'sparse',
+  due: [ 0, 146, 211 ],
+  times: [ 72, 187.99999999999997, 221 ],
+  last: 226.81999999999996,
+  first: 227.06,
+  gapTicks: 0.24000000000003752,
+  waiting: 0
+}
+
+stdout | tests/B16782/chain.test.ts > B12.m01 protects the third turn: normal
+{
+  mode: 'normal',
+  due: [ 0, 148, 438 ],
+  times: [ 90, 193, 462 ],
+  last: 463.59999999999997,
+  first: 463.8,
+  gapTicks: 0.20000000000004547,
+  waiting: 1
+}
+
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 protects the third turn: sparse 4ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 does not defer the third turn: cancel 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 does not defer the third turn: silent 2ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 does not defer the third turn: other 2ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 does not defer the third turn: interrupt 2ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 does not defer the third turn: caughtUp 2ms
+ ✓ |unit| tests/B16782/chain.test.ts > D1.m07 leaves the decoded exchange on time 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 protects the third turn: normal 4ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 does not defer the third turn: cancel 6ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 does not defer the third turn: silent 2ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 does not defer the third turn: other 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 does not defer the third turn: interrupt 2ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 does not defer the third turn: caughtUp 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12.m01 leaves the decoded exchange on time 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > a scripted B2.02 cut-in stays put 2ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12 tail with no verified causal speech chain: ordinary 3ms
+ ✓ |unit| tests/B16782/chain.test.ts > B12 tail with no verified causal speech chain: unchecked 5ms
+
+ Test Files  8 passed (8)
+      Tests  153 passed (153)
+   Start at  17:24:08
+   Duration  8.37s (transform 3.40s, setup 0ms, import 8.03s, tests 6.94s, environment 1ms)
+
+focused exit 0
+Mon Dec 21 17:24:16 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8879407104 17248395264  34% /
+0fccac00ec4e171909edb92ce905c5602b2c88be
+3c89f091ad92a2ce77190264fac83abe0aebaeb5
+3c89f091ad92a2ce77190264fac83abe0aebaeb5
+CLEAN
