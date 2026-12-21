@@ -1,0 +1,73 @@
+Mon Dec 21 14:42:33 UTC 2026
+B16478 start 2: offline. Estimate 360s limit 720s; reserve 5 GiB + 1 GiB projected.
+5c0e7f482825eeaf9e1fcd77247d7f638a3dc3f0
+2bb08a31e071f7fb9752b5d5d8248b24db7cf3c8
+git version 2.53.0
+false
+v20.20.2
+Detached: 15 /15
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9650249728 16477552640  37% /
+/dev/root      26412470272 9650249728 16477552640  37% /
+npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit=0
+Mon Dec 21 14:42:44 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9650253824 16477548544  37% /
+/dev/root      26412470272 9650253824 16477548544  37% /
+node_modules/.bin/vitest run --project unit tests/pipeline.mouth.bytes.test.ts --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace/dc16478
+
+stdout | tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > donnie rough: built again from the head pair of 135e5952, the sha256 is the record's and the landed file's
+donnie rough input f0d383e0fa026fc173f10d6f9b2f808a7363e05762c07960d010ede41628c9e9 built 58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1 record 58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1
+
+ ✓ |unit| tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > donnie rough: built again from the head pair of 135e5952, the sha256 is the record's and the landed file's 6385ms
+stdout | tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > donnie film: built again from the head pair of 135e5952, the sha256 is the record's and the landed file's
+donnie film input e96c48a2d0099d13099571dac0a2828c3044911bf5ce2c5471924f07a0510c9c built 80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327 record 80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327
+
+ ✓ |unit| tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > donnie film: built again from the head pair of 135e5952, the sha256 is the record's and the landed file's 51263ms
+stdout | tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+sal rough input c48cb2a35a492ff10e63034ad7eefe29052fad5e82354518a53f09148b4e81b1 built e9947cac015a56b8273123eb0056f75b7e12db1c74a22e1c514fedbe4b8a8434 record e9947cac015a56b8273123eb0056f75b7e12db1c74a22e1c514fedbe4b8a8434
+sal film input d8ca9014976f53408dfd19e462cf0fc80789f165d39059f50c7575bd9d47224c built 120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c record 120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c
+Python 3.14.8 numpy 2.5.5 Pillow 13.0.0 libjpeg-turbo 3.2.0 zlib 1.3.1
+fresh-fit film a523cca8ba4c20284e2ed9b0b15af14337408967 generated 5378748 120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c expected 5378748 120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c
+fresh-fit rough a523cca8ba4c20284e2ed9b0b15af14337408967 generated 3354136 e9947cac015a56b8273123eb0056f75b7e12db1c74a22e1c514fedbe4b8a8434 expected 3354136 e9947cac015a56b8273123eb0056f75b7e12db1c74a22e1c514fedbe4b8a8434
+trial rough ca90e5df406b3e84b5cfb1434a608ff5556b7289 dd1b3f4bb5bc5631f4d8c229f62a1d69e22e6024 ddf252459e044811107583e114223658738c665673c621d1556643971a6944a3
+trial rough b7e730e81622afb33438990c35182f59eccf7740 b59334b237ed18fcf7521fc79da5e8e2dc231a6a 83429ccd0b6c3bfd1168a6cfddf03f009aed67b8b8759c0e9c00b26f9257f8f3
+trial film 8739fea9679ddf7cab8d99bc18bfed069ec419d9 915682a6879611a788a79f7b76da99b3a8fa4624 3bec2d61f81c3c14cfa5859a56c5c49bad770de121044849891bc1101e4c90af
+trial film 12462df04b42f1ed643d1d90c858ee2ed434d1f0 a951a97bda5ea38369792f477a62746b97e8bd9a 67c0e05f5d90ee21184d0244c2851c06215dbaf449752e015d8b56b24b18b32c
+trial film 28222294e887cb70ce65793dcc8899f4126b9f49 21dcf49bb1c11836741f71a9f91299fc03e590cf 1a8fcf975cc229a8681c49a2efbf17e01f2e69245690dfaf2d12427ea52ef131
+carry b59334b2 jawOpen 14 exact-rest skin vertices
+carry b59334b2 sal_laughUpperLip 19 exact-rest skin vertices
+flap rough 173fd3f9a4c1c2cf0ebac7c58d7af83948ce5bc6 generated 3359724 a25104b6fcfe7a826bdc047ff6287a7fc4734a2a17c868cae6f0a95b5677bf8e expected 3359724 a25104b6fcfe7a826bdc047ff6287a7fc4734a2a17c868cae6f0a95b5677bf8e
+normal 29 texels; JPEG 281009
+normal film aabb19bd0ebf4aecc3f510733bce727c4965e758 generated 5451236 5356fb21a9c7558ccd6438ff29f1dc0c291e8e3065c57fcfdaee19ff20dd6583 expected 5451236 5356fb21a9c7558ccd6438ff29f1dc0c291e8e3065c57fcfdaee19ff20dd6583
+upper-only jaw/laugh counts [26, 4]
+align rough 5f2a92a9c62d12795f55d9f2d5600a96a05dd3ef generated 3397200 ffcee66d0c2474eefa6616b4c713fdb3276b7f6dd5084ef7508c1f22024e1b9d expected 3397200 ffcee66d0c2474eefa6616b4c713fdb3276b7f6dd5084ef7508c1f22024e1b9d
+carry 21dcf49b mouthSmileLeft 107 exact-rest skin vertices
+carry 21dcf49b mouthSmileRight 109 exact-rest skin vertices
+lids film 3596bfb5ec8e4540e8b4da964e24c5e69075ff0e generated 5451236 5ca16388881d0c7c64130ebd683f99e0af9bbab2435a95bea4cdf9e68f2b1251 expected 5451236 5ca16388881d0c7c64130ebd683f99e0af9bbab2435a95bea4cdf9e68f2b1251
+film brow 60 texels; JPEG q/sub/bytes 93 2 562753
+brow film 023fffa224f4b92a8fa4f8780f717ed4c2088a86 generated 5451236 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351 expected 5451236 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351
+rough brow 5 texels; PNG 569893
+brow rough a09de37706935bf84f875fe39db1acb01dfda758 generated 3397200 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54 expected 3397200 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54
+
+sal rough: final b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54 matches HEAD and working; rejected one-bit and fit-only
+sal film: final a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351 matches HEAD and working; rejected one-bit and fit-only
+
+ ✓ |unit| tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's 104029ms
+ ✓ |unit| tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's 31ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  14:42:46
+   Duration  161.93s (transform 32ms, setup 0ms, import 46ms, tests 161.71s, environment 0ms)
+
+vitest exit=0
+Detached: 15 /15
+Mon Dec 21 14:45:29 UTC 2026
