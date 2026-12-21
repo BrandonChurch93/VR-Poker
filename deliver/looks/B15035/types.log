@@ -1,0 +1,2 @@
+tests/room.build.test.ts(6,23): error TS2307: Cannot find module '../parts/PARTS.json' or its corresponding type declarations.
+tests/room.shapes.test.ts(9,23): error TS2307: Cannot find module '../parts/PARTS.json' or its corresponding type declarations.

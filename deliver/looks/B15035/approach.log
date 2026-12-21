@@ -1,0 +1,35 @@
+b536e9801e550e7c1e1b5d31f5730071dbca3237
+c6e3589dbf7cee820b63a39ed8ac957e04bfab27
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 18174144   7341288  72% /
+Mon Dec 21 00:54:00 UTC 2026
+node_modules/.bin/vitest run --project unit tests/B15035 --maxWorkers=1 --reporter=verbose --no-color
+
+ RUN  v4.1.12 /home/user/workspace/paired-b15035
+
+stdout | tests/B15035/served-pair.test.ts > served dice stay together through a controller turn and put-down: left
+FREE_CONTACT {"side":"left","tier":"film","tick":958,"inputTick":957,"phase":"approach","id":"bought.1","asleep":true,"where":"table","p":[0.186,0.748,0.10039230484541325],"q":[0,0.8660254037844386,0,0.5000000000000001],"wrist":{"p":[0.1308553,0.7950515,0.1666506],"q":[0.0730432,-0.2223537,0.0167079,0.9720825]},"pinch":0.5,"curl":[0.465,0.5469231,0.5,0.5,0.5],"deepest":0.292436990081189,"thumb":11.714269496431546,"index":-0.292436990081189,"worst":{"finger":1,"tip":true,"center":[0.20104633264964067,0.7573591476153446,0.09223992301935618],"radius":0.0095}}
+FREE_CONTACT {"side":"left","tier":"film","tick":958,"inputTick":957,"phase":"approach","id":"bought.1.2","asleep":true,"where":"table","p":[0.174,0.748,0.07960769515458674],"q":[0,0.8660254037844386,0,0.5000000000000001],"wrist":{"p":[0.1308553,0.7950515,0.1666506],"q":[0.0730432,-0.2223537,0.0167079,0.9720825]},"pinch":0.5,"curl":[0.465,0.5469231,0.5,0.5,0.5],"deepest":1.2595459819665245,"thumb":20.137294054581027,"index":9.362912616705943,"worst":{"finger":2,"tip":false,"center":[0.18799695284825174,0.7590040939294354,0.06806220155005316],"radius":0.0116}}
+FREE_CONTACT {"side":"left","tier":"rough","tick":958,"inputTick":957,"phase":"approach","id":"bought.1","asleep":true,"where":"table","p":[0.186,0.748,0.10039230484541325],"q":[0,0.8660254037844386,0,0.5000000000000001],"wrist":{"p":[0.1308553,0.7950515,0.1666506],"q":[0.0730432,-0.2223537,0.0167079,0.9720825]},"pinch":0.5,"curl":[0.465,0.5469231,0.5,0.5,0.5],"deepest":0.292436990081189,"thumb":11.714269496431546,"index":-0.292436990081189,"worst":{"finger":1,"tip":true,"center":[0.20104633264964067,0.7573591476153446,0.09223992301935618],"radius":0.0095}}
+FREE_CONTACT {"side":"left","tier":"rough","tick":958,"inputTick":957,"phase":"approach","id":"bought.1.2","asleep":true,"where":"table","p":[0.174,0.748,0.07960769515458674],"q":[0,0.8660254037844386,0,0.5000000000000001],"wrist":{"p":[0.1308553,0.7950515,0.1666506],"q":[0.0730432,-0.2223537,0.0167079,0.9720825]},"pinch":0.5,"curl":[0.465,0.5469231,0.5,0.5,0.5],"deepest":1.2595459819665245,"thumb":20.137294054581027,"index":9.362912616705943,"worst":{"finger":2,"tip":false,"center":[0.18799695284825174,0.7590040939294354,0.06806220155005316],"radius":0.0116}}
+B15035 {"side":"left","start":911,"grab":959,"release":1135,"end":1267,"held":176,"closed":170,"turn":2.947006297747651,"drift":1.1238510262973915e-16,"twist":0,"rest":0.000004845413251186592,"stats":[{"id":"bought.1","worst":0.767361579447054,"tick":1120,"before":0.292436990081189,"after":-9.955131150650606,"maxThumbGap":-0.07534075315455795,"maxIndexGap":-0.07542859361324601,"closedContact":340},{"id":"bought.1.2","worst":1.0447036282376487,"tick":959,"before":1.2595459819665245,"after":-17.27447773832391,"maxThumbGap":3.531676064558056,"maxIndexGap":3.531607220967769,"closedContact":340}],"final":[["table",true,6],["table",true,5]]}
+
+ ✓ |unit| tests/B15035/served-pair.test.ts > served dice stay together through a controller turn and put-down: left 3363ms
+stdout | tests/B15035/served-pair.test.ts > served dice stay together through a controller turn and put-down: right
+FREE_CONTACT {"side":"right","tier":"film","tick":950,"inputTick":949,"phase":"approach","id":"bought.1","asleep":true,"where":"table","p":[0.186,0.748,0.10039230484541325],"q":[0,0.8660254037844386,0,0.5000000000000001],"wrist":{"p":[0.2083174,0.7950515,0.1836571],"q":[0.0749268,0.0087287,-0.0006559,0.9971506]},"pinch":0.5,"curl":[0.465,0.5469231,0.5,0.5,0.5],"deepest":0.4047225006241998,"thumb":11.641013994369095,"index":-0.4047225006241998,"worst":{"finger":1,"tip":true,"center":[0.17575244423401273,0.7573591367045082,0.08668672977054658],"radius":0.0095}}
+FREE_CONTACT {"side":"right","tier":"film","tick":950,"inputTick":949,"phase":"approach","id":"bought.1.2","asleep":true,"where":"table","p":[0.174,0.748,0.07960769515458674],"q":[0,0.8660254037844386,0,0.5000000000000001],"wrist":{"p":[0.2083174,0.7950515,0.1836571],"q":[0.0749268,0.0087287,-0.0006559,0.9971506]},"pinch":0.5,"curl":[0.465,0.5469231,0.5,0.5,0.5],"deepest":8.140863273817402,"thumb":12.009306053967014,"index":-8.140863273817402,"worst":{"finger":1,"tip":true,"center":[0.17575244423401273,0.7573591367045082,0.08668672977054658],"radius":0.0095}}
+FREE_CONTACT {"side":"right","tier":"rough","tick":950,"inputTick":949,"phase":"approach","id":"bought.1","asleep":true,"where":"table","p":[0.186,0.748,0.10039230484541325],"q":[0,0.8660254037844386,0,0.5000000000000001],"wrist":{"p":[0.2083174,0.7950515,0.1836571],"q":[0.0749268,0.0087287,-0.0006559,0.9971506]},"pinch":0.5,"curl":[0.465,0.5469231,0.5,0.5,0.5],"deepest":0.4047225006241998,"thumb":11.641013994369095,"index":-0.4047225006241998,"worst":{"finger":1,"tip":true,"center":[0.17575244423401273,0.7573591367045082,0.08668672977054658],"radius":0.0095}}
+FREE_CONTACT {"side":"right","tier":"rough","tick":950,"inputTick":949,"phase":"approach","id":"bought.1.2","asleep":true,"where":"table","p":[0.174,0.748,0.07960769515458674],"q":[0,0.8660254037844386,0,0.5000000000000001],"wrist":{"p":[0.2083174,0.7950515,0.1836571],"q":[0.0749268,0.0087287,-0.0006559,0.9971506]},"pinch":0.5,"curl":[0.465,0.5469231,0.5,0.5,0.5],"deepest":8.140863273817402,"thumb":12.009306053967014,"index":-8.140863273817402,"worst":{"finger":1,"tip":true,"center":[0.17575244423401273,0.7573591367045082,0.08668672977054658],"radius":0.0095}}
+B15035 {"side":"right","start":911,"grab":951,"release":1118,"end":1244,"held":167,"closed":161,"turn":3.133458795139492,"drift":7.167840390867701e-17,"twist":4.2146848510894035e-8,"rest":0.00014488809709907222,"stats":[{"id":"bought.1","worst":0.7673446094152298,"tick":994,"before":0.4047225006241998,"after":-9.955097578375687,"maxThumbGap":-0.07533920051352137,"maxIndexGap":-0.07544578385675071,"closedContact":322},{"id":"bought.1.2","worst":0.22751164804052024,"tick":988,"before":8.140863273817402,"after":-2.213158129205063,"maxThumbGap":3.531684829545148,"maxIndexGap":3.5315994884256954,"closedContact":322}],"final":[["table",true,6],["table",true,5]]}
+
+ ✓ |unit| tests/B15035/served-pair.test.ts > served dice stay together through a controller turn and put-down: right 2714ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:54:02
+   Duration  12.72s (transform 5.27s, setup 0ms, import 6.22s, tests 6.15s, environment 0ms)
+
+
+real	0m15.450s
+user	0m16.732s
+sys	0m1.121s

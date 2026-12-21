@@ -1,0 +1,28 @@
+left film 958 approach bought.1 finger 1 mm 0.292436990081189
+left film 958 approach bought.1.2 finger 2 mm 1.2595459819665245
+left rough 958 approach bought.1 finger 1 mm 0.292436990081189
+left rough 958 approach bought.1.2 finger 2 mm 1.2595459819665245
+right film 950 approach bought.1 finger 1 mm 0.4047225006241998
+right film 950 approach bought.1.2 finger 1 mm 8.140863273817402
+right rough 950 approach bought.1 finger 1 mm 0.4047225006241998
+right rough 950 approach bought.1.2 finger 1 mm 8.140863273817402
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: free hand entered a served die before pickup or after release
+
+8 !== 0
+
+    at file:///home/user/workspace/paired-b15035/deliver/looks/B15035/free-contact.mjs:22:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 8,
+  expected: 0,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2
