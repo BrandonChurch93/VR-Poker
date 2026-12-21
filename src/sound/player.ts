@@ -438,7 +438,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     return g;
   };
 
-  // ---- the graph that never changes ----
+  // ---- shared graph; only the nodes with audio history turn over on a frozen departure ----
   const master = gainNode(0);
   // THE MASTER'S LEVEL (the manager's call M41, point 2): mix.pageMasterDb, 0 dB today. It is the one
   // number by which everything the page plays can be tried lower at Review stop 2. No level is moved by it now.
@@ -446,18 +446,18 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   // The guard (decision B74): a fixed curve between the master and the output. Under
   // mix.truePeakMaxDb it changes nothing; over it, it holds the sum of many sounds under full scale.
   // From M41 it is the last stop: the limiter stands in front of it (below).
-  const shaper = guard === true || guard === "curve" ? audio.createWaveShaper() : null;
-  /** Where the master's sound goes first: the curve's own way in, or the output. The limiter is put in front of it. */
-  let afterMaster: NodeLike = audio.destination;
-  if (shaper) {
-    // The shaper reads -1 to 1: the sum is brought down by the reach before it, and the table gives levels back.
-    const reachDown = gainNode(db(-TUNING.guardReachDb));
-    shaper.curve = guardCurve(mix.truePeakMaxDb, TUNING.guardCeilingDb, TUNING.guardReachDb, TUNING.guardPoints);
-    shaper.oversample = TUNING.guardOversample;
-    reachDown.connect(shaper);
-    shaper.connect(audio.destination);
-    afterMaster = reachDown;
-  }
+  const reachDown = guard === true || guard === "curve" ? gainNode(db(-TUNING.guardReachDb)) : null;
+  const afterMaster = reachDown ?? audio.destination;
+  const makeShaper = () => {
+    if (!reachDown) return null;
+    const node = audio.createWaveShaper();
+    node.curve = guardCurve(mix.truePeakMaxDb, TUNING.guardCeilingDb, TUNING.guardReachDb, TUNING.guardPoints);
+    node.oversample = TUNING.guardOversample;
+    reachDown.connect(node);
+    node.connect(audio.destination);
+    return node;
+  };
+  let shaper = makeShaper();
   master.connect(afterMaster);
   // The guard's count (M37): the master's two sides, each into a node that only reads. Nothing they
   // read is played: they have no output. Read once a drawn frame, in `watchGuard`.
@@ -506,6 +506,15 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     limiter.state = "off";
     limiter.why = why;
   };
+  const makeLimiter = () => {
+    const options: LimiterOptions = { threshold: db(limiterCeilingDb(mix.truePeakMaxDb)), lookSeconds: TUNING.limiterLookSeconds, releaseSeconds: TUNING.limiterReleaseSeconds, landOver: TUNING.limiterLandOver };
+    const shape = { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: "explicit", channelInterpretation: "speakers", processorOptions: options };
+    const node = audio.createWorkletNode ? audio.createWorkletNode(LIMITER_NAME, shape) : new (globalThis as unknown as { AudioWorkletNode: new (context: unknown, name: string, options: unknown) => NodeLike }).AudioWorkletNode(audio, LIMITER_NAME, shape);
+    (node as { onprocessorerror?: unknown }).onprocessorerror = () => {
+      if (limiter.node === node) dropLimiter("its program failed on the sound's thread");
+    };
+    return node;
+  };
   const loadLimiter = async (): Promise<void> => {
     if (guard !== true && guard !== "limiter") return;
     const worklet = audio.audioWorklet;
@@ -518,12 +527,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       } finally {
         URL.revokeObjectURL(address);
       }
-      const options: LimiterOptions = { threshold: db(limiterCeilingDb(mix.truePeakMaxDb)), lookSeconds: TUNING.limiterLookSeconds, releaseSeconds: TUNING.limiterReleaseSeconds, landOver: TUNING.limiterLandOver };
-      const shape = { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: "explicit", channelInterpretation: "speakers", processorOptions: options };
-      const node = audio.createWorkletNode ? audio.createWorkletNode(LIMITER_NAME, shape) : new (globalThis as unknown as { AudioWorkletNode: new (context: unknown, name: string, options: unknown) => NodeLike }).AudioWorkletNode(audio, LIMITER_NAME, shape);
-      // A program that fails on the sound's thread gives silence from then on: it is taken out at once.
-      (node as { onprocessorerror?: unknown }).onprocessorerror = () => dropLimiter("its program failed on the sound's thread");
-      limiter.node = node;
+      limiter.node = makeLimiter();
       // Joined only while nothing plays: put in under a sound, its delay would be a step in that sound.
       if (running) {
         limiter.state = "late";
@@ -548,18 +552,22 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   // stand at 1: the tail's level is the function's own gain and nothing else (mix.roomTailBelowDryDb).
   // The room is fed ONE channel. Fed two, the browser would play the left side through the left ear's
   // answer only and the right side through the right ear's.
-  const room = audio.createConvolver();
-  room.channelCount = 1;
-  room.channelCountMode = "explicit";
-  room.channelInterpretation = "speakers";
   const ears = roomEars(mix.roomReverbSeconds, audio.sampleRate, mix.roomTailBelowDryDb);
   const tail = audio.createBuffer(2, Math.max(1, ears.left.length), audio.sampleRate);
   tail.getChannelData(0).set(ears.left);
   tail.getChannelData(1).set(ears.right);
-  room.normalize = false;
-  room.buffer = tail;
   const roomReturn = gainNode(1);
-  room.connect(roomReturn);
+  const makeRoom = () => {
+    const node = audio.createConvolver();
+    node.channelCount = 1;
+    node.channelCountMode = "explicit";
+    node.channelInterpretation = "speakers";
+    node.normalize = false;
+    node.buffer = tail;
+    node.connect(roomReturn);
+    return node;
+  };
+  let room = makeRoom();
   roomReturn.connect(master);
   // THE FEED (M36 point 4): a sound is sent to the room BEFORE it is given its place and before it
   // falls with distance, so the tail has no place of its own and a far sound is roomier than a near
@@ -567,6 +575,39 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   // The feed of the table's sounds is turned with them under a voice (M35): see `turnTable`.
   const feeds: Record<Exclude<Bus, "beds">, GainLike> = { voice: gainNode(1), effects: gainNode(1), radio: gainNode(1) };
   for (const feed of Object.values(feeds)) feed.connect(room);
+  // Closing the master cannot erase the room tail, lookahead or oversampling
+  // history. Swap while suspended, without burning any of the next input.
+  const clearFrozenHistory = () => {
+    const previous = room;
+    previous.disconnect();
+    room = makeRoom();
+    for (const feed of Object.values(feeds)) {
+      feed.disconnect(previous);
+      feed.connect(room);
+    }
+    if (shaper && reachDown) {
+      reachDown.disconnect(shaper);
+      shaper.disconnect();
+      shaper = makeShaper();
+    }
+    // A late node hasn't joined the graph yet, so has nothing to clear.
+    if (limiter.state === "on" && limiter.node) {
+      const old = limiter.node;
+      master.disconnect(old);
+      old.disconnect();
+      (old as { port?: { postMessage(message: string): void } }).port?.postMessage("retire");
+      try {
+        limiter.node = makeLimiter();
+      } catch (e) {
+        master.connect(afterMaster);
+        limiter.node = null;
+        dropLimiter(`it did not load: ${(e as Error)?.message ?? String(e)}`);
+        return;
+      }
+      master.connect(limiter.node);
+      limiter.node.connect(afterMaster);
+    }
+  };
   /** M35's turn: the table's sounds and what they send to the room, by one number over one time. */
   const turnTable = (to: number, seconds: number) => {
     ramp(buses.effects.gain, to, seconds);
@@ -1405,6 +1446,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         else spoken.set(v.row, v.into + (now - v.startedAt) * v.row.rate);
       }
       silence(fade);
+      if (frozen) clearFrozenHistory();
       events = null;
       cursor = 0;
       // The flag clears when the release starts, not when both ramps finish.
@@ -1587,9 +1629,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     /** What the master opens to at "Sit down": mix.pageMasterDb as a plain factor. 1 at 0 dB. */
     masterLevel,
     /** For tests and measures: the room's feeds (taken before the place), the room itself, and its return (at 0 the room is out and the mix is dry). */
-    room: { feeds, node: room, back: roomReturn },
+    room: { feeds, get node() { return room; }, back: roomReturn },
     /** For tests and measures: the guard at the master, or null when it was left out. */
-    guard: shaper,
+    get guard() { return shaper; },
     /** Settles when the limiter is in, or is known not to load (`stats().limiter`). It never rejects. A measure waits for it before it renders. */
     limiterReady,
   };

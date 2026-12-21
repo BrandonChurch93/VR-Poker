@@ -181,12 +181,20 @@ const limiterCore = ${limiterCore.toString()};
 registerProcessor(${JSON.stringify(LIMITER_NAME)}, class extends AudioWorkletProcessor {
   constructor(options) {
     super();
+    this.retired = false;
+    if (this.port) this.port.onmessage = ({ data }) => {
+      if (data === "retire") {
+        this.retired = true;
+        this.port.close();
+      }
+    };
     const o = options.processorOptions;
     this.core = limiterCore(sampleRate, o.threshold, o.lookSeconds, o.releaseSeconds, o.landOver);
     this.silence = new Float32Array(128);
     this.spare = new Float32Array(128);
   }
   process(inputs, outputs) {
+    if (this.retired) return false;
     const out = outputs[0];
     if (!out || !out[0]) return true;
     const n = out[0].length;
