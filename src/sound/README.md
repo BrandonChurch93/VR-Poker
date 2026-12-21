@@ -3,6 +3,14 @@
 The sound of the game (kit/12-SOUND.md, section 8; kit/addenda/005, road A). Nobody in the build can
 hear: nothing here says how anything sounds, only what is written, loaded, connected and started.
 
+**Owner note — BK (`9ac49975`).** The playback and mix rules below describe this source revision,
+not a hosted listening check. Keep the dated measurements and rulings as historical records.
+In particular, the B2359 notes in [PLAYED.md](PLAYED.md#what-the-lead-ruled-to-be-written-in-this-file)
+predate Vince's shipped [C1.03 recording](../../public/audio/manifest.json) (“Pace yourself.”).
+The [opening decode wait](../ui/page/button-decode.ts) now shares one 2-second limit across pending
+lines per check. It skips decoded lines and, when duration lookup is available, IDs without a listed
+duration. This is not a timeout for the whole [lobby or seating process](../ui/page/seat-ready.ts).
+
 ## The files
 
 | File | What it holds |
@@ -11,7 +19,7 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `system.ts` | The system of the slot "sound": the rows that follow from the world alone (beds, fan, radio, lines, the game's happenings) |
 | `log.ts` | `sounding(world, ctx, { id, speed or force, source or at })`: the one way a thing says it made a sound |
 | `deal.ts` | The cards dealt (M49): reads the table's `dealt` rows on every tick and sounds one piece of `cards.deal` a card, where it rests, timed to its landing |
-| `PLAYED.md` | The manager's table M49: for each of the 88 sounds of the game's own, what plays it today (file and line) or the unit and phase that will (the lead's ruling, with its number). Made by `npm run sound:played`, never by hand; `-- --check` writes nothing and says whether the file is what the tool writes now. Its counts (rows played today, rows planned, by unit and by phase) are in the file and on the tool's own lines. The count of files read is on the tool's line only (B225) |
+| `PLAYED.md` | The manager's table M49: for each of the 89 sounds of the game's own, what plays it today (file and line) or the unit and phase that will (the lead's ruling, with its number). Made by `npm run sound:played`, never by hand; `-- --check` writes nothing and says whether the file is what the tool writes now. Its counts (rows played today, rows planned, by unit and by phase) are in the file and on the tool's own lines. The count of files read is on the tool's line only (B225) |
 | `plan.json` | The plan for the sounds nothing plays today (B206, B215, B234): the thing, the unit of the seven (or, where the thing is "the man", `units`: the men's units), the phase. The lead ruled all 69 entries (B234): each is marked RULED with `ruling` (the decision's number) and, where he gave some, his own words in `lead`; an entry marked PROPOSED or UNKNOWN is a fault since then, and the tool writes nothing while there is one. Read, checked and printed by `npm run sound:played`, which also reads the kit's own table of parts (kit/03-METHOD.md) and says for each entry where its `holds` words stand: in that table first, in config/showcase.json second |
 | `DEALT.md`, `dealt/` | The counts of the cards dealt and their sounds, one line a take, then each take's table. Made by `npm run sound:dealtable -- --preset P --seed N --keep` from the records in `dealt/`, never by hand. Each line names the tree it was run on |
 | `loader.ts` | The start of addendum 005, the order of kit/02, "is this line loaded", a missing file logged once |
@@ -78,7 +86,7 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 |---|---|---|
 | voice | `kind: "line"` | to `mix.voiceLufs`, held under it by the piece's own peak so the peak stays at or under `mix.truePeakMaxDb` (B50) |
 | bed | the rows of group `beds` of sound/sounds.json, ten ids (B60) | to `mix.voiceLufs - mix.bedsBelowVoiceDb` |
-| radio | `kind: "music"` | to `mix.voiceLufs - mix.radioBelowVoiceDb`; the tape in the boombox `TUNING.tapeAboveRadioDb` over that, in the live player only (see HAND-OVER.md) |
+| radio | `kind: "music"` | to `mix.voiceLufs - mix.radioBelowVoiceDb`; the boombox tape targets `TUNING.tapeAboveRadioDb` (8 dB) above that in both the live player and the default offline mix |
 | sound | every other row, the eight other loops among them | as loud as its file |
 
 - The numbers of a piece are the list's: `lufs` (the mixer's `levelLufs` of the shipped file; a
@@ -88,8 +96,8 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
   (B61). A row with no listed loudness falls as before.
 - The mixer (`tools/mix.mjs`, `mixerGainOf`) reads `levels.ts` through tsx.
   tests/livesound.levels.test.ts fails when the two differ on a row by more than 1.5 dB.
-- The live player ducks the table's sounds `mix.voiceOverRestMinDb` under a voice; the mixer does
-  not. That is a known difference (HAND-OVER.md).
+- Both the live player and the [offline mixer](../../tools/mix.mjs) lower ordinary effects during
+  speech. The mixer's `--no-duck` switch disables that reduction. See [Under a voice](#under-a-voice-the-managers-call-m35).
 
 ## The radio
 
@@ -553,8 +561,10 @@ HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the 
 
 ## Under a voice (the manager's call M35)
 
-While a line sounds, the effects bus goes down by `mix.voiceOverRestMinDb` over
-`TUNING.duckSeconds`, and comes back the same way. "A line sounds": from the frame in which its
+While a line sounds, ordinary effects drop by `mix.voiceOverRestMinDb` (10 dB) over
+`TUNING.duckSeconds` (80 ms), then return the same way. The extinguisher tail (`ext.end`) drops
+another 8 dB. These are gain changes, not a guaranteed voice-to-background level.
+"A line sounds": from the frame in which its
 row is begun, to the first frame at or after the end of its decoded file, or its `stop` row. Which
 rows are turned is one rule for both players: `turnedDownUnderVoice` of `levels.ts` (a plain sound;
 not a bed, not the radio, not `bed.radio_static`, not `tape.hiss`).
@@ -565,8 +575,8 @@ A decoded sound is many times the size of its file. Music is fetched a piece at 
 before the radio comes to it, and let go when it has ended. Decoded lines are kept inside
 `TUNING.decodedLinesMb`: past that a line is kept as it came (`fileState` "fetched") and decoded when
 the talk comes to it (`world.talk.coming`, or the row itself); a played line is let go first. A line
-that is not decoded when its row comes is held and starts at the place in its file the night has
-come to. `loader.lineReady` is true for a fetched line; `sound.lineReady` combines `loader.lineReady`
+held for decoding starts at its own first sample if still eligible, not partway through the words.
+`loader.lineReady` is true for a fetched line; `sound.lineReady` combines `loader.lineReady`
 with any registered face-file gate and is read once by the talk at a row's start (stamping `notLoaded`
 on `world.talk.started`, which `src/sound/system.ts` marks `silent: true` on the play row so the
 player passes it over via `skip(row)` without re-asking); `isLineLoaded` is true only for a decoded
@@ -574,9 +584,10 @@ voice file.
 
 ## A row that could not play
 
-A one-shot whose file is not loaded on its tick is skipped and counted. The player keeps the first
-`TUNING.skippedKept` of them (id, piece, tick, the state of the file) and the stats line names them.
-A loop, a line or a piece of music waits for its file and starts at the place the night has come to.
+An eligible unkeyed one-shot can wait for an on-demand decode. If its wait exceeds
+`TUNING.lateSeconds` (0.25 seconds of game time), the [player](player.ts) counts it as late
+instead of playing it. Skipped rows and late rows have separate records, each limited to
+`TUNING.skippedKept`. Held loops and music seek to the current point in the night, unlike speech.
 
 ## The list's timing of a line
 
@@ -693,4 +704,3 @@ A piece that plays through a band is levelled by its loudness after that band. T
   - Row setting level and rate (`action: "set"`, `fadeTicks: 18` = 300 ms, 10 s in): level (`1 -> 0.25`) `300/300` within 1 dB (max err `0.0000 dB`, vs `13/300` and `11.30 dB` before); rate (`1 -> 2`) `300/300` within 1% (max err `8.44 Hz` = `0.778%`, vs `0/300` and `969.36 Hz` before). One real pass of `street.siren_pass` (120 rows, `fadeTicks: 0` on every `set` row): `0.0000 dB` max diff across all 12,000 1-ms steps before vs after.
   - Master at Sit down (`player.resume()`, `bedFadeSeconds = 0.5 s` = 500 ms): first Sit down at `t = 0` `500/500` within 1 dB (max err `0.168 dB`, unchanged); second Sit down at `t = 5.0 s` after `standUp` at `t = 2.0 s` `500/500` within 1 dB (max err `0.168 dB`, vs `62/500` and `57.39 dB` before).
 - Ending a night as the page ends it: `nightguard.mjs` and `takepeak.mjs` accept `--stand-up`, which calls `player.standUp()` on `endedAt` (`standUpAtTick` of `renderTake`). The first printed line and the JSON record state which ending was used. On `agent/sound-limiter` (seeds 2, 3, 1987, `--page`, THE LIST READ), every guard and limiter count with `--stand-up` is identical to the standard run; only `started` drops by 1–2 rows that fall in the 2-second tail after `endedAt`.
-
