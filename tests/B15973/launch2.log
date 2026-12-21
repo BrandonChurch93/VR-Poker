@@ -1,0 +1,290 @@
+PID=4135 PGID= 4132
+TAP version 13
+# {"name":"impact now","launch":5,"from":[-0.383,0.88,0],"decision":8,"action":"shoot his cuffs","since":8,"events":["15:Vince"],"heard":[15],"held":16,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# {"name":"next tick","launch":5,"from":[-0.28300000000000003,0.88,0],"decision":8,"action":"shoot his cuffs","since":8,"events":["14:rail","21:Vince"],"heard":[],"held":0,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# {"name":"last tick","launch":5,"from":[0.017000000000000015,0.88,0],"decision":8,"action":"shoot his cuffs","since":8,"events":["14:felt"],"heard":[],"held":0,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# {"name":"release now","launch":7,"from":[-0.183,0.88,0],"decision":8,"action":"shoot his cuffs","since":8,"events":["16:felt","22:rail"],"heard":[],"held":0,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# {"name":"receding","launch":5,"from":[0.017000000000000015,0.88,0],"decision":8,"action":"shoot his cuffs","since":8,"events":["14:felt"],"heard":[],"held":0,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# {"name":"near miss","launch":5,"from":[0.017000000000000015,0.88,0.231],"decision":8,"action":"shoot his cuffs","since":8,"events":["14:felt"],"heard":[],"held":0,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# {"name":"outside","launch":5,"from":[0.11699999999999999,0.88,0],"decision":8,"action":"shoot his cuffs","since":8,"events":[],"heard":[],"held":0,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# {"name":"spent","launch":5,"from":[0.017000000000000015,0.88,0],"decision":8,"action":"shoot his cuffs","since":8,"events":[],"heard":[],"held":0,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# {"name":"dropped then knocked","launch":5,"from":[-0.08299999999999996,0.88,0],"decision":8,"action":"shoot his cuffs","since":8,"events":["11:Vince"],"heard":[],"held":0,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# {"name":"missing head","launch":5,"from":[0.017000000000000015,0.88,0],"decision":8,"action":"shoot his cuffs","since":8,"events":[],"heard":[],"held":0,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# {"name":"jacket","launch":5,"from":[0.017000000000000015,0.88,0],"decision":8,"action":"smooth his jacket","since":8,"events":[],"heard":[],"held":0,"poses":0,"business":[1896,1835009107,259216359,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# {"name":"already started","launch":5,"from":[0.017000000000000015,0.88,0],"decision":4,"action":"shoot his cuffs","since":4,"events":[],"heard":[],"held":0,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":700}
+# {"name":"stale","launch":5,"from":[0.017000000000000015,0.88,0],"decision":8,"action":"shoot his cuffs","since":8,"events":[],"heard":[],"held":0,"poses":0,"business":[1896,2103444563,258298855,24],"variant":[447502397,1187162575,357801428,1016594768],"before":[447502397,1187162575,357801428,1016594768],"next":704}
+# Subtest: impact now
+not ok 1 - impact now
+  ---
+  duration_ms: 91.066046
+  location: '/home/user/workspace/incoming/tests/B15973/incoming.node.ts:1:1315'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    15 !== 7
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 7
+  actual: 15
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/incoming/tests/B15973/incoming.node.ts:132:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    node:internal/test_runner/harness:255:12
+    node:internal/process/task_queues:140:7
+    AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)
+  ...
+# Subtest: next tick
+not ok 2 - next tick
+  ---
+  duration_ms: 40.768733
+  location: '/home/user/workspace/incoming/tests/B15973/incoming.node.ts:1:1315'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    21 !== 8
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 8
+  actual: 21
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/incoming/tests/B15973/incoming.node.ts:132:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: last tick
+not ok 3 - last tick
+  ---
+  duration_ms: 37.25889
+  location: '/home/user/workspace/incoming/tests/B15973/incoming.node.ts:1:1315'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    -1 !== 11
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 11
+  actual: -1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/incoming/tests/B15973/incoming.node.ts:132:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: release now
+not ok 4 - release now
+  ---
+  duration_ms: 29.428755
+  location: '/home/user/workspace/incoming/tests/B15973/incoming.node.ts:1:1315'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    -1 !== 11
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 11
+  actual: -1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/incoming/tests/B15973/incoming.node.ts:132:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: receding
+ok 5 - receding
+  ---
+  duration_ms: 14.035932
+  ...
+# Subtest: near miss
+ok 6 - near miss
+  ---
+  duration_ms: 12.189663
+  ...
+# Subtest: outside
+not ok 7 - outside
+  ---
+  duration_ms: 10.186047
+  location: '/home/user/workspace/incoming/tests/B15973/incoming.node.ts:1:1315'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    -1 !== 12
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 12
+  actual: -1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/incoming/tests/B15973/incoming.node.ts:132:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: spent
+not ok 8 - spent
+  ---
+  duration_ms: 9.012818
+  location: '/home/user/workspace/incoming/tests/B15973/incoming.node.ts:1:1315'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    -1 !== 11
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 11
+  actual: -1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/incoming/tests/B15973/incoming.node.ts:132:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: dropped then knocked
+ok 9 - dropped then knocked
+  ---
+  duration_ms: 11.181298
+  ...
+# Subtest: missing head
+not ok 10 - missing head
+  ---
+  duration_ms: 7.451412
+  location: '/home/user/workspace/incoming/tests/B15973/incoming.node.ts:1:1315'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    -1 !== 11
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 11
+  actual: -1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/incoming/tests/B15973/incoming.node.ts:132:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: jacket
+not ok 11 - jacket
+  ---
+  duration_ms: 8.766275
+  location: '/home/user/workspace/incoming/tests/B15973/incoming.node.ts:1:1315'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    -1 !== 11
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 11
+  actual: -1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/incoming/tests/B15973/incoming.node.ts:132:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: already started
+not ok 12 - already started
+  ---
+  duration_ms: 8.779892
+  location: '/home/user/workspace/incoming/tests/B15973/incoming.node.ts:1:1315'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    -1 !== 11
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 11
+  actual: -1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/incoming/tests/B15973/incoming.node.ts:132:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: stale
+not ok 13 - stale
+  ---
+  duration_ms: 9.606332
+  location: '/home/user/workspace/incoming/tests/B15973/incoming.node.ts:1:1315'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    -1 !== 11
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 11
+  actual: -1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/incoming/tests/B15973/incoming.node.ts:132:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 3
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1220.268044
