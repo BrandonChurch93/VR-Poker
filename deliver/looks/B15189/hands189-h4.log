@@ -1,0 +1,12 @@
+
+> vr-poker@0.0.0 still
+> node tools/still.mjs --view hands.h4 --tier film --format 2752x1536 --preset hand.before-draw --seed 1987 --frame 0 --out ../B15189.hands.h4.png
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+Still: ../B15189.hands.h4.png
+View hands.h4, frame 0 of take hand.before-draw (seed 1987, take bfb1daee525f), tier film (16 samples), 2752x1536.
+Loaded in 9.3 s, drawn in 18.59 s. One sample: 721,300 triangles in 28 draws. Built: the page gave no count for this scene (the game's scene gives none; only the Phase 0 test scene does).
+Face shapes: the page named none for this scene (the game's scene names none; only the Phase 0 test scene does).
+Men: Sal built (film), Vince built (film), Donnie built (film). Stand-ins: the build had no register, so the count is the page's flags alone; 0 flagged on this page; 0 in all.
