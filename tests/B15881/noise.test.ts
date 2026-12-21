@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { clockNumbers, config } from "../../src/core/config";
 import { createRandom } from "../../src/core/random";
 import { emptyWorld, stillInputs, type HandSide, type Vec3 } from "../../src/core/world";
-import { makeThing, stepFreeThings } from "../../src/scenes/table/things";
+import { layAt, makeThing, stepFreeThings } from "../../src/scenes/table/things";
 import { shopSystem } from "../../src/shop/system";
 
 type Kind = "hairspray" | "tonic" | "extinguisher" | "ball";
@@ -86,6 +86,7 @@ for (const [kind, id, ground] of drops) {
     active.p = ground === "floor" ? [1.15, 1.1, .9] : [.18, 1.24, .16];
     active.where = "air";
     active.asleep = false;
+    layAt(w.things, spare, -.26, .28, spare.q);
     for (let n = 0; n < 180; n++) {
       w.things.happened.length = 0;
       stepFreeThings(w.things, ctx.clock, w.tick);
