@@ -1,0 +1,47 @@
+B15668 attempt 2 bytes free 9623187456
+Mon Dec 21 05:48:29 UTC 2026
+c00dd37406f7cf480da369af3d5b2c4471540883
+355dac9d1f34b95bac5288ac17c48cc9b57531cd
+df231251cab888ba7603b3cd97015d595d58409acc9a5c12014b53039b18fbf3  tests/B15668/layout.test.ts
+48a25289ac7357f66c9ade9ebe2d66a8338f727afca8ef4fcd62b27ac40309da  src/main.ts
+
+ RUN  v4.1.12 /home/user/workspace/B15661
+
+ ❯ |unit| tests/B15668/layout.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15668/layout.test.ts [ tests/B15668/layout.test.ts ]
+Error: Transform failed with 1 error:
+
+[PARSE_ERROR] Expected `}` but found `EOF`
+     ╭─[ B15668-listener.ts:168:8 ]
+     │
+  52 │     if (isGamePreset(preset)) {
+     │                               ┬  
+     │                               ╰── Opened here
+     │ 
+ 168 │       }
+     │        │ 
+     │        ╰─ `}` expected
+─────╯
+
+ ❯ transformWithOxc node_modules/vite/dist/node/chunks/node.js:7061:19
+ ❯ tests/B15668/layout.test.ts:22:25
+     20| const end = main.indexOf("\n    }\n  }\n  return api;", start);
+     21| if (start < 0 || end < 0) throw Error("Check main.ts listener boundari…
+     22| const listener = (await transformWithOxc(
+       |                         ^
+     23|   read("src/hands/desktop-letters.ts").replace(/^export /gm, "") + `
+     24|   document.body.dataset.page = "seated";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  05:48:32
+   Duration  6.75s (transform 4.83s, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+worker exit 1
+Mon Dec 21 05:48:39 UTC 2026
