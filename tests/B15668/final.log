@@ -1,0 +1,37 @@
+B15668 attempt 3 bytes free 9622986752 approved copy 15/15
+Mon Dec 21 05:50:24 UTC 2026
+61cec7ac02633843b54799d0e51172f84e6a475e
+fcf2239ffdb11ab5a96f3177cce3dd339d509deb
+ca46bdad4da2b710eea55d7946d94bd8319e7cdfaaf91fa420630aac0faf9d0c  tests/B15668/layout.test.ts
+4be96691862cc491f0c79169db4c1cb807697381cdfcbe3e1433903248b0300e  src/main.ts
+
+ RUN  v4.1.12 /home/user/workspace/B15661
+
+stdout | tests/B15668/layout.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B15668/layout.test.ts > stationary contact on Backquote
+{"how":"Backquote","before":{"x":0,"y":129.09375,"width":821,"height":461.8125},"after":{"x":0,"y":49.09375,"width":821,"height":461.8125},"cx":577.8322058559576,"cy":434.06394212792685,"contact":679,"down":[{"type":"move","x":0.40763024203524667,"y":-0.32075326816044125},{"type":"move","x":0.40763024203524667,"y":-0.32075326816044125},{"type":"down","shift":false}],"layout":[{"type":"cancel"}],"up":[],"presses":[],"moves":[],"over":false,"errors":[]}
+
+stdout | tests/B15668/layout.test.ts > stationary contact on resize
+{"how":"resize","before":{"x":0,"y":0,"width":1280,"height":720},"after":{"x":0,"y":129.09375,"width":821,"height":461.8125},"cx":900.8833416511884,"cy":475.4711887012745,"contact":679,"down":[{"type":"move","x":0.4076302528381348,"y":-0.3207533094618056},{"type":"move","x":0.4076302528381348,"y":-0.3207533094618056},{"type":"down","shift":false}],"layout":[{"type":"cancel"}],"up":[],"presses":[],"moves":[],"over":false,"errors":[]}
+
+stdout | tests/B15668/layout.test.ts > stationary contact on unchanged
+{"how":"unchanged","before":{"x":0,"y":0,"width":1280,"height":720},"after":{"x":0,"y":0,"width":1280,"height":720},"cx":900.8833416511884,"cy":475.4711887012745,"contact":679,"down":[{"type":"move","x":0.4076302528381348,"y":-0.3207533094618056},{"type":"move","x":0.4076302528381348,"y":-0.3207533094618056},{"type":"down","shift":false}],"layout":[],"up":[{"type":"move","x":0.4076302528381348,"y":-0.3207533094618056},{"type":"up"}],"presses":["watch.leave"],"moves":["leave"],"over":true,"errors":[]}
+
+stdout | tests/B15668/layout.test.ts > stationary contact on keyboard
+{"how":"keyboard","before":{"x":0,"y":129.09375,"width":821,"height":461.8125},"after":{"x":0,"y":49.09375,"width":821,"height":461.8125},"cx":577.8322058559576,"cy":434.06394212792685,"contact":677,"down":[{"type":"key","code":"KeyR","down":true,"shift":false}],"layout":[],"up":[{"type":"key","code":"KeyR","down":false}],"presses":["watch.seat"],"moves":[],"over":false,"errors":[]}
+
+ ✓ |unit| tests/B15668/layout.test.ts (4 tests) 16338ms
+   ✓ stationary contact on Backquote  6054ms
+   ✓ stationary contact on resize  3420ms
+   ✓ stationary contact on unchanged  2690ms
+   ✓ stationary contact on keyboard  2912ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  05:50:27
+   Duration  22.75s (transform 4.70s, setup 0ms, import 6.21s, tests 16.34s, environment 0ms)
+
+worker exit 0
+Mon Dec 21 05:50:50 UTC 2026
