@@ -81,7 +81,7 @@ const lineMouth = (row: SoundEvent, world: Readonly<World>, privateGesture = fal
 type DrawnFans = ReadonlyMap<SoundEvent, Vec3>;
 interface Voice {
   // A set replaces row, so a detached position cannot regain the private mouth.
-  gesture?: { reader: NonNullable<LiveGestures>; row: SoundEvent; release?: () => void };
+  gesture?: { reader: NonNullable<LiveGestures>; row: SoundEvent; fixed: boolean; release?: () => void };
   /** Already placed from this pickup's displayed cards. Hold that panner
    * through a skipped picture or the tail, never lend it to another voice. */
   sawFan?: boolean;
@@ -1321,10 +1321,24 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     deliveries.delete(row);
   };
 
-  const handle = (row: SoundEvent, world: Readonly<World>, continued: boolean, fans?: DrawnFans) => {
+  const handle = (row: SoundEvent, world: Readonly<World>, continued: boolean, fans?: DrawnFans, reader?: LiveGestures) => {
     // The private offer goes straight to begin(), never through a log.
     // No replayed play, stop or set may claim that key or its recording.
-    if (row.key?.startsWith("gesture:") || gestureOwners.has(row.id)) return;
+    if (row.key?.startsWith("gesture:")) {
+      // Explicit placement detaches tracking only. Keep the owner, stop
+      // callback, gain, rate and natural expiry of the approved source.
+      const v = keyed.get(row.key), g = v?.gesture;
+      if (v?.panner && g && g.reader === reader && !g.fixed && v.row === g.row && v.endsAt > audio.currentTime &&
+          row.action === "set" && row.kind === "line" && row.id === v.row.id && row.tick === world.tick - 1 &&
+          row.tick > v.row.tick && row.source === null && finiteMouth(row.at) && !row.loop && !row.silent &&
+          !row.atWord && row.gain === v.row.gain && row.rate === v.row.rate && row.take === v.row.take &&
+          row.fadeTicks === 0 && row.offsetTicks === 0) {
+        place(v.panner, row.at);
+        g.fixed = true;
+      }
+      return;
+    }
+    if (gestureOwners.has(row.id)) return;
     if (reach.take(row, world)) return;
     if (row.action === "play") {
       if (row.id === "rocket.launch" || row.id === "rocket.skitter") {
@@ -1659,7 +1673,8 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
      * listener with the player's head and the sources that are carried, and lets go of what has ended.
      */
     sync(world: Readonly<World>, gestures?: LiveGestures, xrListenerHead?: Readonly<Pose>, fans?: DrawnFans) {
-      const gesture = gestures?.read(world, running && clockOpened && audio.state === "running" && canResumeBed?.() === true);
+      const offered = gestures?.read(world, running && clockOpened && audio.state === "running" && canResumeBed?.() === true);
+      const grant = offered && gestures?.claim(world, offered), gesture = grant?.row;
       // Leave new rows unread until first start or recovery of our own pause.
       // A refused wake can leave game ticks advancing on a frozen audio clock.
       if (!running || !clockOpened) return;
@@ -1704,7 +1719,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         }
       }
       hear(xrListenerHead ?? world.hands.head);
-      for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world, continued, fans);
+      for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world, continued, fans, gestures);
       const under = reach.ready(world);
       if (under) play(under, world);
       askRows(world);
@@ -1827,7 +1842,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         } else if (v.panner && v.row.kind === "line") {
           // Keep following through a held word, not through its released fade or replacement.
           if (v.row.key === null || keyed.get(v.row.key) !== v) continue;
-          const attached = world.mode === "live" && v.gesture?.row === v.row && v.gesture.reader === gestures;
+          const attached = world.mode === "live" && v.gesture?.row === v.row && !v.gesture.fixed && v.gesture.reader === gestures;
           const at = lineMouth(v.row, world, attached);
           if (at) place(v.panner, at);
         } else if (v.panner) followDelivery(v.row, world, v.panner);
@@ -1838,7 +1853,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         const busy = [...keyed.values(), ...loose].some(v => v.bus === "voice" && !v.row.key?.startsWith("gesture:")) ||
           [...waiting.values()].some(r => r.kind === "line");
         if (busy) gestures.stop(true);
-        else if (gesture?.key && !keyed.has(gesture.key) &&
+        else if (grant && gesture?.key && !keyed.has(gesture.key) &&
             gestures.matchesFile(gesture, loader.pieces(gesture.id)[0]?.file) && begin(gesture, world, 0)) {
           const key = gesture.key, v = keyed.get(key);
           if (v?.row === gesture && v.panner && v.source.buffer) {
@@ -1854,7 +1869,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
               v.source.onended = () => { if (loose.has(v)) drop(v); };
               return true;
             });
-            v.gesture = { reader: gestures, row: gesture, release };
+            v.gesture = { reader: gestures, row: gesture, release, fixed: grant.fixed };
           }
         }
       }
