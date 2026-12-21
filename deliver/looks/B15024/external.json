@@ -1,0 +1,167 @@
+{
+  "commit": "0400f69da12acf40f970f99134dcc52422129481",
+  "status": "",
+  "site": {
+    "sha256": "dc4fece79e6c618c71078ccad5b1bce5487775cae735be6c30192c8984dd8310",
+    "files": 128,
+    "bytes": 143817961
+  },
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "events": [
+    "ready + sit enabled",
+    "click #sit"
+  ],
+  "frames": [
+    {
+      "name": "ante",
+      "sha256": "9e6c8eeddaa11e2722783ddc345722d14e9c37e14e910bd88c0f5b539ddacca6"
+    }
+  ],
+  "http": 200,
+  "ante": {
+    "initial": 8,
+    "step": 10,
+    "tick": 3008,
+    "seed": 1987,
+    "pending": {
+      "actor": "Donnie",
+      "what": "ante"
+    },
+    "view": {
+      "tick": 2839,
+      "seed": 1987,
+      "nightNumber": 1,
+      "nightOver": false,
+      "nightEndReason": null,
+      "handNumber": 1,
+      "phase": "early",
+      "stage": "ante",
+      "round": null,
+      "keysHand": false,
+      "potStacks": 0,
+      "potDollars": 0,
+      "turn": null,
+      "turnStartedTick": null,
+      "toCallStacks": 0,
+      "toCallDollars": 0,
+      "betStacks": 0,
+      "raisesMadeThisRound": 0,
+      "raisesLeftThisRound": 0,
+      "lastBetOrRaiseBy": null,
+      "betOnPlayerFirstTime": false,
+      "lastMove": null,
+      "showdown": null,
+      "seats": {
+        "Donnie": {
+          "name": "Donnie",
+          "isMan": true,
+          "dollars": 200,
+          "stacks": 20,
+          "inHand": false,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 0,
+          "cards": [],
+          "handKind": null,
+          "handName": null,
+          "strength": null,
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "You": {
+          "name": "You",
+          "isMan": false,
+          "dollars": 200,
+          "stacks": 20,
+          "inHand": false,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 0,
+          "cards": [],
+          "handKind": null,
+          "handName": null,
+          "strength": null,
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "Vince": {
+          "name": "Vince",
+          "isMan": true,
+          "dollars": 200,
+          "stacks": 20,
+          "inHand": false,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 0,
+          "cards": [],
+          "handKind": null,
+          "handName": null,
+          "strength": null,
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "Sal": {
+          "name": "Sal",
+          "isMan": true,
+          "dollars": 200,
+          "stacks": 20,
+          "inHand": false,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 0,
+          "cards": [],
+          "handKind": null,
+          "handName": null,
+          "strength": null,
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        }
+      },
+      "order": [
+        "Donnie",
+        "You",
+        "Vince",
+        "Sal"
+      ],
+      "stillIn": [],
+      "player": {
+        "rolls": 1,
+        "looseStacks": 15,
+        "allIn": false,
+        "stacksPastTheLine": 0,
+        "hasKeys": true,
+        "showedAfterWin": false,
+        "cardsSeenBy": [],
+        "winsInARow": 0,
+        "lossesInARow": 0,
+        "foldsInARow": 0,
+        "potsWonTonight": 0
+      },
+      "totalDollars": 800
+    },
+    "seat": true,
+    "text": "undefined",
+    "advance": "undefined",
+    "viewport": [
+      1280,
+      720,
+      1280,
+      720
+    ]
+  },
+  "heldTick": 3008,
+  "ok": false,
+  "errors": []
+}
