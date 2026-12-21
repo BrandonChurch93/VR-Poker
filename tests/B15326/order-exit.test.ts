@@ -59,6 +59,8 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
       assert(cards.length === 52 && new Set(cards.map(c => c.id)).size === 52);
       assert(!w.shop.bought.length && !w.things.list.some(t => t.data.bought || t.id.startsWith("bought.")),
         "delivery or late prop at " + w.tick);
+      for (const e of w.game.happenings) if (e.kind === "thing_done" && e.name.startsWith("buy."))
+        assert(e.name === "buy.card", JSON.stringify(e));
       assert(n.set.game.night()!.game.totalStacks() === n.set.game.night()!.game.expectedTotalStacks());
     };
     return { n, w, sample };
@@ -66,6 +68,7 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
   const { n, w, sample } = sit();
   const actions: [number, string][] = [], contacts: [number, string][] = [];
   const events: GameEvent[] = [], moves: number[] = [];
+  const activity: [number, string][] = [];
   const takes: [number, string[]][] = [], backs: [number, string[]][] = [];
   const watch = () => moreOf(w).watch;
   const pressNames = () => actions.map(a => a[1]);
@@ -83,7 +86,14 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
       }
       for (const p of w.hands.presses) actions.push([w.tick, p]);
       for (const m of w.hands.moves) {
-        assert(m.do === "leave" && permitted);
+        // The activity reader writes gaze and watch cues here too. They
+        // aren't poker inputs; opening the house card isn't a delivery.
+        if (m.do === "thing") {
+          activity.push([w.tick, m.name]);
+          assert(!m.name.startsWith("buy.") || m.name === "buy.card", JSON.stringify(m));
+          continue;
+        }
+        assert(m.do === "leave" && permitted, JSON.stringify({ tick: w.tick, m }));
         moves.push(w.tick);
       }
       for (const e of w.game.happenings) {
@@ -137,7 +147,7 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
     const face = cardPoseOfWorld(w)!;
     const box = key === "open" ? [.5,.5,.5,.5] :
       getHouseCardLayout(cardStateOfWorld(w)).regions.find(r => r.id === key || r.kind === key)?.uv;
-    assert(box, JSON.stringify({ key, contacts, card: w.shop.card }));
+    assert(box, JSON.stringify({ key, contacts, card: w.shop.card, activity }));
     const center = cardPointOfUv(face, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2);
     const q = qMul(qAxis([0, 0, 1], .63), qAxis([1, 0, 0], -.70));
     const above = (off: number) => aim(add(center, rot(face.q, [0, HAND.tipRadius + off, 0])), q);
@@ -145,7 +155,8 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
     go("right", above(.0002), 8);
     go("right", above(.055), 8);
   }
-  expect(contacts.map(a => a[1])).toEqual(["shop.card.pick", "shop.category:Buy it again", "shop.tile:lighter", "shop.buy"]);
+  console.log("CARD", JSON.stringify({ contacts, activity }));
+  expect.soft(contacts.map(a => a[1])).toEqual(["shop.card.pick", "shop.category:Buy it again", "shop.tile:lighter", "shop.buy"]);
   go("right", restPose("right", config), 32, rest.head.p);
   const deadline = w.tick + 2400;
   while ((!spent || !order) && w.tick < deadline) step();
@@ -193,20 +204,20 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
   };
   lean(add(rest.head.p, [.265, .025, .025]), 32);
   lean(frame.head!.p, 16);
-  expect(w.ui.helpFold?.foldedDown).toBe(true);
-  expect(helpSheetAt(w, config)!.heightM).toBeLessThan(.25 * helpOnWrist(config).heightM);
+  expect.soft(w.ui.helpFold?.foldedDown).toBe(true);
+  expect.soft(helpSheetAt(w, config)?.heightM).toBeLessThan(.25 * helpOnWrist(config).heightM);
   paid();
   lean(rest.head.p, 32);
   lean(rest.head.p, 18);
   console.log("REENTRY", JSON.stringify({ order, events, takes, peak, gap, drift, distance, crossings, actions, watch: watch() }));
-  expect(crossings.map(c => c[1])).toEqual([false, true]);
-  expect(peak).toBeGreaterThan(40);
-  expect(gap).toBeGreaterThan(0);
-  expect(drift).toBeLessThan(.0001);
-  expect(distance).toBeLessThan(T.watchTouchM);
-  expect(watch().waitForClear).toBe(true);
-  expect(w.ui.helpFold?.foldedDown).toBe(false);
-  expect(helpSheetAt(w, config)!.heightM).toBe(helpOnWrist(config).heightM);
+  expect.soft(crossings.map(c => c[1])).toEqual([false, true]);
+  expect.soft(peak).toBeGreaterThan(40);
+  expect.soft(gap).toBeGreaterThan(0);
+  expect.soft(drift).toBeLessThan(.0001);
+  expect.soft(distance).toBeLessThan(T.watchTouchM);
+  expect.soft(watch().waitForClear).toBe(true);
+  expect.soft(w.ui.helpFold?.foldedDown).toBe(false);
+  expect.soft(helpSheetAt(w, config)?.heightM).toBe(helpOnWrist(config).heightM);
   point("watch", .080, 10);
   expect(watch().waitForClear).toBeFalsy();
   point("leave", .068, 26);
@@ -226,7 +237,7 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
   expect(w.game.view!.nightOver).toBe(true);
   while (!readyForLobby(w, false) && w.tick < due + 3000) step();
   const refunds = n.set.shop.engine().givenBack;
-  console.log("LOBBY", JSON.stringify({ tick: w.tick, contacts, actions, moves, events, takes, backs, refunds, spent, returned }));
+  console.log("LOBBY", JSON.stringify({ tick: w.tick, contacts, activity, actions, moves, events, takes, backs, refunds, spent, returned }));
   expect(readyForLobby(w, false) && startsAgain(w)).toBe(true);
   expect(w.room.lamp.level).toBe(0);
   expect(pressNames()).toEqual(["watch.help", "watch.leave"]);
@@ -238,10 +249,10 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
     { kind: "night_ended", reason: "left", givenBack: 10, playerDollars: 200 },
   ]);
   expect(refunds).toMatchObject([{ uid: order, item: "lighter", dollars: 10, stacks: 1 }]);
-  expect(backs.map(b => b[1])).toEqual([takes[0][1]]);
-  expect(w.things.list.find(t => t.id === takes[0][1][0])).toMatchObject({ owner: "You", where: "table", data: { spot: "pile" } });
-  expect(worthOf(moneyOf(w.things, "You")) * config.game.stackValue).toBe(200);
-  expect(w.shop).toMatchObject({ held: [], orders: [], bought: [], serve: null, card: { dollars: 200 } });
+  expect.soft(backs.map(b => b[1])).toEqual([takes[0][1]]);
+  expect.soft(w.things.list.find(t => t.id === takes[0][1][0])).toMatchObject({ owner: "You", where: "table", data: { spot: "pile" } });
+  expect.soft(worthOf(moneyOf(w.things, "You")) * config.game.stackValue).toBe(200);
+  expect.soft(w.shop).toMatchObject({ held: [], orders: [], bought: [], serve: null, card: { dollars: 200 } });
   expect([keeper.keep(w), keeper.keep(w), keeper.kept(), writes]).toEqual([true, false, "storage", 1]);
   expect(JSON.parse(bag.get(STORAGE_KEY)!)).toMatchObject({ nightsPlayed: 1, lastNightBust: false });
   // The second seat uses the same keeper, not a copied or patched world.
