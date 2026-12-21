@@ -1,0 +1,46 @@
+2026-12-21T06:24:03,122586193-07:00 free=16393355264 timeout 470 node_modules/.bin/vitest run tests/B16417/catch-draw.test.ts --no-file-parallelism
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/joined[39m
+
+[90mstdout[2m | tests/B16417/catch-draw.test.ts
+[22m[39m{"seed":16417,"id":"stack.You.14","grip":67,"release":152,"hits":[152],"payments":[153],"caught":154,"rest":272,"sounds":[{"tick":154,"action":"play","id":"catch.palm","kind":"sound","at":[-0.499,0.94,0],"source":"stack","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+[90mstdout[2m | tests/B16417/catch-draw.test.ts[2m > [22m[2mrough: one real caught stack from palm to pile
+[22m[39m{"tier":"rough","launch":242,"firstWorld":155,"lastWorld":273,"held":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","flightToRest":"111111111111111111111111111111","seek":[0,1,0,1,0,0],"guards":{"topUp":0,"stale":0,"before":0,"mismatch":0,"notFinite":0,"badTick":0,"owner":0,"point":0,"origin":0,"hand":0,"grip":0,"pot":0,"path":0,"move":0},"maxError":2.838921953074447e-8}
+
+[90mstdout[2m | tests/B16417/catch-draw.test.ts[2m > [22m[2mfilm: one real caught stack from palm to pile
+[22m[39m{"tier":"film","launch":242,"firstWorld":155,"lastWorld":273,"held":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","flightToRest":"111111111111111111111111111111","seek":[0,1,0,1,0,0],"guards":{"topUp":0,"stale":0,"before":0,"mismatch":0,"notFinite":0,"badTick":0,"owner":0,"point":0,"origin":0,"hand":0,"grip":0,"pot":0,"path":0,"move":0},"maxError":2.838921953074447e-8}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16417/catch-draw.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 5579[2mms[22m[39m
+[31m   [31m×[31m rough: one real caught stack from palm to pile[39m[33m 821[2mms[22m[39m
+[31m   [31m×[31m film: one real caught stack from palm to pile[39m[33m 2679[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16417/catch-draw.test.ts[2m > [22mrough: one real caught stack from palm to pile
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16417/catch-draw.test.ts[2m > [22mfilm: one real caught stack from palm to pile
+[31m[1mAssertionError[22m: ticks without exactly one stack: expected 89 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 89[39m
+
+[36m [2m❯[22m tests/B16417/catch-draw.test.ts:[2m137:81[22m[39m
+    [90m135|[39m   [34mexpect[39m([33mObject[39m[33m.[39m[34mvalues[39m(guards)[33m.[39m[34mevery[39m(n [33m=>[39m n [33m===[39m [34m0[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m136|[39m   [34mexpect[39m(maxError)[33m.[39m[34mtoBeLessThan[39m([34m1e-6[39m)[33m;[39m
+    [90m137|[39m   expect(counts.filter(n => n !== 1).length, "ticks without exactly on…
+    [90m   |[39m                                                                                 [31m^[39m
+    [90m138|[39m   [34mexpect[39m(seek)[33m.[39m[34mtoEqual[39m([[34m1[39m[33m,[39m [34m1[39m[33m,[39m [34m1[39m[33m,[39m [34m1[39m[33m,[39m [34m1[39m[33m,[39m [34m1[39m])[33m;[39m
+    [90m139|[39m }[33m,[39m [34m60000[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m   Start at [22m 06:24:05
+[2m   Duration [22m 9.97s[2m (transform 3.37s, setup 0ms, import 4.22s, tests 5.58s, environment 0ms)[22m
+
+2026-12-21T06:24:15,444213538-07:00 exit=1

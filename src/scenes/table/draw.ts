@@ -10,7 +10,7 @@ import { cutterInFlight } from "../../shop/stockcutter";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
-import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, salShowFanHoldAt, showSinceOf, showTurnOf, showTurnShare, spotOf, wayFromOf, wayShareOf } from "./cards";
+import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, holdPointOf, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, salShowFanHoldAt, showSinceOf, showTurnOf, showTurnShare, spotOf, wayFromOf, wayShareOf } from "./cards";
 import { drawnOnMove } from "./onmove";
 import { drawsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
@@ -1946,6 +1946,23 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     _holdLQ.premultiply(_rootQ);
     return { p: [_holdL.x, _holdL.y, _holdL.z], q: [_holdLQ.x, _holdLQ.y, _holdLQ.z, _holdLQ.w] };
   };
+  // A gift was already visible before the catch. Its kept stamps survive the
+  // transfer, so require this very path, still waiting at its owner's palm.
+  const palms = { Sal: holdPointOf("Sal"), Donnie: holdPointOf("Donnie"), Vince: holdPointOf("Vince") };
+  const caughtStack = (world: Readonly<World>, t: Thing, tick: number): boolean => {
+    const { owner, data: d } = t;
+    if ((owner !== "Sal" && owner !== "Vince" && owner !== "Donnie") || d.keptBy !== owner ||
+        d.spot !== "pile" || d.path !== true || d.mvSeat != null || d.mvKind != null ||
+        t.heldBy !== null || world.hands.left.holds === t.id || world.hands.right.holds === t.id) return false;
+    // A world numbered N records step N-1. pathAt still holds on pathT0.
+    const since = d.keptTick, leaves = d.keptLeaves;
+    if (typeof since !== "number" || !Number.isSafeInteger(since) || since < 0 ||
+        typeof leaves !== "number" || !Number.isSafeInteger(leaves) || leaves <= since ||
+        d.pathT0 !== leaves || !(tick > since && tick <= leaves + 1)) return false;
+    const p = palms[owner];
+    return d.fromX === p[0] && d.fromY === p[1] && d.fromZ === p[2] &&
+      t.p[0] === p[0] && t.p[1] === p[1] && t.p[2] === p[2];
+  };
   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
     if (disposed) return;
     guides.visible = (frame?.diagnostic ?? "none") !== "none";
@@ -2180,8 +2197,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (!onMove && !salPropPoses.has(t.id) && t.kind === "stack" && t.where === "man") {
         // A floor ten was already in sight. Only its physical lift carries this
         // stamp; draw that same row through the last held pose, never a proxy.
-        if (t.owner !== "You" || t.data.spot !== "pile" || t.data.path !== true ||
-            (typeof t.data.stackLiftTicks !== "number" && t.data.stackLiftEnd !== true)) continue;
+        const floorLift = t.owner === "You" && t.data.spot === "pile" && t.data.path === true &&
+          (typeof t.data.stackLiftTicks === "number" || t.data.stackLiftEnd === true);
+        if (!floorLift && !caughtStack(world, t, frame?.tick)) continue;
       }
       // A card the game turns face up where it lies in a man's row is drawn on its turn (cards.ts, `showTurnOf`).
       const override = cutter ?? salPropPoses.get(t.id) ?? onMove ?? (t.kind === "card" ? showTurnOf(t) : null);
