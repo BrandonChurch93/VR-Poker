@@ -1,0 +1,35 @@
+1
+     2	 RUN  v4.1.12 /home/user/workspace
+     3
+     4	 ✓  unit  tests/B16521/initial-xr.test.ts > only a current visible select retries a rejected player Sit; a second rejection permits squeeze 421ms
+     5	 ✓  unit  tests/B16521/initial-xr.test.ts > only a current visible squeeze retries a rejected player Sit; a second rejection permits select 296ms
+     6	 ✓  unit  tests/B16521/initial-xr.test.ts > a late rejected Sit cannot arm a new seat or appropriate a later external suspension 289ms
+     7	 ✓  unit  tests/B16521/initial-xr.test.ts > neither a pending owned wake nor an ended session supplies another attempt 295ms
+     8	 ✓  unit  tests/B16521/initial-xr.test.ts > a bare native retry is not a player-backed Sit (B16028) 1ms
+     9	 ✓  unit  tests/livesound.visibility.test.ts > the live desktop audio clock > leaves capture, the lobby, and a context suspended elsewhere alone 208ms
+    10	 ✓  unit  tests/livesound.visibility.test.ts > the live desktop audio clock > keeps the graph, cursor, live sources and player, even on duplicate events 20ms
+    11	 ✓  unit  tests/livesound.visibility.test.ts > the live desktop audio clock > waits for a pending Sit down, but not after cancellation 14ms
+    12	 ✓  unit  tests/livesound.visibility.test.ts > the live desktop audio clock > coalesces show/hide behind a suspend, then a hide behind a resume 4ms
+    13	 ✓  unit  tests/livesound.visibility.test.ts > the live desktop audio clock > restores a late pause only if still seated and visible 8ms
+    14	 ✓  unit  tests/livesound.visibility.test.ts > the live desktop audio clock > never resumes after shutdown, even with a return in flight 0ms
+    15	 ✓  unit  tests/livesound.visibility.test.ts > the live desktop audio clock > does not own a rejected pause; retries a refused resume in the next visible press 5ms
+    16	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > asks once in the press, keeps the granted session, then reports a real end exactly once 6ms
+    17	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > allows page play after a getter refusal, without touching the renderer 2ms
+    18	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > allows page play after a throw refusal, without touching the renderer 1ms
+    19	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > allows page play after a reject refusal, without touching the renderer 0ms
+    20	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > allows page play after a missing refusal, without touching the renderer 0ms
+    21	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > returns a grant that arrives before a failed room or sound start, even if release runs twice 1ms
+    22	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > returns a grant that arrives after a failed room or sound start, even if release runs twice 0ms
+    23	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > does not bind or end twice when a device closes while opening lines load 1ms
+    24	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > restores flat play on space type setup failure, without stopping fallback sound 1ms
+    25	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > restores flat play on binding setup failure, without stopping fallback sound 1ms
+    26	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > restores flat play on missing floor setup failure, without stopping fallback sound 1ms
+    27	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > restores flat play on ended setup failure, without stopping fallback sound 1ms
+    28	 ✓  unit  tests/capture.headset.entry.test.ts > Sit down owns its headset request until the renderer takes it > restores flat play on pending setup failure, without stopping fallback sound 1ms
+    29
+    30	 Test Files  3 passed (3)
+    31	      Tests  25 passed (25)
+    32	   Start at  14:59:11
+    33	   Duration  5.86s (transform 2.51s, setup 0ms, import 3.80s, tests 1.58s, environment 0ms)
+    34
+    35
