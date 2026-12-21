@@ -18,6 +18,7 @@ import { cardsOf, handOf } from "../../src/scenes/table/cards";
 import { insideReach } from "../../src/scenes/table/layout";
 import { moneyOf, potOf, worthOf } from "../../src/scenes/table/money";
 import { litresOf, mouthPointOf, rimOf } from "../../src/scenes/table/pour";
+import { START_FILL } from "../../src/scenes/table/setup";
 import { getHouseCardLayout } from "../../src/shop/card";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld, fingerOnCard, indexTipOf } from "../../src/shop/touch";
 import { readTheList } from "../../src/sound/testing/listread";
@@ -180,7 +181,8 @@ it("empty a reachable whiskey, tap lighter then whiskey, pour the new order and 
   wait(() => poker.idle() && w.game.pending?.actor === "You" && w.game.pending.what === "turn",5000,"before draw");
   assert.equal(handOf(w.things,"You").length,5);
   const initial = cash(), fill = Number(glass.data.fill);
-  assert.equal(old.data.fill,1);
+  assert.equal(old.data.fill,START_FILL.whiskey_bottle);
+  assert(Math.abs(liquid(old)-.30) < 1e-12);
   assert(inReach(old));
   n.setSource(xr);
   turn = signature();
@@ -188,6 +190,7 @@ it("empty a reachable whiskey, tap lighter then whiskey, pour the new order and 
   step(30);
   pour(old,true);
   assert(bodyEmpty > 0 && neckEmpty > bodyEmpty && dry());
+  assert(Math.abs(Number(old.data.wetL)-.30) < 1e-9);
   assert.equal(glass.data.fill,fill);
   assert.equal(cash(),initial);
   assert.equal(w.shop.bought.length + w.shop.orders.length + charges.length,0);
