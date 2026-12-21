@@ -1,0 +1,48 @@
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+stdout | tests/B17011/interrupt.test.ts > two hands, interruption: drop
+RESULT {"mode":"drop","on":2030,"start":2095,"edge":-1,"changed":-1,"sound":[["clip.on","play",2030,null],["clip.buzz","play",2030,"clip.buzz"]],"events":[["use.clippers.bald.sal",2151],["use.clippers.skin.sal",2260]],"mask":0,"holds":["bought.1","bought.2"]}
+
+stdout | tests/B17011/interrupt.test.ts > two hands, interruption: switch
+RESULT {"mode":"switch","on":2030,"start":2095,"edge":-1,"changed":-1,"sound":[["clip.on","play",2030,null],["clip.buzz","play",2030,"clip.buzz"]],"events":[["use.clippers.bald.sal",2151],["use.clippers.skin.sal",2260]],"mask":0,"holds":["bought.1","bought.2"]}
+
+stdout | tests/B17011/interrupt.test.ts > two hands, interruption: other
+RESULT {"mode":"other","on":2030,"start":2095,"edge":-1,"changed":-1,"sound":[["clip.on","play",2030,null],["clip.buzz","play",2030,"clip.buzz"]],"events":[["use.clippers.bald.sal",2151],["use.clippers.skin.sal",2260]],"mask":0,"holds":["bought.1","bought.2"]}
+
+stdout | tests/B17011/interrupt.test.ts > two hands, interruption: stay
+RESULT {"mode":"stay","on":2030,"start":2095,"edge":-1,"changed":-1,"sound":[["clip.on","play",2030,null],["clip.buzz","play",2030,"clip.buzz"]],"events":[["use.clippers.bald.sal",2151],["use.clippers.skin.sal",2260]],"mask":0,"holds":["bought.1","bought.2"]}
+
+stdout | tests/B17011/interrupt.test.ts > two hands, interruption: off
+RESULT {"mode":"off","on":2030,"start":2095,"edge":2265,"changed":-1,"sound":[["tonic.open","play",2265,null]],"events":[],"mask":0,"holds":["bought.1","bought.2"]}
+
+ ❯ |unit| tests/B17011/interrupt.test.ts (5 tests | 4 failed) 24118ms
+   × two hands, interruption: drop 6448ms
+   × two hands, interruption: switch 4759ms
+   × two hands, interruption: other 4396ms
+   × two hands, interruption: stay 4292ms
+   ✓ two hands, interruption: off  4221ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B17011/interrupt.test.ts > two hands, interruption: drop
+ FAIL  |unit| tests/B17011/interrupt.test.ts > two hands, interruption: switch
+ FAIL  |unit| tests/B17011/interrupt.test.ts > two hands, interruption: other
+ FAIL  |unit| tests/B17011/interrupt.test.ts > two hands, interruption: stay
+AssertionError: expected -1 to be greater than 2095
+ ❯ tests/B17011/interrupt.test.ts:102:16
+    100|   const mask = w.shop.hair.salSidesMask ?? 0;
+    101|   console.log("RESULT",JSON.stringify({mode,on,start,edge,changed,soun…
+    102|   expect(edge).toBeGreaterThan(start);
+       |                ^
+    103|   expect(holds()).toEqual([mode==="drop"?null:"bought.1",mode==="other…
+    104|   expect(changed).toBe(mode==="drop"||mode==="other"?edge:-1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  19:54:00
+   Duration  29.05s (transform 3.81s, setup 0ms, import 4.75s, tests 24.12s, environment 0ms)
+
