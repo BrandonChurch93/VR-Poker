@@ -1,0 +1,54 @@
+2026-12-21T12:15:05,213900690+00:00
+B16342 3/3 saved points + painted pose + type 170/340s
+554418b398b9f2dfd5ccee73d859e775e0d3d9d56ab954bd73946d5ac97b3a15  tests/B16342/16342-measure.log
+e70f38907d09cf11aaeff7b0c16c742e3dedbc0005845e7c24d7fbbdcbbb9a6b  tests/B16342/16342-prep.log
+401ebd7d0d6e0525fe012f1b4b18adbd9b9eb7577e5b715d928255bb9b820f82  tests/B16342/pocket.test.ts
+81a07c0dfcf32ba6c30b8c3f7eccf0077086ea5c51316d0781171ad9d60267b9  tests/B16342/satin.test.ts
+free=12613992448
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B16257[39m
+
+[90mstdout[2m | tests/B16342/satin.test.ts[2m > [22m[2mcompares saved palm, raw origin and first riding stack without resimulating
+[22m[39msaved Donnie rough raw first listed stack to palm mm [33m372.62157344233583[39m palm to closest riding stack at first draw mm [33m164.8004179328135[39m
+saved Sal rough raw first listed stack to palm mm [33m348.91977210789946[39m palm to closest riding stack at first draw mm [33m164.96846350363458[39m
+saved Vince rough raw first listed stack to palm mm [33m354.3983225985308[39m palm to closest riding stack at first draw mm [33m22.518372181398956[39m
+saved Donnie film raw first listed stack to palm mm [33m372.62157344233583[39m palm to closest riding stack at first draw mm [33m164.8004179328135[39m
+saved Sal film raw first listed stack to palm mm [33m348.91977210789946[39m palm to closest riding stack at first draw mm [33m164.96846350363458[39m
+saved Vince film raw first listed stack to palm mm [33m354.3983225985308[39m palm to closest riding stack at first draw mm [33m22.518372181398956[39m
+
+[90mstdout[2m | tests/B16342/satin.test.ts[2m > [22m[2mrough jacket on the recorded file step, not the live pose
+[22m[39mfile-only proxy {"tier":"rough","count":2352,"step":5,"palm":[0.6794672,0.6716746,-0.1838889],"near":[0.7151464812717451,0.6961015339601135,-0.16113751983404725],"gapMm":48.8601219218265,"liveGapMm":null}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16342/satin.test.ts[2m > [22mcompares saved palm, raw origin and first riding stack without resimulating[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16342/satin.test.ts[2m > [22mrough jacket on the recorded file step, not the live pose[32m 128[2mms[22m[39m
+[90mstdout[2m | tests/B16342/satin.test.ts[2m > [22m[2mfilm jacket on the recorded file step, not the live pose
+[22m[39mfile-only proxy {"tier":"film","count":7176,"step":5,"palm":[0.6794672,0.6716746,-0.1838889],"near":[0.7137270492893645,0.6969122279957846,-0.1598651802123438],"gapMm":48.865266320970726,"liveGapMm":48.8653}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16342/satin.test.ts[2m > [22mfilm jacket on the recorded file step, not the live pose[32m 96[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 12:15:07
+[2m   Duration [22m 3.09s[2m (transform 2.12s, setup 0ms, import 2.69s, tests 231ms, environment 0ms)[22m
+
+
+real	0m5.371s
+user	0m5.716s
+sys	0m1.097s
+test=0
+free=12613992448
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m8.602s
+user	0m28.143s
+sys	0m3.689s
+typecheck=0
+
+real	0m14.017s
+user	0m33.867s
+sys	0m4.793s
+2026-12-21T12:15:19,239379589+00:00
+exit=0

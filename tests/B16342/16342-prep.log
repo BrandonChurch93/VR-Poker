@@ -1,0 +1,33 @@
+2026-12-21T12:12:15,707127194+00:00
+B16342 1/3 prep 45/90s
+15
+free=12614033408
+Switched to a new branch 'agent/b16342-pocket'
+1330216283c50b7c6efd57b80ef3bdbb9f83e79b 640e13cbab3838948b95487c05840b09d01fc572
+audio/FORMAT.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737  public/assets/men/donnie-body.film.glb
+7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c  public/assets/men/donnie-body.rough.glb
+80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327  public/assets/men/donnie-head.film.glb
+58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1  public/assets/men/donnie-head.rough.glb
+e173dd0daae5b4510e950cfd788098faef8c12c88d55c11b00e3438412981162  public/assets/men/sal-body.film.glb
+0b7ed72fffc0728cd92891320435d749d93b72670f752c3facb3ee686acd3a55  public/assets/men/sal-body.rough.glb
+a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351  public/assets/men/sal-head.film.glb
+b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54  public/assets/men/sal-head.rough.glb
+61eb41df97b45f790b5b9bff88ea70a9288e5a5c07bcb204dbf1a563de1bd5b7  public/assets/men/vince-body.film.glb
+968dadd0f8a57101db1a9c90291b3c24121e2c27530958b3ba929958c6cd67dd  public/assets/men/vince-body.rough.glb
+29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843  public/assets/men/vince-head.film.glb
+cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f  public/assets/men/vince-head.rough.glb
+21ef6fb3c7c5272d5d79efa80d453bf45602c49b89984d77d53c4ed28d1e8d4a  src/sound/system.ts
+a93b496850ccfc0444c5ef8718002abcf187f6826b8c6d4e4572002228950a6f  src/sound/log.ts
+fae6a84127c028c7d394f5e942f022454cbefce9408fbbb785e755f18b1518a9  src/sound/places.ts
+3236dd00537cb14e5ce2ca5139a8ad5e3abfc8fbf777eb07da78f64405af7f19  src/sound/player.ts
+d5b210921821d7a97042c1156bb0a876bf6d26600a95efb9d077683792f63919  tools/mix.mjs
+v20.20.2
+
+real	0m0.404s
+user	0m0.166s
+sys	0m0.149s
+2026-12-21T12:12:16,353346898+00:00
+exit=0
