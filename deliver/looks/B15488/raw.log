@@ -1,0 +1,83 @@
+Mon Dec 21 04:23:54 UTC 2026
+ca9299dbcee8b16dd4e65da0ba368ddee71eb52e e0ffe978c7c511a1ca6b9b4ca1a0d72fc33cb3ed
+Clean
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12268896256 13858906112  47% /
+refs=15
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+c4482413b9bfca7e31f9107c618759ab7be7310ae34fb23d8dc59d401d3f6a57  tests/B15483/knock-draw.test.ts
+{
+  "installed": 123,
+  "mismatch": []
+}
+v20.20.2
+typescript 7.0.2
+vitest 4.1.12
+super-three 0.185.0
+vite 8.4.1
+@types/node 20.19.43
+Mon Dec 21 04:23:55 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace/b15488
+
+stdout | tests/B15483/knock-draw.test.ts > a desktop knock begun before my draw cannot decide it for me
+{"event":"a","tick":211,"step":5,"pending":{"actor":"You","what":"ante"},"due":null,"swapped":null,"detail":"shortcut:5:1:1:5:ante:a"}
+{"event":"reader","tick":212,"step":6,"pending":{"actor":"Sal","what":"shuffle"},"due":271,"swapped":null,"detail":{"tick":211,"moves":[{"do":"push_stacks","stacks":1}]}}
+{"event":"a","tick":1010,"step":11,"pending":{"actor":"You","what":"turn"},"due":null,"swapped":null,"detail":"shortcut:5:1:1:11:turn:a"}
+{"event":"reader","tick":1011,"step":12,"pending":{"actor":"Vince","what":"turn"},"due":1191,"swapped":null,"detail":{"tick":1010,"moves":[{"do":"push_stacks","stacks":1}]}}
+{"event":"a","tick":1458,"step":15,"pending":{"actor":"You","what":"turn"},"due":null,"swapped":null,"detail":"shortcut:5:1:1:15:turn:a"}
+{"event":"reader","tick":1459,"step":16,"pending":{"actor":"Sal","what":"open_draw"},"due":1548,"swapped":null,"detail":{"tick":1458,"moves":[{"do":"push_stacks","stacks":1}]}}
+{"event":"game","tick":1549,"step":17,"pending":{"actor":"Donnie","what":"draw"},"due":1753,"swapped":null,"detail":{"kind":"draw_turn_started","seat":"Donnie","tick":1548,"hand":1}}
+{"event":"Space down","tick":1752,"step":17,"pending":{"actor":"Donnie","what":"draw"},"due":1753,"swapped":null,"detail":null}
+{"event":"Space up","tick":1753,"step":17,"pending":{"actor":"Donnie","what":"draw"},"due":1753,"swapped":null,"detail":null}
+{"event":"game","tick":1754,"step":18,"pending":{"actor":"You","what":"draw"},"due":null,"swapped":null,"detail":{"kind":"cards_swapped","seat":"Donnie","count":3,"why":{"code":"pair","words":"he keeps his pair and takes three"},"tick":1753,"hand":1}}
+{"event":"game","tick":1754,"step":18,"pending":{"actor":"You","what":"draw"},"due":null,"swapped":null,"detail":{"kind":"draw_turn_started","seat":"You","tick":1753,"hand":1}}
+{"event":"handoff","tick":1754,"step":18,"pending":{"actor":"You","what":"draw"},"due":null,"swapped":null,"detail":null}
+{"event":"contact","tick":1772,"step":18,"pending":{"actor":"You","what":"draw"},"due":null,"swapped":null,"detail":{"tick":1771,"knocks":[{"side":"right","at":[0.1216101,0.74,0.3371359],"speed":1.4256}]}}
+{"event":"game","tick":1774,"step":19,"pending":{"actor":"Sal","what":"draw"},"due":1912,"swapped":0,"detail":{"kind":"cards_swapped","seat":"You","count":0,"why":null,"tick":1773,"hand":1}}
+{"event":"game","tick":1774,"step":19,"pending":{"actor":"Sal","what":"draw"},"due":1912,"swapped":0,"detail":{"kind":"draw_turn_started","seat":"Sal","tick":1773,"hand":1}}
+{"event":"lift","tick":1774,"step":19,"pending":{"actor":"Sal","what":"draw"},"due":1912,"swapped":0,"detail":{"tick":1773,"knocks":[{"side":"right","struckAt":1771}]}}
+{"event":"reader","tick":1774,"step":19,"pending":{"actor":"Sal","what":"draw"},"due":1912,"swapped":0,"detail":{"tick":1773,"moves":[{"do":"knock"}]}}
+{"event":"before fresh D","tick":1774,"step":19,"pending":{"actor":"Sal","what":"draw"},"due":1912,"swapped":0,"detail":{"down":1752,"draw":1753,"strike":1771,"lift":1773,"swaps":[0]}}
+{"event":"end","tick":1774,"step":19,"pending":{"actor":"Sal","what":"draw"},"due":1912,"swapped":0,"detail":{"elapsedMs":358.43470499999967,"draw":1753,"strike":1771,"lift":1773,"swaps":[0]}}
+
+ × |unit| tests/B15483/knock-draw.test.ts > a desktop knock begun before my draw cannot decide it for me 366ms
+   → the early Space must not keep all five: expected [ +0 ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15483/knock-draw.test.ts > a desktop knock begun before my draw cannot decide it for me
+AssertionError: the early Space must not keep all five: expected [ +0 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   0,
++ ]
+
+ ❯ tests/B15483/knock-draw.test.ts:101:61
+     99|     expect(strike).toBeGreaterThan(draw);
+    100|     expect(lift).toBeGreaterThan(strike);
+    101|     expect(swaps, "the early Space must not keep all five").toEqual([]…
+       |                                                             ^
+    102|     expect(w.game.pending).toEqual({ actor: "You", what: "draw" });
+    103|     letter("d");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  04:23:57
+   Duration  3.63s (transform 2.51s, setup 0ms, import 3.10s, tests 367ms, environment 0ms)
+
+
+real	0m5.713s
+user	0m5.980s
+sys	0m1.316s
+exit=1
+Mon Dec 21 04:24:00 UTC 2026
+## HEAD (no branch)
