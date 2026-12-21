@@ -1,0 +1,101 @@
+import { expect, it } from "vitest";
+import { eyesFovDegrees, gameViews } from "../../src/capture/views";
+import { config } from "../../src/core/config";
+import { createEngine } from "../../src/core/engine";
+import { makeSystems } from "../../src/core/systems";
+import { stillInputs, type Vec3 } from "../../src/core/world";
+import { add, dist, sub, toRoom } from "../../src/hands/math";
+import { HAND } from "../../src/hands/skeleton";
+import { headLean, shoulderOf, SLEEVE } from "../../src/hands/sleeve";
+import { mouseHands, MOUSE_LEAN } from "../../src/hands/sources/mouse";
+import { tablePort } from "../../src/hands/table-port";
+
+const hz = config.clock.tickHz;
+const arm = SLEEVE.upperArmM + SLEEVE.forearmM;
+const sides = ["right", "left"] as const;
+const seat = stillInputs(0, config).head.p;
+const v = gameViews["room.v1"];
+
+// Change only the button state: same E, pointer and camera for each pair.
+for (const active of sides) for (const take of [false, true]) {
+  it(`${active}: sit back ${take ? "holding the whiskey bottle" : "with an open hand"}`, () => {
+    const { systems } = makeSystems({ playerByHands: true });
+    const engine = createEngine({ seed: 2, systems });
+    const { world } = engine;
+    const mouse = mouseHands(config, tablePort, {
+      aspect: 16 / 9, fovDegrees: eyesFovDegrees(config, 16 / 9), ahead: sub(v.aim, v.from),
+    });
+    engine.setSource(mouse);
+    for (let i = 0; i < 120 * hz && world.game.pending?.actor !== "You"; i++) engine.step(1);
+    expect(world.game.pending?.actor).toBe("You");
+    const key = (code: string, down: boolean) => mouse.push(world.tick, { type: "key", code, down });
+    if (active === "left") { key("Tab", true); key("Tab", false); }
+    const id = "whiskey_bottle";
+    const bottle = () => world.things.list.find(t => t.id === id)!;
+    const aim: Vec3 = [...bottle().p];
+    const point = () => {
+      const [x, y] = mouse.screenOf(aim)!;
+      expect(Math.max(Math.abs(x), Math.abs(y))).toBeLessThan(1);
+      mouse.push(world.tick, { type: "move", x, y });
+      return [x, y];
+    };
+    const step = (phase: string) => {
+      let source = 0, wrist = 0, other = 0, palm = 0, stride = 0, travel = 0, grip = 0, offset = 0, held = 0;
+      let worst = -1;
+      for (let tick = 0; tick < hz; tick++) {
+        const before = sides.map(side => world.hands[side].wrist.p);
+        const eye = world.hands.head.p;
+        engine.step(1);
+        const inputs = engine.lastInputs!;
+        const hands = world.hands;
+        const lean = headLean(world) ?? [0, 0, 0];
+        expect(inputs.tick).toBe(world.tick - 1);
+        expect(dist(inputs.head.p, hands.head.p)).toBeLessThan(1e-7);
+        expect(dist(sub(hands.head.p, seat), lean)).toBeLessThan(1e-7);
+        travel = Math.max(travel, dist(eye, hands.head.p));
+        for (const [i, side] of sides.entries()) {
+          const hand = hands[side];
+          const shoulder = add(shoulderOf(side), lean);
+          source = Math.max(source, dist(shoulder, inputs.hands[side].wrist.p));
+          const d = dist(shoulder, hand.wrist.p);
+          if (d > wrist) { wrist = d; worst = inputs.tick; }
+          if (side !== active) other = Math.max(other, d);
+          palm = Math.max(palm, dist(shoulder, toRoom(hand.wrist, HAND.palmCollider)) + HAND.palmRadius);
+          stride = Math.max(stride, dist(before[i], hand.wrist.p));
+          if (hand.holds !== null) {
+            expect(take && side === active && hand.holds === id).toBe(true);
+            const local = hands.more[side].thingInHand!.p;
+            grip = Math.max(grip, dist(toRoom(hand.wrist, local), bottle().p));
+            offset = Math.max(offset, Math.hypot(...local));
+            held++;
+          }
+        }
+      }
+      console.log(JSON.stringify({ active, take, phase, arm, source, wrist, worst, other, palm, stride, travel, grip, offset, held, lean: dist(seat, world.hands.head.p) }));
+      expect.soft(source).toBeLessThanOrEqual(arm);
+      expect.soft(wrist).toBeLessThanOrEqual(arm);
+      expect.soft(stride).toBeLessThanOrEqual(2.2 / hz);
+      expect.soft(travel).toBeLessThanOrEqual(MOUSE_LEAN.mPerSecond / hz + 1e-7);
+      expect.soft(grip).toBeLessThan(1e-6);
+      if (phase === "return" && take) expect(held).toBe(hz);
+    };
+    const screen = point();
+    step("point");
+    expect(mouse.active()).toBe(active);
+    key("KeyE", true);
+    step("lean");
+    expect(dist(seat, world.hands.head.p)).toBeGreaterThan(0.1);
+    point();
+    step("align");
+    if (take) mouse.push(world.tick, { type: "down" });
+    step("approach");
+    expect(world.hands[active].holds).toBe(take ? id : null);
+    key("KeyE", false);
+    step("return");
+    expect(dist(seat, world.hands.head.p)).toBeLessThan(1e-7);
+    expect(mouse.screenOf(aim)).toEqual(screen);
+    if (take) mouse.push(world.tick, { type: "up" });
+    step("let go");
+    expect(world.hands[active].holds).toBeNull();
+  });
+}
