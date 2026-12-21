@@ -1,0 +1,116 @@
+2026-12-21 09:17:21 UTC
+
+ RUN  v4.1.12 /home/user/workspace/grunt
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary xr 3652
+{"mode":"xr","tick":3652,"nativeRoute":true,"beforeDraw":true,"frozen":1.0000000000000013,"stop":1.0833333333333346}
+
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary xr 3652 201ms
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary xr 3653
+{"mode":"xr","tick":3653,"nativeRoute":false,"beforeDraw":false,"frozen":1.0000000000000013,"stop":1.0000000000000013}
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary xr 3663
+{"mode":"xr","tick":3663,"nativeRoute":false,"beforeDraw":false,"frozen":1.0000000000000013,"stop":1.0000000000000013}
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary desktop 3653
+{"mode":"desktop","tick":3653,"nativeRoute":false,"beforeDraw":false,"frozen":1.0000000000000013,"stop":1.0000000000000013}
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary success 3653
+{"mode":"success","tick":3653,"beforeDraw":true,"frozen":1.0000000000000013,"stop":1.0833333333333346}
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary hidden 3653
+{"mode":"hidden","tick":3653,"route":true,"retry":false}
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary leave 3653
+{"mode":"leave","tick":3653,"route":true,"retry":false}
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary otherClock 3653
+{"mode":"otherClock","tick":3653,"route":true,"retry":false}
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary running 3653
+{"mode":"running","tick":3653,"route":true,"retry":false}
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary advanced 3653
+{"mode":"advanced","tick":3653,"nativeRoute":true,"beforeDraw":true,"frozen":1.0000000000000013,"stop":1.1000000000000012}
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary held 3663
+{"mode":"held","tick":3663,"nativeRoute":true,"beforeDraw":true,"frozen":1.0000000000000013,"stop":1.0833333333333346}
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary reuse 3663
+{"mode":"reuse","tick":3663,"nativeRoute":true,"beforeDraw":true,"frozen":1.0000000000000013,"stop":1.066666666666668}
+
+stdout | tests/B15995/pending-boundary.test.ts > pending boundary noStop 3663
+{"mode":"noStop","tick":3663,"nativeRoute":true,"beforeDraw":true,"frozen":1.0000000000000013,"stop":null}
+
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary xr 3653 4ms
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary xr 3663 3ms
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary desktop 3653 4ms
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary success 3653 3ms
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary hidden 3653 3ms
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary leave 3653 3ms
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary otherClock 3653 3ms
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary running 3653 3ms
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary advanced 3653 3ms
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary held 3663 3ms
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary reuse 3663 3ms
+ ✓ |unit| tests/B15995/pending-boundary.test.ts > pending boundary noStop 3663 3ms
+stdout | tests/B15995/refused-cut.test.ts > refused 3652
+{"mode":"refused","tick":3652,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+ ✓ |unit| tests/B15995/refused-cut.test.ts > refused 3652 130ms
+stdout | tests/B15995/refused-cut.test.ts > refused 3653
+{"mode":"refused","tick":3653,"removedAt":3653,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+stdout | tests/B15995/refused-cut.test.ts > refused 3663
+{"mode":"refused","tick":3663,"removedAt":3653,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+stdout | tests/B15995/refused-cut.test.ts > refused 3664
+{"mode":"refused","tick":3664,"removedAt":3653,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+stdout | tests/B15995/refused-cut.test.ts > external 3663
+{"mode":"external","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":1.066666666666668,"path":true},"beforeDraw":true,"afterStop":1.066666666666668}
+
+stdout | tests/B15995/refused-cut.test.ts > hidden 3663
+{"mode":"hidden","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > pending 3663
+{"mode":"pending","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > noStop 3663
+{"mode":"noStop","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":null}
+
+stdout | tests/B15995/refused-cut.test.ts > noStop 3664
+{"mode":"noStop","tick":3664,"removedAt":3664,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+stdout | tests/B15995/refused-cut.test.ts > held 3663
+{"mode":"held","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > reuse 3663
+{"mode":"reuse","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.066666666666668}
+
+stdout | tests/B15995/refused-cut.test.ts > seek 3653
+{"mode":"seek","tick":3653,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":null}
+
+stdout | tests/B15995/refused-cut.test.ts > seek 3654
+{"mode":"seek","tick":3654,"removedAt":3654,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+ ✓ |unit| tests/B15995/refused-cut.test.ts > refused 3653 4ms
+ ✓ |unit| tests/B15995/refused-cut.test.ts > refused 3663 3ms
+ ✓ |unit| tests/B15995/refused-cut.test.ts > refused 3664 3ms
+ ✓ |unit| tests/B15995/refused-cut.test.ts > external 3663 3ms
+ ✓ |unit| tests/B15995/refused-cut.test.ts > hidden 3663 2ms
+ ✓ |unit| tests/B15995/refused-cut.test.ts > pending 3663 3ms
+ ✓ |unit| tests/B15995/refused-cut.test.ts > noStop 3663 3ms
+ ✓ |unit| tests/B15995/refused-cut.test.ts > noStop 3664 3ms
+ ✓ |unit| tests/B15995/refused-cut.test.ts > held 3663 3ms
+ ✓ |unit| tests/B15995/refused-cut.test.ts > reuse 3663 3ms
+ ✓ |unit| tests/B15995/refused-cut.test.ts > seek 3653 3ms
+ ✓ |unit| tests/B15995/refused-cut.test.ts > seek 3654 3ms
+
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+   Start at  09:17:23
+   Duration  1.53s (transform 336ms, setup 0ms, import 763ms, tests 409ms, environment 0ms)
+
+wall 3.730s status 0 PGID 18957
+gone
