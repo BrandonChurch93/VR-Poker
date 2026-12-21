@@ -1,0 +1,212 @@
+{
+  "made": "Dec 20, 2026, 7:03 PM MT",
+  "agent": "lead",
+  "commit": "857045c7e",
+  "code": {
+    "tools/phase6takes.mjs": "d679522d4183a7cbc2c965066f6970f114e76fc6e9955390ac0df6e2c6f5528f",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "Right index taps the house card where it lies, buys quarters (Fun and games), and Sal slides the roll across the felt.",
+  "takeSha256": "d1b2935b2ea2a106c0168ca9403b8ca61cd529efbcdb32787fef7323c78493dd",
+  "bytes": 28864769,
+  "shot": "quarters-bought",
+  "seed": 15163,
+  "ticks": 1636,
+  "seconds": 27.27,
+  "boughtItem": "quarters",
+  "boughtTick": 1004,
+  "servedTick": 1005,
+  "boughtThingId": "bought.1",
+  "heldTicks": 0,
+  "heldFromTick": null,
+  "notHeldTicks": 0,
+  "useTriggeredTick": null,
+  "recoveredTick": null,
+  "maxMarkUntil": null,
+  "aimedNozzle": true,
+  "usedHand": null,
+  "targetMan": null,
+  "work": {
+    "place": null,
+    "kept": null,
+    "turnDeg": null,
+    "closings": [],
+    "lowestOverFeltMm": null,
+    "lowestOverFeltTick": null,
+    "lowestByShapeMm": null,
+    "lowestByShapeTick": null
+  },
+  "reach": {
+    "armM": 0.56,
+    "left": {
+      "mostM": 0.5511,
+      "tick": 0,
+      "ticksPastArm": 0,
+      "runsPastArm": []
+    },
+    "right": {
+      "mostM": 0.5511,
+      "tick": 0,
+      "ticksPastArm": 0,
+      "runsPastArm": []
+    },
+    "ledMostM": 0,
+    "ledTick": null,
+    "eyesMovedM": 0.156105,
+    "lean": true,
+    "leanMostM": 0.35,
+    "pageAsks": null
+  },
+  "handSliceChanges": 489,
+  "thingsSliceChanges": 589,
+  "linesSaid": 7,
+  "lineTiming": {
+    "timed": "the list read",
+    "listRead": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+    "rows": 7,
+    "withFile": 7,
+    "fromFiles": 7,
+    "offFile": [],
+    "noFile": [],
+    "unavailable": [
+      {
+        "id": "F1.07",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.09",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.10",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.11",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.12",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.13",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.14",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.15",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.17",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.21",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.28",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.30",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.36",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.37",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.38",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.39",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.40",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.41",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.42",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.43",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.44",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.46",
+        "kind": "sound"
+      }
+    ],
+    "beyondTake": [
+      {
+        "id": "A1.11",
+        "fileEnd": 1761,
+        "takeEnd": 1636
+      }
+    ]
+  },
+  "events": [
+    "buy.card",
+    "buy.quarters"
+  ],
+  "soundEvents": 57,
+  "cardSkipped": [],
+  "marksEnd": {
+    "Sal": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    },
+    "Vince": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    },
+    "Donnie": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    }
+  },
+  "soundCheck": {
+    "used": 31,
+    "missing": 0,
+    "missingKeys": [],
+    "lufs": -19.26,
+    "roads": {
+      "shipped": 31
+    }
+  },
+  "faults": []
+}

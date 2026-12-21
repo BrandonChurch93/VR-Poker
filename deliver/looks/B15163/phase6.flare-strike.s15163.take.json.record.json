@@ -1,0 +1,237 @@
+{
+  "made": "Dec 20, 2026, 7:04 PM MT",
+  "agent": "lead",
+  "commit": "857045c7e",
+  "code": {
+    "tools/phase6takes.mjs": "d679522d4183a7cbc2c965066f6970f114e76fc6e9955390ac0df6e2c6f5528f",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "Right index buys a road flare on the card; Sal slides it over; the right hand takes it, holds it within the arm's reach and strikes it.",
+  "takeSha256": "9cc2abb140824922159da44c07a3db1bf056bcdf24803ba2ea1a519f17211359",
+  "bytes": 41261396,
+  "shot": "flare-strike",
+  "seed": 15163,
+  "ticks": 3198,
+  "seconds": 53.3,
+  "boughtItem": "flare",
+  "boughtTick": 1004,
+  "servedTick": 1005,
+  "boughtThingId": "bought.1",
+  "heldTicks": 1965,
+  "heldFromTick": 1233,
+  "notHeldTicks": 0,
+  "useTriggeredTick": 1308,
+  "recoveredTick": 3107,
+  "maxMarkUntil": null,
+  "aimedNozzle": true,
+  "usedHand": "right",
+  "targetMan": null,
+  "work": {
+    "place": {
+      "p": [
+        0.2229,
+        1.02,
+        0.4418
+      ],
+      "fromShoulderM": 0.4592
+    },
+    "kept": {
+      "p": [
+        0.2393,
+        0.96,
+        0.5068
+      ],
+      "fromShoulderM": 0.4032
+    },
+    "turnDeg": 0,
+    "closings": [
+      {
+        "tick": 1308,
+        "thingToHeadM": null,
+        "leanM": 0.0002,
+        "eyesOffDeg": null,
+        "wristFromShoulderM": 0.459,
+        "nozzle": null,
+        "named": null
+      }
+    ],
+    "lowestOverFeltMm": 0,
+    "lowestOverFeltTick": 1234,
+    "lowestByShapeMm": 0,
+    "lowestByShapeTick": 1234
+  },
+  "reach": {
+    "armM": 0.56,
+    "left": {
+      "mostM": 0.5511,
+      "tick": 0,
+      "ticksPastArm": 0,
+      "runsPastArm": []
+    },
+    "right": {
+      "mostM": 0.5511,
+      "tick": 0,
+      "ticksPastArm": 0,
+      "runsPastArm": []
+    },
+    "ledMostM": 0.4592,
+    "ledTick": 1337,
+    "eyesMovedM": 0.15205,
+    "lean": true,
+    "leanMostM": 0.35,
+    "pageAsks": null
+  },
+  "handSliceChanges": 1591,
+  "thingsSliceChanges": 742,
+  "linesSaid": 10,
+  "lineTiming": {
+    "timed": "the list read",
+    "listRead": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+    "rows": 10,
+    "withFile": 10,
+    "fromFiles": 10,
+    "offFile": [],
+    "noFile": [],
+    "unavailable": [
+      {
+        "id": "F1.07",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.09",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.10",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.11",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.12",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.13",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.14",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.15",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.17",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.21",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.28",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.30",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.36",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.37",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.38",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.39",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.40",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.41",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.42",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.43",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.44",
+        "kind": "sound"
+      },
+      {
+        "id": "F1.46",
+        "kind": "sound"
+      }
+    ],
+    "beyondTake": [
+      {
+        "id": "D5.08",
+        "fileEnd": 3327,
+        "takeEnd": 3198
+      }
+    ]
+  },
+  "events": [
+    "buy.card",
+    "buy.flare",
+    "use.flare.strike"
+  ],
+  "soundEvents": 96,
+  "cardSkipped": [],
+  "marksEnd": {
+    "Sal": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    },
+    "Vince": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    },
+    "Donnie": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    }
+  },
+  "soundCheck": {
+    "used": 41,
+    "missing": 0,
+    "missingKeys": [],
+    "lufs": -19.69,
+    "roads": {
+      "shipped": 41
+    }
+  },
+  "faults": []
+}
