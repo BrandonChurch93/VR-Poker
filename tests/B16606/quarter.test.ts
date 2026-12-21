@@ -9,7 +9,7 @@ import { mouseHands, mouseKeys, type MouseDo } from "../../src/hands/sources/mou
 import { tablePort } from "../../src/hands/table-port";
 import { hold, makeThing, release, system as table, TABLE } from "../../src/scenes/table";
 import { releaseQuarters, takeQuarters } from "../../src/scenes/table/quarters";
-import { rankedOf } from "../../src/sound/log";
+import { forceOfSpeed, poolOfForce, rankedOf } from "../../src/sound/log";
 import { readTheList } from "../../src/sound/testing/listread";
 import { ctxOf } from "../../src/sound/testing/night";
 import { stepThings } from "../../src/sound/things";
@@ -86,12 +86,9 @@ it.each(["glass", "felt", "Donnie", "handful"])("mouse: %s", target => {
     expect(sounds[0]?.source).toBe("Donnie");
   } else {
     const hit = rows.find(h => h.what === "landed" && h.on === (target === "glass" ? glass.id : "felt"));
-    if (target === "glass") {
-      expect(hit).toBeDefined();
-      expect(glass.data.quarters).toBe(1);
-    }
-    if (hit) expect(sounds[0]).toMatchObject({ tick: hit.tick, at: hit.at });
-    else expect(coin.data.on).toBe("felt");
+    if (target === "glass") expect(glass.data.quarters).toBe(1);
+    expect(hit).toBeDefined();
+    expect(sounds[0]).toMatchObject({ tick: hit!.tick, at: hit!.at });
     expect(sounds[0]?.source).toBeNull();
   }
 }, 90000);
@@ -134,12 +131,56 @@ it("physical releases: one sound at first felt or wood contact; no stream draw o
     if (!events[0] || !hits[0]) continue;
     expect(events[0]).toMatchObject({ tick: hits[0].tick, at: hits[0].at });
     expect(events[0].at).not.toBe(hits[0].at);
-    expect(rankedOf(single)).toContain(events[0].take);
+    expect(poolOfForce(rankedOf(single), forceOfSpeed(single, hits[0].speed), takes.at(-1))).toContain(events[0].take);
     expect(events[0].take).not.toBe(takes.at(-1));
     takes.push(events[0].take);
   }
-  expect(new Set(takes).size).toBe(3);
+  // Every drop above is at >0.9 force: only the two hardest ranks are eligible.
+  expect(new Set(takes).size).toBe(2);
   for (const stream of ["sound.piece.", "sound.level."]) {
     expect(ctx.random.stream(stream + single).next()).toBe(ctxOf(1987).random.stream(stream + single).next());
+  }
+});
+
+it("a spent or replaced release cannot sound; different hands can land together", () => {
+  for (const mode of ["both", "replacement", "reset", "lost", "invalid"]) {
+    const w = emptyWorld(config, 1987), ctx = ctxOf(1987);
+    table.init(w, ctx);
+    const pair = (["left", "right"] as const).map(side => {
+      const coin = makeThing(w.things, "quarter", [0, 1, 0.3], { owner: "You", data: { made: "made.1" } });
+      w.hands[side].holds = coin.id;
+      w.hands[side].tracked = true;
+      coin.heldBy = side;
+      coin.where = "hand";
+      return { coin, side };
+    });
+    w.tick = 1;
+    stepThings(w, ctx);
+    w.tick++;
+    for (const { coin, side } of pair) {
+      coin.heldBy = null;
+      coin.where = "air";
+      coin.asleep = false;
+      coin.data.quarterAt = w.tick;
+      w.hands[side].holds = null;
+      w.hands[side].tracked = mode !== "lost";
+      w.hands.more[side].lastHeld = coin.id;
+      w.hands.more[side].letGoAt = w.tick;
+    }
+    stepThings(w, ctx);
+    w.tick++;
+    if (mode === "replacement") w.things.list = w.things.list.map(t => ({ ...t }));
+    if (mode === "reset") w.sound.events = [];
+    w.things.happened = pair.map(({ coin }) => ({ id: coin.id, what: "landed", on: "rail",
+      speed: 0.4, at: [mode === "invalid" ? NaN : 0, 0.76, 0.6] }));
+    stepThings(w, ctx);
+    w.tick++;
+    stepThings(w, ctx);
+    const sounds = w.sound.events.filter(e => e.id === single);
+    expect(sounds, mode).toHaveLength(mode === "both" ? 2 : 0);
+    if (mode === "both") {
+      expect(sounds[0]!.take).not.toBe(sounds[1]!.take);
+      expect(sounds.map(e => e.take)).toContain(rankedOf(single)[0]);
+    }
   }
 });
