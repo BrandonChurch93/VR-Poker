@@ -1,0 +1,53 @@
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+CANDIDATE 6a1096d58dc2d6919235ed905652f27f28518278
+stdout | tests/B17011/interrupt.test.ts > two hands, interruption: drop
+RESULT {"mode":"drop","on":2030,"start":2095,"edge":-1,"changed":-1,"grey":0,"sound":[["clip.on","play",2030,null],["clip.buzz","play",2030,"clip.buzz"]],"events":[],"mask":0,"holds":["bought.1","bought.2"]}
+
+stdout | tests/B17011/interrupt.test.ts > two hands, interruption: switch
+RESULT {"mode":"switch","on":2030,"start":2095,"edge":-1,"changed":-1,"grey":0,"sound":[["clip.on","play",2030,null],["clip.buzz","play",2030,"clip.buzz"]],"events":[],"mask":0,"holds":["bought.1","bought.2"]}
+
+stdout | tests/B17011/interrupt.test.ts > two hands, interruption: other
+RESULT {"mode":"other","on":2030,"start":2095,"edge":-1,"changed":-1,"grey":0,"sound":[["clip.on","play",2030,null],["clip.buzz","play",2030,"clip.buzz"]],"events":[],"mask":0,"holds":["bought.1","bought.2"]}
+
+stdout | tests/B17011/interrupt.test.ts > two hands, interruption: stay
+RESULT {"mode":"stay","on":2030,"start":2095,"edge":-1,"changed":-1,"grey":0,"sound":[["clip.on","play",2030,null],["clip.buzz","play",2030,"clip.buzz"]],"events":[],"mask":0,"holds":["bought.1","bought.2"]}
+
+stdout | tests/B17011/interrupt.test.ts > two hands, interruption: off
+RESULT {"mode":"off","on":2030,"start":2095,"edge":2265,"changed":-1,"grey":0,"sound":[["tonic.open","play",2265,null]],"events":[],"mask":0,"holds":["bought.1","bought.2"]}
+
+stdout | tests/B17011/interrupt.test.ts > two hands, interruption: down
+RESULT {"mode":"down","on":2030,"start":2095,"edge":-1,"changed":-1,"grey":0,"sound":[["clip.on","play",2030,null],["clip.buzz","play",2030,"clip.buzz"]],"events":[["use.clippers.bald.sal",2151],["use.clippers.skin.sal",2260]],"mask":0,"holds":["bought.1","bought.2"]}
+
+ ❯ tests/B17011/interrupt.test.ts (6 tests | 4 failed) 27655ms
+   × two hands, interruption: drop 6253ms
+   × two hands, interruption: switch 4673ms
+   × two hands, interruption: other 4275ms
+   × two hands, interruption: stay 4278ms
+   ✓ two hands, interruption: off  3949ms
+   ✓ two hands, interruption: down  4226ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B17011/interrupt.test.ts > two hands, interruption: drop
+ FAIL  tests/B17011/interrupt.test.ts > two hands, interruption: switch
+ FAIL  tests/B17011/interrupt.test.ts > two hands, interruption: other
+ FAIL  tests/B17011/interrupt.test.ts > two hands, interruption: stay
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/B17011/interrupt.test.ts:128:18
+    126|   }
+    127|   if (mode!=="off") {
+    128|     expect(grey).toBeGreaterThan(0);
+       |                  ^
+    129|     expect(events).toContainEqual(["use.clippers.sides.sal",edge-1]);
+    130|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  19:54:51
+   Duration  32.62s (transform 3.83s, setup 0ms, import 4.79s, tests 27.66s, environment 0ms)
+
