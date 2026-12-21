@@ -17,3 +17,5 @@ MEASURED: On the first night, W raised the watch and H opened Help at tick 304. 
 MEASURED: A normal L hold on the open Help card registered from tick 382. At 474 the game reported nightOver=true, reason left, with the UI still seated for the lines of farewell. E9.03 followed E1.03; goodbye.jpg shows Sal saying “Tell nobody about this place.” E9.04 and E9.05 followed. This was a deliberate departure before playing, not a completed hand.
 
 MEASURED: At tick 1162 of night 1 the UI had entered the over state. The returned lobby in lobby.jpg said “Good night. The chair is still warm if you want another go.” Sit down, How to play and Credits were present. Clicking Sit down in that same guest session started night 2; at tick 16 it was seated on hand 0, $200 at the player, $0 in the pot, $800 total. The lobby still is a return view, not a photograph of the initial load.
+
+MEASURED: On night 2, at tick 56, the E3.07 caption was “You came back. Huh.” The returning greeting is visible in welcome-back.jpg.
