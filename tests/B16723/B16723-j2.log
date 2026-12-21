@@ -1,0 +1,75 @@
+Mon Dec 21 16:22:03 UTC 2026
+src/shop/dartApproach.ts(39,13): error TS2339: Property 'stuck' does not exist on type 'ShopSlice'.
+src/shop/dartApproach.ts(39,25): error TS7006: Parameter 'd' implicitly has an 'any' type.
+tests/B16723/approach.test.ts(89,17): error TS2339: Property 'stuck' does not exist on type 'ShopSlice'.
+tests/B16723/approach.test.ts(187,19): error TS2339: Property 'stuck' does not exist on type 'ShopSlice'.
+TSC:1
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/vr[39m
+
+[90mstdout[2m | tests/B16723/approach.test.ts[2m > [22m[2mrough right wrist, held index and skin clearance through release
+[22m[39mB16723_MM {
+  tier: [32m'rough'[39m,
+  high: [33mtrue[39m,
+  held: [33m24[39m,
+  peak: [33m44.6300172694935[39m,
+  low: [33m68.74701955631224[39m,
+  miss: [33m0.00005065041928997281[39m
+} [[0,0.25,28.626,68.747,0],[4,0.5,22.527,68.747,0],[8,0.75,17.597,68.747,0],[11,1,15.024,68.747,0],[14,1,28.278,68.747,0],[18,1,42.797,68.747,0],[22,1,44.63,68.747,0],[26,1,41.136,68.747,0],[30,1,26.489,68.747,0]]
+B16723_MM {
+  tier: [32m'rough'[39m,
+  high: [33mfalse[39m,
+  held: [33m24[39m,
+  peak: [33m35.366602328163616[39m,
+  low: [33m7.172397656355134[39m,
+  miss: [33m155.99670972895063[39m
+} [[15,0,21.917,7.172,155.997],[18,0,31.564,7.172,155.997],[22,0,32.36,7.172,155.997],[26,0,33.648,7.172,155.997],[30,0,35.367,7.172,155.997],[34,0,25.982,7.172,155.997]]
+
+[90mstdout[2m | tests/B16723/approach.test.ts[2m > [22m[2mfilm right wrist, held index and skin clearance through release
+[22m[39mB16723_MM {
+  tier: [32m'film'[39m,
+  high: [33mtrue[39m,
+  held: [33m24[39m,
+  peak: [33m44.6300172694935[39m,
+  low: [33m68.72955834017891[39m,
+  miss: [33m0.00005065041928997281[39m
+} [[0,0.25,28.626,68.73,0],[4,0.5,22.527,68.73,0],[8,0.75,17.597,68.73,0],[11,1,15.024,68.73,0],[14,1,28.278,68.73,0],[18,1,42.797,68.73,0],[22,1,44.63,68.73,0],[26,1,41.136,68.73,0],[30,1,26.489,68.73,0]]
+B16723_MM {
+  tier: [32m'film'[39m,
+  high: [33mfalse[39m,
+  held: [33m24[39m,
+  peak: [33m35.366602328163616[39m,
+  low: [33m5.547299566220909[39m,
+  miss: [33m155.99670972895063[39m
+} [[15,0,21.917,5.547,155.997],[18,0,31.564,5.547,155.997],[22,0,32.36,5.547,155.997],[26,0,33.648,5.547,155.997],[30,0,35.367,5.547,155.997],[34,0,25.982,5.547,155.997]]
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16723/approach.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 769[2mms[22m[39m
+   [32m✓[39m one witnessed paid sibling reaches through impact, not an early catch; a seek gets the same grip[32m 70[2mms[22m[39m
+   [32m✓[39m no prepose without a receipt, exact order, unoccupied arm and clear first contact[32m 12[2mms[22m[39m
+   [32m✓[39m deflection and table refusal release the cuff veto immediately and retire without credit[32m 39[2mms[22m[39m
+[31m   [31m×[31m rough right wrist, held index and skin clearance through release[39m[33m 332[2mms[22m[39m
+[31m   [31m×[31m film right wrist, held index and skin clearance through release[39m[33m 314[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16723/approach.test.ts[2m > [22mrough right wrist, held index and skin clearance through release
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16723/approach.test.ts[2m > [22mfilm right wrist, held index and skin clearance through release
+[31m[1mAssertionError[22m: expected 155.99670972895063 to be less than 8[39m
+[36m [2m❯[22m tests/B16723/approach.test.ts:[2m193:25[22m[39m
+    [90m191|[39m       expect[33m.[39m[34msoft[39m(peak)[33m.[39m[34mtoBeLessThanOrEqual[39m([34m60[39m)[33m;[39m
+    [90m192|[39m       expect[33m.[39m[34msoft[39m(low)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m0[39m)[33m;[39m
+    [90m193|[39m       expect[33m.[39m[34msoft[39m(miss)[33m.[39m[34mtoBeLessThan[39m([34m8[39m)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m194|[39m     }
+    [90m195|[39m   } [35mfinally[39m {man[33m.[39m[34mdispose[39m()[33m;[39m}
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 16:22:08
+[2m   Duration [22m 4.27s[2m (transform 2.66s, setup 0ms, import 3.34s, tests 769ms, environment 0ms)[22m
+
+VITEST:1
+Mon Dec 21 16:22:13 UTC 2026
