@@ -1,0 +1,206 @@
+[
+  {
+    "format": "opus",
+    "absent": false,
+    "files": [
+      [
+        "cigar.draw",
+        null,
+        "loaded"
+      ],
+      [
+        "cigar.draw",
+        null,
+        "loaded"
+      ],
+      [
+        "cigar.draw",
+        null,
+        "loaded"
+      ],
+      [
+        "table.fingertap",
+        null,
+        "loaded"
+      ]
+    ],
+    "omitted": [],
+    "limiter": "on",
+    "notLoaded": 0,
+    "misses": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "paths": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "skipped": [],
+    "events": [
+      [
+        "table.fingertap",
+        0,
+        7249
+      ],
+      [
+        "table.fingertap",
+        0,
+        7258
+      ],
+      [
+        "table.fingertap",
+        0,
+        7267
+      ],
+      [
+        "table.fingertap",
+        0,
+        7276
+      ],
+      [
+        "table.fingertap",
+        0,
+        7285
+      ],
+      [
+        "table.fingertap",
+        0,
+        7293
+      ],
+      [
+        "cigar.draw",
+        0,
+        9720
+      ],
+      [
+        "cigar.draw",
+        1,
+        10506
+      ],
+      [
+        "cigar.draw",
+        2,
+        10529
+      ],
+      [
+        "cigar.draw",
+        1,
+        10557
+      ],
+      [
+        "cigar.draw",
+        2,
+        10880
+      ],
+      [
+        "cigar.draw",
+        0,
+        10901
+      ],
+      [
+        "cigar.draw",
+        2,
+        10929
+      ]
+    ],
+    "hits": [
+      {
+        "id": "table.fingertap",
+        "tick": 7249,
+        "offset": 0,
+        "input": -8.75,
+        "dry": -21.57
+      },
+      {
+        "id": "table.fingertap",
+        "tick": 7258,
+        "offset": 0,
+        "input": -8.75,
+        "dry": -22.41
+      },
+      {
+        "id": "table.fingertap",
+        "tick": 7267,
+        "offset": 0,
+        "input": -8.75,
+        "dry": -22.4
+      },
+      {
+        "id": "table.fingertap",
+        "tick": 7276,
+        "offset": 0,
+        "input": -8.75,
+        "dry": -21.26
+      },
+      {
+        "id": "table.fingertap",
+        "tick": 7285,
+        "offset": 0,
+        "input": -8.75,
+        "dry": -22.87
+      },
+      {
+        "id": "table.fingertap",
+        "tick": 7293,
+        "offset": 0,
+        "input": -8.75,
+        "dry": -24.14
+      },
+      {
+        "id": "cigar.draw",
+        "tick": 9720,
+        "offset": 0,
+        "input": -31.86,
+        "dry": -47.48
+      },
+      {
+        "id": "cigar.draw",
+        "tick": 10901,
+        "offset": 0,
+        "input": -31.86,
+        "dry": -46.81
+      }
+    ]
+  }
+]
