@@ -43,7 +43,7 @@ import { forgetRowOwed, rowWaitsForGlass, stepRowsOwedUp } from "./rowwait";
 import { lostByLean, stepPours } from "./pour";
 import { stepDrinks } from "./drinks";
 import { retireLooseQuarters, stepBought } from "./bought";
-import { checkRockets, guideRockets, lowerRocket } from "./rocket-bottle";
+import { checkRockets, guideRockets, lowerRocket, rocketBottle } from "./rocket-bottle";
 import { stepVinceBowl, takeVinceBowl } from "./vincebowl";
 import { sayTaken, stepBroken } from "./acts";
 import { applyHeldImpact, applyMountedImpact, restoreMountedProps } from "./mounted";
@@ -1088,7 +1088,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
     bringBackStrays(things, safeTick, clock, "floor", world.men?.Vince, { world, inputs });
     checkRockets(things, lifted);
     stampPotShoulder(world, safeTick + 1);
-    wakeUnsupported(things, true);
+    wakeUnsupported(things, true, rocketBottle);
   },
 
   async build(stage: Stage, ctx: Ctx) {

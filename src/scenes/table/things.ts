@@ -3272,7 +3272,8 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
 // A return or cleanup can lift a support after the free step. Check the
 // affected sleepers again without advancing time, moving them, or recording
 // the late changes as already processed by the next physics step.
-export const wakeUnsupported = (things: ThingsSlice, afterReturns = false) => {
+export const wakeUnsupported = (things: ThingsSlice, afterReturns = false,
+  mountedOn?: (things: ThingsSlice, rocket: Thing) => Readonly<Thing> | null) => {
   const list = things.list;
   // A thing at rest whose support has changed (the card under it was taken, a card slid in under it) wakes:
   // after every tick nothing that sleeps is off what is under it. What holds a thing up lies within FAR of
@@ -3298,6 +3299,9 @@ export const wakeUnsupported = (things: ThingsSlice, afterReturns = false) => {
         if (!near) continue;
       }
       if (afterReturns) {
+        // The guided stick is back in the list. An intact bottle neck supports it
+        // above the flat pile; a stale mount must still wake like any other prop.
+        if (t.kind === "bottle_rocket" && mountedOn?.(things, t)) continue;
         if (Math.abs(undersideOf(t) - supportOf(list, t)) > 1e-6) wake(t);
       } else if (Math.abs(baseY(t) - halfOf(t) - restOf(list, t)) > 1e-6 || !heldUpStill(list, t)) wake(t);
       if (!t.asleep && onOfferFelt(t)) (lostOffers ??= []).push(t);
