@@ -9,6 +9,8 @@ import { streetDoor, system as room } from "../scenes/room";
 import { system as sal } from "../scenes/sal";
 import { soundPlaces } from "../scenes/sal/puppet/rest";
 import { showsSystem as tableShows, tableSystem } from "../scenes/table";
+import { rakePoses } from "../scenes/table/rake-poses";
+import { withRakeFollow } from "../sound/rake-follow";
 import { system as vince } from "../scenes/vince";
 import { noteWordCut, setPlaces, sound as pageSound, system as sound } from "../sound";
 import { isFaceLineReady } from "../faces/store";
@@ -113,7 +115,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     room, //                                src/scenes/room (real)
     shop, //                                src/shop (real: buy menu, 18 items, comeback & temper)
     talk.system, //                         src/talk (real)
-    sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")
+    withRakeFollow(sound, rakePoses), //    same log; sample live payout positions independently of draw cadence
     ui, //                                  src/ui (real: the captions, the watch card, the screens)
   ];
   // "moves" in standIns: the moves of that night are the made-up player's by name, not made by hands that play.

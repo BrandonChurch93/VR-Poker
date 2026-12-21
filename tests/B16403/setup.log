@@ -1,0 +1,33 @@
+B16403 setup estimate 300s timeout 600s
+free=5389135872
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch              06cfc2956d481a5dd1168043a64a43fea886b69c -> FETCH_HEAD
+Preparing worktree (new branch 'agent/b16403-payout-pair')
+06cfc2956d481a5dd1168043a64a43fea886b69c 8a85e658aa074ba5db9fd7c4f18482d4bb5275d7
+Shared immutable detached OID copies 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 16
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+
+same OID immutable paths 710
+?? node_modules
+?? out/detached/
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20743204864 5384597504  80% /
+
+real	0m2.308s
+user	0m0.778s
+sys	0m0.583s
+exit=0
