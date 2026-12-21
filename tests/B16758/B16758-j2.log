@@ -1,0 +1,53 @@
+Mon Dec 21 16:51:15 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   17G  8.2G  67% /
+b67c162b29e2e02b3871ea56b2c528ac33c9cda4
+100644 blob f1731c85a013c67072c4a6c5f35f6319d0dcb946	src/scenes/table/peanut.ts
+100644 blob 8d0c0dc2251d3f20d18c6e356e26d3885f6fca5c	src/shop/temper.ts
+100644 blob 86067cfbc0c232ae9d1ad1aca1a616c09e53b074	tests/B16758/prior.test.ts
+100644 blob 68f0bd25bb6e999636990c3beacc22cff01a602d	tests/men.lineplay.test.ts
+tsc=0
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/vr[39m
+
+[90mstdout[2m | tests/B16758/prior.test.ts[2m > [22m[2mfollows accepted contacts and warning selection up to the actual table handoff
+[22m[39mB16758 state {"image":300,"action":"ante","line":null,"look":"pot","queued":[],"vince":[],"free":false,"stroke":null,"next":null}
+B16758 launch {"tick":300,"id":"peanut.0","from":[0,1,0.55],"target":[-0.818024769147223,1.3133146895764911,-0.0011691022220958504],"v":[-2.337213626134923,2.611934827361403,-1.5747688634917028]}
+B16758 impact {"image":317,"hit":{"thing":"peanut.0","tick":316,"count":1},"contacts":[{"what":"hit","id":"peanut.0","at":[-0.6566926832309482,1.3354026393050584,0.10887171044297986],"speed":2.8023116624576776,"on":"Vince"}],"temper":1,"raised":[{"event":"hands.peanut.vince","tick":316,"man":"Vince","moment":"C6.m03","temperDelta":1}]}
+B16758 state {"image":317,"action":"ante","line":null,"look":"pot","queued":[],"vince":[],"free":false,"stroke":null,"next":null}
+B16758 incident {"kind":"thing_done","name":"hands.peanut.vince","man":"Vince","happenedTick":316,"tick":317,"hand":1}
+B16758 state {"image":318,"action":"ante","line":null,"look":"pot","queued":["C6.07"],"vince":[],"waiting":[{"id":"C6.07","event":"hands.peanut.vince","thing":"peanut.0","cue":316,"until":462}],"free":false,"stroke":null,"next":null,"seen":{"C6.07":316}}
+B16758 state {"image":320,"action":"ante","line":null,"look":"pot","queued":["C6.07"],"vince":[],"gesture":{"id":"C6.07","event":"hands.peanut.vince","thing":"peanut.0","cue":316,"until":462},"waiting":[],"free":false,"stroke":null,"next":null,"seen":{"C6.07":316}}
+B16758 state {"image":324,"action":"idle","line":null,"look":"peanut","queued":["C6.07"],"vince":[],"gesture":{"id":"C6.07","event":"hands.peanut.vince","thing":"peanut.0","cue":316,"until":462,"since":324},"waiting":[],"free":true,"stroke":{"id":"C6.07","step":0,"rise":8,"hold":8,"fall":14,"share":0},"next":null,"seen":{"C6.07":316}}
+B16758 state {"image":392,"action":"idle","line":null,"look":"You","queued":["C6.07"],"vince":[],"gesture":{"id":"C6.07","event":"hands.peanut.vince","thing":"peanut.0","cue":316,"until":462,"since":324},"waiting":[],"free":true,"stroke":{"id":"C6.07","step":17,"rise":8,"hold":8,"fall":14,"share":0.971655328798186},"next":null,"seen":{"C6.07":316}}
+B16758 launch {"tick":416,"id":"peanut.1","from":[0,1,0.55],"target":[-0.7688769299424704,1.3015412825212531,0.03924051407451461],"v":[-2.1967912284070583,2.578296521489295,-1.4593128169299585]}
+B16758 impact {"image":435,"hit":{"thing":"peanut.1","tick":434,"count":2},"contacts":[{"what":"hit","id":"peanut.1","at":[-0.6712520038587937,1.3160560107925332,0.10342880773491564],"speed":2.6211106519654086,"on":"Vince"}],"temper":2,"warning":{"event":"hands.peanut.vince","tick":434},"raised":[{"event":"hands.peanut.vince","tick":434,"man":"Vince","moment":"C6.m03","temperDelta":1}]}
+B16758 state {"image":435,"action":"idle","line":null,"look":"You","queued":["C6.07"],"vince":[],"gesture":{"id":"C6.07","event":"hands.peanut.vince","thing":"peanut.0","cue":316,"until":462,"since":324},"waiting":[],"free":true,"own":{"event":"hands.peanut.vince","tick":434},"stroke":{"id":"C6.07","step":27,"rise":8,"hold":8,"fall":14,"share":0.1825396825396825},"next":null,"seen":{"C6.07":316}}
+B16758 incident {"kind":"thing_done","name":"hands.peanut.vince","man":"Vince","happenedTick":434,"tick":435,"hand":1}
+B16758 state {"image":436,"action":"idle","line":null,"look":"You","queued":["C6.07","C6.09"],"vince":[],"gesture":{"id":"C6.09","event":"hands.peanut.vince","thing":"peanut.1","cue":434,"until":580,"since":436},"waiting":[],"free":true,"own":{"event":"hands.peanut.vince","tick":434},"stroke":{"id":"C6.09","step":0,"rise":6,"hold":9,"fall":6,"share":0},"next":null,"seen":{"C6.07":316,"C6.09":434}}
+B16758 state {"image":437,"action":"idle","line":null,"look":"You","queued":["C6.09"],"vince":[{"lineId":"C6.07","speaker":"Vince","what":"line","startTick":436,"setOffTick":316,"endTick":591,"cutTick":null,"momentId":"C6.m03"}],"gesture":{"id":"C6.09","event":"hands.peanut.vince","thing":"peanut.1","cue":434,"until":580,"since":436},"waiting":[],"free":true,"own":{"event":"hands.peanut.vince","tick":434},"stroke":{"id":"C6.09","step":0,"rise":6,"hold":9,"fall":6,"share":0},"next":null,"seen":{"C6.07":316,"C6.09":434}}
+B16758 state {"image":440,"action":"idle","line":"C6.07","look":"You","queued":["C6.09"],"vince":[{"lineId":"C6.07","speaker":"Vince","what":"line","startTick":436,"setOffTick":316,"endTick":591,"cutTick":null,"momentId":"C6.m03"}],"gesture":{"id":"C6.09","event":"hands.peanut.vince","thing":"peanut.1","cue":434,"until":580,"since":436},"waiting":[],"free":true,"own":{"event":"hands.peanut.vince","tick":434},"stroke":{"id":"C6.09","step":1,"rise":6,"hold":9,"fall":6,"share":0.12962962962962962},"next":null,"seen":{"C6.07":316,"C6.09":434}}
+B16758 state {"image":520,"action":"idle","line":"C6.07","look":"You","queued":["C6.09"],"vince":[{"lineId":"C6.07","speaker":"Vince","what":"line","startTick":436,"setOffTick":316,"endTick":591,"cutTick":null,"momentId":"C6.m03"}],"waiting":[],"free":true,"own":{"event":"hands.peanut.vince","tick":434},"stroke":null,"next":null,"seen":{"C6.07":316,"C6.09":434}}
+B16758 launch {"tick":532,"id":"peanut.2","from":[0,1,0.55],"target":[-0.8230820951006761,1.3261931983137016,0.03174898499968888],"v":[-2.351663128859075,2.6487305666105763,-1.4807171857151746]}
+B16758 impact {"image":550,"hit":{"thing":"peanut.2","tick":549,"count":3},"contacts":[{"what":"hit","id":"peanut.2","at":[-0.6848941057913113,1.3433589152614176,0.11875826062040536],"speed":2.7623748726477637,"on":"Vince"}],"temper":3,"order":[{"man":"Vince","thing":"peanut.2","tick":549}],"raised":[{"event":"hands.peanut.vince","tick":549,"man":"Vince","moment":"C6.m03","temperDelta":1}]}
+B16758 state {"image":550,"action":"idle","line":"C6.07","look":"You","queued":["C6.09"],"vince":[{"lineId":"C6.07","speaker":"Vince","what":"line","startTick":436,"setOffTick":316,"endTick":591,"cutTick":null,"momentId":"C6.m03"}],"waiting":[],"free":true,"stroke":null,"next":null,"seen":{"C6.07":316,"C6.09":434}}
+B16758 incident {"kind":"thing_done","name":"hands.peanut.vince","man":"Vince","happenedTick":549,"tick":550,"hand":1}
+B16758 state {"image":551,"action":"idle","line":"C6.07","look":"You","queued":["C6.09","C6.10"],"vince":[{"lineId":"C6.07","speaker":"Vince","what":"line","startTick":436,"setOffTick":316,"endTick":591,"cutTick":null,"momentId":"C6.m03"}],"waiting":[],"free":true,"stroke":null,"next":null,"seen":{"C6.07":316,"C6.09":434,"C6.10":549}}
+B16758 handoff {"image":551,"prior":null,"act":{"man":"Vince","id":"peanut.2","since":551,"from":[-0.6820522983919808,1.342132792622295,0.11955253791936582],"at":[-0.6820522983919808,1.342132792622295,0.11955253791936582],"released":false},"selected":["E3.04","A1.01","C6.07","C6.09","C6.10"],"seen":["C6.07","C6.09"],"incidents":["hands.peanut.vince","hands.peanut.vince","hands.peanut.vince"],"preGesture":null,"postGesture":null}
+
+[90mstdout[2m | tests/B16758/prior.test.ts[2m > [22m[2ma real warning stroke transfers its existing clock to a table reply
+[22m[39mB16758 active {"raised":[{"event":"hands.throw.vince","tick":0,"man":"Vince","moment":null,"temperDelta":1},{"event":"hands.throw.vince","tick":116,"man":"Vince","moment":null,"temperDelta":1},{"event":"temper.vince.2","tick":116,"man":"Vince","moment":"H2.m03","temperDelta":0}],"stroke":{"id":"H2.04","step":12,"rise":12,"hold":9,"fall":12,"share":1},"prior":{"id":"H2.04","since":120},"since":169,"image":181,"gesture":null,"lead":{"at":[-0.5590369563141029,1.248777178161016,0.1982047033835572],"along":[0.16,0.94,-0.14],"lift":0.035,"share":1},"order":[{"thing":"peanut.0","man":"Vince","tick":167}]}
+B16758 cut {"image":169,"gesture":null,"act":{"man":"Vince","id":"peanut.0","since":169,"from":[-0.55,1.13,0.04],"at":[-0.55,1.13,0.04],"released":false}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16758/prior.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1410[2mms[22m[39m
+   [33m[2m✓[22m[39m follows accepted contacts and warning selection up to the actual table handoff [33m 1403[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 16:51:20
+[2m   Duration [22m 5.60s[2m (transform 3.22s, setup 0ms, import 4.02s, tests 1.41s, environment 0ms)[22m
+
+vitest=0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   17G  8.2G  67% /
+Mon Dec 21 16:51:26 UTC 2026
