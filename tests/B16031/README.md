@@ -59,3 +59,33 @@ sys.exit(s)
 - [retryGesture](https://github.com/BrandonChurch93/VR-Poker/blob/8879f6dfddcb3384914ec9f87ba95dc339c997d2/src/sound/loader.ts#L1236-L1254) excludes firstLoad=false per candidate, without shifting the boundary. It trusts suffix membership, not an F1 prefix. A future interleaving such as gesture, A2, gesture could omit the first gesture and admit a failed eligible A2. A different reader returning speech IDs would also violate the assumption. Neither is the current production path.
 - Speech exclusion is conservative resource priority, not an audibility requirement. It avoids taking the shared retry latch during active talk even if the voice is already buffered. It cannot reserve the latch for speech that starts later. [Ordinary rows](https://github.com/BrandonChurch93/VR-Poker/blob/8879f6dfddcb3384914ec9f87ba95dc339c997d2/src/faces/wordless.ts#L425-L458) need a quiet gap and no other wordless sound. A live wordless sound alone does not block preparation of another. [F1.27](https://github.com/BrandonChurch93/VR-Poker/blob/8879f6dfddcb3384914ec9f87ba95dc339c997d2/src/faces/wordless.ts#L390-L400) specifically needs the story still speaking. This new path cannot recover it during that speech; existing resident reads, fetched-file wants and normal retries still operate. A held ID after the story ends may be too late to help.
 - A draw does not retain IDs or schedule a timer. A transfer already underway can outlast the window and consume bandwidth; it cannot restamp the original event. A final eligible draw can spend an ask without a usable future start. No dedicated dynamic proof here for expiry in flight, multiple simultaneous gestures, active speech, stale unrelated retry entries, or repeated failures driven solely by the new method. Controlled transport and device, not a listener or real-network trial.
+
+## Attempt 3 · final, failed group
+
+[Review-only product](https://github.com/BrandonChurch93/VR-Poker/commit/90c8b56f7c6dc2c92d7b24176107f0f3467e2285), agent/b16031-r-idle-f1-final, direct child of R, tree 4572b7ff12666d5451954ea1aa889ee5dfcf1041. Only src/sound/index.ts (+10) and loader.ts (+20). This evidence branch is separate. [Raw output](final.txt), SHA-256 9fb9a45711727c544d485dba6be594485a632cbcac2ad93a9ba746afceceea65. No repeat.
+
+Same three fixture blobs as attempt 2 plus [guards.test.ts](guards.test.ts) 3142129246fab13c65deb7fa4aedae3653e02661. The support setup uses the same real bytes and decoding approach with extra failed packs, separate from the original cases. External reference copy 15/15; prep 0.225 + 0.304 s (15/30 s), 8.9 GiB free, 7355436 kB memory available, no competing node/chrome/blender/ffmpeg. Group 35/70 s. Start 09:14:07 UTC Dec 21 2026.
+
+- 23 prior selected cases passed. Live F1.20 one retry at 1000 ms, one decode/start, tick 81. Same six cases filtered.
+- Six new guards passed. A2 coming and set-off withheld recovery until removed. Active speech through expiry: no subsequent recovery. Held transfer: one request, tick 110 silent, no late start. Repeated draws at fixed simulation tick with advancing transport time: three logical failures, no fourth. Invalid non-F1 reader: no transfer.
+- **underCut failed** at guards.test.ts:160 via :145. Expected no additional requests across the story draw and the three subsequent draws; observed packs/opus-F1.20.bin, packs/opus-F1.27.bin, packs/opus-F1.45.bin. The later assertion about two concurrent gesture IDs was never reached. Do not claim a dynamic pass for the under-story exclusion.
+- Static explanation, not an instrumented comparison: the guard supplied [D2.m02's opening](https://github.com/BrandonChurch93/VR-Poker/blob/90c8b56f7c6dc2c92d7b24176107f0f3467e2285/script/moments.json#L8280-L8316) on the first eligible retry draw. [Player sync](https://github.com/BrandonChurch93/VR-Poker/blob/90c8b56f7c6dc2c92d7b24176107f0f3467e2285/src/sound/player.ts#L1344) calls [askRows](https://github.com/BrandonChurch93/VR-Poker/blob/90c8b56f7c6dc2c92d7b24176107f0f3467e2285/src/sound/player.ts#L598-L608) for [later sequence IDs](https://github.com/BrandonChurch93/VR-Poker/blob/90c8b56f7c6dc2c92d7b24176107f0f3467e2285/src/sound/player.ts#L325-L336). These are absent from the reduced manifest, but a [stock B12440 want](https://github.com/BrandonChurch93/VR-Poker/blob/90c8b56f7c6dc2c92d7b24176107f0f3467e2285/src/sound/loader.ts#L1302-L1321) can pump unrelated due retries. Whole-page silence is not an isolated measure of [retryGesture](https://github.com/BrandonChurch93/VR-Poker/blob/90c8b56f7c6dc2c92d7b24176107f0f3467e2285/src/sound/loader.ts#L1236-L1255), which excludes F1.27. No separate baseline or fourth start.
+
+```bash
+set -eo pipefail
+test "$(df --output=avail -B1 . | tail -1)" -ge 5368709120; test "$(awk '/MemAvailable/{print $2}' /proc/meminfo)" -ge 2097152; if pgrep -x 'node|chrome|blender|ffmpeg'; then exit 77; fi
+export VRPOKER_REFERENCE_COPY="$PWD/out/work/B16013/approved" NO_COLOR=1 NODE_OPTIONS=--max-old-space-size=1536
+python -c '
+import subprocess,os,time,sys,signal
+t=time.monotonic()
+print(time.strftime("%F %T UTC",time.gmtime()),flush=True)
+p=subprocess.Popen(sys.argv[1:],start_new_session=True)
+try: s=p.wait(timeout=70)
+except subprocess.TimeoutExpired:
+ os.killpg(p.pid,signal.SIGKILL);p.wait();s=124
+print("wall %.3fs status %d PGID %d"%(time.monotonic()-t,s,p.pid))
+try: os.killpg(p.pid,0);print("still present")
+except ProcessLookupError: print("gone")
+sys.exit(s)
+' node_modules/.bin/vitest run --project unit tests/B16031/idle-retry.test.ts tests/talk.reask.test.ts tests/talk.wordlesswants.test.ts tests/B16031/guards.test.ts -t "idle after lost F1.20, radio loaded:|B12440|the page's wants: the file is asked for while the want is held|B16031 guard:" --maxWorkers=1 --retry=0 --no-cache --reporter=verbose 2>&1 | tee /tmp/b16031-3.log
+```
