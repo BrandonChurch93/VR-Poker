@@ -4,7 +4,7 @@
 // (kit/12-SOUND.md, section 4): each shipped loop is decoded again and the loop check is run on what comes out.
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { runEncoder as run, renderCut, peakAttenuation, voiceCut } from "./cut-wav.mjs";
 import { checkLoop, loopCut, crossfadeLoop, checkOne, checkSound, strayTicks, STRAY_TAIL_SECONDS, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
 import { decode, loudness, sha, wavHeader } from "./files.mjs";
 import { levelLufs, lufsAfterBand as mixerLufsAfterBand, RATE } from "../../../tools/lib/mixer.mjs";
@@ -36,10 +36,6 @@ export const setsOf = (format) => {
   return [first, second];
 };
 
-const run = (args) => {
-  const r = spawnSync("ffmpeg", ["-v", "error", "-y", ...args], { encoding: "utf8" });
-  if (r.status !== 0) throw new Error(`ffmpeg failed: ${String(r.stderr).slice(0, 300)}`);
-};
 const r3 = (x) => Math.round(x * 1000) / 1000;
 const r1 = (x) => Math.round(x * 10) / 10;
 
@@ -61,13 +57,6 @@ const encode = (src, out, set, what, { start = null, seconds = null, filters = [
  */
 export const sfxCutsDir = (ctx) => ctx.sfxCutsDir ?? path.join(ctx.root, "audio", "sfx", "cuts");
 export const cutFile = (ctx, rowId, n) => path.join(sfxCutsDir(ctx), `${rowId}.piece${n}.wav`);
-const renderCut = (src, out, { start = null, seconds = null, filters = [] } = {}) => {
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  const cut = start === null ? [] : ["-ss", String(start), "-t", String(seconds)];
-  const af = filters.length ? ["-af", filters.join(",")] : [];
-  run([...cut, "-i", src, ...af, "-c:a", "pcm_s16le", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", out]);
-  return out;
-};
 /** The cuts of a row that lie on disk from an earlier run: removed before the row is shipped again. */
 const clearCuts = (ctx, rowId) => {
   const dir = sfxCutsDir(ctx);
@@ -346,7 +335,7 @@ export const peakHoldWords = (id, h) =>
  */
 const gainFor = (file, maxDb, quietDb = null, samplePeakDb = null) => {
   const { truePeak, lufs } = loudness(file);
-  let gainDb = Number.isFinite(truePeak) && truePeak > maxDb ? Math.floor((maxDb - truePeak) * 10) / 10 : 0;
+  let gainDb = peakAttenuation(truePeak, maxDb);
   if (!gainDb && quietDb !== null && samplePeakDb !== null && samplePeakDb >= NOT_SILENT_MIN_DB && samplePeakDb < quietDb) gainDb = Math.ceil((quietDb - samplePeakDb) * 10) / 10;
   return { truePeak, lufs, gainDb, filters: gainDb ? [`volume=${gainDb}dB`] : [] };
 };
@@ -1057,12 +1046,12 @@ export const shipVoice = (rowId, ctx) => {
   const d = decode(wav);
   const files = {};
   // The line's own lossless cut is the cut itself while it ships at its own level. A cut that is turned down to
-  // ship gets a second file at that level, in a folder named `cuts` too, and the list's `source` names that one.
+  // ship gets a second file at that level in cuts/levelled; the list's `source` names that one.
   const levelled = path.join(ctx.cutsDir, "levelled", `${rowId}.wav`);
   fs.rmSync(levelled, { force: true });
   const made = holdPeak(rowId, ctx.truePeakMaxDb, (x) => {
     const gain = r1(g.gainDb + x);
-    const cut = gain ? renderCut(wav, levelled, { filters: [`volume=${gain}dB`] }) : wav;
+    const cut = voiceCut(wav, levelled, gain);
     const fl = {};
     for (const set of ctx.sets) {
       const out = path.join(ctx.shipDir, set.name, "voice", `${rowId}.${set.ext}`);

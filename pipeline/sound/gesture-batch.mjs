@@ -10,6 +10,7 @@ import { fromSrc } from "../../tools/lib/src.mjs";
 import { stageGesture } from "./gesture-ship.mjs";
 import { writeManifest, listenFirstOf } from "./lib/ship.mjs";
 import { checkGestureMotion } from "./lib/gesture-motion.mjs";
+import { gesturePcm } from "../../tools/lib/gesture-pcm.mjs";
 
 const { values: args } = parseArgs({ options: {
   out: { type: "string" }, cuts: { type: "string", default: "audio/voice/cuts" },
@@ -109,10 +110,9 @@ for (const r of selected) {
   expected.rows[stem] = faces.rows[stem];
   const pathsForRow = paths(r), [opus, timing, mp3, alt, face] = pathsForRow;
   files.push(...pathsForRow, record(r));
-  if (e.source !== "audio/voice/cuts/" + id + ".wav") {
-    assert.equal(e.source, "audio/voice/cuts/levelled/" + id + ".wav");
-    files.push(e.source);
-  }
+  const proposal = { id, cut: r.wav, man: prior.rows[id].man, role: ["F1.12", "F1.13"].includes(id) ? "breath-only" : "wordless" };
+  const { rawPath, pcmPath, soundSha } = gesturePcm(proposal, items[id].pieces[0], e, base, mix.truePeakMaxDb, cuts);
+  if (pcmPath !== rawPath) files.push(e.source);
   assert.equal(sum(target(timing)), sum(target(alt)));
   const side = json(target(timing)), perf = json(target(face));
   assert.ok(readLaughSound(side) && side.timing.passed && side.timing.cut === r.wav.slice(0, 16));
@@ -120,16 +120,14 @@ for (const r of selected) {
   assert.deepEqual(side.timing.sound, e.timing.sound);
   assert.ok(readPerformance(perf) && perf.id === stem && !perf.silent && !perf.words.length);
   assert.equal(perf.man, prior.rows[id].man);
-  assert.equal(perf.made.sound, r.wav.slice(0, 16));
+  assert.equal(perf.made.sound, soundSha.slice(0, 16));
   assert.equal(perf.timing.from, "pulses");
   assert.equal(perf.timing.file, timing);
   assert.equal(perf.timing.sha, sum(target(timing)).slice(0, 16));
   assert.deepEqual(faces.rows[stem], { man: perf.man, silent: false, seconds: perf.seconds,
     bytes: bytes(target(face)).length, checked: perf.timing.checked });
-  const proposal = { id, cut: r.wav, man: perf.man, role: ["F1.12", "F1.13"].includes(id) ? "breath-only" : "wordless" };
-  const rawPath = path.join(cuts, id + ".wav");
   checkGestureMotion(proposal, perf, () => ({
-    rawPath, pcmPath: e.source === "audio/voice/cuts/" + id + ".wav" ? rawPath : target(e.source),
+    rawPath, pcmPath,
     source: e.source, side, timingSha: sum(target(timing)).slice(0, 16),
     item: manifest.items[id], record: json(target(record(r))),
   }));

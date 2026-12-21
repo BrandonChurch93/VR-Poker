@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { fromSrc } from "./src.mjs";
+import { gesturePcm } from "./gesture-pcm.mjs";
 import { RATE, lineSpanOf, voicesOf } from "./mixer.mjs";
 
 const { allowedGestures } = await fromSrc("sound", "gesture-approval.ts");
@@ -31,12 +32,10 @@ const json = path => JSON.parse(readFileSync(path, "utf8"));
 // The approved digest is the WAV's, not the lossy encoder's. Even in
 // --shipped mode require that reviewed source plus the shipping record.
 // Never fall back to --sounds, an alternate take, or a bare id.
-function verified(a, list, base, shipped, inputOf) {
+function verified(a, list, base, shipped, inputOf, limit) {
   const { id, man, cut } = a, alias = id + "." + cut;
   const p = list.items[id].pieces[0], fact = list.facts.get(id);
-  const source = "audio/voice/cuts/" + id + ".wav";
-  if (p.source !== source || p.id !== id || p.index !== 0 || fact?.speaker !== man ||
-      fact.source !== source || hash(readFileSync(join(base, source))) !== cut) return;
+  const { pcmPath, soundSha } = gesturePcm(a, p, fact, base, limit);
   const dir = join(base, "public/faces");
   const index = json(join(dir, "index.json")).rows;
   if (index?.[id]?.man !== man || !index[id].silent || index[alias]?.man !== man ||
@@ -45,8 +44,8 @@ function verified(a, list, base, shipped, inputOf) {
   const raw = json(join(dir, alias + ".json")), pulse = readPerformance(raw);
   if (!act?.silent || act.id !== id || act.man !== man || pulse?.id !== alias || pulse.man !== man ||
       pulse.silent || pulse.kind !== "sound" || pulse.timing.from !== "pulses" || pulse.words.length ||
-      pulse.seconds !== p.seconds || raw.made?.sound !== cut.slice(0, 16)) return;
-  let file = resolve(base, source);
+      pulse.seconds !== p.seconds || raw.made?.sound !== soundSha.slice(0, 16)) return;
+  let file = pcmPath;
   if (shipped) {
     const set = [list.sets.first, list.sets.second].find(s => s &&
       ((s.dir === "opus" && s.ext === "ogg") || (s.dir === "mp3" && s.ext === "mp3")) &&
@@ -71,7 +70,7 @@ export function gesturePlan({ take, cfg, events, list, base, shipped, inputOf, h
   const ready = new Map();
   for (const a of allowed) {
     try {
-      const asset = verified(a, list, base, shipped, inputOf);
+      const asset = verified(a, list, base, shipped, inputOf, cfg.mix.truePeakMaxDb);
       if (asset) ready.set(a.id, asset);
     } catch { /* Missing or unreadable pair: silent for this whole take. */ }
   }
