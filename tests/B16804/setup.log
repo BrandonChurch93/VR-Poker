@@ -1,0 +1,8 @@
+join04.sh: line 1: 1: command not found
+join04.sh: line 2: 2: command not found
+join04.sh: line 3: 3: command not found
+join04.sh: line 6: 4: command not found
+join04.sh: line 7: 5: command not found
+join04.sh: line 8: 6: command not found
+join04.sh: line 9: syntax error near unexpected token `('
+join04.sh: line 9: `     7	gate() {'

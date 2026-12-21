@@ -1,0 +1,36 @@
+set -euo pipefail
+git(){ command git -c gc.auto=0 -c maintenance.auto=false "$@"; }
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+export VRPOKER_REFERENCE_COPY=/home/user/workspace/out/copy-join04
+check04(){
+  TZ=America/Boise date +%FT%T%Z
+  free=$(df --output=avail -B1 .|tail -1)
+  echo "free=$free projected=1 GiB"
+  ((free>10890616832-3*1073741824))
+  ((free>6*1073741824))
+  git rev-parse HEAD HEAD^{tree}
+  test "$(git rev-parse HEAD)" = bceb46ab6108e6d2749722aef43e67c761866c65
+  test "$(git rev-parse HEAD^{tree})" = 855c4d16af1c29fcf38db3e9f2f9cd28f32657ea
+  test -z "$(git status --porcelain --untracked-files=all)"
+  echo clean
+  (cd "$VRPOKER_REFERENCE_COPY"; sha256sum -c --strict MANIFEST.sha256)
+}
+run04(){
+  check04
+  git ls-tree HEAD "$@"
+  sha256sum "$@"
+  v=0
+  time node_modules/.bin/vitest run "$@" --no-file-parallelism --maxWorkers=1 --reporter=verbose --no-color || v=$?
+  echo "vitest rc=$v"
+  check04
+  if ((v!=0)); then rc=1; fi
+}
+rc=0
+cd out/join04
+check04
+time npm run typecheck || rc=$?
+echo "typecheck rc=$rc"
+run04 tests/{B16785/release,B16613/draw-cap,B16629/caught-ball,B16644/dart-draw,B16653/return-draw,cutter-return/{controller,draw,ownership},shop.ballback,shop.kept,shop.onecopy,shop.vincekeeps,table.ballback,table.usedup,B16798/follow,B16401/wordless,B16409/slack,B16312/mouth,livesound.places}.test.ts
+run04 tests/room.shaders.test.ts
+echo "combined rc=$rc"
+exit "$rc"
