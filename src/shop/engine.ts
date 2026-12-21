@@ -233,7 +233,11 @@ export class ShopEngine {
 
   private deckUse(action: Extract<ItemUseAction, { item: "boombox" }>, held: HeldItemContext | null): ActionEffect {
     const physical = held && !held.scripted;
-    const uid = physical ? held.uid : this.decks?.focus ?? (held && this.canUseDeck(held.uid) ? held.uid : null);
+    let uid = physical ? held.uid : this.decks?.focus ?? (held && this.canUseDeck(held.uid) ? held.uid : null);
+    // A kind-only replay can outlive its focused deck. Only the shop's
+    // validated scripted alternative may replace that stale focus.
+    if (held?.scripted && held.kind === "boombox" && uid && uid !== held.uid &&
+        !this.canUseDeck(uid) && this.canUseDeck(held.uid)) uid = held.uid;
     if (physical && (held.kind !== "boombox" || !this.canUseDeck(held.uid))) {
       return { events: [], sounds: [], notes: ["boombox_unavailable"], blocked: true };
     }
