@@ -1,0 +1,7 @@
+d5e7d6090523e2f234af5aaa9c2cab9e6aa0435400c5caa3a71506ed0c94d470  ../out/E-phase7.night.capture.json
+d5e7d6090523e2f234af5aaa9c2cab9e6aa0435400c5caa3a71506ed0c94d470  ../out/F-phase7.night.capture.json
+E and F stock capture summary: byte identical
+{
+  status: 'pass',
+  detail: 'the list read; seed 1987: ended (left) after 23 hands, 121132 ticks, 52 cards on 121132 ticks, 645 lines and none twice'
+}
