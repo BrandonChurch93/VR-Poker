@@ -25,7 +25,7 @@
 //                   marks, at his seat (the lead's mail B4173 (7), Dec 8, 2026). An id the list does not
 //                   hold is asked for and stays silent (kit/12-SOUND.md, section 3).
 import type { GameEvent, ManName } from "../game/events";
-import { addSound, type Ctx, type Inputs, type SoundEvent, type System, type World } from "../core/world";
+import { addSound, type Ctx, type Inputs, type SoundEvent, type System, type Vec3, type World } from "../core/world";
 import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { hasGiver } from "../scenes/table/handsteps";
@@ -494,7 +494,7 @@ export const stepKnock = (world: World, ctx: Ctx): SoundEvent[] => {
   return out;
 };
 
-const stepGame = (world: World, ctx: Ctx) => {
+const stepGame = (world: World, ctx: Ctx, inputs: Inputs) => {
   for (const e of world.game.happenings) {
     // A man's check waits for the hand that is drawn (stepKnock, above). One wait a seat: a second check of his
     // before the first hand came down takes its place (the first never landed).
@@ -515,7 +515,7 @@ const stepGame = (world: World, ctx: Ctx) => {
       sounding(world, ctx, { id: "cards.flip", source: "seat:You", force: TUNING.plainForce });
       continue;
     }
-    const s = soundOfHappening(e);
+    const s = placePayment(world, inputs, e, soundOfHappening(e));
     // The player's knock that the game takes as his move already sounded where his knuckles landed (HAND_KNOCK,
     // src/sound/things.ts): one knock, one sound. A move with no hand in it (a key, a script) sounds here as before.
     if (s && s.id === HAND_KNOCK.id && s.source === "seat:You" && handKnockHeard(world, ctx.clock.tickHz)) continue;
@@ -876,7 +876,7 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     stepBeds(world, ctx);
     stepFan(world, ctx);
     stepRadio(world, ctx, tick);
-    if (options.gameSounds !== false) stepGame(world, ctx);
+    if (options.gameSounds !== false) stepGame(world, ctx, _inputs);
     // The player's chair as he gets up from the table (src/sound/things.ts): the game's `player_left`.
     if (options.gameSounds !== false) stepLeft(world, ctx);
     // The cards dealt (M49): read on every tick, because the table's row lives one tick.
@@ -907,3 +907,46 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     stepTalk(world, ctx, tick);
   },
 });
+
+// The reader still names the settled offer on the tick the table takes
+// ownership. Use only that batch, never the other money already in the pot.
+function placePayment(world: Readonly<World>, inputs: Inputs, e: GameEvent, sound: ReturnType<typeof soundOfHappening>) {
+  if (!sound || (e.kind !== "ante_paid" && e.kind !== "move") || e.seat !== "You" || e.tick !== world.tick ||
+      e.stacks <= 0 || (e.kind === "move" && (e.stacksSlidBack !== 0 || e.move === "fold" || e.move === "check"))) return sound;
+  const early = world.things?.shownEarly, events = world.game.happenings;
+  const hands = world.hands, r = hands?.more?.reader;
+  if (!early || early.tick !== world.tick + 1 || !r || hands.autoplay || r.shortcutPaymentTick === world.tick ||
+      r.unsettledStacks || r.toldStacks !== e.stacks || typeof r.seenStacks !== "string" ||
+      !inputs?.presses || inputs.presses.some(p => p.startsWith("shortcut:") || p.startsWith("move:"))) return sound;
+  const push = hands.moves?.length === 1 ? hands.moves[0] : undefined;
+  if (push?.do !== "push_stacks" || push.stacks !== e.stacks) return sound;
+
+  // showsSystem stamps the length of the prefix already acted out. Do not
+  // infer payment from a key, a later transfer, change or a mixed batch.
+  const index = events.indexOf(e);
+  if (index < 0 || index >= early.n || early.n > events.length || !Number.isInteger(early.n)) return sound;
+  for (let i = 0; i < events.length; ++i) {
+    if (i === index) continue;
+    switch (events[i].kind) {
+      case "turn_started": case "betting_round_ended": case "line_said":
+      case "tell_shows": case "tell_stops": case "nudge_due": break;
+      default: return sound;
+    }
+  }
+
+  const ids = r.seenStacks.split(","), offered = new Set(ids);
+  if (ids.length !== e.stacks || offered.size !== ids.length || offered.has("") || !world.things.list) return sound;
+  const counted = new Set<string>();
+  const at: Vec3 = [0, 0, 0];
+  for (const t of world.things.list) {
+    if (!t || !offered.has(t.id)) continue;
+    if (counted.has(t.id) || t.kind !== "stack" || t.owner !== null || t.where !== "table" ||
+        t.heldBy !== null || t.asleep !== true || t.data?.spot !== "pot" || t.data.path ||
+        t.p?.length !== 3 || !t.p.every(Number.isFinite)) return sound;
+    counted.add(t.id);
+    for (let axis = 0; axis < 3; ++axis) at[axis] += t.p[axis];
+  }
+  if (counted.size !== ids.length) return sound;
+  for (let axis = 0; axis < 3; ++axis) at[axis] /= ids.length;
+  return { ...sound, at };
+}
