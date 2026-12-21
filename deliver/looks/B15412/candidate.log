@@ -1,0 +1,17 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/lighter15222[39m
+
+[90mstdout[2m | tests/B15412/quiet.test.ts[2m > [22m[2mpaid Vince frost, dodge before the blast: false
+[22m[39mB15412 {"silent":false,"uid":"bought.1","tick":2904,"side":"right","contacts":[[2432,"Vince"],[2446,"none"]],"changes":[[2433,2732,4532],[2554,2732,2903],[2732,null,2903],[2903,null,null]],"starts":[2432],"ends":[2732],"clears":[2903],"lines":[[2552,2603]],"hits":[2432],"dodge":false,"temper":1,"seen":["extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"},"cash":150,"pot":40}
+
+ [32m✓[39m tests/B15412/quiet.test.ts[2m > [22mpaid Vince frost, dodge before the blast: false[33m 9159[2mms[22m[39m
+[90mstdout[2m | tests/B15412/quiet.test.ts[2m > [22m[2mpaid Vince frost, dodge before the blast: true
+[22m[39mB15412 {"silent":true,"uid":"bought.1","tick":3367,"side":"right","contacts":[[2708,"Vince"],[2722,"none"],[3051,"Vince"]],"changes":[[2709,3008,3008],[3008,null,null],[3052,3351,3351],[3351,null,null]],"starts":[2708,3051],"ends":[3008,3351],"clears":[3008,3351],"lines":[],"hits":[],"dodge":true,"temper":3,"seen":["fist.Vince","fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"},"cash":150,"pot":40}
+
+ [32m✓[39m tests/B15412/quiet.test.ts[2m > [22mpaid Vince frost, dodge before the blast: true[33m 7756[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 03:49:02
+[2m   Duration [22m 20.98s[2m (transform 3.11s, setup 0ms, import 3.87s, tests 16.96s, environment 0ms)[22m
+

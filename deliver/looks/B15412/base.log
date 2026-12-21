@@ -1,0 +1,44 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/lighter15222[39m
+
+[90mstdout[2m | tests/B15412/quiet.test.ts[2m > [22m[2mpaid Vince frost, dodge before the blast: false
+[22m[39mB15412 {"silent":false,"uid":"bought.1","tick":2904,"side":"right","contacts":[[2432,"Vince"],[2446,"none"]],"changes":[[2433,2732,4532],[2554,2732,2903],[2732,null,2903],[2903,null,null]],"starts":[2432],"ends":[2732],"clears":[2903],"lines":[[2552,2603]],"hits":[2432],"dodge":false,"temper":1,"seen":["extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"},"cash":150,"pot":40}
+
+ [32m✓[39m tests/B15412/quiet.test.ts[2m > [22mpaid Vince frost, dodge before the blast: false[33m 8830[2mms[22m[39m
+[90mstdout[2m | tests/B15412/quiet.test.ts[2m > [22m[2mpaid Vince frost, dodge before the blast: true
+[22m[39mB15412 {"silent":true,"uid":"bought.1","tick":6967,"side":"right","contacts":[[2708,"Vince"],[2722,"none"],[4851,"Vince"]],"changes":[[2709,3008,4808],[3008,null,4808],[4808,null,null],[4852,5151,6951],[5151,null,6951],[6951,null,null]],"starts":[2708,4851],"ends":[3008,5151],"clears":[4808,6951],"lines":[],"hits":[],"dodge":true,"temper":3,"seen":["fist.Vince","fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"},"cash":150,"pot":40}
+
+ [31m×[39m tests/B15412/quiet.test.ts[2m > [22mpaid Vince frost, dodge before the blast: true[33m 17985[2mms[22m[39m
+[31m   → expected [ 4808, 6951 ] to deeply equal [ 3008, 5151 ][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/B15412/quiet.test.ts[2m > [22mpaid Vince frost, dodge before the blast: true
+[31m[1mAssertionError[22m: expected [ 4808, 6951 ] to deeply equal [ 3008, 5151 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   3008,[39m
+[32m-   5151,[39m
+[31m+   4808,[39m
+[31m+   6951,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15412/quiet.test.ts:[2m177:20[22m[39m
+    [90m175|[39m     [34mexpect[39m(starts[[34m1[39m])[33m.[39m[34mtoBeGreaterThan[39m(clears[[34m0[39m])[33m;[39m
+    [90m176|[39m     [34mexpect[39m(w[33m.[39mshop[33m.[39mvinceDodging)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m177|[39m     [34mexpect[39m(clears)[33m.[39m[34mtoEqual[39m(ends)[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m178|[39m   } [35melse[39m {
+    [90m179|[39m     [34mexpect[39m(changes[[34m0[39m][[34m2[39m])[33m.[39m[34mtoBe[39m(starts[[34m0[39m] [33m+[39m [33mMARK_HOLD[39m[33m.[39mwaitTicks [33m+[39m thaw)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 03:48:21
+[2m   Duration [22m 30.91s[2m (transform 3.09s, setup 0ms, import 3.88s, tests 26.86s, environment 0ms)[22m
+
