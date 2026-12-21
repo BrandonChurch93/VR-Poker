@@ -127,7 +127,7 @@ def analyze(raw,click,site,r,v):
           and all(t['end']-7200<=u['lag'] for t,u in zip(lines,lines[1:])))
     r['sequence']=[sequence(i) for i in (0,1)]
     r['opening']=any(t['passed'] for t in results['E1.01']['channels'])
-    r['matched']=r['opening'] and any(r['sequence'])
+    r['matched']=any(results['E1.01']['channels'][i]['passed'] and r['sequence'][i] for i in (0,1))
 
 def pulse(kind):
     return json.loads(subprocess.check_output(['pactl','-f','json','list',kind],timeout=2,stderr=subprocess.DEVNULL))

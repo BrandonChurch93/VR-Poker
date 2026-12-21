@@ -10,8 +10,8 @@ Use only the [sealed BJ production build](https://github.com/BrandonChurch93/VR-
 - Pin 0e3d78ed0d917323839a64d55d12e96a55fed4f9af9432f710e4641cb2db663e
 - Runtime f58fe19af6758d569dad6e2d7ae9c3987653adf7e46f93a0d25a67976211542f
 - [Observer](observe.mjs) 7bc0b25e6c7d432fa5dbf79d469a2671a37d539c6b0496035bf1bcc662dfd24a
-- [Analyzer](record.py) 539667e51b8aa64d2264b26e069e988cf6e2dd43b5ba493ca30de9518747139a
-- Private operator a4324d71a96b21a084baad2c6d5c6422d1954f07771da2c8b09fd313191eb213
+- [Analyzer](record.py) 7fdee306d0a2e967bdf753a652038fc535e029355dc51ef1f8e09f3e68f78d11
+- Private operator 4b4a3926a9e4b781780a3efda264885ea8399f301776076e13c10120f818ca13
 
 Separate GO for one exclusive Tesla T4, one worker, one Chrome 159.0.8154.6, one context, one page. Estimate 300 s, stop at 600 s total including queue, acquisition, retrieval and teardown. Worker timeout 410 s, child bounded by worker elapsed 380 s. Require >5 GiB free before submission, worker preparation, browser, WebGL, visit and image capture. No retries, reloads, fallback, competing jobs or reseat.
 
