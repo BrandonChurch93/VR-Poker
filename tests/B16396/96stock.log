@@ -1,0 +1,73 @@
+19324d016417b3c21ef600dbca1775afddd15cf4 7025e964f8dbaf3ea18d919b54485eef7946e472
+porcelain empty
+2026-12-21T06:03:02,214064219-07:00
+free=15071653888 npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+2026-12-21T06:03:11,237080216-07:00
+typecheck=0
+19324d016417b3c21ef600dbca1775afddd15cf4 7025e964f8dbaf3ea18d919b54485eef7946e472
+porcelain empty
+64:declare module "../../../core/world" {
+65:  interface ManState {
+66:    heldBusiness?: { action: string; at: number; base: number; until: number; variants: [number, number, number, number] };
+117:      s.replies?.waiting.length || s.clipperCue || s.lineId || s.heldBusiness || s.handback ||
+168:  if (tick < c.end || g || s.replies?.waiting.length || s.heldBusiness || s.handback || s.homing ||
+247:        (s.cards === "held" && !s.carried.length && !s.handback && !s.heldBusiness &&
+2026-12-21T06:03:11,426442784-07:00
+free=15071649792 node_modules/.bin/tsc --showConfig (configuration only)
+{
+  "include": [
+    "src",
+    "tools",
+    "tests",
+    "vite.config.ts"
+  ],
+  "compilerOptions": {
+    "isolatedModules": true,
+    "lib": [
+      "es2022",
+      "dom",
+      "dom.iterable"
+    ],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2022",
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "preserveConstEnums": true
+  },
+  "rootCount": 2691,
+  "selected": [
+    "./src/core/world.ts",
+    "./src/scenes/men/gesture.ts",
+    "./src/scenes/sal/puppet/system.ts",
+    "./src/sound/player.ts",
+    "./tests/B16393/motor-return.test.ts",
+    "./vite.config.ts"
+  ]
+}
+674cae5371fa605fd56dba4e928dc068876a5f1894055aaba3db9b096c63d8f3  ../out/96config.json
+2688
+tracked TS vs displayed roots, symmetric difference:
+	tools/lib/blind-sheet.d.mts
+	tools/lib/configreads.d.mts
+	tools/lib/diststamp.d.mts
+eacc72f38ba3de02d2684e5c787760ceb62760a3 src/core/world.ts
+44d27aba0fda05c1c5918ce0273e750bb606eb75 src/scenes/sal/puppet/system.ts
+1c746c605faf226e6f80a9a28b58022bcb03c215 src/scenes/men/gesture.ts
+f61373f2116ef48e135191ca00a7b213f2fca53e src/sound/player.ts
+ef666287737ad3e38fdb8af45d56ad1b259b2e9a tests/B16393/motor-return.test.ts
+dc334f17473b514384bbd27a3f9aa7b4c8f76c41 vite.config.ts
+19324d016417b3c21ef600dbca1775afddd15cf4 7025e964f8dbaf3ea18d919b54485eef7946e472
+porcelain empty
+exit=0
+2026-12-21T06:03:11,767780967-07:00
