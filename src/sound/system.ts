@@ -29,9 +29,10 @@ import { takeKeyOrigin } from "../core/key-payment";
 import { addSound, type Ctx, type Inputs, type SoundEvent, type System, type Vec3, type World } from "../core/world";
 import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
-import { hasGiver, isRefundAction } from "../scenes/table/handsteps";
+import { hasGiver, isRefundAction, moveOf, placeOnMove } from "../scenes/table/handsteps";
 import { drawnOnMove, stepsOnMove } from "../scenes/table/onmove";
-import { handOf } from "../scenes/table/cards";
+import { handOf, pathAt, pathEnd } from "../scenes/table/cards";
+import { KEYS_ACTION, KEYS_TAKE, keysStepsOf } from "../scenes/sal/built/keys";
 import { beatOfFileMark, performanceAt, TELL_ACTION, TELL_PERFORMANCE, VARIANT_PERFORMANCES } from "../scenes/sal/built/played";
 import puffSteps from "../scenes/sal/built/puff.json";
 import salSteps from "../scenes/sal/built/seconds.json";
@@ -924,6 +925,28 @@ const stepRefund = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
   }
 };
 
+// At the grab the table's slide has already advanced farther than the drawn
+// ring. Use the same hold and grip offset as the drawing, even when recording
+// without a registered hand. A cut or unrelated stamp cannot place this mark.
+const keysGrabAt = (world: World, ctx: Ctx): Vec3 | null => {
+  const sal = world.men.Sal, tick = world.tick;
+  const ring = world.things?.list?.find(t => t?.kind === "keys");
+  if (!ctx.clock || sal.action !== KEYS_ACTION || !ring?.data || ring.owner !== "Sal" || ring.heldBy !== null ||
+      world.game?.view?.player?.hasKeys !== false) return null;
+  const d = ring.data;
+  if (d.mvSeat !== "Sal" || d.mvKind !== "keys" || d.mvAlone === true || d.mvCut !== null ||
+      d.mvAction !== sal.action || d.mvSince !== sal.actionSince || d.mvUntil !== sal.actionUntil ||
+      d.path !== true || d.pathT0 !== d.mvFirst || ![d.mvFx, d.mvFy, d.mvFz, d.toX, d.toZ].every(Number.isFinite)) return null;
+  const end = pathEnd(ring);
+  if (!Number.isFinite(end) || end < tick) return null;
+  const move = moveOf(ring, pathAt(world.things.list, ring, end).p);
+  if (!move || !(move.first >= sal.actionSince && move.first < tick)) return null;
+  const steps = keysStepsOf(move);
+  if (!steps || steps.touch + KEYS_TAKE.touchBeforeGrabTicks !== tick || tick > steps.letGo) return null;
+  const held = placeOnMove(move, steps, tick, ctx.clock.tickHz);
+  return held.part === "rides" && held.p.every(Number.isFinite) ? held.p : null;
+};
+
 const stepMarks = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
   // The glass set down is the drawn glass's where there is one (stepGlassDown, above): his mark's row is not written too.
   const drawn = table.some((row) => row.id === GLASS_DOWN && row.action === "sip");
@@ -932,8 +955,9 @@ const stepMarks = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
   for (const s of soundsOfMarks(world, table, ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : STEP_TICKS)) {
     if (drawn && s.id === GLASS_DOWN && typeof s.source === "string" && s.source.startsWith("seat:") && glassDrawnFor(world, ctx, s.source.slice(5))) continue;
     if (ante && s.id === SAL_ANTE_RAP.id && s.source === "seat:Sal" && world.men.Sal.action === SAL_ANTE_RAP.action) continue;
-    const rail = s.id === "table.fingertap" && s.source === "seat:Donnie" ? railTapAt(world, ctx.config, stepTicksOf(ctx)) : null;
-    sounding(world, ctx, rail ? { ...s, at: rail } : s);
+    const at = s.id === "table.fingertap" && s.source === "seat:Donnie" ? railTapAt(world, ctx.config, stepTicksOf(ctx))
+      : s.id === "keys.handle" && s.source === "seat:Sal" ? keysGrabAt(world, ctx) : null;
+    sounding(world, ctx, at ? { ...s, at } : s);
   }
   if (drawn) stepGlassDown(world, ctx);
   if (ante) stepAnteRap(world, ctx);

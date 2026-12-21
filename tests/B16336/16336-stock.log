@@ -1,0 +1,74 @@
+2026-12-21T12:10:24,799324507+00:00
+B16336 2/3 stock 150/300s
+fdaaaf2bb939e17ed2b8be9aae6159f77c101bbb082b05580bad6b9169d42404  tests/B16336/contact.test.ts
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+b58c6e3555348108f6d9287f5e8f676d0a58733fd2a6958b3384cb70ba01f39b  tests/helpers/keys-decks.ts
+free=12614254592
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B16257[39m
+
+[90mstdout[2m | tests/B16336/contact.test.ts
+[22m[39mB16336 {"cancel":false,"lost":13698,"since":13744,"grab":13754,"moved":13754,"nod":-1,"from":[-0.105,0.744,0.032],"end":13762,"rows":[{"tick":13754,"action":"play","id":"keys.handle","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.379704,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"stamp":[{"rest":0,"on":"felt","place":"keys","homeX":-0.39,"homeZ":0.2,"homeYaw":0,"path":true,"pathT0":13752,"pathFly":0,"pathSlide":48,"fromX":-0.105,"fromY":0.744,"fromZ":0.032,"landX":-0.105,"landZ":0.03200000000000003,"toX":-0.0359,"toZ":-0.4657,"arc":0,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":"","mvSeat":"Sal","mvKind":"keys","mvFirst":13752,"mvNth":0,"mvOf":1,"mvFx":-0.105,"mvFy":0.744,"mvFz":0.032,"mvFace":false,"mvAction":"take the keys","mvVariant":0,"mvSince":13744,"mvUntil":13768,"mvArgs":"[]","mvKnown":13752,"mvCut":null},{"rest":0,"on":"felt","place":"keys","homeX":-0.39,"homeZ":0.2,"homeYaw":0,"path":true,"pathT0":13752,"pathFly":0,"pathSlide":48,"fromX":-0.105,"fromY":0.744,"fromZ":0.032,"landX":-0.105,"landZ":0.03200000000000003,"toX":-0.0359,"toZ":-0.4657,"arc":0,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":"","mvSeat":"Sal","mvKind":"keys","mvFirst":13752,"mvNth":0,"mvOf":1,"mvFx":-0.105,"mvFy":0.744,"mvFz":0.032,"mvFace":false,"mvAction":"take the keys","mvVariant":0,"mvSince":13744,"mvUntil":13768,"mvArgs":"[]","mvKnown":13752,"mvCut":null}],"nonPosition":"1ef34c74d058d35462add547cfb548a9dd7290770f741f477815638988478fd9"}
+
+[90mstdout[2m | tests/B16336/contact.test.ts[2m > [22m[2mputs the sole existing cue on the first moving ring under the drawn hold on both tiers
+[22m[39mcontact {"tier":"rough","tick":13753,"part":"rides","p":[-0.105,0.744,0.032],"hold":[-0.10691562280835765,0.7635777638611907,0.02664822213713649],"seat":[0,0.74,-0.39999999999999997],"touch":13753,"handMm":20.386269272279335,"motionMm":0,"seatMm":444.59532161281226,"cueMm":444.59532161281226,"worldMm":0}
+contact {"tier":"rough","tick":13754,"part":"rides","p":[-0.10404027777777777,0.7457447754946135,0.025087500000000002],"hold":[-0.10428196973976317,0.7634139622402187,0.024983000425617033],"seat":[0,0.74,-0.39999999999999997],"touch":13753,"handMm":17.671148672811473,"motionMm":7.193605807967997,"seatMm":437.6719827699856,"cueMm":437.6719827699856,"worldMm":13.849863911142634}
+
+[90mstdout[2m | tests/B16336/contact.test.ts[2m > [22m[2mputs the sole existing cue on the first moving ring under the drawn hold on both tiers
+[22m[39mcontact {"tier":"film","tick":13753,"part":"rides","p":[-0.105,0.744,0.032],"hold":[-0.10691562280835765,0.7635777638611907,0.02664822213713649],"seat":[0,0.74,-0.39999999999999997],"touch":13753,"handMm":20.386269272279335,"motionMm":0,"seatMm":444.59532161281226,"cueMm":444.59532161281226,"worldMm":0}
+contact {"tier":"film","tick":13754,"part":"rides","p":[-0.10404027777777777,0.7457447754946135,0.025087500000000002],"hold":[-0.10428196973976317,0.7634139622402187,0.024983000425617033],"seat":[0,0.74,-0.39999999999999997],"touch":13753,"handMm":17.671148672811473,"motionMm":7.193605807967997,"seatMm":437.6719827699856,"cueMm":437.6719827699856,"worldMm":13.849863911142634}
+
+[90mstdout[2m | tests/B16336/contact.test.ts[2m > [22m[2ma must-order before touch sends the ring alone without a pickup sound
+[22m[39mB16336 {"cancel":true,"lost":13698,"since":13744,"grab":13754,"moved":13750,"nod":13748,"from":[-0.105,0.744,0.032],"end":13762,"rows":[],"stamp":[{"rest":0,"on":"felt","place":"keys","homeX":-0.39,"homeZ":0.2,"homeYaw":0,"path":true,"pathT0":13748,"pathFly":0,"pathSlide":48,"fromX":-0.105,"fromY":0.744,"fromZ":0.032,"landX":-0.105,"landZ":0.03200000000000003,"toX":-0.0359,"toZ":-0.4657,"arc":0,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":""},{"rest":0,"on":"felt","place":"keys","homeX":-0.39,"homeZ":0.2,"homeYaw":0,"path":true,"pathT0":13748,"pathFly":0,"pathSlide":48,"fromX":-0.105,"fromY":0.744,"fromZ":0.032,"landX":-0.105,"landZ":0.03200000000000003,"toX":-0.0359,"toZ":-0.4657,"arc":0,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":""}],"nonPosition":"d24a230300758b41c808942eaa3aad86502ed0b42e7fdee8a588a99627d4a263"}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16336/contact.test.ts[2m > [22mputs the sole existing cue on the first moving ring under the drawn hold on both tiers[33m 1101[2mms[22m[39m
+[31m   → expected [ +0, 0.74, -0.39999999999999997 ] to deeply equal [ -0.10404027777777777, …(2) ][39m
+[31m   → expected [ +0, 0.74, -0.39999999999999997 ] to deeply equal [ -0.10404027777777777, …(2) ][39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16336/contact.test.ts[2m > [22ma must-order before touch sends the ring alone without a pickup sound[33m 12218[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16336/contact.test.ts[2m > [22minterrupted: existing mark keeps the seat[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16336/contact.test.ts[2m > [22mstale: existing mark keeps the seat[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16336/contact.test.ts[2m > [22malone: existing mark keeps the seat[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16336/contact.test.ts[2m > [22munstamped: existing mark keeps the seat[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16336/contact.test.ts[2m > [22munowned: existing mark keeps the seat[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16336/contact.test.ts[2m > [22mmalformed: existing mark keeps the seat[32m 3[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16336/contact.test.ts[2m > [22mputs the sole existing cue on the first moving ring under the drawn hold on both tiers
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16336/contact.test.ts[2m > [22mputs the sole existing cue on the first moving ring under the drawn hold on both tiers
+[31m[1mAssertionError[22m: expected [ +0, 0.74, -0.39999999999999997 ] to deeply equal [ -0.10404027777777777, …(2) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   -0.10404027777777777,[39m
+[32m-   0.7457447754946135,[39m
+[32m-   0.025087500000000002,[39m
+[31m+   0,[39m
+[31m+   0.74,[39m
+[31m+   -0.39999999999999997,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16336/contact.test.ts:[2m95:35[22m[39m
+    [90m 93|[39m           expect[33m.[39m[34msoft[39m([34mmm[39m(p[33m,[39m[35mfrom[39m))[33m.[39m[34mtoBeGreaterThan[39m([34m.001[39m)[33m;[39m
+    [90m 94|[39m           expect[33m.[39m[34msoft[39m([34mmm[39m(p[33m,[39mseat))[33m.[39m[34mtoBeGreaterThan[39m([34m100[39m)[33m;[39m
+    [90m 95|[39m           expect[33m.[39m[34msoft[39m(rows[[34m0[39m][33m.[39mat)[33m.[39m[34mtoEqual[39m(p)[33m;[39m
+    [90m   |[39m                                   [31m^[39m
+    [90m 96|[39m         } [35melse[39m expect[33m.[39m[34msoft[39m([34mmm[39m(p[33m,[39m[35mfrom[39m))[33m.[39m[34mtoBeLessThan[39m([34m.001[39m)[33m;[39m
+    [90m 97|[39m       }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 12:10:27
+[2m   Duration [22m 31.00s[2m (transform 3.49s, setup 0ms, import 4.40s, tests 26.41s, environment 0ms)[22m
+
+
+real	0m33.346s
+user	0m42.641s
+sys	0m2.269s
+2026-12-21T12:10:58,167258410+00:00
+exit=1
