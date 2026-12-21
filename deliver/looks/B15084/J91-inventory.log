@@ -1,0 +1,111 @@
+Mon Dec 21 01:38:15 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.6G   16G  36% /
+## agent/join-b15084
+838a3ca04d0202fe9c2c33f2beed99a8b69bc0de
+03f06b9683a903a83240a68d7078e1c93dba0838
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+M	src/scenes/donnie/built/man.ts
+M	src/scenes/men/handanswer.ts
+M	src/scenes/men/headsum.ts
+A	src/scenes/men/wagerhit.ts
+M	src/scenes/sal/built/headdrawn.ts
+M	src/scenes/sal/built/man.ts
+A	src/scenes/sal/built/recoil.ts
+M	src/scenes/sal/index.ts
+M	src/scenes/sal/puppet/handback.ts
+M	src/scenes/sal/puppet/system.ts
+M	src/scenes/table/cards.ts
+A	src/scenes/table/fan-pass.ts
+M	src/scenes/table/index.ts
+M	src/scenes/table/letgo.ts
+M	src/scenes/table/queries.ts
+M	src/scenes/vince/built/man.ts
+A	tests/B15063/hit.test.ts
+A	tests/B15068/dice-impact.test.ts
+A	tests/B15068/impact-guards.test.ts
+A	tests/B15073/payment.test.ts
+A	tests/B15076/guards.test.ts
+A	tests/B15076/measure.ts
+A	tests/B15076/physical.test.ts
+A	tests/B15079/proxy.ts
+A	tests/B15080/ball-guards.test.ts
+A	tests/B15080/stroke.ts
+A	tests/B15080/wager.test.ts
+A	tests/B15085/head.test.ts
+A	tests/B15085/stroke.ts
+A	tests/B15095/receipt.test.ts
+A	tests/B15096/continuous.test.ts
+1311ce31c752bb29dff9d60d55aed4260c867a3c 2026-12-21 01:24:23 +0000 Compare paid pair impacts with no-throw hands and guard the deferred brush
+MATCH 1311ce3 4207946958efdd14201e20c2b769d02a3d71ba8c 4207946958efdd14201e20c2b769d02a3d71ba8c src/scenes/donnie/built/man.ts
+MATCH 1311ce3 c7824cc1d93c5eeec57fcebd313134c0693657f0 c7824cc1d93c5eeec57fcebd313134c0693657f0 src/scenes/men/handanswer.ts
+MATCH 1311ce3 23ae7c100a9fe7e34399626c7674ad61e5ff6677 23ae7c100a9fe7e34399626c7674ad61e5ff6677 src/scenes/men/headsum.ts
+DIFF 1311ce3 8d8f444bedafb1179704c57c1d6abf02d6439963 38aeba6a6083cb15db6a6b7615c74ce44413c7e9 src/scenes/men/wagerhit.ts
+MATCH 1311ce3 28bec18fa731816d72a04e7688d55cd0ca675ff1 28bec18fa731816d72a04e7688d55cd0ca675ff1 src/scenes/vince/built/man.ts
+MATCH 1311ce3 c053a24ac70a157d6a5ae7ba4ab8209659a387fc c053a24ac70a157d6a5ae7ba4ab8209659a387fc tests/B15068/dice-impact.test.ts
+MATCH 1311ce3 3c684d21cc65a54dc937c35e4c30073e2c369036 3c684d21cc65a54dc937c35e4c30073e2c369036 tests/B15068/impact-guards.test.ts
+21a07c55c559110244f2e9786ff7792f31ba7354 2026-12-21 01:28:02 +0000 Record both tiers of paired wager ball hits before and after recoil
+MATCH 21a07c5 4207946958efdd14201e20c2b769d02a3d71ba8c 4207946958efdd14201e20c2b769d02a3d71ba8c src/scenes/donnie/built/man.ts
+MATCH 21a07c5 c7824cc1d93c5eeec57fcebd313134c0693657f0 c7824cc1d93c5eeec57fcebd313134c0693657f0 src/scenes/men/handanswer.ts
+MATCH 21a07c5 23ae7c100a9fe7e34399626c7674ad61e5ff6677 23ae7c100a9fe7e34399626c7674ad61e5ff6677 src/scenes/men/headsum.ts
+MATCH 21a07c5 38aeba6a6083cb15db6a6b7615c74ce44413c7e9 38aeba6a6083cb15db6a6b7615c74ce44413c7e9 src/scenes/men/wagerhit.ts
+MATCH 21a07c5 28bec18fa731816d72a04e7688d55cd0ca675ff1 28bec18fa731816d72a04e7688d55cd0ca675ff1 src/scenes/vince/built/man.ts
+MATCH 21a07c5 aff9c735de698c620b57dcc67f859c0ca17eb4c5 aff9c735de698c620b57dcc67f859c0ca17eb4c5 tests/B15080/ball-guards.test.ts
+MATCH 21a07c5 b2f9f73a7be18361d215a5d846814bf64b0434d8 b2f9f73a7be18361d215a5d846814bf64b0434d8 tests/B15080/stroke.ts
+MATCH 21a07c5 59b5c86116116f6d659a73bae32fcc274ef75ddd 59b5c86116116f6d659a73bae32fcc274ef75ddd tests/B15080/wager.test.ts
+a13db16dd166abf858253ea73f7781df6a9ca968 2026-12-21 01:22:53 +0000 Record paired physical-hit timing and the rough seated control on tested 5831fc5
+DIFF a13db16 f2315c01ffd8b20cd019bf02d2da4d54577fcce1 9539e76fe0a4c22cb385a3799ecb9c84ced539e1 src/scenes/sal/built/man.ts
+DIFF a13db16 ef1ec0c073bc7a836741ee111cbd3c703aab9ac6 bd40f6766e0c4e0f890a1dad2fdd4d95821e0509 tests/B15063/hit.test.ts
+de4029602076294bbcbe452aa75a590ead9e2742 2026-12-21 01:29:22 +0000 Record payment and contact checks on the clean synchronized rig
+MATCH de40296 dc0030ae6fc6c897f19cff3fbb4eafce54bf41a7 dc0030ae6fc6c897f19cff3fbb4eafce54bf41a7 src/scenes/sal/built/headdrawn.ts
+MATCH de40296 9539e76fe0a4c22cb385a3799ecb9c84ced539e1 9539e76fe0a4c22cb385a3799ecb9c84ced539e1 src/scenes/sal/built/man.ts
+DIFF de40296 4b8a7aa3a135efe1ff8914b9c6e2cbb3c180394f 3606a52b3a3e6ee536a38e8382eb7589d9f2bff8 src/scenes/sal/built/recoil.ts
+MATCH de40296 bd40f6766e0c4e0f890a1dad2fdd4d95821e0509 bd40f6766e0c4e0f890a1dad2fdd4d95821e0509 tests/B15063/hit.test.ts
+MATCH de40296 10864641e6196eda31ee6bfad192f52691e1bac9 10864641e6196eda31ee6bfad192f52691e1bac9 tests/B15073/payment.test.ts
+MATCH de40296 69d75c80a0b3b27031d9fde80da32d51e32266b6 69d75c80a0b3b27031d9fde80da32d51e32266b6 tests/B15079/proxy.ts
+1c28b3e581d82a0f9059bd44363f6aa59189dcb6 2026-12-21 01:30:57 +0000 Keep head-rule receipts distinct from surface contact and response measurements
+MATCH 1c28b3e dc0030ae6fc6c897f19cff3fbb4eafce54bf41a7 dc0030ae6fc6c897f19cff3fbb4eafce54bf41a7 src/scenes/sal/built/headdrawn.ts
+MATCH 1c28b3e 9539e76fe0a4c22cb385a3799ecb9c84ced539e1 9539e76fe0a4c22cb385a3799ecb9c84ced539e1 src/scenes/sal/built/man.ts
+DIFF 1c28b3e 4b8a7aa3a135efe1ff8914b9c6e2cbb3c180394f 3606a52b3a3e6ee536a38e8382eb7589d9f2bff8 src/scenes/sal/built/recoil.ts
+MATCH 1c28b3e bd40f6766e0c4e0f890a1dad2fdd4d95821e0509 bd40f6766e0c4e0f890a1dad2fdd4d95821e0509 tests/B15063/hit.test.ts
+MATCH 1c28b3e 10864641e6196eda31ee6bfad192f52691e1bac9 10864641e6196eda31ee6bfad192f52691e1bac9 tests/B15073/payment.test.ts
+MATCH 1c28b3e 69d75c80a0b3b27031d9fde80da32d51e32266b6 69d75c80a0b3b27031d9fde80da32d51e32266b6 tests/B15079/proxy.ts
+MATCH 1c28b3e b6134a431035b8eb4c2344894843422e0f7c8547 b6134a431035b8eb4c2344894843422e0f7c8547 tests/B15085/head.test.ts
+MATCH 1c28b3e b2f9f73a7be18361d215a5d846814bf64b0434d8 b2f9f73a7be18361d215a5d846814bf64b0434d8 tests/B15085/stroke.ts
+e12e8be70a0bb38bd6cea421b50db3082d58b705 2026-12-21 01:33:28 +0000 Record the accepted head-ball comparisons and the distinct body event
+MATCH e12e8be dc0030ae6fc6c897f19cff3fbb4eafce54bf41a7 dc0030ae6fc6c897f19cff3fbb4eafce54bf41a7 src/scenes/sal/built/headdrawn.ts
+MATCH e12e8be 9539e76fe0a4c22cb385a3799ecb9c84ced539e1 9539e76fe0a4c22cb385a3799ecb9c84ced539e1 src/scenes/sal/built/man.ts
+MATCH e12e8be 3606a52b3a3e6ee536a38e8382eb7589d9f2bff8 3606a52b3a3e6ee536a38e8382eb7589d9f2bff8 src/scenes/sal/built/recoil.ts
+MATCH e12e8be d2e9fd0b475065d414a01b702ae29324a47c9ad2 d2e9fd0b475065d414a01b702ae29324a47c9ad2 src/scenes/sal/index.ts
+MATCH e12e8be bd40f6766e0c4e0f890a1dad2fdd4d95821e0509 bd40f6766e0c4e0f890a1dad2fdd4d95821e0509 tests/B15063/hit.test.ts
+MATCH e12e8be 10864641e6196eda31ee6bfad192f52691e1bac9 10864641e6196eda31ee6bfad192f52691e1bac9 tests/B15073/payment.test.ts
+MATCH e12e8be 69d75c80a0b3b27031d9fde80da32d51e32266b6 69d75c80a0b3b27031d9fde80da32d51e32266b6 tests/B15079/proxy.ts
+MATCH e12e8be b6134a431035b8eb4c2344894843422e0f7c8547 b6134a431035b8eb4c2344894843422e0f7c8547 tests/B15085/head.test.ts
+MATCH e12e8be b2f9f73a7be18361d215a5d846814bf64b0434d8 b2f9f73a7be18361d215a5d846814bf64b0434d8 tests/B15085/stroke.ts
+MATCH e12e8be e6b2b1526e54d1daa6337cc4d74593ed2e54995f e6b2b1526e54d1daa6337cc4d74593ed2e54995f tests/B15095/receipt.test.ts
+d7115c4ab48a925ea471175667b4c21a05f75d64 2026-12-21 01:29:41 +0000 Measure four split-fan contacts, two alternate packet shapes and grip priority
+MATCH d7115c4 33a2425cbc3636cd0b9c5f2cc7657b8709b53c06 33a2425cbc3636cd0b9c5f2cc7657b8709b53c06 src/scenes/sal/puppet/handback.ts
+MATCH d7115c4 b39b879d34fe25a77f90afae1113e72f646fe4b5 b39b879d34fe25a77f90afae1113e72f646fe4b5 src/scenes/sal/puppet/system.ts
+MATCH d7115c4 cc4aa62bd0a52c5c1e2fab3a2f849c4de190ff3a cc4aa62bd0a52c5c1e2fab3a2f849c4de190ff3a src/scenes/table/cards.ts
+MATCH d7115c4 91f1056dc92f149285186b9fe2fdea8112617a2c 91f1056dc92f149285186b9fe2fdea8112617a2c src/scenes/table/fan-pass.ts
+MATCH d7115c4 df5161ba96cd15469324595a426d16478c592724 df5161ba96cd15469324595a426d16478c592724 src/scenes/table/index.ts
+DIFF d7115c4 e55f7023f9c7e0ffcde01f47c1c21f50b1ee742c 2f2664caa21054c6e9c1baad886d0ad98fda691f src/scenes/table/queries.ts
+MATCH d7115c4 f6bff203caf8300bbd3d6e7840937b9d169230f4 f6bff203caf8300bbd3d6e7840937b9d169230f4 tests/B15076/guards.test.ts
+MATCH d7115c4 8e75dbb895df7687b14765f7c4c6281d5881ea28 8e75dbb895df7687b14765f7c4c6281d5881ea28 tests/B15076/measure.ts
+MATCH d7115c4 2400016fb52cc8bc5f12b49fe95cba4c263f401b 2400016fb52cc8bc5f12b49fe95cba4c263f401b tests/B15076/physical.test.ts
+63bc26173c2a6ccd73bdcdb81448b0288f5c367d 2026-12-21 01:35:05 +0000 B15096 Verify the floor-to-row path and next check under continuous gaze
+MATCH 63bc261 33a2425cbc3636cd0b9c5f2cc7657b8709b53c06 33a2425cbc3636cd0b9c5f2cc7657b8709b53c06 src/scenes/sal/puppet/handback.ts
+MATCH 63bc261 b39b879d34fe25a77f90afae1113e72f646fe4b5 b39b879d34fe25a77f90afae1113e72f646fe4b5 src/scenes/sal/puppet/system.ts
+MATCH 63bc261 cc4aa62bd0a52c5c1e2fab3a2f849c4de190ff3a cc4aa62bd0a52c5c1e2fab3a2f849c4de190ff3a src/scenes/table/cards.ts
+MATCH 63bc261 91f1056dc92f149285186b9fe2fdea8112617a2c 91f1056dc92f149285186b9fe2fdea8112617a2c src/scenes/table/fan-pass.ts
+MATCH 63bc261 df5161ba96cd15469324595a426d16478c592724 df5161ba96cd15469324595a426d16478c592724 src/scenes/table/index.ts
+MATCH 63bc261 3a8ddb2295eb35165b5f168e8c28dde46d8f0168 3a8ddb2295eb35165b5f168e8c28dde46d8f0168 src/scenes/table/letgo.ts
+MATCH 63bc261 2f2664caa21054c6e9c1baad886d0ad98fda691f 2f2664caa21054c6e9c1baad886d0ad98fda691f src/scenes/table/queries.ts
+MATCH 63bc261 4d8f4a9a7181dd8d55191ed38387e69ff7b050d5 4d8f4a9a7181dd8d55191ed38387e69ff7b050d5 tests/B15096/continuous.test.ts
+working blobs agree
+100644 blob c8c29db22c2cb89e7d5fb63a55cefbae484fe4aa	tests/men.bodyanswers.test.ts
+100644 blob 7fdf6fdf2ed995ad8d1a9a5705fdad5249614767	tests/men.handanswers.test.ts
+100644 blob 347ab2d6d10e7bb118821113dcdcf0e0ec82c258	tests/men.headdrawn.test.ts
+100644 blob 015ed290a980c17d03a6e3c34fb18143fc652f54	tests/men.salanswercut.test.ts
+100644 blob 8b29f0fbc5ee7bfa719743a1ac8b4e6b96c11d19	tests/men.salanswerwaits.test.ts
+100644 blob 98046caa0538cee827b8e4ef34e4372569ff2a48	tests/men.salslidehead.test.ts

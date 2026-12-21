@@ -1,0 +1,12 @@
+Mon Dec 21 01:41:09 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.6G   16G  36% /
+838a3ca04d0202fe9c2c33f2beed99a8b69bc0de
+## agent/join-b15084
+++ timeout -k 3 237 npx tsx tools/lib/gate-night.ts --mode capture --seeds 1987 --out ../out/J91-phase7.night.capture.json
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+PASS  seed 1987, capture: ended (left) after 23 hands, 121132 ticks (2018.9 s of the game); longest with no happening 779 ticks; cards 52, each once, on each of the 121132 ticks they were out; lines 645 said, none twice back to back, no once line twice
+++ r=0
+++ date -u
+Mon Dec 21 01:43:10 UTC 2026
+++ exit 0

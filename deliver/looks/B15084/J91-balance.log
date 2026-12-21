@@ -1,0 +1,46 @@
+Mon Dec 21 01:43:12 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.6G   16G  36% /
+838a3ca04d0202fe9c2c33f2beed99a8b69bc0de
+## agent/join-b15084
+++ cmp ../out/F-phase7.night.capture.json ../out/J91-phase7.night.capture.json
+++ sha256sum ../out/F-phase7.night.capture.json ../out/J91-phase7.night.capture.json
+d5e7d6090523e2f234af5aaa9c2cab9e6aa0435400c5caa3a71506ed0c94d470  ../out/F-phase7.night.capture.json
+d5e7d6090523e2f234af5aaa9c2cab9e6aa0435400c5caa3a71506ed0c94d470  ../out/J91-phase7.night.capture.json
+++ timeout -k 3 237 node --import tsx --input-type=module -e $'\nimport {readFileSync} from "node:fs";\nimport {readTheList} from "./src/sound/testing/listread.ts";\nimport {startNight} from "./src/capture/worldtake.ts";\nimport {config} from "./src/core/config.ts";\nimport {CEILING_TICKS} from "./tools/lib/gate-night.ts";\nconst stock=JSON.parse(readFileSync("../out/J91-phase7.night.capture.json","utf8")).nights[0];\nconsole.log((await readTheList()).said);\nconst n=startNight({preset:"night.first",seed:1987,mode:"capture",autoplay:true});\nconst w=n.engine.world, g=config.game;\nconst open=g.startMoney+(g.order.length-1)*g.menStartMoney;\nlet topups=0,spent=0,ticks=0,faults=0,end=null,hands=0,peakPot=0,final=null,cardTicks=0,cardFaults=0,lines=0;\nconsole.log(JSON.stringify({open,standIns:n.set.standIns,hasHandsSource:!!n.handsSource}));\nwhile (!w.game.over && ticks<CEILING_TICKS) {\n n.engine.step(1); ticks++;\n const v=w.game.view;\n let closed=false;\n const cards=w.things.list.filter(t=>t.kind==="card");\n const unique=new Set(cards.map(t=>String(t.data?.rank)+"/"+String(t.data?.suit)));\n if(cards.length===52 && unique.size===52 && cards.every(t=>t.data?.rank!=null && t.data?.suit!=null)) cardTicks++;\n else if (cardFaults++===0) console.log(JSON.stringify({ticks,count:cards.length,unique:unique.size}));\n for(const l of w.talk.started) if(l.what==="line") lines++;\n for (const e of w.game.happenings) {\n  if (e.kind==="man_tops_up") {topups+=e.dollars; console.log(JSON.stringify(e));}\n  if (e.kind==="money_spent") spent+=e.dollars;\n  if (e.kind==="night_ended") end=e;\n  if (e.kind==="hand_ended") {hands++;closed=true;}\n }\n const pot=v.potDollars,total=v.totalDollars,seats=v.order.map(s=>v.seats[s].dollars);\n peakPot=Math.max(peakPot,pot);\n const sum=seats.reduce((a,b)=>a+b,0)+pot+spent;\n if (sum!==total || total!==open+topups || Math.min(pot,...seats)<0) {\n  if (faults===0) console.log(JSON.stringify({ticks,seats,pot,total,sum,topups,spent})); faults++;\n }\n if (closed || w.game.over) {\n  final={ticks,hands,balances:Object.fromEntries(v.order.map(s=>[s,v.seats[s].dollars])),pot,total,sum,spent,topups};\n  console.log(JSON.stringify(final));\n }\n}\nconst happenings=w.game.happeningsBefore+w.game.happenings.length;\nconst matches=!!end && end.reason===stock.reason && hands===stock.handsPlayed && end.handsPlayed===hands && end.playerDollars===stock.playerDollars && final.balances.You===stock.playerDollars && ticks===stock.ticks && happenings===stock.happenings && lines===stock.linesSaid && cardTicks===stock.cardTicks;\nconsole.log(JSON.stringify({ticks,hands,end,happenings,lines,cardTicks,cardFaults,peakPot,faults,matches}));\nif (!matches || faults || cardFaults || !w.game.over) process.exitCode=1;\n'
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"open":800,"standIns":["moves"],"hasHandsSource":false}
+{"ticks":9011,"hands":1,"balances":{"Donnie":160,"You":180,"Vince":180,"Sal":280},"pot":0,"total":800,"sum":800,"spent":0,"topups":0}
+{"ticks":13393,"hands":2,"balances":{"Donnie":220,"You":170,"Vince":170,"Sal":240},"pot":0,"total":800,"sum":800,"spent":0,"topups":0}
+{"ticks":20589,"hands":3,"balances":{"Donnie":120,"You":70,"Vince":400,"Sal":210},"pot":0,"total":800,"sum":800,"spent":0,"topups":0}
+{"ticks":25594,"hands":4,"balances":{"Donnie":100,"You":60,"Vince":350,"Sal":290},"pot":0,"total":800,"sum":800,"spent":0,"topups":0}
+{"ticks":30905,"hands":5,"balances":{"Donnie":60,"You":150,"Vince":310,"Sal":280},"pot":0,"total":800,"sum":800,"spent":0,"topups":0}
+{"ticks":33437,"hands":6,"balances":{"Donnie":90,"You":140,"Vince":300,"Sal":270},"pot":0,"total":800,"sum":800,"spent":0,"topups":0}
+{"kind":"man_tops_up","man":"Donnie","dollars":200,"firstTonight":true,"tick":39306,"hand":7}
+{"ticks":41029,"hands":7,"balances":{"Donnie":190,"You":380,"Vince":200,"Sal":230},"pot":0,"total":1000,"sum":1000,"spent":0,"topups":200}
+{"ticks":44513,"hands":8,"balances":{"Donnie":230,"You":360,"Vince":190,"Sal":220},"pot":0,"total":1000,"sum":1000,"spent":0,"topups":200}
+{"ticks":51769,"hands":9,"balances":{"Donnie":400,"You":290,"Vince":160,"Sal":150},"pot":0,"total":1000,"sum":1000,"spent":0,"topups":200}
+{"ticks":56997,"hands":10,"balances":{"Donnie":340,"You":430,"Vince":140,"Sal":90},"pot":0,"total":1000,"sum":1000,"spent":0,"topups":200}
+{"ticks":62885,"hands":11,"balances":{"Donnie":610,"You":340,"Vince":50,"Sal":0},"pot":0,"total":1000,"sum":1000,"spent":0,"topups":200}
+{"kind":"man_tops_up","man":"Sal","dollars":200,"firstTonight":true,"tick":63146,"hand":12}
+{"ticks":68077,"hands":12,"balances":{"Donnie":560,"You":490,"Vince":0,"Sal":150},"pot":0,"total":1200,"sum":1200,"spent":0,"topups":400}
+{"kind":"man_tops_up","man":"Vince","dollars":200,"firstTonight":true,"tick":68285,"hand":13}
+{"ticks":73357,"hands":13,"balances":{"Donnie":540,"You":600,"Vince":190,"Sal":70},"pot":0,"total":1400,"sum":1400,"spent":0,"topups":600}
+{"ticks":80021,"hands":14,"balances":{"Donnie":520,"You":720,"Vince":150,"Sal":10},"pot":0,"total":1400,"sum":1400,"spent":0,"topups":600}
+{"kind":"man_tops_up","man":"Sal","dollars":200,"firstTonight":false,"tick":81825,"hand":15}
+{"ticks":85969,"hands":15,"balances":{"Donnie":480,"You":840,"Vince":110,"Sal":170},"pot":0,"total":1600,"sum":1600,"spent":0,"topups":800}
+{"ticks":90193,"hands":16,"balances":{"Donnie":600,"You":820,"Vince":20,"Sal":160},"pot":0,"total":1600,"sum":1600,"spent":0,"topups":800}
+{"kind":"man_tops_up","man":"Vince","dollars":200,"firstTonight":false,"tick":93753,"hand":17}
+{"ticks":94913,"hands":17,"balances":{"Donnie":570,"You":890,"Vince":190,"Sal":150},"pot":0,"total":1800,"sum":1800,"spent":0,"topups":1000}
+{"ticks":99257,"hands":18,"balances":{"Donnie":630,"You":870,"Vince":180,"Sal":120},"pot":0,"total":1800,"sum":1800,"spent":0,"topups":1000}
+{"ticks":103823,"hands":19,"balances":{"Donnie":570,"You":860,"Vince":120,"Sal":250},"pot":0,"total":1800,"sum":1800,"spent":0,"topups":1000}
+{"ticks":108009,"hands":20,"balances":{"Donnie":530,"You":920,"Vince":110,"Sal":240},"pot":0,"total":1800,"sum":1800,"spent":0,"topups":1000}
+{"ticks":112085,"hands":21,"balances":{"Donnie":610,"You":900,"Vince":100,"Sal":190},"pot":0,"total":1800,"sum":1800,"spent":0,"topups":1000}
+{"ticks":117954,"hands":22,"balances":{"Donnie":560,"You":850,"Vince":90,"Sal":300},"pot":0,"total":1800,"sum":1800,"spent":0,"topups":1000}
+{"ticks":120381,"hands":23,"balances":{"Donnie":590,"You":840,"Vince":80,"Sal":290},"pot":0,"total":1800,"sum":1800,"spent":0,"topups":1000}
+{"ticks":121132,"hands":23,"balances":{"Donnie":590,"You":840,"Vince":80,"Sal":290},"pot":0,"total":1800,"sum":1800,"spent":0,"topups":1000}
+{"ticks":121132,"hands":23,"end":{"kind":"night_ended","reason":"left","handsPlayed":23,"playerDollars":840,"tick":121131,"hand":23},"happenings":1729,"lines":645,"cardTicks":121132,"cardFaults":0,"peakPot":360,"faults":0,"matches":true}
+++ r=0
+++ date -u
+Mon Dec 21 01:45:05 UTC 2026
+++ exit 0
