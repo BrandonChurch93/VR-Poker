@@ -1,0 +1,23 @@
+Mon Dec 21 17:53:31 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8944889856 17182912512  35% /
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            955273a9832406cf65a41f410c07c4dd4d153f99 -> FETCH_HEAD
+Switched to a new branch 'agent/gesture-ship-b16823'
+955273a9832406cf65a41f410c07c4dd4d153f99
+eaf4a8d8efc4d9f0d0210d042dacd3960d7237cb
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+<repo>/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+HOUSE-RULES.md
+PERPLEXITY-FACTS.md
+closing-blocks.md
+openers.md
+quality-bar.md
+status.md
+  205 AGENTS.md
+   39 kit/addenda/015-proofs-from-the-commit-that-ships.md
+   35 kit/addenda/016-no-builder-waits-on-a-ruling.md
+  279 total
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8945156096 17182646272  35% /
+Mon Dec 21 17:53:32 UTC 2026

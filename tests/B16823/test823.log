@@ -1,0 +1,66 @@
+Mon Dec 21 17:54:53 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8945168384 17182633984  35% /
+ 9390 pipeline/sound/gesture-ship.mjs
+ 7382 tests/B16823/stage.test.ts
+16772 total
+[agent/gesture-ship-b16823 bb5ac9c] B16823: stage one offline gesture with immutable dual-codec files and a separate pulse performance
+ 2 files changed, 273 insertions(+)
+ create mode 100644 pipeline/sound/gesture-ship.mjs
+ create mode 100644 tests/B16823/stage.test.ts
+bb5ac9cc9f654d4fc1b1c245b7f0b8b7b0ec4685
+fa3372f345787cf27cb05a4a4c5b91a1871e74d7
+e55942ba5b059e57dbe2557c9118bb74fe0e54cb1dfac719732ee8abb9d16992  pipeline/sound/gesture-ship.mjs
+c535046bae1dc7249f8f132a1e73f5ab8be64ae3c5c75e4157e20aa41cc9a01e  tests/B16823/stage.test.ts
+
+ RUN  v4.1.12 <repo>
+
+stdout | tests/B16823/stage.test.ts > offline mock only: verifies both actual encoded byte ranges and pulse loading without replacing the act
+Disposable fixture, not a new take: out/work/B16823-mock-yJIQUe 3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf
+
+stdout | tests/B16823/stage.test.ts > offline mock only: verifies both actual encoded byte ranges and pulse loading without replacing the act
+opus bytes 8961 pulse frames 68 bursts [ [ 0.08, 0.86 ] ] level30 samples 33
+
+stdout | tests/B16823/stage.test.ts > offline mock only: verifies both actual encoded byte ranges and pulse loading without replacing the act
+mp3 bytes 9428 pulse frames 68 bursts [ [ 0.08, 0.86 ] ] level30 samples 33
+Verified compact members 665 receipt {
+  proposal: {
+    id: 'F1.43',
+    man: 'Donnie',
+    cut: '3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf',
+    role: 'wordless'
+  },
+  pulse: 'F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf',
+  inputs: {
+    wav: '3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf',
+    json: '045317f3f1e3a28527a1721b427266294f4e409071fe3b5dfd5e43865ac2a76c',
+    index: 'ab995fc2100743b8c85b0f2ce7a1514c5687f112136f7e306dbee6dd45a4b8c8',
+    manifest: '82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f'
+  },
+  output: {
+    'public/audio/opus/voice/F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf.ogg': '50f2d64759b376e16e0a1dec565f6a6dbfa1e1ebdb19a722c6199c7db85ab781',
+    'public/audio/opus/voice/F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf.json': 'ebb023be33d2ce5f0ff122c9174e26f5b821679d555f65e941eb97e1e845cc2e',
+    'public/audio/mp3/voice/F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf.mp3': '01cabf965e6d4fd93580eeec675d68b442d6b639bd910bb7fab4292f7051bc54',
+    'public/audio/mp3/voice/F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf.json': 'ebb023be33d2ce5f0ff122c9174e26f5b821679d555f65e941eb97e1e845cc2e',
+    'public/faces/F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf.json': '2d9f323c22e954d83a2d259fb6cfb1cde88c869856a687653a86852178f29c45',
+    'public/faces/index.json': '6ff41f7728e38437018e69c7e83d8905cdea02a0dbc143a37e12f32100170c77',
+    'public/audio/manifest.json': '6c159493f774e6c774e0399963a9a65be50e3e55b19721fb3b486c38865dd1a0',
+    'audio/voice/cuts/F1.43.wav': '3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf',
+    'audio/voice/cuts/F1.43.json': 'ebb023be33d2ce5f0ff122c9174e26f5b821679d555f65e941eb97e1e845cc2e',
+    'pulse-record.json': 'a79bdb7134b100baa9b002cc41b8623c7f09456a05ce931a6feac84e91195706'
+  }
+}
+
+ ✓  unit  tests/B16823/stage.test.ts > offline mock only: verifies both actual encoded byte ranges and pulse loading without replacing the act 3642ms
+ ✓  unit  tests/B16823/stage.test.ts > rejects stale identity, speaker, voice, words and model before staging 4921ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:54:56
+   Duration  11.57s (transform 2.24s, setup 0ms, import 2.83s, tests 8.56s, environment 0ms)
+
+vitest exit 0
+tsc exit 0
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8976871424 17150930944  35% /
+Mon Dec 21 17:55:18 UTC 2026

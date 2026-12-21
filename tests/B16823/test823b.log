@@ -1,0 +1,105 @@
+Mon Dec 21 17:55:52 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8976871424 17150930944  35% /
+ 9932 pipeline/sound/gesture-ship.mjs
+ 8456 tests/B16823/stage.test.ts
+18388 total
+[agent/gesture-ship-b16823 a034e29] B16823: measure sub-block gestures on both encoded files by the B46 rule
+ 2 files changed, 31 insertions(+), 4 deletions(-)
+a034e29e47f163380ae47373662d3f5c1e7c75a3
+61051dfc8e67948958161e58c33c81917d831001
+3762b0cd0f790a8a1da49f94999a31b34e68411f26dac65839721e8df4960374  pipeline/sound/gesture-ship.mjs
+1a83bd5d287e027866f922661aad69f16cf89958207c0b678eab109bcbaab20f  tests/B16823/stage.test.ts
+
+ RUN  v4.1.12 <repo>
+
+stdout | tests/B16823/stage.test.ts > offline mock only: both encoded byte ranges and pulse loading, short=false
+Disposable fixture, not a new take: out/work/B16823-mock-upauDj 3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf
+
+stdout | tests/B16823/stage.test.ts > offline mock only: both encoded byte ranges and pulse loading, short=false
+opus bytes 8961 pulse frames 68 bursts [ [ 0.08, 0.86 ] ] level30 samples 33
+
+stdout | tests/B16823/stage.test.ts > offline mock only: both encoded byte ranges and pulse loading, short=false
+mp3 bytes 9428 pulse frames 68 bursts [ [ 0.08, 0.86 ] ] level30 samples 33
+Verified compact members 665 receipt {
+  proposal: {
+    id: 'F1.43',
+    man: 'Donnie',
+    cut: '3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf',
+    role: 'wordless'
+  },
+  pulse: 'F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf',
+  inputs: {
+    wav: '3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf',
+    json: '045317f3f1e3a28527a1721b427266294f4e409071fe3b5dfd5e43865ac2a76c',
+    index: 'ab995fc2100743b8c85b0f2ce7a1514c5687f112136f7e306dbee6dd45a4b8c8',
+    manifest: '82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f'
+  },
+  output: {
+    'public/audio/opus/voice/F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf.ogg': '50f2d64759b376e16e0a1dec565f6a6dbfa1e1ebdb19a722c6199c7db85ab781',
+    'public/audio/opus/voice/F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf.json': 'ebb023be33d2ce5f0ff122c9174e26f5b821679d555f65e941eb97e1e845cc2e',
+    'public/audio/mp3/voice/F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf.mp3': '01cabf965e6d4fd93580eeec675d68b442d6b639bd910bb7fab4292f7051bc54',
+    'public/audio/mp3/voice/F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf.json': 'ebb023be33d2ce5f0ff122c9174e26f5b821679d555f65e941eb97e1e845cc2e',
+    'public/faces/F1.43.3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf.json': '2d9f323c22e954d83a2d259fb6cfb1cde88c869856a687653a86852178f29c45',
+    'public/faces/index.json': '6ff41f7728e38437018e69c7e83d8905cdea02a0dbc143a37e12f32100170c77',
+    'public/audio/manifest.json': '6c159493f774e6c774e0399963a9a65be50e3e55b19721fb3b486c38865dd1a0',
+    'audio/voice/cuts/F1.43.wav': '3a9399f537e2d108bec6058e424f99bdc8380c15c9ac69b36c8d5c6bad87a6cf',
+    'audio/voice/cuts/F1.43.json': 'ebb023be33d2ce5f0ff122c9174e26f5b821679d555f65e941eb97e1e845cc2e',
+    'pulse-record.json': 'a79bdb7134b100baa9b002cc41b8623c7f09456a05ce931a6feac84e91195706'
+  }
+}
+
+stdout | tests/B16823/stage.test.ts > offline mock only: both encoded byte ranges and pulse loading, short=true
+Disposable fixture, not a new take: out/work/B16823-mock-9Mli4u 87c59bc9c78e4ba23877e50ba2df11ef930296cba157f955b99967198f4205a4
+
+stdout | tests/B16823/stage.test.ts > offline mock only: both encoded byte ranges and pulse loading, short=true
+opus B46 LUFS -19.094356303218568 listed -19.1
+
+stdout | tests/B16823/stage.test.ts > offline mock only: both encoded byte ranges and pulse loading, short=true
+opus bytes 3791 pulse frames 23 bursts [ [ 0.08, 0.36 ] ] level30 samples 11
+mp3 B46 LUFS -19.32264170907399 listed -19.3
+
+stdout | tests/B16823/stage.test.ts > offline mock only: both encoded byte ranges and pulse loading, short=true
+mp3 bytes 3284 pulse frames 23 bursts [ [ 0.08, 0.36 ] ] level30 samples 11
+Verified compact members 665 receipt {
+  proposal: {
+    id: 'F1.43',
+    man: 'Donnie',
+    cut: '87c59bc9c78e4ba23877e50ba2df11ef930296cba157f955b99967198f4205a4',
+    role: 'wordless'
+  },
+  pulse: 'F1.43.87c59bc9c78e4ba23877e50ba2df11ef930296cba157f955b99967198f4205a4',
+  inputs: {
+    wav: '87c59bc9c78e4ba23877e50ba2df11ef930296cba157f955b99967198f4205a4',
+    json: 'a206f7eded30ec8864a43d49989ca6c4616e06229b0fba307205c4d85a05dd04',
+    index: 'ab995fc2100743b8c85b0f2ce7a1514c5687f112136f7e306dbee6dd45a4b8c8',
+    manifest: '82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f'
+  },
+  output: {
+    'public/audio/opus/voice/F1.43.87c59bc9c78e4ba23877e50ba2df11ef930296cba157f955b99967198f4205a4.ogg': '586c0be741223ece988c03381e454c9eb083e1c197dbed0333ddb3f3cce4e089',
+    'public/audio/opus/voice/F1.43.87c59bc9c78e4ba23877e50ba2df11ef930296cba157f955b99967198f4205a4.json': '4187ed8110bddc25af419f510a707b5419ea33b7cf55f1c780ea23a7f95dddaa',
+    'public/audio/mp3/voice/F1.43.87c59bc9c78e4ba23877e50ba2df11ef930296cba157f955b99967198f4205a4.mp3': 'd492c0829e97326bec652f93d0ac5e650edec4d37b440db615404891d2b2ded9',
+    'public/audio/mp3/voice/F1.43.87c59bc9c78e4ba23877e50ba2df11ef930296cba157f955b99967198f4205a4.json': '4187ed8110bddc25af419f510a707b5419ea33b7cf55f1c780ea23a7f95dddaa',
+    'public/faces/F1.43.87c59bc9c78e4ba23877e50ba2df11ef930296cba157f955b99967198f4205a4.json': '01a33570a58b7352a0c95c5399d18befa9c6681af3109cc9fabecd9f9fe08060',
+    'public/faces/index.json': 'c0efdea80a1879d0a75086664177440e6fcf2f3368e29a797a00521d224746b3',
+    'public/audio/manifest.json': '266ef2710d5d5ee1f58216b2480057c8d817678eb1fb1d4120b681b49f24fff2',
+    'audio/voice/cuts/F1.43.wav': '87c59bc9c78e4ba23877e50ba2df11ef930296cba157f955b99967198f4205a4',
+    'audio/voice/cuts/F1.43.json': '4187ed8110bddc25af419f510a707b5419ea33b7cf55f1c780ea23a7f95dddaa',
+    'pulse-record.json': 'ec993f15dea512c6afbe60020a06acb7e1a1d236a93e0bc54c07057e03fbc5f3'
+  }
+}
+
+ ✓  unit  tests/B16823/stage.test.ts > offline mock only: both encoded byte ranges and pulse loading, short=false 2328ms
+ ✓  unit  tests/B16823/stage.test.ts > offline mock only: both encoded byte ranges and pulse loading, short=true 2380ms
+ ✓  unit  tests/B16823/stage.test.ts > rejects stale identity, speaker, voice, words and model before staging 4786ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  17:55:55
+   Duration  12.34s (transform 2.05s, setup 0ms, import 2.63s, tests 9.49s, environment 0ms)
+
+vitest exit 0
+tsc exit 0
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9000837120 17126965248  35% /
+Mon Dec 21 17:56:16 UTC 2026
