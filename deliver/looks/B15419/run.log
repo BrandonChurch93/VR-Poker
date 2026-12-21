@@ -1,0 +1,15 @@
+0.110 Tesla T4, 620.70.10
+4.157 R3 full tree verified
+10.763 {'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'lost': False, 'failed': None}
+18.843 {'sha256': 'bfb1daee525f0d4d78d9bfaf2117689d7d9482f78470116e6ee21d863886dfd2', 'ticks': 720, 'characters': 2052164, 'loaded': {'preset': 'hand.before-draw', 'seed': 1987, 'ticks': 720, 'frames': 361}, 'timing': {'ticks': 720, 'frames': 361, 'startTick': 4416}}
+41.901 sal.sal.seat.s1987.f0 tick 4416, calls 4641, programs 106
+41.913 T4 first technical Sal unit passed
+44.022 room.room.v1.s1987.f0 tick 4416, calls 4641, programs 106
+45.537 table.table.top.s1987.f0 tick 4416, calls 4513, programs 106
+47.518 hands.hands.seat.s1987.f0 tick 4416, calls 4593, programs 106
+49.703 vince.vince.seat.s1987.f0 tick 4416, calls 4209, programs 106
+51.630 donnie.donnie.seat.s1987.f0 tick 4416, calls 4049, programs 106
+54.883 {'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'lost': False, 'failed': None}
+59.871 {'sha256': '2ab2fd4024c9068c38ebf1831e8b7028f548859c4c562841c07c2fbc6a403f35', 'ticks': 120, 'characters': 1972636, 'loaded': {'preset': 'show.things', 'seed': 1987, 'ticks': 120, 'frames': 61}, 'timing': {'ticks': 120, 'frames': 61, 'startTick': 0}}
+64.104 shop.shop.things.s1987.f4 tick 8, calls 5286, programs 70
+65.170 completed seven technical views
