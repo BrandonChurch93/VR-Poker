@@ -230,6 +230,8 @@ interface State {
   rankReach?: { side: HandSide; lean: Vec3 };
   /** The first stationary press after leaning to a bought camera may still name it. */
   leanCamera?: { id: string; side: HandSide };
+  /** A camera trigger edge survives key-up in this sample only, not a change of grip. */
+  shutter?: { id: string; side: HandSide };
   /** The head a tool is brought to (BROUGHT, broughtOut): its middle as last read, the tick it was last seen to move on, and how far it moved then. */
   headCame?: { man: string; p: Vec3; by: Vec3; tick: number };
   recline?: "back" | "return";
@@ -6418,6 +6420,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return shape;
   };
   const take = (world: Readonly<World>, event: MouseEvent) => {
+    if (s.shutter && (event.type === "cancel" || event.type === "up" || event.type === "down" ||
+        (event.type === "key" && event.down && doOf(event.code) === "switch"))) delete s.shutter;
     // A second W cancels the pending toggle. Key-up is part of the first
     // tap; blur/hidden sends cancel even when no mouse button is down.
     if (s.lowerAfterClose) {
@@ -6972,7 +6976,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           // the dice over the felt, the pointer on no man: rolled out (ROLL_OUT), not tipped
         } else if (h.holds !== null && worked(aimedHeld)?.tips === false) {
           // a thing the shop works by the finger (WORKED_KINDS): the finger closes on it and it is not tipped
-          if (h.mode === "carry") h.squeeze = true;
+          if (h.mode === "carry") {
+            // A quick T down/up can both precede the next simulation tick.
+            // Preserve the close, not a deferred shot: the shop still decides recharge.
+            if (aimedHeld?.kind === "camera" && !h.squeeze && s.tick === world.tick &&
+                s.button && s.buttonHand === side && world.hands[side].holds === h.holds &&
+                world.hands[side].gripBlend === 1) s.shutter = { id: h.holds, side };
+            h.squeeze = true;
+          }
         } else if (h.holds !== null) {
           // (the tonic: tipped, and the finger with it)
           if (worked(aimedHeld) && h.mode === "carry") h.squeeze = true;
@@ -7770,6 +7781,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
   };
   const stepOnce = (world: Readonly<World>) => {
+    delete s.shutter;
     // (every thing's shape is read once in the step: everything, above)
     stepping = true;
     shapesNow = targetsNow = null;
@@ -8211,7 +8223,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // Read the actual queued grip, not the pointer. Up, cancel and a lost target clear this line.
     const pendingPickup = s.button && s.buttonHand === side && h.holds === null && h.mode === "reach" &&
       h.line[h.line.length - 1]?.then === "carry" ? h.line.find(p => typeof p.holds === "string")?.holds : null;
-    return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl),
+    const shutter = s.shutter?.side === side && s.shutter.id === h.holds && h.mode === "carry" && !releasing;
+    return { tracked: true, wrist, pinch: (h.squeeze || shutter) && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl),
       ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(pendingPickup ? { pendingPickup } : {}),
       ...(keyboardKnockStep !== undefined ? { keyboardKnockStep } : {}),
       ...(h.lowKeys && h.lowKeys === h.holds ? { keyContact: s.ringArm === side ? "ring" as const : "hold" as const } :

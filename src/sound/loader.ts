@@ -405,6 +405,9 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const paidUntil = new Map<string, number>();
   const paidReplies = new Map<Job, { url: string; until: number }>();
   let readingResident = false;
+  // Four ordinary slots waiting for effect bytes, not four decoders at work.
+  // A completed transfer resets the observation even if pump fills its slot.
+  let effectWaits = 0, blockedSince: number | null = null, prefixLeft = 384;
   let lead: Job | undefined;
   let introUsed = false;
   /** Music is long (a decoded piece is tens of megabytes): it stays here until it is wanted, and
@@ -940,6 +943,9 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     let data: ArrayBuffer | null = null;
     let why: string | null = null;
     let noRequest = false;
+    const kind = manifest.items[job.id].kind;
+    const effect = free && (kind === "sound" || kind === "loop") && options.packedReady;
+    if (effect) effectWaits++;
     try {
       data = await deps.fetchBytes(url);
     } catch (e) {
@@ -961,6 +967,11 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         }
       }
       if (e instanceof PackedAudioUnavailable) job.packRetryAtMs = e.retryAtMs;
+    } finally {
+      if (effect) {
+        effectWaits--;
+        blockedSince = null;
+      }
     }
     return finishLoad(job, url, data, why, noRequest);
   };
@@ -1217,6 +1228,32 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         readResident(at, result.set);
         return;
       }
+    },
+    // Last choice on a live draw, sharing (never extending) the paid slot.
+    // Let normal loading run for a second first. Follow its existing rank-one
+    // order, including promotions; don't pass an incomplete pack to cherry-pick
+    // later options. No want/hold or makeRoom: overflow remains fetched only.
+    readBlockedPrefix(live: boolean) {
+      if (!live || !begun || buttonLeft || !prefixLeft || !result?.set || !options.packedReady ||
+          effectWaits !== TUNING.loaderParallel || running !== effectWaits || deps.letGo?.()) {
+        blockedSince = null;
+        return;
+      }
+      const now = clock();
+      if (blockedSince === null || now < blockedSince) blockedSince = now;
+      if (now - blockedSince < 1 || readingResident || askingAgain !== null || recovering || decoding.size) return;
+      const at = queue.findIndex(j => j.rank === 1 && j.stage === "night" && j.piece === 0 &&
+        manifest.items[j.id].kind === "line" && manifest.items[j.id].firstLoad !== false);
+      if (at < 0) {
+        prefixLeft = 0;
+        return;
+      }
+      const job = queue[at], key = keyOf(job.id, job.piece);
+      if (state.get(key) !== "waiting" || failures.has(key) || inFlight.has(key)) return;
+      const url = urlOfFile(manifest, result.set, job.file, manifestUrl);
+      if (!url || !options.packedReady(url)) return;
+      prefixLeft--;
+      readResident(at, result.set);
     },
     readFarewell(ids: readonly string[]) {
       if (!begun || readingResident || buttonLeft || !result?.set || !options.packedReady || deps.letGo?.()) return;

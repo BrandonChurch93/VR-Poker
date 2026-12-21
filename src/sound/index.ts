@@ -90,7 +90,10 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     menu.clear();
     loader?.preferPurchases([]);
   };
-  const visibility = soundVisibility(() => (sat && player && !pageShutDown() ? audio : null));
+  // A desktop hide can span zero draws. End the speculative wait on the
+  // seat signal itself, not on a later frame or native suspend completion.
+  const visibility = soundVisibility(() => (sat && player && !pageShutDown() ? audio : null),
+    () => loader?.readBlockedPrefix(false));
   let list: Manifest | null = null;
   let listing: Promise<Manifest | null> | null = null;
   let extraLineReady: ((lineId: string) => boolean) | null = null;
@@ -267,6 +270,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     }
     if (wanted.length) loader.want(wanted);
     player.sync(world);
+    held.readBlockedPrefix(live && !visibility.isHidden());
   };
 
   const system: System = {
@@ -314,6 +318,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** The night ended or the player left: silent again. */
     standUp() {
       sat = false;
+      loader?.readBlockedPrefix(false);
       clearPurchases();
       visibility.leave();
       player?.standUp();
