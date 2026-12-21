@@ -1,0 +1,400 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8663527424 17464274944  34% /
+tsc exit=0
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8663531520 17464270848  34% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b16408-2[39m
+
+[90mstdout[2m | tests/B16408/jacket.test.ts[2m > [22m[2mplaces only a verified co-debit at its recorded grab without changing a world or log
+[22m[39mjoint capture [
+  {
+    kind: [32m'man_tops_up'[39m,
+    man: [32m'Donnie'[39m,
+    dollars: [33m200[39m,
+    firstTonight: [33mtrue[39m,
+    tick: [33m58[39m,
+    hand: [33m1[39m
+  },
+  {
+    kind: [32m'ante_paid'[39m,
+    seat: [32m'Donnie'[39m,
+    stacks: [33m1[39m,
+    dollars: [33m10[39m,
+    allIn: [33mfalse[39m,
+    tick: [33m58[39m,
+    hand: [33m1[39m
+  }
+] {
+  tick: [33m81[39m,
+  action: [32m'play'[39m,
+  id: [32m'money.jacket'[39m,
+  kind: [32m'sound'[39m,
+  at: [ [33m0.39999999999999997[39m, [33m0.74[39m, [33m0[39m ],
+  source: [32m'seat:Donnie'[39m,
+  gain: [33m0.401385[39m,
+  take: [33m0[39m,
+  rate: [33m1[39m,
+  loop: [33mfalse[39m,
+  key: [1mnull[22m,
+  offsetTicks: [33m0[39m,
+  fadeTicks: [33m0[39m
+} action [33m60[39m [33m144[39m reserved [
+  [
+    [32m'stack.Donnie.34'[39m,
+    [1mnull[22m,
+    [32m'man'[39m,
+    {
+      rest: [33m0[39m,
+      on: [32m'felt'[39m,
+      spot: [32m'pot'[39m,
+      pile: [33m-1[39m,
+      mvSeat: [32m'Donnie'[39m,
+      mvKind: [32m'top_up'[39m,
+      mvFirst: [33m59[39m,
+      mvNth: [33m19[39m,
+      mvOf: [33m20[39m,
+      mvFx: [33m0.497[39m,
+      mvFy: [33m0.94[39m,
+      mvFz: [33m0[39m,
+      mvFace: [33mfalse[39m,
+      mvFromHand: [33mtrue[39m,
+      path: [33mtrue[39m,
+      pathT0: [33m114[39m,
+      pathFly: [33m13[39m,
+      pathSlide: [33m17[39m,
+      fromX: [33m0.497[39m,
+      fromY: [33m0.94[39m,
+      fromZ: [33m0[39m,
+      landX: [33m0.4442651122244402[39m,
+      landZ: [33m0.04911957387578512[39m,
+      toX: [33m0.409108520374067[39m,
+      toZ: [33m0.08186595645964187[39m,
+      arc: [33m0.034413467211520755[39m,
+      fromYaw: [33m0[39m,
+      toYaw: [33m1.6316565776809684[39m,
+      toFaceUp: [33mtrue[39m,
+      turns: [33m0[39m,
+      pathThen: [32m''[39m,
+      mvTx: [33m0.497[39m,
+      mvTy: [33m0.94[39m,
+      mvTz: [33m0[39m,
+      potPile: [33m1[39m,
+      potWait: [32m'ante'[39m,
+      potSeat: [32m'Donnie'[39m,
+      potNth: [33m0[39m,
+      potOf: [33m1[39m,
+      mvAction: [32m'top up'[39m,
+      mvVariant: [33m0[39m,
+      mvSince: [33m60[39m,
+      mvUntil: [33m144[39m,
+      mvArgs: [32m'[]'[39m,
+      mvKnown: [33m60[39m,
+      mvCut: [1mnull[22m
+    }
+  ]
+]
+joint capture [
+  {
+    kind: [32m'man_tops_up'[39m,
+    man: [32m'Donnie'[39m,
+    dollars: [33m200[39m,
+    firstTonight: [33mtrue[39m,
+    tick: [33m58[39m,
+    hand: [33m1[39m
+  },
+  {
+    kind: [32m'ante_paid'[39m,
+    seat: [32m'Donnie'[39m,
+    stacks: [33m1[39m,
+    dollars: [33m10[39m,
+    allIn: [33mfalse[39m,
+    tick: [33m58[39m,
+    hand: [33m1[39m
+  }
+] {
+  tick: [33m81[39m,
+  action: [32m'play'[39m,
+  id: [32m'money.jacket'[39m,
+  kind: [32m'sound'[39m,
+  at: [ [33m0.39999999999999997[39m, [33m0.74[39m, [33m0[39m ],
+  source: [32m'seat:Donnie'[39m,
+  gain: [33m0.401385[39m,
+  take: [33m0[39m,
+  rate: [33m1[39m,
+  loop: [33mfalse[39m,
+  key: [1mnull[22m,
+  offsetTicks: [33m0[39m,
+  fadeTicks: [33m0[39m
+} action [33m60[39m [33m144[39m reserved [
+  [
+    [32m'stack.Donnie.34'[39m,
+    [1mnull[22m,
+    [32m'man'[39m,
+    {
+      rest: [33m0[39m,
+      on: [32m'felt'[39m,
+      spot: [32m'pot'[39m,
+      pile: [33m-1[39m,
+      mvSeat: [32m'Donnie'[39m,
+      mvKind: [32m'top_up'[39m,
+      mvFirst: [33m59[39m,
+      mvNth: [33m19[39m,
+      mvOf: [33m20[39m,
+      mvFx: [33m0.497[39m,
+      mvFy: [33m0.94[39m,
+      mvFz: [33m0[39m,
+      mvFace: [33mfalse[39m,
+      mvFromHand: [33mtrue[39m,
+      path: [33mtrue[39m,
+      pathT0: [33m114[39m,
+      pathFly: [33m13[39m,
+      pathSlide: [33m17[39m,
+      fromX: [33m0.497[39m,
+      fromY: [33m0.94[39m,
+      fromZ: [33m0[39m,
+      landX: [33m0.4442651122244402[39m,
+      landZ: [33m0.04911957387578512[39m,
+      toX: [33m0.409108520374067[39m,
+      toZ: [33m0.08186595645964187[39m,
+      arc: [33m0.034413467211520755[39m,
+      fromYaw: [33m0[39m,
+      toYaw: [33m1.6316565776809684[39m,
+      toFaceUp: [33mtrue[39m,
+      turns: [33m0[39m,
+      pathThen: [32m''[39m,
+      mvTx: [33m0.497[39m,
+      mvTy: [33m0.94[39m,
+      mvTz: [33m0[39m,
+      potPile: [33m1[39m,
+      potWait: [32m'ante'[39m,
+      potSeat: [32m'Donnie'[39m,
+      potNth: [33m0[39m,
+      potOf: [33m1[39m,
+      mvAction: [32m'top up'[39m,
+      mvVariant: [33m0[39m,
+      mvSince: [33m60[39m,
+      mvUntil: [33m144[39m,
+      mvArgs: [32m'[]'[39m,
+      mvKnown: [33m60[39m,
+      mvCut: [1mnull[22m
+    }
+  ]
+]
+joint live [
+  {
+    kind: [32m'man_tops_up'[39m,
+    man: [32m'Donnie'[39m,
+    dollars: [33m200[39m,
+    firstTonight: [33mtrue[39m,
+    tick: [33m58[39m,
+    hand: [33m1[39m
+  },
+  {
+    kind: [32m'ante_paid'[39m,
+    seat: [32m'Donnie'[39m,
+    stacks: [33m1[39m,
+    dollars: [33m10[39m,
+    allIn: [33mfalse[39m,
+    tick: [33m58[39m,
+    hand: [33m1[39m
+  }
+] {
+  tick: [33m81[39m,
+  action: [32m'play'[39m,
+  id: [32m'money.jacket'[39m,
+  kind: [32m'sound'[39m,
+  at: [ [33m0.39999999999999997[39m, [33m0.74[39m, [33m0[39m ],
+  source: [32m'seat:Donnie'[39m,
+  gain: [33m0.401385[39m,
+  take: [33m0[39m,
+  rate: [33m1[39m,
+  loop: [33mfalse[39m,
+  key: [1mnull[22m,
+  offsetTicks: [33m0[39m,
+  fadeTicks: [33m0[39m
+} action [33m60[39m [33m144[39m reserved [
+  [
+    [32m'stack.Donnie.34'[39m,
+    [1mnull[22m,
+    [32m'man'[39m,
+    {
+      rest: [33m0[39m,
+      on: [32m'felt'[39m,
+      spot: [32m'pot'[39m,
+      pile: [33m-1[39m,
+      mvSeat: [32m'Donnie'[39m,
+      mvKind: [32m'top_up'[39m,
+      mvFirst: [33m59[39m,
+      mvNth: [33m19[39m,
+      mvOf: [33m20[39m,
+      mvFx: [33m0.497[39m,
+      mvFy: [33m0.94[39m,
+      mvFz: [33m0[39m,
+      mvFace: [33mfalse[39m,
+      mvFromHand: [33mtrue[39m,
+      path: [33mtrue[39m,
+      pathT0: [33m114[39m,
+      pathFly: [33m13[39m,
+      pathSlide: [33m17[39m,
+      fromX: [33m0.497[39m,
+      fromY: [33m0.94[39m,
+      fromZ: [33m0[39m,
+      landX: [33m0.4442651122244402[39m,
+      landZ: [33m0.04911957387578512[39m,
+      toX: [33m0.409108520374067[39m,
+      toZ: [33m0.08186595645964187[39m,
+      arc: [33m0.034413467211520755[39m,
+      fromYaw: [33m0[39m,
+      toYaw: [33m1.6316565776809684[39m,
+      toFaceUp: [33mtrue[39m,
+      turns: [33m0[39m,
+      pathThen: [32m''[39m,
+      mvTx: [33m0.497[39m,
+      mvTy: [33m0.94[39m,
+      mvTz: [33m0[39m,
+      potPile: [33m1[39m,
+      potWait: [32m'ante'[39m,
+      potSeat: [32m'Donnie'[39m,
+      potNth: [33m0[39m,
+      potOf: [33m1[39m,
+      mvAction: [32m'top up'[39m,
+      mvVariant: [33m0[39m,
+      mvSince: [33m60[39m,
+      mvUntil: [33m144[39m,
+      mvArgs: [32m'[]'[39m,
+      mvKnown: [33m60[39m,
+      mvCut: [1mnull[22m
+    }
+  ]
+]
+joint live [
+  {
+    kind: [32m'man_tops_up'[39m,
+    man: [32m'Donnie'[39m,
+    dollars: [33m200[39m,
+    firstTonight: [33mtrue[39m,
+    tick: [33m58[39m,
+    hand: [33m1[39m
+  },
+  {
+    kind: [32m'ante_paid'[39m,
+    seat: [32m'Donnie'[39m,
+    stacks: [33m1[39m,
+    dollars: [33m10[39m,
+    allIn: [33mfalse[39m,
+    tick: [33m58[39m,
+    hand: [33m1[39m
+  }
+] {
+  tick: [33m81[39m,
+  action: [32m'play'[39m,
+  id: [32m'money.jacket'[39m,
+  kind: [32m'sound'[39m,
+  at: [ [33m0.39999999999999997[39m, [33m0.74[39m, [33m0[39m ],
+  source: [32m'seat:Donnie'[39m,
+  gain: [33m0.401385[39m,
+  take: [33m0[39m,
+  rate: [33m1[39m,
+  loop: [33mfalse[39m,
+  key: [1mnull[22m,
+  offsetTicks: [33m0[39m,
+  fadeTicks: [33m0[39m
+} action [33m60[39m [33m144[39m reserved [
+  [
+    [32m'stack.Donnie.34'[39m,
+    [1mnull[22m,
+    [32m'man'[39m,
+    {
+      rest: [33m0[39m,
+      on: [32m'felt'[39m,
+      spot: [32m'pot'[39m,
+      pile: [33m-1[39m,
+      mvSeat: [32m'Donnie'[39m,
+      mvKind: [32m'top_up'[39m,
+      mvFirst: [33m59[39m,
+      mvNth: [33m19[39m,
+      mvOf: [33m20[39m,
+      mvFx: [33m0.497[39m,
+      mvFy: [33m0.94[39m,
+      mvFz: [33m0[39m,
+      mvFace: [33mfalse[39m,
+      mvFromHand: [33mtrue[39m,
+      path: [33mtrue[39m,
+      pathT0: [33m114[39m,
+      pathFly: [33m13[39m,
+      pathSlide: [33m17[39m,
+      fromX: [33m0.497[39m,
+      fromY: [33m0.94[39m,
+      fromZ: [33m0[39m,
+      landX: [33m0.4442651122244402[39m,
+      landZ: [33m0.04911957387578512[39m,
+      toX: [33m0.409108520374067[39m,
+      toZ: [33m0.08186595645964187[39m,
+      arc: [33m0.034413467211520755[39m,
+      fromYaw: [33m0[39m,
+      toYaw: [33m1.6316565776809684[39m,
+      toFaceUp: [33mtrue[39m,
+      turns: [33m0[39m,
+      pathThen: [32m''[39m,
+      mvTx: [33m0.497[39m,
+      mvTy: [33m0.94[39m,
+      mvTz: [33m0[39m,
+      potPile: [33m1[39m,
+      potWait: [32m'ante'[39m,
+      potSeat: [32m'Donnie'[39m,
+      potNth: [33m0[39m,
+      potOf: [33m1[39m,
+      mvAction: [32m'top up'[39m,
+      mvVariant: [33m0[39m,
+      mvSince: [33m60[39m,
+      mvUntil: [33m144[39m,
+      mvArgs: [32m'[]'[39m,
+      mvKnown: [33m60[39m,
+      mvCut: [1mnull[22m
+    }
+  ]
+]
+whole histories capture 064056d0730bccc708a36df2ae2393ab6a9e31dcb34b02e1b9fe617a18ed559b 064056d0730bccc708a36df2ae2393ab6a9e31dcb34b02e1b9fe617a18ed559b full logs 52c67545a8a53b692934e84466e9e5435472a353adeda4ecbd3d5851cf9f12cc 52c67545a8a53b692934e84466e9e5435472a353adeda4ecbd3d5851cf9f12cc
+whole histories live eab8fc5585249eea6711dce03601358a208e61a291fc2f5fd3453da5fbb61c4f eab8fc5585249eea6711dce03601358a208e61a291fc2f5fd3453da5fbb61c4f full logs 52c67545a8a53b692934e84466e9e5435472a353adeda4ecbd3d5851cf9f12cc 52c67545a8a53b692934e84466e9e5435472a353adeda4ecbd3d5851cf9f12cc
+draw [33m88[39m age [33m6[39m seat [ [33m0.39999999999999997[39m, [33m0.74[39m, [33m0[39m ] expected [ [33m0.6794646922441346[39m, [33m0.6716747228199356[39m, [33m-0.18388489895622723[39m ]
+
+[90mstdout[2m | tests/B16408/jacket.test.ts[2m > [22m[2mplaces only a verified co-debit at its recorded grab without changing a world or log
+[22m[39mmark {
+  at: [ [33m0.39999999999999997[39m, [33m0.74[39m, [33m0[39m ],
+  timing: { when: [33m0[39m, offset: [33m0[39m, rate: [33m1[39m, duration: [33m1.89[39m }
+} {
+  at: [ [33m0.6794646922441346[39m, [33m0.6716747228199356[39m, [33m-0.18388489895622723[39m ],
+  timing: { when: [33m0[39m, offset: [33m0[39m, rate: [33m1[39m, duration: [33m1.89[39m }
+}
+
+[90mstdout[2m | tests/B16408/jacket.test.ts[2m > [22m[2mplaces only a verified co-debit at its recorded grab without changing a world or log
+[22m[39mlate {
+  at: [ [33m0.39999999999999997[39m, [33m0.74[39m, [33m0[39m ],
+  timing: { when: [33m0[39m, offset: [33m0[39m, rate: [33m1[39m, duration: [33m1.89[39m }
+} {
+  at: [ [33m0.6794646922441346[39m, [33m0.6716747228199356[39m, [33m-0.18388489895622723[39m ],
+  timing: { when: [33m0[39m, offset: [33m0[39m, rate: [33m1[39m, duration: [33m1.89[39m }
+}
+
+[90mstdout[2m | tests/B16408/jacket.test.ts[2m > [22m[2mplaces only a verified co-debit at its recorded grab without changing a world or log
+[22m[39mlive [ [33m0.6794646922441346[39m, [33m0.6716747228199356[39m, [33m-0.18388489895622723[39m ] negative controls [
+  [32m'ordinary'[39m,   [32m'foreign'[39m,
+  [32m'ownerless'[39m,  [32m'noSeat'[39m,
+  [32m'stale'[39m,      [32m'badOrder'[39m,
+  [32m'owner'[39m,      [32m'award'[39m,
+  [32m'incomplete'[39m, [32m'held'[39m,
+  [32m'missing'[39m,    [32m'duplicate'[39m,
+  [32m'repeatedId'[39m, [32m'repeatedOrdinal'[39m,
+  [32m'cut'[39m
+]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16408/jacket.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1453[2mms[22m[39m
+   [33m[2m✓[22m[39m places only a verified co-debit at its recorded grab without changing a world or log [33m 1451[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 13:16:23
+[2m   Duration [22m 5.91s[2m (transform 3.44s, setup 0ms, import 4.29s, tests 1.45s, environment 0ms)[22m
+
+vitest exit=0
