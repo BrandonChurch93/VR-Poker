@@ -1300,10 +1300,31 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   };
 
   const retireSuspended = (log: readonly SoundEvent[], tick: number, limit: number) => {
-    // Natural speech ends have no stop row. Retire expired voices while
-    // silent, before a trusted press can restart them under the next line.
     if (log === events) for (const [key, v] of keyed) {
       const { row, source } = v;
+      // A put-down already in motion can stop the motor after a refused
+      // wake. Silence only that expired run before a press opens the clock.
+      if (motorPlay(row) && key === row.key && source.buffer && source.loop &&
+          v.startedAt <= audio.currentTime && ownsPause?.refusedWake?.()) {
+        // The first unread boundary must stop the exact last read play.
+        // A new play (even of the same file) owns its own stop.
+        let i = cursor;
+        while (i < limit && (log[i].key !== key || log[i].action === "set")) i++;
+        if (i >= limit) continue;
+        const stop = log[i];
+        if (stop.action !== "stop" || stop.id !== row.id || stop.kind !== row.kind ||
+            stop.source !== row.source || stop.tick < row.tick) continue;
+        const fade = Math.max(stop.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds);
+        if (!((tick - stop.tick - 1) / clock.tickHz >= fade)) continue;
+        let j = cursor - 1;
+        while (j >= 0 && (log[j].key !== key || log[j].action === "set")) j--;
+        if (j < 0 || log[j] !== row) continue;
+        end(v, 0);
+        drop(v);
+        continue;
+      }
+      // Natural speech ends have no stop row. Retire expired voices while
+      // silent, before a trusted press can restart them under the next line.
       if (row.kind !== "line" || row.loop || !source.buffer || v.startedAt > audio.currentTime || stopLater.has(key)) continue;
       const elapsed = row.offsetTicks + Math.max(0, tick - row.tick - 1);
       // A cut and its fade can finish before the uncut file would end.
