@@ -1,0 +1,73 @@
+{
+  "revision": "fc1164091fe81c60d171cccecaf7be814e37b436",
+  "tree": "ed27f115904c118d0cd3e9efc32c6a6f084fde55",
+  "trackedPublicFilesComparedToGitAndDist": 3897,
+  "glbs": {
+    "files": 24,
+    "bytes": 102779748,
+    "manifestSha256": "9e677dc945cf614e07ea7956421749637295d72a6ca2b9e53ca0f94aa65fb233"
+  },
+  "audio": {
+    "files": 3163,
+    "bytes": 97211932,
+    "manifestSha256": "85d111aaca94855defd8cb21ec019c4bc62bfe4b83df9d699374baa6537c3599"
+  },
+  "ogg": {
+    "files": 946,
+    "bytes": 39919229,
+    "manifestSha256": "4e814ba6e282bf9072d13914b20452265a543e9122eb99e1e8f40419581725f2"
+  },
+  "mp3": {
+    "files": 946,
+    "bytes": 48850664,
+    "manifestSha256": "86f2e8498886235906b77785f8f72bd2692fc5512dff4b9525d2ca65841fb615"
+  },
+  "faces": {
+    "files": 658,
+    "bytes": 3272841,
+    "manifestSha256": "fd4dc94d1912b371e39dc1fee15f8d5c1570b38fe21392a4039122b4846ef562"
+  },
+  "textures": {
+    "files": 42,
+    "bytes": 25375696,
+    "manifestSha256": "c685f2761fa3beb6323b34817f263997a32ddb29bb5ea0e04dc2b5343be09bc4"
+  },
+  "shippedFiles": 3917,
+  "generatedFiles": [
+    "assets/Lekton-Bold-C1Wa-41i.ttf",
+    "assets/PermanentMarker-Regular-DnjE0ONq.ttf",
+    "assets/index-DBVljI2u.js",
+    "index.html",
+    "lobby-still.json",
+    "lobby-still.png",
+    "packs/audio-0.4b152eda.bin",
+    "packs/audio-1.a97f341f.bin",
+    "packs/audio-2.58815cdf.bin",
+    "packs/audio-3.f3a21145.bin",
+    "packs/audio-4.9d7c64c0.bin",
+    "packs/audio-5.b5a218a3.bin",
+    "packs/audio-6.97409e0f.bin",
+    "packs/audio-7.804cc400.bin",
+    "packs/audio-8.33e4924c.bin",
+    "packs/audio-index.ccd42394.json",
+    "packs/faces-later.1a60b216.json",
+    "packs/faces.9b788acb.json",
+    "packs/manifest.json",
+    "sw.js"
+  ],
+  "opus": {
+    "packs": 9,
+    "bytes": 39919229,
+    "entries": 946,
+    "gapsOrOverlaps": 0
+  },
+  "facesPack": {
+    "opening": 428,
+    "later": 229,
+    "sidecars": 38
+  },
+  "stampAndLobby": true,
+  "shippedBytes": 285616627,
+  "sourcePlayerSha256": "bb5d2f033f462ee7170e6990a97ce48207bc67614c45606142f22055ff075c7e",
+  "sourcePlayerBlob": "296b8e4c6204a2f6a2a18f1e9e176d6758ea1926"
+}

@@ -1,0 +1,35 @@
+Mon Dec 21 14:40:26 UTC 2026
+fc1164091fe81c60d171cccecaf7be814e37b436 ed27f115904c118d0cd3e9efc32c6a6f084fde55 6e0410155b801e474f0dfa31b002f9eb3ef696bf
+045558b2f167db04624e36d952496705418a85d87ff9b5fb55a8c40cc59201ae  /home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12931407872 13196394496  50% /
+
+> vr-poker@0.0.0 build
+> node tools/build.mjs
+
+Config: valid with what is on disk.
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 4000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Packs: 657 faces + 38 sidecars -> packs/faces.9b788acb.json; 946 Opus, 0 MP3 and 0 timing files -> 9 packs; sw cache vr-poker-fc116409.
+Lobby still: dist/lobby-still.png (1604.5 KB, commit fc116409).
+Site: dist/, 3917 files, 285.62 MB of 400 MB.
+Largest file: assets/men/vince-head.film.glb, 9.99 MB of 10 MB.
+The page and the code it asks for at once: 6.96 MB of 25 MB (what the game then loads is measured by hostcheck).
+    9.99 MB  assets/men/vince-head.film.glb
+    9.10 MB  models/hands/left-hand.film.glb
+    8.70 MB  models/hands/right-hand.film.glb
+    7.63 MB  assets/men/donnie-head.film.glb
+    7.60 MB  packs/audio-6.97409e0f.bin
+    7.29 MB  packs/audio-2.58815cdf.bin
+Stamp: dist.stamp.json, commit fc1164091fe8, nothing uncommitted.
+Build done in 22.4 s.
+build_exit 0
+Mon Dec 21 14:40:51 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13225267200 12902535168  51% /

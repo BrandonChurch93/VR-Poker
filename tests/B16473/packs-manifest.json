@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "commit": "fc116409",
+  "faces": "packs/faces.9b788acb.json",
+  "facesLater": "packs/faces-later.1a60b216.json",
+  "audioIndex": "packs/audio-index.ccd42394.json",
+  "audioPacks": [
+    "packs/audio-0.4b152eda.bin",
+    "packs/audio-1.a97f341f.bin",
+    "packs/audio-2.58815cdf.bin",
+    "packs/audio-3.f3a21145.bin",
+    "packs/audio-4.9d7c64c0.bin",
+    "packs/audio-5.b5a218a3.bin",
+    "packs/audio-6.97409e0f.bin",
+    "packs/audio-7.804cc400.bin",
+    "packs/audio-8.33e4924c.bin"
+  ],
+  "sizes": {
+    "packs/faces.9b788acb.json": 1940372,
+    "packs/faces-later.1a60b216.json": 1229176,
+    "packs/audio-index.ccd42394.json": 46307,
+    "packs/audio-0.4b152eda.bin": 1606636,
+    "packs/audio-1.a97f341f.bin": 1096754,
+    "packs/audio-2.58815cdf.bin": 7290503,
+    "packs/audio-3.f3a21145.bin": 6344489,
+    "packs/audio-4.9d7c64c0.bin": 709139,
+    "packs/audio-5.b5a218a3.bin": 4900840,
+    "packs/audio-6.97409e0f.bin": 7596035,
+    "packs/audio-7.804cc400.bin": 5856416,
+    "packs/audio-8.33e4924c.bin": 4518417
+  },
+  "totalBytes": 18325061
+}
