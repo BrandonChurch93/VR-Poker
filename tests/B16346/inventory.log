@@ -1,0 +1,23 @@
+2026-12-21T05:18:32,419888284-07:00 free=17195450368 node --input-type=module -e import {findBrowser} from "./tools/lib/paths.mjs";import {accessSync} from "node:fs";for(const p of ["package-lock.json","audio/FORMAT.json","public/audio","tools/hooks/pre-commit","pipeline/blender/sal/body.json","pipeline/blender/sal/sal.json","pipeline/blender/donnie/body.json","pipeline/blender/vince/body.json","pipeline/heads/vince/presets.json",findBrowser()])accessSync(p); console.log(findBrowser())
+/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
+2026-12-21T05:18:32,506119034-07:00 exit=0
+2026-12-21T05:18:32,512902701-07:00 free=17195446272 npm run sound:played
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 89 rows, 89 played today by a line of the code, 0 planned (RULED by the lead), 0 UNKNOWN, 28 writer calls with no id read, 554 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 0 rows name more than one): . By phase: . Plan entries 0: RULED 0, PROPOSED 0, UNKNOWN 0; faults 0.
+2026-12-21T05:18:34,124497474-07:00 exit=0
+2026-12-21T05:18:34,131036480-07:00 free=17195442176 npm run sound:played -- --shop-music
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md written: 49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 554 files read.
+2026-12-21T05:18:36,466614512-07:00 exit=0
+ src/sound/PLAYED-SHOP-MUSIC.md | 18 +++++-----
+ src/sound/PLAYED.md            | 80 +++++++++++++++++++++---------------------
+ 2 files changed, 49 insertions(+), 49 deletions(-)
+ M src/sound/PLAYED-SHOP-MUSIC.md
+ M src/sound/PLAYED.md

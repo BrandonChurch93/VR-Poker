@@ -1,0 +1,12 @@
+2026-12-21T05:18:20,939533745-07:00 free=17655754752 npm ci --no-audit --no-fund
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 6s
+2026-12-21T05:18:26,975603539-07:00 exit=0
+2026-12-21T05:18:26,982962711-07:00 free=17195446272 node --input-type=module -e import {prepareReferences} from "./tools/lib/reference-setup.mjs"; console.log(prepareReferences())
+/home/user/workspace/out/b16346-copy
+2026-12-21T05:18:27,575481820-07:00 exit=0
+tools/hooks
