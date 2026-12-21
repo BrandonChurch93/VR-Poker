@@ -1,0 +1,8 @@
+start=1 estimate=480 hard=960 2026-12-21T11:06:11.597905898Z
+free_bytes=18636066816 2026-12-21T11:06:11.613263535Z
+Cloning into 'B16257'...
+d74a3f10bc02ed780de90fa1eb8cd9e8fa3f7580 0c45e60ab24ac467a8c02ebdfb7d2e32353a5eb4 7b08cf0143d63c1616388ca70a2c566a25a15517
+free_bytes=18635173888 2026-12-21T11:06:12.115709550Z
+fatal: bad revision '2711c8ef8df9cac46f3d4573daa3ab9b33e768d0'
+error: https://github.com/BrandonChurch93/VR-Poker.git did not send all necessary objects
+setup_exit=1 2026-12-21T11:06:12.507847032Z

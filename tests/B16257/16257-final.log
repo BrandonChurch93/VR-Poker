@@ -1,0 +1,9 @@
+start=3 estimate=600 hard=1200 2026-12-21T11:07:38.115297661Z
+free_bytes=17392439296 2026-12-21T11:07:38.125066671Z
+error: unknown option `no-cone'
+usage: git sparse-checkout add [--skip-checks] (--stdin | <patterns>)
+
+    --skip-checks         skip some sanity checks on the given paths that might give false positives
+    --[no-]stdin          read patterns from standard in
+
+final_exit=129 2026-12-21T11:07:38.221845548Z
