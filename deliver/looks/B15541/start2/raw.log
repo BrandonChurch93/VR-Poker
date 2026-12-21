@@ -1,0 +1,15 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/tmp/b15491/run[39m
+
+[90mstdout[2m | tests/B15541/occupied-call.test.ts[2m > [22m[2ma one-stack call owns Vince's right hand throughout the dart hold; an idle seat can catch
+[22m[39mB15541 supplied contact {"idle":true,"hit":302,"asked":[302],"held":[303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326],"poses":[304,308,312,316,320,324,328,332,336,340],"away":[303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341],"board":[{"id":"bought.15541.2","p":[-0.4753991302432659,1.7341625301201808,-1.910416477604307],"q":[-0.939454978451424,0.31294827183970086,0,0.13959843342738099],"on":"dartboard","tick":339,"by":"Vince","from":[-0.66,1.18,0.12],"fromTick":327}],"sounds":[{"id":"catch.palm","tick":303,"source":"Vince"},{"id":"darts.board","tick":339,"source":"thing:bought.15541.2"}],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":303,"dispatchedTick":303,"givenTick":304}],"change":1}
+B15541 actual transfer {"seed":5,"call":{"tick":48127,"hand":8,"before":[0,23,5,42,10],"after":[0,23,4,42,11]},"stack":"stack.Vince.15","since":48128,"touch":48160,"hit":48163,"letGo":48196,"rides":[48163,48164,48165,48166,48167,48168,48169,48170,48171,48172,48173,48174,48175,48176,48177,48178,48179,48180,48181,48182,48183,48184,48185,48186,48187,48188],"game":[[48164,48165]],"words":[48480],"paidOut":49276,"ended":49396,"piles":[0,34,4,42,0],"balances":[0,34,4,42,0],"identities":[{"named":"bought.15541.2","held":"bought.15541.2"}],"siblings":["bought.15541","bought.15541.3"]}
+B15541 supplied contact {"idle":false,"hit":48163,"asked":[],"held":[],"poses":[],"away":[],"board":[],"sounds":[{"id":"darts.bounce","tick":48164,"source":"Vince"}],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":48164,"dispatchedTick":48164,"givenTick":48165}],"change":1}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15541/occupied-call.test.ts[2m > [22ma one-stack call owns Vince's right hand throughout the dart hold; an idle seat can catch[33m 50046[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 04:52:30
+[2m   Duration [22m 54.44s[2m (transform 3.43s, setup 0ms, import 4.24s, tests 50.05s, environment 0ms)[22m
+

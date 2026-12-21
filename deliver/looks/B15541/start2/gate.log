@@ -1,0 +1,29 @@
+Mon Dec 21 04:52:28 UTC 2026
+4e8f377e5fff9c96a02575efe89d613c490ef9c4 cdc0de6c0672129852ac92bd254de2bcf14456a3 7ac3d804349b52a082171199c73894ad988a7b4e
+ src/core/world.ts                  |  2 ++
+ src/shop/system.ts                 | 35 ++++++++++++++++++++++++++++++++++-
+ tests/B15541/occupied-call.test.ts | 25 ++++++++++++++++++++++---
+ 3 files changed, 58 insertions(+), 4 deletions(-)
+100644 blob 311fe9aedbe1735f976057892739a223459a5644	package-lock.json
+100644 blob 14b2f04a99b006fba1aa0e61ecb7548511d23094	src/core/world.ts
+100644 blob de590c9e7d5563fd7cd0c4d049bcf3a23651dadf	src/shop/system.ts
+100644 blob 83cef243e5f1654762223f803be0a5048cc883a4	tests/B15541/occupied-call.test.ts
+100644 blob f14330596d0aa49118265dfca38a8c366aa7db3c	tests/men.own-break.helpers.ts
+100644 blob e94505d57af8944f9beffcb535fc85cbb3f6e12b	tests/men.reach.helpers.ts
+tests/B15541/occupied-call.test.ts: OK
+package-lock.json: OK
+src/shop/system.ts: OK
+02539a56519e7288aaed48063ff2849687ef5899be8245b0b0a01ae3c9b23a3c  tests/B15541/occupied-call.test.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c  public/assets/men/donnie-body.rough.glb
+58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1  public/assets/men/donnie-head.rough.glb
+968dadd0f8a57101db1a9c90291b3c24121e2c27530958b3ba929958c6cd67dd  public/assets/men/vince-body.rough.glb
+cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f  public/assets/men/vince-head.rough.glb
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+verified external 15 15
+v20.20.2
+123 installed; mismatches 0 vitest 4.1.12
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   14G   11G  56% /
+Clean; no competing launch
+B15541 2/3 120/240s, VRPOKER_REFERENCE_COPY=/tmp/b15524/out/refs timeout -k 1s 240s node node_modules/vitest/vitest.mjs run tests/B15541/occupied-call.test.ts --reporter=verbose --maxWorkers=1

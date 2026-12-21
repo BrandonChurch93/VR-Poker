@@ -1,0 +1,9 @@
+# B15541 · supplied contact during Vince's call · start 2 of 3
+
+Passed 1/1 on 4e8f377e5fff9c96a02575efe89d613c490ef9c4 (tree 7ac3d804349b52a082171199c73894ad988a7b4e), Dec 20, 2026 21:52:28–21:53:25 MST, shell 19735. Gate checks and exact command in gate.log; raw.log SHA-256 85aeec374b8a7150d4d175bd1b12f1a3a082c15fa91797d2e7ec97b08057b16b.
+
+Relative to start 1, cdc0de6c added the right-hand ownership check and one-tick jacket reply. 4e8f377e selected the precise loose member after validating the parent order. The same fixture gained delivery-shaped loose inventory and additional identity and sibling assertions. The three loose UIDs, striking member body, grip and contact are supplied; this is not a purchase or player flight. The control advances a captured idle seat, not another night.
+
+Hand 8, seed 5: Vince's one-stack call at 48127 took him from 5 to 4 and pot 10 to 11. Stack stack.Vince.15 touch 48160, release 48196, riding on every checked tick 48163–48188. Supplied hit 48163: no removal request, held dart, G3.05 pose, away state or board. One Vince darts.bounce at 48164, one G3.m04 at 48164, game receipt 48165, temper +1. Observed G3.05 words start 48480, not required by assertion. Both named and held UID bought.15541.2, sibling loose rows unchanged at settlement. Payout 49276; hand ended 49396; counts [0,34,4,42,0] matched the game. The idle control retained the 24 held ticks, ten pose samples and Vince board at 339.
+
+Static only: the guard requires a matching uncut, non-alone right-hand push spanning catch through throw inclusive. No catch is scheduled. The existing refusal clears on grounding or pickup (src/shop/stuck.ts); the receipt expires on the next step, init or new night. No separate repeat-flight, reset, partial-overlap or other-push runtime trials were made.
