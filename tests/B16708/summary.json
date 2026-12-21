@@ -1,0 +1,344 @@
+{
+  "seed": 41,
+  "preset": "night.later",
+  "attempts": [
+    {
+      "id": "bought.1",
+      "begin": 1238,
+      "picked": "bought.1",
+      "release": 1538,
+      "releaseXY": [
+        141,
+        193
+      ],
+      "held": {
+        "id": "bought.1",
+        "man": "Vince",
+        "from": [
+          -0.6790347385245742,
+          0.9768287999999998,
+          0.15010138080487564
+        ],
+        "q": [
+          -0.07890050107214656,
+          -0.09424650128067708,
+          0.4757496064647664,
+          0.8709504118349882
+        ],
+        "since": 1579,
+        "throwTick": 1603
+      },
+      "stuck": {
+        "id": "bought.1",
+        "p": [
+          -0.46741648647822553,
+          1.725407026203452,
+          -1.9119905289929173
+        ],
+        "q": [
+          -0.9466773787781559,
+          0.26761960892835895,
+          0,
+          0.17939254562760396
+        ],
+        "on": "dartboard",
+        "tick": 1615,
+        "by": "Vince",
+        "from": [
+          -0.6790347385245742,
+          0.9768287999999998,
+          0.15010138080487564
+        ],
+        "fromTick": 1603
+      },
+      "events": [
+        {
+          "tick": 1579,
+          "action": "play",
+          "id": "catch.palm",
+          "kind": "sound",
+          "at": [
+            -0.6790347385245742,
+            0.9768287999999998,
+            0.15010138080487564
+          ],
+          "source": "Vince",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": null,
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 1615,
+          "action": "play",
+          "id": "darts.board",
+          "kind": "sound",
+          "at": [
+            -0.46741648647822553,
+            1.725407026203452,
+            -1.9119905289929173
+          ],
+          "source": "dart",
+          "gain": 0.926994,
+          "take": 1,
+          "rate": 1,
+          "loop": false,
+          "key": null,
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        }
+      ],
+      "palmMm": 0,
+      "boardMm": 0,
+      "pass": true
+    },
+    {
+      "id": "bought.1.2",
+      "begin": 1730,
+      "picked": "bought.1.2",
+      "release": 2060,
+      "releaseXY": [
+        157,
+        194
+      ],
+      "held": {
+        "id": "bought.1.2",
+        "man": "Vince",
+        "from": [
+          -0.6789767440303949,
+          0.9768375000000006,
+          0.15003216624414728
+        ],
+        "q": [
+          -0.07995299599145711,
+          -0.09617319517823725,
+          0.47557387615651225,
+          0.8707397563443793
+        ],
+        "since": 2101,
+        "throwTick": 2125
+      },
+      "stuck": {
+        "id": "bought.1.2",
+        "p": [
+          -0.4711930312654619,
+          1.7337191072322236,
+          -1.912055475305455
+        ],
+        "q": [
+          -0.9484217692558298,
+          0.26036647554919345,
+          0,
+          0.18084647083018499
+        ],
+        "on": "dartboard",
+        "tick": 2137,
+        "by": "Vince",
+        "from": [
+          -0.6789767440303949,
+          0.9768375000000006,
+          0.15003216624414728
+        ],
+        "fromTick": 2125
+      },
+      "events": [
+        {
+          "tick": 2101,
+          "action": "play",
+          "id": "catch.palm",
+          "kind": "sound",
+          "at": [
+            -0.6789767440303949,
+            0.9768375000000006,
+            0.15003216624414728
+          ],
+          "source": "Vince",
+          "gain": 1,
+          "take": 1,
+          "rate": 1,
+          "loop": false,
+          "key": null,
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 2137,
+          "action": "play",
+          "id": "darts.board",
+          "kind": "sound",
+          "at": [
+            -0.4711930312654619,
+            1.7337191072322236,
+            -1.912055475305455
+          ],
+          "source": "dart",
+          "gain": 0.874363,
+          "take": 3,
+          "rate": 1,
+          "loop": false,
+          "key": null,
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        }
+      ],
+      "palmMm": 0,
+      "boardMm": 0,
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "stills": [
+    {
+      "name": "01-lobby",
+      "before": 0,
+      "tick": 0,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    },
+    {
+      "name": "02-purchase",
+      "before": 565,
+      "tick": 565,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    },
+    {
+      "name": "03-release",
+      "before": 1554,
+      "tick": 1554,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    },
+    {
+      "name": "04-reception",
+      "before": 1580,
+      "tick": 1580,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    },
+    {
+      "name": "05-answer",
+      "before": 1640,
+      "tick": 1640,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    },
+    {
+      "name": "06-sibling",
+      "before": 2102,
+      "tick": 2102,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    },
+    {
+      "name": "07-ante",
+      "before": 2433,
+      "tick": 2433,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    },
+    {
+      "name": "08-poker",
+      "before": 2993,
+      "tick": 2993,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    }
+  ],
+  "browser": "159.0.8154.6",
+  "url": "http://127.0.0.1:43623/?mode=live&preset=night.later&seed=41",
+  "stack": "stack.You.13",
+  "poker": true,
+  "pass": true
+}

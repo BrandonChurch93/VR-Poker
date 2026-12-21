@@ -1,0 +1,46 @@
+B16708 #2 build incl stock lobby still 180/360s 5+1.25GiB
+a872da67105c94e81646d74f153c9dcc210d6d44
+0f8eec131a172d60784144a65aa7901d442289d6
+15/15
+Mon Dec 21 16:09:17 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17141231616 8986570752  66% /
+
+> vr-poker@0.0.0 build
+> node tools/build.mjs
+
+Config: valid with what is on disk.
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 4000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Packs: 657 faces + 38 sidecars -> packs/faces.9b788acb.json; 946 Opus, 0 MP3 and 0 timing files -> 9 packs; sw cache vr-poker-a872da671.
+Lobby still: dist/lobby-still.png (1604.5 KB, commit a872da671).
+Site: dist/, 3917 files, 285.63 MB of 400 MB.
+Largest file: assets/men/vince-head.film.glb, 9.99 MB of 10 MB.
+The page and the code it asks for at once: 6.97 MB of 25 MB (what the game then loads is measured by hostcheck).
+    9.99 MB  assets/men/vince-head.film.glb
+    9.10 MB  models/hands/left-hand.film.glb
+    8.70 MB  models/hands/right-hand.film.glb
+    7.63 MB  assets/men/donnie-head.film.glb
+    7.60 MB  packs/audio-6.97409e0f.bin
+    7.29 MB  packs/audio-2.58815cdf.bin
+Stamp: dist.stamp.json, commit a872da67105c, nothing uncommitted.
+Build done in 23.3 s.
+Mon Dec 21 16:09:41 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17435099136 8692703232  67% /
+{
+  "lobbyStill": true,
+  "made": "Dec 21, 2026, 9:09 AM MT",
+  "commit": "a872da67105c94e81646d74f153c9dcc210d6d44",
+  "changes": "",
+  "index": "ae61de4edd1983317981882fc8166bf842a8f03d7d06be11d4c9eaeb4535c932",
+  "embedded": false
+}
+ae61de4edd1983317981882fc8166bf842a8f03d7d06be11d4c9eaeb4535c932  dist/index.html
+2a49ac3b43c06898a90ed1991a9e4e429263ebd7b50d0d196438b59d3a602394  dist/lobby-still.png

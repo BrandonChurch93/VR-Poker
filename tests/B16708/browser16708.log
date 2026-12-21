@@ -1,0 +1,147 @@
+B16708 #3 one private browser visit estimate 600s hard 1200s 5+2GiB. Live night.later, seed 41, stock vrPoker.step 60Hz advanced without wall pacing, repo Chromium SwiftShader muted 1280x720; no full hand.
+Mon Dec 21 16:10:34 UTC 2026
+a872da67105c94e81646d74f153c9dcc210d6d44
+0f8eec131a172d60784144a65aa7901d442289d6
+7fcd19f8821ee78e900c2e6f9939d40d497a665a85fe041339968202b92e2e22  out/work/visit16708.mjs
+ae61de4edd1983317981882fc8166bf842a8f03d7d06be11d4c9eaeb4535c932  dist/index.html
+15/15
+Mon Dec 21 16:10:35 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17435176960 8692625408  67% /
+browser launch 2026-12-21T16:10:35.708Z 8692621312
+shutter 01-lobby 0 0 
+sat 9 [ null, null ] {
+  view: 'grid',
+  category: 'Buy it again',
+  selected: null,
+  hovered: null,
+  focus: null,
+  dollars: 200
+} { actor: 'Sal', what: 'start_hand' } 
+card 135 [ null, 'house_card' ] {
+  view: 'grid',
+  category: 'Buy it again',
+  selected: null,
+  hovered: null,
+  focus: null,
+  dollars: 200
+} { actor: 'Donnie', what: 'ante' } 
+category 349 [ null, 'house_card' ] {
+  view: 'grid',
+  category: 'Fun and games',
+  selected: null,
+  hovered: null,
+  focus: null,
+  dollars: 200
+} { actor: 'Sal', what: 'ante' } 
+darts 457 [ null, 'house_card' ] {
+  view: 'detail',
+  category: 'Fun and games',
+  selected: 'darts',
+  hovered: null,
+  focus: null,
+  dollars: 200
+} { actor: 'Sal', what: 'ante' } 
+buy 565 [ null, 'house_card' ] {
+  view: 'detail',
+  category: 'Fun and games',
+  selected: 'darts',
+  hovered: null,
+  focus: null,
+  dollars: 180
+} { actor: 'Sal', what: 'ante' } 
+shutter 02-purchase 565 565 
+back 673 [ null, 'house_card' ] {
+  view: 'grid',
+  category: 'Fun and games',
+  selected: null,
+  hovered: null,
+  focus: null,
+  dollars: 180
+} { actor: 'You', what: 'ante' } 
+served 1238 [ null, null ] {
+  view: 'grid',
+  category: 'Fun and games',
+  selected: null,
+  hovered: null,
+  focus: null,
+  dollars: 180
+} { actor: 'You', what: 'ante' } 
+[
+  {
+    id: 'bought.1',
+    p: [ 0.2, 0.746, 0.15 ],
+    kind: 'dart',
+    where: 'table',
+    owner: 'You',
+    xy: [ 766, 558 ],
+    asleep: true,
+    bought: 'bought.1'
+  },
+  {
+    id: 'bought.1.2',
+    p: [ 0.22, 0.746, 0.15 ],
+    kind: 'dart',
+    where: 'table',
+    owner: 'You',
+    xy: [ 778, 558 ],
+    asleep: true,
+    bought: 'bought.1'
+  },
+  {
+    id: 'bought.1.3',
+    p: [ 0.24, 0.746, 0.15 ],
+    kind: 'dart',
+    where: 'table',
+    owner: 'You',
+    xy: [ 791, 558 ],
+    asleep: true,
+    bought: 'bought.1'
+  }
+]
+picked bought.1 1391 [ null, 'bought.1' ] {
+  view: 'grid',
+  category: 'Fun and games',
+  selected: null,
+  hovered: null,
+  focus: null,
+  dollars: 180
+} { actor: 'You', what: 'ante' } 
+shutter 03-release 1554 1554 
+shutter 04-reception 1580 1580 
+throw {"id":"bought.1","begin":1238,"picked":"bought.1","release":1538,"releaseXY":[141,193],"held":{"id":"bought.1","man":"Vince","from":[-0.6790347385245742,0.9768287999999998,0.15010138080487564],"q":[-0.07890050107214656,-0.09424650128067708,0.4757496064647664,0.8709504118349882],"since":1579,"throwTick":1603},"stuck":{"id":"bought.1","p":[-0.46741648647822553,1.725407026203452,-1.9119905289929173],"q":[-0.9466773787781559,0.26761960892835895,0,0.17939254562760396],"on":"dartboard","tick":1615,"by":"Vince","from":[-0.6790347385245742,0.9768287999999998,0.15010138080487564],"fromTick":1603},"events":[{"tick":1579,"action":"play","id":"catch.palm","kind":"sound","at":[-0.6790347385245742,0.9768287999999998,0.15010138080487564],"source":"Vince","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1615,"action":"play","id":"darts.board","kind":"sound","at":[-0.46741648647822553,1.725407026203452,-1.9119905289929173],"source":"dart","gain":0.926994,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"palmMm":0,"boardMm":0,"pass":true}
+shutter 05-answer 1640 1640 
+picked bought.1.2 1913 [ null, 'bought.1.2' ] {
+  view: 'grid',
+  category: 'Fun and games',
+  selected: null,
+  hovered: null,
+  focus: null,
+  dollars: 180
+} { actor: 'You', what: 'ante' } 
+shutter 06-sibling 2102 2102 
+throw {"id":"bought.1.2","begin":1730,"picked":"bought.1.2","release":2060,"releaseXY":[157,194],"held":{"id":"bought.1.2","man":"Vince","from":[-0.6789767440303949,0.9768375000000006,0.15003216624414728],"q":[-0.07995299599145711,-0.09617319517823725,0.47557387615651225,0.8707397563443793],"since":2101,"throwTick":2125},"stuck":{"id":"bought.1.2","p":[-0.4711930312654619,1.7337191072322236,-1.912055475305455],"q":[-0.9484217692558298,0.26036647554919345,0,0.18084647083018499],"on":"dartboard","tick":2137,"by":"Vince","from":[-0.6789767440303949,0.9768375000000006,0.15003216624414728],"fromTick":2125},"events":[{"tick":2101,"action":"play","id":"catch.palm","kind":"sound","at":[-0.6789767440303949,0.9768375000000006,0.15003216624414728],"source":"Vince","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2137,"action":"play","id":"darts.board","kind":"sound","at":[-0.4711930312654619,1.7337191072322236,-1.912055475305455],"source":"dart","gain":0.874363,"take":3,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"palmMm":0,"boardMm":0,"pass":true}
+poker 2252 [ null, null ] {
+  view: 'grid',
+  category: 'Fun and games',
+  selected: null,
+  hovered: null,
+  focus: null,
+  dollars: 180
+} { actor: 'You', what: 'ante' } 
+shutter 07-ante 2433 2433 
+shutter 08-poker 2993 2993 
+after 2993 [ null, null ] {
+  view: 'grid',
+  category: 'Fun and games',
+  selected: null,
+  hovered: null,
+  focus: null,
+  dollars: 170
+} { actor: 'Sal', what: 'open_round' } 
+result true true [] 2026-12-21T16:15:39.486Z
+visitExit=0
+Mon Dec 21 16:15:42 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17444155392 8683646976  67% /
+15/15

@@ -1,0 +1,32 @@
+B16708 #1 180/360s reserve 5 GiB+1.25 GiB
+Mon Dec 21 16:09:02 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16237514752 9890287616  63% /
+Preparing worktree (detached HEAD a872da671)
+HEAD is now at a872da671 Retarget scripted tape keys only when the old deck is no longer available
+a872da67105c94e81646d74f153c9dcc210d6d44
+0f8eec131a172d60784144a65aa7901d442289d6
+15/15
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+43a2a1c53287ec0213a5a34a52392629a0c82a45f99d37b285725aeb3b546dc9  tools/build.mjs
+a6a35b8f42843dd1bb6e43831d3be8a202554d5dfa26daa6327622b239f18f4a  tools/visitor.mjs
+618decf0df2fcf2610e71d597ad383caf99064f89672ec96892b2702a9f2e95a  tools/lib/reference-setup.mjs
+34d8f4daa0ccadf75c2fa3aa85c0ea51439a7b050ba3a6411aeae6c544dbf3be  tools/lib/facts.mjs
+6bea13bd8740719fb9dab779e9f6dc8f320714cd15af764fdc2aedc700f7034d  src/shop/engine.ts
+538647833c7825c1905274312fed10088d9ac2a83102f2f175d16854644f84b6  src/shop/system.ts
+v20.20.2
+10.8.2
+Mon Dec 21 16:09:06 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16774795264 9353007104  65% /
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 6s
+clean
+Mon Dec 21 16:09:13 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17141223424 8986578944  66% /

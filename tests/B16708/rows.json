@@ -1,0 +1,160 @@
+[
+  {
+    "tick": 189,
+    "financial": [
+      {
+        "kind": "ante_paid",
+        "seat": "Donnie",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 189,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 219,
+    "financial": [
+      {
+        "kind": "ante_paid",
+        "seat": "Vince",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 219,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 596,
+    "financial": [
+      {
+        "kind": "ante_paid",
+        "seat": "Sal",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 596,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 651,
+    "financial": [],
+    "contacts": [],
+    "spends": [
+      {
+        "stacks": 2,
+        "to": "house",
+        "what": "darts"
+      }
+    ]
+  },
+  {
+    "tick": 652,
+    "financial": [
+      {
+        "kind": "money_spent",
+        "to": "house",
+        "stacks": 2,
+        "dollars": 20,
+        "what": "darts",
+        "tick": 652,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 1578,
+    "financial": [],
+    "contacts": [
+      {
+        "what": "hit",
+        "id": "bought.1",
+        "at": [
+          -0.6854437992698571,
+          0.9923004999999998,
+          0.1447558122774984
+        ],
+        "speed": 2.6709294743189695,
+        "on": "Vince"
+      }
+    ],
+    "spends": []
+  },
+  {
+    "tick": 2100,
+    "financial": [],
+    "contacts": [
+      {
+        "what": "hit",
+        "id": "bought.1.2",
+        "at": [
+          -0.6853881302526696,
+          0.9923088250000005,
+          0.14468904133636376
+        ],
+        "speed": 2.6710003110958693,
+        "on": "Vince"
+      }
+    ],
+    "spends": []
+  },
+  {
+    "tick": 2537,
+    "financial": [
+      {
+        "kind": "ante_paid",
+        "seat": "You",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 2537,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 2941,
+    "financial": [
+      {
+        "kind": "deal_started",
+        "tick": 2941,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 2942,
+    "financial": [
+      {
+        "kind": "deal_done",
+        "seatsDealt": [
+          "Donnie",
+          "You",
+          "Vince",
+          "Sal"
+        ],
+        "tick": 2942,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  }
+]
