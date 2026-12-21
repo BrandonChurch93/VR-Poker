@@ -1,0 +1,62 @@
+88e82c417cbef3682e6249e8723f102a8ae4462c
+286643ad7a182af07d0e52ad0af682f7c4634a8e
+timeout 120 node_modules/.bin/vitest run --project unit tests/B16382/loop-return.test.ts --reporter verbose --no-color
+Mon Dec 21 12:46:38 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8547860480 17579941888  33% /
+
+ RUN  v4.1.12 /home/user/workspace/voice
+
+stdout | tests/B16382/loop-return.test.ts > active room bed, retry before draw: one phase-correct start
+before draw state, asks, starts, phase, required loaded [33m4[39m [33m0[39m [90mundefined[39m [33m4.083333333333334[39m
+
+stdout | tests/B16382/loop-return.test.ts > active room bed, retry hidden: one phase-correct start
+hidden state, asks, starts, phase, required loaded [33m4[39m [33m0[39m [90mundefined[39m [33m4.083333333333334[39m
+
+stdout | tests/B16382/loop-return.test.ts > active room bed, retry player first: one phase-correct start
+player first state, asks, starts, phase, required loaded [33m4[39m [33m1[39m [33m4.083333333333334[39m [33m4.083333333333334[39m
+
+ × |unit| tests/B16382/loop-return.test.ts > active room bed, retry before draw: one phase-correct start 175ms
+   → expected [] to have a length of 1 but got +0
+ × |unit| tests/B16382/loop-return.test.ts > active room bed, retry hidden: one phase-correct start 7ms
+   → expected [] to have a length of 1 but got +0
+ ✓ |unit| tests/B16382/loop-return.test.ts > active room bed, retry player first: one phase-correct start 6ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after stop 7ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after replace 7ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after stand 5ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after new log 4ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after shutdown 7ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > completed retry cannot revive a bed after reset 8ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > loaded between draws never replays a skipped fan.tick 4ms
+ ✓ |unit| tests/B16382/loop-return.test.ts > loaded between draws never replays a skipped A2.01 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16382/loop-return.test.ts > active room bed, retry before draw: one phase-correct start
+ FAIL  |unit| tests/B16382/loop-return.test.ts > active room bed, retry hidden: one phase-correct start
+AssertionError: expected [] to have a length of 1 but got +0
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+ ❯ tests/B16382/loop-return.test.ts:130:26
+    128|     h.audio.starts.length, start?.started?.offset, expected);
+    129|   unchanged();
+    130|   expect(h.audio.starts).toHaveLength(1);
+       |                          ^
+    131|   expect(start.started?.offset).toBeCloseTo(expected, 12);
+    132|   expect(start.started?.when).toBe(h.audio.currentTime);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  12:46:40
+   Duration  3.25s (transform 2.22s, setup 0ms, import 2.83s, tests 237ms, environment 0ms)
+
+exit 1
+Mon Dec 21 12:46:43 UTC 2026
