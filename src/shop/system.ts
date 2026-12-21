@@ -11,7 +11,7 @@
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import { isVinceMiss, markVinceMiss } from "../core/dart-miss";
 import { carryPat } from "../core/pat-contact";
-import { placeImpact } from "./impact-at";
+import { placeBallImpact, placeImpact } from "./impact-at";
 import { CLEARING, dealsCards } from "../core/dealerwork";
 import type { Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
 import type { ManName, TableView } from "../game/events";
@@ -524,8 +524,7 @@ export const vinceDartReserved = (world: Readonly<World>, caught: number, hz: nu
   pushingThroughThrow(world, caught, hz) || waitingThroughThrow(world, caught, hz) || cuffsThroughThrow(world, caught, hz);
 
 /**
- * A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held.
- * `named` identifies a hand's launched rocket, flicked lighter or horn. A press names nothing.
+ * Give the engine the held item. `named` identifies a physical rocket, lighter or horn; a press names nothing.
  */
 const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null, order?: string, scripted = false, mounted = false): void => {
   if (!scripted && action.item === "extinguisher" && action.kind === "release") {
@@ -549,7 +548,8 @@ const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null
   if (!scripted && (action.item === "boombox" || action.item === "camera" || (action.item === "extinguisher" && action.kind !== "release")) &&
       (!exact || !loose || loose.broken)) return;
   if (mounted && (!loose || loose.uid !== named || order !== named || !engine.recovery.room.lighterLit)) return;
-  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named, mounted);
+  const result = engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named, mounted);
+  if (!scripted) placeBallImpact(action, result.effect.sounds, engine.tick);
 };
 
 // Keep the contact, sound, temper and any warning. A debounced bounce

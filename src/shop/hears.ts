@@ -8,7 +8,7 @@
 // on a man that a press would have named. The shop writes neither slice.
 import type { ShowcaseConfig } from "../core/config";
 import { notePat } from "../core/pat-contact";
-import { rememberImpact } from "./impact-at";
+import { ballImpact, rememberImpact } from "./impact-at";
 import type { HandSide, Inputs, Pose, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { HEAD_GATE_LEAN } from "../hands/head-ball";
@@ -296,9 +296,9 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
       // The glass may already have rebounded. Use the hit, not its current centre or a later spill.
       if (isPlace(row.at) && row.at[1] > 0) rememberImpact(act.hand, row.at);
     }
-    // The ball off Sal's HEAD is its own row of the rule (use.ball.head.sal; src/shop/items.ts): the place the
-    // table says it hit him is on his head as drawn, grown by the ball's own radius and BALL_ON_HEAD_M.
-    if ("use" in act && act.use.item === "ball" && act.use.kind === "throw_at_man" && row.on === "Sal" && ballOnHead(world, "Sal", row.at)) act = { use: { ...act.use, hitHead: true } };
+    // Only Sal has a head-specific row. Keep the table's point for either sound, not the rebounding ball's centre.
+    if ("use" in act && act.use.item === "ball" && act.use.kind === "throw_at_man")
+      act = { use: ballImpact(act.use, row.at, row.on === "Sal" && ballOnHead(world, "Sal", row.at)) };
     if (singles) singles.delete(row.id);
     else heard.add(key);
     out.push({ thing: row.id, letGoAt, man: row.on, act });

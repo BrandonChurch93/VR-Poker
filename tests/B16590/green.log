@@ -1,0 +1,228 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8002793472 18125008896  31% /
+fa239426d6bf68a463aca1c77ab73bbb5906e4dc
+ src/shop/hears.ts     |  8 ++++----
+ src/shop/impact-at.ts | 21 +++++++++++++++++++--
+ src/shop/system.ts    |  8 ++++----
+ 3 files changed, 27 insertions(+), 10 deletions(-)
++ NO_COLOR=1
++ node --input-type=module -e 'import {startVitest} from "vitest/node"; const v=await startVitest("test",["tests/B16590/ball-spatial.test.ts","tests/shop.ballplayed.test.ts","tests/shop.ballhead.test.ts","tests/shop.ballback.test.ts","tests/shop.ballback.listread.test.ts","tests/shop.wetglass.test.ts","tests/shop.items.test.ts","tests/livesound.played.test.ts"],{config:false,watch:false,run:true,maxWorkers:2,silent:true,reporters:["verbose"],testTimeout:60000}); await v.close()'
+
+ RUN  v4.1.12 /home/user/workspace
+
+ ✓ tests/livesound.played.test.ts > src/sound/PLAYED.md > the game's own is 89 rows of the list, and every one of them is in the table once 8ms
+ ✓ tests/livesound.played.test.ts > src/sound/PLAYED.md > a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 3ms
+ ✓ tests/livesound.played.test.ts > src/sound/PLAYED.md > the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) 1398ms
+ ✓ tests/livesound.played.test.ts > src/sound/PLAYED.md > the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 3ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 2ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) 1359ms
+ ✓ tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (1) within reach of a free hand: Donnie and Vince, the nearer hand, no farther than reachM, idle; Sal never; a busy man, a man with no hands, a ball at his head: not caught 3ms
+ ✓ tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (2) Vince: the ball is named on the tick it is asked; set away by the next, it is caught and in his hand; holdSeconds on it is given back: on the felt before him, level, at roll.mps toward the player; out of his hand once it is in the air 4ms
+ ✓ tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (3) left where it is by the table, it is missed; a ball in a hand, a thing that is no ball, a ball not bought: not asked; a ball a man has is not asked again 1ms
+ ✓ tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (4a) Donnie: he gives it back when he has said his line (never before holdSeconds, never later than mostHoldSeconds); his throw reaches the place before the player's chest in flySeconds 14ms
+ ✓ tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4b) freeRun, walked in steps of stepM: a thing on the way stops the run where the ball's edge and the kept clearance meet it; a thing beside the way, behind it or past `most` does not; a ball set on a thing runs 0; a box is met by its own outline, turned as it lies 3ms
+ ✓ tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4c) a bare felt: from before his hand straight at the place before the player; a thing on that way: he sets it down round the felt or aims to the side, where the way is free to farM; a card or a paper on the way is rolled over; what stands on the felt is read from the world (on the table, in no hand, within the felt, higher than overM) 4ms
+ ✓ tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4d) no way on the felt free to farM: Vince does not roll it, he throws it as Donnie does, from over the hand that had it to the place before the player's chest; one way free again and he rolls 7ms
+ ✓ tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws 342ms
+ × tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 1413ms
+   → expected '# What plays each sound of the game\'…' to be '# What plays each sound of the game\'…' // Object.is equality
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 2ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 2ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 1ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 2ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 3ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's 1292ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 1ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault 1321ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > a road that is no longer in the code is a failure of the tool, not a silence 1ms
+ ✓ tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles darts without ever sticking in a man and separates player bullseye 5ms
+ ✓ tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles rubber ball: Donnie/Vince catch with free hand (temper 0), Sal never catches, head bounce is specific 1ms
+ ✓ tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles camera recharge, printsKept cap, and center-man targeting 13ms
+ ✓ tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles boombox play/stop/eject/tape-end and wires music.tape 8ms
+ ✓ tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles hairspray fire ordering, flare, firecrackers, bottle rocket, and extinguisher extinguishing all flames 1ms
+ ✓ tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles clippers and hair tonic across Sal, Donnie, and Vince including new-night reset 5ms
+ ✓ tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > can raise every single one of the 125 events declared in script/shop_events.json (1:1 parity) 81ms
+ ✓ tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > wets a man on drink splash from bottle, glass, or beer and dries off after dryOffSeconds 4ms
+ ✓ tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer 3715ms
+ ✓ tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way 2503ms
+ ✓ tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach 2149ms
+ ✓ tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before 1573ms
+ ✓ tests/shop.ballplayed.test.ts > shop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once > a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): one row of the table's, his startle on that tick, hit.body once and no catch, use.ball.hit.donnie once, no line of his for it, his temper one step; the cards and the money as in the same night with no throw 6851ms
+ ✓ tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 1496ms
+ ✓ tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 791ms
+ ✓ tests/shop.ballplayed.test.ts > shop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once > a catch (the throw 120 ticks after the ball lies: he is at rest): one row of the table's, his startle on that tick, catch.palm once and no hit.body, use.ball.catch.donnie once, one line of G3.m07, his temper not moved; the cards and the money as in the same night with no throw 3129ms
+ ✓ tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 626ms
+ ✓ tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince at tick 300: one drink, then a floor break; the same shards cannot be picked up 312ms
+ ✓ tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > a glass never filled, thrown at Sal: hands.throw once, no drink, no spill 275ms
+ ✓ tests/shop.ballhead.test.ts > the ball off Sal's head > (1) the ball's radius here is the table's kind's; Sal's head is written as drawn on tick 30 846ms
+ ✓ tests/shop.ballhead.test.ts > the ball off Sal's head > (2) a place on the head's top, and one a ball's radius and 20 mm over it, are on his head; 40 mm further out, and his chest, are not; a world with no drawn head has none 71ms
+ ✓ tests/shop.ballhead.test.ts > the ball off Sal's head > (3) the hands' throw: the ball that hit Sal on his head is heard with hitHead, on his chest without; on Vince's head without (the rule's row is Sal's) 61ms
+ ✓ tests/shop.ballhead.test.ts > the ball off Sal's head > (4) the rule: with hitHead the event is use.ball.head.sal, without it use.ball.hit.sal 2ms
+ ✓ tests/B16590/ball-spatial.test.ts > Donnie uncaught ball: physical point survives capture and live playback real 3303ms
+ ✓ tests/B16590/ball-spatial.test.ts > Sal uncaught ball: physical point survives capture and live playback real 1756ms
+ ✓ tests/shop.ballback.listread.test.ts > the ball at Donnie in the page's night (the list read) > he has it in his hand until he has said his line of the catch, which waits for Sal's lines; then he throws it 3277ms
+ ✓ tests/B16590/ball-spatial.test.ts > Sal uncaught ball: physical point survives capture and live playback head 1417ms
+ ✓ tests/B16590/ball-spatial.test.ts > a delayed catch keeps the original seat and no bounce 1169ms
+ ✓ tests/B16590/ball-spatial.test.ts > a nonfinite contact falls back to the seat 1188ms
+ ✓ tests/B16590/ball-spatial.test.ts > a press after the physical head hit never inherits its point 1173ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both
+AssertionError: expected '# What plays each sound of the game\'…' to be '# What plays each sound of the game\'…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -104,11 +104,11 @@
+  | drop.plastic_floor | room | src/sound/things.ts:131 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:300 | where it lands; a heavy plastic thing hits the floor (camera, tape player) |  |  |
+  | drop.wall | room | src/sound/things.ts:136 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:301 | where it hits; a thrown thing hits the plaster wall |  |  |
+  | hit.slap | hands | src/shop/items.ts:154 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/temper.ts:339 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/shop/returns.ts:34; src/sound/loader.ts:265 | the man's cheek; the player slaps a man |  |  |
+  | hit.pat | hands | src/shop/items.ts:163 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/temper.ts:340 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/shop/engine.ts:842; src/shop/engine.ts:2071; src/shop/returns.ts:35; src/sound/loader.ts:266 | the man's shoulder or chest; the player pokes or pats a man through his jacket |  |  |
+  | hit.head_pat | hands | src/shop/items.ts:172 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/sound/loader.ts:267 | Sal's head; the player pats or rubs Sal's bald head |  |  |
+- | hit.body | hands | src/shop/items.ts:194 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:203 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:329 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:400 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/sound/loader.ts:268 | the man it hits; a thrown glass, lighter or set of keys bounces off a man |  |  |
++ | hit.body | hands | src/shop/items.ts:194 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:203 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:329 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:400 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/shop/impact-at.ts:31; src/sound/loader.ts:268 | the man it hits; a thrown glass, lighter or set of keys bounces off a man |  |  |
+  | hair.ruffle | hands | src/shop/items.ts:169 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:176 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/sound/loader.ts:269 | the man's hair; the player messes up Donnie's or Vince's hair |  |  |
+  | catch.palm | hands | src/shop/items.ts:203 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:367 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:389 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/system.ts:1480 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/sound/loader.ts:270 | the man's hand; a man catches what was thrown |  |  |
+
+  ## The rows that say UNKNOWN
+
+
+ ❯ tests/livesound.played.test.ts:200:27
+    198|     }
+    199|     // The file on disk is what the tool writes with the plan, and no …
+    200|     expect(playedText(t)).toBe(file);
+       |                           ^
+    201|     for (const row of tableRows) if (row[7]) expect(row[3], row[0]).to…
+    202|     for (const row of tableRows) if (row[3] === "plays today") expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 54 passed (55)
+   Start at  15:22:05
+   Duration  30.27s (transform 4.77s, setup 0ms, import 10.44s, tests 45.01s, environment 2ms)
+
++ vitest=1
++ df -B1 .
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8002813952 18124988416  31% /
++ npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/card-return.ts(21,28): error TS2307: Cannot find module '../tools/lib/grip-routes' or its corresponding type declarations.
+tests/engine.deck-hands.test.ts(21,43): error TS2307: Cannot find module './helpers/keys-decks' or its corresponding type declarations.
+tests/engine.keys-endings.test.ts(6,63): error TS2307: Cannot find module './helpers/keys-decks' or its corresponding type declarations.
+tests/engine.keys-endings.test.ts(7,29): error TS2307: Cannot find module './helpers/keys-redeal' or its corresponding type declarations.
+tests/engine.keys-hands.test.ts(35,63): error TS2307: Cannot find module './helpers/keys-decks' or its corresponding type declarations.
+tests/engine.night-capture-gate.test.ts(18,56): error TS2307: Cannot find module '../tools/lib/gate-night' or its corresponding type declarations.
+tests/engine.night-lobby-reset.test.ts(13,56): error TS2307: Cannot find module '../tools/lib/gate-night' or its corresponding type declarations.
+tests/engine.night-lobby-reset.test.ts(14,32): error TS2307: Cannot find module './helpers/wait-for-boombox' or its corresponding type declarations.
+tests/engine.night-lobby-reset.test.ts(111,25): error TS7006: Parameter 'ticks' implicitly has an 'any' type.
+tests/engine.pile-hands.test.ts(40,43): error TS2307: Cannot find module './helpers/keys-decks' or its corresponding type declarations.
+tests/faces.adjacent-closure-lips-gap.test.ts(3,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.backed22.test.ts(13,26): error TS2307: Cannot find module '../kit/notes/third_reader/backed22' or its corresponding type declarations.
+tests/faces.blind-sheet-tool.test.ts(11,8): error TS2307: Cannot find module '../tools/lib/blind-sheet.mjs' or its corresponding type declarations.
+tests/faces.closure-lips-gap.test.ts(2,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.diphthong-lips-gap.test.ts(2,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.lead-lips-gap.test.ts(7,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.lips-gap-rest-sort.test.ts(7,35): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(7,67): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(26,68): error TS7053: Element implicitly has an 'any' type because expression of type 'Speaker' can't be used to index type '{ Sal: any; Vince: any; Donnie: any; }'.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(46,68): error TS7053: Element implicitly has an 'any' type because expression of type 'Speaker' can't be used to index type '{ Sal: any; Vince: any; Donnie: any; }'.
+tests/grip-loop.ts(14,37): error TS2307: Cannot find module '../tools/lib/gate-hands' or its corresponding type declarations.
+tests/hands.aim-served.test.ts(34,52): error TS2307: Cannot find module './helpers/aim-at-head' or its corresponding type declarations.
+tests/hands.b12367-grips.test.ts(3,42): error TS2307: Cannot find module '../tools/lib/grip-routes' or its corresponding type declarations.
+tests/hands.b12367-shop.test.ts(24,37): error TS2307: Cannot find module '../tools/lib/gate-hands' or its corresponding type declarations.
+tests/hands.bowl-rim.test.ts(32,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.cigar.test.ts(12,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.cigar.test.ts(13,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.extinguisher-contact.test.ts(12,34): error TS2307: Cannot find module './helpers/extinguisher-skin' or its corresponding type declarations.
+tests/hands.extinguisher-focus.test.ts(16,32): error TS2307: Cannot find module './helpers/extinguisher-skin' or its corresponding type declarations.
+tests/hands.extinguisher-reconnect.test.ts(4,34): error TS2307: Cannot find module './helpers/extinguisher-skin' or its corresponding type declarations.
+tests/hands.extinguisher-reconnect.test.ts(6,45): error TS2307: Cannot find module './helpers/joint-session' or its corresponding type declarations.
+tests/hands.fan-hold.test.ts(12,99): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-hold.test.ts(153,69): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-hold.test.ts(155,45): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-spots.test.ts(17,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(25,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(43,60): error TS7006: Parameter '_' implicitly has an 'any' type.
+tests/hands.fan-thumb.test.ts(43,63): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/hands.fan-turn.test.ts(9,25): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-turn.test.ts(10,28): error TS2307: Cannot find module '../tools/lib/grip-routes' or its corresponding type declarations.
+tests/hands.fist-outline.test.ts(27,34): error TS2307: Cannot find module './helpers/extinguisher-skin' or its corresponding type declarations.
+tests/hands.fist-outline.test.ts(140,87): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/hands.house-card.test.ts(22,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.house-card.test.ts(27,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.lamp-chain.test.ts(33,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.lamp-chain.test.ts(106,53): error TS7006: Parameter 'g' implicitly has an 'any' type.
+tests/hands.lamp-chain.test.ts(107,55): error TS7006: Parameter 'g' implicitly has an 'any' type.
+tests/hands.mouse-boombox-clear-served.test.ts(23,32): error TS2307: Cannot find module './helpers/wait-for-boombox' or its corresponding type declarations.
+tests/hands.mouse-boombox-clear-served.test.ts(40,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.mouse-boombox-clear.test.ts(23,32): error TS2307: Cannot find module './helpers/wait-for-boombox' or its corresponding type declarations.
+tests/hands.mouse-boombox-clear.test.ts(40,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.mouse-boombox-eject.test.ts(16,32): error TS2307: Cannot find module './helpers/wait-for-boombox' or its corresponding type declarations.
+tests/hands.mouse-boombox.test.ts(8,32): error TS2307: Cannot find module './helpers/wait-for-boombox' or its corresponding type declarations.
+tests/hands.mouse-bought-glass.test.ts(13,19): error TS2307: Cannot find module './fixtures/bought-glass-mouse.json' or its corresponding type declarations.
+tests/hands.mouse-fan-motion.test.ts(15,19): error TS2307: Cannot find module './fixtures/two-tens-mouse.json' or its corresponding type declarations.
+tests/hands.mouse-gathered-wager.test.ts(16,21): error TS2307: Cannot find module './fixtures/gather-mouse.json' or its corresponding type declarations.
+tests/hands.mouse-keys-early-drag.test.ts(12,28): error TS2307: Cannot find module '../tools/lib/gate-night' or its corresponding type declarations.
+tests/hands.mouse-keys-offered.test.ts(21,28): error TS2307: Cannot find module '../tools/lib/gate-night' or its corresponding type declarations.
+tests/hands.mouse-keys-repress.test.ts(12,28): error TS2307: Cannot find module '../tools/lib/gate-night' or its corresponding type declarations.
+tests/hands.mouse-keys-stack.test.ts(13,28): error TS2307: Cannot find module '../tools/lib/gate-night' or its corresponding type declarations.
+tests/hands.mouse-table.test.ts(10,63): error TS2307: Cannot find module './helpers/keys-decks' or its corresponding type declarations.
+tests/hands.mouse-table.test.ts(11,29): error TS2307: Cannot find module './helpers/keys-redeal' or its corresponding type declarations.
+tests/hands.mouse-two-tens.test.ts(15,19): error TS2307: Cannot find module './fixtures/two-tens-mouse.json' or its corresponding type declarations.
+tests/hands.read-cards.test.ts(21,39): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.read-cards.test.ts(22,38): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.single-card.test.ts(12,39): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.single-card.test.ts(13,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(13,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(32,46): error TS7006: Parameter 'x' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,23): error TS7006: Parameter 'i' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,26): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/men.deal-keys.test.ts(13,63): error TS2307: Cannot find module './helpers/keys-decks' or its corresponding type declarations.
+tests/men.guardhold.test.ts(16,28): error TS2307: Cannot find module './helpers/guardbones' or its corresponding type declarations.
+tests/men.keyfloor.keysnight.test.ts(25,31): error TS2307: Cannot find module '../tools/lib/gate-night' or its corresponding type declarations.
+tests/men.keyfloor.rollnight.test.ts(24,31): error TS2307: Cannot find module '../tools/lib/gate-night' or its corresponding type declarations.
+tests/men.storycash.test.ts(19,28): error TS2307: Cannot find module './helpers/guardbones' or its corresponding type declarations.
+tests/men.storygrab.test.ts(20,28): error TS2307: Cannot find module './helpers/guardbones' or its corresponding type declarations.
+tests/page.b2821.test.ts(11,45): error TS2307: Cannot find module '../tools/lib/diststamp.mjs' or its corresponding type declarations.
+tests/page.b3131-idlewire.test.ts(1,45): error TS2307: Cannot find module '../tools/lib/diststamp.mjs' or its corresponding type declarations.
+tests/page.b3153-facespack.test.ts(1,45): error TS2307: Cannot find module '../tools/lib/diststamp.mjs' or its corresponding type declarations.
+tests/page.b3198-portraits.test.ts(1,45): error TS2307: Cannot find module '../tools/lib/diststamp.mjs' or its corresponding type declarations.
+tests/page.b3389-unreadstrings.test.ts(38,35): error TS2307: Cannot find module '../tools/lib/configreads.mjs' or its corresponding type declarations.
+tests/page.b3531-worker.test.ts(38,45): error TS2307: Cannot find module '../tools/lib/diststamp.mjs' or its corresponding type declarations.
+tests/page.b3635-reload.test.ts(277,45): error TS2307: Cannot find module '../tools/lib/diststamp.mjs' or its corresponding type declarations.
+tests/page.b4045-reloadparts.test.ts(147,45): error TS2307: Cannot find module '../tools/lib/diststamp.mjs' or its corresponding type declarations.
+tests/page.b4797-uploads.test.ts(124,33): error TS2307: Cannot find module '../tools/lib/diststamp.mjs' or its corresponding type declarations.
+tests/page.b4837-diststamp.test.ts(43,83): error TS2307: Cannot find module '../tools/lib/diststamp.mjs' or its corresponding type declarations.
+tests/page.b5071-heldframe.test.ts(93,33): error TS2307: Cannot find module '../tools/lib/diststamp.mjs' or its corresponding type declarations.
+tests/shop.joined-comeback.test.ts(6,28): error TS2307: Cannot find module './shop-replies/waits' or its corresponding type declarations.
+tests/shop.nomoney.test.ts(212,21): error TS2307: Cannot find module './shop.nomoney.pins.json' or its corresponding type declarations.
+tests/shop.seated-18.test.ts(35,52): error TS2307: Cannot find module './helpers/aim-at-head' or its corresponding type declarations.
+tests/table.allin-keyed-night.test.ts(21,31): error TS2307: Cannot find module '../tools/lib/gate-night' or its corresponding type declarations.
+tests/table.freeplace.test.ts(25,35): error TS2307: Cannot find module './helpers/guide-return' or its corresponding type declarations.
+tests/table.hand-arrives.test.ts(30,35): error TS2307: Cannot find module './helpers/guide-return' or its corresponding type declarations.
+tests/table.keys-redeal-observer.test.ts(7,29): error TS2307: Cannot find module './helpers/keys-redeal' or its corresponding type declarations.
+tests/tools.captionnight.listread.test.ts(6,43): error TS2307: Cannot find module '../tools/lib/caption-night' or its corresponding type declarations.
+tests/tools.captionnight.test.ts(6,103): error TS2307: Cannot find module '../tools/lib/caption-night' or its corresponding type declarations.
+tests/tools.gatehands.test.ts(7,58): error TS2307: Cannot find module '../tools/lib/gate-hands' or its corresponding type declarations.
+tests/tools.gatehands.test.ts(8,42): error TS2307: Cannot find module '../tools/lib/grip-routes' or its corresponding type declarations.
+tests/ui.ranking.grip-print.test.ts(30,29): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/ui.ranking.grip-print.test.ts(31,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/ui.tied-keys-guide.test.ts(9,63): error TS2307: Cannot find module './helpers/keys-decks' or its corresponding type declarations.
+tests/world.eye.knee-guard.test.ts(5,59): error TS2307: Cannot find module './lib/eye-knee-guard' or its corresponding type declarations.
+tests/world.eye.knee.test.ts(7,59): error TS2307: Cannot find module './lib/eye-knee-guard' or its corresponding type declarations.
++ tsc=1
++ set +x
+vitest exit: 1; tsc exit: 1
+
+real	0m39.320s
+user	1m48.930s
+sys	0m6.801s
+green exit: 1
