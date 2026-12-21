@@ -15,6 +15,8 @@ type Sample = {
   reach?: number; leftTable?: number; pickup?: number; man?: string;
   scheduled?: number; toss?: number; home?: number; pickupAt?: Vec3;
   moved?: number; maxRadiusBeforePickup?: number; jolt?: number;
+  rest?: { tick: number; p: Vec3; owner: string; spot: string; horizontalMm: number; verticalMm: number };
+  latest?: { tick: number; p: Vec3; owner: string; spot: string; where: string };
 };
 const limit = Math.round(config.shop.returnSeconds * config.clock.tickHz);
 const delta = (end?: number, start?: number) =>
@@ -23,6 +25,7 @@ const delta = (end?: number, start?: number) =>
 it.each([
   { label: "row", at: [-0.12, 0.36] as [number, number] },
   { label: "outer pile", at: [-0.29, 0.255] as [number, number] },
+  { label: "near radial", at: [-0.312, 0.270] as [number, number] },
 ])("$label: measure toss and settled home from first exit, not merely assignment", ({ label, at }) => {
   const night = startNight({ preset: "night.later", seed: 1987, autoplay: true });
   const world = night.engine.world as World;
@@ -99,7 +102,14 @@ it.each([
       if (s.pickup !== undefined && t.where === "air" && t.data.path === true) s.toss ??= tick;
       const d = Math.hypot(...t.p.map((v, k) => v - s.origin[k]));
       s.peak = Math.max(s.peak, d);
-      if (s.pickup !== undefined && t.asleep && t.where === "table" && d <= 0.005) s.home = tick;
+      if (s.toss !== undefined) {
+        s.latest = { tick, p: [...t.p], owner: String(t.owner), spot: String(t.data.spot), where: t.where };
+        if (t.asleep && t.where === "table") {
+          s.rest ??= { ...s.latest, horizontalMm: 1000 * Math.hypot(t.p[0]-s.origin[0], t.p[2]-s.origin[2]),
+            verticalMm: 1000 * (t.p[1]-s.origin[1]) };
+          if (d <= 0.005) s.home = tick;
+        }
+      }
     }
   }
   const rows = [...samples.values()].filter(s => s.jolt !== undefined || s.pickup !== undefined || s.peak > .05).map(s => {
@@ -108,6 +118,7 @@ it.each([
     return { label, ...s, exit: exit ?? null, exitToPickup: delta(s.pickup, exit), exitToToss: delta(s.toss, exit),
       exitToHome: delta(s.home, exit), airToToss: delta(s.toss, s.air), airToHome: delta(s.home, s.air),
       movedToToss: delta(s.toss, s.moved), movedToHome: delta(s.home, s.moved),
+      movedToRest: delta(s.rest?.tick, s.moved), exitToRest: delta(s.rest?.tick, exit),
       bangToHome: delta(s.home, bangs[0]), pickupToHome: delta(s.home, s.pickup) };
   });
   for (const r of rows) console.log("B15037 piece", JSON.stringify(r));
@@ -123,8 +134,10 @@ it.each([
     expect(assignments.filter(id => id === r.id), r.id).toHaveLength(1);
     expect(["Sal", "Donnie", "Vince"], r.id).toContain(r.man);
     expect(r.toss, r.id).toBeGreaterThan(r.pickup!);
-    expect(r.home, r.id).toBeGreaterThan(r.toss!);
-    expect.soft(r.pickupToHome, r.id).toBeLessThanOrEqual(limit);
+    expect.soft(r.rest?.owner, r.id).toBe("You");
+    expect.soft(r.rest?.spot, r.id).toBe(r.id.startsWith("card.") ? "row" : "pile");
+    expect.soft(r.home !== undefined && r.home > r.toss!, r.id + " home within 5 mm after toss").toBe(true);
+    expect.soft(r.pickupToHome !== null && r.pickupToHome <= limit, r.id + " home within pickup budget").toBe(true);
   }
   expect.soft(lateToss.map(r => r.id), "first exit to actual toss").toEqual([]);
   expect.soft(lateHome.map(r => r.id), "first exit to settled home").toEqual([]);
