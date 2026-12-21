@@ -1962,6 +1962,8 @@ export class ShopEngine {
     nowHair.salBald = hair.salBald;
     nowHair.salSidesCut = hair.salSidesCut;
     nowHair.salNewHairCut = hair.salNewHairCut;
+    if (hair.salNewHairMask !== undefined) nowHair.salNewHairMask = hair.salNewHairMask;
+    else if (nowHair.salNewHairMask !== undefined) delete nowHair.salNewHairMask;
     nowHair.donnieMulletCut = hair.donnieMulletCut;
     nowHair.donnieMustacheWhole = hair.donnieMustacheWhole;
     nowHair.vinceHairCut = hair.vinceHairCut;
