@@ -1,0 +1,42 @@
+Mon Dec 21 11:03:12 UTC 2026
++ npm run sound:played
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11326906368 14800896000  44% /
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 89 rows, 89 played today by a line of the code, 0 planned (RULED by the lead), 0 UNKNOWN, 28 writer calls with no id read, 549 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 0 rows name more than one): . By phase: . Plan entries 0: RULED 0, PROPOSED 0, UNKNOWN 0; faults 0.
+
+real	0m1.625s
+user	0m1.593s
+sys	0m0.119s
+substatus=0
++ npm run sound:played -- --shop-music
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11326910464 14800891904  44% /
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md written: 49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 549 files read.
+
+real	0m2.325s
+user	0m2.573s
+sys	0m0.153s
+substatus=0
+ src/sound/PLAYED-SHOP-MUSIC.md | 12 +++----
+ src/sound/PLAYED.md            | 78 +++++++++++++++++++++---------------------
+ 2 files changed, 45 insertions(+), 45 deletions(-)
+25077 src/sound/PLAYED-SHOP-MUSIC.md
+42491 src/sound/PLAYED.md
+67568 total
+cc3c7e1ce677094134ad4f2b0c96915cb3b90ebdd335fcdeb88c1b96737048c2  src/sound/PLAYED-SHOP-MUSIC.md
+6ee7fa107c2a5490bd1cb9d46f2ab55ecf7c377d15cf1d5162d31d68c5c2a66d  src/sound/PLAYED.md
+
+real	0m4.107s
+user	0m4.186s
+sys	0m0.330s
+status=0
+Mon Dec 21 11:03:16 UTC 2026

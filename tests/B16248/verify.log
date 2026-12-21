@@ -1,0 +1,120 @@
+Mon Dec 21 11:03:23 UTC 2026
+e5b447214671f653c967c3dfcb7269e829b6b5ab 0c45e60ab24ac467a8c02ebdfb7d2e32353a5eb4 039fb4a8c0dd2a8eb7a02b35fe7e2ee12e2f8386
++ npm run typecheck
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11326963712 14800838656  44% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m8.577s
+user	0m28.153s
+sys	0m4.080s
+substatus=0
++ npm run sound:played -- --check
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11326898176 14800904192  44% /
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --check
+
+sound:played: src/sound/PLAYED.md is what the tool writes now (89 rows, 89 played today, 0 planned (RULED), 0 UNKNOWN; 549 files read).
+
+real	0m1.565s
+user	0m1.534s
+sys	0m0.116s
+substatus=0
++ npm run sound:played -- --shop-music --check
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11326898176 14800904192  44% /
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music --check
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md is what the tool writes now (49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 549 files read).
+
+real	0m2.376s
+user	0m2.625s
+sys	0m0.155s
+substatus=0
++ node_modules/.bin/vitest run --project unit --maxWorkers=1 tests/B16242/cut.test.ts tests/B16242/refund.test.ts tests/B16246/flare.test.ts tests/B16247/slide.test.ts tests/livesound.played.test.ts tests/livesound.playedshop.test.ts
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11326898176 14800904192  44% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/AI[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.played.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 6267[2mms[22m[39m
+     [33m[2m✓[22m[39m the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) [33m 1257[2mms[22m[39m
+     [33m[2m✓[22m[39m every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) [33m 1248[2mms[22m[39m
+     [33m[2m✓[22m[39m B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both [33m 1212[2mms[22m[39m
+     [33m[2m✓[22m[39m B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's [33m 1288[2mms[22m[39m
+     [33m[2m✓[22m[39m B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault [33m 1232[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.playedshop.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2037[2mms[22m[39m
+     [33m[2m✓[22m[39m is what the tool writes now [33m 2016[2mms[22m[39m
+[90mstdout[2m | tests/B16247/slide.test.ts[2m > [22m[2mone live paid flare slide follows its first off-axis pose and the whole delivery, not Sal
+[22m[39m{"uid":"bought.1","since":748,"row":{"tick":747,"action":"play","id":"shop.slide","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"first":{"tick":749,"point":[0.19101825004738598,0.859,-0.5248183287089299],"heard":[0.19101825004738598,0.859,-0.5248183287089299]},"middle":{"tick":788,"point":[0.22434126941649526,0.8839135722898864,-0.13791535532779936],"heard":[0.22434126941649526,0.8839135722898864,-0.13791535532779936]},"last":{"tick":828,"point":[0.25,0.759,0.16],"heard":[0.25,0.759,0.16]},"wrong":0}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2050[2mms[22m[39m
+   [33m[2m✓[22m[39m one live paid flare slide follows its first off-axis pose and the whole delivery, not Sal [33m 2003[2mms[22m[39m
+[90mstdout[2m | tests/B16242/refund.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/B16242/refund.test.ts[2m > [22m[2mone handling at the first visible refund hold, not the empty grab or the release
+[22m[39m{"take":4140,"leave":4340,"back":{"tick":4341,"hand":"Sal","to":"You","things":["stack.You.10","stack.You.12","stack.You.4","stack.You.6","stack.You.8"],"stacks":5},"since":4344,"grab":4360,"contacts":[["stack.You.10",{"tick":4373,"p":[-0.1461432666474923,0.7629999999999999,-0.012946924931824436],"release":4387}],["stack.You.12",{"tick":4373,"p":[-0.1461432666474923,0.7689999999999999,-0.012946924931824436],"release":4387}],["stack.You.4",{"tick":4373,"p":[-0.1461432666474923,0.7749999999999999,-0.012946924931824436],"release":4387}],["stack.You.6",{"tick":4373,"p":[-0.1461432666474923,0.7809999999999999,-0.012946924931824436],"release":4387}],["stack.You.8",{"tick":4373,"p":[-0.1461432666474923,0.7869999999999999,-0.012946924931824436],"release":4387}]],"lying":4401,"end":4502,"rows":[{"tick":4373,"action":"play","id":"money.handle","kind":"sound","at":[-0.1461432666474923,0.7629999999999999,-0.012946924931824436],"source":null,"gain":0.326772,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16242/refund.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 6344[2mms[22m[39m
+   [33m[2m✓[22m[39m one handling at the first visible refund hold, not the empty grab or the release [33m 6303[2mms[22m[39m
+[90mstdout[2m | tests/B16246/flare.test.ts[2m > [22m[2mtracks the named flare through release and rolling, not another order, away pose or stop fade
+[22m[39mshipped flare {
+  [32m'sound|flare.burn|0'[39m: {
+    file: [32m'public/audio/opus/sfx/flare.burn.ogg'[39m,
+    sha256: [32m'139c13a54b24a4f0620b09fa4efee4fc3002a7666a04f8258fa40f9cda0fce40'[39m,
+    by: [32m"the list's shipped file"[39m,
+    road: [32m'shipped'[39m,
+    why: [32m"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 10.5 s, the piece's loop on the list, which the page loops"[39m,
+    cut: { start: [33m0.5[39m, end: [33m10.5[39m },
+    gainDb: [33m0[39m,
+    sourceSeconds: [33m11[39m,
+    seconds: [33m10[39m
+  }
+} R-L shares 2,6,10,14,17,19,21,25 [
+  [33m-0.6461136389486136[39m,
+  [33m0.6461136380321283[39m,
+  [33m-0.6461136403834489[39m,
+  [33m0.6461136376432248[39m,
+  [33m0.6461136397840685[39m,
+  [33m0.6461136350225797[39m,
+  [33m0.6461136382416625[39m,
+  [33m0.6461136379876055[39m
+]
+
+[90mstdout[2m | tests/B16246/flare.test.ts[2m > [22m[2mseeks from pre-roll and follows a new purchase only on a new keyed play
+[22m[39mseparate plays R-L shares 2,16,22 [ [33m0.6461136352700817[39m, [33m0.6461136344182807[39m, [33m-0.6461136378970255[39m ]
+
+[90mstdout[2m | tests/B16246/flare.test.ts[2m > [22m[2mleaves stationary, wrong thing, wrong key and anonymous controls byte-identical
+[22m[39mfixed stereo SHA256 50e356f11852a45a490394959ae2a7a5751d22f800d2dc2a80cfb7eb3a648484
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16246/flare.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1917[2mms[22m[39m
+   [33m[2m✓[22m[39m tracks the named flare through release and rolling, not another order, away pose or stop fade [33m 563[2mms[22m[39m
+   [33m[2m✓[22m[39m leaves stationary, wrong thing, wrong key and anonymous controls byte-identical [33m 1224[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16242/cut.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 15[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m45 passed[39m[22m[90m (45)[39m
+[2m   Start at [22m 11:03:38
+[2m   Duration [22m 25.89s[2m (transform 3.60s, setup 0ms, import 6.30s, tests 18.63s, environment 1ms)[22m
+
+
+real	0m28.153s
+user	0m35.938s
+sys	0m2.985s
+substatus=0
+cc3c7e1ce677094134ad4f2b0c96915cb3b90ebdd335fcdeb88c1b96737048c2  src/sound/PLAYED-SHOP-MUSIC.md
+6ee7fa107c2a5490bd1cb9d46f2ab55ecf7c377d15cf1d5162d31d68c5c2a66d  src/sound/PLAYED.md
+
+real	0m40.939s
+user	1m8.307s
+sys	0m7.506s
+status=0
+Mon Dec 21 11:04:04 UTC 2026
