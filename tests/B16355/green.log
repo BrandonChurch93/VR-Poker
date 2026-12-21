@@ -1,0 +1,163 @@
+220819e0c92d8702a9528a371927dcebbcdd4dc3
+cefeb53ce7bd08e1b4f58018e0712d8527d7c085368ea82eeaed91acd690d8df  tests/B16355/watch-withdraw.test.ts
+29a75a544e04a42a0857f741357bd5aa9187a7a3c8bbedb60323579e9f09149b  src/hands/sources/mouse.ts
+Mon Dec 21 12:29:21 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16388997120 9738805248  63% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16355 tests/B15501/help-cancel.test.ts tests/hands.mouse-help.test.ts tests/hands.mouse-watch-busy.test.ts tests/hands.mouse-watch-glass.test.ts tests/hands.watch-motion.test.ts tests/hands.mouse-ranked.test.ts tests/sound.watch.test.ts tests/hands.mouse-rising-dial-b16122.test.ts --maxWorkers=3 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B16355[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyL release clears contact before it can finish (page cancel: true)[33m 4702[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyL release clears contact before it can finish (page cancel: false)[33m 2165[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyR release clears contact before it can finish (page cancel: true)[33m 1591[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyR release clears contact before it can finish (page cancel: false)[33m 1635[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-ranked.test.ts[2m > [22mW lowers the watch and frees a hand to check with a carried ranked fan[33m 10860[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.watch-motion.test.ts[2m > [22mopens and closes Help on the original ticks, then lowers the watch without snapping the elbow[33m 11175[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22man L held immediately after a pressed R leaves once after its own hold[33m 1900[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mthe first return tick honors a new drag even as the finger leaves R[33m 1692[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22ma tracked seat hold cannot recenter the desktop even with R pending at the handoff[33m 1603[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22ma full watch seat hold returns the turned mouse eyes to room.v1, including across save/load[33m 2198[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-ranked.test.ts[2m > [22mW lowers the watch and frees a hand to check with a latched ranked fan[33m 7557[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22ma fresh look during the watch seat return takes over without a later snap[33m 2080[2mms[22m[39m
+[90mstdout[2m | tests/B16355/watch-withdraw.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.watch-motion.test.ts[2m > [22mseat: withdraws from an early release and a canceled hold, then presses exactly once[33m 9455[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyL released during reach never starts a hold after key-up[33m 4431[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyL retried immediately after a tap has one continuous full-second hold[33m 1901[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyL held as soon as help opens reaches the item once, after the tap[33m 1594[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.watch-motion.test.ts[2m > [22mleave: withdraws from an early release and a canceled hold, then presses exactly once[33m 7939[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyL released while the help finger is busy never presses later[33m 1409[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.watch-motion.test.ts[2m > [22mthe scripted player's reach to the dial and Leave also clears the watch on the way back[33m 768[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyL held through an unrelated key release is still a single hold[33m 1474[2mms[22m[39m
+[90mstdout[2m | tests/sound.watch.test.ts[2m > [22m[2mthe watch's button sounds (src/sound/watch.ts)[2m > [22m[2mone row on the tick of the press, at the left wrist, at plain force; none on a tick with no press, none for the help's held items
+[22m[39mMEASURED the watch's button: tick 7 at (-0.21, 0.93, 0.37), gain 0.383, piece 1; 0.68 dB from plain force
+
+[90mstdout[2m | tests/B16355/watch-withdraw.test.ts[2m > [22m[2mW at closing contact +21 lowers once, only after the entire right-hand return
+[22m[39m{
+  opening: [33m4881[39m,
+  close: [33m4957[39m,
+  requested: [33m4978[39m,
+  remaining: [33m21[39m,
+  phases: [33m2[39m,
+  touching: [1mnull[22m
+}
+{
+  free: [33m4999[39m,
+  firstFreeUp: [33mfalse[39m,
+  settledUp: [33mfalse[39m,
+  pushes: [ [32m'watch.help'[39m, [32m'watch.help'[39m ],
+  sounds: [ [33m4881[39m, [33m4957[39m ],
+  pending: { actor: [32m'You'[39m, what: [32m'turn'[39m }
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16355/watch-withdraw.test.ts[2m > [22mW at closing contact +21 lowers once, only after the entire right-hand return[33m 13012[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyR released during reach never starts a hold after key-up[33m 3748[2mms[22m[39m
+[90mstdout[2m | tests/sound.watch.test.ts[2m > [22m[2mthe watch's button sounds (src/sound/watch.ts)[2m > [22m[2min a night: the press given on two ticks is heard on those two ticks and no other, and the help opens and closes on them
+[22m[39mMEASURED a night, seed 3, the help pressed on ticks 400 and 700: watch.button on ticks 400 and 700, gains 0.368 and 0.382; the help open, then closed; the other 25 rows of the log the same with and without the presses
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.watch.test.ts[2m > [22mthe watch's button sounds (src/sound/watch.ts)[2m > [22mreads the name the hands and the words use, and names a sound of the list with kept pieces that left the plan and goes ahead[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.watch.test.ts[2m > [22mthe watch's button sounds (src/sound/watch.ts)[2m > [22mone row on the tick of the press, at the left wrist, at plain force; none on a tick with no press, none for the help's held items[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.watch.test.ts[2m > [22mthe watch's button sounds (src/sound/watch.ts)[2m > [22min a night: the press given on two ticks is heard on those two ticks and no other, and the help opens and closes on them[33m 4171[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyR retried immediately after a tap has one continuous full-second hold[33m 1647[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyR held as soon as help opens reaches the item once, after the tap[33m 1413[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyR released while the help finger is busy never presses later[33m 1192[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22m[2mB16120: the visible first-night dial sends exactly the H fingertip, not a toggle, grab or look
+[22m[39m{
+  tick: [33m22[39m,
+  contact: [ [33m89[39m ],
+  control: [ [33m89[39m ],
+  presses: [ [32m'watch.help'[39m ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22mB16120: the visible first-night dial sends exactly the H fingertip, not a toggle, grab or look[33m 3293[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mKeyR held through an unrelated key release is still a single hold[33m 1517[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22m[2ma rising bezel miss does not queue Help or prevent a fresh settled tap
+[22m[39m{ tick: [33m172[39m, contact: [ [33m222[39m ], presses: [ [32m'watch.help'[39m ] }
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22ma rising bezel miss does not queue Help or prevent a fresh settled tap[33m 827[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22mthe rising click cannot survive drag[33m 387[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22mthe rising click cannot survive stale[33m 427[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22mthe rising click cannot survive cancel[33m 451[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22mthe rising click cannot survive lower[33m 450[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22mthe rising click cannot survive wheel[33m 483[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mW lowers the left wrist without acting on the ranking_card in the right hand[33m 2613[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22mthe rising click cannot survive tracking[33m 388[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22mthe rising click cannot survive page[33m 468[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-rising-dial-b16122.test.ts[2m > [22mthe rising click cannot survive occupied[33m 392[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mW lowers the left wrist without acting on the house_card in the right hand[33m 2451[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mW lowers the left wrist without acting on the glass in the right hand[33m 2726[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-glass.test.ts[2m > [22ma same-tick click reaches the glass exactly like H, not a direct help toggle[33m 4586[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16355/watch-withdraw.test.ts[2m > [22mno automatic lower, no interrupted approach or opening tap, no stale request after newer input[33m 17396[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mW lowers the left wrist without acting on the stack in the right hand[33m 2730[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-glass.test.ts[2m > [22mholding and repeated down do not repeat; movement inside and release commit once[33m 1936[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-glass.test.ts[2m > [22mleaving the glass, focus loss and lowering the wrist disarm the click[33m 1891[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-busy.test.ts[2m > [22mthe watch still lets the player leave during the deal, without waiting for another turn[33m 3071[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-glass.test.ts[2m > [22mthe old screen point cannot press a watch outside the view[33m 715[2mms[22m[39m
+[90mstdout[2m | tests/B15501/help-cancel.test.ts[2m > [22m[2mH during watch withdrawal: focus cancel=false
+[22m[39m{
+  cancel: [33mfalse[39m,
+  queued: [33m525[39m,
+  fresh: [33m705[39m,
+  settled: {
+    open: [33mfalse[39m,
+    presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m ],
+    changes: [ [33m504[39m, [33m580[39m ]
+  },
+  changes: [ [33m504[39m, [33m580[39m, [33m756[39m ],
+  presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m, [32m'watch.help'[39m ],
+  open: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15501/help-cancel.test.ts[2m > [22mH during watch withdrawal: focus cancel=false[33m 1679[2mms[22m[39m
+[90mstdout[2m | tests/B15501/help-cancel.test.ts[2m > [22m[2mH during watch withdrawal: focus cancel=true
+[22m[39m{
+  cancel: [33mtrue[39m,
+  queued: [33m525[39m,
+  fresh: [33m705[39m,
+  settled: { open: [33mtrue[39m, presses: [ [32m'watch.help'[39m ], changes: [ [33m504[39m ] },
+  changes: [ [33m504[39m, [33m756[39m ],
+  presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m ],
+  open: [33mfalse[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15501/help-cancel.test.ts[2m > [22mH during watch withdrawal: focus cancel=true[32m 135[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-watch-glass.test.ts[2m > [22ma bezel miss leaves a normal grip possible and a latched right hand stays occupied[33m 2406[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-help.test.ts[2m > [22m[2mthe help key by the real mouse hands: one press of the watch a key press[2m > [22m[2mW, H, 5 ticks, H, H: opened, closed, opened
+[22m[39m[mouse help] gap 5: changed at +[] then +[40,116] ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-help.test.ts[2m > [22mthe help key by the real mouse hands: one press of the watch a key press[2m > [22mW, H, 5 ticks, H, H: opened, closed, opened[33m 9076[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-help.test.ts[2m > [22m[2mthe help key by the real mouse hands: one press of the watch a key press[2m > [22m[2mW, H, 30 ticks, H, H: opened, closed, opened
+[22m[39m[mouse help] gap 30: changed at +[] then +[15,91] ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-help.test.ts[2m > [22mthe help key by the real mouse hands: one press of the watch a key press[2m > [22mW, H, 30 ticks, H, H: opened, closed, opened[33m 6625[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-help.test.ts[2m > [22m[2mthe help key by the real mouse hands: one press of the watch a key press[2m > [22m[2mW, H, 60 ticks, H, H: opened, closed, opened
+[22m[39m[mouse help] gap 60: changed at +[48] then +[61] ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-help.test.ts[2m > [22mthe help key by the real mouse hands: one press of the watch a key press[2m > [22mW, H, 60 ticks, H, H: opened, closed, opened[33m 6221[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-help.test.ts[2m > [22m[2mthe help key by the real mouse hands: one press of the watch a key press[2m > [22m[2mW, H, 120 ticks, H, H: opened, closed, opened
+[22m[39m[mouse help] gap 120: changed at +[48] then +[48] ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-help.test.ts[2m > [22mthe help key by the real mouse hands: one press of the watch a key press[2m > [22mW, H, 120 ticks, H, H: opened, closed, opened[33m 6180[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-help.test.ts[2m > [22mthe help key by the real mouse hands: one press of the watch a key press[2m > [22mH at once after W, the watch still rising: the help opens[33m 5635[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-help.test.ts[2m > [22mthe help key by the real mouse hands: one press of the watch a key press[2m > [22mthe watch lowered with an H waiting: nothing is pressed after[33m 6173[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m      Tests [22m [1m[32m58 passed[39m[22m[90m (58)[39m
+[2m   Start at [22m 12:29:23
+[2m   Duration [22m 95.93s[2m (transform 9.83s, setup 0ms, import 18.49s, tests 197.08s, environment 1ms)[22m
+
+test exit 0
+Mon Dec 21 12:30:59 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16389021696 9738780672  63% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit 0
+Mon Dec 21 12:31:09 UTC 2026
