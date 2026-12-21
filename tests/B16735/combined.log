@@ -1,0 +1,4702 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9937137664 16190664704  39% /
+65a0aaa4a0096f81f45f3576248c541541dc9498
+d58402e7a75ec7c21a2105b948146da40aa777a3
+51f1d18a757075665009ce9c3083be99fb3ff041
+311fe9aedbe1735f976057892739a223459a5644
+++ tail -1
+++ df -B1 --output=avail .
++ test 16190656512 -gt 6174015488
++ export GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL= NO_COLOR=1
++ GIT_NO_LAZY_FETCH=1
++ GIT_ALLOW_PROTOCOL=
++ NO_COLOR=1
++ node_modules/.bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --types node,vite/client --resolveJsonModule --isolatedModules src/core/facts.d.ts src/scenes/sal/puppet/system.ts src/sound/player.ts tests/livesound.player.test.ts tests/sound.pour-space-b16107.test.ts tests/sound.pour.test.ts tests/sound.pourmiss.test.ts
++ types=0
++ node --input-type=module -e 'import {startVitest} from "vitest/node";const v=await startVitest("test",process.argv.slice(1),{config:false,watch:false,run:true,maxWorkers:1,silent:false,reporters:["verbose"],testTimeout:90000});await v.close()' tests/livesound.player.test.ts tests/sound.pour-space-b16107.test.ts tests/sound.pour.test.ts tests/sound.pourmiss.test.ts
+
+ RUN  v4.1.12 /home/user/workspace
+
+ ✓ tests/livesound.player.test.ts > silent until Sit down > plays nothing, and does not wake the audio, before the press 147ms
+ ✓ tests/livesound.player.test.ts > silent until Sit down > wakes the audio in the press and plays from then on 28ms
+ ✓ tests/livesound.player.test.ts > silent until Sit down > opens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2) 10ms
+ ✓ tests/livesound.player.test.ts > silent until Sit down > is silent again when the player stands up, and plays again at the next press 18ms
+ ✓ tests/livesound.player.test.ts > silent until Sit down > holds a browser's audio that runs without a press until the press 7ms
+ ✓ tests/livesound.player.test.ts > in capture nothing plays > starts no source for a capture's world, though the log is written all the same 24ms
+ ✓ tests/livesound.player.test.ts > in capture nothing plays > makes no audio context at all where the page never asks for the sound, as a capture does not 8ms
+ ✓ tests/livesound.player.test.ts > in capture nothing plays > reads a line's length for a capture from the list alone, the same as live play has it 4ms
+ ✓ tests/livesound.player.test.ts > in capture nothing plays > leaves the log untouched: the night played live gives the log of the night captured 58ms
+ ✓ tests/livesound.player.test.ts > every sound from its place, heard from the player's head > places a voice at the man's mouth and the beds at their things; the room tone is everywhere 23ms
+ ✓ tests/livesound.player.test.ts > every sound from its place, heard from the player's head > moves the listener with the player's head 14ms
+ ✓ tests/livesound.player.test.ts > every sound from its place, heard from the player's head > follows a sound carried in a hand 15ms
+ ✓ tests/livesound.player.test.ts > levels by mix > sets no level on a bus: the four stand at 1, and the row's own gain carries the level of its class 11ms
+ ✓ tests/livesound.player.test.ts > levels by mix > brings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is 7ms
+ ✓ tests/livesound.player.test.ts > levels by mix > holds a line under mix.truePeakMaxDb by its listed peak, and counts it (decision B50) 18ms
+ ✓ tests/livesound.player.test.ts > levels by mix > turns the table's sounds down by mix.voiceOverRestMinDb while a voice sounds, and back after 22ms
+ ✓ tests/livesound.player.test.ts > levels by mix > brings a line to mix.voiceLufs from its measured loudness, and plays a sound at the level in its row 20ms
+ ✓ tests/livesound.player.test.ts > the pieces and the loops > plays the piece the row names 30ms
+ ✓ tests/livesound.player.test.ts > the pieces and the loops > loops a bed between the list's loop points 14ms
+ ✓ tests/livesound.player.test.ts > the pieces and the loops > stops a line that is cut off, and lets go of what has ended 35ms
+ ✓ tests/livesound.player.test.ts > the pieces and the loops > holds a line that is fetched and not decoded, decodes it, and starts it at its own first sample 17ms
+ ✓ tests/livesound.player.test.ts > the pieces and the loops > makes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file 11ms
+ ✓ tests/livesound.player.test.ts > the pieces and the loops > skips a sound whose file is not loaded, counts it, and goes on 13ms
+ ✓ tests/livesound.player.test.ts > the radio and the one short room > plays the radio as one small speaker: one channel, a narrow band, from its place 19ms
+ ✓ tests/livesound.player.test.ts > the radio and the one short room > plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57) 351ms
+ ✓ tests/livesound.player.test.ts > the radio and the one short room > plays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it 26ms
+ ✓ tests/livesound.player.test.ts > the radio and the one short room > feeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36) 165ms
+ ✓ tests/livesound.player.test.ts > the radio and the one short room > takes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4) 4ms
+ ✓ tests/livesound.player.test.ts > the radio and the one short room > names each row it counts late, with why: past its file's end, or read too long after its tick (the manager's call 191, M101) 5ms
+ ✓ tests/livesound.player.test.ts > the guard at the master (decision B74) > gives a sample under mix.truePeakMaxDb back as it is, and never passes its ceiling 102ms
+ ✓ tests/livesound.player.test.ts > the guard at the master (decision B74) > starts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale 0ms
+ ✓ tests/livesound.player.test.ts > the guard at the master (decision B74) > is one fixed table between the master and the output, made from the config and the tuning alone 26ms
+ ✓ tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where the browser cannot run it, the graph is master -> curve as before, and the stats line says so 3ms
+ ✓ tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads before "Sit down", the graph is master -> limiter -> curve -> output, with nothing round it 7ms
+ ✓ tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program does not load, the graph is master -> curve as before, and the stats line says why 4ms
+ ✓ tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program fails on the sound's thread, it is taken out at once and the curve stands alone 8ms
+ ✓ tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads only after "Sit down", it is not put in under a sound: the curve alone until the next "Sit down" 17ms
+ ✓ tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts nothing under the threshold, and nothing at it 0ms
+ ✓ tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts one hold for samples close together, how long it lasted, and how deep the highest sample was taken 1ms
+ ✓ tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches 1ms
+ ✓ tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts a stretch handed over twice once, and says how much it never saw 1ms
+ ✓ tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > reads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line 5ms
+ ✓ tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > M37: the stats take a reading of their own when they are asked for: what came since the last drawn frame is counted, or told as not seen 3ms
+ ✓ tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > keeps no count on a player made without the guard, and says so 1ms
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > the whiskey_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick
+MEASURED, whiskey_bottle: 27 "spill" rows on ticks 492 to 518 (0.45 s); drink left the mouth on 251 ticks, to 742; the stream 265 ticks (4.42 s), gain 1.000; pour.end on tick 757, gain 0.377
+
+ ✓ tests/sound.pour.test.ts > the four are on the list, have left the plan and wait with what a loose thing plays > each has its pieces, no entry of the plan, a place on the loader's list of loose things and none ahead of the lines 4ms
+ ✓ tests/sound.pour.test.ts > the bottle poured from the player's hand > the whiskey_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick 1466ms
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > the beer_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick
+MEASURED, beer_bottle: 27 "spill" rows on ticks 492 to 518 (0.45 s); drink left the mouth on 221 ticks, to 712; the stream 235 ticks (3.92 s), gain 1.000; pour.end on tick 727, gain 0.377
+
+ ✓ tests/sound.pour.test.ts > the bottle poured from the player's hand > the beer_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick 741ms
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > drink that stops running for less than POUR.holdSeconds is one pour; for longer it is two, each with its stop row and its end
+MEASURED, still 384 steps: drink ran [[409,951]], a gap of 8 ticks inside it; still 424 steps: [[409,797],[845,991]]
+
+ ✓ tests/sound.pour.test.ts > the bottle poured from the player's hand > drink that stops running for less than POUR.holdSeconds is one pour; for longer it is two, each with its stop row and its end 1077ms
+ ✓ tests/sound.pour.test.ts > the bottle poured from the player's hand > only a bottle in a hand of the player pours: a glass in his hand, and a bottle no hand holds, do not 199ms
+stdout | tests/sound.pour.test.ts > the ranking card picked up and put down > sounds once on the tick a hand takes it, not while it is carried, and once on the tick it is at rest on the table again
+MEASURED, the ranking card: taken on tick 300, let go from 0.12 m on tick 390, at rest on the table on tick 395 (0 "landed" rows of the table's); card.ranking on ticks 300 and 395
+
+ ✓ tests/sound.pour.test.ts > the ranking card picked up and put down > sounds once on the tick a hand takes it, not while it is carried, and once on the tick it is at rest on the table again 264ms
+stdout | tests/sound.pour.test.ts > the dice shaken in the hand > back and forth at 1.2 m/s, a turn every 3 ticks: dice.shake on the third turn, then not again inside DICE_SHAKE.restSeconds
+MEASURED, the die shaken for 240 ticks from tick 300: dice.shake on ticks 310, 382, 454, 526
+
+ ✓ tests/sound.pour.test.ts > the dice shaken in the hand > back and forth at 1.2 m/s, a turn every 3 ticks: dice.shake on the third turn, then not again inside DICE_SHAKE.restSeconds 225ms
+ ✓ tests/sound.pour.test.ts > the dice shaken in the hand > a die held still, carried slowly back and forth, or carried fast one way is not shaken 607ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > moves the original live player panner to the other bottle and tracks it without another row 135ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > hands off left to right inside the hold without a restart 4ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > hands off right to left inside the hold without a restart 2ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > keeps the pouring owner across overlap, then switches once when only the other runs 1ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > does not re-place the same bottle after a pause or take ownership from a sip 2ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > a short splash ends its own stream without pour.end 2ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > keeps the second vessel's glug at its glass and ends once 4ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > the first bottle's late short cue cannot consume the second bottle's end 2ms
+stdout | tests/sound.pourmiss.test.ts > a pour that misses every glass > the whiskey tipped over no glass: the drink lands wet, no glass gains, and the sound is the stream and its end alone
+MEASURED night.later seed 1987: drink left the bottle on 251 ticks (492 to 742), landed wet on 251 ticks (492 to 742) on felt; sound rows: 492 play pour.stream; 757 stop pour.stream; 757 play pour.end
+
+ ✓ tests/sound.pourmiss.test.ts > a pour that misses every glass > the whiskey tipped over no glass: the drink lands wet, no glass gains, and the sound is the stream and its end alone 1498ms
+
+ Test Files  4 passed (4)
+      Tests  61 passed (61)
+   Start at  16:32:30
+   Duration  14.82s (transform 3.75s, setup 0ms, import 6.59s, tests 7.55s, environment 0ms)
+
++ tests=0
++ echo tsc=0 vitest=0
+tsc=0 vitest=0
++ node tests/B16735/serve.mjs
+A edca8df729a99e8aea8b23bd44518634c69ebfeb 329b9eb02ae5e226875b868f04dd28eba3ee90158152f105c80cd6a4abc0a0c6 B b9171cff91aa0a5d9f64bc48ffa70659be726248a41bbba35fc5540f50d667a4
+manifest.json 3722437 82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f
+opus/decode-test.ogg 4214 dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83
+opus/sfx/pour.stream.ogg 193975 325436a34d745492bca41bc26c5bae3e4973cfce8931e7d3f32afc4452f16ab9
+opus/sfx/ext.blast.ogg 132682 21a7d065645128fa3408309804e61e265d0f07ab24095318436dde7d088e4441
+mp3/decode-test.mp3 5780 283895f86c2c5a0ab746582d74be9f046af24797977eb89823403611e0df550f
+mp3/sfx/pour.stream.mp3 199316 bb96b6357aaf9907a75e03660d7f390742c39f4cf08021065ef358fd7076b1b2
+mp3/sfx/ext.blast.mp3 217172 5e417ab3dc5cdc08ae1b3b431cfe8ed52c2b8a9194ccb24aa2ed21a3af37e9c7
+http://127.0.0.1:18735/
+{
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "codecs": [
+    {
+      "forced": false,
+      "files": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/pour.stream.ogg",
+        "audio/opus/sfx/ext.blast.ogg"
+      ],
+      "decodes": [
+        {
+          "path": "audio/opus/decode-test.ogg",
+          "decline": false,
+          "channels": 2,
+          "frames": 9120
+        },
+        {
+          "path": "audio/opus/sfx/pour.stream.ogg",
+          "decline": false,
+          "channels": 2,
+          "frames": 396000
+        },
+        {
+          "path": "audio/opus/sfx/ext.blast.ogg",
+          "decline": false,
+          "channels": 2,
+          "frames": 432000
+        }
+      ],
+      "probes": [
+        {
+          "set": "first",
+          "url": "audio/opus/decode-test.ogg",
+          "result": "decoded"
+        }
+      ]
+    },
+    {
+      "forced": true,
+      "files": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/pour.stream.mp3",
+        "audio/mp3/sfx/ext.blast.mp3"
+      ],
+      "decodes": [
+        {
+          "path": "audio/opus/decode-test.ogg",
+          "decline": true,
+          "channels": 2,
+          "frames": 9120
+        },
+        {
+          "path": "audio/mp3/decode-test.mp3",
+          "decline": false,
+          "channels": 2,
+          "frames": 9120
+        },
+        {
+          "path": "audio/mp3/sfx/pour.stream.mp3",
+          "decline": false,
+          "channels": 2,
+          "frames": 396000
+        },
+        {
+          "path": "audio/mp3/sfx/ext.blast.mp3",
+          "decline": false,
+          "channels": 2,
+          "frames": 432000
+        }
+      ],
+      "probes": [
+        {
+          "set": "first",
+          "url": "audio/opus/decode-test.ogg",
+          "result": "not decoded"
+        },
+        {
+          "set": "second",
+          "url": "audio/mp3/decode-test.mp3",
+          "result": "decoded"
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "codec": "opus",
+      "version": "A",
+      "kind": 0.57,
+      "starts": [
+        {
+          "args": [
+            0.256,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            7.818
+          ],
+          "time": 7.768
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0034271796,
+            "share": -0.15622754,
+            "peak": 0.033258311
+          },
+          "dry": {
+            "rms": 0.0025634056,
+            "share": 0.57761005,
+            "peak": 0.026320361
+          },
+          "room": {
+            "rms": 0.0034271796,
+            "share": -0.15622754,
+            "peak": 0.033258311
+          },
+          "master": {
+            "rms": 0.0012268765,
+            "share": 0.63221438,
+            "peak": 0.01133922
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97600,
+            107584
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.004943936,
+            "share": -0.45222902,
+            "peak": 0.040157769
+          },
+          "dry": {
+            "rms": 0.0046803651,
+            "share": -0.18762353,
+            "peak": 0.030110739
+          },
+          "room": {
+            "rms": 0.004943936,
+            "share": -0.45222902,
+            "peak": 0.040157769
+          },
+          "master": {
+            "rms": 0.0047088543,
+            "share": -0.167829,
+            "peak": 0.029829053
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119232,
+            129216
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0056028847,
+            "share": -0.14152594,
+            "peak": 0.053367272
+          },
+          "dry": {
+            "rms": 0.0054039222,
+            "share": 0.24565473,
+            "peak": 0.03906896
+          },
+          "room": {
+            "rms": 0.0056028847,
+            "share": -0.14152594,
+            "peak": 0.053367272
+          },
+          "master": {
+            "rms": 0.0055054885,
+            "share": 0.26244832,
+            "peak": 0.038895488
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        0.5699999928474426
+      ],
+      "loop": {
+        "blocks": 2718,
+        "source": {
+          "rms": 0.006872716,
+          "share": -0.16411509,
+          "peak": 0.12118588
+        },
+        "dry": {
+          "rms": 0.0058096071,
+          "share": 0.42487441,
+          "peak": 0.11986475
+        },
+        "room": {
+          "rms": 0.0068610038,
+          "share": -0.1650383,
+          "peak": 0.12118588
+        },
+        "master": {
+          "rms": 0.0057723368,
+          "share": 0.45250397,
+          "peak": 0.12110403
+        },
+        "spread": {
+          "count": 69,
+          "min": -0.3982931796239005,
+          "max": 0.773613198924529,
+          "wrong": 4
+        }
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            0.57,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "opus",
+      "version": "B",
+      "kind": 0.57,
+      "starts": [
+        {
+          "args": [
+            8.098666666666666,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            15.652666666666667
+          ],
+          "time": 15.602666666666666
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "dry": {
+            "rms": 0.0022614142,
+            "share": 0.78945971,
+            "peak": 0.026149932
+          },
+          "room": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "master": {
+            "rms": 0.0010946823,
+            "share": 0.79386916,
+            "peak": 0.013055376
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97600,
+            107584
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "dry": {
+            "rms": 0.0045028433,
+            "share": 0.37864656,
+            "peak": 0.034122385
+          },
+          "room": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "master": {
+            "rms": 0.0045538407,
+            "share": 0.39790481,
+            "peak": 0.034528147
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119232,
+            129216
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "dry": {
+            "rms": 0.0058570365,
+            "share": 0.34192898,
+            "peak": 0.04525147
+          },
+          "room": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "master": {
+            "rms": 0.0059683725,
+            "share": 0.35404118,
+            "peak": 0.045077998
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        1,
+        "explicit",
+        "speakers",
+        0.5699999928474426
+      ],
+      "loop": {
+        "blocks": 2718,
+        "source": {
+          "rms": 0.0068650381,
+          "share": -0.16456159,
+          "peak": 0.12118588
+        },
+        "dry": {
+          "rms": 0.005798496,
+          "share": 0.54959835,
+          "peak": 0.11633415
+        },
+        "room": {
+          "rms": 0.0068604088,
+          "share": -0.1650253,
+          "peak": 0.12118588
+        },
+        "master": {
+          "rms": 0.0058253982,
+          "share": 0.56164724,
+          "peak": 0.11692195
+        },
+        "spread": {
+          "count": 69,
+          "min": 0.2989344327309806,
+          "max": 0.7973436339397789,
+          "wrong": 0
+        }
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            0.57,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "opus",
+      "version": "A",
+      "kind": -0.57,
+      "starts": [
+        {
+          "args": [
+            15.933333333333334,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            18.340666666666667
+          ],
+          "time": 18.290666666666667
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "dry": {
+            "rms": 0.0027279263,
+            "share": -0.82241964,
+            "peak": 0.038414855
+          },
+          "room": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "master": {
+            "rms": 0.0013344119,
+            "share": -0.83684913,
+            "peak": 0.017282998
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97600,
+            107584
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "dry": {
+            "rms": 0.0053969777,
+            "share": -0.82546519,
+            "peak": 0.044647977
+          },
+          "room": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "master": {
+            "rms": 0.0053636784,
+            "share": -0.80830762,
+            "peak": 0.044683866
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119232,
+            129216
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "dry": {
+            "rms": 0.0060558673,
+            "share": -0.42814319,
+            "peak": 0.05194021
+          },
+          "room": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "master": {
+            "rms": 0.0061684171,
+            "share": -0.40475077,
+            "peak": 0.051306613
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        -0.5699999928474426
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.57,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "opus",
+      "version": "B",
+      "kind": -0.57,
+      "starts": [
+        {
+          "args": [
+            18.621333333333332,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            21.026
+          ],
+          "time": 20.976
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "dry": {
+            "rms": 0.0022578083,
+            "share": -0.79587109,
+            "peak": 0.02631787
+          },
+          "room": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "master": {
+            "rms": 0.001093861,
+            "share": -0.79711052,
+            "peak": 0.013301015
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97600,
+            107584
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "dry": {
+            "rms": 0.0045132248,
+            "share": -0.38009382,
+            "peak": 0.034113973
+          },
+          "room": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "master": {
+            "rms": 0.0045067306,
+            "share": -0.34656017,
+            "peak": 0.034087479
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119232,
+            129216
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "dry": {
+            "rms": 0.0058600668,
+            "share": -0.34169865,
+            "peak": 0.04524678
+          },
+          "room": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "master": {
+            "rms": 0.0059823551,
+            "share": -0.32247885,
+            "peak": 0.044746406
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        1,
+        "explicit",
+        "speakers",
+        -0.5699999928474426
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.57,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "opus",
+      "version": "A",
+      "kind": 0,
+      "starts": [
+        {
+          "args": [
+            21.314666666666668,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            23.719333333333335
+          ],
+          "time": 23.669333333333334
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "dry": {
+            "rms": 0.0022632689,
+            "share": -0.23038108,
+            "peak": 0.022198951
+          },
+          "room": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "master": {
+            "rms": 0.0011057206,
+            "share": -0.25232663,
+            "peak": 0.013710844
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97600,
+            107584
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "dry": {
+            "rms": 0.0052917657,
+            "share": -0.5784413,
+            "peak": 0.038687196
+          },
+          "room": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "master": {
+            "rms": 0.0052859989,
+            "share": -0.56114131,
+            "peak": 0.038479626
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119232,
+            129216
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "dry": {
+            "rms": 0.0062122547,
+            "share": -0.10142721,
+            "peak": 0.041299142
+          },
+          "room": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "master": {
+            "rms": 0.0063219905,
+            "share": -0.079642451,
+            "peak": 0.041247983
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        0
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            0,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "opus",
+      "version": "B",
+      "kind": 0,
+      "starts": [
+        {
+          "args": [
+            24,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            26.407333333333334
+          ],
+          "time": 26.357333333333333
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "dry": {
+            "rms": 0.0019807868,
+            "share": 0,
+            "peak": 0.016257318
+          },
+          "room": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "master": {
+            "rms": 0.00097164463,
+            "share": 0.003720838,
+            "peak": 0.010055101
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97600,
+            107584
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "dry": {
+            "rms": 0.0047139142,
+            "share": 0,
+            "peak": 0.029460784
+          },
+          "room": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "master": {
+            "rms": 0.0047294313,
+            "share": 0.027579883,
+            "peak": 0.029951915
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119232,
+            129216
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "dry": {
+            "rms": 0.0061172026,
+            "share": 0,
+            "peak": 0.036813743
+          },
+          "room": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "master": {
+            "rms": 0.0062285026,
+            "share": 0.018671628,
+            "peak": 0.036947925
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        1,
+        "explicit",
+        "speakers",
+        0
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            0,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "opus",
+      "version": "A",
+      "kind": "pour",
+      "starts": [
+        {
+          "args": [
+            26.696,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        },
+        {
+          "args": [
+            29.333333333333332,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            29.383333333333333
+          ],
+          "time": 29.333333333333332
+        },
+        {
+          "args": [
+            30.16466666666667
+          ],
+          "time": 30.11466666666667
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.6,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "dry": {
+            "rms": 0.002736031,
+            "share": -0.82361938,
+            "peak": 0.038727589
+          },
+          "room": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "master": {
+            "rms": 0.0013384111,
+            "share": -0.8376159,
+            "peak": 0.017344018
+          }
+        },
+        {
+          "label": "move",
+          "frames": [
+            54336,
+            64320
+          ],
+          "x": 0.55,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0077780919,
+            "share": -0.1476705,
+            "peak": 0.10037415
+          },
+          "dry": {
+            "rms": 0.0052922719,
+            "share": 0.70107557,
+            "peak": 0.075989328
+          },
+          "room": {
+            "rms": 0.0077780919,
+            "share": -0.1476705,
+            "peak": 0.10037415
+          },
+          "master": {
+            "rms": 0.0052698161,
+            "share": 0.70907349,
+            "peak": 0.075397782
+          }
+        },
+        {
+          "label": "SET",
+          "frames": [
+            75968,
+            85952
+          ],
+          "x": -0.58,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0032218971,
+            "share": -0.35799269,
+            "peak": 0.06290362
+          },
+          "dry": {
+            "rms": 0.0026641181,
+            "share": -0.88583401,
+            "peak": 0.06091886
+          },
+          "room": {
+            "rms": 0.0032218971,
+            "share": -0.35799269,
+            "peak": 0.06290362
+          },
+          "master": {
+            "rms": 0.0026742799,
+            "share": -0.8775373,
+            "peak": 0.060719669
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97600,
+            107584
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "dry": {
+            "rms": 0.0046694354,
+            "share": -0.19272166,
+            "peak": 0.030110739
+          },
+          "room": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "master": {
+            "rms": 0.0046977193,
+            "share": -0.17284042,
+            "peak": 0.029829053
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119232,
+            129216
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "dry": {
+            "rms": 0.0058501837,
+            "share": 0.25704095,
+            "peak": 0.03906896
+          },
+          "room": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "master": {
+            "rms": 0.0059613909,
+            "share": 0.272469,
+            "peak": 0.038895488
+          }
+        },
+        {
+          "label": "restart",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.51,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "dry": {
+            "rms": 0.0023404648,
+            "share": -0.82640635,
+            "peak": 0.032452431
+          },
+          "room": {
+            "rms": 0.0029869976,
+            "share": -0.15333743,
+            "peak": 0.028641691
+          },
+          "master": {
+            "rms": 0.0023565233,
+            "share": -0.82431911,
+            "peak": 0.032699324
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        0.5699999928474426
+      ],
+      "frozen": [
+        0.5699999928474426,
+        -0.5099999904632568
+      ],
+      "tail": {
+        "rms": 0,
+        "share": 0,
+        "peak": 0
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 18,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 19,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 0.861189,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 34,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "opus",
+      "version": "B",
+      "kind": "pour",
+      "starts": [
+        {
+          "args": [
+            31.797333333333334,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        },
+        {
+          "args": [
+            34.432,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            34.482
+          ],
+          "time": 34.432
+        },
+        {
+          "args": [
+            35.26333333333333
+          ],
+          "time": 35.21333333333333
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.6,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "dry": {
+            "rms": 0.002264135,
+            "share": -0.79721432,
+            "peak": 0.026346039
+          },
+          "room": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "master": {
+            "rms": 0.0010969306,
+            "share": -0.7980638,
+            "peak": 0.013316293
+          }
+        },
+        {
+          "label": "move",
+          "frames": [
+            54336,
+            64320
+          ],
+          "x": 0.55,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0077780919,
+            "share": -0.1476705,
+            "peak": 0.10037415
+          },
+          "dry": {
+            "rms": 0.0052559768,
+            "share": 0.76598709,
+            "peak": 0.08468838
+          },
+          "room": {
+            "rms": 0.0077780919,
+            "share": -0.1476705,
+            "peak": 0.10037415
+          },
+          "master": {
+            "rms": 0.0052214368,
+            "share": 0.76916006,
+            "peak": 0.084046461
+          }
+        },
+        {
+          "label": "SET",
+          "frames": [
+            75968,
+            85952
+          ],
+          "x": -0.58,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0032218971,
+            "share": -0.35799269,
+            "peak": 0.06290362
+          },
+          "dry": {
+            "rms": 0.0019189176,
+            "share": -0.8059139,
+            "peak": 0.038280394
+          },
+          "room": {
+            "rms": 0.0032218971,
+            "share": -0.35799269,
+            "peak": 0.06290362
+          },
+          "master": {
+            "rms": 0.0019371708,
+            "share": -0.78869491,
+            "peak": 0.038093474
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97600,
+            107584
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "dry": {
+            "rms": 0.0045028433,
+            "share": 0.37864656,
+            "peak": 0.034122385
+          },
+          "room": {
+            "rms": 0.0049421096,
+            "share": -0.45267931,
+            "peak": 0.040157769
+          },
+          "master": {
+            "rms": 0.0045538407,
+            "share": 0.39790481,
+            "peak": 0.034528147
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119232,
+            129216
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "dry": {
+            "rms": 0.0058570365,
+            "share": 0.34192898,
+            "peak": 0.04525147
+          },
+          "room": {
+            "rms": 0.0059289354,
+            "share": -0.13459901,
+            "peak": 0.053367272
+          },
+          "master": {
+            "rms": 0.0059683725,
+            "share": 0.35404118,
+            "peak": 0.045077998
+          }
+        },
+        {
+          "label": "restart",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.51,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0034684577,
+            "share": -0.15333743,
+            "peak": 0.033258311
+          },
+          "dry": {
+            "rms": 0.0019351253,
+            "share": -0.79960068,
+            "peak": 0.02268853
+          },
+          "room": {
+            "rms": 0.0029869976,
+            "share": -0.15333743,
+            "peak": 0.028641691
+          },
+          "master": {
+            "rms": 0.0019569193,
+            "share": -0.7937932,
+            "peak": 0.02306211
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        1,
+        "explicit",
+        "speakers",
+        0.5699999928474426
+      ],
+      "frozen": [
+        0.5699999928474426,
+        -0.5099999904632568
+      ],
+      "tail": {
+        "rms": 0,
+        "share": 0,
+        "peak": 0
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 18,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 19,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 0.861189,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 34,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "opus",
+      "version": "A",
+      "kind": "blast",
+      "starts": [
+        {
+          "args": [
+            36.909333333333336,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5
+        },
+        {
+          "args": [
+            39.264,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            39.314
+          ],
+          "time": 39.264
+        },
+        {
+          "args": [
+            39.82066666666666
+          ],
+          "time": 39.77066666666666
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.6,
+          "blocks": 78,
+          "source": {
+            "rms": 0.18437895,
+            "share": -0.061942001,
+            "peak": 0.79481459
+          },
+          "dry": {
+            "rms": 0.16106008,
+            "share": -0.7636383,
+            "peak": 0.78782868
+          },
+          "room": {
+            "rms": 0.17111971,
+            "share": -0.061942001,
+            "peak": 0.73765707
+          },
+          "master": {
+            "rms": 0.093878372,
+            "share": -0.7649963,
+            "peak": 0.58176959
+          }
+        },
+        {
+          "label": "move",
+          "frames": [
+            54336,
+            64320
+          ],
+          "x": 0.55,
+          "blocks": 78,
+          "source": {
+            "rms": 0.18979455,
+            "share": -0.061460447,
+            "peak": 0.82671618
+          },
+          "dry": {
+            "rms": 0.16017328,
+            "share": 0.60035066,
+            "peak": 0.77445209
+          },
+          "room": {
+            "rms": 0.17614586,
+            "share": -0.061460447,
+            "peak": 0.76726454
+          },
+          "master": {
+            "rms": 0.16116505,
+            "share": 0.60848019,
+            "peak": 0.78257078
+          }
+        },
+        {
+          "label": "SET",
+          "frames": [
+            75968,
+            85952
+          ],
+          "x": -0.58,
+          "blocks": 78,
+          "source": {
+            "rms": 0.18887535,
+            "share": -0.075993379,
+            "peak": 0.86301011
+          },
+          "dry": {
+            "rms": 0.16189407,
+            "share": -0.78514733,
+            "peak": 0.91162324
+          },
+          "room": {
+            "rms": 0.17529276,
+            "share": -0.075993379,
+            "peak": 0.80094844
+          },
+          "master": {
+            "rms": 0.16297916,
+            "share": -0.78258343,
+            "peak": 0.93018174
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97600,
+            107584
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.19937668,
+            "share": -0.098950163,
+            "peak": 0.72405529
+          },
+          "dry": {
+            "rms": 0.16178752,
+            "share": 0.58450277,
+            "peak": 0.78400755
+          },
+          "room": {
+            "rms": 0.1850389,
+            "share": -0.098950164,
+            "peak": 0.67198628
+          },
+          "master": {
+            "rms": 0.1628563,
+            "share": 0.59046301,
+            "peak": 0.78999174
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119232,
+            129216
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.19218984,
+            "share": -0.026287381,
+            "peak": 0.78038436
+          },
+          "dry": {
+            "rms": 0.16315342,
+            "share": 0.6133402,
+            "peak": 0.92583442
+          },
+          "room": {
+            "rms": 0.1783689,
+            "share": -0.02628738,
+            "peak": 0.72426456
+          },
+          "master": {
+            "rms": 0.16382172,
+            "share": 0.62296785,
+            "peak": 0.9303208
+          }
+        },
+        {
+          "label": "restart",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.51,
+          "blocks": 78,
+          "source": {
+            "rms": 0.18437895,
+            "share": -0.061942001,
+            "peak": 0.79481459
+          },
+          "dry": {
+            "rms": 0.16873007,
+            "share": -0.7613854,
+            "peak": 0.82916236
+          },
+          "room": {
+            "rms": 0.1797302,
+            "share": -0.061942001,
+            "peak": 0.77477491
+          },
+          "master": {
+            "rms": 0.16987601,
+            "share": -0.75869137,
+            "peak": 0.82319409
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        0.5699999928474426
+      ],
+      "frozen": [
+        0.5699999928474426,
+        -0.5099999904632568
+      ],
+      "tail": {
+        "rms": 0,
+        "share": 0,
+        "peak": 0
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.2",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 4,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 5,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.974787,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 6,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "opus",
+      "version": "B",
+      "kind": "blast",
+      "starts": [
+        {
+          "args": [
+            41.458666666666666,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5
+        },
+        {
+          "args": [
+            43.81333333333333,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            43.86333333333333
+          ],
+          "time": 43.81333333333333
+        },
+        {
+          "args": [
+            44.364666666666665
+          ],
+          "time": 44.31466666666667
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.6,
+          "blocks": 78,
+          "source": {
+            "rms": 0.18488892,
+            "share": -0.062177907,
+            "peak": 0.79481459
+          },
+          "dry": {
+            "rms": 0.16109643,
+            "share": -0.76353006,
+            "peak": 0.78782868
+          },
+          "room": {
+            "rms": 0.171593,
+            "share": -0.062177907,
+            "peak": 0.73765707
+          },
+          "master": {
+            "rms": 0.094020222,
+            "share": -0.76603801,
+            "peak": 0.58592415
+          }
+        },
+        {
+          "label": "move",
+          "frames": [
+            54336,
+            64320
+          ],
+          "x": 0.55,
+          "blocks": 78,
+          "source": {
+            "rms": 0.19010804,
+            "share": -0.062570976,
+            "peak": 0.82671618
+          },
+          "dry": {
+            "rms": 0.15869853,
+            "share": 0.61207982,
+            "peak": 0.77445209
+          },
+          "room": {
+            "rms": 0.1764368,
+            "share": -0.062570976,
+            "peak": 0.76726454
+          },
+          "master": {
+            "rms": 0.1596853,
+            "share": 0.6206559,
+            "peak": 0.78257078
+          }
+        },
+        {
+          "label": "SET",
+          "frames": [
+            75968,
+            85952
+          ],
+          "x": -0.58,
+          "blocks": 78,
+          "source": {
+            "rms": 0.18825603,
+            "share": -0.078398277,
+            "peak": 0.86301011
+          },
+          "dry": {
+            "rms": 0.16244763,
+            "share": -0.78583037,
+            "peak": 0.91162324
+          },
+          "room": {
+            "rms": 0.17471797,
+            "share": -0.078398277,
+            "peak": 0.80094844
+          },
+          "master": {
+            "rms": 0.16343391,
+            "share": -0.78430992,
+            "peak": 0.93018174
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97600,
+            107584
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.19894339,
+            "share": -0.10196156,
+            "peak": 0.72405529
+          },
+          "dry": {
+            "rms": 0.16152306,
+            "share": 0.58547885,
+            "peak": 0.78400755
+          },
+          "room": {
+            "rms": 0.18463677,
+            "share": -0.10196156,
+            "peak": 0.67198628
+          },
+          "master": {
+            "rms": 0.16258633,
+            "share": 0.59161591,
+            "peak": 0.78999174
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119232,
+            129216
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.19253597,
+            "share": -0.033339587,
+            "peak": 0.78038436
+          },
+          "dry": {
+            "rms": 0.16287846,
+            "share": 0.61165425,
+            "peak": 0.92583442
+          },
+          "room": {
+            "rms": 0.17869013,
+            "share": -0.033339586,
+            "peak": 0.72426456
+          },
+          "master": {
+            "rms": 0.16362888,
+            "share": 0.62154252,
+            "peak": 0.9303208
+          }
+        },
+        {
+          "label": "restart",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.51,
+          "blocks": 78,
+          "source": {
+            "rms": 0.18437895,
+            "share": -0.061942001,
+            "peak": 0.79481459
+          },
+          "dry": {
+            "rms": 0.16873007,
+            "share": -0.7613854,
+            "peak": 0.82916236
+          },
+          "room": {
+            "rms": 0.1797302,
+            "share": -0.061942001,
+            "peak": 0.77477491
+          },
+          "master": {
+            "rms": 0.16988311,
+            "share": -0.75886798,
+            "peak": 0.82331496
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        0.5699999928474426
+      ],
+      "frozen": [
+        0.5699999928474426,
+        -0.5099999904632568
+      ],
+      "tail": {
+        "rms": 0,
+        "share": 0,
+        "peak": 0
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.2",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 4,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 5,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.974787,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 6,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "mp3",
+      "version": "A",
+      "kind": 0.57,
+      "starts": [
+        {
+          "args": [
+            46.088,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            53.641999999999996
+          ],
+          "time": 53.592
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "dry": {
+            "rms": 0.0023473373,
+            "share": 0.77120122,
+            "peak": 0.02635031
+          },
+          "room": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "master": {
+            "rms": 0.0011154109,
+            "share": 0.76123125,
+            "peak": 0.010812756
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97728,
+            107712
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "dry": {
+            "rms": 0.0045214675,
+            "share": -0.22184121,
+            "peak": 0.027517693
+          },
+          "room": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "master": {
+            "rms": 0.0045478609,
+            "share": -0.20172596,
+            "peak": 0.027275966
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119360,
+            129344
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "dry": {
+            "rms": 0.005796814,
+            "share": 0.26031244,
+            "peak": 0.038211312
+          },
+          "room": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "master": {
+            "rms": 0.0059072737,
+            "share": 0.27502951,
+            "peak": 0.038050883
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        0.5699999928474426
+      ],
+      "loop": {
+        "blocks": 2718,
+        "source": {
+          "rms": 0.0066748713,
+          "share": -0.16033867,
+          "peak": 0.11810281
+        },
+        "dry": {
+          "rms": 0.0056053904,
+          "share": 0.44564287,
+          "peak": 0.11558492
+        },
+        "room": {
+          "rms": 0.0066625555,
+          "share": -0.16132978,
+          "peak": 0.11810281
+        },
+        "master": {
+          "rms": 0.0056056617,
+          "share": 0.45491565,
+          "peak": 0.11677719
+        },
+        "spread": {
+          "count": 69,
+          "min": -0.4231893823363288,
+          "max": 0.7756777824154477,
+          "wrong": 5
+        }
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            0.57,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "mp3",
+      "version": "B",
+      "kind": 0.57,
+      "starts": [
+        {
+          "args": [
+            53.962666666666664,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            61.51933333333333
+          ],
+          "time": 61.46933333333333
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "dry": {
+            "rms": 0.0021701568,
+            "share": 0.79509996,
+            "peak": 0.023366483
+          },
+          "room": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "master": {
+            "rms": 0.0010537225,
+            "share": 0.79910759,
+            "peak": 0.012804411
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97728,
+            107712
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "dry": {
+            "rms": 0.0043720569,
+            "share": 0.37511098,
+            "peak": 0.032461137
+          },
+          "room": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "master": {
+            "rms": 0.0044216696,
+            "share": 0.3945605,
+            "peak": 0.032846794
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119360,
+            129344
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "dry": {
+            "rms": 0.0058115299,
+            "share": 0.34691618,
+            "peak": 0.044080477
+          },
+          "room": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "master": {
+            "rms": 0.0059203372,
+            "share": 0.35872291,
+            "peak": 0.043920048
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        1,
+        "explicit",
+        "speakers",
+        0.5699999928474426
+      ],
+      "loop": {
+        "blocks": 2718,
+        "source": {
+          "rms": 0.0066748713,
+          "share": -0.16033867,
+          "peak": 0.11810281
+        },
+        "dry": {
+          "rms": 0.0056258976,
+          "share": 0.54979246,
+          "peak": 0.1127169
+        },
+        "room": {
+          "rms": 0.0066625555,
+          "share": -0.16132978,
+          "peak": 0.11810281
+        },
+        "master": {
+          "rms": 0.0056524333,
+          "share": 0.56190243,
+          "peak": 0.11330071
+        },
+        "spread": {
+          "count": 69,
+          "min": 0.29924980837318266,
+          "max": 0.7956679424298654,
+          "wrong": 0
+        }
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            0.57,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "mp3",
+      "version": "A",
+      "kind": -0.57,
+      "starts": [
+        {
+          "args": [
+            61.81066666666667,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            64.21533333333333
+          ],
+          "time": 64.16533333333334
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "dry": {
+            "rms": 0.0026429359,
+            "share": -0.82954179,
+            "peak": 0.035252083
+          },
+          "room": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "master": {
+            "rms": 0.0012946491,
+            "share": -0.84377719,
+            "peak": 0.0172887
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97728,
+            107712
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "dry": {
+            "rms": 0.0052691493,
+            "share": -0.83118452,
+            "peak": 0.044097032
+          },
+          "room": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "master": {
+            "rms": 0.0052355464,
+            "share": -0.81433171,
+            "peak": 0.044163845
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119360,
+            129344
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "dry": {
+            "rms": 0.0060251539,
+            "share": -0.43576016,
+            "peak": 0.050556466
+          },
+          "room": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "master": {
+            "rms": 0.0061447993,
+            "share": -0.41355505,
+            "peak": 0.049937926
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        -0.5699999928474426
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.57,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "mp3",
+      "version": "B",
+      "kind": -0.57,
+      "starts": [
+        {
+          "args": [
+            64.50666666666666,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            66.91133333333333
+          ],
+          "time": 66.86133333333333
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "dry": {
+            "rms": 0.0021678465,
+            "share": -0.80121411,
+            "peak": 0.023508959
+          },
+          "room": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "master": {
+            "rms": 0.0010531275,
+            "share": -0.80289007,
+            "peak": 0.013037444
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97728,
+            107712
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "dry": {
+            "rms": 0.0043817646,
+            "share": -0.37646709,
+            "peak": 0.032459617
+          },
+          "room": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "master": {
+            "rms": 0.0043755873,
+            "share": -0.34239497,
+            "peak": 0.032387894
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119360,
+            129344
+          ],
+          "x": -0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "dry": {
+            "rms": 0.0058145625,
+            "share": -0.3465533,
+            "peak": 0.044072643
+          },
+          "room": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "master": {
+            "rms": 0.005942513,
+            "share": -0.3283045,
+            "peak": 0.043579441
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        1,
+        "explicit",
+        "speakers",
+        -0.5699999928474426
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.57,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "mp3",
+      "version": "A",
+      "kind": 0,
+      "starts": [
+        {
+          "args": [
+            67.192,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            69.59666666666666
+          ],
+          "time": 69.54666666666667
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0033493735,
+            "share": -0.15518034,
+            "peak": 0.030830706
+          },
+          "dry": {
+            "rms": 0.0022187511,
+            "share": -0.22120426,
+            "peak": 0.021418
+          },
+          "room": {
+            "rms": 0.0033493735,
+            "share": -0.15518034,
+            "peak": 0.030830706
+          },
+          "master": {
+            "rms": 0.0010782509,
+            "share": -0.25087115,
+            "peak": 0.013330526
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97728,
+            107712
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0047927451,
+            "share": -0.47437372,
+            "peak": 0.040406432
+          },
+          "dry": {
+            "rms": 0.0051534381,
+            "share": -0.59445324,
+            "peak": 0.036972523
+          },
+          "room": {
+            "rms": 0.0047927451,
+            "share": -0.47437372,
+            "peak": 0.040406432
+          },
+          "master": {
+            "rms": 0.0051474509,
+            "share": -0.57716117,
+            "peak": 0.036712516
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119360,
+            129344
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0057349915,
+            "share": -0.13499002,
+            "peak": 0.051262885
+          },
+          "dry": {
+            "rms": 0.0059996084,
+            "share": -0.10674386,
+            "peak": 0.040146537
+          },
+          "room": {
+            "rms": 0.0057349915,
+            "share": -0.13499002,
+            "peak": 0.051262885
+          },
+          "master": {
+            "rms": 0.0061054257,
+            "share": -0.08493848,
+            "peak": 0.040091295
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        0
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            0,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "mp3",
+      "version": "B",
+      "kind": 0,
+      "starts": [
+        {
+          "args": [
+            69.88533333333334,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            72.29266666666666
+          ],
+          "time": 72.24266666666666
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "dry": {
+            "rms": 0.0019130962,
+            "share": 0,
+            "peak": 0.016187279
+          },
+          "room": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "master": {
+            "rms": 0.00094171301,
+            "share": 0.0042354467,
+            "peak": 0.01003712
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97728,
+            107712
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "dry": {
+            "rms": 0.0045801852,
+            "share": 0,
+            "peak": 0.028068285
+          },
+          "room": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "master": {
+            "rms": 0.0045959752,
+            "share": 0.028029358,
+            "peak": 0.028550938
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119360,
+            129344
+          ],
+          "x": 0,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "dry": {
+            "rms": 0.0060662348,
+            "share": 0,
+            "peak": 0.035701264
+          },
+          "room": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "master": {
+            "rms": 0.0061733523,
+            "share": 0.018942259,
+            "peak": 0.035837069
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        1,
+        "explicit",
+        "speakers",
+        0
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            0,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "mp3",
+      "version": "A",
+      "kind": "pour",
+      "starts": [
+        {
+          "args": [
+            72.58133333333333,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        },
+        {
+          "args": [
+            75.21866666666666,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            75.26866666666666
+          ],
+          "time": 75.21866666666666
+        },
+        {
+          "args": [
+            76.04733333333333
+          ],
+          "time": 75.99733333333333
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.6,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "dry": {
+            "rms": 0.0026512306,
+            "share": -0.83075898,
+            "peak": 0.035555072
+          },
+          "room": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "master": {
+            "rms": 0.0012986778,
+            "share": -0.84459955,
+            "peak": 0.01730199
+          }
+        },
+        {
+          "label": "move",
+          "frames": [
+            54336,
+            64320
+          ],
+          "x": 0.55,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0075668401,
+            "share": -0.12912039,
+            "peak": 0.093826905
+          },
+          "dry": {
+            "rms": 0.005196027,
+            "share": 0.70741513,
+            "peak": 0.07454358
+          },
+          "room": {
+            "rms": 0.0075668401,
+            "share": -0.12912039,
+            "peak": 0.093826905
+          },
+          "master": {
+            "rms": 0.0051725812,
+            "share": 0.71618548,
+            "peak": 0.074609712
+          }
+        },
+        {
+          "label": "SET",
+          "frames": [
+            75968,
+            85952
+          ],
+          "x": -0.58,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0031257242,
+            "share": -0.34662794,
+            "peak": 0.060805745
+          },
+          "dry": {
+            "rms": 0.0025773429,
+            "share": -0.88301951,
+            "peak": 0.059188031
+          },
+          "room": {
+            "rms": 0.0031257242,
+            "share": -0.34662794,
+            "peak": 0.060805745
+          },
+          "master": {
+            "rms": 0.0025874407,
+            "share": -0.87415717,
+            "peak": 0.058998168
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97728,
+            107712
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "dry": {
+            "rms": 0.0045214676,
+            "share": -0.22184125,
+            "peak": 0.027517691
+          },
+          "room": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "master": {
+            "rms": 0.004547861,
+            "share": -0.20172601,
+            "peak": 0.027275965
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119360,
+            129344
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "dry": {
+            "rms": 0.005796814,
+            "share": 0.26031245,
+            "peak": 0.038211312
+          },
+          "room": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "master": {
+            "rms": 0.0059072737,
+            "share": 0.27502951,
+            "peak": 0.038050883
+          }
+        },
+        {
+          "label": "restart",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.51,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "dry": {
+            "rms": 0.0022678599,
+            "share": -0.8332262,
+            "peak": 0.029682338
+          },
+          "room": {
+            "rms": 0.0028955313,
+            "share": -0.15264447,
+            "peak": 0.026551064
+          },
+          "master": {
+            "rms": 0.002280636,
+            "share": -0.83139341,
+            "peak": 0.029853547
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        0.5699999928474426
+      ],
+      "frozen": [
+        0.5699999928474426,
+        -0.5099999904632568
+      ],
+      "tail": {
+        "rms": 0,
+        "share": 0,
+        "peak": 0
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 18,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 19,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 0.861189,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 34,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "mp3",
+      "version": "B",
+      "kind": "pour",
+      "starts": [
+        {
+          "args": [
+            77.69333333333333,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        },
+        {
+          "args": [
+            80.328,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            80.378
+          ],
+          "time": 80.328
+        },
+        {
+          "args": [
+            81.15933333333334
+          ],
+          "time": 81.10933333333334
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.6,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "dry": {
+            "rms": 0.0021740627,
+            "share": -0.80255773,
+            "peak": 0.023519434
+          },
+          "room": {
+            "rms": 0.0033622483,
+            "share": -0.15264447,
+            "peak": 0.030830706
+          },
+          "master": {
+            "rms": 0.0010561511,
+            "share": -0.80389189,
+            "peak": 0.013049937
+          }
+        },
+        {
+          "label": "move",
+          "frames": [
+            54336,
+            64320
+          ],
+          "x": 0.55,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0075668401,
+            "share": -0.12912039,
+            "peak": 0.093826905
+          },
+          "dry": {
+            "rms": 0.0051337368,
+            "share": 0.76526508,
+            "peak": 0.08157476
+          },
+          "room": {
+            "rms": 0.0075668401,
+            "share": -0.12912039,
+            "peak": 0.093826905
+          },
+          "master": {
+            "rms": 0.0050977747,
+            "share": 0.7685542,
+            "peak": 0.080893777
+          }
+        },
+        {
+          "label": "SET",
+          "frames": [
+            75968,
+            85952
+          ],
+          "x": -0.58,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0031257242,
+            "share": -0.34662794,
+            "peak": 0.060805745
+          },
+          "dry": {
+            "rms": 0.0018666556,
+            "share": -0.80286022,
+            "peak": 0.03655022
+          },
+          "room": {
+            "rms": 0.0031257242,
+            "share": -0.34662794,
+            "peak": 0.060805745
+          },
+          "master": {
+            "rms": 0.0018843343,
+            "share": -0.78554273,
+            "peak": 0.036388326
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97728,
+            107712
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "dry": {
+            "rms": 0.0043720569,
+            "share": 0.37511098,
+            "peak": 0.032461137
+          },
+          "room": {
+            "rms": 0.0047922026,
+            "share": -0.47452256,
+            "peak": 0.040406432
+          },
+          "master": {
+            "rms": 0.0044216696,
+            "share": 0.3945605,
+            "peak": 0.032846794
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119360,
+            129344
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "dry": {
+            "rms": 0.0058115299,
+            "share": 0.34691618,
+            "peak": 0.044080477
+          },
+          "room": {
+            "rms": 0.0065799476,
+            "share": -0.13988163,
+            "peak": 0.053182684
+          },
+          "master": {
+            "rms": 0.0059203372,
+            "share": 0.35872291,
+            "peak": 0.043920048
+          }
+        },
+        {
+          "label": "restart",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.51,
+          "blocks": 78,
+          "source": {
+            "rms": 0.0033493735,
+            "share": -0.15518034,
+            "peak": 0.030830706
+          },
+          "dry": {
+            "rms": 0.001869083,
+            "share": -0.7963945,
+            "peak": 0.020268977
+          },
+          "room": {
+            "rms": 0.0028844437,
+            "share": -0.15518034,
+            "peak": 0.026551064
+          },
+          "master": {
+            "rms": 0.0018853031,
+            "share": -0.79364244,
+            "peak": 0.020442961
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        1,
+        "explicit",
+        "speakers",
+        0.5699999928474426
+      ],
+      "frozen": [
+        0.5699999928474426,
+        -0.5099999904632568
+      ],
+      "tail": {
+        "rms": 0,
+        "share": 0,
+        "peak": 0
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 18,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 19,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 0.861189,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 34,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "mp3",
+      "version": "A",
+      "kind": "blast",
+      "starts": [
+        {
+          "args": [
+            82.81333333333333,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5
+        },
+        {
+          "args": [
+            85.168,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            85.218
+          ],
+          "time": 85.168
+        },
+        {
+          "args": [
+            85.722
+          ],
+          "time": 85.672
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.6,
+          "blocks": 78,
+          "source": {
+            "rms": 0.17920411,
+            "share": -0.0645654,
+            "peak": 0.76055735
+          },
+          "dry": {
+            "rms": 0.15663525,
+            "share": -0.76264897,
+            "peak": 0.75523961
+          },
+          "room": {
+            "rms": 0.166317,
+            "share": -0.0645654,
+            "peak": 0.70586342
+          },
+          "master": {
+            "rms": 0.091407202,
+            "share": -0.76370763,
+            "peak": 0.54251873
+          }
+        },
+        {
+          "label": "move",
+          "frames": [
+            54336,
+            64320
+          ],
+          "x": 0.55,
+          "blocks": 78,
+          "source": {
+            "rms": 0.18485131,
+            "share": -0.054554941,
+            "peak": 0.71335649
+          },
+          "dry": {
+            "rms": 0.15599478,
+            "share": 0.60950085,
+            "peak": 0.76978469
+          },
+          "room": {
+            "rms": 0.1715581,
+            "share": -0.054554941,
+            "peak": 0.66205686
+          },
+          "master": {
+            "rms": 0.15693529,
+            "share": 0.61763964,
+            "peak": 0.77543384
+          }
+        },
+        {
+          "label": "SET",
+          "frames": [
+            75968,
+            85952
+          ],
+          "x": -0.58,
+          "blocks": 78,
+          "source": {
+            "rms": 0.1833551,
+            "share": -0.082325696,
+            "peak": 0.74072754
+          },
+          "dry": {
+            "rms": 0.15688449,
+            "share": -0.79288681,
+            "peak": 0.82939637
+          },
+          "room": {
+            "rms": 0.17016948,
+            "share": -0.082325695,
+            "peak": 0.68745959
+          },
+          "master": {
+            "rms": 0.15791589,
+            "share": -0.79050191,
+            "peak": 0.8201195
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97728,
+            107712
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.19438951,
+            "share": -0.099944231,
+            "peak": 0.76688141
+          },
+          "dry": {
+            "rms": 0.15873295,
+            "share": 0.58881123,
+            "peak": 0.81602442
+          },
+          "room": {
+            "rms": 0.18041038,
+            "share": -0.099944231,
+            "peak": 0.71173269
+          },
+          "master": {
+            "rms": 0.15982685,
+            "share": 0.59386107,
+            "peak": 0.82072204
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119360,
+            129344
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.18713767,
+            "share": -0.028664844,
+            "peak": 0.76122355
+          },
+          "dry": {
+            "rms": 0.15916118,
+            "share": 0.61219505,
+            "peak": 0.73835164
+          },
+          "room": {
+            "rms": 0.17368004,
+            "share": -0.028664844,
+            "peak": 0.7064817
+          },
+          "master": {
+            "rms": 0.15982297,
+            "share": 0.62174633,
+            "peak": 0.7487759
+          }
+        },
+        {
+          "label": "restart",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.51,
+          "blocks": 78,
+          "source": {
+            "rms": 0.17920411,
+            "share": -0.0645654,
+            "peak": 0.76055735
+          },
+          "dry": {
+            "rms": 0.16408837,
+            "share": -0.76033581,
+            "peak": 0.79195362
+          },
+          "room": {
+            "rms": 0.17468583,
+            "share": -0.064565399,
+            "peak": 0.74138141
+          },
+          "master": {
+            "rms": 0.16525236,
+            "share": -0.75775348,
+            "peak": 0.79083455
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        0.5699999928474426
+      ],
+      "frozen": [
+        0.5699999928474426,
+        -0.5099999904632568
+      ],
+      "tail": {
+        "rms": 0,
+        "share": 0,
+        "peak": 0
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.2",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 4,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 5,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.974787,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 6,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    },
+    {
+      "codec": "mp3",
+      "version": "B",
+      "kind": "blast",
+      "starts": [
+        {
+          "args": [
+            87.384,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5
+        },
+        {
+          "args": [
+            89.744,
+            0.5
+          ],
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            89.794
+          ],
+          "time": 89.744
+        },
+        {
+          "args": [
+            90.298
+          ],
+          "time": 90.248
+        }
+      ],
+      "windows": [
+        {
+          "label": "early",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.6,
+          "blocks": 78,
+          "source": {
+            "rms": 0.17920411,
+            "share": -0.0645654,
+            "peak": 0.76055735
+          },
+          "dry": {
+            "rms": 0.15663525,
+            "share": -0.76264897,
+            "peak": 0.75523961
+          },
+          "room": {
+            "rms": 0.166317,
+            "share": -0.0645654,
+            "peak": 0.70586342
+          },
+          "master": {
+            "rms": 0.091407202,
+            "share": -0.76370763,
+            "peak": 0.54251873
+          }
+        },
+        {
+          "label": "move",
+          "frames": [
+            54336,
+            64320
+          ],
+          "x": 0.55,
+          "blocks": 78,
+          "source": {
+            "rms": 0.18485131,
+            "share": -0.054554941,
+            "peak": 0.71335649
+          },
+          "dry": {
+            "rms": 0.15599478,
+            "share": 0.60950085,
+            "peak": 0.76978469
+          },
+          "room": {
+            "rms": 0.1715581,
+            "share": -0.054554941,
+            "peak": 0.66205686
+          },
+          "master": {
+            "rms": 0.15693529,
+            "share": 0.61763964,
+            "peak": 0.77543384
+          }
+        },
+        {
+          "label": "SET",
+          "frames": [
+            75968,
+            85952
+          ],
+          "x": -0.58,
+          "blocks": 78,
+          "source": {
+            "rms": 0.1833551,
+            "share": -0.082325696,
+            "peak": 0.74072754
+          },
+          "dry": {
+            "rms": 0.15688449,
+            "share": -0.79288681,
+            "peak": 0.82939643
+          },
+          "room": {
+            "rms": 0.17016948,
+            "share": -0.082325695,
+            "peak": 0.68745959
+          },
+          "master": {
+            "rms": 0.15791589,
+            "share": -0.79050191,
+            "peak": 0.82011956
+          }
+        },
+        {
+          "label": "target",
+          "frames": [
+            97728,
+            107712
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.19438951,
+            "share": -0.099944231,
+            "peak": 0.76688141
+          },
+          "dry": {
+            "rms": 0.15873295,
+            "share": 0.58881123,
+            "peak": 0.81602442
+          },
+          "room": {
+            "rms": 0.18041038,
+            "share": -0.099944231,
+            "peak": 0.71173269
+          },
+          "master": {
+            "rms": 0.15982685,
+            "share": 0.59386107,
+            "peak": 0.82072204
+          }
+        },
+        {
+          "label": "later",
+          "frames": [
+            119360,
+            129344
+          ],
+          "x": 0.57,
+          "blocks": 78,
+          "source": {
+            "rms": 0.18713767,
+            "share": -0.028664844,
+            "peak": 0.76122355
+          },
+          "dry": {
+            "rms": 0.15916118,
+            "share": 0.61219506,
+            "peak": 0.73835176
+          },
+          "room": {
+            "rms": 0.17368004,
+            "share": -0.028664844,
+            "peak": 0.7064817
+          },
+          "master": {
+            "rms": 0.15982297,
+            "share": 0.62174633,
+            "peak": 0.7487759
+          }
+        },
+        {
+          "label": "restart",
+          "frames": [
+            32704,
+            42688
+          ],
+          "x": -0.51,
+          "blocks": 78,
+          "source": {
+            "rms": 0.17986689,
+            "share": -0.063767212,
+            "peak": 0.76055735
+          },
+          "dry": {
+            "rms": 0.16416508,
+            "share": -0.76036835,
+            "peak": 0.79195362
+          },
+          "room": {
+            "rms": 0.17533191,
+            "share": -0.063767211,
+            "peak": 0.74138141
+          },
+          "master": {
+            "rms": 0.16535726,
+            "share": -0.75754519,
+            "peak": 0.79053324
+          }
+        }
+      ],
+      "panner": [
+        "HRTF",
+        2,
+        "clamped-max",
+        "speakers",
+        0.5699999928474426
+      ],
+      "frozen": [
+        0.5699999928474426,
+        -0.5099999904632568
+      ],
+      "tail": {
+        "rms": 0,
+        "share": 0,
+        "peak": 0
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.2",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 4,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 5,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.974787,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 6,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "limiter": "on"
+    }
+  ],
+  "pairs": [
+    {
+      "codec": "opus",
+      "kind": 0.57,
+      "sameEvents": true,
+      "sourceDelta": 0.006926929999999998,
+      "roomDelta": 0.006926929999999998,
+      "roomRmsDelta": 0.0003260507000000003,
+      "dryDelta": 0.5662700900000001,
+      "loopDb": -0.016628008383505245
+    },
+    {
+      "codec": "opus",
+      "kind": -0.57,
+      "sameEvents": true,
+      "sourceDelta": 0,
+      "roomDelta": 0,
+      "roomRmsDelta": 0,
+      "dryDelta": 0.44537136999999993
+    },
+    {
+      "codec": "opus",
+      "kind": 0,
+      "sameEvents": true,
+      "sourceDelta": 0,
+      "roomDelta": 0,
+      "roomRmsDelta": 0,
+      "dryDelta": 0.5784413
+    },
+    {
+      "codec": "opus",
+      "kind": "pour",
+      "sameEvents": true,
+      "sourceDelta": 0,
+      "roomDelta": 0,
+      "roomRmsDelta": 0,
+      "dryDelta": 0.57136822
+    },
+    {
+      "codec": "opus",
+      "kind": "blast",
+      "sameEvents": true,
+      "sourceDelta": 0.007052205999999998,
+      "roomDelta": 0.007052205999999998,
+      "roomRmsDelta": 0.0005747899999999917,
+      "dryDelta": 0.011729160000000016
+    },
+    {
+      "codec": "mp3",
+      "kind": 0.57,
+      "sameEvents": true,
+      "sourceDelta": 0,
+      "roomDelta": 0,
+      "roomRmsDelta": 0,
+      "dryDelta": 0.59695219,
+      "loopDb": 0.03171915348177094
+    },
+    {
+      "codec": "mp3",
+      "kind": -0.57,
+      "sameEvents": true,
+      "sourceDelta": 0,
+      "roomDelta": 0,
+      "roomRmsDelta": 0,
+      "dryDelta": 0.45471743
+    },
+    {
+      "codec": "mp3",
+      "kind": 0,
+      "sameEvents": true,
+      "sourceDelta": 0.0048916100000000184,
+      "roomDelta": 0.0048916100000000184,
+      "roomRmsDelta": 0.0008449561000000005,
+      "dryDelta": 0.59445324
+    },
+    {
+      "codec": "mp3",
+      "kind": "pour",
+      "sameEvents": true,
+      "sourceDelta": 0.0025358699999999956,
+      "roomDelta": 0.0025358699999999956,
+      "roomRmsDelta": 0.000011087600000000107,
+      "dryDelta": 0.59695223
+    },
+    {
+      "codec": "mp3",
+      "kind": "blast",
+      "sameEvents": true,
+      "sourceDelta": 0.0007981879999999913,
+      "roomDelta": 0.0007981879999999913,
+      "roomRmsDelta": 0.0006460800000000211,
+      "dryDelta": 0.00003254000000008084
+    }
+  ],
+  "failures": [],
+  "sampleRate": 48000,
+  "pass": true
+}
++ native=0
++ echo tsc=0 vitest=0 native=0
+tsc=0 vitest=0 native=0
++ exit 0
+
+real	1m59.318s
+user	0m29.270s
+sys	0m3.188s
+result=0
