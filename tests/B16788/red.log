@@ -1,0 +1,130 @@
+
+ RUN  v4.1.12 /home/user/workspace/joint
+
+stdout | tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start
+{
+  head: [32m'A4.07'[39m,
+  reply: [32m'A4.09'[39m,
+  leadTicks: [33m124[39m,
+  ready: [33mfalse[39m,
+  decoded: [ [32m'decode-test'[39m, [32m'E1.04'[39m, [32m'A4.07'[39m, [32m'A4.09'[39m ],
+  starts: [ { when: [33m1.6666666666666667[39m, offset: [33m0[39m } ],
+  waiting: [33m1[39m
+}
+
+stdout | tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start
+{
+  head: [32m'A10.22'[39m,
+  reply: [32m'A10.22a'[39m,
+  leadTicks: [33m195[39m,
+  ready: [33mfalse[39m,
+  decoded: [ [32m'decode-test'[39m, [32m'E1.04'[39m, [32m'A10.22'[39m, [32m'A10.22a'[39m ],
+  starts: [ { when: [33m1.6666666666666667[39m, offset: [33m0[39m } ],
+  waiting: [33m1[39m
+}
+
+ × |unit| tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start 151ms
+   → expected false to be true // Object.is equality
+ × |unit| tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start 5ms
+   → expected false to be true // Object.is equality
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: full 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: cut 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: silent 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: capture 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: hidden 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: stand 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: other 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A12.09 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A13.01 3ms
+ × |unit| tests/B16788/lead.test.ts > a speculative large result cannot displace the opener or poison readiness 4ms
+   → expected [] to have a length of 1 but got +0
+ × |unit| tests/B16788/lead.test.ts > a speculative reject result cannot displace the opener or poison readiness 5ms
+   → expected [] to have a length of 1 but got +0
+ × |unit| tests/B16788/lead.test.ts > a pending decode joins actual demand once without holding the page 4ms
+   → expected 'A4.07' to be 'A4.09' // Object.is equality
+ × |unit| tests/B16788/lead.test.ts > ordinary demand takes its space back before any real line is evicted 3ms
+   → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start
+ FAIL  |unit| tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ tests/B16788/lead.test.ts:97:19
+     95|     console.log({ head, reply, leadTicks:due-100, ready, decoded, star…
+     96|       waiting:s.stats().player!.waitingForFile });
+     97|     expect(ready).toBe(true);
+       |                   ^
+     98|     expect(audio.starts.at(-1)!.started).toEqual({ when:due/hz, offset…
+     99|     expect(s.stats().player!.waitingForFile).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |unit| tests/B16788/lead.test.ts > a speculative large result cannot displace the opener or poison readiness
+ FAIL  |unit| tests/B16788/lead.test.ts > a speculative reject result cannot displace the opener or poison readiness
+AssertionError: expected [] to have a length of 1 but got +0
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+ ❯ tests/B16788/lead.test.ts:116:50
+    114|   it("a speculative "+mode+" result cannot displace the opener or pois…
+    115|     const { s, decoded } = await setup("A4.07","A4.09",mode);
+    116|     expect(decoded.filter(id => id === "A4.09")).toHaveLength(1);
+       |                                                  ^
+    117|     expect(s.isLineLoaded("A4.09")).toBe(false);
+    118|     expect(s.isLineLoaded("A4.07")).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |unit| tests/B16788/lead.test.ts > a pending decode joins actual demand once without holding the page
+AssertionError: expected 'A4.07' to be 'A4.09' // Object.is equality
+
+Expected: [32m"A4.0[7m9[27m"[39m
+Received: [31m"A4.0[7m7[27m"[39m
+
+ ❯ tests/B16788/lead.test.ts:122:26
+    120| it("a pending decode joins actual demand once without holding the page…
+    121|   const { s, decoded, release, answer } = await setup("A4.07","A4.09",…
+    122|   expect(decoded.at(-1)).toBe("A4.09");
+       |                          ^
+    123|   answer();
+    124|   expect(s.stats().player!.waitingForFile).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |unit| tests/B16788/lead.test.ts > ordinary demand takes its space back before any real line is evicted
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ tests/B16788/lead.test.ts:132:35
+    130| it("ordinary demand takes its space back before any real line is evict…
+    131|   const { s } = await setup("A4.07","A4.09","yield");
+    132|   expect(s.isLineLoaded("A4.09")).toBe(true);
+       |                                   ^
+    133|   s.want(["E1.03"]);
+    134|   await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 9 passed (15)
+   Start at  10:18:52
+   Duration  3.25s (transform 2.23s, setup 0ms, import 2.87s, tests 204ms, environment 0ms)
+

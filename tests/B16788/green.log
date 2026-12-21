@@ -1,0 +1,54 @@
+
+ RUN  v4.1.12 /home/user/workspace/joint
+
+stdout | tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start
+{
+  head: [32m'A4.07'[39m,
+  reply: [32m'A4.09'[39m,
+  leadTicks: [33m124[39m,
+  ready: [33mtrue[39m,
+  decoded: [ [32m'decode-test'[39m, [32m'E1.04'[39m, [32m'A4.07'[39m, [32m'A4.09'[39m ],
+  starts: [
+    { when: [33m1.6666666666666667[39m, offset: [33m0[39m },
+    { when: [33m3.7333333333333334[39m, offset: [33m0[39m }
+  ],
+  waiting: [33m0[39m
+}
+
+stdout | tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start
+{
+  head: [32m'A10.22'[39m,
+  reply: [32m'A10.22a'[39m,
+  leadTicks: [33m195[39m,
+  ready: [33mtrue[39m,
+  decoded: [ [32m'decode-test'[39m, [32m'E1.04'[39m, [32m'A10.22'[39m, [32m'A10.22a'[39m ],
+  starts: [
+    { when: [33m1.6666666666666667[39m, offset: [33m0[39m },
+    { when: [33m4.916666666666667[39m, offset: [33m0[39m }
+  ],
+  waiting: [33m0[39m
+}
+
+ ✓ |unit| tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start 146ms
+ ✓ |unit| tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start 5ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: full 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: cut 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: silent 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: capture 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: hidden 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: stand 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: other 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A12.09 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A13.01 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > a speculative large result cannot displace the opener or poison readiness 5ms
+ ✓ |unit| tests/B16788/lead.test.ts > a speculative reject result cannot displace the opener or poison readiness 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > a pending decode joins actual demand once without holding the page 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > ordinary demand takes its space back before any real line is evicted 4ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  10:19:15
+   Duration  3.28s (transform 2.28s, setup 0ms, import 2.91s, tests 202ms, environment 0ms)
+
+vitest=0
+tsc=0

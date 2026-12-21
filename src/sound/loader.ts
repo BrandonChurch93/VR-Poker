@@ -42,7 +42,8 @@
 // Nothing here times the game: a line's length is the measured length in the list, whether or not
 // its file has arrived.
 import { config as theConfig, type ShowcaseConfig } from "../core/config";
-import { LINE } from "../talk/data";
+import type { SpokenLine } from "../core/world";
+import { LINE, MOMENT_OF_ENTRY, REPLIES } from "../talk/data";
 import type { BufferLike } from "./audio-types";
 import { SOUND } from "./book";
 import { allowedGestures, matches, type Acceptance } from "./gesture-approval";
@@ -528,7 +529,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     if (ended && decodedLineBytes > lineBudget) trim(keep);
   };
   /** Decodes a fetched line. Asked twice while it runs, it is one decode. */
-  const decodeLine = (key: string, id: string, url: string, makeRoom: boolean, prospect?: Acceptance): Promise<void> => {
+  const decodeLine = (key: string, id: string, url: string, makeRoom: boolean, prospect?: () => boolean): Promise<void> => {
     if (deps.letGo?.() === true) return Promise.resolve();
     const running = decoding.get(key);
     if (running) return running;
@@ -545,7 +546,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
           // A real demand can arrive while the speculative decoder runs.
           // Never displace its bytes; recheck the actual channels and frames.
           const bytes = sizeOf(buffer);
-          if (!Number.isSafeInteger(bytes) || bytes <= 0 || !matches(manifest, prospect) ||
+          if (!Number.isSafeInteger(bytes) || bytes <= 0 || !prospect() ||
               decodedLineBytes + expected + bytes > lineBudget || decoding.size !== 1 ||
               demanding || inFlight.size || queue.length) return;
           borrowed.add(key);
@@ -1197,7 +1198,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
 
   // Only the live, post-sync idle gap. No fetch, want, hold, timer or
   // continuation. A later draw may try the next cut, never this one again.
-  const readSlack = () => {
+  const triedReplies = new Set<string>();
+  const readSlack = (speaking: readonly SpokenLine[], tick: number) => {
     const rate = options.decodedLineBytesPerSecond;
     if (!begun || !result?.set || !rate || !Number.isFinite(rate) || rate <= 0 || !Number.isFinite(lineBudget) ||
         buttonLeft || queue.length || running || demanding || inFlight.size || decoding.size ||
@@ -1208,7 +1210,29 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       const piece = manifest.items[a.id].pieces[0];
       if (decodedLineBytes + expected + Math.ceil(piece.seconds * rate) > lineBudget) continue;
       prospects.splice(prospects.indexOf(a), 1);
-      void decodeLine(key, a.id, urlOfFile(manifest, result.set, piece.file, manifestUrl)!, false, a);
+      void decodeLine(key, a.id, urlOfFile(manifest, result.set, piece.file, manifestUrl)!, false, () => matches(manifest, a));
+      return;
+    }
+    // A reply_to moment follows in the SAME play (talk/engine.ts, raise).
+    // Its first line is outside both linesSetOff and the speaking moment's
+    // own entries. Borrow idle space once, only for a single fixed answer.
+    // Never fetch: waiting -> fetched could affect the talk's choice.
+    for (const line of speaking) {
+      const replies = REPLIES.get(line.lineId);
+      if (replies?.length !== 1 || line.what !== "line" || line.notLoaded || line.cutTick !== null ||
+          line.setOffTick === undefined || line.startTick >= tick || line.endTick <= tick ||
+          fileState(line.lineId) !== "loaded") continue;
+      const home = MOMENT_OF_ENTRY.get(line.lineId), m = replies[0];
+      if (!home || home.id !== line.momentId || m.optional || m.needs.length || m.entries.length !== 1) continue;
+      const e = m.entries[0], key = keyOf(e.id, 0), item = manifest.items[e.id];
+      if (e.kind !== "line" || e.chance !== 1 || e.needs.length || e.nth !== null || e.then ||
+          !e.after.includes(line.lineId) || triedReplies.has(e.id) || state.get(key) !== "fetched" ||
+          wantedAt.has(key) || item?.kind !== "line" || item.pieces.length !== 1) continue;
+      const checked = () => item.timing?.passed === true && item.timing.words.length > 0;
+      const piece = item.pieces[0];
+      if (!checked() || decodedLineBytes + expected + Math.ceil(piece.seconds * rate) > lineBudget) continue;
+      triedReplies.add(e.id);
+      void decodeLine(key, e.id, urlOfFile(manifest, result.set, piece.file, manifestUrl)!, false, checked);
       return;
     }
   };
@@ -1295,8 +1319,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     // Let normal loading run for a second first. Follow its existing rank-one
     // order, including promotions; don't pass an incomplete pack to cherry-pick
     // later options. No want/hold or makeRoom: overflow remains fetched only.
-    readBlockedPrefix(live: boolean) {
-      if (live && prospects.length) readSlack();
+    readBlockedPrefix(live: boolean, speaking: readonly SpokenLine[] = [], tick = 0) {
+      if (live && (prospects.length || speaking.length)) readSlack(speaking, tick);
       if (!live || !begun || buttonLeft || !prefixLeft || !result?.set || !options.packedReady ||
           effectWaits !== TUNING.loaderParallel || running !== effectWaits || deps.letGo?.()) {
         blockedSince = null;
