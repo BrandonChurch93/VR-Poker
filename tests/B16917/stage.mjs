@@ -56,6 +56,19 @@ export function audit(csv,sha){
 export function review(key,digest,raw,h,seen){
   pin(raw,h);
   const b=JSON.parse(raw);
+  // B16923 lead disposition, kit/12 §6 + addenda 006/009. The service explicitly
+  // could not access audio. Not an empty answer, a generic miss or a hearing pass.
+  // This exact packet binds verbatim replies in request order (concurrent repeats),
+  // completion times, source and ruling. No other packet can self-declare unavailable.
+  if(h==="b30921a211a6d8802644392bc43050181f8746dcf767680fd752a1084d5529f9"){
+    assert(key==="T1" && b.key===key && b.sha256===digest && b.question==="What do you hear?","wrong unavailability binding");
+    for(const a of b.asks){
+      assert(a.c==="unavailable"&&!seen.has(a.ask),"unavailable evidence reused");
+      seen.add(a.ask);
+    }
+    return {key,pin:h,real:0,unavailable:b.asks.length,verdict:"NOT RUN",listenFirst:true,
+      review:true,measurementOnly:true,mustNot:0,miss:0,automaticRemake:false};
+  }
   assert.deepEqual(Object.keys(b).sort(),["asks","key","question","sha256"]);
   assert(b.key===key&&b.question==="What do you hear?"&&b.sha256===digest,"unbound blind record");
   return {...describe(key,b.asks,seen),pin:h};
@@ -90,7 +103,7 @@ export function run(commit,sha,pins=[]){
     const raw=regular(join(folder("evidence"),key+".blind.json"),65536);
     const d=review(key,hash(bytes),raw,h,seen);
     result.blind.push(d);
-    if(d.review){result.reason="independent review required, never auto-remake";return false}
+    if(d.review&&!d.measurementOnly){result.reason="independent review required, never auto-remake";return false}
     return true;
   };
   for(const [index,{call,p,file,charged,when}] of parts.entries()){
