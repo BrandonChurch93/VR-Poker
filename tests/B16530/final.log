@@ -1,0 +1,105 @@
+
+ RUN  v4.1.12 /home/user/workspace/intercept
+
+stdout | tests/B16530/empty-bottle.test.ts > empty a reachable whiskey, tap lighter then whiskey, pour the new order and play through payout and redeal
+{"tick":1,"event":"service","detail":[[],[]],"hand":0,"stage":"none","step":1,"pending":{"actor":"Sal","what":"start_hand"},"cash":200,"pot":0,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0.4,null,null,false],"glass":0.5,"grip":null}
+{"tick":250,"event":"first ante","hand":1,"stage":"ante","step":5,"pending":{"actor":"You","what":"ante"},"cash":200,"pot":30,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0.4,null,null,false],"glass":0.5,"grip":null}
+{"tick":250,"event":"poker","detail":{"do":"push_stacks","stacks":1},"hand":1,"stage":"ante","step":5,"pending":{"actor":"You","what":"ante"},"cash":200,"pot":30,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0.4,null,null,false],"glass":0.5,"grip":null}
+{"tick":724,"event":"deal_done","hand":1,"stage":"before_draw","step":9,"pending":{"actor":"Sal","what":"open_round"},"cash":190,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0.4,null,null,false],"glass":0.5,"grip":null}
+{"tick":1297,"event":"before draw","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0.4,null,null,false],"glass":0.5,"grip":null}
+turn [11,{"actor":"You","what":"turn"},"before_draw",1,40,["stack.Donnie.14","stack.Sal.14","stack.Vince.14","stack.You.14"],[{"rank":7,"suit":"h"},{"rank":4,"suit":"h"},{"rank":2,"suit":"s"},{"rank":3,"suit":"h"},{"rank":5,"suit":"h"}],["card.10","card.14","card.22","card.3","card.6"]]
+{"tick":1461,"event":"grip","detail":"whiskey_bottle","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","hand","right",[0.328,0.88,0.199],0.4,null,null,false],"glass":0.5,"grip":"whiskey_bottle"}
+{"tick":1563,"event":"first flow","detail":"whiskey_bottle","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","hand","right",[0.2286016,0.9751834,0.328],0.3907163134840911,0.006793724372245126,0.0001690405146865783,false],"glass":0.5,"grip":"whiskey_bottle"}
+{"tick":1570,"event":"body empty","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","hand","right",[0.2329981,0.9728164,0.328],0,0.29415392034150234,0.005846079658497714,false],"glass":0.5,"grip":"whiskey_bottle"}
+{"tick":1575,"event":"tilted","detail":"whiskey_bottle","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","hand","right",[0.2305202,0.9712334,0.3279999],0,0.28915392034150234,0.010846079658497716,false],"glass":0.5,"grip":"whiskey_bottle"}
+{"tick":1865,"event":"neck empty","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","hand","right",[0.2305202,0.9712334,0.3279999],0,0,0.3,false],"glass":0.5,"grip":"whiskey_bottle"}
+{"tick":1865,"event":"both empty","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","hand","right",[0.2305202,0.9712334,0.3279999],0,0,0.3,false],"glass":0.5,"grip":"whiskey_bottle"}
+{"tick":1943,"event":"upright","detail":"whiskey_bottle","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","hand","right",[0.093,1.065,0.328],0,0,0.3,false],"glass":0.5,"grip":"whiskey_bottle"}
+{"tick":2099,"event":"down whiskey_bottle","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2150,"event":"shop.card.pick","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2151,"event":"buy.card","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2176,"event":"shop.tile:lighter","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2202,"event":"shop.buy","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2202,"event":"service","detail":[[["bought.1","lighter","queued",false]],[]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2228,"event":"shop.back","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2254,"event":"shop.tile:whiskey_bottle","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2268,"event":"service","detail":[[["bought.1","lighter","taking_payment",false]],[]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":190,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2269,"event":"service","detail":[[["bought.1","lighter","taking_payment",true]],[]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":180,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2269,"event":"debit","detail":["lighter",10,"house",2268],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":180,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2280,"event":"shop.buy","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":180,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2280,"event":"service","detail":[[["bought.1","lighter","taking_payment",true],["bought.2","whiskey_bottle","queued",false]],[]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":180,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2306,"event":"shop.back","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":180,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2572,"event":"service","detail":[[["bought.1","lighter","reaching_under",true],["bought.2","whiskey_bottle","queued",false]],[]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":180,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2776,"event":"service","detail":[[["bought.1","lighter","sliding",true],["bought.2","whiskey_bottle","queued",false]],[]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":180,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"glass":0.5,"grip":null}
+{"tick":2855,"event":"service","detail":[[["bought.2","whiskey_bottle","queued",false]],[{"uid":"bought.1","item":"lighter","tick":2855}]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":180,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","air",null,[-0.2099925254895116,0.7746999999999999,0.0897579008227454],null,null,null,false],"glass":0.5,"grip":null}
+{"tick":2856,"event":"buy.lighter","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":180,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"glass":0.5,"grip":null}
+{"tick":2916,"event":"service","detail":[[["bought.2","whiskey_bottle","taking_payment",false]],[{"uid":"bought.1","item":"lighter","tick":2855}]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":180,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"glass":0.5,"grip":null}
+{"tick":2917,"event":"service","detail":[[["bought.2","whiskey_bottle","taking_payment",true]],[{"uid":"bought.1","item":"lighter","tick":2855}]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"glass":0.5,"grip":null}
+{"tick":2917,"event":"debit","detail":["whiskey_bottle",20,"house",2916],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"glass":0.5,"grip":null}
+{"tick":3220,"event":"service","detail":[[["bought.2","whiskey_bottle","reaching_under",true]],[{"uid":"bought.1","item":"lighter","tick":2855}]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"glass":0.5,"grip":null}
+{"tick":3369,"event":"service","detail":[[["bought.2","whiskey_bottle","sliding",true]],[{"uid":"bought.1","item":"lighter","tick":2855}]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"glass":0.5,"grip":null}
+{"tick":3448,"event":"service","detail":[[],[{"uid":"bought.1","item":"lighter","tick":2855},{"uid":"bought.2","item":"whiskey_bottle","tick":3448}]],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","air",null,[0.2199892902575657,0.88,0.1297580223536122],1,null,null,false],"glass":0.5,"grip":null}
+{"tick":3448,"event":"both served","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","air",null,[0.2199892902575657,0.88,0.1297580223536122],1,null,null,false],"glass":0.5,"grip":null}
+{"tick":3449,"event":"buy.whiskey_bottle","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","table",null,[0.22,0.88,0.13],1,null,null,false],"glass":0.5,"grip":null}
+{"tick":3672,"event":"grip","detail":"bought.2","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","hand","right",[0.22,0.88,0.13],1,null,null,false],"glass":0.5,"grip":"bought.2"}
+{"tick":3739,"event":"first flow","detail":"bought.2","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","hand","right",[0.2431301,1.0596774,0.328],0.9939759267513678,0.0040899670311525076,null,false],"glass":0.5017836996055068,"grip":"bought.2"}
+{"tick":3770,"event":"pour.own","detail":["bought.2","You"],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","hand","right",[0.3670608,0.9774145,0.328],0.6091797699188488,0.26268776009916606,null,false],"glass":0.6267808852570739,"grip":"bought.2"}
+{"tick":3786,"event":"tilted","detail":"bought.2","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","hand","right",[0.3755202,0.9712334,0.328],0,0.7035725875383025,null,false],"glass":0.6934475519237403,"grip":"bought.2"}
+{"tick":3860,"event":"pour.overfill","detail":["bought.2","You"],"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","hand","right",[0.3755202,0.9712334,0.328],0,0.6295725875383025,0.0004274124616974131,false],"glass":1,"grip":"bought.2"}
+{"tick":4044,"event":"upright","detail":"bought.2","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","hand","right",[0.238,1.065,0.328],0.6772550716019162,0,0.12205869629856261,false],"glass":1,"grip":"bought.2"}
+{"tick":4200,"event":"down bought.2","hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","table",null,[0.22,0.88,0.13],0.6772550716019162,0,0.12205869629856261,false],"glass":1,"grip":null}
+volume L {
+  lost: [33m0.2420586962985628[39m,
+  gained: [33m0.12[39m,
+  overflow: [33m0.12205869629856261[39m,
+  bodyEmpty: [33m1570[39m,
+  neckEmpty: [33m1865[39m,
+  pours: [ [ [32m'whiskey_bottle'[39m, [33m303[39m ], [ [32m'bought.2'[39m, [33m245[39m ] ]
+}
+{"tick":4200,"event":"poker","detail":{"do":"knock"},"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","table",null,[0.22,0.88,0.13],0.6772550716019162,0,0.12205869629856261,false],"glass":1,"grip":null}
+{"tick":34200,"event":"receipt","detail":{"taps":["shop.card.pick","shop.tile:lighter","shop.buy","shop.back","shop.tile:whiskey_bottle","shop.buy","shop.back"],"buys":[2202,2280],"charges":[["lighter",10,"house"],["whiskey_bottle",20,"house"]],"sales":["buy.card","buy.lighter","buy.whiskey_bottle"],"milestones":["deal_done"],"total":770,"start":800,"skipped":[]},"hand":1,"stage":"before_draw","step":11,"pending":{"actor":"You","what":"turn"},"cash":160,"pot":40,"old":["whiskey_bottle","table",null,[0.328,0.88,0.199],0,0,0.3,false],"lighter":["bought.1","table",null,[-0.21,0.7746999999999999,0.09],null,null,null,false],"fresh":["bought.2","table",null,[0.22,0.88,0.13],0.6772550716019162,0,0.12205869629856261,false],"glass":1,"grip":null}
+
+ ❯ |unit| tests/B16530/empty-bottle.test.ts (1 test | 1 failed) 56065ms
+   × empty a reachable whiskey, tap lighter then whiskey, pour the new order and play through payout and redeal 56064ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16530/empty-bottle.test.ts > empty a reachable whiskey, tap lighter then whiskey, pour the new order and play through payout and redeal
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+-   'deal_done',
+-   'pot_ended',
+-   'pot_pushed',
+-   'hand_ended',
+    'deal_done'
+  ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "deal_done",[22m
+[32m-   "pot_ended",[39m
+[32m-   "pot_pushed",[39m
+[32m-   "hand_ended",[39m
+[32m-   "deal_done",[39m
+[2m  ][22m
+
+ ❯ tests/B16530/empty-bottle.test.ts:250:10
+    248|   }
+    249|   trace("receipt",{taps,buys,charges,sales,milestones,total:total(),st…
+    250|   assert.deepEqual(milestones,["deal_done","pot_ended","pot_pushed","h…
+       |          ^
+    251|   assert.equal(view().handNumber,2);
+    252|   assert.equal(handOf(w.things,"You").filter(t => t.asleep && !t.data.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:02:52
+   Duration  60.12s (transform 3.12s, setup 0ms, import 3.89s, tests 56.07s, environment 0ms)
+
