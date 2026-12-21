@@ -1,0 +1,203 @@
+
+> vr-poker@0.0.0 test
+> vitest run --project unit --maxWorkers=1 --retry=0 tests/B15583/obsolete-turn.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15583[39m
+
+[90mstdout[2m | tests/B15583/obsolete-turn.test.ts[2m > [22m[2mnight 1: spending the last stack retires only an unstarted betting prompt
+[22m[39m{"seed":6,"nightNumber":1,"hand":1,"offered":4380,"waiting":["E2.03"],"debit":4381,"receipts":[{"kind":"money_spent","to":"house","stacks":18,"dollars":180,"what":"bankroll setup","tick":3565,"hand":1},{"kind":"money_spent","to":"Vince","stacks":1,"dollars":10,"what":"one stack","tick":4381,"hand":1},{"kind":"player_all_in","by":"spending","amountStacks":0,"firstTonight":true,"tick":4381,"hand":1},{"kind":"stacks_returned","seat":"Donnie","stacks":1,"dollars":10,"tick":4381,"hand":1}],"house":180,"remaining":["E2.03"],"starts":[["E2.03",4380,4508,4820]],"progress":[{"kind":"draw_started","tick":4820,"hand":1},{"kind":"showdown_started","seats":["Donnie","You","Vince","Sal"],"tick":5630,"hand":1},{"kind":"pot_pushed","to":["You"],"tick":6703,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":190,"You":40,"Vince":200,"Sal":190},"tick":6823,"hand":1}],"referee":[]}
+{"seed":6,"nightNumber":1,"hand":2,"offered":7984,"waiting":["A3.07"],"debit":7985,"receipts":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"bankroll setup","tick":7182,"hand":2},{"kind":"money_spent","to":"Vince","stacks":1,"dollars":10,"what":"one stack","tick":7985,"hand":2},{"kind":"player_all_in","by":"spending","amountStacks":0,"firstTonight":false,"tick":7985,"hand":2},{"kind":"stacks_returned","seat":"Donnie","stacks":1,"dollars":10,"tick":7985,"hand":2}],"house":200,"remaining":["A3.07"],"starts":[["A3.07",7984,8086,8158]],"progress":[{"kind":"draw_started","tick":8158,"hand":2},{"kind":"showdown_started","seats":["Donnie","You","Vince","Sal"],"tick":9025,"hand":2},{"kind":"pot_pushed","to":["You"],"tick":10087,"hand":2},{"kind":"hand_ended","dollarsAfter":{"Donnie":180,"You":40,"Vince":200,"Sal":180},"tick":10207,"hand":2}],"referee":[]}
+{"seed":6,"nightNumber":1,"hand":3,"offered":11679,"waiting":["A3.07"],"debit":11782,"receipts":[{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"bankroll setup","tick":10460,"hand":3},{"kind":"money_spent","to":"Vince","stacks":1,"dollars":10,"what":"one stack","tick":11681,"hand":3},{"kind":"money_spent","to":"Vince","stacks":1,"dollars":10,"what":"one stack","tick":11782,"hand":3},{"kind":"player_all_in","by":"spending","amountStacks":0,"firstTonight":false,"tick":11782,"hand":3},{"kind":"stacks_returned","seat":"Donnie","stacks":1,"dollars":10,"tick":11782,"hand":3}],"house":210,"remaining":[],"starts":[["A3.07",11679,11781,11853]],"progress":[{"kind":"draw_started","tick":11872,"hand":3},{"kind":"showdown_started","seats":["Donnie","You","Vince","Sal"],"tick":12760,"hand":3},{"kind":"pot_pushed","to":["You"],"tick":13909,"hand":3},{"kind":"hand_ended","dollarsAfter":{"Donnie":170,"You":40,"Vince":210,"Sal":170},"tick":14029,"hand":3}],"referee":[]}
+
+[90mstdout[2m | tests/B15583/obsolete-turn.test.ts[2m > [22m[2mnight 2: spending the last stack retires only an unstarted betting prompt
+[22m[39m{"seed":6,"nightNumber":2,"hand":1,"offered":1278,"waiting":["A3.07"],"debit":1279,"receipts":[{"kind":"money_spent","to":"house","stacks":18,"dollars":180,"what":"bankroll setup","tick":265,"hand":1},{"kind":"money_spent","to":"Vince","stacks":1,"dollars":10,"what":"one stack","tick":1279,"hand":1},{"kind":"player_all_in","by":"spending","amountStacks":0,"firstTonight":true,"tick":1279,"hand":1},{"kind":"stacks_returned","seat":"Donnie","stacks":1,"dollars":10,"tick":1279,"hand":1}],"house":180,"remaining":["A3.07"],"starts":[["A3.07",1278,1380,1452]],"progress":[{"kind":"draw_started","tick":1452,"hand":1},{"kind":"showdown_started","seats":["Donnie","You","Vince","Sal"],"tick":2292,"hand":1},{"kind":"pot_pushed","to":["You"],"tick":3437,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":190,"You":40,"Vince":200,"Sal":190},"tick":3557,"hand":1}],"referee":[]}
+{"seed":6,"nightNumber":2,"hand":2,"offered":4692,"waiting":["A3.07"],"debit":4693,"receipts":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"bankroll setup","tick":3916,"hand":2},{"kind":"money_spent","to":"Vince","stacks":1,"dollars":10,"what":"one stack","tick":4693,"hand":2},{"kind":"player_all_in","by":"spending","amountStacks":0,"firstTonight":false,"tick":4693,"hand":2},{"kind":"stacks_returned","seat":"Donnie","stacks":1,"dollars":10,"tick":4693,"hand":2}],"house":200,"remaining":["A3.07"],"starts":[["A3.07",4692,4820,4892]],"progress":[{"kind":"draw_started","tick":4892,"hand":2},{"kind":"showdown_started","seats":["Donnie","You","Vince","Sal"],"tick":5759,"hand":2},{"kind":"pot_pushed","to":["You"],"tick":6821,"hand":2},{"kind":"hand_ended","dollarsAfter":{"Donnie":180,"You":40,"Vince":200,"Sal":180},"tick":6941,"hand":2}],"referee":[]}
+{"seed":6,"nightNumber":2,"hand":3,"offered":7979,"waiting":["A3.07"],"debit":8082,"receipts":[{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"bankroll setup","tick":7194,"hand":3},{"kind":"money_spent","to":"Vince","stacks":1,"dollars":10,"what":"one stack","tick":7981,"hand":3},{"kind":"money_spent","to":"Vince","stacks":1,"dollars":10,"what":"one stack","tick":8082,"hand":3},{"kind":"player_all_in","by":"spending","amountStacks":0,"firstTonight":false,"tick":8082,"hand":3},{"kind":"stacks_returned","seat":"Donnie","stacks":1,"dollars":10,"tick":8082,"hand":3}],"house":210,"remaining":[],"starts":[["A3.07",7979,8081,8153]],"progress":[{"kind":"draw_started","tick":8172,"hand":3},{"kind":"showdown_started","seats":["Donnie","You","Vince","Sal"],"tick":9060,"hand":3},{"kind":"pot_pushed","to":["You"],"tick":10137,"hand":3},{"kind":"hand_ended","dollarsAfter":{"Donnie":170,"You":40,"Vince":210,"Sal":170},"tick":10257,"hand":3}],"referee":[]}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15583/obsolete-turn.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 168[2mms[22m[39m
+[31m   [31m×[31m night 1: spending the last stack retires only an unstarted betting prompt[39m[32m 113[2mms[22m[39m
+[31m   [31m×[31m night 2: spending the last stack retires only an unstarted betting prompt[39m[32m 54[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15583/obsolete-turn.test.ts[2m > [22mnight 1: spending the last stack retires only an unstarted betting prompt
+[31m[1mAssertionError[22m: obsolete betting instructions: expected [ [ 'E2.03', 4380, 4508 ] ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   [[39m
+[31m+     "E2.03",[39m
+[31m+     4380,[39m
+[31m+     4508,[39m
+[31m+   ],[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/B15583/obsolete-turn.test.ts:[2m129:108[22m[39m
+    [90m127|[39m   [34mexpect[39m(traces[[34m2[39m][33m![39m[33m.[39mstarted)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m128|[39m   [35mfor[39m ([35mconst[39m trace [35mof[39m traces[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m2[39m)) {
+    [90m129|[39m     expect.soft(trace.started.map(s => [s.lineId, s.setOffTick, s.tick…
+    [90m   |[39m                                                                                                            [31m^[39m
+    [90m130|[39m     expect.soft(trace.remaining, "still queued after spending all-in")…
+    [90m131|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15583/obsolete-turn.test.ts[2m > [22mnight 1: spending the last stack retires only an unstarted betting prompt
+[31m[1mAssertionError[22m: still queued after spending all-in: expected [ 'E2.03' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "E2.03",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/B15583/obsolete-turn.test.ts:[2m130:72[22m[39m
+    [90m128|[39m   [35mfor[39m ([35mconst[39m trace [35mof[39m traces[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m2[39m)) {
+    [90m129|[39m     expect.soft(trace.started.map(s => [s.lineId, s.setOffTick, s.tick…
+    [90m130|[39m     expect.soft(trace.remaining, "still queued after spending all-in")…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m131|[39m   }
+    [90m132|[39m   if (nightNumber === 1) expect(traces.map(t => t.waiting)).toEqual([[…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15583/obsolete-turn.test.ts[2m > [22mnight 1: spending the last stack retires only an unstarted betting prompt
+[31m[1mAssertionError[22m: obsolete betting instructions: expected [ [ 'A3.07', 7984, 8086 ] ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   [[39m
+[31m+     "A3.07",[39m
+[31m+     7984,[39m
+[31m+     8086,[39m
+[31m+   ],[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/B15583/obsolete-turn.test.ts:[2m129:108[22m[39m
+    [90m127|[39m   [34mexpect[39m(traces[[34m2[39m][33m![39m[33m.[39mstarted)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m128|[39m   [35mfor[39m ([35mconst[39m trace [35mof[39m traces[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m2[39m)) {
+    [90m129|[39m     expect.soft(trace.started.map(s => [s.lineId, s.setOffTick, s.tick…
+    [90m   |[39m                                                                                                            [31m^[39m
+    [90m130|[39m     expect.soft(trace.remaining, "still queued after spending all-in")…
+    [90m131|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15583/obsolete-turn.test.ts[2m > [22mnight 1: spending the last stack retires only an unstarted betting prompt
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15583/obsolete-turn.test.ts[2m > [22mnight 2: spending the last stack retires only an unstarted betting prompt
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15583/obsolete-turn.test.ts[2m > [22mnight 2: spending the last stack retires only an unstarted betting prompt
+[31m[1mAssertionError[22m: still queued after spending all-in: expected [ 'A3.07' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "A3.07",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/B15583/obsolete-turn.test.ts:[2m130:72[22m[39m
+    [90m128|[39m   [35mfor[39m ([35mconst[39m trace [35mof[39m traces[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m2[39m)) {
+    [90m129|[39m     expect.soft(trace.started.map(s => [s.lineId, s.setOffTick, s.tick…
+    [90m130|[39m     expect.soft(trace.remaining, "still queued after spending all-in")…
+    [90m   |[39m                                                                        [31m^[39m
+    [90m131|[39m   }
+    [90m132|[39m   if (nightNumber === 1) expect(traces.map(t => t.waiting)).toEqual([[…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15583/obsolete-turn.test.ts[2m > [22mnight 1: spending the last stack retires only an unstarted betting prompt
+[31m[1mAssertionError[22m: expected [ [ 'E2.03' ], [ 'A3.07' ], …(1) ] to deeply equal [ [ 'E2.03' ], [ 'E2.03' ], …(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[2m      "E2.03",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     "E2.03",[39m
+[31m+     "A3.07",[39m
+[2m    ],[22m
+[2m    [[22m
+[32m-     "E2.03",[39m
+[31m+     "A3.07",[39m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15583/obsolete-turn.test.ts:[2m132:61[22m[39m
+    [90m130|[39m     expect.soft(trace.remaining, "still queued after spending all-in")…
+    [90m131|[39m   }
+    [90m132|[39m   if (nightNumber === 1) expect(traces.map(t => t.waiting)).toEqual([[…
+    [90m   |[39m                                                             [31m^[39m
+    [90m133|[39m   [35melse[39m [35mfor[39m ([35mconst[39m t [35mof[39m traces) [34mexpect[39m(t[33m.[39mwaiting[[34m0[39m])[33m.[39m[34mtoMatch[39m([36m/^A3\./[39m)[33m;[39m
+    [90m134|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15583/obsolete-turn.test.ts[2m > [22mnight 2: spending the last stack retires only an unstarted betting prompt
+[31m[1mAssertionError[22m: obsolete betting instructions: expected [ [ 'A3.07', 1278, 1380 ] ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   [[39m
+[31m+     "A3.07",[39m
+[31m+     1278,[39m
+[31m+     1380,[39m
+[31m+   ],[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/B15583/obsolete-turn.test.ts:[2m129:108[22m[39m
+    [90m127|[39m   [34mexpect[39m(traces[[34m2[39m][33m![39m[33m.[39mstarted)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m128|[39m   [35mfor[39m ([35mconst[39m trace [35mof[39m traces[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m2[39m)) {
+    [90m129|[39m     expect.soft(trace.started.map(s => [s.lineId, s.setOffTick, s.tick…
+    [90m   |[39m                                                                                                            [31m^[39m
+    [90m130|[39m     expect.soft(trace.remaining, "still queued after spending all-in")…
+    [90m131|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15583/obsolete-turn.test.ts[2m > [22mnight 2: spending the last stack retires only an unstarted betting prompt
+[31m[1mAssertionError[22m: obsolete betting instructions: expected [ [ 'A3.07', 4692, 4820 ] ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   [[39m
+[31m+     "A3.07",[39m
+[31m+     4692,[39m
+[31m+     4820,[39m
+[31m+   ],[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/B15583/obsolete-turn.test.ts:[2m129:108[22m[39m
+    [90m127|[39m   [34mexpect[39m(traces[[34m2[39m][33m![39m[33m.[39mstarted)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m128|[39m   [35mfor[39m ([35mconst[39m trace [35mof[39m traces[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m2[39m)) {
+    [90m129|[39m     expect.soft(trace.started.map(s => [s.lineId, s.setOffTick, s.tick…
+    [90m   |[39m                                                                                                            [31m^[39m
+    [90m130|[39m     expect.soft(trace.remaining, "still queued after spending all-in")…
+    [90m131|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m   Start at [22m 05:00:36
+[2m   Duration [22m 721ms[2m (transform 298ms, setup 0ms, import 372ms, tests 168ms, environment 0ms)[22m
+
