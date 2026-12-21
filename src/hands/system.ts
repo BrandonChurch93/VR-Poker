@@ -524,7 +524,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
   };
 
   /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
-  const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx, dice: ThingShape[]): boolean => {
+  const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx, dice: ThingShape[], xrWatchBlocked?: boolean): boolean => {
     const st: HandState = world.hands[side];
     const m: HandMore = moreOf(world)[side];
     const wasTracked = st.tracked;
@@ -1363,6 +1363,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         end("touched a card");
       }
       else if (slid) end("slid a card");
+      // The strike still sounds and starts its cooldown. A visibility break
+      // anywhere from contact through lift cancels only the pending move.
+      else if (xrWatchBlocked) end("visibility blocked");
       else if (tick - m.tapAt > ticksOf(T.tapLiftSeconds, ctx)) end("stayed down");
       else if (tick > m.tapAt && lowest - HAND.tipRadius - m.strike.surfaceY >= T.tapLiftM) {
         moreOf(world).knockMoves.push({ side, struckAt: m.tapAt });
@@ -1577,7 +1580,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       let allSkipped = true;
       const dice = port.settledOnTable ? port.all(world, "aim").filter(t =>
         t.kind === "die" && t.where === "table" && port.settledOnTable!(world, t.id)) : [];
-      for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx, dice)) allSkipped = false;
+      for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx, dice, inputs.xrWatchBlocked)) allSkipped = false;
       // the place named is written on the tick the hand let the thing go; named on any other tick (nothing held, the
       // thing still held, another thing taken, or a place that is no pair of numbers on the table) it is dropped and
       // counted (more.sentToDropped: absent until the first one)

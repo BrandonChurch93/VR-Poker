@@ -110,7 +110,7 @@ export interface HandMore {
     fist: boolean;
     surfaceY: number;
     on: string | null;
-    move: "waits" | "sent" | "on a thing" | "took a thing" | "closed after" | "touched a card" | "slid a card" | "stayed down" | "hand lost";
+    move: "waits" | "sent" | "on a thing" | "took a thing" | "closed after" | "touched a card" | "slid a card" | "stayed down" | "hand lost" | "visibility blocked";
     liftTick: number;
     cards: { id: string; x: number; z: number }[];
   } | null;
