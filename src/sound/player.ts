@@ -659,12 +659,21 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     return buffer ? { buffer, loop: pieces[n].loop, listed: pieces[n] } : "not loaded";
   };
 
+  // The shop can place the speaker on a bought thing. Its keys, not its source,
+  // distinguish the cassette from the radio and from the buttons and door.
+  const cassette = (r: SoundEvent) =>
+    (r.key === "boombox.tape" && r.kind === "music" && !r.loop && r.id === config.music.tape.id) ||
+    (r.key === "boombox.hiss" && r.kind === "sound" && r.loop && r.id === speakerNoise.hiss);
+  const radioNoise = (r: SoundEvent) => r.kind === "sound" && r.loop && r.key === speakerNoise.static && r.id === speakerNoise.static;
+  const deferredTape = new WeakSet<Voice>();
+  let cassetteGate = new WeakMap<SoundEvent, { until: number; ticks: number }>();
   const end = (v: Voice, fadeSeconds: number) => {
     const now = audio.currentTime;
     // A voice whose start is still to come on the audio clock (`begin`, a start put off to a held word's end) has
     // sounded nothing: it is taken back whole, with no fade, and never sounds.
-    if (v.startedAt > now + 1e-9) {
-      set(v.gain.gain, 0);
+    if (v.startedAt > now + 1e-9 || (deferredTape.has(v) && v.startedAt >= now - 1e-9)) {
+      if (deferredTape.has(v)) ramp(v.gain.gain, 0, 0);
+      else set(v.gain.gain, 0);
       try {
         v.source.stop(now);
       } catch {
@@ -730,7 +739,23 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     if (v.row.key !== null && keyed.get(v.row.key) === v) keyed.delete(v.row.key);
     for (const n of [v.source, ...v.nodes]) n.disconnect();
     // A piece of music is long: its decoded sound is let go when it has ended.
-    if (v.row.kind === "music") loader.release(v.row.id);
+    // A withdrawn Play may already have a replacement using this very buffer.
+    const replacement = v.row.key === "boombox.tape" ? keyed.get(v.row.key) : undefined;
+    if (v.row.kind === "music" && !(replacement && cassette(v.row) && replacement.source.buffer === v.source.buffer)) loader.release(v.row.id);
+  };
+
+  // M57: the cassette can interrupt either the open radio gap or its already
+  // unkeyed fall. Start the handoff even if neither file has decoded. The
+  // second row, a later stop and a repeated Play must never extend this fall.
+  const interruptStatic = () => {
+    const now = audio.currentTime;
+    const open = keyed.get(speakerNoise.static);
+    if (open && radioNoise(open.row)) end(open, TUNING.stopFadeSeconds);
+    for (const v of loose) {
+      if (radioNoise(v.row) &&
+          v.endsAt > now + TUNING.stopFadeSeconds + 1e-9 && standing(v.gain.gain, now) > 0)
+        end(v, TUNING.stopFadeSeconds);
+    }
   };
 
   // B14721: the frame that crosses into a song can be a fraction of a tick early
@@ -738,10 +763,11 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
   // Only consult live tails: a replayed gap started and stopped in the same draw
   // has zero gain; a dropped or abandoned voice has already left this set.
   const radioStart = (row: SoundEvent, now: number) => {
-    if (row.kind !== "music" || row.loop || row.key !== "radio" || row.source !== "radio") return now;
+    const tape = cassette(row);
+    if (!tape && (row.kind !== "music" || row.loop || row.key !== "radio" || row.source !== "radio")) return now;
     let at = now;
     for (const v of loose) {
-      if (v.row.id === speakerNoise.static && v.row.key === speakerNoise.static &&
+      if (v.row.id === speakerNoise.static && v.row.key === speakerNoise.static && (!tape || radioNoise(v.row)) &&
           v.endsAt > at + 1e-9 && standing(v.gain.gain, now) > 0) at = v.endsAt;
     }
     return at;
@@ -824,7 +850,13 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     // The place in the file the night has come to, and the place the row starts at.
     // Seek by exactly the pending radio wait; neither its file end nor its next gap moves.
     const radioAt = radioStart(row, now);
-    const behind = ((row.offsetTicks + lateTicks) / clock.tickHz + (radioAt - now)) * row.rate;
+    // The radio seeks into its scheduled song. Play starts a fresh cassette:
+    // defer the source and its rise, never spend that wait from the file head.
+    const gate = cassetteGate.get(row);
+    // Only a fresh Play decoded within its own fall can still take sample zero.
+    // Historical rows and a frozen audio clock past the tick budget stay late.
+    const inGate = gate && now <= gate.until + 1e-9 && lateTicks <= gate.ticks + 1e-6;
+    const behind = ((row.offsetTicks + (inGate ? 0 : lateTicks)) / clock.tickHz + (cassette(row) ? 0 : radioAt - now)) * row.rate;
     const bookmark = spoken.get(row);
     const into = bookmark != null ? Math.max(bookmark, behind)
       : fromFirstSample && !row.loop ? (row.offsetTicks / clock.tickHz) * row.rate : behind;
@@ -872,6 +904,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       startedLoose.add(row);
     if (row.kind === "line" && !row.loop && row.key !== null) spoken.set(row, null);
     const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: movingSource(row.source), behindTicks: bookmark == null && fromFirstSample && !row.loop ? lateTicks + (putOff ? Math.ceil((startAt - now) * clock.tickHz - 1e-6) : 0) : 0, startedAt: startAt, into: offset, under, furtherDb };
+    if (cassette(row) && startAt > now) deferredTape.add(voice);
     if (row.key !== null) {
       const before = keyed.get(row.key);
       // A key names one playing sound: what sounded under it ends as the new one starts. Where the new one's
@@ -965,6 +998,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       // of the newer voice is changed; a row that started nothing (an id not on the list) lets nothing go.
       if (row.key !== null && keyed.get(row.key)?.row === row) {
         const older = waiting.get(row.key);
+        if (older && cassette(older) && cassette(row)) waiting.delete(row.key);
         if (older && older.kind === "line" && !older.loop && !(older.id === row.id && older.tick === row.tick)) {
           waiting.delete(row.key);
           notBefore.delete(row.key);
@@ -1011,7 +1045,16 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
 
   const handle = (row: SoundEvent, world: Readonly<World>) => {
     if (reach.take(row, world)) return;
-    if (row.action === "play") return play(row, world.tick);
+    if (row.action === "play") {
+      if (cassette(row)) {
+        interruptStatic();
+        const now = audio.currentTime;
+        const until = radioStart(row, now);
+        if (until > now && world.tick === row.tick + 1)
+          cassetteGate.set(row, { until, ticks: (until - now) * clock.tickHz });
+      }
+      return play(row, world.tick);
+    }
     if (row.key === null) return;
     if (row.action === "stop") {
       givenUp.delete(row.key);
@@ -1153,6 +1196,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     }
     keyed.clear();
     loose.clear();
+    cassetteGate = new WeakMap();
     waiting.clear();
     notBefore.clear();
     stopLater.clear();

@@ -10,6 +10,12 @@ To run it again: `npx vitest run tests/sound.unbuilt.test.ts` (6 rows; it prints
 - No take of another row, no word and no other man's voice is played for any of them. Nothing was cut, pitched or renamed to fill one. MEASURED: a played night has no row of the 23 in the sound's log.
 - The 22 are the script's wordless rows (F1, `kind: sound`). Each has its own face file made with no recording (`public/faces/F1.NN.json`, `silent: true`, 1.2 s). The game plays that file above the mouth, with no sound, no line and no caption (`src/faces/acts.ts`, `witness.ts`, `body-act.ts`, the faces' files). So each is acted and none is heard.
 
+## F1.42 correction · Dec 21, 2026 (B15827)
+
+The two Dec 16 notes below excluding the shop's ball are historical, not a rule for physical throws. A scripted shop event (`use.ball.hit.donnie`) alone does not establish a table collision. When the player throws a bought ball and the table reports a hit on Donnie, the men's step sets `startledAt` on that tick. His face acts F1.42 whether the ball bounces off him or he catches it.
+
+The [B9414 physical throw test](https://github.com/BrandonChurch93/VR-Poker/blob/7efaebf1373340255014d140fe6ee6024e8f548a/tests/shop.ballplayed.test.ts#L68-L125) checks one answer: a bounce gets `hit.body` and no extra line; a catch gets `catch.palm` and one G3.m07 line, not a second hit sound. **F1.42 still has no voice recording.** The gasp is a face-only reaction, not either impact sound or the catch line. This correction is a static review, not a new measurement.
+
 ## The rows
 
 | Row | The script | Spent | What the game does, at no cost | Seen in a played night |
