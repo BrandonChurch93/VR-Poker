@@ -1,0 +1,50 @@
+f8d8d9544ea393142b6469bc4e905bd04150615c
+efe5723332b7e083557dd33d34c2c328cb6fbfb9
+Mon Dec 21 12:42:38 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8547631104 17580171264  33% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/voice[39m
+
+[90mstdout[2m | tests/B16373/lifetime.test.ts[2m > [22m[2ma desktop hide with zero draws cannot earn the one-second start
+[22m[39m90s no draws: return, +.999, +1 [ [33m0[39m, [33m0[39m, [33m1[39m ] [
+  [32m'audio/manifest.json'[39m,
+  [32m'packs/manifest.json'[39m,
+  [32m'packs/index'[39m,
+  [32m'packs/probe'[39m,
+  [32m'packs/effects'[39m,
+  [32m'packs/faces'[39m,
+  [32m'packs/tail'[39m,
+  [32m'packs/head'[39m
+]
+
+[90mstdout[2m | tests/B16373/lifetime.test.ts[2m > [22m[2mone held slice joins a real cue, survives hide, cannot restart the old cue after stand / new Sit
+[22m[39mreseat: fresh starts, peak [33m1[39m [33m1[39m
+
+[90mstdout[2m | tests/B16373/lifetime.test.ts[2m > [22m[2ma former generation cannot claim replacement slices, replay, or refill after late decode
+[22m[39mreplacement: old starts, new reads [33m0[39m [33m1[39m
+
+[90mstdout[2m | tests/B16373/lifetime.test.ts[2m > [22m[2mdoes not skip a missing split head even while later slices are complete
+[22m[39msplit after 2 draws [
+  [ [32m'A2.01'[39m, [32m'loaded'[39m ],
+  [ [32m'D1.01'[39m, [32m'loaded'[39m ],
+  [ [32m'A2.02'[39m, [32m'waiting'[39m ]
+]
+
+[90mstdout[2m | tests/B16373/lifetime.test.ts[2m > [22m[2m384 is per loader, not per seat; more work waits for ordinary capacity
+[22m[39macross three seats: speculative, peak [33m384[39m [33m1[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22ma desktop hide with zero draws cannot earn the one-second start[32m 170[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22mhidden draws cannot start or re-arm a slice[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22mone held slice joins a real cue, survives hide, cannot restart the old cue after stand / new Sit[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22ma former generation cannot claim replacement slices, replay, or refill after late decode[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22mdoes not skip a missing split head even while later slices are complete[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16373/lifetime.test.ts[2m > [22m384 is per loader, not per seat; more work waits for ordinary capacity[32m 61[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 12:42:40
+[2m   Duration [22m 3.00s[2m (transform 2.01s, setup 0ms, import 2.56s, tests 264ms, environment 0ms)[22m
+
+exit 0
+Mon Dec 21 12:42:43 UTC 2026
