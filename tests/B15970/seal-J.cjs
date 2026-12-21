@@ -1,0 +1,21 @@
+const fs=require('node:fs'), assert=require('node:assert/strict'), crypto=require('node:crypto');
+const root='out/work/play/site/', read=p=>fs.readFileSync(root+p), json=p=>JSON.parse(read(p));
+const hash=()=>crypto.createHash('sha256'), sha=b=>hash().update(b).digest('hex');
+const files=fs.readdirSync(root,{recursive:true}).filter(p=>{const s=fs.lstatSync(root+p);assert(s.isFile()||s.isDirectory());return s.isFile()}).sort();
+let bytes=0;const h=hash(),rows=files.map(p=>{const b=read(p);bytes+=b.length;h.update(p+'\n').update(b);return [p,b.length,sha(b)].join('\t')}).join('\n')+'\n';
+const git=(...args)=>require('node:child_process').execFileSync('git',args,{encoding:'utf8'}).trim();
+const full='0df5bb02224f0ceb82410a564d7eed6f2e5b9648',short=git('rev-parse','--short','HEAD');
+assert.equal(git('rev-parse','HEAD'),full);assert.equal(git('status','--porcelain'),'');
+const stamp=JSON.parse(fs.readFileSync('out/work/play/dist.stamp.json')), build=JSON.parse(fs.readFileSync('out/work/play/build.json'));
+assert.equal(stamp.commit,full);assert.equal(stamp.changes,'');assert.equal(stamp.index,sha(read('index.html')));
+assert.equal(build.commit,short);assert.deepEqual(build.fails,[]);assert.equal(build.files,files.length);assert.equal(build.totalBytes,bytes);
+assert.deepEqual(build.list.map(x=>x.file).sort(),files);
+for(const row of build.list)assert.equal(fs.statSync(root+row.file).size,row.bytes);
+const m=json('packs/manifest.json');assert.equal(m.commit,short);
+const a=json(m.audioIndex),packs=a.packs.map(read);
+for(const [p,[i,o,n]] of Object.entries(a.entries)){assert(p.startsWith('audio/')&&!p.includes('..'));assert(packs[i].subarray(o,o+n).equals(fs.readFileSync('public/'+p)),p)}
+const {record,listenFirst,...rest}=JSON.parse(fs.readFileSync('public/audio/manifest.json'));
+assert.deepEqual(rest,json('audio/manifest.json'));
+const info={commit:m.commit,files:files.length,bytes,site:h.digest('hex'),inventory:sha(rows),index:sha(read('index.html')),audio:Object.keys(a.entries).length,entry:files.filter(p=>/^assets\/index-.*\.js$/.test(p))};
+console.log(info);assert.equal(info.audio,3162);
+if(process.argv[2]==='seal')fs.writeFileSync(__dirname+'/J.tsv',rows,{flag:'wx'});else assert.equal(rows,fs.readFileSync(__dirname+'/J.tsv','utf8'));
