@@ -18,6 +18,11 @@ import { movesSystem } from "../../src/hands/moves";
 import { system as table, FAN_ID } from "../../src/scenes/table";
 import { readTheList } from "../../src/sound/testing/listread";
 import { emulatedController } from "../../tools/emulator/controllers-map";
+import type { HeadsetFrame } from "../../src/core/headset";
+import { sessionInputs } from "../../src/capture/headset";
+import { mouseHands } from "../../src/hands/sources/mouse";
+import { pokerKeys } from "../../src/hands/shortcuts";
+import { gripPoseOf, hold, rowPlace } from "../../src/scenes/table";
 
 it("an empty lost controller cannot complete a trade; reconnect open away then settle", async () => {
   console.log((await readTheList()).said);
@@ -27,11 +32,13 @@ it("an empty lost controller cannot complete a trade; reconnect open away then s
   const poses = scriptedHands(config,tablePort,createRandom(w.seed),[],{fingersOnly:true});
   const origin:Vec3 = [0,0,0];
   let lost = false, offset:Vec3 = origin, opened = false;
+  const frames = new Map<number,HeadsetFrame>();
   const xr = headsetSource((tick,world)=>{
     const a = poses.at(tick,world);
     const left = emulatedController(a.hands.left), right = emulatedController(a.hands.right);
     right.grip.p = add(right.grip.p,offset);
     if (opened) right.trigger = right.squeeze = 0;
+    frames.set(tick,{head:a.head,left:{...left,joints:null},right:lost?noHeadsetHand():{...right,joints:null}});
     return {head:a.head,left:{...left,joints:null},right:lost?noHeadsetHand():{...right,joints:null}};
   },stillInputs(0,config));
   n.setSource(xr);
@@ -175,4 +182,97 @@ it("an empty lost controller cannot complete a trade; reconnect open away then s
     assert(result.issued.length===1 && result.issued[0][0]==="open" && result.issued[0][1]>=count);
     assert.deepEqual(result.issued[0][2],[1]);
   }
+
+  // Same controller prefix through the actual poker engine, not a cloned
+  // game view. The second decision is desktop-only, via the page's keys.
+  const original = cards(settled.state).map(c=>[c.id,c.place]);
+  const home = (v:World) => {
+    assert.deepEqual(cards(v).map(c=>[c.id,c.place]),original);
+    assert(cards(v).length===5 && cards(v).every(c=>c.inFan && !c.heldBy && !c.pastLine && !c.faceUp && c.atRest));
+    assert(!rd(v) && !v.hands.more.reader.drawRelease);
+  };
+  const returning = (v:World) => {
+    const t=v.things.list.find(t=>t.id===id)!;
+    assert(t.data.spot==="row" && t.data.path && t.data.homeK===1 && !t.data.faceUp && !t.heldBy);
+    assert.deepEqual([t.data.toX,t.data.toZ],rowPlace("You",1));
+  };
+  const second=startNight({mode:"live",preset:"night.later",seed:1987,byHands:true,autoplay:false});
+  const v=second.engine.world;
+  second.setSource(headsetSource(t=>frames.get(t)!,stillInputs(0,config)));
+  second.engine.step(settled.state.tick-v.tick);
+  assert.deepEqual(v.hands.more.reader.drawRelease?.ids,[id]);
+  assert(rd(v) && v.hands.left.holds===FAN_ID && v.game.pending?.what==="draw");
+  const desktop=sessionInputs(mouseHands(config,tablePort),()=>null);
+  desktop.endSession(second.engine.lastInputs);
+  const presses:string[]=[];
+  second.setSource({name:desktop.name,at:(tick,world)=>({...desktop.at(tick,world),presses:presses.splice(0)})});
+  const decision=v.game.stepNumber;
+  for(let j=0;j<2*count+8;j++){
+    second.engine.step();
+    if(!j){
+      assert.equal(v.hands.more.xrHandoverAt,v.tick-1);
+      returning(v);
+    } else assert(v.hands.left.tracked && v.hands.right.tracked);
+    assert(!v.hands.moves.some(m=>m.do==="cards_past_line" || m.do==="knock"));
+    assert(!v.game.happenings.some(e=>e.kind==="move_refused" || (e.kind==="cards_swapped" && e.seat==="You")));
+    assert.equal(v.game.stepNumber,decision);
+  }
+  home(v);
+  const keys=pokerKeys();
+  assert.equal(keys.press(v,"2"),null);
+  assert.deepEqual(keys.marks(v),[1]);
+  const confirm=keys.press(v,"d");
+  assert(confirm);
+  presses.push(confirm);
+  const sent=v.tick, accepted:number[]=[];
+  for(let j=0;j<count+8;j++){
+    second.engine.step();
+    if(!j) assert.deepEqual(v.hands.moves.filter(m=>m.do==="cards_past_line"),[{do:"cards_past_line",cards:[1]}]);
+    else assert(!v.hands.moves.some(m=>m.do==="cards_past_line"));
+    for(const e of v.game.happenings){
+      assert(e.kind!=="move_refused");
+      if(e.kind==="cards_swapped" && e.seat==="You"){ assert.equal(e.count,1); accepted.push(v.tick-1); }
+    }
+  }
+  console.log("desktop-live",JSON.stringify({break:settled.state.tick,sent,accepted,decision,next:v.game.stepNumber}));
+  assert.deepEqual(accepted,[sent]);
+  assert(v.game.stepNumber>decision && !cards(v).some(c=>c.id===id));
+
+  // Isolated production slots as above. A lost fan must not take the
+  // chooser's held card. A stand-pat event here is a table boundary fixture,
+  // not a second game or a synthesized keyboard press.
+  assert(both.card?.inFan && !both.card.pastLine && both.card.atRest);
+  for(const mode of ["fan","fan-held","stood"]){
+    const from=mode==="fan-held"?held:settled;
+    const u=structuredClone(from.state);
+    const systems=[handsSystem(tablePort),table,movesSystem(tablePort)];
+    const source=headsetSource(()=>({head:from.input.head,
+      left:mode==="stood"?{...emulatedController(from.input.hands.left),joints:null}:noHeadsetHand(),
+      right:{...emulatedController(from.input.hands.right),joints:null}}),from.input);
+    if(mode==="stood"){
+      u.game.happenings=[{kind:"cards_swapped",seat:"You",count:0,why:null,tick:u.tick-1,hand:u.game.view!.handNumber}];
+      u.game.stepNumber++;
+      u.game.pending=null;
+    }
+    for(let j=0;j<2*count+8;j++){
+      const f=source.at(u.tick,u);
+      for(const sys of systems) sys.step(u,f,u.tick,n.engine.ctx);
+      if(!j && mode!=="fan-held") returning(u);
+      assert(!u.hands.moves.some(m=>m.do==="cards_past_line" || m.do==="knock"));
+      if(mode==="fan-held") assert(u.hands.right.holds===id && cards(u).some(c=>c.id===id && c.heldBy==="right"));
+      if(mode==="stood") assert(u.hands.left.holds===FAN_ID);
+      u.game.happenings=[]; u.tick++;
+    }
+    if(mode==="fan") home(u);
+    if(mode==="stood") assert(!rd(u) && !u.hands.more.reader.drawRelease && cards(u).some(c=>c.id===id && !c.pastLine && c.atRest));
+    console.log(mode,JSON.stringify({holds:[u.hands.left.holds,u.hands.right.holds],past:tablePort.pastTheLine(u).cards.length}));
+  }
+  // Table-grip boundary, not a controller aim test. Reclaim the real loose
+  // card before the deadline; it must cease to be an offer.
+  const undo=structuredClone(settled.state);
+  assert(hold(undo.things,id,"right",gripPoseOf(undo.hands.right.wrist)));
+  undo.hands.right.holds=id;
+  movesSystem(tablePort).step(undo,{...settled.input,tick:undo.tick},undo.tick,n.engine.ctx);
+  assert(!rd(undo) && !undo.hands.more.reader.drawRelease && !undo.hands.moves.some(m=>m.do==="cards_past_line"));
+  console.log("reclaimed",id);
 });
