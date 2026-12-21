@@ -1,0 +1,11 @@
+Mon Dec 21 14:32:48 UTC 2026
+fc1164091fe81c60d171cccecaf7be814e37b436 ed27f115904c118d0cd3e9efc32c6a6f084fde55
+## agent/reports-B16467
+free=7810162688 projected=64 MiB limit=30s npm run sound:played -- --shop-music --check
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music --check
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md is what the tool writes now (49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 562 files read).
+rc=0
+Mon Dec 21 14:32:51 UTC 2026

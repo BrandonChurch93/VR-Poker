@@ -1,0 +1,58 @@
+Mon Dec 21 14:32:23 UTC 2026 free=7810191360 projected=67108864 npm run sound:played -- --check
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --check
+
+sound:played: src/sound/PLAYED.md is NOT what the tool writes now. Run npm run sound:played.
+rc=1
+Mon Dec 21 14:32:24 UTC 2026 free=7810191360 projected=67108864 npm run sound:played -- --shop-music --check
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music --check
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md is NOT what the tool writes now. Run npm run sound:played -- --shop-music.
+rc=1
+Mon Dec 21 14:32:27 UTC 2026 free=7810191360 projected=67108864 npm run sound:played
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 89 rows, 89 played today by a line of the code, 0 planned (RULED by the lead), 0 UNKNOWN, 28 writer calls with no id read, 562 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 0 rows name more than one): . By phase: . Plan entries 0: RULED 0, PROPOSED 0, UNKNOWN 0; faults 0.
+rc=0
+Mon Dec 21 14:32:28 UTC 2026 free=7810236416 projected=67108864 npm run sound:played -- --shop-music
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md written: 49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 562 files read.
+rc=0
+src/sound/PLAYED.md: OK
+src/sound/PLAYED-SHOP-MUSIC.md: OK
+--- /dev/fd/63	2026-12-21 14:32:31.185882000 +0000
++++ /dev/fd/62	2026-12-21 14:32:31.185882000 +0000
+@@ -4,16 +4,16 @@
+
+ The two proofs of B8034, both READ by the script, neither MEASURED in a night (a line may stand in
+
+-How (b) is read: the shop pushes hooks to a list `sounds`, and ShopEngine hands every hook of `this
++How (b) is read: the shop pushes hooks to a list `sounds`, and ShopEngine hands every hook of `this
+
+ Rows: 49 (shop 44, music 5). PLAYED: 48 (shop 43, music 5). MADE, NOT PLAYED: 0 (shop 0, music 0).
+Rows: 49 (shop 44, music 5). PLAYED: 48 (shop 43, music 5). MADE, NOT PLAYED: 0 (shop 0, music 0). PLAYED BY THE CODE, NO FILE: 1 (shop 1, music 0). NOT MADE, NOT PLAYED: 0 (shop 0, music 0).
+| tape.load | shop | PLAYED BY THE CODE, NO FILE | src/shop/items.ts:469 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | no ite
+--- /dev/fd/63	2026-12-21 14:32:31.205882000 +0000
++++ /dev/fd/62	2026-12-21 14:32:31.209882000 +0000
+@@ -20,65 +20,65 @@
+
+ | sound | group | plays it today (file:line, how) | the unit and phase that will | lines that name
+ |---|---|---|---|---|---|---|---|
+-| bed.room_tone | beds | src/sound/system.ts:66 (a row of BEDS; stepBeds starts it by `startBed`) |
+-| bed.fan_motor | beds | src/sound/system.ts:67 (a row of BEDS; stepBeds starts it by `startBed`) |
+-| fan.tick | beds | src/scenes/room/room.ts:289 (`addSound`); src/sound/system.ts:139 (`sounding`)
+-| bed.neon | beds | src/scenes/room/room.ts:310 (`addSound`); src/scenes/room/room.ts:311 (`addSoun
+Rows: 89. Played today by a line of the code: 89. UNKNOWN: 0. Planned (nothing plays it today; the lead ruled its unit and phase): 0.
+ src/sound/PLAYED-SHOP-MUSIC.md |  28 +++----
+ src/sound/PLAYED.md            | 176 ++++++++++++++++++++---------------------
+ 2 files changed, 102 insertions(+), 102 deletions(-)
+Mon Dec 21 14:32:31 UTC 2026

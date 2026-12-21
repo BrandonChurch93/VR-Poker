@@ -1,0 +1,11 @@
+Mon Dec 21 14:32:46 UTC 2026
+fc1164091fe81c60d171cccecaf7be814e37b436 ed27f115904c118d0cd3e9efc32c6a6f084fde55
+## agent/reports-B16467
+free=7810170880 projected=64 MiB limit=30s npm run sound:played -- --check
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --check
+
+sound:played: src/sound/PLAYED.md is what the tool writes now (89 rows, 89 played today, 0 planned (RULED), 0 UNKNOWN; 562 files read).
+rc=0
+Mon Dec 21 14:32:48 UTC 2026

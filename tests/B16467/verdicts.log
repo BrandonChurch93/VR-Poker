@@ -1,0 +1,9 @@
+src/sound/PLAYED-SHOP-MUSIC.md
+Identical after .ts:line normalization and excluding lines that name it and play nothing
+src/sound/PLAYED.md
+Identical after .ts:line normalization and excluding lines that name it and play nothing
+b6a0b795ec7e504ebe2d9e298a49e9b0c2c28b7debb0e2ca5da2723da2358bc1  src/sound/PLAYED-SHOP-MUSIC.md
+4b36b2a9a39b29b735fc7a81d5cd479aa10500f70812d71106da6bcfea51f44c  src/sound/PLAYED.md
+## agent/reports-B16467
+ M src/sound/PLAYED-SHOP-MUSIC.md
+ M src/sound/PLAYED.md
