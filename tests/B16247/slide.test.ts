@@ -7,7 +7,7 @@ import { config } from "../../src/core/config";
 import { addSound, emptyWorld, type Vec3, type World } from "../../src/core/world";
 import { makeThing } from "../../src/scenes/table/things";
 import { createSound } from "../../src/sound/index";
-import { FakeAudio, FakePanner, fakeFile } from "../../src/sound/testing/fake-audio";
+import { FakeAudio, FakeNode, FakePanner, fakeFile } from "../../src/sound/testing/fake-audio";
 import { madeUpSite } from "../../src/sound/testing/night";
 import { placeOf } from "../../src/sound/places";
 
@@ -28,24 +28,33 @@ async function listener() {
   assert(loader && player);
   await loader.idle();
   await player.resume();
-  const before = audio.made.length;
+  // A live page can have other voices. Follow only the loaded slide pieces
+  // and their dry graph (as in livesound.player), not every panner on the page.
+  const starts = () => audio.starts.filter(s => s.buffer && loader.pieces(id).some((_, i) => loader.buffer(id, i) === s.buffer));
   function sync(w: World) {
     audio.currentTime = w.tick / hz;
     player!.sync(w);
   }
   function pan() {
-    const p = audio.made.slice(before).filter((n): n is FakePanner => n instanceof FakePanner);
+    const sources = starts();
+    assert.equal(sources.length, 1);
+    const p: FakePanner[] = [];
+    let node: FakeNode | undefined = sources[0];
+    for (let i = 0; node && i < 12; i++) {
+      if (node instanceof FakePanner) p.push(node);
+      node = node.outputs.find((n): n is FakeNode => n instanceof FakeNode);
+    }
     assert.equal(p.length, 1);
     return p[0];
   }
-  return { audio, sync, pan };
+  return { starts, sync, pan };
 }
 
 it("one live paid flare slide follows its first off-axis pose and the whole delivery, not Sal", async () => {
   const { engine, notes } = startNight({ preset: "shop.flare", mode: "live" });
   assert.deepEqual(notes, []);
   const w = engine.world;
-  const { sync, pan, audio } = await listener();
+  const { sync, pan, starts } = await listener();
   let price = false;
   for (let i = 0; i < 5400 && w.shop.serve?.phase !== "sliding"; i++) {
     engine.step(1);
@@ -77,8 +86,8 @@ it("one live paid flare slide follows its first off-axis pose and the whole deli
   assert(w.shop.bought.some(b => b.uid === uid && b.item === "flare" && b.tick === since + ticks));
   assert.deepEqual(rows(), [row]);
   assert.equal(voice, pan());
-  assert.equal(audio.starts.length, 1);
-  assert.deepEqual(audio.starts[0].started, { when: since / hz, offset: 0 });
+  assert.equal(starts().length, 1);
+  assert.deepEqual(starts()[0].started, { when: since / hz, offset: 0 });
   const first = trace[0], middle = trace[Math.floor(ticks / 2)], last = trace[ticks];
   const wrong = trace.filter(x => x.point.some((n,i) => n !== x.heard[i]));
   console.log(JSON.stringify({ uid, since, row, first, middle, last, wrong: wrong.length }));
