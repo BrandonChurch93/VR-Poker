@@ -1,0 +1,13 @@
+typecheck s=40 free=6139883520 memKiB=7143592
+2026-12-21T09:11:48,960736684+00:00
+  PID  PGID COMMAND
+12503 12502 bash
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m12.218s
+user	0m29.367s
+sys	0m3.689s
+2026-12-21T09:12:01,194389339+00:00
