@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /home/user/workspace/dc16553
+
+ ✓ |unit| tests/B16553/wet.test.ts > keeps dry impact and unplaced, scripted or controlled hooks out of wet selection 1104ms
+stdout | tests/B16553/wet.test.ts > plays both shipped takes across physical impacts without changing the level or advancing RNG
+live [{"tick":316,"action":"play","id":"liquid.thrown","kind":"sound","at":[-0.0026332311677545895,1.2158317121914348,-0.3873841400883208],"source":"Sal","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":467,"action":"play","id":"liquid.thrown","kind":"sound","at":[0.7293542308433337,1.2911980627357962,0.09207247692904662],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]
+capture [{"tick":316,"action":"play","id":"liquid.thrown","kind":"sound","at":[-0.0026332311677545895,1.2158317121914348,-0.3873841400883208],"source":"Sal","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":467,"action":"play","id":"liquid.thrown","kind":"sound","at":[0.7293542308433337,1.2911980627357962,0.09207247692904662],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]
+
+ × |unit| tests/B16553/wet.test.ts > plays both shipped takes across physical impacts without changing the level or advancing RNG 1324ms
+   → expected [ +0, +0 ] to deeply equal [ +0, 1 ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16553/wet.test.ts > plays both shipped takes across physical impacts without changing the level or advancing RNG
+AssertionError: expected [ +0, +0 ] to deeply equal [ +0, 1 ]
+
+- Expected
++ Received
+
+  [
+    0,
+-   1,
++   0,
+  ]
+
+ ❯ tests/B16553/wet.test.ts:75:40
+     73|   const [{ rows, hook, ctx }, replay] = runs;
+     74|   expect(replay.rows.map(e => e.take)).toEqual(rows.map(e => e.take));
+     75|   expect(rows.map(e => e.take).sort()).toEqual([0, 1]);
+       |                                        ^
+     76|   const spy = vi.spyOn(ctx.random, "stream");
+     77|   const choose = shopPlayback(ctx), first = new Set<number>();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  15:11:49
+   Duration  7.22s (transform 3.68s, setup 0ms, import 4.61s, tests 2.43s, environment 0ms)
+

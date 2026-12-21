@@ -1,0 +1,135 @@
+
+ RUN  v4.1.12 /home/user/workspace/dc16553
+
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the game's own is 89 rows of the list, and every one of them is in the table once 10ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 4ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) 1362ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) 1353ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 1260ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 1ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's 1341ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 1ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault 1286ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > a road that is no longer in the code is a failure of the tool, not a silence 1ms
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Sal: full glass 316 hit Sal fast, 316 spill Sal 0.50 -> hands.drink.sal (liquid.thrown); dry glass 467 hit Sal fast -> hands.throw.sal (hit.body)
+
+ ✓ |unit| tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 1309ms
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Vince: full glass 518 hit Vince fast, 518 spill Vince 0.50 -> hands.drink.vince (liquid.thrown); dry glass 668 hit Vince fast -> hands.throw.vince (hit.body)
+
+ ✓ |unit| tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 763ms
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Donnie: full glass 318 hit Donnie fast, 318 spill Donnie 0.50 -> hands.drink.donnie (liquid.thrown); dry glass 467 hit Donnie fast -> hands.throw.donnie (hit.body)
+
+ ✓ |unit| tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink 501ms
+ ✓ |unit| tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince at tick 300: one drink, then a floor break; the same shards cannot be picked up 339ms
+ ✓ |unit| tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > a glass never filled, thrown at Sal: hands.throw once, no drink, no spill 375ms
+stdout | tests/fast-drink/mouse.test.ts > a flick onto Vince throws the player's drink
+{"aim":"Vince","travel":4,"pause":0,"from":[0.10329647910658879,-0.8181059015507126],"to":[-0.6987466246337677,0.4273551206395385],"up":541,"left":569,"air":30,"speed":3.1922846870441113,"wristSpeed":3.2500005558799536,"reach":0.5599990361576082,"largest":0.054166675931332564,"glassStep":0.054166675931332564,"hits":[[581,"Vince",3.0076983944563125]],"spills":[[581,"Vince",0.5]],"events":["hands.drink.vince"],"thrown":1,"wet":1061,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > a flick onto Vince throws the player's drink 2623ms
+stdout | tests/fast-drink/mouse.test.ts > pausing over Vince keeps the drink
+{"aim":"Vince","travel":4,"pause":20,"from":[0.10329647910658879,-0.8181059015507126],"to":[-0.6987466246337677,0.4273551206395385],"up":561,"left":587,"air":21,"speed":0,"wristSpeed":2.9323143671864407,"reach":0.5599990361576082,"largest":0.04887190611977401,"glassStep":0.04887190611977402,"hits":[],"spills":[],"events":[],"thrown":0,"wet":null,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0.5,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > pausing over Vince keeps the drink 1656ms
+stdout | tests/fast-drink/mouse.test.ts > a slow approach to Vince keeps the drink
+{"aim":"Vince","travel":60,"pause":0,"from":[0.10329647910658879,-0.8181059015507126],"to":[-0.6987466246337677,0.4273551206395385],"up":597,"left":623,"air":21,"speed":0,"wristSpeed":2.9316243322629165,"reach":0.5599990548804257,"largest":0.04886040553771539,"glassStep":0.04886040553771532,"hits":[],"spills":[],"events":[],"thrown":0,"wet":null,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0.5,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > a slow approach to Vince keeps the drink 1710ms
+stdout | tests/fast-drink/mouse.test.ts > a flick onto Donnie throws the player's drink
+{"aim":"Donnie","travel":4,"pause":0,"from":[0.10329647910658879,-0.8181059015507126],"to":[0.7920791848728168,0.3690722057689555],"up":541,"left":568,"air":22,"speed":3.2139974525485835,"wristSpeed":3.2500018756283846,"reach":0.5599990326041467,"largest":0.05416669792713975,"glassStep":0.054166697927139726,"hits":[[575,"Donnie",3.148289632757442]],"spills":[[575,"Donnie",0.5]],"events":["hands.drink.donnie"],"thrown":1,"wet":1055,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > a flick onto Donnie throws the player's drink 1719ms
+stdout | tests/fast-drink/mouse.test.ts > pausing over Donnie keeps the drink
+{"aim":"Donnie","travel":4,"pause":20,"from":[0.10329647910658879,-0.8181059015507126],"to":[0.7920791848728168,0.3690722057689555],"up":561,"left":585,"air":11,"speed":0,"wristSpeed":2.466444101040199,"reach":0.5599990449779447,"largest":0.04110740168400339,"glassStep":0.047761574361771864,"hits":[],"spills":[],"events":[],"thrown":0,"wet":null,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0.5,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > pausing over Donnie keeps the drink 1548ms
+stdout | tests/fast-drink/mouse.test.ts > a slow approach to Donnie keeps the drink
+{"aim":"Donnie","travel":60,"pause":0,"from":[0.10329647910658879,-0.8181059015507126],"to":[0.7920791848728168,0.3690722057689555],"up":597,"left":621,"air":11,"speed":0,"wristSpeed":2.467788793016129,"reach":0.5599990573261174,"largest":0.04112981321693548,"glassStep":0.047743879274155576,"hits":[],"spills":[],"events":[],"thrown":0,"wet":null,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0.5,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > a slow approach to Donnie keeps the drink 1677ms
+stdout | tests/fast-drink/mouse.test.ts > a quick drag onto clear felt does not target a man
+{"aim":"felt","travel":4,"pause":0,"from":[0.10329647910658879,-0.8181059015507126],"to":[-0.21858178705272313,-0.7542594815839839],"up":541,"left":556,"air":0,"speed":0,"wristSpeed":0,"reach":0.5599990308032149,"largest":0.03665935170103259,"glassStep":0.03643945057132446,"hits":[],"spills":[],"events":[],"thrown":0,"wet":null,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0.5,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > a quick drag onto clear felt does not target a man 1395ms
+stdout | tests/B16173/contact.test.ts > glass fill 0.5: one sound at the actual table hit, on that tick
+physical glass 0.5 {
+  tick: 316,
+  at: [ -0.0026332311677545895, 1.2158317121914348, -0.3873841400883208 ]
+} liquid.thrown
+
+ ✓ |unit| tests/B16173/contact.test.ts > glass fill 0.5: one sound at the actual table hit, on that tick 1113ms
+stdout | tests/B16173/contact.test.ts > glass fill 0: one sound at the actual table hit, on that tick
+physical glass 0 {
+  tick: 316,
+  at: [ -0.0026332311677545895, 1.2158317121914348, -0.3873841400883208 ]
+} hit.body
+
+ ✓ |unit| tests/B16173/contact.test.ts > glass fill 0: one sound at the actual table hit, on that tick 384ms
+stdout | tests/B16173/contact.test.ts > a tracked hand resting on Donnie's drawn crown: sound at the real wrist
+tracked wrist 70 hair.ruffle [ 0.8560720723337465, 1.4841171900508594, 0.004159244838073284 ]
+
+ ✓ |unit| tests/B16173/contact.test.ts > a tracked hand resting on Donnie's drawn crown: sound at the real wrist 362ms
+stdout | tests/B16173/contact.test.ts > Sal, tonic false: retain the final crown sample on retreat
+brush 32 hit.head_pat {
+  first: [ -0.013487793519170843, 1.4794602874706517, -0.6774769168256138 ],
+  last: [ 0.006512189043530338, 1.4794602874706517, -0.6775033268927988 ],
+  away: [ 0.006512189043530338, 1.8794602874706516, -0.6775033268927988 ]
+}
+
+stdout | tests/B16173/contact.test.ts > Sal, tonic true: retain the final crown sample on retreat
+brush 32 hair.ruffle {
+  first: [ -0.013487793519170843, 1.4794602874706517, -0.6774769168256138 ],
+  last: [ 0.006512189043530338, 1.4794602874706517, -0.6775033268927988 ],
+  away: [ 0.006512189043530338, 1.8794602874706516, -0.6775033268927988 ]
+}
+
+stdout | tests/B16173/contact.test.ts > unlocated press and nonfinite glass hit both retain the named seat
+seat fallback 30 31 [ 0, 0.74, -0.39999999999999997 ]
+
+ ✓ |unit| tests/B16173/contact.test.ts > Sal, tonic false: retain the final crown sample on retreat 29ms
+ ✓ |unit| tests/B16173/contact.test.ts > Sal, tonic true: retain the final crown sample on retreat 29ms
+ ✓ |unit| tests/B16173/contact.test.ts > unlocated press and nonfinite glass hit both retain the named seat 28ms
+ ✓ |unit| tests/B16539/touch-sound.test.ts > Donnie's second ruffle gets the other buffer while the answer is still locked out 1461ms
+ ✓ |unit| tests/B16539/touch-sound.test.ts > uses only each hand id's piece stream and last logged take, even across sources 5ms
+ ✓ |unit| tests/B16539/touch-sound.test.ts > leaves anonymous, controlled, explicit and non-shop non-hand hooks alone 1ms
+ ✓ |unit| tests/B16553/wet.test.ts > keeps dry impact and unplaced, scripted or controlled hooks out of wet selection 1096ms
+stdout | tests/B16553/wet.test.ts > plays both shipped takes across physical impacts without changing the level or advancing RNG
+live [{"tick":316,"action":"play","id":"liquid.thrown","kind":"sound","at":[-0.0026332311677545895,1.2158317121914348,-0.3873841400883208],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":467,"action":"play","id":"liquid.thrown","kind":"sound","at":[0.7293542308433337,1.2911980627357962,0.09207247692904662],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]
+capture [{"tick":316,"action":"play","id":"liquid.thrown","kind":"sound","at":[-0.0026332311677545895,1.2158317121914348,-0.3873841400883208],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":467,"action":"play","id":"liquid.thrown","kind":"sound","at":[0.7293542308433337,1.2911980627357962,0.09207247692904662],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]
+
+ ✓ |unit| tests/B16553/wet.test.ts > plays both shipped takes across physical impacts without changing the level or advancing RNG 1113ms
+stdout | tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.sal, the whole night of the gag: one play row of the drink's sound, at Sal, with a gain and a piece of the list
+MEASURED, hands.drink.sal: liquid.thrown on tick 917 of 1740, source Sal, gain 1.000, piece 0 of 2, at (0.00, 0.74, -0.40)
+
+ ✓ |unit| tests/sound.drinks.test.ts > a drink on a man sounds > both are on the list with their pieces, have left the plan, and wait with what only the shop plays (not ahead of the first night's lines) 3ms
+ ✓ |unit| tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.sal, the whole night of the gag: one play row of the drink's sound, at Sal, with a gain and a piece of the list 1902ms
+stdout | tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.vince, the whole night of the gag: one play row of the drink's sound, at Vince, with a gain and a piece of the list
+MEASURED, hands.drink.vince: liquid.poured on tick 917 of 1740, source Vince, gain 1.000, piece 0 of 1, at (-0.40, 0.74, 0.00)
+
+ ✓ |unit| tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.vince, the whole night of the gag: one play row of the drink's sound, at Vince, with a gain and a piece of the list 1164ms
+stdout | tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.donnie, the whole night of the gag: one play row of the drink's sound, at Donnie, with a gain and a piece of the list
+MEASURED, hands.drink.donnie: liquid.poured on tick 917 of 1740, source Donnie, gain 1.000, piece 0 of 1, at (0.40, 0.74, 0.00)
+
+ ✓ |unit| tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.donnie, the whole night of the gag: one play row of the drink's sound, at Donnie, with a gain and a piece of the list 955ms
+
+ Test Files  7 passed (7)
+      Tests  44 passed (44)
+   Start at  15:12:30
+   Duration  41.20s (transform 3.56s, setup 0ms, import 8.04s, tests 31.95s, environment 1ms)
+
+vitest status 0
+Mon Dec 21 15:13:12 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11942133760 14185668608  46% /
+15
+tsc status 0
+Mon Dec 21 15:13:23 UTC 2026
