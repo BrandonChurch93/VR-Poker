@@ -1,0 +1,28 @@
+2026-12-21T06:08:35,183968729+00:00
+4e87fa9029ca524a380bccdd52afa98868bbc639
+a3880ec62c79331273e225b5af11fd4f29823a61
+495810f58917a9437f06a871b2cf7f09cf4e5db3
+19879617227a0459b4defe195a8a241525938d2b7330cc5a0bc4b244cc4a74b8  tests/B15726/pending.test.ts
+refs=15
+free=5795090432
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15726/pending.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15661[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22mone fresh gesture unblocks pending Sit in the press; burst never duplicates the master[32m 138[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22ma refused nudge waits for another trusted press, even if the original is still pending[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22mpending Sit ignores untrusted, repeat, XR, hidden and context loss; normal completion opens once[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22mlate gesture completion after stand cannot reopen sound or arm the former watcher[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22mnew seat recovers a refused automatic undo of a late suspend from the previous visit[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22ma later external suspension is not a pending start or owned pause[32m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 06:08:38
+[2m   Duration [22m 4.70s[2m (transform 3.51s, setup 0ms, import 4.20s, tests 199ms, environment 0ms)[22m
+
+2026-12-21T06:08:43,467964161+00:00
+exit=0
