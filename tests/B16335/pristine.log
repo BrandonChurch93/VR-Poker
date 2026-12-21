@@ -1,0 +1,109 @@
+Mon Dec 21 05:09:05 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9517428736 16610373632  37% /
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16334 -> FETCH_HEAD
+Updating 09eab40..1330216
+Fast-forward
+ src/sound/PLAYED-SHOP-MUSIC.md | 20 +++++-----
+ src/sound/PLAYED.md            | 88 +++++++++++++++++++++---------------------
+ 2 files changed, 54 insertions(+), 54 deletions(-)
+1330216283c50b7c6efd57b80ef3bdbb9f83e79b
+640e13cbab3838948b95487c05840b09d01fc572
+09eab40f06079d83d3d67c7a282a137626e07680
+52c2ca7e1468807d1468c8da4fbdc947368fc2a3
+32db6a0b515180eb46200ead3eaf40f857f2bd29
+M	src/sound/PLAYED-SHOP-MUSIC.md
+M	src/sound/PLAYED.md
+## agent/b16335-stage
+/*.*
+/kit/
+/config/
+/src/
+/public/
+/audio/FORMAT.json
+/audio/records/
+/audio/LEDGER.csv
+/tools/
+/scripts/
+/script/
+/sound/
+/parts/
+/tests/B16335/
+/audio/music/source/
+/pipeline/blender/sal/body.json
+/pipeline/blender/sal/sal.json
+/pipeline/blender/donnie/body.json
+/pipeline/blender/vince/body.json
+/pipeline/heads/vince/presets.json
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Mon Dec 21 05:09:08 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9584795648 16543006720  37% /
+
+> vr-poker@0.0.0 build:play
+> node tools/build.mjs --play
+
+Config: valid with what is on disk.
+Player sound: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+Embedded: 3820 checked members. Kept the face index and both direct decoder probes.
+Packs: 657 faces + 76 sidecars -> packs/faces.caf5b18c.json; 946 Opus, 946 MP3 and 1270 timing files -> 21 packs; sw cache vr-poker-1330216.
+Player: retained the live tier and both sound sets; omitted 35 recording-only files.
+Lobby still: out/work/play/site/lobby-still.png (1604.5 KB, commit 1330216).
+Site: out/work/play/site/, 130 files, 143.93 MB of 400 MB.
+Largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of 10 MB.
+The page and the code it asks for at once: 7.51 MB of 25 MB (what the game then loads is measured by hostcheck).
+    8.28 MB  packs/audio-12.bb8873c3.bin
+    8.15 MB  packs/audio-18.700acfad.bin
+    7.60 MB  packs/audio-6.97409e0f.bin
+    7.29 MB  packs/audio-2.58815cdf.bin
+    6.79 MB  packs/audio-16.f45a11ff.bin
+    6.65 MB  packs/audio-11.0c8c2b44.bin
+Stamp: dist.stamp.json, commit 1330216283c5, nothing uncommitted.
+Build done in 22.9 s.
+{
+  "lobbyStill": true,
+  "made": "Dec 21, 2026, 5:09 AM MT",
+  "commit": "1330216283c50b7c6efd57b80ef3bdbb9f83e79b",
+  "changes": "",
+  "index": "6aab4c74c1c67fe1c1ff9bad819e678bd92b23d8892433e978c73dba2996285b",
+  "embedded": true
+}
+Mon Dec 21 05:09:32 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9739325440 16388476928  38% /
+PASS  the site has files: 130 files, index.html among them
+PASS  the whole site: 143.93 MB of budgets.site.totalMb 400 MB
+PASS  the largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of budgets.site.largestFileMb 10 MB
+PASS  the two limits on one file are the same number: budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10
+PASS  no shipped file over the hosted limit: none over repo.hostedFileMaxMb 10 MB
+PASS  the first load: 31 files, 7.51 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.5 s)
+NOTE  asked for until the game said it was ready: 103 files, 70577315 bytes (70.58 MB), 9.2 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.
+PASS  index.html asks only for relative paths: every src and href is relative
+PASS  no outside call and no missing file: 103 files asked for, all from the site itself
+PASS  the headset permission xr-spatial-tracking, where the build is served as its own page: allowed; the game is the top page; navigator.xr present; secure context true
+PASS  embedded pack integrity: 3817 pack-only members, with the face index and both decoder probes also checked on disk
+PASS  the sound that ships: the manifest, two sets, the start's decode file in each: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site
+PASS  the music's credit lines are in the build: 10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address
+PASS  no file of the build says "supplied by Brandon Church": 67 text files read, none holds the words
+PASS  the deploy settings leave the headset permission alone: vercel.json sets no Permissions-Policy header
+NOTE  the headset permission xr-spatial-tracking at the live address: not asked in this run (give --live); tools/signedout.mjs asks it after every publish
+Hostcheck: PASS, 14 of 14 lines. Record: /home/user/workspace/B16335/pristine-host.json
+Mon Dec 21 05:09:50 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9739337728 16388464640  38% /
+## agent/b16335-stage

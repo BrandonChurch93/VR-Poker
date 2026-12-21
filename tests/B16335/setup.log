@@ -1,0 +1,66 @@
+Mon Dec 21 05:08:26 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 7969435648 18158366720  31% /
+X.part00: OK
+X.part01: OK
+X.part02: OK
+stage.part00: OK
+stage.part01: OK
+stage.part02: OK
+AI.tsv: OK
+X.tsv: OK
+stage.tsv: OK
+B16204-X.tar.gz: OK
+B16204-stage.tar.gz: OK
+b7b130e87ca5f811332b5bbc7c05d60cfec91f95cf19df6bd0a2779e06a7b012  B16204-X.tar.gz
+068ef2c1f318e3c2f750bdb69081ab881c9ea1614b31ffbea378fefdc829ed4c  B16204-stage.tar.gz
+8eca32acfb633d758a59eaa427054325de28dd13735730dc4d67b8932a7f542f  AI.tsv
+5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f  X.tsv
+739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df  stage.tsv
+assets/Lekton-Bold-C1Wa-41i.ttf
+assets/PermanentMarker-Regular-DnjE0ONq.ttf
+assets/back-D-Wczwk-.js
+assets/back-Dc1h0Mf_.js
+assets/baked-Mkvc8LDw.js
+assets/Lekton-Bold-C1Wa-41i.ttf
+assets/PermanentMarker-Regular-DnjE0ONq.ttf
+assets/back-D-Wczwk-.js
+assets/baked-Mkvc8LDw.js
+assets/ballback-Da6UmoJL.js
+## agent/b16335-stage
+/*.*
+/kit/
+/config/
+/src/
+/public/
+/audio/FORMAT.json
+/audio/records/
+/audio/LEDGER.csv
+/tools/
+/scripts/
+/script/
+/sound/
+/parts/
+/tests/B16335/
+09eab40f06079d83d3d67c7a282a137626e07680
+640e13cbab3838948b95487c05840b09d01fc572
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+6591b93e64bea48df5628f01f330eccb2d6e19e491106e4e7d727ab32c2f806c  vite.config.ts
+45e795ed1ad35c15ce362ed8548267fb4220c263e028a8ac2ff449a7be0c8dd4  index.html
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+46885ae2637ab1ed52509558daf7966048c7e10784399511eff2e6b7432c1f82  kit/notes/third_reader/backed22.ts
+Mon Dec 21 05:08:44 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9057148928 17070653440  35% /
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 6s
+Mon Dec 21 05:08:50 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9517432832 16610369536  37% /

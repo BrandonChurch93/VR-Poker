@@ -1,0 +1,103 @@
+Mon Dec 21 05:09:55 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9739341824 16388460544  38% /
+Audio 3162 21 93489495
+{
+  pristine: {
+    files: 130,
+    bytes: 143927154,
+    siteSha256: '046629e08fc236641f42bd98deca553c59fd96cec92d8b64f501bf26de5627d9',
+    inventorySha256: 'ed3932a2d164b4c71ea567ef0a05a8f69d7faf041e7726da147cf2c713c6121d'
+  },
+  site: {
+    files: 203,
+    bytes: 163902972,
+    siteSha256: 'd321c84ec29d8fc5941d2c9e8ba97e8d3933edc8ff5899d191feb30ca6fd6c1f',
+    inventorySha256: 'aa0a02555547af836f73c2235328e5ae7609fcbf6098c82dbe3ba07e0505b320'
+  },
+  rollback: {
+    files: 166,
+    bytes: 161271145,
+    siteSha256: 'ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512',
+    inventorySha256: '739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df'
+  },
+  X: {
+    files: 128,
+    bytes: 143885373,
+    siteSha256: '0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d',
+    inventorySha256: '5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f'
+  }
+}
+Mon Dec 21 05:10:02 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10210160640 15917641728  40% /
+PASS  the site has files: 203 files, index.html among them
+PASS  the whole site: 163.90 MB of budgets.site.totalMb 400 MB
+PASS  the largest file: packs/audio-12.59ccbcad.bin, 8.28 MB of budgets.site.largestFileMb 10 MB
+PASS  the two limits on one file are the same number: budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10
+PASS  no shipped file over the hosted limit: none over repo.hostedFileMaxMb 10 MB
+PASS  the first load: 31 files, 7.51 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.5 s)
+NOTE  asked for until the game said it was ready: 103 files, 70577315 bytes (70.58 MB), 9.2 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.
+PASS  index.html asks only for relative paths: every src and href is relative
+PASS  no outside call and no missing file: 103 files asked for, all from the site itself
+PASS  the headset permission xr-spatial-tracking, where the build is served as its own page: allowed; the game is the top page; navigator.xr present; secure context true
+PASS  embedded pack integrity: 3817 pack-only members, with the face index and both decoder probes also checked on disk
+PASS  the sound that ships: the manifest, two sets, the start's decode file in each: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site
+PASS  the music's credit lines are in the build: 10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address
+PASS  no file of the build says "supplied by Brandon Church": 138 text files read, none holds the words
+PASS  the deploy settings leave the headset permission alone: vercel.json sets no Permissions-Policy header
+NOTE  the headset permission xr-spatial-tracking at the live address: not asked in this run (give --live); tools/signedout.mjs asks it after every publish
+Hostcheck: PASS, 14 of 14 lines. Record: /home/user/workspace/B16335/stage-host.json
+Mon Dec 21 05:10:20 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10210185216 15917617152  40% /
+B16335-pristine.tar.gz 121005913
+B16335-stage.tar.gz 137233631
+3951165f664b854799681dede7b2d3cd670ef1170b98114a93196ec0c4d3dd30  B16335-pristine.tar.gz
+3b92454cf37b4a4c2fd4c45d937e70c46a73542e75c99e8d1ba4eba02217fbf6  B16335-stage.tar.gz
+Mon Dec 21 05:10:30 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10468429824 15659372544  41% /
+{
+  pristine: {
+    files: 130,
+    bytes: 143927154,
+    siteSha256: '046629e08fc236641f42bd98deca553c59fd96cec92d8b64f501bf26de5627d9',
+    inventorySha256: 'ed3932a2d164b4c71ea567ef0a05a8f69d7faf041e7726da147cf2c713c6121d'
+  },
+  site: {
+    files: 203,
+    bytes: 163902972,
+    siteSha256: 'd321c84ec29d8fc5941d2c9e8ba97e8d3933edc8ff5899d191feb30ca6fd6c1f',
+    inventorySha256: 'aa0a02555547af836f73c2235328e5ae7609fcbf6098c82dbe3ba07e0505b320'
+  },
+  rollback: {
+    files: 166,
+    bytes: 161271145,
+    siteSha256: 'ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512',
+    inventorySha256: '739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df'
+  },
+  X: {
+    files: 128,
+    bytes: 143885373,
+    siteSha256: '0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d',
+    inventorySha256: '5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f'
+  }
+}
+B16335-pristine.tar.gz: OK
+B16335-stage.tar.gz: OK
+X.part00: OK
+X.part01: OK
+X.part02: OK
+stage.part00: OK
+stage.part01: OK
+stage.part02: OK
+AI.tsv: OK
+X.tsv: OK
+stage.tsv: OK
+B16204-X.tar.gz: OK
+B16204-stage.tar.gz: OK
+Mon Dec 21 05:10:34 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10468433920 15659368448  41% /
+## agent/b16335-stage

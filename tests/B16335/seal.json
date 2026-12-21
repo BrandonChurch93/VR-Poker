@@ -1,0 +1,26 @@
+{
+  "pristine": {
+    "files": 130,
+    "bytes": 143927154,
+    "siteSha256": "046629e08fc236641f42bd98deca553c59fd96cec92d8b64f501bf26de5627d9",
+    "inventorySha256": "ed3932a2d164b4c71ea567ef0a05a8f69d7faf041e7726da147cf2c713c6121d"
+  },
+  "site": {
+    "files": 203,
+    "bytes": 163902972,
+    "siteSha256": "d321c84ec29d8fc5941d2c9e8ba97e8d3933edc8ff5899d191feb30ca6fd6c1f",
+    "inventorySha256": "aa0a02555547af836f73c2235328e5ae7609fcbf6098c82dbe3ba07e0505b320"
+  },
+  "rollback": {
+    "files": 166,
+    "bytes": 161271145,
+    "siteSha256": "ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512",
+    "inventorySha256": "739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df"
+  },
+  "X": {
+    "files": 128,
+    "bytes": 143885373,
+    "siteSha256": "0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d",
+    "inventorySha256": "5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f"
+  }
+}
