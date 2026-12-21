@@ -1,0 +1,27 @@
+b258645fbef192c9c5b6248ac44a22c59492c886
+28951d36784d573a9a9c9a331ea1df17618daea5
+80e5308813c1bf2e5594db4b28251c72e8470162
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8226377728 17901424640  32% /
+safe copy 15/15; start #1 30/60s
+659a9a1faae39267686f1232aac98dbb4a5e2ebed2a28187b48ca56788fc929c  tests/B15752/projection.test.ts
+77113824033a4c33a47688eb7aea7dd4abd4dd9d2bddf22b578f6750ffe340c2  pipeline/faces/witness-voices.ts
+2009c5582f73d896f3a34c066ec1781ee40263fafe3bd56c2e7b1255a2f3fd09  pipeline/faces/wordless-admission.ts
+Mon Dec 21 06:24:19 UTC 2026
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 --retry=0 tests/B15752/projection.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b15677[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15752/projection.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 172[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 06:24:21
+[2m   Duration [22m 3.34s[2m (transform 2.33s, setup 0ms, import 3.01s, tests 172ms, environment 0ms)[22m
+
+RC=0
+elapsed_s=5.73
+Mon Dec 21 06:24:24 UTC 2026
