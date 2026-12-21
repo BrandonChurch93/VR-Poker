@@ -1,0 +1,46 @@
+3b019415c5284aa799a15e670c8e1b92620ef874
+5934408c1ea6272daf5deae3c6563a14d4bcdbdc
+## agent/release-B16502
+Mon Dec 21 14:51:36 UTC 2026 parts:made free=17007161344 projection=134217728
+
+> vr-poker@0.0.0 parts:made
+> node parts/make-parts.mjs --check
+
+parts/PARTS.json is up to date: 1838 parts, 23 of them stand-ins.
+parts:made rc=0
+## agent/release-B16502
+Mon Dec 21 14:51:36 UTC 2026 parts free=17007046656 projection=134217728
+
+> vr-poker@0.0.0 parts
+> node tools/parts.mjs --record out/work/B16502/parts.json
+
+PASS  the register: parts/PARTS.json, 1838 rows, every row in the shape of src/core/CONTRACT.md, section F
+PASS  sal: 398 of 398 parts pass; 0 in state stand-in
+PASS  vince: 263 of 263 parts pass; 0 in state stand-in
+PASS  donnie: 274 of 274 parts pass; 0 in state stand-in
+PASS  room: 17 of 17 parts pass; 0 in state stand-in
+PASS  table: 30 of 30 parts pass; 0 in state stand-in
+PASS  hands: 27 of 27 parts pass; 0 in state stand-in
+PASS  shop: 38 of 38 parts pass; 0 in state stand-in
+PASS  code: 7 of 7 parts pass; 0 in state stand-in
+FAIL  sound: 761 of 784 parts pass; 23 in state stand-in
+      sound.tape.load: its state is stand-in
+      sound.voice.F1.07: its state is stand-in
+      sound.voice.F1.09: its state is stand-in
+      sound.voice.F1.10: its state is stand-in
+      sound.voice.F1.11: its state is stand-in
+      sound.voice.F1.12: its state is stand-in
+      sound.voice.F1.13: its state is stand-in
+      sound.voice.F1.14: its state is stand-in
+      sound.voice.F1.15: its state is stand-in
+      sound.voice.F1.17: its state is stand-in
+      sound.voice.F1.21: its state is stand-in
+      sound.voice.F1.28: its state is stand-in
+      and 11 more (--show N prints more; all are in the record)
+PASS  flags in src: 0 stand-in calls, every id in the register
+Parts: FAIL, 1815 of 1838 parts pass. Record: out/work/B16502/parts.json
+parts rc=1
+c91c9e66a460b7e9daeded6fe4cdf2f51292d4e550bf772f9888d5fb726a1523  parts/PARTS.json
+0050cc5d320b2e382fc096faaeb68ca13c873257ca2ba987958b795769e2f3e2  out/work/B16502/parts.json
+## agent/release-B16502
+Mon Dec 21 14:51:40 UTC 2026
