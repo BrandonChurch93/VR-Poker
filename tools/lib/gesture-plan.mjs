@@ -64,8 +64,15 @@ function verified(a, list, base, shipped, inputOf, limit) {
   return { act, input, man, file: p.file };
 }
 
-export function gesturePlan({ take, cfg, events, list, base, shipped, inputOf, history, drawnHead }) {
+// Private opt-in only. The shipping caller supplies none of these options.
+// Missed draws are local state numbers, not sound stamps. They can only
+// suppress an offer, never move public speech or extend an active voice.
+export function gesturePlan({ take, cfg, events, list, base, shipped, inputOf, history, drawnHead,
+  scope = "same", windows, missedDraws }) {
   if (!list || take.format !== "vr-poker-world-take") return [];
+  if (scope !== "same" && scope !== "table") return [];
+  if (missedDraws !== undefined && (scope !== "table" || !(missedDraws instanceof Set) ||
+      [...missedDraws].some(t => !Number.isSafeInteger(t) || t < 1 || t > take.ticks))) return [];
   const allowed = allowedGestures(list);
   if (!allowed.length || !history(take, cfg)) return [];
   const ready = new Map();
@@ -76,14 +83,14 @@ export function gesturePlan({ take, cfg, events, list, base, shipped, inputOf, h
     } catch { /* Missing or unreadable pair: silent for this whole take. */ }
   }
   if (!ready.size) return [];
-  const reader = liveGestures(list, cfg, id => ready.has(id));
+  const reader = liveGestures(list, cfg, id => ready.has(id), undefined, windows, scope);
   if (!reader) return [];
   // The synchronous reader consults the game's act cache. Scope the
   // verified canonical files to this call; restore even on a bad slice.
   const saved = ALL_ACTS.map(a => actFileOf(a.id)).filter(Boolean);
   try {
     for (const { act } of ready.values()) giveActFile(act);
-    return walk(take, cfg, events, list, ready, reader, drawnHead);
+    return walk(take, cfg, events, list, ready, reader, drawnHead, scope, missedDraws);
   } catch {
     return []; // Incomplete snapshots cannot establish a grant.
   } finally {
@@ -92,8 +99,8 @@ export function gesturePlan({ take, cfg, events, list, base, shipped, inputOf, h
   }
 }
 
-function walk(take, cfg, events, list, ready, reader, drawnHead) {
-  const vetoes = recordedVetoes(take, cfg);
+function walk(take, cfg, events, list, ready, reader, drawnHead, scope, missedDraws) {
+  const vetoes = recordedVetoes(take, cfg, scope);
   if (!vetoes) return [];
   const hz = take.clock.tickHz, per = RATE / hz;
   const spans = voicesOf(events, take.ticks).voices.filter(v => v.row.kind === "line")
@@ -137,13 +144,17 @@ function walk(take, cfg, events, list, ready, reader, drawnHead) {
       const headDrawn = needed ? drawnHead[man](state, state.tick, cfg) : undefined;
       w.men[man] = { ...state.men[man], headDrawn };
     }
+    // Keep stepping through a long frame. Do not invent a draw inside
+    // it or retry its attack on the next draw. An existing voice still
+    // follows the capture's exact authored cuts and tracking samples.
+    if (!active && missedDraws?.has(t)) continue;
     const offered = reader.read(w, true, vetoes.at(t));
     while (speech < spans.length && spans[speech].toSeconds <= local / hz) speech++;
     if (speech < spans.length && spans[speech].fromSeconds <= local / hz) {
       reader.stop(true);
       continue;
     }
-    if (offered) {
+    if (offered && !missedDraws?.has(t)) {
       const grant = reader.claim(w, offered), asset = ready.get(offered.id);
       if (!grant || grant.fixed || !asset || !reader.matchesFile(grant.row, asset.file)) return [];
       const row = { ...grant.row, tick: local }, points = [];
