@@ -1,0 +1,22 @@
+0.114 Tesla T4, 620.70.10
+0.996 verified 819c604dc8f6cde9c6f0efa645888a668dcb7a0e dddedcdd97ef2f301e15beb11e20a056e898c12c480af6264e6d0461c715084d
+5.087 {'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'lost': False, 'failed': None}
+16.287 {'width': 375, 'height': 812, 'scrollWidth': 375, 'scrollHeight': 812, 'sit': {'x': 0, 'y': 0, 'width': 0, 'height': 0, 'top': 0, 'right': 0, 'bottom': 0, 'left': 0}}
+16.870 seated.jpg rough step 1 tick 15
+18.312 ['startup errors', [], []]
+18.313 first frame passed
+76.822 KeyA @ 3617 step 5 pot 30
+77.005 ante.jpg rough step 6 tick 3624
+92.122 Space @ 4535 step 11 pot 40
+103.794 Digit2 @ 5235 step 16 pot 40
+104.091 Digit4 @ 5253 step 16 pot 40
+104.556 marked.jpg rough step 16 tick 5277
+106.156 KeyD @ 5377 step 16 pot 40
+113.701 exchanged.jpg rough step 19 tick 5826
+122.173 KeyA @ 6338 step 21 pot 60
+134.534 showdown.jpg rough step 26 tick 7076
+136.793 KeyS @ 7215 step 26 pot 100
+151.818 payout.jpg rough step 30 tick 8113
+160.788 next-ante.jpg rough step 35 tick 8651
+162.749 ['all errors', [], []]
+163.029 finished

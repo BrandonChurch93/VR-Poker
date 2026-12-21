@@ -1,0 +1,215 @@
+{
+  "commit": "819c604dc8f6cde9c6f0efa645888a668dcb7a0e",
+  "frames": [
+    {
+      "state": {
+        "tick": 15,
+        "ms": 14291.300000000001,
+        "seed": 1987,
+        "screen": "seated",
+        "mode": "live",
+        "seated": true,
+        "help": false,
+        "watch": false,
+        "holds": [
+          null,
+          null
+        ],
+        "autoplay": false,
+        "night": 1,
+        "hand": 0,
+        "stage": "none",
+        "step": 1,
+        "since": 0,
+        "actor": "Sal",
+        "what": "start_hand",
+        "owed": 0,
+        "dollars": {
+          "Donnie": 200,
+          "You": 200,
+          "Vince": 200,
+          "Sal": 200
+        },
+        "pot": 0,
+        "total": 800,
+        "sum": 800,
+        "cards": [],
+        "swapped": null,
+        "move": null,
+        "showdown": null
+      },
+      "tier": "rough",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "rough"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "rough"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "rough"
+        }
+      },
+      "assets": "rough",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "hashes": {
+        "commit": "819c604",
+        "config": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+        "look": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+      },
+      "stats": {
+        "calls": 85,
+        "triangles": 179154,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 77,
+        "textures": 123,
+        "programs": 73,
+        "perSample": {
+          "calls": 83,
+          "triangles": 179150
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "readMs": 24,
+      "canvasJpegMs": 31.5,
+      "method": "canvas",
+      "file": "seated.jpg",
+      "bytes": 291399,
+      "sha256": "a459dc5156c190e77362d9cf668794566faa54d4c0549371bb54543c3d1cdaff"
+    }
+  ],
+  "milestones": [],
+  "glbs": [
+    "models/hands/right-hand.rough.glb",
+    "models/hands/left-hand.rough.glb",
+    "models/table/table.rough.glb",
+    "models/table/table_props.rough.glb",
+    "assets/men/sal-head.rough.glb",
+    "assets/men/sal-body.rough.glb",
+    "assets/men/vince-head.rough.glb",
+    "assets/men/vince-body.rough.glb",
+    "assets/men/donnie-head.rough.glb",
+    "assets/men/donnie-body.rough.glb",
+    "models/room/room.rough.glb"
+  ],
+  "errors": [],
+  "freeBytes": 549750624256,
+  "device": "Tesla T4, 620.70.10",
+  "pin": {
+    "commit": "819c604dc8f6cde9c6f0efa645888a668dcb7a0e",
+    "index": "e9404129bd8705477180d8829fed3c2a42310672242535903218c559ff9ce9ad",
+    "siteHash": "dddedcdd97ef2f301e15beb11e20a056e898c12c480af6264e6d0461c715084d",
+    "manifestSha256": "3aebe7969a60e49a05dcb248f647a2400062ab5534444e3d29aa91aefcb29825",
+    "files": 128,
+    "bytes": 143856419
+  },
+  "siteHash": "dddedcdd97ef2f301e15beb11e20a056e898c12c480af6264e6d0461c715084d",
+  "manifestSha256": "3aebe7969a60e49a05dcb248f647a2400062ab5534444e3d29aa91aefcb29825",
+  "origin": "http://127.0.0.1:54414/",
+  "page": "http://127.0.0.1:54414/?seed=1987",
+  "pageExceptions": [],
+  "chrome": "156.0.8078.159",
+  "context": {
+    "renderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "lost": false,
+    "failed": null
+  },
+  "readySeconds": 16.165203153,
+  "lobby": {
+    "width": 375,
+    "height": 812,
+    "scrollWidth": 375,
+    "scrollHeight": 812,
+    "sit": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    }
+  },
+  "seatedSeconds": 16.758696267,
+  "observer": {
+    "inputs": [
+      {
+        "type": "click",
+        "code": null,
+        "target": "sit",
+        "trusted": true,
+        "repeat": null,
+        "tick": 0,
+        "step": 1,
+        "what": "start_hand",
+        "actor": "Sal"
+      }
+    ],
+    "rows": [
+      {
+        "tick": 4,
+        "ms": 14092.800000000001,
+        "seed": 1987,
+        "screen": "seated",
+        "mode": "live",
+        "seated": true,
+        "help": false,
+        "watch": false,
+        "holds": [
+          null,
+          null
+        ],
+        "autoplay": false,
+        "night": 1,
+        "hand": 0,
+        "stage": "none",
+        "step": 1,
+        "since": 0,
+        "actor": "Sal",
+        "what": "start_hand",
+        "owed": 0,
+        "dollars": {
+          "Donnie": 200,
+          "You": 200,
+          "Vince": 200,
+          "Sal": 200
+        },
+        "pot": 0,
+        "total": 800,
+        "sum": 800,
+        "cards": [],
+        "swapped": null,
+        "move": null,
+        "showdown": null
+      }
+    ],
+    "loss": false,
+    "intervals": [
+      150,
+      116.60000000000036,
+      16.69999999999891,
+      33.30000000000109,
+      16.600000000000364,
+      16.69999999999891,
+      83.39999999999964,
+      16.600000000000364
+    ]
+  },
+  "elapsedSeconds": 18.313
+}
