@@ -1,0 +1,35 @@
+B16669 #2 estimate 120/240 s +1 GiB reserve 5 GiB
+2026-12-21T08:53:25,347691070-07:00
+eb2b4127f5a53486b372e23f04c03f6a3f44167d
+9f21c6c4ba1e81efdeee8d603c8ee27a554a9c82542c7864ed99a31e401b6fb6  tests/B16669/contact.test.ts
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14111408128 12016394240  55% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16669/contact.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/joined69
+
+stdout | tests/B16669/contact.test.ts > checks both grips and the other hand's prop through a live mouse fire spray
+{"start":828,"end":2563,"observed":1735,"paired":221,"burning":20,"events":["use.hairspray.fire","use.hairspray.fire.donnie"],"blend":7,"pair":[{"kind":"lighter","side":"right","id":"bought.1","uid":"bought.1","grab":1129,"release":2399,"held":1270,"closed":1264,"blending":6,"grips":["lighter"],"where":"table","asleep":true},{"kind":"hairspray","side":"left","id":"bought.2","uid":"bought.2","grab":2119,"release":2340,"held":221,"closed":215,"blending":6,"grips":["fist"],"where":"table","asleep":true}],"metrics":{"hands penetration":{"count":1735,"worstMm":-73.20805998551764,"tick":2310,"phase":"after fire","over":0},"head penetration":{"count":1735,"worstMm":-195.56205445159415,"tick":2016,"phase":"reach hairspray","over":0},"felt":{"count":1735,"worstMm":-30.32655542335727,"tick":1135,"phase":"reach lighter","over":0},"left vs lighter":{"count":1735,"worstMm":-80.82746856704138,"tick":1992,"phase":"reach hairspray","over":0},"lighter own":{"count":1270,"worstMm":0.9654551445688972,"tick":1135,"phase":"reach lighter","over":0},"lighter thumb":{"count":1264,"worstMm":3.469446951953614e-15,"tick":1135,"phase":"reach lighter","over":0},"right vs hairspray":{"count":630,"worstMm":-46.905594434527146,"tick":2284,"phase":"fire","over":0},"left vs lighter paired":{"count":221,"worstMm":-123.1719192961077,"tick":2310,"phase":"after fire","over":0},"hairspray own":{"count":221,"worstMm":-0.0128700571274485,"tick":2122,"phase":"reach hairspray","over":0},"right vs hairspray paired":{"count":221,"worstMm":-46.905594434527146,"tick":2284,"phase":"fire","over":0},"hairspray thumb":{"count":215,"worstMm":2.0919004447092338,"tick":2125,"phase":"reach hairspray","over":0},"left vs lighter fire":{"count":20,"worstMm":-123.78741916257589,"tick":2289,"phase":"fire","over":0},"right vs hairspray fire":{"count":20,"worstMm":-46.905594434527146,"tick":2284,"phase":"fire","over":0}},"unknown":[]}
+
+ ✓  unit  tests/B16669/contact.test.ts (1 test) 11055ms
+   ✓ checks both grips and the other hand's prop through a live mouse fire spray  11054ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  08:53:27
+   Duration  15.61s (transform 3.43s, setup 0ms, import 4.32s, tests 11.06s, environment 0ms)
+
+vitest=0
+2026-12-21T08:53:43,492235412-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14111408128 12016394240  55% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tsc=0
+2026-12-21T08:53:52,597680996-07:00
+exit=0
