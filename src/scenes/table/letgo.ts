@@ -43,9 +43,9 @@
 import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { clockNumbers } from "../../core/config";
-import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
+import { CRATE, LINE, MAN_HOLD, REST_CLEAR_M, SEATS, SIDE_TABLE, TABLE, type Flat } from "./layout";
 import { type Kind, hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
-import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
+import { FLOOR, LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
 import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, stepAloneInAir, topsBegin, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, pileUnder, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { freePotPlace, isPastLineOf } from "./money";
@@ -621,6 +621,26 @@ const startGoWay = (things: ThingsSlice, t: Thing, pts: readonly Pt[], endQ: Qua
 const dropGoWay = (t: Thing) => {
   for (const key of GO_WAY_KEYS) if (key in t.data) delete t.data[key];
 };
+
+// A live card lost behind the chair cannot wait for a change of gaze.
+// Give it the table's continuous way home, starting on the boards. Rise
+// into the gap on the same side of the chair, cross the rail already
+// face down, then settle into the row. No hand is credited with a pickup.
+export function returnRearCard(things: ThingsSlice, t: Thing, at: Flat, q: Quat): void {
+  const chair = FLOOR.chairBuilt;
+  const x = t.p[0] < 0 ? (CRATE.x1 + chair.x0) / 2 : (SIDE_TABLE.x0 + chair.x1) / 2;
+  const width = Math.hypot(...kindOf(t.kind).size);
+  const high = TABLE.feltY + MAN_HOLD.aboveFeltM;
+  const [u, v] = at;
+  t.data.spot = "row";
+  t.data.faceUp = false;
+  startGoWay(things, t, [
+    [x, high, chair.z1 + width, 0],
+    [x, high, TABLE.radius + width, 0],
+    [u, high, v, 0],
+    [u, supportY(things.list, t, u, v) + halfOf(t), v, 0],
+  ], q, 0);
+}
 
 /** One tick of every way of this file: the next place and turn, or, at its end, laid at its place. After `stepPaths`. */
 export const stepGoWays = (things: ThingsSlice): void => {

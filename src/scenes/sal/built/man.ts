@@ -26,6 +26,7 @@ import { applyHair, shopHairOf } from "../../../faces/hair";
 import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
 import { SAL } from "../character";
+import { headRecoil } from "./recoil";
 import { aheadOf, faceBodyOf, frameOf, poseOf } from "../puppet/pose";
 import { seatedHead } from "../puppet/rest";
 import cigarSteps from "./cigar.json";
@@ -3574,6 +3575,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         rideDealHand(dealKeys, now.step, dealRideShare(now.name, now.step, safeTick, s.actionSince, k), carryHeld);
       }
       noteLaid(root, laidSize);
+    }
+    // A die during poker or a ball while taking a price. The answer waits;
+    // the start does not (kit/13 §6). Only the struck head, after the look,
+    // not the chest, either arm or the named answer. The puppet's first whole
+    // step after impact starts the recoil; a seek reads the same four poses.
+    const recoil = !o.play && headRecoil(s, payList, safeTick, k);
+    if (recoil) {
+      body.head.rotateX(recoil.x).rotateZ(recoil.z);
+      body.head.updateMatrixWorld(true);
     }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     if (cigarGlide && own && own.heldBy === null) {

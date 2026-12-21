@@ -4,9 +4,10 @@
 // to rest by rule at the end. The player's five lie in a row and pick up as one fan, faces to the holder
 // (settled S7); a single card can be pinched out of the fan.
 import { config } from "../../core/config";
+import { passPoint } from "./fan-pass";
 import type { ClockNumbers } from "../../core/tick";
 import type { ManState, Pose, Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
-import type { Card, GameEvent, SeatName } from "../../game/events";
+import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { alreadyAnswered } from "../men/physicals";
 import { cardOf, indexOf } from "../../game/cards";
 import { valueAt } from "../../core/random";
@@ -340,6 +341,13 @@ const HOME_WAY_KEYS = ["homeN", "homeK", "homeQx", "homeQy", "homeQz", "homeQw",
 export const GO_WAY_KEYS = ["goN", "goK", "goPts", "goQx", "goQy", "goQz", "goQw", "goTx", "goTy", "goTz", "goTw", "goLens", "goTurn"] as const;
 /** Takes a way home (and a way of letgo.ts) off a thing: it is where it is. */
 export const dropHomeWay = (t: Thing) => {
+  if ("fanMiss" in t.data) delete t.data.fanMiss;
+  if ("passK" in t.data) {
+    delete t.data.passK;
+    delete t.data.passMan;
+    delete t.data.passLast;
+    delete t.data.passStart;
+  }
   if ("goN" in t.data) for (const key of GO_WAY_KEYS) if (key in t.data) delete t.data[key];
   if (!("homeN" in t.data)) return;
   for (const key of HOME_WAY_KEYS) if (key in t.data) delete t.data[key];
@@ -449,7 +457,8 @@ const stepHomeWay = (things: ThingsSlice, t: Thing) => {
   const s = easeHome(k / n);
   const from: Vec3 = [fin(d.fromX, t.p[0]), fin(d.fromY, t.p[1]), fin(d.fromZ, t.p[2])];
   const end: Vec3 = [Number(d.toX), homeEndY(things, t), Number(d.toZ)];
-  t.p = [from[0] + (end[0] - from[0]) * s, from[1] + (end[1] - from[1]) * s, from[2] + (end[2] - from[2]) * s];
+  t.p = typeof d.passK === "number" ? passPoint(d.passMan as ManName, from, end, k, d.passK, n) :
+    [from[0] + (end[0] - from[0]) * s, from[1] + (end[1] - from[1]) * s, from[2] + (end[2] - from[2]) * s];
   t.q = qBetween([fin(d.homeQx, 0), fin(d.homeQy, 0), fin(d.homeQz, 0), fin(d.homeQw, 1)], endQ, s);
   t.where = "air";
   d.homeK = k;

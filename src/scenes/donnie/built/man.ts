@@ -691,7 +691,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
     // A thing done to him: his right hand's (or his trunk's) made move on the base move's pose, by his body's
     // whole steps (src/scenes/men/handanswer.ts). Not on a bench's own play of a clip.
-    const answered: HandAnswered | null = o.play ? null : handAnswer.apply(s as never, tick);
+    const answered: HandAnswered | null = o.play ? null : handAnswer.apply(s as never, tick, (world as ThingsOf).things);
     if (answered) order.push("answer");
     // Money thrown to him is his left hand's (./cashhold.ts): the line play does not also send his right hand to it.
     const cashHeld = !o.play && !off && !sips.has(drawn.name) && cashHold(world, tick);

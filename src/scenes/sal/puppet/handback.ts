@@ -10,6 +10,7 @@ import { knownNextTick } from "../../men/known";
 import type { LinePose } from "../../men/lineplay";
 import { hasPhysical } from "../../men/physicals";
 import { holdPointOf } from "../../table/cards";
+import { atPass, fanPad, fanSteps } from "../../table/fan-pass";
 import { glassReturnAt } from "../../table/glass-return";
 import { SEATS } from "../../table/layout";
 import { alwaysComesBack } from "../../table/queries";
@@ -31,6 +32,7 @@ const free = (w: Body, man: ManName, t: number) => {
 // For a guide being lifted, the target is where it meets his hand, not
 // its changing position out on the felt. Never follow a throw into the air.
 function matches(o: Thing | undefined, man: ManName, leaves: number, t: number): o is Thing {
+  if (atPass(o, man, leaves)) return true;
   if (!o || o.heldBy || o.data.keptBy || o.data.broken || !alwaysComesBack(o) ||
       o.data.path !== true || o.data.pathT0 !== leaves || o.data.mvKind ||
       o.where !== (t <= leaves + 1 ? "man" : "air")) return false;
@@ -51,6 +53,8 @@ export function stepHandback(w: World, man: ManName, t: number, ctx: Ctx, player
   const s = w.men[man], k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
   const old = s.handback;
   if (old && !matches(thingById(w.things, old.id), man, old.leaves, t)) delete s.handback;
+  if (old && atPass(thingById(w.things, old.id), man, old.leaves) &&
+      w.things.happened.some(e => e.what === "came_back" && e.on === man)) delete s.handback;
   // Simultaneous strays leave the same hand. Don't restart its approach.
   if (!s.handback) for (const e of w.things.happened) {
     if (e.what !== "came_back" || e.on !== man) continue;
@@ -61,8 +65,21 @@ export function stepHandback(w: World, man: ManName, t: number, ctx: Ctx, player
     s.handback = { id: o.id, since: Math.ceil(t / k) * k, leaves, at, share: 0 };
     break;
   }
+  if (!s.handback) {
+    const o = w.things.list.find(p => p.data.passStart === t && p.data.passMan === man);
+    const leaves = o?.data.passLast;
+    if (o && typeof leaves === "number" && atPass(o, man, leaves))
+      s.handback = { id: o.id, since: Math.ceil(t / k) * k, leaves, at: fanPad(man), share: 0 };
+  }
   const h = s.handback;
   if (!h) return;
+  const pass = atPass(thingById(w.things, h.id), man, h.leaves);
+  if (pass) {
+    // One approach and recovery. Follow the actual card under the pad,
+    // not another member of the fan already on its way to the player's row.
+    const touching = w.things.list.find(o => atPass(o, man, h.leaves) && o.data.homeK === o.data.passK);
+    if (touching) h.id = touching.id;
+  }
   const dealer = man === ctx.config.game.dealer;
   // A stray already waiting when his other handwork ends may still
   // get a reach. A reach interrupted once must never spring back up.
@@ -70,7 +87,7 @@ export function stepHandback(w: World, man: ManName, t: number, ctx: Ctx, player
   // the stray still leaves and lands on the table's original clock.
   if (glassReturnAt(w.things, man, t) || !free(w, man, t) || staringBack(man, s, t, ctx.config) || cashPoseAt(w, man, t, k) ||
       (dealer && w.game.view?.stage === "deal")) {
-    if (h.share || t >= h.leaves) delete s.handback;
+    if (pass || h.share || t >= h.leaves) delete s.handback;
     else h.since = Math.ceil((t + 1) / k) * k;
     return;
   }
@@ -84,17 +101,17 @@ export function stepHandback(w: World, man: ManName, t: number, ctx: Ctx, player
     // The dealer also turns to the next seat when another man finishes.
     const turn = dealer && w.game.pending?.what === "turn" ? w.game.nextStepTick : null;
     const due = Math.min(turn ?? Infinity, s.nextBusinessAt, knownNextTick(w, man, s, t, ctx.clock.tickHz, true, true));
-    const span = Math.min(8, Math.max(5, Math.floor((due - h.since + k) / (2 * k))));
+    const span = pass ? fanSteps : Math.min(8, Math.max(5, Math.floor((due - h.since + k) / (2 * k))));
     // A guide can rise in just two steps. Meet it from underneath, then
     // withdraw over seven steps (inside even the shortest flight + slide).
     const approach = Math.min(step + 1, held) / Math.min(span, Math.max(2, held));
-    const release = 1 - Math.max(0, step + 1 - held) / 7;
+    const release = 1 - Math.max(0, step + 1 - held) / (pass ? fanSteps : 7);
     h.share = stroke(Math.min(approach, release, (due - t) / (span * k)), held <= 4 ? 0.015 : 0.1);
     if (!h.share) { delete s.handback; return; }
     h.player = player();
   }
   h.rest = { lookAt: s.lookAt, lookPoint: s.lookPoint, handR: s.handR };
-  const glance = stroke((step - 3) / 5);
+  const glance = stroke((step - (pass ? held - 1 : 3)) / 5);
   s.lookAt = glance < 0.5 ? h.id : "You";
   s.lookPoint = tidy3(lerp3(s.lookPoint, lerp3(h.at, h.player ?? h.at, glance), Math.min(1, 2 * h.share)));
   // On short lifts the fingers span the last part; don't move the stand-in's entire wrist that far.
@@ -116,7 +133,9 @@ export function handbackPoseAt(w: Body, man: ManName, t: number, k: number): Lin
   // Reach inward from his right. For a brief lift the palm turns up
   // instead of carrying the wrist all the way over the guide.
   const short = heldSteps(h, k) <= 4;
-  const along = short ? norm([x + 1.3 * z, 0.9, z - 1.3 * x]) : norm([x + 0.4 * z, -0.25, z - 0.4 * x]);
+  const pass = atPass(thingById(w.things, h.id), man, h.leaves);
+  const along = pass ? norm([x - z, -1, z + x]) :
+    short ? norm([x + 1.3 * z, 0.9, z - 1.3 * x]) : norm([x + 0.4 * z, -0.25, z - 0.4 * x]);
   return { id: "handback", step: Math.floor((t - h.since) / k),
     R: { at: h.at, along, share: h.share, lift: short ? 0.003 : 0.01 } };
 }

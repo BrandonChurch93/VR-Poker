@@ -951,7 +951,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
       for (const g of lifted) g.where = "table";
     }
     // A toss is not a fold or trade, even if a card bounces down on the betting line.
-    stepCardThrows(things, safeTick, clock);
+    stepCardThrows(things, safeTick, clock, world);
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
     stepLetGoRest(things, homeOf, headsOf(world.men), safeTick);
     // The dice: the pair's name, the face of each that lies, a thrown die's rest said once (dice.ts; B8055).

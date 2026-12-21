@@ -66,6 +66,7 @@ import {
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
 import { MAX_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineOnHead, fineRoom, fineStepAt } from "./fine";
+import { headRecoil } from "./recoil";
 import { slideBackIn, slideBackLeanAt, type SlidingMan } from "./slideback";
 import { rollBreakIn, rollBreakLeanAt } from "./rollbreak";
 import { chestSquareAt, NO_CHEST_SQUARE, squaredYawOf, type ChestSquare } from "./chestsquare";
@@ -1070,7 +1071,10 @@ const drawnSumAt = (
           angle * share,
         );
   const headAt = add(N, qTurn(part, sub(H, N)));
-  const middle = add(headAt, qTurn(qMul(turn, Qh), MIDDLE));
+  // The head alone recoils, after the face and neck share have been solved.
+  const recoil = headRecoil(s, world.things?.list, tick, clockNumbers(c).tickHz / clockNumbers(c).puppetStepHz);
+  const headQ = recoil ? qMul(Qh, qMul(qAbout([1, 0, 0], recoil.x), qAbout([0, 0, 1], recoil.z))) : Qh;
+  const middle = add(headAt, qTurn(qMul(turn, headQ), MIDDLE));
   const yawRad = squaredYawOf(face.shoulders.yaw * shoulderLook, laid.square) + laid.takeYaw;
   const yaw = qAbout(UP, yawRad);
   const rise =
@@ -1078,7 +1082,7 @@ const drawnSumAt = (
     Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) *
     look;
   const own = add(add(C, qTurn(yaw, sub(middle, C))), [0, rise, 0]);
-  const q = qMul(seatTurn, qMul(yaw, qMul(turn, qMul(Qh, HEAD_REST_BACK))));
+  const q = qMul(seatTurn, qMul(yaw, qMul(turn, qMul(headQ, HEAD_REST_BACK))));
   const qLen = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
   const p = toRoom(own);
   const qn: Q = [q[0] / qLen, q[1] / qLen, q[2] / qLen, q[3] / qLen];

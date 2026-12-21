@@ -2018,7 +2018,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       step(world, inputs, tick, ctx);
       if (me !== "Vince") stepWitness(world, me, tick + 1, ctx.config,
         me === "Donnie" ? ticksToFiller(world) : null, sirenStartTick(world) !== null);
-      if (s.handback || world.things.happened.some(e => e.what === "came_back" && e.on === me))
+      if (s.handback || world.things.happened.some(e => e.what === "came_back" && e.on === me) ||
+          (world.game.pending?.actor === "You" && world.things.list.some(o => o.data.passStart === tick + 1 && o.data.passMan === me)))
         stepHandback(world, me, tick + 1, ctx, () => lookPointOf("You", ch, s, world, ctx));
     },
   };
