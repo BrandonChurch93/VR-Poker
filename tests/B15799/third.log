@@ -1,0 +1,38 @@
+Mon Dec 21 06:54:25 UTC 2026
+04879a55ae3013e67fb347dfc41c5047754e1b2d 9ac4997589efcf0222f0095bf4ff2a1314ab2adb
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8362573824 17765228544  33% /
+c45ae0a832cd24b3194d8142d5a36827607b47bad81fb04a5777d94c6598066e  tests/B15799/event-clock.config.ts
+5ae44d0e74d08caaddbf515f3346f68567a43686c7c581e967c0f749b818d3e1  tests/B15799/event-clock.test.ts
+4c4c9cff09fe2fb404601058e96095604759f3bca82c7d4019315c37e058bf71  src/sound/things.ts
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B15799/event-clock.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B15799/event-clock.test.ts > loss
+{"arm":"loss","home":[0.005,0.7404999999999999,0.286],"held":173,"opened":610,"freed":610,"releaseY":0.037078900000000026,"releaseSpeed":0,"releaseTracked":false,"samples":[],"avg":[0,0,0],"recovery":true,"launch":[0,-0.16024453333333333,0],"impactSpeed":0.830413428156209,"airborne":5,"landed":615,"settled":620,"atRest":[0.005,0.7404999999999999,0.286],"end":917,"touch":[[432,"shop.card.pick"],[610,"shop.card.put"]],"impacts":[[615,"landed","felt",0.830413428156209,[0.005,0.7404999999999999,0.286]]],"rows":[{"tick":432,"action":"play","id":"menu.pick","kind":"sound","at":[0.005,0.7404999999999999,0.286],"source":"house_card","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"nearby":[],"trace":[[0,"table//true/false/false/true/false",[0.005,0.7404999999999999,0.286],[0,0,0]],[432,"table//true/false/false/true/true",[0.005,0.7404999999999999,0.286],[0,0,0]],[437,"hand/right/false/false/false/true/true",[0.000631,0.7405,0.2722432],[0,0,0]],[610,"air//false/false/true/false/false",[0.005,0.7755713622222221,0.286],[0,-0.16024453333333333,0]],[615,"table//false/false/true/false/false",[0.005,0.7404999999999999,0.286],[0,0,0]],[620,"table//true/false/false/false/false",[0.005,0.7404999999999999,0.286],[0,0,0]]],"faults":[]}
+
+stdout | tests/B15799/event-clock.test.ts > throw
+{"arm":"throw","home":[0.005,0.7404999999999999,0.286],"held":178,"opened":615,"freed":615,"releaseY":0.19000000000000006,"releaseSpeed":0,"releaseTracked":true,"samples":[[0,0,-1.2],[0,0,-1.2],[0,0,-1.2],[0,0,0]],"avg":[0,0,-0.8999999999999999],"recovery":false,"launch":[0,-0.16024453333333333,0],"impactSpeed":1.724552006462765,"airborne":12,"landed":627,"settled":632,"atRest":[0.005,0.7404999999999999,0.286],"end":922,"touch":[[432,"shop.card.pick"],[615,"shop.card.put"]],"impacts":[[627,"landed","felt",1.724552006462765,[0.005,0.7404999999999999,0.286]]],"rows":[{"tick":432,"action":"play","id":"menu.pick","kind":"sound","at":[0.005,0.7404999999999999,0.286],"source":"house_card","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"nearby":[],"trace":[[0,"table//true/false/false/true/false",[0.005,0.7404999999999999,0.286],[0,0,0]],[432,"table//true/false/false/true/true",[0.005,0.7404999999999999,0.286],[0,0,0]],[437,"hand/right/false/false/false/true/true",[0.000631,0.7405,0.2722432],[0,0,0]],[615,"air//false/false/true/true/false",[0.005,0.9284924622222221,0.286],[0,-0.16024453333333333,0]],[627,"table//false/false/true/true/false",[0.005,0.7404999999999999,0.286],[0,0,0]],[632,"table//true/false/false/true/false",[0.005,0.7404999999999999,0.286],[0,0,0]]],"faults":[]}
+
+stdout | tests/B15799/event-clock.test.ts > gentle
+{"arm":"gentle","home":[0.005,0.7404999999999999,0.286],"held":173,"opened":610,"freed":610,"releaseY":0.037078900000000026,"releaseSpeed":0,"releaseTracked":true,"samples":[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],"avg":[0,0,0],"recovery":false,"launch":[0,-0.16024453333333333,0],"impactSpeed":0.830413428156209,"airborne":5,"landed":615,"settled":620,"atRest":[0.005,0.7404999999999999,0.286],"end":917,"touch":[[432,"shop.card.pick"],[610,"shop.card.put"]],"impacts":[[615,"landed","felt",0.830413428156209,[0.005,0.7404999999999999,0.286]]],"rows":[{"tick":432,"action":"play","id":"menu.pick","kind":"sound","at":[0.005,0.7404999999999999,0.286],"source":"house_card","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":620,"action":"play","id":"menu.pick","kind":"sound","at":[0.005,0.7404999999999999,0.286],"source":"house_card","gain":0.369063,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"nearby":[{"tick":620,"action":"play","id":"menu.pick","kind":"sound","at":[0.005,0.7404999999999999,0.286],"source":"house_card","gain":0.369063,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"trace":[[0,"table//true/false/false/true/false",[0.005,0.7404999999999999,0.286],[0,0,0]],[432,"table//true/false/false/true/true",[0.005,0.7404999999999999,0.286],[0,0,0]],[437,"hand/right/false/false/false/true/true",[0.000631,0.7405,0.2722432],[0,0,0]],[610,"air//false/false/true/true/false",[0.005,0.7755713622222221,0.286],[0,-0.16024453333333333,0]],[615,"table//false/false/true/true/false",[0.005,0.7404999999999999,0.286],[0,0,0]],[620,"table//true/false/false/true/false",[0.005,0.7404999999999999,0.286],[0,0,0]]],"faults":[]}
+
+ ✓ tests/B15799/event-clock.test.ts (3 tests) 4855ms
+   ✓ loss  2157ms
+   ✓ throw  1434ms
+   ✓ gentle  1213ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  06:54:25
+   Duration  8.71s (transform 2.98s, setup 0ms, import 3.69s, tests 4.85s, environment 0ms)
+
+
+real	0m9.124s
+user	0m12.907s
+sys	0m1.050s
+exit=0
+Mon Dec 21 06:54:34 UTC 2026
