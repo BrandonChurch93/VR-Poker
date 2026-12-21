@@ -1,0 +1,174 @@
+Mon Dec 21 12:26:39 UTC 2026
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+13df5de77c0570992328ef988d1d4621d55efc6d
+46ce3658a009451e68cbe52293b25d6f335d3068
+bb3f5e46fb96a648c7d41fa1b819635c02fc1c787598bb7dae1d8ef046d7e5a2  tests/B16353/grip.test.ts
+479bfc66d1c4e7991058634b68b6efb79e5c1c70ffaad77ad170caa4e52427d5  tests/B16353/measure.ts
+3194530af499c50a460f74d4d593edc2523783a7c567487583c33eeb61176663  tests/B16353/motion.test.ts
+7c9e651831aa823dd66b37f06677d01f16e491740bb7abb1acc7c6cafbe413ad  src/hands/system.ts
+397c3bf3b3959574894d48a7c76214ec71da4a8bb8b84256c5b3a41026d2cc98  tests/hands.fist-outline.test.ts
+f71e84854421199250657b48569df3b776dc8256c85d7b3f95b61fb43bf5d90d  tests/hands.camera-lens.test.ts
+1b432c44c90c053a140a492ae45117a880e7dbf29cc56d13cc0a101f6b26efad  tests/hands.aim-controller.test.ts
+3833d2909a439258ce09b07e423d8a50ce0a6e1a
+1826140
+01b12f8ae2e6e88897345c3679c87660a29b3a7f
+1783424
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8542236672 17585565696  33% /
+
+ RUN  v4.1.12 <workspace>
+
+stdout | tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > clippers: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed
+MEASURED the generic fist on the bench, clippers (box, 64 x 33 x 170 mm), the right hand: held 160 of 241 ticks; the skin deepest in its own outline -0.02 mm (the forefinger; above 0: in it; hands.checks gives 4), the engine's own measure -0.02 mm, the two at most 0.000 mm apart on a tick; the thumb's pad at most 1.78 mm off the outline (8 given), 1.78 mm from its seat by the bench; the grip in over 6 ticks of 7; at rest on the table 0.00 mm from the aim
+MEASURED the generic fist on the bench, clippers (box, 64 x 33 x 170 mm), the left hand: held 160 of 241 ticks; the skin deepest in its own outline -0.02 mm (the forefinger; above 0: in it; hands.checks gives 4), the engine's own measure -0.02 mm, the two at most 0.000 mm apart on a tick; the thumb's pad at most 1.78 mm off the outline (8 given), 1.78 mm from its seat by the bench; the grip in over 6 ticks of 7; at rest on the table 0.00 mm from the aim
+
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist: which things it holds > eleven kinds of the table are held in the generic fist, and every one of them by its own outline
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist: which things it holds > no call in src flags the fist as a stand-in, and the engine places and closes the fist by fistOn
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > ashtray: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > ball: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > beer_case: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > boombox: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > camera: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > cigar_box: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed
+ ✓ |unit| tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > clippers: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed 980ms
+stdout | tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > clippers: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+MEASURED the generic fist by turn, clippers: 192 holds; the skin deepest in the outline -0.001 mm (0 or less: clear); the thumb's pad farthest off it at tilts of 0.15 rad and less 3.97 mm (right, level, 0 degrees), at 0.4 rad 3.81 mm (right, 0.4 rad about z, the other, 180 degrees; not asserted)
+
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > extinguisher: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > firecrackers: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > hairspray: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist on the hands' bench: taken, looked at, held a second and put down > tonic: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > ashtray: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > ball: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > beer_case: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > boombox: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > camera: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > cigar_box: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ✓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > clippers: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it 317ms
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > extinguisher: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > firecrackers: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > hairspray: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > tonic: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > beer_bottle: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > glass: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > roll: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > whiskey_bottle: at twelve turns about its own up and eight tilts of the hand over it, each hand, no skin of a finger is in its outline at the hold; at the tilts of 0.15 radians and less the thumb's pad is within hands.checks.thumbSeatMm of it
+ ↓ |unit| tests/hands.fist-outline.test.ts > the generic fist at the turn a thing is taken at > the grip the reaching hands read (genericGripFor) is the fist at the turn of a thing that stands under a hand come from above: the same place and curls
+ ↓ |unit| tests/hands.fist-outline.test.ts > the page's own night: the table's own things the generic fist holds > night.later, seed 1987, the table's own ashtray: a scripted take, a look and a second's hold, each hand: in the fist, the whole skin out of its own outline to 0.1 mm at every tick it is held, the thumb's pad within hands.checks.thumbSeatMm of it, the grip in within the blend's ticks
+ ↓ |unit| tests/hands.fist-outline.test.ts > the page's own night: the table's own things the generic fist holds > night.later, seed 1987, the table's own cigar_box: a scripted take, a look and a second's hold, each hand: in the fist, the whole skin out of its own outline to 0.1 mm at every tick it is held, the thumb's pad within hands.checks.thumbSeatMm of it, the grip in within the blend's ticks
+ ↓ |unit| tests/hands.fist-outline.test.ts > the page's own night: the table's own things the generic fist holds > night.later, seed 1987, the table's own beer_case: a scripted take, a look and a second's hold, each hand: in the fist, the whole skin out of its own outline to 0.1 mm at every tick it is held, the thumb's pad within hands.checks.thumbSeatMm of it, the grip in within the blend's ticks
+stdout | tests/hands.aim-controller.test.ts > a served can by a headset's controller, from buying to use (B8425) > the hairspray: leaned to and taken by the squeeze, aimed at each man from the arm, squeezed by the trigger, kept out of the felt, set down
+hairspray by a controller: the body leant 196 mm for the take (the thing lay 0.799 m from the seat's shoulder); the wrist 0.504 m from the shoulder under the head at the take; held 0 ticks after the squeeze
+  at Sal (tick 1118): nozzle 0.10 deg off the middle of his head as drawn, 1.223 m along; wrist turned 13.0 deg from the take's, 0.279 m from the shoulder; pinch 0.00 -> 1.00 by the trigger; the body's lowest point 100.9 mm over the felt
+  at Vince (tick 1210): nozzle 0.08 deg off the middle of his head as drawn, 1.109 m along; wrist turned 61.0 deg from the take's, 0.279 m from the shoulder; pinch 0.00 -> 1.00 by the trigger; the body's lowest point 115.2 mm over the felt
+  at Donnie (tick 1302): nozzle 0.49 deg off the middle of his head as drawn, 0.859 m along; wrist turned 53.0 deg from the take's, 0.279 m from the shoulder; pinch 0.00 -> 1.00 by the trigger; the body's lowest point 125.5 mm over the felt
+hairspray: by the trigger at Sal, Vince, Donnie the shop heard use.hairspray.spray.sal | use.hairspray.spray.vince | use.hairspray.spray.donnie
+hairspray: aimed, the body's lowest point 0.1 mm over the felt at the least; the controller pushed 250 mm down: the body 11.50 mm over the felt, the drawn wrist 136.0 mm over the controller's; the least over the felt on any held tick 0.11 mm (tick 967)
+hairspray: wrist at most 0.503 m from the shoulder under the head (arm 0.56 m); 0 held ticks without it; the squeeze opened: holds null, asleep true, up.y 1.000, went 4.0 mm at 0.12 m/s at the most, 0.525 m from the shoulder; the shop heard nothing
+
+ ✓ |unit| tests/hands.aim-controller.test.ts > a served can by a headset's controller, from buying to use (B8425) > the hairspray: leaned to and taken by the squeeze, aimed at each man from the arm, squeezed by the trigger, kept out of the felt, set down 4902ms
+stdout | tests/hands.aim-controller.test.ts > a served can by a headset's controller, from buying to use (B8425) > the extinguisher: leaned to and taken by the squeeze, aimed at each man from the arm, squeezed by the trigger, kept out of the felt, set down
+extinguisher by a controller: the body leant 194 mm for the take (the thing lay 0.778 m from the seat's shoulder); the wrist 0.504 m from the shoulder under the head at the take; held 0 ticks after the squeeze
+  at Sal (tick 1118): nozzle 0.11 deg off the middle of his head as drawn, 1.179 m along; wrist turned 9.5 deg from the take's, 0.350 m from the shoulder; pinch 0.00 -> 1.00 by the trigger; the body's lowest point 98.3 mm over the felt
+  at Vince (tick 1210): nozzle 0.09 deg off the middle of his head as drawn, 1.017 m along; wrist turned 57.2 deg from the take's, 0.350 m from the shoulder; pinch 0.00 -> 1.00 by the trigger; the body's lowest point 124.5 mm over the felt
+  at Donnie (tick 1302): nozzle 0.18 deg off the middle of his head as drawn, 0.806 m along; wrist turned 68.5 deg from the take's, 0.350 m from the shoulder; pinch 0.00 -> 1.00 by the trigger; the body's lowest point 147.2 mm over the felt
+  at Sal (tick 1394): nozzle 0.10 deg off the middle of his head as drawn, 1.349 m along; wrist turned 24.1 deg from the take's, 0.350 m from the shoulder; pinch 0.00 -> 1.00 by the trigger; the body's lowest point 98.7 mm over the felt
+extinguisher: by the trigger at Sal, Vince, Donnie, Sal the shop heard nothing | use.extinguisher.blast.vince | use.extinguisher.blast.donnie | use.extinguisher.blast.sal
+extinguisher: aimed, the body's lowest point 0.1 mm over the felt at the least; the controller pushed 250 mm down: the body -0.50 mm over the felt, the drawn wrist 150.8 mm over the controller's; the least over the felt on any held tick -0.50 mm (tick 1407)
+extinguisher: wrist at most 0.504 m from the shoulder under the head (arm 0.56 m); 0 held ticks without it; the squeeze opened: holds null, asleep true, up.y 1.000, went 14.4 mm at 0.31 m/s at the most, 0.505 m from the shoulder; the shop heard nothing
+
+ ✓ |unit| tests/hands.aim-controller.test.ts > a served can by a headset's controller, from buying to use (B8425) > the extinguisher: leaned to and taken by the squeeze, aimed at each man from the arm, squeezed by the trigger, kept out of the felt, set down 3352ms
+stdout | tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+delivered {"tick":4400,"taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:clippers","shop.buy","shop.back"],"bank":170,"id":"bought.1","p":[0.22,0.7565,0.16],"q":[0,0,0,1]}
+
+stdout | tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+geometry {"label":"on felt 1","side":"left","tick":4506,"palm":[0.21063824171463263,0.8016901467024663,0.17649454959929772],"wrist":{"p":[0.1838504,0.8210072,0.2297699],"q":[0.0724475,-0.2545412,0.0191265,0.9641547]},"tool":[[0.22,0.7565,0.16],[0,0.9668727614047714,0,0.25525881621113955]],"id":"bought.1","palmFromWrist":0.06268173555467,"forward":[0.4880628544297801,0.1494381597801,-0.85992027449262],"axis":[0.49358233112869154,-0.00970827847005821,-0.8696448882887284],"projection":0.987273685205923,"face":[0.09505967320813655,0.09653955143638866],"handle":[-0.07451128135483151,-0.06957836679415243],"skin":[-0.11074321491616457,0.021413970207067125,0.06446108468138666],"vertexCount":6649,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+geometry {"label":"lift 1","side":"left","tick":4606,"palm":[-0.203,1.012,0.5139999999999999],"wrist":{"p":[-0.2,1.04,0.57],"q":[0,0,0,1]},"tool":[[-0.203,0.964483,0.502],[0,0.9971888185539297,-0.07492970139415965,0]],"id":"bought.1","palmFromWrist":0.06268173577685933,"forward":[0,0,-1],"axis":[0,-0.15903034331301621,-0.9872736955402712],"projection":0.9872736955402712,"face":[0.09505968538962717,0.09653955805351577],"handle":[-0.07451127076778585,-0.06957836209642432],"skin":[-0.08910398166800249,0.021413952651074708,0.06446108507718051],"vertexCount":6649,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+geometry {"label":"reversed","side":"left","tick":4707,"palm":[-0.197,1.012,0.626],"wrist":{"p":[-0.2,1.04,0.57],"q":[0,1,0,0]},"tool":[[-0.197,0.964483,0.638],[-0.07492970139415965,0,0,-0.9971888185539297]],"id":"bought.1","palmFromWrist":0.06268173577685933,"forward":[0,0,1],"axis":[0,-0.15903034331301624,0.9872736955402712],"projection":0.9872736955402712,"face":[0.09505968538962728,0.09653955805351588],"handle":[-0.07451127076778563,-0.0695783620964242],"skin":[-0.06520606965144282,0.021413986625722248,0.06446108507718051],"vertexCount":6649,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+delivered {"tick":4400,"taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:clippers","shop.buy","shop.back"],"bank":170,"id":"bought.1","p":[0.22,0.7565,0.16],"q":[0,0,0,1]}
+
+stdout | tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+geometry {"label":"on felt 1","side":"right","tick":4506,"palm":[0.21948762064836322,0.8016901489550607,0.17895914148724018],"wrist":{"p":[0.2148797,0.8210072,0.2384118],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"tool":[[0.22,0.7565,0.16],[0,0.9999087384806238,0,0.013509800519912999]],"id":"bought.1","palmFromWrist":0.06268173576097934,"forward":[0.02671371538074,0.14943819252552,-0.9884101393207],"axis":[0.027015861968422882,-0.009708278470058208,-0.9995878613364866],"projection":0.9872736837471672,"face":[0.09505964353930932,0.09653951966248996],"handle":[-0.07451131128894306,-0.06957839780676654],"skin":[-0.11261771694087823,0.02236757420901834,0.06443472231215275],"vertexCount":6723,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+geometry {"label":"lift 1","side":"right","tick":4606,"palm":[0.203,1.012,0.5139999999999999],"wrist":{"p":[0.2,1.04,0.57],"q":[0,0,0,1]},"tool":[[0.203,0.964483,0.502],[0,0.9971888185539297,-0.07492970139415965,0]],"id":"bought.1","palmFromWrist":0.06268173577685933,"forward":[0,0,-1],"axis":[0,-0.15903034331301621,-0.9872736955402712],"projection":0.9872736955402712,"face":[0.09505968538962717,0.09653955805351577],"handle":[-0.07451127076778585,-0.06957836209642432],"skin":[-0.08912520230007726,0.02236757420185309,0.06443472233807124],"vertexCount":6723,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+geometry {"label":"reversed","side":"right","tick":4707,"palm":[0.197,1.012,0.626],"wrist":{"p":[0.2,1.04,0.57],"q":[0,1,0,0]},"tool":[[0.197,0.964483,0.638],[-0.07492970139415965,0,0,-0.9971888185539297]],"id":"bought.1","palmFromWrist":0.06268173577685933,"forward":[0,0,1],"axis":[0,-0.15903034331301624,0.9872736955402712],"projection":0.9872736955402712,"face":[0.09505968538962728,0.09653955805351588],"handle":[-0.07451127076778563,-0.0695783620964242],"skin":[-0.06499836873533738,0.02236757420185309,0.06443472233807124],"vertexCount":6723,"inSteel":0}
+
+ × |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again 7693ms
+   → expected -0.9494186998114884 to be less than -0.95
+stdout | tests/B16353/grip.test.ts > desktop, first night: buy with the pointer and sit back with the paid tool
+delivered {"tick":4851,"taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:clippers","shop.buy"],"bank":170,"id":"bought.1","p":[0.22,0.7565,0.16],"q":[0,0,0,1]}
+
+stdout | tests/B16353/grip.test.ts > desktop, first night: buy with the pointer and sit back with the paid tool
+geometry {"label":"desktop","side":"right","tick":5298,"palm":[0.28075335429135734,0.8316899582709829,0.3188924195051555],"wrist":{"p":[0.2696019,0.851007,0.3774714],"q":[0.0747521,-0.0686444,0.0051578,0.9948233]},"tool":[[0.2833583,0.7864998,0.300106],[2.00000011619071e-7,0.9976278579575412,1.000000058095355e-7,0.06883790399916223]],"id":"bought.1","palmFromWrist":0.06268173569540166,"forward":[0.13580698430627997,0.14943836978049999,-0.97940013978846],"axis":[0.137342744904892,-0.009708106487741609,-0.9904760083366039],"projection":0.9872736814166821,"face":[0.09505973155650978,0.09653960556566944],"handle":[-0.07451122308008212,-0.06957831130284496],"skin":[-0.11222550967935181,0.02236757414613288,0.0644347222064672],"vertexCount":6723,"inSteel":0}
+
+ × |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again 5552ms
+   → expected -0.9494186998114884 to be less than -0.95
+ ✓ |unit| tests/B16353/grip.test.ts > desktop, first night: buy with the pointer and sit back with the paid tool 10179ms
+ ↓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right mouse: take the developed paper, read the face upright and release it
+ ↓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right controller: take the developed paper, read the face upright and release it
+ ↓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right mouse: both grip and shutter survive turning away and back; each man is inside the lens
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right controller: real squeeze, lens faces out of the grip, rotating the wrist reverses the lens without tracking a man 4926ms
+ ↓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left mouse: take the developed paper, read the face upright and release it
+ ↓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left controller: take the developed paper, read the face upright and release it
+ ↓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left mouse: both grip and shutter survive turning away and back; each man is inside the lens
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left controller: real squeeze, lens faces out of the grip, rotating the wrist reverses the lens without tracking a man 2760ms
+stdout | tests/B16353/motion.test.ts > closure and held trigger / left
+moving metal {"side":"left","samples":[{"tick":49,"blend":0.1428571,"clearance":0.04795896534869441},{"tick":50,"blend":0.2857143,"clearance":0.055873323974251626},{"tick":51,"blend":0.4285714,"clearance":0.0386717118396398},{"tick":52,"blend":0.5714286,"clearance":0.036645883186279773},{"tick":53,"blend":0.7142857,"clearance":0.02447442998891715},{"tick":54,"blend":0.8571429,"clearance":0.018983626476940532},{"tick":55,"blend":1,"clearance":0.01842575412728229}],"grip":{"p":[-0.003,-0.075517,-0.068],"q":[0,-0.9971888,0.0749297,0]}}
+trigger held {"side":"left","uses":[{"event":"use.clippers.hair.vince","man":"Vince","moment":"G5.m04","raisedTick":624,"dispatchedTick":624,"givenTick":null}],"sound":[["clip.on","play"],["clip.cut","play"],["clip.cut","stop"]],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true}}
+
+ ✓ |unit| tests/B16353/motion.test.ts > closure and held trigger / left 118ms
+stdout | tests/B16353/motion.test.ts > closure and held trigger / right
+moving metal {"side":"right","samples":[{"tick":49,"blend":0.1428571,"clearance":0.0421265421925721},{"tick":50,"blend":0.2857143,"clearance":0.03418287637480785},{"tick":51,"blend":0.4285714,"clearance":0.029167584652627747},{"tick":52,"blend":0.5714286,"clearance":0.01963390773513278},{"tick":53,"blend":0.7142857,"clearance":0.017790983054627417},{"tick":54,"blend":0.8571429,"clearance":0.018005507677758943},{"tick":55,"blend":1,"clearance":0.01842575412728229}],"grip":{"p":[0.003,-0.075517,-0.068],"q":[0,-0.9971888,0.0749297,0]}}
+trigger held {"side":"right","uses":[{"event":"use.clippers.hair.vince","man":"Vince","moment":"G5.m04","raisedTick":624,"dispatchedTick":624,"givenTick":null}],"sound":[["clip.on","play"],["clip.cut","play"],["clip.cut","stop"]],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true}}
+
+ ✓ |unit| tests/B16353/motion.test.ts > closure and held trigger / right 42ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: expected -0.9494186998114884 to be less than -0.95
+ ❯ tests/B16353/grip.test.ts:104:30
+    102|     move({...lift,q:qAxis([0,1,0],Math.PI)},85); step(16);
+    103|     const back=await measure(w,side,"reversed");
+    104|     expect(dot(normal,back)).toBeLessThan(-.95);
+       |                              ^
+    105|     move(lift,85); move(above,65,body); move({p:add(g.p,[0,.035,0]),q:…
+    106|     step(12); squeeze=0; step(8); move(above,20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 9 passed | 36 skipped (47)
+   Start at  12:26:41
+   Duration  48.63s (transform 3.30s, setup 0ms, import 6.86s, tests 40.91s, environment 0ms)
+
+Mon Dec 21 12:27:30 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8542244864 17585557504  33% /
+Mon Dec 21 12:27:38 UTC 2026
+tests=1 types=0

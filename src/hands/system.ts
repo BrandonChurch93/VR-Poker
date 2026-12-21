@@ -960,9 +960,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // the card fan's place in the hand and its curls go with the wrist's turn (grips.ts, heldAs); every other grip's are its own
       // (a thing in the generic fist keeps the turn it was taken at: its place under the hand and the curls are that turn's: grips.ts, fistOn)
       const fist = grip.core === undefined && grip.name === "fist" && isFistOutlined(heldShape);
-      // Set the lens or nozzle outward once relative to the fist. A tracked wrist remains free to turn it away.
+      // Set the lens, nozzle or clipper teeth outward once relative to the fist.
+      // The clippers are not a spray or a camera: only their pickup turn is shared.
+      // A tracked wrist remains free to turn the working end away.
       const lever = heldShape.kind === "extinguisher";
-      const aimedQ = lever ? grip.thingInHand.q : fist && facesOut(heldShape) ? aimedTurn(from.q) : null;
+      const aimedQ = lever ? grip.thingInHand.q : fist && (facesOut(heldShape) || heldShape.kind === "clippers") ? aimedTurn(from.q) : null;
       const as = lever ? grip : aimedQ ? fistOf(side, heldShape, aimedQ) : fist ? fistOf(side, heldShape, from.q) : heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
       // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)
