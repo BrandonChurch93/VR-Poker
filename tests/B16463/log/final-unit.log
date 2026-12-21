@@ -1,0 +1,390 @@
+Mon Dec 21 14:28:30 UTC 2026
+8590127104
+
+ RUN  v4.1.12 <checkout>
+
+stdout | tests/B16463/delayed.test.ts > a new squeeze after release plays normally from the new row, not the failed one
+{"kind":"extinguisher","path":"fresh","tick":843,"asks":4,"failedAt":10,"deadline":14,"now":14.050000000000201,"rows":[[603,"play"],[841,"stop"],[842,"play"]],"starts":[{"when":4.049999999999991,"offset":1}]}
+
+stdout | tests/B16463/delayed.test.ts > lighter continuously active at completion: one phase-correct start
+{"kind":"lighter","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > lighter released while waiting: honor the writer, including a dropped burning flare
+{"kind":"lighter","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > lighter retry observed waiting: refused hide cannot spend the first start
+{"kind":"lighter","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[601,"play"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > lighter retry observed waiting: refused hide cannot spend the first start
+{"kind":"lighter","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > hairspray continuously active at completion: one phase-correct start
+{"kind":"hairspray","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[613,"play"]],"starts":[{"when":4.033333333333324,"offset":4.8}]}
+
+stdout | tests/B16463/delayed.test.ts > hairspray released while waiting: honor the writer, including a dropped burning flare
+{"kind":"hairspray","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[613,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > hairspray retry observed waiting: refused hide cannot spend the first start
+{"kind":"hairspray","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[613,"play"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > hairspray retry observed waiting: refused hide cannot spend the first start
+{"kind":"hairspray","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[613,"play"]],"starts":[{"when":4.033333333333324,"offset":4.8}]}
+
+stdout | tests/B16463/delayed.test.ts > extinguisher continuously active at completion: one phase-correct start
+{"kind":"extinguisher","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[603,"play"]],"starts":[{"when":4.033333333333324,"offset":4.966666666666667}]}
+
+stdout | tests/B16463/delayed.test.ts > extinguisher released while waiting: honor the writer, including a dropped burning flare
+{"kind":"extinguisher","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[603,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > extinguisher retry observed waiting: refused hide cannot spend the first start
+{"kind":"extinguisher","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[603,"play"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > extinguisher retry observed waiting: refused hide cannot spend the first start
+{"kind":"extinguisher","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[603,"play"]],"starts":[{"when":4.033333333333324,"offset":4.966666666666667}]}
+
+stdout | tests/B16463/delayed.test.ts > flare continuously active at completion: one phase-correct start
+{"kind":"flare","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > flare released while waiting: honor the writer, including a dropped burning flare
+{"kind":"flare","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > flare retry observed waiting: refused hide cannot spend the first start
+{"kind":"flare","path":"hidden","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > flare retry observed waiting: refused hide cannot spend the first start
+{"kind":"flare","path":"visible","tick":843,"asks":4,"failedAt":10,"deadline":14,"now":14.050000000000201,"rows":[[601,"play"]],"starts":[{"when":4.049999999999991,"offset":5.016666666666667}]}
+
+stdout | tests/B16463/delayed.test.ts > clippers continuously active at completion: one phase-correct start
+{"kind":"clippers","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > clippers released while waiting: honor the writer, including a dropped burning flare
+{"kind":"clippers","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > clippers retry observed waiting: refused hide cannot spend the first start
+{"kind":"clippers","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[601,"play"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > clippers retry observed waiting: refused hide cannot spend the first start
+{"kind":"clippers","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > lighter: losing the original grip while waiting cannot authorize a new hand
+{"kind":"lighter","path":"caught in other hand","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[]}
+
+ ✓ |unit| tests/B16463/delayed.test.ts (17 tests) 602ms
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, waiting
+{"kind":"extinguisher","mode":"waiting","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, waiting
+{"mode":"waiting","kind":"extinguisher","first":"left","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, loaded
+{"kind":"extinguisher","mode":"loaded","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, loaded
+{"mode":"loaded","kind":"extinguisher","first":"left","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, stopped
+{"kind":"extinguisher","mode":"stopped","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, stopped
+{"mode":"stopped","kind":"extinguisher","first":"left","tick":1777,"blast":{"since":1230,"until":1776},"sources":[{"thing":"bought.2","since":1261,"until":1776}],"asks":[0,5,10,19.600000000000094],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"],[1775,"stop","thing:bought.2","ext.blast"]],"starts":0,"origin":1229,"expected":1.6166666666666671,"wrongTransfer":0.6166666666666671,"stale":2.0166666666666675,"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, waiting
+{"kind":"extinguisher","mode":"waiting","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, waiting
+{"mode":"waiting","kind":"extinguisher","first":"right","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, loaded
+{"kind":"extinguisher","mode":"loaded","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, loaded
+{"mode":"loaded","kind":"extinguisher","first":"right","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, stopped
+{"kind":"extinguisher","mode":"stopped","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, stopped
+{"mode":"stopped","kind":"extinguisher","first":"right","tick":1777,"blast":{"since":1230,"until":1776},"sources":[{"thing":"bought.1","since":1261,"until":1776}],"asks":[0,5,10,19.600000000000094],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"],[1775,"stop","thing:bought.1","ext.blast"]],"starts":0,"origin":1229,"expected":1.6166666666666671,"wrongTransfer":0.6166666666666671,"stale":2.0166666666666675,"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, waiting
+{"kind":"hairspray","mode":"waiting","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, waiting
+{"mode":"waiting","kind":"hairspray","first":"left","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.2"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, loaded
+{"kind":"hairspray","mode":"loaded","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, loaded
+{"mode":"loaded","kind":"hairspray","first":"left","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.2"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, stopped
+{"kind":"hairspray","mode":"stopped","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, stopped
+{"mode":"stopped","kind":"hairspray","first":"left","tick":1797,"blast":null,"asks":[0,5,10,19.933333333333408],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"],[1795,"stop","thing:bought.2","spray.stream"]],"starts":0,"origin":1309,"expected":0.6166666666666671,"wrongTransfer":1.6166666666666671,"stale":2.216666666666667,"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, waiting
+{"kind":"hairspray","mode":"waiting","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, waiting
+{"mode":"waiting","kind":"hairspray","first":"right","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.1"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, loaded
+{"kind":"hairspray","mode":"loaded","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, loaded
+{"mode":"loaded","kind":"hairspray","first":"right","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.1"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, stopped
+{"kind":"hairspray","mode":"stopped","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, stopped
+{"mode":"stopped","kind":"hairspray","first":"right","tick":1797,"blast":null,"asks":[0,5,10,19.933333333333408],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"],[1795,"stop","thing:bought.1","spray.stream"]],"starts":0,"origin":1309,"expected":0.6166666666666671,"wrongTransfer":1.6166666666666671,"stale":2.216666666666667,"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+ ✓ |unit| tests/B16400/transfer.test.ts (12 tests) 1629ms
+   ✓ extinguisher: left first, waiting  328ms
+stdout | tests/B16393/motor-return.test.ts > moving paid motor, visible: one current-position start at loop phase
+{"mode":"visible","motor":{"thing":"bought.2","since":1201},"tick":1706,"origin":[0.31,0.92,0.3],"current":[0.43,0.96,0.34],"starts":1,"expected":0.9000000000000004,"actual":0.9000000000000004,"pan":[0.43,0.96,0.34]}
+
+stdout | tests/B16393/motor-return.test.ts > moving paid motor, hidden: one current-position start at loop phase
+{"mode":"hidden","motor":{"thing":"bought.2","since":1201},"tick":1706,"origin":[0.31,0.92,0.3],"current":[0.43,0.96,0.34],"starts":1,"expected":0.9000000000000004,"actual":0.9000000000000004,"pan":[0.43,0.96,0.34]}
+
+stdout | tests/B16393/motor-return.test.ts > moving paid motor, player first: one current-position start at loop phase
+{"mode":"player first","motor":{"thing":"bought.2","since":1201},"tick":1706,"origin":[0.31,0.92,0.3],"current":[0.43,0.96,0.34],"starts":1,"expected":0.9000000000000004,"actual":0.9000000000000004,"pan":[0.43,0.96,0.34]}
+
+ ✓ |unit| tests/B16393/motor-return.test.ts (16 tests) 1747ms
+stdout | tests/B16447/flare.test.ts > resumes the original flare after drop without a draw during loading
+{"row":{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[-0.31,0.92,0.3],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0},"flare":{"since":1201,"until":2401,"thing":"bought.1"},"receipts":[{"uid":"bought.1","item":"flare","tick":229},{"uid":"bought.2","item":"flare","tick":829}]}
+
+stdout | tests/B16447/flare.test.ts > resumes the original flare after drop without a draw during loading
+{"mode":"drop","where":"air","tick":1813,"origin":[-0.31,0.92,0.3],"current":[-0.19,1.06,0.23],"starts":1,"expected":0.6833333333333336,"actual":0.6833333333333336,"pan":[-0.19,1.06,0.23]}
+
+stdout | tests/B16447/flare.test.ts > resumes the original flare after hand without a draw during loading
+{"mode":"hand","where":"hand","tick":1813,"origin":[-0.31,0.92,0.3],"current":[-0.19,1.06,0.23],"starts":1,"expected":0.6833333333333336,"actual":0.6833333333333336,"pan":[-0.19,1.06,0.23]}
+
+stdout | tests/B16447/flare.test.ts > resumes the original flare after hidden without a draw during loading
+{"mode":"hidden","where":"air","tick":1813,"origin":[-0.31,0.92,0.3],"current":[-0.19,1.06,0.23],"starts":1,"expected":0.6833333333333336,"actual":0.6833333333333336,"pan":[-0.19,1.06,0.23]}
+
+ ✓ |unit| tests/B16447/flare.test.ts (20 tests) 1631ms
+stdout | tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > left in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site
+MEASURED left at tick 17000, back at 17400: 7 sources started in the frame of the return (bed.room_tone, bed.fan_motor, bed.neon, bed.street, bed.radio_static, radio.in_your_arms, D2.01); asked of the site since: 0; counted late 5 (was 0)
+
+stdout | tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard
+MEASURED 12 lines said, the player away 600 ticks: decodes since the return 1; files fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched loaded
+
+ ✓ |unit| tests/livesound.return.test.ts (4 tests) 720ms
+     ✓ left in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site  519ms
+stdout | tests/B16463/stock.test.ts > a new squeeze after release plays normally from the new row, not the failed one
+{"kind":"extinguisher","path":"fresh","tick":843,"asks":4,"failedAt":10,"deadline":14,"now":14.050000000000201,"rows":[[603,"play"],[841,"stop"],[842,"play"]],"starts":[{"when":4.049999999999991,"offset":1}]}
+
+stdout | tests/B16463/stock.test.ts > lighter continuously active at completion: one phase-correct start
+{"kind":"lighter","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/stock.test.ts > lighter released while waiting: honor the writer, including a dropped burning flare
+{"kind":"lighter","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/stock.test.ts > lighter retry observed waiting: refused hide cannot spend the first start
+{"kind":"lighter","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[601,"play"]],"starts":[{"when":4.016666666666658,"offset":4.983333333333333}]}
+
+stdout | tests/B16463/stock.test.ts > hairspray continuously active at completion: one phase-correct start
+{"kind":"hairspray","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[613,"play"]],"starts":[{"when":4.033333333333324,"offset":4.8}]}
+
+stdout | tests/B16463/stock.test.ts > hairspray released while waiting: honor the writer, including a dropped burning flare
+{"kind":"hairspray","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[613,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/stock.test.ts > hairspray retry observed waiting: refused hide cannot spend the first start
+{"kind":"hairspray","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[613,"play"]],"starts":[{"when":4.016666666666658,"offset":4.783333333333333}]}
+
+stdout | tests/B16463/stock.test.ts > extinguisher continuously active at completion: one phase-correct start
+{"kind":"extinguisher","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[603,"play"]],"starts":[{"when":4.033333333333324,"offset":4.966666666666667}]}
+
+stdout | tests/B16463/stock.test.ts > extinguisher released while waiting: honor the writer, including a dropped burning flare
+{"kind":"extinguisher","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[603,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/stock.test.ts > extinguisher retry observed waiting: refused hide cannot spend the first start
+{"kind":"extinguisher","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[603,"play"]],"starts":[{"when":4.016666666666658,"offset":4.95}]}
+
+stdout | tests/B16463/stock.test.ts > flare continuously active at completion: one phase-correct start
+{"kind":"flare","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/stock.test.ts > flare released while waiting: honor the writer, including a dropped burning flare
+{"kind":"flare","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/stock.test.ts > flare retry observed waiting: refused hide cannot spend the first start
+{"kind":"flare","path":"hidden","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/stock.test.ts > clippers continuously active at completion: one phase-correct start
+{"kind":"clippers","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/stock.test.ts > clippers released while waiting: honor the writer, including a dropped burning flare
+{"kind":"clippers","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/stock.test.ts > clippers retry observed waiting: refused hide cannot spend the first start
+{"kind":"clippers","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[601,"play"]],"starts":[{"when":4.016666666666658,"offset":4.983333333333333}]}
+
+stdout | tests/B16463/stock.test.ts > lighter: losing the original grip while waiting cannot authorize a new hand
+{"kind":"lighter","path":"caught in other hand","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+ ❯ |unit| tests/B16463/stock.test.ts (17 tests | 6 failed) 567ms
+   ✓ a new squeeze after release plays normally from the new row, not the failed one 198ms
+   ✓ lighter continuously active at completion: one phase-correct start 30ms
+   ✓ lighter released while waiting: honor the writer, including a dropped burning flare 29ms
+   × lighter retry observed waiting: refused hide cannot spend the first start 31ms
+   ✓ hairspray continuously active at completion: one phase-correct start 29ms
+   ✓ hairspray released while waiting: honor the writer, including a dropped burning flare 25ms
+   × hairspray retry observed waiting: refused hide cannot spend the first start 20ms
+   ✓ extinguisher continuously active at completion: one phase-correct start 20ms
+   ✓ extinguisher released while waiting: honor the writer, including a dropped burning flare 17ms
+   × extinguisher retry observed waiting: refused hide cannot spend the first start 26ms
+   ✓ flare continuously active at completion: one phase-correct start 14ms
+   ✓ flare released while waiting: honor the writer, including a dropped burning flare 46ms
+   × flare retry observed waiting: refused hide cannot spend the first start 18ms
+   ✓ clippers continuously active at completion: one phase-correct start 17ms
+   ✓ clippers released while waiting: honor the writer, including a dropped burning flare 15ms
+   × clippers retry observed waiting: refused hide cannot spend the first start 14ms
+   × lighter: losing the original grip while waiting cannot authorize a new hand 18ms
+stdout | tests/B16446/flame.test.ts > stock · between · phase, moving source, one strike and stop
+{"path":"between","source":"thing:lighter","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+stdout | tests/B16446/flame.test.ts > stock · hidden · phase, moving source, one strike and stop
+{"path":"hidden","source":"thing:lighter","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+stdout | tests/B16446/flame.test.ts > stock · waiting · phase, moving source, one strike and stop
+{"path":"waiting","source":"thing:lighter","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+stdout | tests/B16446/flame.test.ts > spare · between · phase, moving source, one strike and stop
+{"path":"between","source":"thing:bought.1","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+stdout | tests/B16446/flame.test.ts > spare · hidden · phase, moving source, one strike and stop
+{"path":"hidden","source":"thing:bought.1","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+stdout | tests/B16446/flame.test.ts > spare · waiting · phase, moving source, one strike and stop
+{"path":"waiting","source":"thing:bought.1","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+ ✓ |unit| tests/B16446/flame.test.ts (20 tests) 458ms
+stdout | tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > is held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night
+E1.01, said on tick 1 while its decode had not landed, was held 30 ticks and started 0 ms into its file, 500 ms behind the night (made-up clock; how that is heard: UNKNOWN)
+
+ ✓ |unit| tests/livesound.demand.test.ts (10 tests) 164ms
+stdout | tests/livesound.broughtback.test.ts > B11545: the player when the page is brought back > STOPPED: a stop row came for the given-up loop before the pageshow: it is not held again, not asked for by the player and not started
+STOPPED: bed waiting, asks 3, starts 0, waitingForFile 0
+
+stdout | tests/livesound.broughtback.test.ts > B11545 MEASURE: the first request after the page went for good (prints what is) > the pack manifest of a base never asked before, and a file of the loader never asked before
+FIRST REQUEST after a pagehide that does not keep the page: pack manifest of a base never asked: 0 request(s); a piece of music never asked (asks before 0), wanted after: 0 ask(s), its file waiting
+
+ ✓ |unit| tests/livesound.broughtback.test.ts (13 tests) 245ms
+stdout | tests/B16448/pour-return.test.ts > current stream: waiting
+{"mode":"waiting","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+stdout | tests/B16448/pour-return.test.ts > current stream: loaded
+{"mode":"loaded","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+stdout | tests/B16448/pour-return.test.ts > current stream: both
+{"mode":"both","rows":[[660,"play","thing:beer_bottle.0"]],"tick":665,"starts":1,"expected":1.0666666666666667,"offset":1.0666666666666667,"pan":[0.22,1.15,0.35],"owner":[0.22,1.15,0.35]}
+
+stdout | tests/B16448/pour-return.test.ts > current stream: transfer
+{"mode":"transfer","rows":[[660,"play","thing:beer_bottle.0"],[664,"set","thing:whiskey_bottle.0"]],"tick":665,"starts":1,"expected":1.0666666666666667,"offset":1.0666666666666667,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+stdout | tests/B16448/pour-return.test.ts > current stream: paused
+{"mode":"paused","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+stdout | tests/B16448/pour-return.test.ts > current stream: old sip
+{"mode":"old sip","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+ ✓ |unit| tests/B16448/pour-return.test.ts (20 tests) 229ms
+stdout | tests/B16452/hold.test.ts > observed retry through a dry gap: dry
+{"mode":"dry","tick":662,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+{"mode":"dry","origin":660,"tick":663,"phase":1.0333333333333334,"offset":1.0333333333333334,"pan":[-0.22,1.15,0.35]}
+
+stdout | tests/B16452/hold.test.ts > observed retry through a dry gap: set down
+{"mode":"set down","tick":662,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"air"}
+{"mode":"set down","origin":660,"tick":663,"phase":1.0333333333333334,"offset":1.0333333333333334,"pan":[0.22,1.15,0.35]}
+
+stdout | tests/B16452/hold.test.ts > observed retry through a dry gap: sip
+{"mode":"sip","tick":662,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"sip":661,"where":"hand"}
+{"mode":"sip","origin":660,"tick":663,"phase":1.0333333333333334,"offset":1.0333333333333334,"pan":[0.22,1.15,0.35]}
+
+stdout | tests/B16452/hold.test.ts > observed retry through a dry gap: hidden
+{"mode":"hidden","tick":662,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+{"mode":"hidden","origin":660,"tick":663,"phase":1.0333333333333334,"offset":1.0333333333333334,"pan":[-0.22,1.15,0.35]}
+
+stdout | tests/B16452/hold.test.ts > observed retry through a dry gap: set
+{"mode":"set","tick":663,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"],[661,"set","thing:beer_bottle.0"]],"where":"hand"}
+{"mode":"set","origin":660,"tick":664,"phase":1.05,"offset":1.05,"pan":[0.22,1.15,0.35]}
+
+stdout | tests/B16452/hold.test.ts > observed retry through a dry gap: stop
+{"mode":"stop","tick":662,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+
+stdout | tests/B16452/hold.test.ts > observed retry through a dry gap: live
+{"mode":"live","tick":662,"starts":1,"expected":1,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+{"mode":"live","origin":660,"tick":662,"phase":1.0166666666666666,"offset":1.0166666666666666,"pan":[-0.22,1.15,0.35]}
+
+stdout | tests/B16452/hold.test.ts > observed retry through a dry gap: ordinary
+{"mode":"ordinary","tick":662,"starts":1,"expected":1,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+{"mode":"ordinary","origin":660,"tick":662,"phase":1,"offset":1,"pan":[-0.22,1.15,0.35]}
+
+ ✓ |unit| tests/B16452/hold.test.ts (8 tests) 190ms
+stdout | tests/B16382/loop-return.test.ts > active room bed, retry before draw: one phase-correct start
+before draw state, asks, starts, phase, required loaded 4 1 4.083333333333334 4.083333333333334
+
+stdout | tests/B16382/loop-return.test.ts > active room bed, retry hidden: one phase-correct start
+hidden state, asks, starts, phase, required loaded 4 1 4.083333333333334 4.083333333333334
+
+stdout | tests/B16382/loop-return.test.ts > active room bed, retry player first: one phase-correct start
+player first state, asks, starts, phase, required loaded 4 1 4.083333333333334 4.083333333333334
+
+ ✓ |unit| tests/B16382/loop-return.test.ts (12 tests) 191ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16463/stock.test.ts > lighter retry observed waiting: refused hide cannot spend the first start
+ FAIL  |unit| tests/B16463/stock.test.ts > hairspray retry observed waiting: refused hide cannot spend the first start
+ FAIL  |unit| tests/B16463/stock.test.ts > extinguisher retry observed waiting: refused hide cannot spend the first start
+ FAIL  |unit| tests/B16463/stock.test.ts > flare retry observed waiting: refused hide cannot spend the first start
+ FAIL  |unit| tests/B16463/stock.test.ts > clippers retry observed waiting: refused hide cannot spend the first start
+AssertionError: expected [ FakeSource{ kind: 'source', …(12) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/B16463/stock.test.ts:167:24
+    165|     h.draw(); h.draw();
+    166|     h.report("hidden");
+    167|     expect(h.starts()).toHaveLength(0);
+       |                        ^
+    168|     await h.sound.visibility(false);
+    169|     h.step(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |unit| tests/B16463/stock.test.ts > lighter: losing the original grip while waiting cannot authorize a new hand
+AssertionError: expected [ FakeSource{ kind: 'source', …(12) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/B16463/stock.test.ts:192:22
+    190|   h.draw(); h.draw();
+    191|   h.report("caught in other hand");
+    192|   expect(h.starts()).toHaveLength(0);
+       |                      ^
+    193|   check();
+    194| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  6 failed | 163 passed (169)
+   Start at  14:28:32
+   Duration  22.40s (transform 5.35s, setup 0ms, import 12.08s, tests 8.37s, environment 1ms)
+
+exit=1
+Mon Dec 21 14:28:54 UTC 2026

@@ -1,0 +1,11 @@
+Mon Dec 21 14:28:54 UTC 2026
+8590090240
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+../hold16452/src/scenes/men/gesture.ts(117,66): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+../hold16452/src/scenes/men/gesture.ts(168,59): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+../hold16452/src/scenes/men/gesture.ts(247,71): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+exit=1
+Mon Dec 21 14:29:05 UTC 2026

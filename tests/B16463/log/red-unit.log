@@ -1,0 +1,111 @@
+Mon Dec 21 14:27:29 UTC 2026
+8668286976
+
+ RUN  v4.1.12 <checkout>
+
+ ❯ |unit| tests/B16463/delayed.test.ts (11 tests | 11 failed) 311ms
+   × lighter released while waiting: honor the writer, including a dropped burning flare 183ms
+   × lighter retry observed waiting: refused hide cannot spend the first start 17ms
+   × hairspray released while waiting: honor the writer, including a dropped burning flare 17ms
+   × hairspray retry observed waiting: refused hide cannot spend the first start 15ms
+   × extinguisher released while waiting: honor the writer, including a dropped burning flare 14ms
+   × extinguisher retry observed waiting: refused hide cannot spend the first start 11ms
+   × flare released while waiting: honor the writer, including a dropped burning flare 11ms
+   × flare retry observed waiting: refused hide cannot spend the first start 11ms
+   × clippers released while waiting: honor the writer, including a dropped burning flare 11ms
+   × clippers retry observed waiting: refused hide cannot spend the first start 9ms
+   × lighter: losing the original grip while waiting cannot authorize a new hand 11ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16463/delayed.test.ts > lighter released while waiting: honor the writer, including a dropped burning flare
+ FAIL  |unit| tests/B16463/delayed.test.ts > hairspray released while waiting: honor the writer, including a dropped burning flare
+ FAIL  |unit| tests/B16463/delayed.test.ts > extinguisher released while waiting: honor the writer, including a dropped burning flare
+ FAIL  |unit| tests/B16463/delayed.test.ts > flare released while waiting: honor the writer, including a dropped burning flare
+ FAIL  |unit| tests/B16463/delayed.test.ts > clippers released while waiting: honor the writer, including a dropped burning flare
+AssertionError: expected [ 3, 'waiting', +0 ] to deeply equal [ 4, 'loaded', +0 ]
+
+- Expected
++ Received
+
+  [
+-   4,
+-   "loaded",
++   3,
++   "waiting",
+    0,
+  ]
+
+ ❯ Object.complete tests/B16463/delayed.test.ts:86:60
+     84|     await loader.idle();
+     85|     await settle();
+     86|     expect([asks, loader.fileState(key), starts().length]).toEqual([LO…
+       |                                                            ^
+     87|     const want = vi.spyOn(loader, "want"), demand = vi.spyOn(loader, "…
+     88|     return () => {
+ ❯ tests/B16463/delayed.test.ts:109:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  |unit| tests/B16463/delayed.test.ts > lighter retry observed waiting: refused hide cannot spend the first start
+ FAIL  |unit| tests/B16463/delayed.test.ts > hairspray retry observed waiting: refused hide cannot spend the first start
+ FAIL  |unit| tests/B16463/delayed.test.ts > extinguisher retry observed waiting: refused hide cannot spend the first start
+ FAIL  |unit| tests/B16463/delayed.test.ts > flare retry observed waiting: refused hide cannot spend the first start
+ FAIL  |unit| tests/B16463/delayed.test.ts > clippers retry observed waiting: refused hide cannot spend the first start
+AssertionError: expected [ 3, 'waiting', +0 ] to deeply equal [ 4, 'loaded', +0 ]
+
+- Expected
++ Received
+
+  [
+-   4,
+-   "loaded",
++   3,
++   "waiting",
+    0,
+  ]
+
+ ❯ Object.complete tests/B16463/delayed.test.ts:86:60
+     84|     await loader.idle();
+     85|     await settle();
+     86|     expect([asks, loader.fileState(key), starts().length]).toEqual([LO…
+       |                                                            ^
+     87|     const want = vi.spyOn(loader, "want"), demand = vi.spyOn(loader, "…
+     88|     return () => {
+ ❯ tests/B16463/delayed.test.ts:129:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  |unit| tests/B16463/delayed.test.ts > lighter: losing the original grip while waiting cannot authorize a new hand
+AssertionError: expected [ 3, 'waiting', +0 ] to deeply equal [ 4, 'loaded', +0 ]
+
+- Expected
++ Received
+
+  [
+-   4,
+-   "loaded",
++   3,
++   "waiting",
+    0,
+  ]
+
+ ❯ Object.complete tests/B16463/delayed.test.ts:86:60
+     84|     await loader.idle();
+     85|     await settle();
+     86|     expect([asks, loader.fileState(key), starts().length]).toEqual([LO…
+       |                                                            ^
+     87|     const want = vi.spyOn(loader, "want"), demand = vi.spyOn(loader, "…
+     88|     return () => {
+ ❯ tests/B16463/delayed.test.ts:154:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed (11)
+   Start at  14:27:31
+   Duration  3.73s (transform 2.57s, setup 0ms, import 3.25s, tests 311ms, environment 0ms)
+
+exit=1
+Mon Dec 21 14:27:35 UTC 2026
