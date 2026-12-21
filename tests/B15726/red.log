@@ -1,0 +1,82 @@
+2026-12-21T06:07:52,650167379+00:00
+316dfb2f854804215380896af05fae15cc8c1cce
+a3880ec62c79331273e225b5af11fd4f29823a61
+495810f58917a9437f06a871b2cf7f09cf4e5db3
+refs=15
+free=5795217408
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15726/pending.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15661[39m
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22mone fresh gesture unblocks pending Sit in the press; burst never duplicates the master[32m 240[2mms[22m[39m
+[31m   → expected "resume" to be called 2 times, but got 1 times[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22ma refused nudge waits for another trusted press, even if the original is still pending[32m 5[2mms[22m[39m
+[31m   → expected "resume" to be called 2 times, but got 1 times[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22mpending Sit ignores untrusted, repeat, XR, hidden and context loss; normal completion opens once[32m 15[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22mlate gesture completion after stand cannot reopen sound or arm the former watcher[32m 3[2mms[22m[39m
+[31m   → expected "resume" to be called 2 times, but got 1 times[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22mnew seat recovers a refused automatic undo of a late suspend from the previous visit[32m 43[2mms[22m[39m
+[31m   → expected "resume" to be called 3 times, but got 2 times[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22ma later external suspension is not a pending start or owned pause[32m 8[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22mone fresh gesture unblocks pending Sit in the press; burst never duplicates the master
+[31m[1mAssertionError[22m: expected "resume" to be called 2 times, but got 1 times[39m
+[36m [2m❯[22m tests/B15726/pending.test.ts:[2m84:20[22m[39m
+    [90m 82|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 83|[39m   s[33m.[39m[34mpress[39m()[33m;[39m
+    [90m 84|[39m   [34mexpect[39m(s[33m.[39mresume)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m2[39m)[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m 85|[39m   s[33m.[39m[34mpress[39m([32m"keydown"[39m)[33m;[39m
+    [90m 86|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22ma refused nudge waits for another trusted press, even if the original is still pending
+[31m[1mAssertionError[22m: expected "resume" to be called 2 times, but got 1 times[39m
+[36m [2m❯[22m tests/B15726/pending.test.ts:[2m110:20[22m[39m
+    [90m108|[39m   s[33m.[39m[34mpress[39m([32m"keydown"[39m[33m,[39m [35mtrue[39m[33m,[39m [35mtrue[39m)[33m;[39m
+    [90m109|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m110|[39m   [34mexpect[39m(s[33m.[39mresume)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m2[39m)[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m111|[39m   [34mexpect[39m(s[33m.[39maudio[33m.[39mstate)[33m.[39m[34mtoBe[39m([32m"suspended"[39m)[33m;[39m
+    [90m112|[39m   s[33m.[39m[34mpress[39m([32m"keydown"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22mlate gesture completion after stand cannot reopen sound or arm the former watcher
+[31m[1mAssertionError[22m: expected "resume" to be called 2 times, but got 1 times[39m
+[36m [2m❯[22m tests/B15726/pending.test.ts:[2m151:20[22m[39m
+    [90m149|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m150|[39m   s[33m.[39m[34mpress[39m()[33m;[39m
+    [90m151|[39m   [34mexpect[39m(s[33m.[39mresume)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m2[39m)[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m152|[39m   [34mleave[39m()[33m;[39m
+    [90m153|[39m   response[33m.[39m[34mrelease[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15726/pending.test.ts[2m > [22mnew seat recovers a refused automatic undo of a late suspend from the previous visit
+[31m[1mAssertionError[22m: expected "resume" to be called 3 times, but got 2 times[39m
+[36m [2m❯[22m tests/B15726/pending.test.ts:[2m182:20[22m[39m
+    [90m180|[39m   [34mexpect[39m(s[33m.[39mresume)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m2[39m)[33m;[39m
+    [90m181|[39m   s[33m.[39m[34mpress[39m()[33m;[39m
+    [90m182|[39m   [34mexpect[39m(s[33m.[39mresume)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m3[39m)[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m183|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m184|[39m   s[33m.[39m[34maudible[39m([34m2[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 06:07:56
+[2m   Duration [22m 4.70s[2m (transform 3.30s, setup 0ms, import 4.04s, tests 317ms, environment 0ms)[22m
+
+2026-12-21T06:08:01,104770640+00:00
+exit=1
