@@ -100,13 +100,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 10:42 AM MT
+- Tick: Dec 21, 2026, 10:54 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 358 h 13 min (open); phase 4 358 h 13 min (open); phase 5 358 h 13 min (open); phase 6 133 h 28 min (open); phase 7 133 h 28 min (open).
-- Last status: Dec 21, 2026, 10:40 AM MT, 2 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 358 h 25 min (open); phase 4 358 h 25 min (open); phase 5 358 h 25 min (open); phase 6 133 h 40 min (open); phase 7 133 h 40 min (open).
+- Last status: Dec 21, 2026, 10:40 AM MT, 14 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -177,6 +177,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 21, 10:54 AM MT: decision 8 answered. Use the development [ledger at 955273a9](https://github.com/BrandonChurch93/VR-Poker/blob/955273a9832406cf65a41f410c07c4dd4d153f99/audio/LEDGER.csv), verified blob df6b06200d52472d181840dd50b4418dd5252f08, 842 calls, 25,407 charged of 26,400, 993 left. Main's older ledger is NOT the buyer's base. 117 unused takes / 4,162 credits at the prior inventory. Subscription read OK; the shared balance differs from the last Dec 8 reading and is not this project's spend. No newly paid call at this checkpoint. Only lead buys, only eleven_v4 for voices. Check both prompt rules, every receipt, the two encodings, pulse and live sound before admitting a cut. Treat listening quality as UNKNOWN.
 
 - 1170: [842 calls, 25,407 charged against 25,000 authorized](https://github.com/BrandonChurch93/VR-Poker/blob/30168ef5fede0735beba44ef55fd8ecd677cb97f/audio/records/PHASE5-GATE.md#L72-L77), 407 over. 117 unused for 4,162. No buyer or paid tests, no substitute voices, eleven_v4 only. An interrupted context freezes the old fade. [The new guard](https://github.com/BrandonChurch93/VR-Poker/blob/a94b78ca5f2338219cdf5aaf88adc2f910fc6c39/src/sound/player.ts) routes it to the existing disconnect path, not a running fade. Distinguish playback from listening and offline review from device performance.
 
@@ -742,6 +744,8 @@ none
 
 ## For Brandon to decide
 
+8. ANSWERED, Dec 21, 2026, 10:49 AM MT, Brandon via Partner, checked against his actual message: "Alright I'll go with your recommendations across the board we need to get all of these guys completely unblocked yes to the 11 lab credits for VR Poker yes declaring all of their memories so they're not blocked that's a given yes and prompts to whoever needs it to keep working and don't stop". VR Poker: 26,400 total, at most 993 new credits. Keep V4 and the quality checks. Retire only verified backed-up or reproducible project material. Finish the mechanics before visual polish. Use cloud GPU where warranted. One report an hour with work left and a dated forecast up top. Original question retained for history; no further decision on this budget.
+
 8. Dec 20, 2026, this chat after the 10:58 PM MT instruction, OPEN. Approve 26,400 ElevenLabs credits total for VR Poker, at most 993 additional, retaining V4 and quality gates? No further calls without a numeric budget.
 
 1. Asked Dec 1, 2026, 11:23 PM MT (Status 6), ANSWERED by Brandon in this chat on Dec 2, 2026, 2:11 AM MT ("Make the VR Poker page public"; published about 2:12 AM MT; Live address). The question was: may the VR Poker page be made public, so that it opens for anyone who has its link without signing in? The plan asks for it; the platform will not let the build do it without his own yes, and the build cannot undo it afterwards (he can change the page's sharing in Perplexity). Until he answers the page opens only for him, signed in. Sent to the manager as a `FOR THE MANAGER:` line at 11:24 PM MT.
@@ -755,6 +759,8 @@ none
 7. Asked Dec 4, 2026, about 2:40 PM MT (Status 106; B349, 4), ANSWERED by Brandon on Dec 4, 2026, 3:55 PM MT, as (c): he makes the models in Tripo himself from nine stand-alone pictures and sends the files back in this chat (Notes from Brandon; B356; Status 110). What follows is the question as it stood. It holds nothing: the trial runs on free open models meanwhile. Which way may the build use his Tripo subscription? (a) He adds Tripo Studio's connector (`https://msapi.tripo3d.ai/mcp`) to Perplexity as a custom connector and signs in; STATED by Tripo: it spends the Studio credits he already pays for, on a personal account. The lead recommends this. (b) He buys API credits (STATED by Tripo: Studio credits cannot be used for the API; about $0.20 to $0.40 a model) and enters the key in the secure form the lead opens, never in chat. (c) He makes the models himself in Tripo Studio from the pictures the lead attached with Status 107 (the files of Working Look 253 in one zip: front and back of each man in the multi-view box) and sends the model files back in this chat. New Dec 4, 2026, 3:18 PM MT (Status 108): the free demos shut after three shape-only meshes of Sal (STATED by the trial builder from the demo's own message: about 24 hours until its allowance returns), and no Tripo or Hugging Face credential is saved for this account and no Tripo connector is connected (MEASURED by the lead, 3:14 PM MT). So trial meshes of Vince and Donnie wait on this choice or on that day; Sal's trial and the hand-built road for all three men carry on. New fact, Dec 4, 2026, 3:46 PM MT (Status 109; B354): the free open model the trial runs on (Tencent's Hunyuan3D-2mv) may not have its output used or shown outside a territory that leaves out the European Union, the United Kingdom and South Korea (its licence, clauses 1(l) and 5(c), read by the lead), so nothing made from it can go on the public page; a generated starting point for a shipped man therefore needs his Tripo answer or another generator whose licence allows it. Tripo's own pages, read by the lead at 3:51 PM MT (STATED by Tripo): paid users hold the rights to use, modify, distribute and commercialise what they generate (https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially), with full commercial use and ownership of the output when the model is set to private (https://www.tripo3d.ai/product-doc/getting-started/pricing-credits); output of the free plan is not cleared for it; output may not be used to build a product that competes with Tripo's.
 
 ## Running jobs
+
+- Dec 21, 10:54 MT after 1170: B16821 self-contained journal, clock and approved settings only, 60/120 s publication. No dependence on journal keepers. B16814 #2 strict types plus 291 focused tests over 25 files reported green; #3 two stock shader checks serial from 10:52 MT (9/18 min). B16817 closed red, no repeat. B16818 [proof](https://github.com/BrandonChurch93/VR-Poker/tree/b626053a6c57751e864ddcc3743fc83e1441bc5f/tests/B16818): one order, same can gripped at 6186, lifted 215 mm at 6229, sprayed at 6299 and ante at 6450 (scripted, not a physical headset). B16822 ordinary mouse purchase/drop/recovery, setup 5/10 min. B16823 standalone cut and pulse staging, setup 120/240 s ended. B16824 read-only review of unfiltered test dependencies, seven minutes. No release claimed.
 
 - 1170: Journal keeper 12159 / 56544 through 12:32:13 MT, previous 17354 / 22074 through 10:57:37. Lead disk and tmpfs full, no local installs, builds, renderer or checkout. B16804/05/07/08/09 ended 3 starts each. B16797 ended 2; no third. B16810 setup 1 of 3, 20/40 s, populated two review tools in memory. Journal publication estimate 60 s, cap 120 s. No running GPU job assigned here.
 
@@ -775,6 +781,8 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 21, 10:54 MT: eight counted as in 1170. guide_recovery_engineer B16822, audio_join_verifier B16823, reproducibility_engineer B16814, joint_runtime_verifier B16824. Lead owns the ledger and exact build integration. Preserve the original windows, including idle slots.
 
 - 1170: Eight counted incl lead. guide_recovery_engineer B16811 until 12:32; audio_join_verifier B16812 until 12:22; reproducibility_engineer B16814 until 11:33; joint_runtime_verifier B16815 until 11:08 (initial read-only reviews). Idle but counted: mouse_catch_examiner to 11:27, fan_integration_verifier to 11:11, intercept_motion_engineer to 11:19. MT.
 
@@ -855,6 +863,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 21 after 1170, B16821: main parent [c19ce80d](https://github.com/BrandonChurch93/VR-Poker/commit/c19ce80df2e1830eae1fa5426c82fc4aeec998d3). Record decision 8, hourly cadence and clock. Development [955273a9](https://github.com/BrandonChurch93/VR-Poker/commit/955273a9832406cf65a41f410c07c4dd4d153f99) remains separate. Do not move character work to main.
+
 - 1170: Clock and progress only over [c3861514](https://github.com/BrandonChurch93/VR-Poker/commit/c3861514b0e7f147445bbdb4aae78bc21993c3b9). Development base bceb46ab, branches [interrupted](https://github.com/BrandonChurch93/VR-Poker/commit/a94b78ca5f2338219cdf5aaf88adc2f910fc6c39) and [return](https://github.com/BrandonChurch93/VR-Poker/commit/54ab6300284c337c0d9959061fbf501214d6288f) share that base. No Sal on main, deployment or visibility change.
 
 - 1169: Journal and clock only over [1168](https://github.com/BrandonChurch93/VR-Poker/commit/91423c68a45e679436bc6375da54c1085f1efd9b). Confirmed lead/join-b16803 [bceb46ab](https://github.com/BrandonChurch93/VR-Poker/commit/bceb46ab6108e6d2749722aef43e67c761866c65) tree 855c4d16af1c29fcf38db3e9f2f9cd28f32657ea, de8a1651 + 02e3dbed over 0fccac00. No Sal on main, deployment or visibility change.
@@ -876,6 +886,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- Dec 21, 10:54 MT: checked prior approval and development ledger; detached 15/15 manifest files and 16/16 objects match the approved tree. Eight redundant tmpfs picture caches verified byte for byte against retained detached copy and retired; freed 18,751,488 bytes, not eight times that because of hard links. No original, uncommitted work, rollback or Git history touched. Heavy work remains off this full lead disk. 1170 was the last report at 10:40:11 MT. Next due about 11:40 MT. This checkpoint is not a delivery.
 
 - Dec 21, 10:41 MT. 1170 delivered and stamped once 10:40:11.631 MT. In-app budget question sent. After the handoff: clock tick only, checked all 15 detached copies against the manifest, 14 key names and all 16 blob IDs of approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Read the logs and both branch diffs. Integration continues.
 
