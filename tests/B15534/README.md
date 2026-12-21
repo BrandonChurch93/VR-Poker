@@ -1,0 +1,15 @@
+# VR Poker · B15534 AJ visitor review
+
+This is a proposed third and final AJ observer, not an execution receipt. [First attempt](https://github.com/BrandonChurch93/VR-Poker/tree/eb76153b7573f144252357a829a9777480d535e9/tests/B15505) and [second attempt](https://github.com/BrandonChurch93/VR-Poker/tree/575d5ee5b89745185e3e4f258c1dce9fa63ea542/tests/B15505b) remain separate. No new gameplay or site content.
+
+## Timing and boundaries
+
+The previous attempt's final logged state was at tick 10576, step 37 since 10541, night over, reason left, still seated. The configured lamp fade is [0.6 seconds](https://github.com/BrandonChurch93/VR-Poker/blob/a0e05049d3875d7ef76815bf2a9776dc3b6946d4/src/scenes/room/layout.ts#L440-L446), 36 ticks at 60 Hz. The room [starts the fade](https://github.com/BrandonChurch93/VR-Poker/blob/a0e05049d3875d7ef76815bf2a9776dc3b6946d4/src/scenes/room/room.ts#L733-L741) and [clamps the level to zero](https://github.com/BrandonChurch93/VR-Poker/blob/a0e05049d3875d7ef76815bf2a9776dc3b6946d4/src/scenes/room/room.ts#L452-L457). [Lobby eligibility](https://github.com/BrandonChurch93/VR-Poker/blob/a0e05049d3875d7ef76815bf2a9776dc3b6946d4/src/capture/remember.ts#L77-L85) is not identical to game over. [The page](https://github.com/BrandonChurch93/VR-Poker/blob/a0e05049d3875d7ef76815bf2a9776dc3b6946d4/src/ui/page/page.ts#L345-L366) must return to its first state. A tick difference alone cannot prove the lobby appeared or pinpoint a fault.
+
+Use exactly the [B15502 build](https://github.com/BrandonChurch93/VR-Poker/tree/370a35f153bb2b9c1a9441a56c741c2e24061f64/tests/B15502) from clean AJ, never the proof branch. The private execution folder is a sibling of AJ15502; only the site, pin and visitor code accompany the supervisor. Estimate 195 seconds, driver deadline 205 seconds, hard limit 225 seconds, one T4, two CPU, 8192 MiB, one container, no retries. Present and measure one hardware frame before proceeding. Require the original live route and assertions, Leave contact, game over, standing up, visible enabled Sit and a second trusted click with night two visible. No tick stepping, state writes, shortcuts, resets or reloads.
+
+## Evidence delivery
+
+One child owns browser calls. It records the same milestones without waiting for network persistence. A daemon mirrors closed snapshots to the mounted volume; the supervisor never joins its queue or waits for commits. It bounds child cleanup independently of the browser. On a stall, a partial report is returned from the latest closed local snapshots. The direct result is independent of volume access.
+
+The direct return selects up to four original JPEGs under 350 KiB each, prioritizing the marked fan, payout, watch guide and second seat or lobby, with compact checksummed state and log data. All milestone image digests are printed. A terminal call can be read once with the supplied zero-timeout reader. Provider termination before return would still prevent direct retrieval. A partial report does not pass a missing check.
