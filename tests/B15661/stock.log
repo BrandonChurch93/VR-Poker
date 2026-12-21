@@ -1,0 +1,97 @@
+B15661 AW stock 1/3 bytes free 9624162304
+Mon Dec 21 05:41:35 UTC 2026
+525ae34f190d14f99b693bdf905e750771befa46
+71519e93ba3ac471566c4e331493ebbf2a15579a
+759546e49a92c98b19a721fb32e5e774f2b988c4419d2e9b726b3a56e0ec680a  tests/B15661/pads.test.ts
+bdf5265dc9dabd43b8c3f200afa9267b2f676ae8a6cf1b4b850bae5341b94dea  src/hands/sources/mouse.ts
+
+ RUN  v4.1.12 /home/user/workspace/B15661
+
+stdout | tests/B15661/pads.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B15661/pads.test.ts > key on seat: requires a full second of real contact after travel; fires once
+{"method":"key","p":"seat","at":[0.3282884548402062,0.23459395138752873],"start":738,"contact":785,"travel":47,"longest":61,"fired":845,"hold":60,"presses":[["watch.seat",845]],"moves":[],"grips":[],"funds":[20,3,0,0],"pending":{"actor":"You","what":"ante"},"over":false}
+
+stdout | tests/B15661/pads.test.ts > key on leave: requires a full second of real contact after travel; fires once
+{"method":"key","p":"leave","at":[0.40763022132998183,-0.3207533019479846],"start":708,"contact":758,"travel":50,"longest":61,"fired":818,"hold":60,"presses":[["watch.leave",818]],"moves":["leave"],"grips":[],"funds":[20,3,0,0],"pending":{"actor":"Sal","what":"end_night"},"over":true}
+
+stdout | tests/B15661/pads.test.ts > pointer on seat: requires a full second of real contact after travel; fires once
+{"method":"pointer","p":"seat","at":[0.3282884548402062,0.23459395138752873],"start":738,"contact":null,"travel":null,"longest":0,"fired":null,"hold":null,"presses":[],"moves":[],"grips":[],"funds":[20,3,0,0],"pending":{"actor":"You","what":"ante"},"over":false}
+
+stdout | tests/B15661/pads.test.ts > pointer on leave: requires a full second of real contact after travel; fires once
+{"method":"pointer","p":"leave","at":[0.40763022132998183,-0.3207533019479846],"start":708,"contact":null,"travel":null,"longest":0,"fired":null,"hold":null,"presses":[],"moves":[],"grips":[],"funds":[20,3,0,0],"pending":{"actor":"You","what":"ante"},"over":false}
+
+ ❯ |unit| tests/B15661/pads.test.ts (7 tests | 4 failed) 22909ms
+   ✓ key on seat: requires a full second of real contact after travel; fires once  5305ms
+   ✓ key on leave: requires a full second of real contact after travel; fires once  2857ms
+   × pointer on seat: requires a full second of real contact after travel; fires once 2793ms
+   × pointer on leave: requires a full second of real contact after travel; fires once 2000ms
+   × no hover, short hold, slide-in, off-and-back, cross-pad or delayed commit; fresh attempt required 2813ms
+   ✓ an ordinary drag starting outside cannot slide onto Leave; no stale pad after Help closes  3603ms
+   × outside-pad dial, H and ordinary house-card pickup remain available; occupied hand cannot leave 3483ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15661/pads.test.ts > pointer on seat: requires a full second of real contact after travel; fires once
+ FAIL  |unit| tests/B15661/pads.test.ts > pointer on leave: requires a full second of real contact after travel; fires once
+AssertionError: expected null not to be null
+ ❯ tests/B15661/pads.test.ts:109:25
+    107|       longest, fired, hold: fired === null || contact === null ? null …
+    108|       presses, moves: d.moves, grips: [...d.grips], funds: d.funds(), …
+    109|     expect(contact).not.toBeNull();
+       |                         ^
+    110|     expect(contact!).toBeGreaterThan(start);
+    111|     expect(fired).toBe(contact! + second);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/B15661/pads.test.ts > no hover, short hold, slide-in, off-and-back, cross-pad or delayed commit; fresh attempt required
+AssertionError: sameTick: expected undefined to be 'leave' // Object.is equality
+
+- Expected:
+"leave"
+
++ Received:
+undefined
+
+ ❯ tests/B15661/pads.test.ts:143:34
+    141|     d.down(at);
+    142|     for (let i = 0; i < 140 && !w.ui.hold; i++) step();
+    143|     expect(w.ui.hold?.item, how).toBe("leave");
+       |                                  ^
+    144|     const first = moreOf(w).watch.touchingSince;
+    145|     step(first + second - w.tick);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/B15661/pads.test.ts > outside-pad dial, H and ordinary house-card pickup remain available; occupied hand cannot leave
+AssertionError: expected [ 'thing', 'thing' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "thing",
++   "thing",
++ ]
+
+ ❯ tests/B15661/pads.test.ts:207:19
+    205|   d.send({ type: "cancel" }); step(90);
+    206|   expect(d.presses.map(([p]) => p)).toEqual(["watch.help","watch.help"…
+    207|   expect(d.moves).toEqual([]);
+       |                   ^
+    208|   expect(d.funds()).toEqual(before);
+    209|   expect(w.game.view!.nightOver).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  05:41:39
+   Duration  29.35s (transform 5.18s, setup 0ms, import 6.10s, tests 22.91s, environment 0ms)
+
+worker exit 1
+Mon Dec 21 05:42:08 UTC 2026
