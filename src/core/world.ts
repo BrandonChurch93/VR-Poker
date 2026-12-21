@@ -1164,6 +1164,8 @@ export interface ShopSlice {
   marks: Record<ManName, ShopManMarks>;
   /** The men's hair tonight. */
   hair: ShopHair;
+  /** First shuffle after Sal grows his hair. His head answers the event, not the later words. */
+  salHairTossAt?: number;
   /** True while the lighter's flame is up. */
   lighterLit: boolean;
   /** Which held lighter owns that flame, when known. Absent for a script with no hand flick. */

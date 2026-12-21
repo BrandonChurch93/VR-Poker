@@ -886,6 +886,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       delete world.shop.propFrost;
       delete world.shop.blastSources;
       delete world.shop.salBareFeltAt;
+      delete world.shop.salHairTossAt;
       delete world.shop.ownWarning;
       answers.clear();
       orders.clear();
@@ -952,6 +953,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           dealerHits = undefined;
           answers.clear();
           delete world.shop.salBareFeltAt;
+          delete world.shop.salHairTossAt;
           delete world.shop.heldImpact;
           delete world.shop.propFrost;
           delete world.shop.blastSources;
@@ -973,7 +975,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           coinMemory = newCoinMemory();
           vincePeanuts = 0;
         } else if (h.kind === "shuffle_started") {
-          engine.onShuffleStart();
+          if (engine.onShuffleStart()) world.shop.salHairTossAt = safeTick;
         } else if (h.kind === "hand_ended") {
           answers.handOver();
           if (engine.onHandEnd().returnedVinceUids.length > 0) vinceGivesBack = true;
@@ -1246,6 +1248,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       if (gate.nightOver) {
         answers.clear();
         delete world.shop.salBareFeltAt;
+        delete world.shop.salHairTossAt;
       } else if (options.shopMomentPending) answers.advance(engine, world, options.shopMomentPending);
 
       // Step serve queue and recovery aligned with engine tick.
