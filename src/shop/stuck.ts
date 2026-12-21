@@ -34,7 +34,7 @@
 // bounces as before. A DART AT A MAN: see CATCH below (Sal and Vince catch it, Vince throws it into the bull). Every number is this builder's (Dec 15, 2026), the lead's to move.
 import type { Quat, Thing, Vec3, World } from "../core/world";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
-import { MAX_DRAWN_THINGS } from "./things";
+import { appendDrawnThing, boughtUidOf, MAX_DRAWN_THINGS } from "./things";
 
 export const STICK = {
   /** A dart sticks at this speed or faster, metres a second (a lob falls out). */
@@ -463,6 +463,15 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
   return ask === NO_IDS && stuck === NO_DARTS && caught === NO_CATCHES && missed === NO_CATCHES && landed === NO_DARTS ? NOTHING : { ask, stuck, caught, missed, landed };
 };
 
+// Both poses keep the dart's ordinary purchase priority. Unlike a launched
+// rocket, neither may displace a print, another purchase or a grip.
+const appendDart = (list: Thing[], t: Thing, p: Vec3, q: Quat): boolean => {
+  if (list.length === MAX_DRAWN_THINGS && boughtUidOf(t) === null) return false;
+  const drawn: Thing = { ...t, p, q, v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" };
+  appendDrawnThing(list, drawn);
+  return list[list.length - 1] === drawn;
+};
+
 /**
  * Puts the stuck darts into the drawer's list of things, each at the pose it stuck at (as the launched rocket is
  * put there, src/shop/rocket.ts): a dart is shown only while its row in world.things is `away`. `tick`: the tick
@@ -474,7 +483,7 @@ export const placeStuckInList = (list: Thing[], stuck: readonly StuckDart[], all
   if (stuck.length === 0 || !Array.isArray(all)) return 0;
   let put = 0;
   for (const row of stuck) {
-    if (!row || !finite3(row.p) || list.length >= MAX_DRAWN_THINGS || list.some((t) => t.id === row.id)) continue;
+    if (!row || !finite3(row.p) || list.length > MAX_DRAWN_THINGS || list.some((t) => t.id === row.id)) continue;
     const t = all.find((x) => x && x.id === row.id);
     if (!t || t.where !== "away" || t.kind !== "dart") continue;
     // Vince's dart in the air (CATCH): on the straight way from where he threw it, until the tick it stands.
@@ -483,8 +492,7 @@ export const placeStuckInList = (list: Thing[], stuck: readonly StuckDart[], all
       const u = Math.max(0, Math.min(1, (tick - row.fromTick) / (row.tick - row.fromTick)));
       p = [row.from[0] + (row.p[0] - row.from[0]) * u, row.from[1] + (row.p[1] - row.from[1]) * u, row.from[2] + (row.p[2] - row.from[2]) * u];
     }
-    list.push({ ...t, p, q: row.q, v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
-    put += 1;
+    if (appendDart(list, t, p, row.q)) put += 1;
   }
   return put;
 };
@@ -505,11 +513,10 @@ export const placeDartsHeldInList = (list: Thing[], held: readonly DartHeld[], a
   if (held.length === 0 || !Array.isArray(all)) return 0;
   let put = 0;
   for (const row of held) {
-    if (!row || !finite3(row.from) || list.length >= MAX_DRAWN_THINGS || list.some((t) => t.id === row.id)) continue;
+    if (!row || !finite3(row.from) || list.length > MAX_DRAWN_THINGS || list.some((t) => t.id === row.id)) continue;
     const t = all.find((x) => x && x.id === row.id);
     if (!t || t.where !== "away" || t.kind !== "dart") continue;
-    list.push({ ...t, p: [row.from[0], row.from[1], row.from[2]], q: row.q, v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
-    put += 1;
+    if (appendDart(list, t, [row.from[0], row.from[1], row.from[2]], row.q)) put += 1;
   }
   return put;
 };

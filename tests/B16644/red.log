@@ -1,0 +1,87 @@
+2026-12-21T08:42:35,560624766-07:00
+e555daf9b9f96ad26a8d3206a51c4d858d6251ad
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11914678272 14213124096  46% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16644
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯  unit  tests/B16644/dart-draw.test.ts (7 tests | 3 failed) 254ms
+   × 'Sal' at 48 rows, 44 singles: from hand to release without losing siblings 52ms
+   × 'Vince' at 48 rows, 44 singles: from hand to release without losing siblings 26ms
+   × 'Vince' at 47 rows, 42 singles: from hand to release without losing siblings 17ms
+   ✓ 'Sal' at 47 rows, 41 singles: from hand to release without losing siblings 103ms
+   ✓ 'Vince' at 9 rows, 4 singles: from hand to release without losing siblings 36ms
+   ✓ refuses missing or invalid sources, duplicates and a full list of equal or higher priorities 17ms
+   ✓ drawing does not extend the shop's independent nine-dart history 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16644/dart-draw.test.ts > 'Sal' at 48 rows, 44 singles: from hand to release without losing siblings
+AssertionError: held at 3048: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/B16644/dart-draw.test.ts:145:70
+    143|     // syncThings order; no rocket, shared bowl, shards or other overl…
+    144|     expect(placeStuckInList(list, stuck, all, tick), "stuck at " + tic…
+    145|     expect(placeDartsHeldInList(list, held, all), "held at " + tick).t…
+       |                                                                      ^
+    146|     const tail = [...(wall ? [] : [first.id]), floor.id, ...ids(stuck)…
+    147|     expect(ids(list)).toEqual([...ids(packs), ...ids(singles.slice(0, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   unit  tests/B16644/dart-draw.test.ts > 'Vince' at 48 rows, 44 singles: from hand to release without losing siblings
+AssertionError: stuck at 3051: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/B16644/dart-draw.test.ts:144:74
+    142|     expect(list).toHaveLength(base);
+    143|     // syncThings order; no rocket, shared bowl, shards or other overl…
+    144|     expect(placeStuckInList(list, stuck, all, tick), "stuck at " + tic…
+       |                                                                          ^
+    145|     expect(placeDartsHeldInList(list, held, all), "held at " + tick).t…
+    146|     const tail = [...(wall ? [] : [first.id]), floor.id, ...ids(stuck)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   unit  tests/B16644/dart-draw.test.ts > 'Vince' at 47 rows, 42 singles: from hand to release without losing siblings
+AssertionError: held at 3049: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/B16644/dart-draw.test.ts:145:70
+    143|     // syncThings order; no rocket, shared bowl, shards or other overl…
+    144|     expect(placeStuckInList(list, stuck, all, tick), "stuck at " + tic…
+    145|     expect(placeDartsHeldInList(list, held, all), "held at " + tick).t…
+       |                                                                      ^
+    146|     const tail = [...(wall ? [] : [first.id]), floor.id, ...ids(stuck)…
+    147|     expect(ids(list)).toEqual([...ids(packs), ...ids(singles.slice(0, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  08:42:37
+   Duration  3.21s (transform 2.18s, setup 0ms, import 2.77s, tests 254ms, environment 0ms)
+
+2026-12-21T08:42:41,301025193-07:00
+exit=1

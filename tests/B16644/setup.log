@@ -1,0 +1,40 @@
+B16644 setup 180/360 s +2GiB above 5GiB
+2026-12-21T08:41:47,306067358-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11158822912 14968979456  43% /
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16640 -> FETCH_HEAD
+Preparing worktree (new branch 'agent/dart-draw-B16644')
+2e602d67086cfc51983c3cb6ac78d2d198446e10
+f7cad0d3da7551aebf0d761c7385950d7df31d36
+## agent/dart-draw-B16644
+5174
+100644 blob 7dabe6613da286afc9e3291ea4d0a08e75b0b0a6	src/shop/draw3d.ts
+100644 blob e52cf90d3aa9cad79bbf808c6555e00d95d70312	src/shop/stuck.ts
+100644 blob f0d5549351b7bd8588c8dd649ff97cb6589720a1	src/shop/things.ts
+100644 blob f076f23a361ba53e62a3e958ef4ea5a842a7942e	tests/B16613/draw-cap.test.ts
+100644 blob 716a399c7655959c0324f43df356249da75213ec	tests/B16629/caught-ball.test.ts
+v20.20.2
+10.8.2
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11472474112 14655328256  44% /
+646M	.
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11838828544 14288973824  46% /
+2026-12-21T08:41:55,795831457-07:00
+exit=0
