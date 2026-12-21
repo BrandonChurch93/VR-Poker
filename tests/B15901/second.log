@@ -1,0 +1,155 @@
+
+ RUN  v4.1.12 <isolated-worktree>
+
+stdout | tests/B15901/session.test.ts > leave / visible
+{"action":"leave","scenario":"visible","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible","label":"action","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+{"action":"leave","scenario":"visible","label":"deliberate","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+
+stdout | tests/B15901/session.test.ts > leave / hidden
+{"action":"leave","scenario":"hidden","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"hidden","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"hidden","label":"event","visible":"hidden","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"hidden","label":"event","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"hidden","label":"deadline","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"hidden","label":"still touching","visible":"visible","reads":823,"seatOwed":false,"placements":1,"tick":823,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"hidden","label":"action","visible":"visible","reads":914,"seatOwed":false,"placements":1,"tick":914,"touching":"leave","since":853,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[914,"watch.leave"]],"moves":[914],"exits":[914],"nightOver":true}
+{"action":"leave","scenario":"hidden","label":"deliberate","visible":"visible","reads":914,"seatOwed":false,"placements":1,"tick":914,"touching":"leave","since":853,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[914,"watch.leave"]],"moves":[914],"exits":[914],"nightOver":true}
+
+ ✓ tests/B15901/session.test.ts > leave / visible 2619ms
+stdout | tests/B15901/session.test.ts > leave / visible-blurred
+{"action":"leave","scenario":"visible-blurred","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible-blurred","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible-blurred","label":"event","visible":"visible-blurred","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible-blurred","label":"event","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible-blurred","label":"deadline","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible-blurred","label":"still touching","visible":"visible","reads":823,"seatOwed":false,"placements":1,"tick":823,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible-blurred","label":"action","visible":"visible","reads":914,"seatOwed":false,"placements":1,"tick":914,"touching":"leave","since":853,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[914,"watch.leave"]],"moves":[914],"exits":[914],"nightOver":true}
+{"action":"leave","scenario":"visible-blurred","label":"deliberate","visible":"visible","reads":914,"seatOwed":false,"placements":1,"tick":914,"touching":"leave","since":853,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[914,"watch.leave"]],"moves":[914],"exits":[914],"nightOver":true}
+
+ ✓ tests/B15901/session.test.ts > leave / hidden 1143ms
+stdout | tests/B15901/session.test.ts > leave / zero
+{"action":"leave","scenario":"zero","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"event","visible":"visible-blurred","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"event","visible":"hidden","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"event","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"deadline","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"still touching","visible":"visible","reads":823,"seatOwed":false,"placements":1,"tick":823,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"action","visible":"visible","reads":914,"seatOwed":false,"placements":1,"tick":914,"touching":"leave","since":853,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[914,"watch.leave"]],"moves":[914],"exits":[914],"nightOver":true}
+{"action":"leave","scenario":"zero","label":"deliberate","visible":"visible","reads":914,"seatOwed":false,"placements":1,"tick":914,"touching":"leave","since":853,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[914,"watch.leave"]],"moves":[914],"exits":[914],"nightOver":true}
+
+ ✓ tests/B15901/session.test.ts > leave / visible-blurred 1042ms
+stdout | tests/B15901/session.test.ts > leave / stale
+{"action":"leave","scenario":"stale","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"event","visible":"hidden","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"event","visible":"visible-blurred","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"event","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"stale tick","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"deadline","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"stale tick","visible":"visible","reads":736,"seatOwed":false,"placements":1,"tick":736,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"still touching","visible":"visible","reads":824,"seatOwed":false,"placements":1,"tick":824,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"action","visible":"visible","reads":915,"seatOwed":false,"placements":1,"tick":915,"touching":"leave","since":854,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[915,"watch.leave"]],"moves":[915],"exits":[915],"nightOver":true}
+{"action":"leave","scenario":"stale","label":"deliberate","visible":"visible","reads":915,"seatOwed":false,"placements":1,"tick":915,"touching":"leave","since":854,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[915,"watch.leave"]],"moves":[915],"exits":[915],"nightOver":true}
+
+ ✓ tests/B15901/session.test.ts > leave / zero 1075ms
+stdout | tests/B15901/session.test.ts > leave / obscured
+{"action":"leave","scenario":"obscured","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"obscured","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"obscured","label":"event","visible":"visible-blurred","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"obscured","label":"deadline","visible":"visible-blurred","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"obscured","label":"event","visible":"hidden","reads":751,"seatOwed":false,"placements":1,"tick":751,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"obscured","label":"event","visible":"visible","reads":832,"seatOwed":false,"placements":1,"tick":832,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"obscured","label":"still touching","visible":"visible","reads":920,"seatOwed":false,"placements":1,"tick":920,"touching":null,"since":674,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"obscured","label":"action","visible":"visible","reads":1011,"seatOwed":false,"placements":1,"tick":1011,"touching":"leave","since":950,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[1011,"watch.leave"]],"moves":[1011],"exits":[1011],"nightOver":true}
+{"action":"leave","scenario":"obscured","label":"deliberate","visible":"visible","reads":1011,"seatOwed":false,"placements":1,"tick":1011,"touching":"leave","since":950,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[1011,"watch.leave"]],"moves":[1011],"exits":[1011],"nightOver":true}
+
+ ✓ tests/B15901/session.test.ts > leave / stale 942ms
+stdout | tests/B15901/session.test.ts > seat / visible
+{"action":"seat","scenario":"visible","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible","label":"action","visible":"visible","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible","label":"seat applied","visible":"visible","reads":609,"seatOwed":false,"placements":2,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible","label":"deliberate","visible":"visible","reads":614,"seatOwed":false,"placements":2,"tick":614,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ ✓ tests/B15901/session.test.ts > leave / obscured 1086ms
+stdout | tests/B15901/session.test.ts > seat / hidden
+{"action":"seat","scenario":"hidden","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"event","visible":"hidden","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"event","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"deadline","visible":"visible","reads":609,"seatOwed":false,"placements":1,"tick":609,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"still touching","visible":"visible","reads":697,"seatOwed":false,"placements":1,"tick":697,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"action","visible":"visible","reads":788,"seatOwed":true,"placements":1,"tick":788,"touching":"seat","since":727,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[788,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"seat applied","visible":"visible","reads":788,"seatOwed":false,"placements":2,"tick":788,"touching":"seat","since":727,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[788,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"deliberate","visible":"visible","reads":793,"seatOwed":false,"placements":2,"tick":793,"touching":"seat","since":727,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[788,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ ✓ tests/B15901/session.test.ts > seat / visible 612ms
+stdout | tests/B15901/session.test.ts > seat / visible-blurred
+{"action":"seat","scenario":"visible-blurred","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"event","visible":"visible-blurred","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"event","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"deadline","visible":"visible","reads":609,"seatOwed":false,"placements":1,"tick":609,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"still touching","visible":"visible","reads":697,"seatOwed":false,"placements":1,"tick":697,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"action","visible":"visible","reads":788,"seatOwed":true,"placements":1,"tick":788,"touching":"seat","since":727,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[788,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"seat applied","visible":"visible","reads":788,"seatOwed":false,"placements":2,"tick":788,"touching":"seat","since":727,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[788,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"deliberate","visible":"visible","reads":793,"seatOwed":false,"placements":2,"tick":793,"touching":"seat","since":727,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[788,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ ✓ tests/B15901/session.test.ts > seat / hidden 758ms
+stdout | tests/B15901/session.test.ts > seat / zero
+{"action":"seat","scenario":"zero","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"event","visible":"visible-blurred","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"event","visible":"hidden","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"event","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"deadline","visible":"visible","reads":609,"seatOwed":false,"placements":1,"tick":609,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"still touching","visible":"visible","reads":697,"seatOwed":false,"placements":1,"tick":697,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"action","visible":"visible","reads":788,"seatOwed":true,"placements":1,"tick":788,"touching":"seat","since":727,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[788,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"seat applied","visible":"visible","reads":788,"seatOwed":false,"placements":2,"tick":788,"touching":"seat","since":727,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[788,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"deliberate","visible":"visible","reads":793,"seatOwed":false,"placements":2,"tick":793,"touching":"seat","since":727,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[788,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ ✓ tests/B15901/session.test.ts > seat / visible-blurred 765ms
+stdout | tests/B15901/session.test.ts > seat / stale
+{"action":"seat","scenario":"stale","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"event","visible":"hidden","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"event","visible":"visible-blurred","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"event","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"stale tick","visible":"visible","reads":609,"seatOwed":false,"placements":1,"tick":609,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"deadline","visible":"visible","reads":609,"seatOwed":false,"placements":1,"tick":609,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"stale tick","visible":"visible","reads":610,"seatOwed":false,"placements":1,"tick":610,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"still touching","visible":"visible","reads":698,"seatOwed":false,"placements":1,"tick":698,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"action","visible":"visible","reads":789,"seatOwed":true,"placements":1,"tick":789,"touching":"seat","since":728,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[789,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"seat applied","visible":"visible","reads":789,"seatOwed":false,"placements":2,"tick":789,"touching":"seat","since":728,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[789,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"deliberate","visible":"visible","reads":794,"seatOwed":false,"placements":2,"tick":794,"touching":"seat","since":728,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[789,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ ✓ tests/B15901/session.test.ts > seat / zero 802ms
+stdout | tests/B15901/session.test.ts > seat / obscured
+{"action":"seat","scenario":"obscured","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"event","visible":"visible-blurred","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"deadline","visible":"visible-blurred","reads":609,"seatOwed":false,"placements":1,"tick":609,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"event","visible":"hidden","reads":625,"seatOwed":false,"placements":1,"tick":625,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"event","visible":"visible","reads":706,"seatOwed":false,"placements":1,"tick":706,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"still touching","visible":"visible","reads":794,"seatOwed":false,"placements":1,"tick":794,"touching":null,"since":548,"given":false,"waitForClear":true,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"action","visible":"visible","reads":885,"seatOwed":true,"placements":1,"tick":885,"touching":"seat","since":824,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[885,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"seat applied","visible":"visible","reads":885,"seatOwed":false,"placements":2,"tick":885,"touching":"seat","since":824,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[885,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"deliberate","visible":"visible","reads":890,"seatOwed":false,"placements":2,"tick":890,"touching":"seat","since":824,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[885,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ ✓ tests/B15901/session.test.ts > seat / stale 752ms
+stdout | tests/B15901/session.test.ts > same held lighter survives obscured and stale reads, with a working trigger on return
+{"visibilityState":"hidden","tick":170,"held":true,"opens":[]}
+{"visibilityState":"visible-blurred","tick":176,"held":true,"opens":[]}
+{"visibilityState":"visible","tick":182,"held":true,"opens":[]}
+
+ ✓ tests/B15901/session.test.ts > seat / obscured 849ms
+ ✓ tests/B15901/session.test.ts > same held lighter survives obscured and stale reads, with a working trigger on return 530ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  07:46:15
+   Duration  17.00s (transform 3.08s, setup 0ms, import 3.84s, tests 13.02s, environment 0ms)
+
