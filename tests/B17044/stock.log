@@ -1,0 +1,428 @@
+
+ RUN  v4.1.12 /dev/shm/B16996
+
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the hairspray: on the arm, its nozzle on the man the pointer is on, T squeezes and tips nothing, the button's up throws nothing
+hairspray at Sal (tick 1326): nozzle 0.03 deg off the middle of his head as drawn, 1.266 m along; from the eyes the wrist is 47.5 deg and the thing 43.8 deg off the line to him; fingers 8.6 deg from the nozzle's way; wrist turned 51.5 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.982 before, least 0.982 while squeezed
+hairspray at Vince (tick 1452): nozzle 0.04 deg off the middle of his head as drawn, 1.192 m along; from the eyes the wrist is 88.9 deg and the thing 78.6 deg off the line to him; fingers 8.6 deg from the nozzle's way; wrist turned 98.6 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.954 before, least 0.954 while squeezed
+hairspray at Donnie (tick 1578): nozzle 0.33 deg off the middle of his head as drawn, 1.016 m along; from the eyes the wrist is 60.6 deg and the thing 52.6 deg off the line to him; fingers 8.6 deg from the nozzle's way; wrist turned 55.9 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.958 before, least 0.958 while squeezed
+hairspray: by T at Sal, Vince, Donnie the shop heard use.hairspray.spray.sal | use.hairspray.spray.vince | use.hairspray.spray.donnie; the carried body's lowest point 55.1 mm over the felt
+hairspray: wrist at most 0.558 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.655 m from the shoulder, 0.248 m from the hand, fastest 1.96 m/s, up.y 1.000
+
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the extinguisher: on the arm, its nozzle on the man the pointer is on, T squeezes and tips nothing, the button's up throws nothing
+extinguisher at Sal (tick 1354): nozzle 0.16 deg off the middle of his head as drawn, 1.361 m along; from the eyes the wrist is 36.1 deg and the thing 38.2 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 42.2 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.981 before, least 0.981 while squeezed
+extinguisher at Vince (tick 1480): nozzle 0.08 deg off the middle of his head as drawn, 1.156 m along; from the eyes the wrist is 92.2 deg and the thing 76.0 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 93.0 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.952 before, least 0.952 while squeezed
+extinguisher at Donnie (tick 1606): nozzle 0.11 deg off the middle of his head as drawn, 0.981 m along; from the eyes the wrist is 57.3 deg and the thing 45.2 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 47.9 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.952 before, least 0.952 while squeezed
+extinguisher at Sal (tick 1732): nozzle 0.36 deg off the middle of his head as drawn, 1.263 m along; from the eyes the wrist is 38.8 deg and the thing 38.9 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 44.3 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.980 before, least 0.980 while squeezed
+extinguisher: by T at Sal, Vince, Donnie, Sal the shop heard nothing | use.extinguisher.blast.vince | use.extinguisher.blast.donnie | use.extinguisher.blast.sal; the carried body's lowest point 48.5 mm over the felt
+extinguisher: wrist at most 0.552 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.669 m from the shoulder, 0.287 m from the hand, fastest 2.91 m/s, up.y 1.000
+
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the clippers: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing
+clippers at Sal (tick 1347): the thing 1.263 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+clippers at Vince (tick 1479): the thing 0.976 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+clippers at Donnie (tick 1611): the thing 0.891 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+clippers: the shop heard clip.on 2 times by T at the three men
+clippers: the shop heard clip.off 1 times by T at the three men
+clippers: wrist at most 0.560 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.658 m from the shoulder, 0.077 m from the hand, fastest 0.84 m/s, up.y 1.000
+
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the tonic: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing
+tonic at Sal (tick 1364): the thing 1.099 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+tonic at Vince (tick 1496): the thing 0.902 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+tonic at Donnie (tick 1628): the thing 0.743 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+tonic: the shop heard tonic.open 1 times by T at the three men
+tonic: wrist at most 0.560 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.670 m from the shoulder, 0.053 m from the hand, fastest 0.48 m/s, up.y 1.000
+
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the flare: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing
+flare at Sal (tick 1374): the thing 1.129 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+flare at Vince (tick 1506): the thing 0.928 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+flare at Donnie (tick 1638): the thing 0.903 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+flare: the shop heard use.flare.strike 1 times by T at the three men
+flare: wrist at most 0.560 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.622 m from the shoulder, 0.206 m from the hand, fastest 1.89 m/s, up.y 1.000
+
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the camera: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing
+camera at Sal (tick 1362): the thing 1.056 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+camera at Vince (tick 1494): the thing 1.081 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+camera at Donnie (tick 1626): the thing 0.807 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+camera: the shop heard camera.shot 2 times by T at the three men
+camera: wrist at most 0.560 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.672 m from the shoulder, 0.169 m from the hand, fastest 1.56 m/s, up.y 1.000
+
+stdout | tests/hands.aim-served.test.ts > the lighter of the table, held by the mouse (B8047) > taken with E and a press, T flicks it: the finger 0, 1 with the key down, 0 again, the flame up once, and the lid shuts when the button lets it go
+the lighter in the right hand (tick 450): pinch 0.00 before T, 1.00 with T held, 0.00 after; lit true; lighter.flame played 1 times
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > the clippers in the left hand (Tab) at Vince: the lean follows the pointer to his head, T cuts his hair, the thing never in his head, he sits back with them
+clippers in the left hand at Vince (tick 1653): the thing 0.757 m from the middle of his head before E, 0.178 m leaned 0.437 m; least 1.25 of his head's half sizes (1 is the skin); heard use.clippers.hair.vince, fan.tick, fan.tick, clip.on, clip.buzz, clip.cut, clip.off, fan.tick, A1.11, table.knock, fan.tick, cloth.satin, chair.creak
+  wrist at most 0.560 m from the leaned shoulder (arm 0.56 m), eyes at most 0.437 m from the seat (most 0.45 m)
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > the clippers in the right hand at Donnie, then the pointer goes to Sal with E held: T cuts at Donnie, the lean goes over with the pointer
+clippers in the right hand at Donnie (tick 1641): the thing 0.788 m from the middle of his head before E, 0.192 m leaned 0.441 m; least 1.22 of his head's half sizes (1 is the skin); heard cloth.wool, chair.creak, fan.tick, C12.04, clip.on, clip.buzz, fan.tick, clip.off, fan.tick, A1.11, table.knock, fan.tick, cloth.satin, chair.creak
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the right hand on Donnie's face at [0.6,0.12,0.7]: the motor runs, but bare skin cuts nothing
+clippers in the right hand at Donnie (tick 1641): the thing 0.793 m from the middle of his head before E, 0.167 m leaned 0.441 m; least 1.23 of his head's half sizes (1 is the skin); heard cloth.wool, chair.creak, fan.tick, C12.04, clip.on, clip.buzz, fan.tick, clip.off, fan.tick, A1.11, table.knock, fan.tick, cloth.satin, chair.creak
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the right hand on Donnie's face at [0.82,0.12,0.53]: the motor runs, but bare skin cuts nothing
+clippers in the right hand at Donnie (tick 1641): the thing 0.788 m from the middle of his head before E, 0.164 m leaned 0.441 m; least 1.23 of his head's half sizes (1 is the skin); heard cloth.wool, chair.creak, fan.tick, C12.04, clip.on, clip.buzz, fan.tick, clip.off, fan.tick, A1.11, table.knock, fan.tick, cloth.satin, chair.creak
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the right hand on Donnie's face at [0.68,0.28,0.66]: the motor runs, but bare skin cuts nothing
+clippers in the right hand at Donnie (tick 1641): the thing 0.791 m from the middle of his head before E, 0.167 m leaned 0.441 m; least 1.22 of his head's half sizes (1 is the skin); heard cloth.wool, chair.creak, fan.tick, C12.04, clip.on, clip.buzz, fan.tick, clip.off, fan.tick, A1.11, table.knock, fan.tick, cloth.satin, chair.creak
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the left hand on Vince's face at [0,0,0]: the motor runs, but bare skin cuts nothing
+clippers in the left hand at Vince (tick 1653): the thing 0.769 m from the middle of his head before E, 0.180 m leaned 0.437 m; least 1.18 of his head's half sizes (1 is the skin); heard use.clippers.skin.vince, fan.tick, fan.tick, clip.on, clip.buzz, cloth.leather, chair.creak, clip.off, fan.tick, A1.11, table.knock, fan.tick, cloth.satin, chair.creak
+  wrist at most 0.560 m from the leaned shoulder (arm 0.56 m), eyes at most 0.437 m from the seat (most 0.45 m)
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the left hand on Vince's face at [0.6,-0.3,0.7]: the motor runs, but bare skin cuts nothing
+clippers in the left hand at Vince (tick 1653): the thing 0.781 m from the middle of his head before E, 0.196 m leaned 0.437 m; least 1.17 of his head's half sizes (1 is the skin); heard use.clippers.skin.vince, fan.tick, fan.tick, clip.on, clip.buzz, cloth.leather, chair.creak, clip.off, fan.tick, A1.11, table.knock, fan.tick, cloth.satin, chair.creak
+  wrist at most 0.560 m from the leaned shoulder (arm 0.56 m), eyes at most 0.437 m from the seat (most 0.45 m)
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the left hand on Vince's face at [-0.6,-0.3,0.7]: the motor runs, but bare skin cuts nothing
+clippers in the left hand at Vince (tick 1653): the thing 0.760 m from the middle of his head before E, 0.196 m leaned 0.437 m; least 1.21 of his head's half sizes (1 is the skin); heard use.clippers.skin.vince, fan.tick, fan.tick, clip.on, clip.buzz, cloth.leather, chair.creak, clip.off, fan.tick, A1.11, table.knock, fan.tick, cloth.satin, chair.creak
+  wrist at most 0.560 m from the leaned shoulder (arm 0.56 m), eyes at most 0.437 m from the seat (most 0.45 m)
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the right hand at Donnie's mustache: the mustache, not the mullet
+clippers in the right hand at Donnie (tick 1641): the thing 0.806 m from the middle of his head before E, 0.185 m leaned 0.441 m; least 1.20 of his head's half sizes (1 is the skin); heard use.clippers.mustache.donnie, cloth.wool, chair.creak, fan.tick, C12.04, clip.on, clip.buzz, clip.cut, fan.tick, cloth.satin, chair.creak, clip.off, fan.tick, G5.05, table.knock, fan.tick
+  wrist at most 0.560 m from the leaned shoulder (arm 0.56 m), eyes at most 0.442 m from the seat (most 0.45 m)
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > the tonic in the left hand (Tab) at Vince: T opens it and it is shaken on him
+tonic in the left hand at Vince (tick 1606): the thing 0.688 m from the middle of his head before E, 0.182 m leaned 0.436 m; least 1.25 of his head's half sizes (1 is the skin); heard use.tonic.nothing.vince, fan.tick, cloth.wool, chair.creak, fan.tick, tonic.open, fan.tick, tonic.splash, cloth.leather, G5.17, fan.tick, table.knock, A1.11, fan.tick
+  wrist at most 0.560 m from the leaned shoulder (arm 0.56 m), eyes at most 0.438 m from the seat (most 0.45 m)
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal: in his chair he is not reached with the tonic; as he leans over the felt to serve and to take the money for a second thing, T works it on him
+tonic in the right hand at Sal (tick 1592): the thing 1.045 m from the middle of his head before E, 0.566 m leaned 0.448 m; least 2.13 of his head's half sizes (1 is the skin); heard fan.tick, cloth.wool, chair.creak, fan.tick, tonic.open, fan.tick, fan.tick, A1.11, table.knock
+tonic at Sal: in his chair 0.566 m from the middle of his head; as he leans over the felt 0.221 m at tick 1847 ("take the money"), least 1.13 of his head's half sizes; heard use.tonic.grow.sal, use.tonic.nothing.sal, use.tonic.nothing.sal, use.tonic.nothing.sal, use.tonic.nothing.sal
+  wrist at most 0.560 m from the leaned shoulder (arm 0.56 m), eyes at most 0.450 m from the seat (most 0.45 m)
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal: in his chair he is not reached with the clippers; as he leans over the felt to serve and to take the money for a second thing, T works it on him
+clippers in the right hand at Sal (tick 1575): the thing 1.142 m from the middle of his head before E, 0.679 m leaned 0.447 m; least 2.97 of his head's half sizes (1 is the skin); heard fan.tick, cloth.wool, chair.creak, fan.tick, clip.on, clip.buzz, clip.off, fan.tick, fan.tick, A1.11, table.knock
+clippers at Sal: in his chair 0.679 m from the middle of his head; as he leans over the felt 0.218 m at tick 1840 ("take the money"), least 1.18 of his head's half sizes; heard 
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal comes over the felt to the tonic held out in the right hand: on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him
+tonic in the right hand at Sal as he comes over the felt, read on each of 750 ticks: least 1.146 of his head's half sizes (tick 1503), nearest 0.220 m from its middle; his head as the table reads it moved at most 54.1 mm in a tick; the wrist's longest step 25.43 mm (top 36.67); heard use.tonic.grow.sal, use.tonic.nothing.sal, use.tonic.nothing.sal, use.tonic.nothing.sal
+  wrist at most 0.560 m from the leaned shoulder (arm 0.56 m), eyes at most 0.449 m from the seat (most 0.45 m)
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal comes over the felt to the clippers held out in the right hand: on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him
+clippers in the right hand at Sal as he comes over the felt, read on each of 750 ticks: least 1.148 of his head's half sizes (tick 1511), nearest 0.217 m from its middle; his head as the table reads it moved at most 53.7 mm in a tick; the wrist's longest step 19.82 mm (top 36.67); heard nothing
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal comes over the felt to the tonic held out in the left hand (Tab): on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him
+tonic in the left hand at Sal as he comes over the felt, read on each of 750 ticks: least 1.136 of his head's half sizes (tick 1495), nearest 0.217 m from its middle; his head as the table reads it moved at most 53.4 mm in a tick; the wrist's longest step 29.15 mm (top 36.67); heard use.tonic.grow.sal, use.tonic.nothing.sal, use.tonic.nothing.sal, use.tonic.nothing.sal
+  wrist at most 0.560 m from the leaned shoulder (arm 0.56 m), eyes at most 0.449 m from the seat (most 0.45 m)
+
+stdout | tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal comes over the felt to the clippers held out in the left hand (Tab): on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him
+clippers in the left hand at Sal as he comes over the felt, read on each of 750 ticks: least 1.165 of his head's half sizes (tick 1511), nearest 0.215 m from its middle; his head as the table reads it moved at most 53.7 mm in a tick; the wrist's longest step 19.77 mm (top 36.67); heard nothing
+
+stdout | tests/hands.aim-served.test.ts > an aimed thing in either hand, where the other wrist stands in its way (B9179) > the hairspray in the right hand: its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man
+hairspray in the right hand at Sal (tick 1356): nozzle 0.19 deg off the middle of his head as drawn, 1.267 m along; the wrists 0.3904 m apart; from the eyes the wrist is 47.6 deg and the thing 43.9 deg off the line to him; the wrist's whole bend 31.2 deg
+hairspray in the right hand at Vince (tick 1482): nozzle 0.02 deg off the middle of his head as drawn, 1.191 m along; the wrists 0.4585 m apart; from the eyes the wrist is 88.8 deg and the thing 78.6 deg off the line to him; the wrist's whole bend 33.3 deg
+hairspray in the right hand at Donnie (tick 1608): nozzle 0.08 deg off the middle of his head as drawn, 1.014 m along; the wrists 0.2000 m apart (the other wrist in the way); from the eyes the wrist is 60.4 deg and the thing 52.4 deg off the line to him; the wrist's whole bend 58.4 deg
+hairspray in the right hand: by T at Sal, Vince, Donnie the shop heard use.hairspray.spray.sal | use.hairspray.spray.vince | use.hairspray.spray.donnie; the other wrist in the way at Donnie; over all ticks the wrists at least 0.2000 m apart, the wrist's longest step 17.71 mm (top 36.67) and largest turn 5.43 deg in a tick, at most 0.384 m from the shoulder (arm 0.56 m); the whole bend at most 58.4 deg (SLEEVE.wristBendMostDeg 75)
+
+stdout | tests/hands.aim-served.test.ts > an aimed thing in either hand, where the other wrist stands in its way (B9179) > the hairspray in the left hand (Tab): its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man
+hairspray in the left hand at Sal (tick 1369): nozzle 0.22 deg off the middle of his head as drawn, 1.185 m along; the wrists 0.3818 m apart; from the eyes the wrist is 47.1 deg and the thing 43.3 deg off the line to him; the wrist's whole bend 32.7 deg
+hairspray in the left hand at Vince (tick 1495): nozzle 0.07 deg off the middle of his head as drawn, 0.968 m along; the wrists 0.2000 m apart (the other wrist in the way); from the eyes the wrist is 60.8 deg and the thing 52.0 deg off the line to him; the wrist's whole bend 66.0 deg
+hairspray in the left hand at Donnie (tick 1621): nozzle 0.18 deg off the middle of his head as drawn, 1.228 m along; the wrists 0.4462 m apart; from the eyes the wrist is 87.4 deg and the thing 77.2 deg off the line to him; the wrist's whole bend 30.7 deg
+hairspray in the left hand: by T at Sal, Vince, Donnie the shop heard use.hairspray.spray.sal | use.hairspray.spray.vince | use.hairspray.spray.donnie; the other wrist in the way at Vince; over all ticks the wrists at least 0.2000 m apart, the wrist's longest step 28.02 mm (top 36.67) and largest turn 6.18 deg in a tick, at most 0.409 m from the shoulder (arm 0.56 m); the whole bend at most 66.0 deg (SLEEVE.wristBendMostDeg 75)
+
+stdout | tests/hands.aim-served.test.ts > an aimed thing in either hand, where the other wrist stands in its way (B9179) > the extinguisher in the left hand (Tab): its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man
+extinguisher in the left hand at Sal (tick 1386): nozzle 0.14 deg off the middle of his head as drawn, 1.322 m along; the wrists 0.5123 m apart; from the eyes the wrist is 41.4 deg and the thing 37.6 deg off the line to him; the wrist's whole bend 81.0 deg
+extinguisher in the left hand at Vince (tick 1512): nozzle 0.12 deg off the middle of his head as drawn, 0.936 m along; the wrists 0.3392 m apart; from the eyes the wrist is 55.1 deg and the thing 46.8 deg off the line to him; the wrist's whole bend 83.1 deg
+extinguisher in the left hand at Donnie (tick 1638): nozzle 0.21 deg off the middle of his head as drawn, 1.234 m along; the wrists 0.5670 m apart; from the eyes the wrist is 88.2 deg and the thing 75.2 deg off the line to him; the wrist's whole bend 33.2 deg
+extinguisher in the left hand at Sal (tick 1764): nozzle 0.06 deg off the middle of his head as drawn, 1.247 m along; the wrists 0.5098 m apart; from the eyes the wrist is 39.8 deg and the thing 36.5 deg off the line to him; the wrist's whole bend 80.6 deg
+extinguisher in the left hand: by T at Sal, Vince, Donnie, Sal the shop heard nothing | use.extinguisher.blast.vince | use.extinguisher.blast.donnie | use.extinguisher.blast.sal; the other wrist in the way at no man; over all ticks the wrists at least 0.3387 m apart, the wrist's longest step 24.99 mm (top 36.67) and largest turn 5.70 deg in a tick, at most 0.433 m from the shoulder (arm 0.56 m); the whole bend at most 83.1 deg (SLEEVE.wristBendMostDeg 75)
+
+ ❯ |unit| tests/hands.aim-served.test.ts (27 tests | 7 failed) 115215ms
+     ✓ the hairspray: on the arm, its nozzle on the man the pointer is on, T squeezes and tips nothing, the button's up throws nothing  6102ms
+     ✓ the extinguisher: on the arm, its nozzle on the man the pointer is on, T squeezes and tips nothing, the button's up throws nothing  4628ms
+     ✓ the clippers: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing  4056ms
+     ✓ the tonic: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing  4055ms
+     ✓ the flare: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing  4031ms
+     ✓ the camera: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing  4429ms
+     ✓ taken with E and a press, T flicks it: the finger 0, 1 with the key down, 0 again, the flame up once, and the lid shuts when the button lets it go  1555ms
+     ✓ the two tools of the shop that are worked at a head are the ones brought 0ms
+     ✓ the clippers in the left hand (Tab) at Vince: the lean follows the pointer to his head, T cuts his hair, the thing never in his head, he sits back with them  3935ms
+     × the clippers in the right hand at Donnie, then the pointer goes to Sal with E held: T cuts at Donnie, the lean goes over with the pointer 3980ms
+     × clippers in the right hand on Donnie's face at [0.6,0.12,0.7]: the motor runs, but bare skin cuts nothing 3750ms
+     × clippers in the right hand on Donnie's face at [0.82,0.12,0.53]: the motor runs, but bare skin cuts nothing 3757ms
+     × clippers in the right hand on Donnie's face at [0.68,0.28,0.66]: the motor runs, but bare skin cuts nothing 3710ms
+     ✓ clippers in the left hand on Vince's face at [0,0,0]: the motor runs, but bare skin cuts nothing  3718ms
+     ✓ clippers in the left hand on Vince's face at [0.6,-0.3,0.7]: the motor runs, but bare skin cuts nothing  3709ms
+     ✓ clippers in the left hand on Vince's face at [-0.6,-0.3,0.7]: the motor runs, but bare skin cuts nothing  3734ms
+     ✓ clippers in the right hand at Donnie's mustache: the mustache, not the mullet  3940ms
+     ✓ the tonic in the left hand (Tab) at Vince: T opens it and it is shaken on him  3487ms
+     ✓ Sal: in his chair he is not reached with the tonic; as he leans over the felt to serve and to take the money for a second thing, T works it on him  7463ms
+     × Sal: in his chair he is not reached with the clippers; as he leans over the felt to serve and to take the money for a second thing, T works it on him 6959ms
+     ✓ Sal comes over the felt to the tonic held out in the right hand: on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him  6013ms
+     × Sal comes over the felt to the clippers held out in the right hand: on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him 5845ms
+     ✓ Sal comes over the felt to the tonic held out in the left hand (Tab): on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him  6129ms
+     × Sal comes over the felt to the clippers held out in the left hand (Tab): on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him 5671ms
+     ✓ the hairspray in the right hand: its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man  3349ms
+     ✓ the hairspray in the left hand (Tab): its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man  3296ms
+     ✓ the extinguisher in the left hand (Tab): its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man  3875ms
+stdout | tests/hands.mouse-reach-two.test.ts > the player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295) > a far place (the lead's B1455, 2): a stack and the keys sent by the last stroke to places across the felt lie within 10 mm of the place, the stack still a stack lying flat, no step of the stroke over 55 mm and no other step over 36.67 mm
+a far place, MEASURED: 12 rows, the farthest from the table's answer 0.0 mm (an answer 140.0 mm from the asked place at the most), the stroke's largest step 0.00 mm, no other step over 36.67 mm
+
+stdout | tests/hands.mouse-reach-two.test.ts > the player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295) > a carry across the other hand (the lead's B1382, 7): a stack and the keys carried by the left hand to a place on the right hand's side, held there, let go and the hand back: no wrist steps over 36.67 mm in any tick
+a carry across the other hand, MEASURED: 10 rows, no wrist step over 36.67 mm, a stack and the keys sent to (0.44, 0) lie 0.0 mm from the table's answer at the most (an answer 215.0 mm from the asked place at the most); an empty wrist stood as high as 0.8749 m, the wrists came as near as 0.2000 m and the right hand ended 0.5 mm from where it stood at the most; NOT HELD, at his own glass's place (0.2, 0.3): the wrists came as near as 0.2000 m, the right hand ended 0.5 mm from where it stood, and his glass, no hand closed on it, moved 0.0 mm
+
+stdout | tests/hands.mouse-reach-two.test.ts > the player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295) > a card's take-back (the lead's B1382, 8; B1347, 1): a card of his fan stroked to a place past the bound and pressed again inside game.commitSeconds comes back to a hand that waits inside the bound; the game has not taken it, and no wrist goes past the bound
+a card's take-back, MEASURED on this tree's table: 3 rows, 1 back in a hand, 0 of them from within the reach of the hand that holds the fan, 2 asked back of the table and ended short in no hand
+
+ ❯ |unit| tests/hands.mouse-reach-two.test.ts (16 tests | 2 failed) 310491ms
+     ✓ a far place (the lead's B1455, 2): a stack and the keys sent by the last stroke to places across the felt lie within 10 mm of the place, the stack still a stack lying flat, no step of the stroke over 55 mm and no other step over 36.67 mm  60710ms
+     ✓ a carry across the other hand (the lead's B1382, 7): a stack and the keys carried by the left hand to a place on the right hand's side, held there, let go and the hand back: no wrist steps over 36.67 mm in any tick  46795ms
+     ✓ the last stroke, a card (B1319, 2 c): a card of his held fan, taken by the other hand and let go over a place past the bound, comes to rest within 10 mm of the pointer's place; the fan's hand brings the card within the taking hand's reach, and no wrist goes past the bound  25825ms
+     ✓ a card's take-back (the lead's B1382, 8; B1347, 1): a card of his fan stroked to a place past the bound and pressed again inside game.commitSeconds comes back to a hand that waits inside the bound; the game has not taken it, and no wrist goes past the bound  28230ms
+     ✓ his own glass is not pushed (B1286, 5): 0 mm by the idle hand that follows the pointer onto it, and 0 mm by the take, with the mouse on either hand (the bound's flag on: false)  10233ms
+     ✓ his own glass is not pushed (B1286, 5): 0 mm by the idle hand that follows the pointer onto it, and 0 mm by the take, with the mouse on either hand (the bound's flag on: true)  9915ms
+     ✓ the way back (?handsHover=0): with the flag off a carried thing goes where the pointer goes, as it did  3342ms
+     ✓ with the bound's flag off, as the page runs it: a carried stack goes to the pot in the hand, as it did  4962ms
+     ✓ an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag on, the mouse on the left hand, his stack, roll and keys  16312ms
+     ✓ an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag on, the mouse on the left hand, the house card, the ranking card and his glass  16744ms
+     ✓ an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag on, the mouse on the right hand, his stack, roll and keys  16263ms
+     ✓ an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag on, the mouse on the right hand, the house card, the ranking card and his glass  16586ms
+     ✓ an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag off, the mouse on the left hand, his stack, roll and keys  17005ms
+     × an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag off, the mouse on the left hand, the house card, the ranking card and his glass 10635ms
+     ✓ an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag off, the mouse on the right hand, his stack, roll and keys  16135ms
+     × an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag off, the mouse on the right hand, the house card, the ranking card and his glass 10796ms
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5466): 1 pot moves, 6 pieces (0 never left where they lay); Sal|5466: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 56.20 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5466): 1 pot moves, 6 pieces (0 never left where they lay); Vince|5466: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 58.00 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5053): 1 pot moves, 6 pieces (0 never left where they lay); Sal|5053: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 56.20 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5053): 1 pot moves, 6 pieces (0 never left where they lay); Vince|5053: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 58.00 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 8136): 1 pot moves, 6 pieces (0 never left where they lay); Sal|8136: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 58.00 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 8136): 1 pot moves, 6 pieces (0 never left where they lay); Vince|8136: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 58.00 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5466): 106 piece-ticks on the way; 0 piece-ticks over 1 mm in a thing (none); deepest 0.00 mm; highest over the felt as it goes 61.0 mm; longest step 56.20 mm.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5466): 95 piece-ticks on the way; 0 piece-ticks over 1 mm in a thing (none); deepest 0.00 mm; highest over the felt as it goes 61.0 mm; longest step 58.00 mm.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5053): 106 piece-ticks on the way; 0 piece-ticks over 1 mm in a thing (none); deepest 0.00 mm; highest over the felt as it goes 61.0 mm; longest step 56.20 mm.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5053): 95 piece-ticks on the way; 0 piece-ticks over 1 mm in a thing (none); deepest 0.00 mm; highest over the felt as it goes 61.0 mm; longest step 58.00 mm.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 8136): 99 piece-ticks on the way; 0 piece-ticks over 1 mm in a thing (none); deepest 0.00 mm; highest over the felt as it goes 61.0 mm; longest step 58.00 mm.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 8136): 87 piece-ticks on the way; 0 piece-ticks over 1 mm in a thing (none); deepest 0.00 mm; highest over the felt as it goes 61.0 mm; longest step 58.00 mm.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces do not go through money (B8026, 4 i and iii) > 12. hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5466): 106 piece-ticks on the way; 0 over 1 mm inside a piece of money drawn at rest, deepest 0.00 mm; highest over the felt 61.0 mm; longest step 56.20 mm. 
+
+stdout | tests/table.potstep.test.ts > the pot's pieces do not go through money (B8026, 4 i and iii) > 12. hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5466): 95 piece-ticks on the way; 0 over 1 mm inside a piece of money drawn at rest, deepest 0.00 mm; highest over the felt 61.0 mm; longest step 58.00 mm. 
+
+stdout | tests/table.potstep.test.ts > the pot's pieces do not go through money (B8026, 4 i and iii) > 12. hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5053): 106 piece-ticks on the way; 0 over 1 mm inside a piece of money drawn at rest, deepest 0.00 mm; highest over the felt 61.0 mm; longest step 56.20 mm. 
+
+stdout | tests/table.potstep.test.ts > the pot's pieces do not go through money (B8026, 4 i and iii) > 12. hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5053): 95 piece-ticks on the way; 0 over 1 mm inside a piece of money drawn at rest, deepest 0.00 mm; highest over the felt 61.0 mm; longest step 58.00 mm. 
+
+stdout | tests/table.potstep.test.ts > the pot's pieces do not go through money (B8026, 4 i and iii) > 12. hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 8136): 99 piece-ticks on the way; 0 over 1 mm inside a piece of money drawn at rest, deepest 0.00 mm; highest over the felt 61.0 mm; longest step 58.00 mm. 
+
+stdout | tests/table.potstep.test.ts > the pot's pieces do not go through money (B8026, 4 i and iii) > 12. hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 8136): 87 piece-ticks on the way; 0 over 1 mm inside a piece of money drawn at rest, deepest 0.00 mm; highest over the felt 61.0 mm; longest step 58.00 mm. 
+
+stdout | tests/table.potstep.test.ts > the pot's pieces by what stands one step from the pot and by what they cannot get over (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player, the ashtray set down on the pieces' way 2 mm clear of the pieces that lie in the pot: no piece on its way is over 1 mm in a thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, the pot pushed to the player on tick 5466, the ashtray 232 mm from the middle of the pot's pieces: 106 piece-ticks on the way; 0 piece-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 56.20 mm; highest over the felt 61.0 mm
+
+stdout | tests/table.potstep.test.ts > the pot's pieces by what stands one step from the pot and by what they cannot get over (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player, the whiskey bottle set down beside the way 2 mm clear of every place a piece is drawn at without it: every piece is drawn where it is drawn without the bottle, and none is over 1 mm in a thing
+MEASURED hand.whole, seed 2, the pot pushed to the player on tick 5466, the whiskey bottle at -226, 2 mm (2.82 mm clear of the nearest place a piece is drawn at): 106 piece-ticks on the way, 106 without the bottle; 0 drawn elsewhere than without it, the furthest 0.00 mm; highest over the felt 61.0 mm, without the bottle 61.0 mm; 0 piece-ticks over 1 mm in a thing; longest step 56.20 mm
+
+stdout | tests/table.potstep.test.ts > the pot's pieces by what stands one step from the pot and by what they cannot get over (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player, the ashtray set down on the pieces' way 2 mm clear of the pieces that lie in the pot: no piece on its way is over 1 mm in a thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, the pot pushed to the player on tick 5053, the ashtray 232 mm from the middle of the pot's pieces: 106 piece-ticks on the way; 0 piece-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 56.20 mm; highest over the felt 61.0 mm
+
+stdout | tests/table.potstep.test.ts > the pot's pieces by what stands one step from the pot and by what they cannot get over (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player, the whiskey bottle set down beside the way 2 mm clear of every place a piece is drawn at without it: every piece is drawn where it is drawn without the bottle, and none is over 1 mm in a thing
+MEASURED hand.whole, seed 5, the pot pushed to the player on tick 5053, the whiskey bottle at -226, 2 mm (2.82 mm clear of the nearest place a piece is drawn at): 106 piece-ticks on the way, 106 without the bottle; 0 drawn elsewhere than without it, the furthest 0.00 mm; highest over the felt 61.0 mm, without the bottle 61.0 mm; 0 piece-ticks over 1 mm in a thing; longest step 56.20 mm
+
+stdout | tests/table.potstep.test.ts > the pot's pieces by what stands one step from the pot and by what they cannot get over (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player, the ashtray set down on the pieces' way 2 mm clear of the pieces that lie in the pot: no piece on its way is over 1 mm in a thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, the pot pushed to the player on tick 8136, the ashtray 199 mm from the middle of the pot's pieces: 99 piece-ticks on the way; 0 piece-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 58.00 mm; highest over the felt 61.0 mm
+
+stdout | tests/table.potstep.test.ts > the pot's pieces by what stands one step from the pot and by what they cannot get over (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player, the whiskey bottle set down beside the way 2 mm clear of every place a piece is drawn at without it: every piece is drawn where it is drawn without the bottle, and none is over 1 mm in a thing
+MEASURED hand.whole, seed 9, the pot pushed to the player on tick 8136, the whiskey bottle at -256, 14 mm (2.32 mm clear of the nearest place a piece is drawn at): 99 piece-ticks on the way, 99 without the bottle; 0 drawn elsewhere than without it, the furthest 0.00 mm; highest over the felt 61.0 mm, without the bottle 61.0 mm; 0 piece-ticks over 1 mm in a thing; longest step 58.00 mm
+
+stdout | tests/table.potstep.test.ts > the pot's pieces are drawn over the cards that lie under them (B8026, 4 iii; B8040, 3) > 9. hand.whole, seed 2, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 2 mm clear of the pieces that lie in the pot: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, a made-up hand pulls each piece 0.7 of its way, the pot pushed to Vince on tick 5466, 3 cards one on another 213 mm from the middle of the pot's pieces (their way 357 mm): 44 piece-ticks over a laid card (38 riding, 6 going on); 0 points under a card's top, the lowest 2.00 mm from it; a riding piece drawn higher than it lay, the most over the top card 2.00 mm; the longest step 58.00 mm (the most allowed 60 mm). Headset: UNKNOWN.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces are drawn over the cards that lie under them (B8026, 4 iii; B8040, 3) > 10. hand.whole, seed 2, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 0.85 of the way along, past where the hand lets go: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, a made-up hand pulls each piece 0.7 of its way, the pot pushed to Vince on tick 5466, 3 cards one on another 303 mm from the middle of the pot's pieces (their way 357 mm): 33 piece-ticks over a laid card (15 riding, 18 going on); 0 points under a card's top, the lowest 2.00 mm from it; a riding piece drawn higher than it lay, the most over the top card 2.00 mm; the longest step 58.00 mm (the most allowed 60 mm). Headset: UNKNOWN.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces are drawn over the cards that lie under them (B8026, 4 iii; B8040, 3) > 9. hand.whole, seed 5, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 2 mm clear of the pieces that lie in the pot: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, a made-up hand pulls each piece 0.7 of its way, the pot pushed to Vince on tick 5053, 3 cards one on another 213 mm from the middle of the pot's pieces (their way 357 mm): 44 piece-ticks over a laid card (38 riding, 6 going on); 0 points under a card's top, the lowest 2.00 mm from it; a riding piece drawn higher than it lay, the most over the top card 2.00 mm; the longest step 58.00 mm (the most allowed 60 mm). Headset: UNKNOWN.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces are drawn over the cards that lie under them (B8026, 4 iii; B8040, 3) > 10. hand.whole, seed 5, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 0.85 of the way along, past where the hand lets go: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, a made-up hand pulls each piece 0.7 of its way, the pot pushed to Vince on tick 5053, 3 cards one on another 303 mm from the middle of the pot's pieces (their way 357 mm): 33 piece-ticks over a laid card (15 riding, 18 going on); 0 points under a card's top, the lowest 2.00 mm from it; a riding piece drawn higher than it lay, the most over the top card 2.00 mm; the longest step 58.00 mm (the most allowed 60 mm). Headset: UNKNOWN.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces are drawn over the cards that lie under them (B8026, 4 iii; B8040, 3) > 9. hand.whole, seed 9, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 2 mm clear of the pieces that lie in the pot: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, a made-up hand pulls each piece 0.7 of its way, the pot pushed to Vince on tick 8136, 3 cards one on another 182 mm from the middle of the pot's pieces (their way 325 mm): 50 piece-ticks over a laid card (44 riding, 6 going on); 0 points under a card's top, the lowest 2.00 mm from it; a riding piece drawn higher than it lay, the most over the top card 2.00 mm; the longest step 55.99 mm (the most allowed 60 mm). Headset: UNKNOWN.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces are drawn over the cards that lie under them (B8026, 4 iii; B8040, 3) > 10. hand.whole, seed 9, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 0.85 of the way along, past where the hand lets go: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, a made-up hand pulls each piece 0.7 of its way, the pot pushed to Vince on tick 8136, 3 cards one on another 277 mm from the middle of the pot's pieces (their way 325 mm): 37 piece-ticks over a laid card (20 riding, 17 going on); 0 points under a card's top, the lowest 2.00 mm from it; a riding piece drawn higher than it lay, the most over the top card 2.00 mm; the longest step 57.34 mm (the most allowed 60 mm). Headset: UNKNOWN.
+
+ ✓ |unit| tests/table.potstep.test.ts (31 tests) 229608ms
+     ✓ hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  7636ms
+     ✓ hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  6614ms
+     ✓ hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  5703ms
+     ✓ hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  5355ms
+     ✓ hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  10949ms
+     ✓ hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  10534ms
+     ✓ hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick  5668ms
+     ✓ hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick  5533ms
+     ✓ hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick  4858ms
+     ✓ hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick  4934ms
+     ✓ hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick  9839ms
+     ✓ hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick  9843ms
+     ✓ 12. hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick  5471ms
+     ✓ 12. hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick  5589ms
+     ✓ 12. hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick  5060ms
+     ✓ 12. hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick  4801ms
+     ✓ 12. hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick  9941ms
+     ✓ 12. hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm inside a piece of money drawn at rest, and none steps over 60 mm in a tick  9924ms
+     ✓ hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player, the ashtray set down on the pieces' way 2 mm clear of the pieces that lie in the pot: no piece on its way is over 1 mm in a thing, and none steps over 60 mm in a tick  5517ms
+     ✓ hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player, the whiskey bottle set down beside the way 2 mm clear of every place a piece is drawn at without it: every piece is drawn where it is drawn without the bottle, and none is over 1 mm in a thing  10983ms
+     ✓ hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player, the ashtray set down on the pieces' way 2 mm clear of the pieces that lie in the pot: no piece on its way is over 1 mm in a thing, and none steps over 60 mm in a tick  4954ms
+     ✓ hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player, the whiskey bottle set down beside the way 2 mm clear of every place a piece is drawn at without it: every piece is drawn where it is drawn without the bottle, and none is over 1 mm in a thing  10007ms
+     ✓ hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player, the ashtray set down on the pieces' way 2 mm clear of the pieces that lie in the pot: no piece on its way is over 1 mm in a thing, and none steps over 60 mm in a tick  9852ms
+     ✓ hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player, the whiskey bottle set down beside the way 2 mm clear of every place a piece is drawn at without it: every piece is drawn where it is drawn without the bottle, and none is over 1 mm in a thing  19799ms
+     ✓ 9. hand.whole, seed 2, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 2 mm clear of the pieces that lie in the pot: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick  5445ms
+     ✓ 10. hand.whole, seed 2, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 0.85 of the way along, past where the hand lets go: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick  5378ms
+     ✓ 9. hand.whole, seed 5, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 2 mm clear of the pieces that lie in the pot: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick  4924ms
+     ✓ 10. hand.whole, seed 5, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 0.85 of the way along, past where the hand lets go: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick  4962ms
+     ✓ 9. hand.whole, seed 9, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 2 mm clear of the pieces that lie in the pot: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick  9785ms
+     ✓ 10. hand.whole, seed 9, the pot pushed to Vince, a made-up hand pulls each piece 0.7 of its way, 3 cards laid one on another on the pieces' way 0.85 of the way along, past where the hand lets go: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick  9744ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > the clippers in the right hand at Donnie, then the pointer goes to Sal with E held: T cuts at Donnie, the lean goes over with the pointer
+AssertionError: expected [ 'cloth.wool', 'chair.creak', …(12) ] to include 'use.clippers.mullet.donnie'
+ ❯ tests/hands.aim-served.test.ts:476:23
+    474|     expect(got.way[0], "he leans toward Donnie").toBeGreaterThan(0.1);
+    475|     expect(got.skin).toBeGreaterThan(1);
+    476|     expect(got.heard).toContain("use.clippers.mullet.donnie");
+       |                       ^
+    477|     expect(got.heard).toContain("clip.cut");
+    478|     expect(n.world.shop.hair.donnieMulletCut).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the right hand on Donnie's face at [0.6,0.12,0.7]: the motor runs, but bare skin cuts nothing
+AssertionError: expected 0.06878263823933471 to be less than 0.06
+ ❯ tests/hands.aim-served.test.ts:515:35
+    513|       // Keep the failing route: inside BOTH the 60 mm sphere and half…
+    514|       // casing width on the same tick, but outside the rounded cuttin…
+    515|       expect(got.nearestMustache).toBeLessThan(0.06);
+       |                                   ^
+    516|       expect(got.leastSideGapInReach).toBeLessThan(0.032);
+    517|       expect(got.nearestEdge).toBeGreaterThan(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the right hand on Donnie's face at [0.82,0.12,0.53]: the motor runs, but bare skin cuts nothing
+ FAIL  |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the right hand on Donnie's face at [0.68,0.28,0.66]: the motor runs, but bare skin cuts nothing
+AssertionError: expected [] to deeply equal [ 'use.clippers.skin.donnie' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "use.clippers.skin.donnie",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ tests/hands.aim-served.test.ts:519:66
+    517|       expect(got.nearestEdge).toBeGreaterThan(1);
+    518|     }
+    519|     expect(got.heard.filter(h => h.startsWith("use.clippers."))).toEqu…
+       |                                                                  ^
+    520|     expect(got.heard).toContain("clip.buzz");
+    521|     expect(got.heard).not.toContain("clip.cut");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal: in his chair he is not reached with the clippers; as he leans over the felt to serve and to take the money for a second thing, T works it on him
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ tests/hands.aim-served.test.ts:600:95
+    598|       expect(least).toBeLessThan(0.3);
+    599|       expect(skin, "the thing's middle stays out of his head").toBeGre…
+    600|       expect(heard.some((h) => h.startsWith(heardOf) && h.endsWith(".s…
+       |                                                                                               ^
+    601|       expect(world.hands[side].holds).toBe(n.id);
+    602|       expect(dist(world.hands.head.p, seatHead), "E up: he sits back")…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal comes over the felt to the clippers held out in the right hand: on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him
+ FAIL  |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal comes over the felt to the clippers held out in the left hand (Tab): on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ tests/hands.aim-served.test.ts:662:97
+    660|         expect(least).toBeLessThan(0.3);
+    661|         expect(stepMost, "no step of the wrist over the top step").toB…
+    662|         expect(heard.some((h) => h.startsWith(heardOf) && h.endsWith("…
+       |                                                                                                 ^
+    663|         expect(world.hands[side].holds).toBe(n.id);
+    664|         expect(dist(world.hands.head.p, seatHead), "E up: he sits back…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |unit| tests/hands.mouse-reach-two.test.ts > the player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295) > an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag off, the mouse on the left hand, the house card, the ranking card and his glass
+AssertionError: the flag off, mouse on the left hand, ranking_card in the left hand: the largest step of a wrist in one tick, mm (the left wrist, holding null): expected 611.6127181035234 to be less than or equal to 36.67666666666666
+ ❯ tests/hands.mouse-reach-two.test.ts:823:17
+    821|                 big.mm,
+    822|                 `${say}: the largest step of a wrist in one tick, mm (…
+    823|               ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+       |                 ^
+    824|               expect(
+    825|                 b.strokeStep(),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |unit| tests/hands.mouse-reach-two.test.ts > the player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295) > an empty hand that waits stays low and no wrist is put anywhere in one tick: the bound's flag off, the mouse on the right hand, the house card, the ranking card and his glass
+AssertionError: the flag off, mouse on the right hand, ranking_card in the right hand: the largest step of a wrist in one tick, mm (the right wrist, holding null): expected 535.7997736682426 to be less than or equal to 36.67666666666666
+ ❯ tests/hands.mouse-reach-two.test.ts:823:17
+    821|                 big.mm,
+    822|                 `${say}: the largest step of a wrist in one tick, mm (…
+    823|               ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+       |                 ^
+    824|               expect(
+    825|                 b.strokeStep(),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  9 failed | 65 passed (74)
+   Start at  20:25:35
+   Duration  661.61s (transform 3.43s, setup 0ms, import 5.74s, tests 655.31s, environment 0ms)
+
