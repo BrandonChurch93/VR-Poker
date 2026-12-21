@@ -342,6 +342,7 @@ export class ShopEngine {
   /** How many crackers were pulled off each string tonight, by the string's id in world.things. */
   private readonly crackersPulled = new Map<string, number>();
   private readonly looseCrackers = new Set<string>();
+  private pendingSingles: { tick: number; ids: readonly string[] } | null = null;
   private readonly litStrings: Omit<ShopBurningString, "since">[] = [];
   private burningStrings: readonly ShopBurningString[] = [];
   /** The `made` name of each kept print's thing, by the print's id: a print no longer kept is named in `gone`. */
@@ -1162,6 +1163,33 @@ export class ShopEngine {
     this.sounds.push({ id: "darts.board", tick: this.ensureValidTick(), source: `${THING_SOURCE}${id}` });
   }
 
+  // A pulled single is not a bought order. Nominate only sleeping singles, then
+  // recount after the next tick's grips, physics and throws. No substitute on
+  // that tick if the player has seen, touched or taken a nominated one.
+  private retireSingles(world: World): void {
+    const prior = this.pendingSingles;
+    if (prior?.tick === world.tick) return;
+    this.pendingSingles = null;
+    const cap = this.config.shop.maxLooseOfAKind;
+    if (this.looseCrackers.size <= cap) return;
+    const singles = world.things.list.filter(t => t.kind === "firecracker" && t.data.made === t.id &&
+      this.looseCrackers.has(t.id) && t.asleep && !t.v.some(Boolean) && !t.w.some(Boolean) &&
+      !world.things.happened.some(h => h.id === t.id) && !HAND_SIDES.some(side => {
+        const grip = world.hands.more[side];
+        return world.hands[side].holds === t.id || (grip.lastHeld === t.id && grip.letGoAt === world.tick);
+      }));
+    const ids = madeToRetire(singles, world.hands.head, "firecracker", cap);
+    if (!ids.length) return;
+    if (prior && prior.tick + 1 === world.tick) {
+      for (const t of singles) {
+        if (!ids.includes(t.id) || !prior.ids.includes(t.id)) continue;
+        takeAway(t);
+        if (t.where === "away") this.looseCrackers.delete(t.id);
+      }
+    }
+    if (this.looseCrackers.size > cap) this.pendingSingles = { tick: world.tick, ids };
+  }
+
   /**
    * One pulled-off cracker that came down thrown and went off where it is (src/shop/hears.ts, crackersLanded): its
    * bang is asked for from the cracker itself, the room hears a bang on this tick (world.shop.bangTick), and the
@@ -1447,6 +1475,7 @@ export class ShopEngine {
     this.quartersMade = 0;
     this.crackersPulled.clear();
     this.looseCrackers.clear();
+    this.pendingSingles = null;
     this.litStrings.length = 0;
     this.burningStrings = [];
     this.printThings.clear();
@@ -1572,6 +1601,7 @@ export class ShopEngine {
     this.quartersMade = 0;
     this.crackersPulled.clear();
     this.looseCrackers.clear();
+    this.pendingSingles = null;
     this.litStrings.length = 0;
     this.burningStrings = [];
     this.printThings.clear();
@@ -1668,6 +1698,7 @@ export class ShopEngine {
    */
   syncWorld(world: World, fromSoundIndex = 0, playback?: (world: World, hook: ShopSoundHook, speed?: number) => { take: number; gain: number } | undefined): number {
     const shop = world.shop;
+    this.retireSingles(world);
     // Use the same clock as addSound. Keep a snapshot for each burning order, not just the most recent sound.
     if (this.litStrings.length) {
       this.burningStrings = [...this.burningStrings, ...this.litStrings.map(s => ({ ...s, since: world.tick }))];
