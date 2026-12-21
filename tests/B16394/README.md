@@ -1,0 +1,19 @@
+# Rake position only
+
+Base 457cd2e72cf32e5102dbb8ace374dcd413c9cbea. No player is connected to the proposed reader. No cue, take, level, world or event count change.
+
+- Start 1: setup.log. Detached references 15/15.
+- Start 2: [red driver and log](https://github.com/BrandonChurch93/VR-Poker/tree/efa13e959640f8dd62335c068e1fbe005af94d14/tests/B16394). The driver compares poses on step T with the state published at T+1. Both ordinary cases fail the proposed spatial bound: 12 ticks each.
+- Start 3: [exact driver and helper.log](https://github.com/BrandonChurch93/VR-Poker/tree/f08e1a80c1fbf926f748ac723622c830e769491e/tests/B16394). Compare draws at published T+1 in both reads. Vitest targeted case passed; tsc failed only at the duplicate fixture's readonly push (TS2339). The subsequent fixture-only copy instead of push is not retested. No fourth start.
+
+## Measurement
+
+Each case uses a constructed pot_pushed and action, 8 real stacks sent with pushToPot and potTo (except empty), stampMen, stepPaths, stepRake and drawnOnMove, rough Sal's registered steps except the missing-giver case. This is not a played hand, a full table simulation, a headset check or a rendered mix. The original live player drives FakeAudio with the shipped piece lengths. The original offline command selects tracks and voices from the isolated log and things slices; no rake track exists, so the voice has only its initial at. FFmpeg decodes both shipped Opus pieces (3 s each), not a generated clip. Seed 1987 selects index 0, rate 1, no offset. Measurements cover only that row's 180 source ticks; a second live reader first gets the event 12 ticks late.
+
+The reference is the equal-weight centroid of visible unheld stacks changing position by over 1 micrometre since the previous tick, not the simulation path, hand or winner. The screening rule is at least six total ticks with mono decoded RMS at least −45 dBFS and both positions over 150 mm away. This is a geometric screen, not a human audibility threshold. At 60 Hz the published read shows 13/29 push and 13/17 pull such errors among level-qualified moving ticks, also 13 each late. Peak errors 428 and 258 mm. Both remain at [0,0.74,0]. Touch rows are 444 and 424 respectively (send 400). Raw frame tick T corresponds to published T+1.
+
+## Reader contract, not integration
+
+Bind once per original play at its first published state with its actual send tick and verified hand steps, before decode. Do not guess a binding from whichever pot exists after decode. Use adjacent drawn snapshots, including on a late start. Test compares all moving ticks independently of signal level: 33 push and 36 pull within 1e-9 m; replay from serialized things using the same registered giver matches. The detached fixture had one override before the grab and none thereafter. Cut, split, no hand, mixed giver and empty have no overrides. Stamp changes, invalid poses and duplicates abstain. No input is retained by reference.
+
+For future review only: provide exact snapshots outside sound. In src/sound/player.ts use the existing begin panner placement and per-voice sync, not a new sound event. In tools/mix.mjs sourceTrackOf use the original absolute tick, not the localized row's tick, and supply the same poses on the same frame boundary. The standalone mixer does not automatically have the registered giver. Do not substitute raw things positions; missing pose history or binding must fall back. Keep the anchor per play only and drop on expiry, seek or replacement. The helper has no clock or history; it returns undefined for stillness as well as invalid frames. A caller must distinguish a stationary tail from lost identity before deciding to hold the last good place or fall back. Continuous detachment invalidation and skipped frames require caller-side history. No claim of end-to-end integration.

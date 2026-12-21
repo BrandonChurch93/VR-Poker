@@ -139,8 +139,8 @@ async function run(name:string,winners:SeatName[],sal:BuiltSal,decoded:Float32Ar
           part.data.mvSince=first-1;
           expect(rakePlace(key,before,changed)).toBeUndefined();
           part.data.mvSince=saved;
-          changed.list.push(structuredClone(part));
-          expect(rakePlace(key,before,changed)).toBeUndefined();
+          const duplicate={...changed,list:[...changed.list,structuredClone(part)]};
+          expect(rakePlace(key,before,duplicate)).toBeUndefined();
           const bad=structuredClone(state);
           (bad.drawn.get(part.id)!.p as Vec3)[0]=NaN;
           expect(rakePlace(key,before,bad)).toBeUndefined();
