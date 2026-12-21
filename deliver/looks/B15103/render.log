@@ -1,0 +1,34 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+{
+  tag: 'landing',
+  loaded: { preset: 'night.later', seed: 1987, ticks: 3, frames: 2 },
+  loadSeconds: 8.475974086,
+  view: 'table.player',
+  frame: 1,
+  free: 14.24151611328125,
+  takeSha256: '6602e479a2242785ceeb0480e41d666036d617903465737ba9043d9b5f913d66'
+}
+{
+  tag: 'landing',
+  drawSeconds: 196.083712687,
+  bytes: 8032330,
+  free: 14.232006072998047
+}
+{
+  tag: 'exchange',
+  loaded: { preset: 'night.later', seed: 1987, ticks: 3, frames: 2 },
+  loadSeconds: 8.475974086,
+  view: 'table.player',
+  frame: 1,
+  free: 14.232006072998047,
+  takeSha256: 'f3b2d7bed17720292efc3f8bb073490ee9129255d2cc07e6dd54c008e64c3456'
+}
+{
+  tag: 'exchange',
+  drawSeconds: 175.098424452,
+  bytes: 7974658,
+  free: 14.226131439208984
+}
+[]
