@@ -28,6 +28,7 @@ import { isMenuReply, paidLead, purchaseReader } from "./purchases";
 import { createLoader, MANIFEST_URL, PackedAudioUnavailable, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
 import { lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest } from "./manifest";
 import { checkBands, createPlayer, laterLinesOfRow, type Player } from "./player";
+import { liveGestures, type LiveGestures } from "./wordless";
 import { createSoundSystem } from "./system";
 import { SOUND_IS_SHIPPED } from "./tuning";
 import { soundVisibility } from "./visibility";
@@ -77,6 +78,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   let audio: AudioLike | null = null;
   let loader: Loader | null = null;
   let player: Player | null = null;
+  let gestures: LiveGestures;
   let start: SoundStart | null = null;
   let preparing: Promise<SoundStart> | null = null;
   let sat = false;
@@ -93,7 +95,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   // A desktop hide can span zero draws. End the speculative wait on the
   // seat signal itself, not on a later frame or native suspend completion.
   const visibility = soundVisibility(() => (sat && player && !pageShutDown() ? audio : null),
-    () => loader?.readBlockedPrefix(false));
+    () => { gestures?.pause(); loader?.readBlockedPrefix(false); });
   let list: Manifest | null = null;
   let listing: Promise<Manifest | null> | null = null;
   let extraLineReady: ((lineId: string) => boolean) | null = null;
@@ -210,6 +212,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         // The check at load (M39): a row through a band with a loudness and no lufsAfterBand stops the
         // start here, with the error that names it, and not a night in the middle.
         const listed = loader.manifest();
+        gestures = liveGestures(listed, c, id => loader?.isLineLoaded(id) === true);
         if (listed) {
           try {
             checkBands(listed, c.mix);
@@ -271,7 +274,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       if (resident.length) held.readFarewell(resident);
     }
     if (wanted.length) loader.want(wanted);
-    player.sync(world);
+    player.sync(world, gestures);
     held.readBlockedPrefix(live && !visibility.isHidden());
   };
 
@@ -320,6 +323,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** The night ended or the player left: silent again. */
     standUp() {
       sat = false;
+      gestures?.pause();
       loader?.readBlockedPrefix(false);
       clearPurchases();
       visibility.leave();

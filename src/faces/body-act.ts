@@ -12,7 +12,9 @@ import { ACT_SECONDS, PUFF_ACTION, actFileOf, firstRowSince, gestureSample, hits
 import { liveOf } from "./live";
 import type { FaceWorld } from "./types";
 
-export function bodyActAt(world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig) {
+// Share the physical clock, not a threshold on the sampled facial curves:
+// the first frame can be at rest. Reading it never starts an action.
+export function bodyActClock(world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig) {
   const s = world.men[man];
   if (!s || !Number.isFinite(s.actionSince) || tick < s.actionSince) return null;
   const k = c.clock.tickHz / c.clock.puppetStepHz;
@@ -21,7 +23,7 @@ export function bodyActAt(world: Readonly<FaceWorld>, man: ManName, tick: number
 
   if (man === "Donnie") {
     if (!actFileOf("F1.44") || !drummingAt(world, tick)) return null;
-    return gestureSample("F1.44", man, age / (s.actionUntil - s.actionSince), 1, c);
+    return { id: "F1.44", since: s.actionSince, phase: age / (s.actionUntil - s.actionSince), weight: 1 };
   }
 
   // An idle's actionUntil only times the short transition home. His rest
@@ -36,7 +38,7 @@ export function bodyActAt(world: Readonly<FaceWorld>, man: ManName, tick: number
         s.carried?.length || s.lineUntil > start || firstRowSince(world, man, start, tick) !== null ||
         hitsKnown(world, man, tick, length).length ||
         ownDrawnAt(s, tick, k).name !== HOME_PERFORMANCE) return null;
-    return gestureSample("F1.28", man, (tick - start) / length, 1, c);
+    return { id: "F1.28", since: start + 1, phase: (tick - start) / length, weight: 1 };
   }
   if (tick >= s.actionUntil) return null;
   let id: string, start = s.actionSince, span = length;
@@ -69,5 +71,10 @@ export function bodyActAt(world: Readonly<FaceWorld>, man: ManName, tick: number
   const cut = Math.min(row ?? Infinity, hit ?? Infinity);
   const ease = Math.max(1, Math.round(liveOf(c).lineEaseSeconds * c.clock.tickHz));
   const t = Math.max(0, Math.min(1, (s.actionUntil - tick) / ease, 1 - (tick - cut) / ease));
-  return gestureSample(id, man, (Math.min(tick, cut) - start) / span, t * t * (3 - 2 * t), c);
+  return { id, since: start, phase: (Math.min(tick, cut) - start) / span, weight: t * t * (3 - 2 * t), cut };
+}
+
+export function bodyActAt(world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig) {
+  const a = bodyActClock(world, man, tick, c);
+  return a && gestureSample(a.id, man, a.phase, a.weight, c);
 }

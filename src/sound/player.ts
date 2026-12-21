@@ -39,6 +39,7 @@ import { roomEars } from "./room";
 import { MOMENT } from "../talk/data";
 import { limiterCeilingDb, TUNING } from "./tuning";
 import { liveReach } from "./under";
+import type { LiveGestures } from "./wordless";
 
 const db = gainOfDb;
 type Bus = "voice" | "effects" | "beds" | "radio";
@@ -1408,7 +1409,8 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
      * Once for each drawn frame of a live night: plays the rows the log has gained, moves the
      * listener with the player's head and the sources that are carried, and lets go of what has ended.
      */
-    sync(world: Readonly<World>) {
+    sync(world: Readonly<World>, gestures?: LiveGestures) {
+      const gesture = gestures?.read(world, running && clockOpened && audio.state === "running" && canResumeBed?.() === true);
       // Leave new rows unread until first start or recovery of our own pause.
       // A refused wake can leave game ticks advancing on a frozen audio clock.
       if (!running || !clockOpened) return;
@@ -1533,6 +1535,19 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
           const at = lineMouth(v.row, world);
           if (at) place(v.panner, at);
         } else if (v.panner) followDelivery(v.row, world, v.panner);
+      }
+      // A private gesture never writes to the log (a logged mouth would cut
+      // the face that cued it). Ordinary voices always have first refusal.
+      if (gestures) {
+        const busy = [...keyed.values(), ...loose].some(v => v.bus === "voice" && !v.row.key?.startsWith("gesture:")) ||
+          [...waiting.values()].some(r => r.kind === "line");
+        if (busy) gestures.stop();
+        else if (gesture?.key && !keyed.has(gesture.key) && begin(gesture, world, 0)) {
+          const key = gesture.key, v = keyed.get(key);
+          if (v?.row === gesture) gestures.attach(gesture, () => {
+            if (keyed.get(key) === v) { end(v, 0); drop(v); }
+          });
+        }
       }
       // In any stretch with a voice, the table's sounds stand at least mix.voiceOverRestMinDb under it.
       const voice = [...keyed.values()].some((v) => v.bus === "voice");
