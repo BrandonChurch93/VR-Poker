@@ -22,7 +22,7 @@ function save(n,label,offsets,origin) {
     soundCount.push([i,w.sound.events.length]);
     if(offsets.includes(w.tick-origin)) {
       const v=w.men.Vince,b=w.things.list.find(t=>t.kind==="ball");
-      states.push({tick:w.tick,offset:w.tick-origin,line:v.lineId,action:v.action,pick:v.replacingPick,ball:b?.p});
+      states.push(structuredClone({tick:w.tick,offset:w.tick-origin,line:v.lineId,action:v.action,pick:v.replacingPick,ball:b?.p}));
     }
   }
   const take={format:"vr-poker-world-take",version:1,preset:n.preset,seed:n.seed,mode:"capture",
