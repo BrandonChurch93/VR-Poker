@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15491/overflow.test.ts > overflows a full glass beside Donnie without using up the same grip's direct pour
+B15491 overflow {"firstLoss":0.1590788116879147,"firstWet":0.039078811687914196,"full":0.24,"topLoss":0.030641575901766582,"topWet":0.030641575901766537,"afterTop":0.24,"before":{"shots":[["hands.drink.donnie",1032]],"contacts":[1032],"wet":1512,"anger":1}}
+B15491 controller {"limits":{"arm":0.46054899177323094,"lean":0.4410260763265592,"speed":0.8750000000000036},"cues":["bottle.pickup","pour.own","pour.overfill","pour.overfill"],"samples":[{"phase":"top","tick":1032,"head":[0.9172805760325009,1.2678550155965809,-0.016482957309939105],"center":[0.621233,1.249866,0.2],"mouth":[0.4808501214614555,1.2535602405487822,0.2],"distance":0.367195646437305,"glass":[0.482,1.022,0.2],"ground":{"y":0.752,"name":"rail"},"wetL":0.0003011001986488095},{"phase":"direct","tick":1248,"head":[0.8703464327543423,1.2685108053558252,-0.0029101072107043102],"center":[0.5881538,1.2969231,0.2265384],"mouth":[0.6895321379125313,1.2990404768369883,0.12938414472817575],"distance":0.3648103040334732,"spill":true}],"overflow":[1032,1033,1034,1035],"invalid":[],"premature":1032,"direct":1248,"contacts":[1032],"shots":[["hands.drink.donnie",1032]],"turn":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,200]","locked":"[\"glass.You\",\"whiskey_bottle\",521,374]","tick":1279}
+
+ × |unit| tests/B15491/overflow.test.ts > overflows a full glass beside Donnie without using up the same grip's direct pour 4595ms
+   → expected [ 'bottle.pickup', 'pour.own', …(2) ] to deeply equal [ 'pour.own', 'pour.overfill', …(1) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15491/overflow.test.ts > overflows a full glass beside Donnie without using up the same grip's direct pour
+AssertionError: expected [ 'bottle.pickup', 'pour.own', …(2) ] to deeply equal [ 'pour.own', 'pour.overfill', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[31m+   "bottle.pickup",[39m
+[2m    "pour.own",[22m
+[2m    "pour.overfill",[22m
+[2m    "pour.overfill",[22m
+[2m  ][22m
+
+ ❯ tests/B15491/overflow.test.ts:169:18
+    167|     expect(topLoss).toBeGreaterThan(.005);
+    168|     expect(topWet).toBeCloseTo(topLoss, 8);
+    169|     expect(cues).toEqual(["pour.own","pour.overfill","pour.overfill"]);
+       |                  ^
+    170|     expect(overflow.length, "fresh spill into full glass within 400 mm…
+    171|     expect(invalid).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  04:26:38
+   Duration  8.63s (transform 3.05s, setup 0ms, import 3.82s, tests 4.64s, environment 0ms)
+
