@@ -6697,6 +6697,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         grab(world, by, shape, true);
       }
     } else if (event.type === "cancel") {
+      if (s.helpWaits === true) s.helpWaits = false;
       delete s.glassDown;
       delete h.regrab;
       if (!s.button) return;

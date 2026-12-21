@@ -106,17 +106,21 @@ export const movesSystem = (port: TablePort): System => {
 
     // A knock commits on the tick the hand comes up again from a strike on bare felt or rail (system.ts tells
     // which strikes are the player's knock): a hand that stays down, closes, takes a thing or touches a card sent none.
+    let staleDebtKnock = false;
     if (more.knockMoves.length > 0) {
       // A keyboard knock can travel across a decision boundary. Keep the physical
       // strike and lift, but don't check or keep all five for a later prompt.
       const { pending, view, stepNumber } = world.game;
       const canDecide = pending?.actor === "You" &&
         (pending.what === "draw" || (pending.what === "turn" && view?.toCallStacks === 0));
-      if (!canDecide || more.knockMoves.some(({ side, struckAt }) => {
+      const currentOrPhysical = more.knockMoves.some(({ side, struckAt }) => {
         const strike = more[side].strike;
         const from = strike?.tick === struckAt ? strike.keyboardKnockStep : undefined;
         return from === undefined || from === stepNumber;
-      })) out.push({ do: "knock" });
+      });
+      if (!canDecide || currentOrPhysical) out.push({ do: "knock" });
+      staleDebtKnock = !currentOrPhysical && more.knockMoves.length === 1 &&
+        pending?.actor === "You" && pending.what === "turn" && (view?.toCallStacks ?? 0) > 0;
     }
 
     const past = port.pastTheLine(world);
@@ -325,7 +329,11 @@ export const movesSystem = (port: TablePort): System => {
     if (waiting) delete r.afterChange;
     if (r.blockedPayment) delete r.blockedPayment;
     const resume = waiting && !inputs.presses.length ? waiting : null;
-    if ((inputs.presses.length || resume) && !reading.length && !out.length && !inputs.headsetField &&
+    // Only a fresh call can displace a lone keyboard knock from a prior prompt.
+    // Leave the knock for normal refusal unless the call passes every payment guard.
+    const replaceStale = staleDebtKnock && out.length === 1 && !moneyBusy &&
+      inputs.presses.length > 0 && inputs.presses.every(p => p === inputs.presses[0] && p.endsWith(":a"));
+    if ((inputs.presses.length || resume) && !reading.length && (!out.length || replaceStale) && !inputs.headsetField &&
         world.ui.hold?.item !== "leave" && !inputs.presses.includes("watch.leave")) {
       for (const press of resume ? [resume.press] : inputs.presses) {
         if (!press.startsWith("shortcut:")) continue;
@@ -360,6 +368,7 @@ export const movesSystem = (port: TablePort): System => {
           r.shortcutShowTick = tick;
         }
         if (move.do === "cards_past_line" && world.game.pending?.what === "turn") r.shortcutFoldTick = tick;
+        if (replaceStale && move.do === "push_stacks") out.pop();
         out.push(move);
         break;
       }
