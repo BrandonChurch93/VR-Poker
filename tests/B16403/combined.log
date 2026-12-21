@@ -1,0 +1,64 @@
+B16403 #3 combined verification. Estimate 840s, timeout 1680s; run: timeout -k 5 1680 bash tests/B16403/verify.sh
+free=5384302592
+free=5384298496
+c803f8a3915dfc0716cc9d72494ab02663cc034f 9dd2fcc4fdbba84ed0595c5e6eb33d3668dc403f
+v20.20.2
+warning: lazy fetching disabled; some objects may not be available
+fatal: could not fetch 9cfcaeee30d90aa1d94f85f4b4e728793988ca25 from promisor remote
+node:internal/errors:984
+  const err = new Error(message);
+              ^
+
+Error: Command failed: git archive 06cfc2956d481a5dd1168043a64a43fea886b69c src/core/systems.ts src/sound/player.ts
+warning: lazy fetching disabled; some objects may not be available
+fatal: could not fetch 9cfcaeee30d90aa1d94f85f4b4e728793988ca25 from promisor remote
+
+    at genericNodeError (node:internal/errors:984:15)
+    at wrappedFn (node:internal/errors:538:14)
+    at checkExecSyncError (node:child_process:891:11)
+    at execFileSync (node:child_process:927:15)
+    at git (file:///home/user/workspace/pair/[eval1]:6:22)
+    at file:///home/user/workspace/pair/[eval1]:8:50
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.eval (node:internal/modules/esm/loader:245:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(152) [Uint8Array] [
+      119,  97, 114, 110, 105, 110, 103,  58,  32, 108,  97, 122,
+      121,  32, 102, 101, 116,  99, 104, 105, 110, 103,  32, 100,
+      105, 115,  97,  98, 108, 101, 100,  59,  32, 115, 111, 109,
+      101,  32, 111,  98, 106, 101,  99, 116, 115,  32, 109,  97,
+      121,  32, 110, 111, 116,  32,  98, 101,  32,  97, 118,  97,
+      105, 108,  97,  98, 108, 101,  10, 102,  97, 116,  97, 108,
+       58,  32,  99, 111, 117, 108, 100,  32, 110, 111, 116,  32,
+      102, 101, 116,  99, 104,  32,  57,  99, 102,  99,  97, 101,
+      101, 101,  51,  48,
+      ... 52 more items
+    ]
+  ],
+  pid: 13418,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(152) [Uint8Array] [
+    119,  97, 114, 110, 105, 110, 103,  58,  32, 108,  97, 122,
+    121,  32, 102, 101, 116,  99, 104, 105, 110, 103,  32, 100,
+    105, 115,  97,  98, 108, 101, 100,  59,  32, 115, 111, 109,
+    101,  32, 111,  98, 106, 101,  99, 116, 115,  32, 109,  97,
+    121,  32, 110, 111, 116,  32,  98, 101,  32,  97, 118,  97,
+    105, 108,  97,  98, 108, 101,  10, 102,  97, 116,  97, 108,
+     58,  32,  99, 111, 117, 108, 100,  32, 110, 111, 116,  32,
+    102, 101, 116,  99, 104,  32,  57,  99, 102,  99,  97, 101,
+    101, 101,  51,  48,
+    ... 52 more items
+  ]
+}
+
+Node.js v20.20.2
+
+real	0m0.504s
+user	0m0.128s
+sys	0m0.086s
+exit=1
