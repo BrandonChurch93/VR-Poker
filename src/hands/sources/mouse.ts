@@ -3740,8 +3740,28 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (dist(on.p, add(shoulder, lean)) > ARM_FULL_M || !headClear(world, add(seatHead, lean))) return stopFeltTap();
     a.lean = lean;
     const across = Math.max(ticks(TAP.toS), reachTicks(h.p, over.p), Math.ceil(dist(s.lean, lean) * hz / LEAN.mPerSecond) + 1);
+    // A late redirection can start with the pickup palm already down
+    // beside the print. Even the first fraction of the turn can shove
+    // the sheet and cancel the tap. Rise straight up before crossing,
+    // using only the time already allowed for the approach.
+    const card = spot.card, palm = add(h.p, rot(h.q, PUSH.grip));
+    const below = card.p[1] + card.halfHeight + PUSH.belowM - palm[1];
+    const radius = card.flatHalf ? Math.min(...card.flatHalf) : card.radius;
+    const approach: Phase[] = [], lift = 0.02;
+    let cross = across;
+    if (below >= 0 && Math.hypot(palm[0] - card.p[0], palm[2] - card.p[2]) <= radius + PUSH.radiusM) {
+      const rise = below + PUSH.overM;
+      const high: HandPose = { p: add(h.p, [0, rise, 0]), q: h.q, pinch: h.pinch, curl: h.curl };
+      const liftTicks = Math.ceil(EASE_BOTH_TOP * rise / wristStep(hz));
+      if (dist(high.p, shoulderNow(a.side, c)) <= ARM_FULL_M &&
+          EASE_BOTH_TOP * (dist(high.p, over.p) + Math.PI * lift) <= (across - liftTicks) * wristStep(hz)) {
+        approach.push({ to: high, ticks: liftTicks, cardTarget: a.target });
+        cross -= liftTicks;
+      }
+    }
     play(h, [
-      { to: over, ticks: across, lift: 0.02, cardTarget: a.target },
+      ...approach,
+      { to: over, ticks: cross, lift, cardTarget: a.target },
       { to: on, ticks: ticks(TAP.pressS), cardTarget: a.target },
       { to: over, ticks: ticks(TAP.backS), then: "free", tap: true },
     ]);
