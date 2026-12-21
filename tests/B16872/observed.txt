@@ -1,0 +1,25 @@
+{"cut":"5f2aa93077b04da938dda4e2c5e02eca4977349cf7aa815b19015214bbdae19d","sideHash":"fd0b232bf686528b58be964dcab713b0efa69d92904f31e10343fb321705d9b0","level30":[-49.1,-41.1,-30.4,-15.9,-15.3,-15.4,-15.1,-15],"sound":{"from":0.03,"to":0.66},"bursts":[[0.06,0.56]],"baseline":"d8d28a8314a4e08d418d1fe363dde4e30b07c60d522598aa34e049156030e012","corrected":"6f333b9d72f42fcde36889edff38a67b32d54945e67a0a79c3558ecadea1caeb","old":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,28,38,36,31,23,15,8,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"next":[0,0,0,0,0,0,0,0,10,10,10,10,10,10,10,28,38,36,31,23,15,8,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stepsBefore":[0,0,0,28],"stepsAfter":[0,0,10,28]}
+{"f":3,"dBFS":-46.16391784587822,"pitch":124.08606586187553,"old":0,"next":0}
+{"f":4,"dBFS":-41.63636990981287,"pitch":136.02786780206773,"old":0,"next":0}
+{"f":5,"dBFS":-37.731913583558715,"pitch":142.36776074861777,"old":0,"next":0}
+{"f":6,"dBFS":-31.05674972735159,"pitch":176.25691944422115,"old":0,"next":0}
+{"f":7,"dBFS":-24.358637772812315,"pitch":null,"old":0,"next":0}
+{"f":8,"dBFS":-16.609198762487097,"pitch":290.488791698304,"old":0,"next":10}
+{"f":9,"dBFS":-14.758627910220078,"pitch":null,"old":0,"next":10}
+{"f":10,"dBFS":-14.712421836413414,"pitch":null,"old":0,"next":10}
+{"f":11,"dBFS":-15.327711705353986,"pitch":null,"old":0,"next":10}
+{"f":12,"dBFS":-15.49909361246879,"pitch":354.57737400130185,"old":0,"next":10}
+{"f":13,"dBFS":-15.370723155552326,"pitch":58.42066189974067,"old":0,"next":10}
+{"f":14,"dBFS":-15.167365293191025,"pitch":116.91672369183566,"old":10,"next":10}
+{"f":15,"dBFS":-15.190992696625813,"pitch":344.7716138585465,"old":28,"next":28}
+{"f":16,"dBFS":-14.900891063739765,"pitch":84.05513411983449,"old":38,"next":38}
+PASS: exact baseline, causal onset, all step phases, preserved media, timing and motion
+PASS silence, single impulse, short periodic transient, unvoiced noise, subfloor tone
+{"gain":0.027,"freq":150,"first":4,"peak":0.011764705882352941}
+{"gain":0.06,"freq":210,"first":3,"peak":0.027450980392156862}
+{"gain":0.25,"freq":180,"first":3,"peak":0.0392156862745098}
+{"gain":0.8,"freq":270,"first":3,"peak":0.0392156862745098}
+PASS noisy peak gap, stop, restart and bounded dropout [0,0,0,10,10,10,10,10,10,10,10,10,10,10,10,10,10,0,0,0,0,0,0,10,10,10,10,10,10,10,10,10,10,10,10,0,0,0,0,0,0,0,0,0,0]
+PASS gain hysteresis and prefix causality
+PASS closure and re-arm, teeth, rest, authored motion, silent acts, regular faces and other aliases
+cut=0 controls=0
