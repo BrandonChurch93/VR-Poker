@@ -1,0 +1,31 @@
+2026-12-21T06:06:40,647961385-07:00 free=16523026432 git worktree add --detach --no-checkout ../b16404-receipts 157a32d30928d2c5db1c9706bcd486ef2e59183a
+Preparing worktree (detached HEAD 157a32d)
+2026-12-21T06:06:40,668207895-07:00 exit=0
+/*
+!/*/
+/src/
+/public/
+/tests/
+/tools/
+/script/
+/scripts/
+/kit/
+/config/
+/audio/FORMAT.json
+/sound/
+/pipeline/**/*.ts
+/pipeline/**/*.mjs
+/pipeline/**/*.json
+/parts/
+/audio/records/
+/audio/LEDGER.csv
+/audio/music/source/
+tools/hooks
+157a32d30928d2c5db1c9706bcd486ef2e59183a
+465bd32fb484477e59584a51904ded4f61167095
+2026-12-21T06:06:40,705472975-07:00 free=16522989568 git sparse-checkout set --no-cone /* !/*/ /tools/ /kit/ /config/ /tests/B16404/
+2026-12-21T06:06:40,719489977-07:00 exit=0
+2026-12-21T06:06:40,743382916-07:00 free=16522989568 git checkout --detach HEAD
+HEAD is now at 157a32d B16398: Resume only the active spray or extinguisher after a late load
+2026-12-21T06:06:41,677811477-07:00 exit=0
+## HEAD (no branch)
