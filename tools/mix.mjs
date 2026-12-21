@@ -383,10 +383,14 @@ export const sourceTrackOf = (take) => {
     const deck = (row.key === "boombox.tape" && row.id === "tape.donnie" && row.kind === "music" && row.loop === false)
       || (row.key === "boombox.hiss" && row.id === "tape.hiss" && row.kind === "sound" && row.loop === true);
     const flare = row.id === "flare.burn";
-    if (!deck && ((!flare && row.id !== "lighter.flame") || row.key !== row.id || row.kind !== "sound" || !row.loop)) return null;
+    const blast = row.id === "ext.blast";
+    const flow = blast || row.id === "pour.stream";
+    if (!deck && ((!flow && !flare && row.id !== "lighter.flame") || row.key !== row.id || row.kind !== "sound" || !row.loop)) return null;
+    if (flow && (row.loop !== true || row.action !== "play")) return null;
     let id = thingId(row.source), last = row.at;
     if (!id || !valid(last)) return null;
-    if (deck && !/^bought\.[1-9]\d*$/.test(id)) return null;
+    const bought = (uid) => /^bought\.[1-9]\d*$/.test(uid);
+    if ((deck || blast) && !bought(id)) return null;
     // Seek to the first audible tick, then visit changed slices in order.
     const first = Math.max(0, row.tick);
     let lo = 0, hi = slices.length;
@@ -395,20 +399,42 @@ export const sourceTrackOf = (take) => {
       if (slices[mid][0] < first) lo = mid + 1;
       else hi = mid;
     }
-    let index = lo - 1, deckIndex = -2;
+    let index = lo - 1, deckIndex = -2, boundAt = row.tick;
     return {
       set(change) {
         // A different deck starts a new play, not a position update on this one.
         if (deck) return;
         if (change.source !== null) id = thingId(change.source);
         if (valid(change.at)) last = change.at;
+        if (flow && change.source !== null) {
+          // A set transfers the existing loop. The new pose first appears in
+          // the world after this tick; use the row itself at the handoff.
+          boundAt = change.tick;
+          if (change.action !== "set" || change.id !== row.id || change.key !== row.key ||
+              change.kind !== "sound" || change.loop !== true || (blast && !bought(id))) id = "";
+        }
       },
       at(tick, endTick) {
         // Keep the ignition row's own position. Freeze the offline tail at
         // the last active position, even if the same item is picked up again.
-        if (!id || tick <= row.tick || (endTick !== null && tick >= endTick)) return last;
+        if (!id || tick <= boundAt || (endTick !== null && tick >= endTick)) return last;
         while (index + 1 < slices.length && slices[index + 1][0] <= tick) index++;
         const list = slices[index]?.[1]?.list;
+        if (flow) {
+          // The log owns the loop through a brief pause in pouring. Do not
+          // infer another owner from grip, flow, order or proximity.
+          if (!Array.isArray(list)) return last;
+          let owner;
+          for (const t of list) {
+            if (t?.id !== id) continue;
+            if (owner || t.where === "away" || !valid(t.p)) return last;
+            if (blast ? t.kind !== "extinguisher" || t.data?.bought !== id || t.data.broken
+              : t.kind !== "whiskey_bottle" && t.kind !== "beer_bottle") return last;
+            owner = t;
+          }
+          if (owner) last = owner.p;
+          return last;
+        }
         if (deck) {
           // Match shop/engine.ts canUseDeck. On an ambiguous or missing
           // receipt keep the last good position, even if another deck is held.

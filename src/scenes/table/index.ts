@@ -165,6 +165,26 @@ const settledTen = (world: World) => {
   return t.id;
 };
 
+// B16267. Before show discards the row, match the reader's slot order
+// and its dwell key. This is not an X: never take cards out of a hand.
+const settledFoldRow = (world: World, slots: readonly number[], tick: number, clock: Clock) => {
+  const { hands, things } = world;
+  const r = hands.more.reader;
+  if (slots.length !== 5 || r.toldCards.length !== 5 || r.refusedCards !== "" ||
+      !Number.isSafeInteger(r.cardsSince) || r.cardsSince < 0 ||
+      tick - r.cardsSince < Math.round(config.game.commitSeconds * clock.tickHz)) return false;
+  const past = pastTheLine(things, "You");
+  const row = handOf(things, "You");
+  if (!past.settled || past.cards.length !== 5 || row.length !== 5) return false;
+  const ids = row.map(t => t.id);
+  if (new Set(ids).size !== 5 || ids.slice().sort().join(",") !== r.seenCards) return false;
+  for (const grip of [hands.left.holds, hands.right.holds]) {
+    if (grip === FAN_ID || (grip !== null && ids.includes(grip))) return false;
+  }
+  return row.every((t, i) => spotOf(t) === "row" && t.data.faceUp === false &&
+    t.data.slot === i && slots[i] === i && past.cards[i].id === t.id && r.toldCards[i] === t.id);
+};
+
 const readFoldOffer = (world: World, tick: number, clock: Clock) => {
   const things: ShortTable = world.things;
   const { game, hands } = world;
@@ -196,10 +216,11 @@ const readFoldOffer = (world: World, tick: number, clock: Clock) => {
   }
   const fold = list.find(e => e.kind === "move" && e.seat === "You" && e.move === "fold");
   if (fold?.kind !== "move" || fold.tick !== tick - 1 || fold.hand !== prior.hand || fold.round !== prior.round ||
-      fold.stacks !== 0 || fold.stacksSlidBack !== 0 || fold.allIn || r.shortcutFoldTick !== fold.tick ||
+      fold.stacks !== 0 || fold.stacksSlidBack !== 0 || fold.allIn ||
       only?.do !== "cards_past_line" || game.stepNumber !== prior.prompt + 1 ||
       !v.seats.You.folded || v.seats.You.inHand || v.player.stacksPastTheLine !== 0 ||
       list.some(e => e !== fold && e.kind !== "turn_started" && !NOTICES.has(e.kind))) return;
+  if (r.shortcutFoldTick !== fold.tick && !settledFoldRow(world, only.cards, fold.tick, clock)) return;
   returnRefusedStacks(things, tick, clock);
 };
 
