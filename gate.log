@@ -1,0 +1,16 @@
+Mon Dec 21 04:34:59 UTC 2026
+B15512 final starts B15500 3/3 B15501 3/3. Prior starts 2 each. 45s estimate, 90s limit.
+node_modules/.bin/vitest run --project unit tests/B15500/call-collision.test.ts tests/B15501/help-cancel.test.ts --no-color --reporter=verbose --maxWorkers=1 --no-file-parallelism 
+ba3be675201f7ba9cd3cd32427ebede5fd1aac0c cf439d71ff3891e9ac6a25752f97acf1ea34933f a0e05049d3875d7ef76815bf2a9776dc3b6946d4 d154433e2a9c37a443803db633b422768cd5e717 0d3e5abb7cc4a07493139de3a1e5cc014734da29 ec47ac27806e0403a0dd61490cb67e0ea4f4885d Keep fresh calls and watch taps intentional, and spill overflow beside the glass (B15508)
+100644 blob 311fe9aedbe1735f976057892739a223459a5644	package-lock.json
+100644 blob f3d259e69316834d8c0d7306852a4da3dad74769	src/hands/sources/mouse.ts
+100644 blob 3d9b6df7cfe484a505ded9eae7951b7987c470d2	tests/B15500/call-collision.test.ts
+100644 blob 9d94c3ac77c1c53834a1cd91f06af721a1ba128c	tests/B15501/help-cancel.test.ts
+b6c83624b053019eab78fe7fd3c1ec9bcc002b722a8b6ab34fb45d5d28047802  tests/B15500/call-collision.test.ts
+1d704f1f33bedf33856762e33de5f923db6a7ecd46542305abea32314dd3720a  tests/B15501/help-cancel.test.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+verified 15 15
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   14G  46% /
+Clean, no running test/install/render processes

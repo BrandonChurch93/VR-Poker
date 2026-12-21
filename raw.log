@@ -1,0 +1,49 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15500/call-collision.test.ts > a fresh call survives the lift of Space begun before my betting turn
+{"spaceDown":{"tick":989,"step":10,"pending":{"actor":"Donnie","what":"turn"},"debt":0,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":4,"potDollars":40,"past":0}}}
+{"beforeA":{"tick":1010,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0}},"stamp":"shortcut:5:1:1:11:turn:a","legal":{"do":"push_stacks","stacks":1}}
+{"early":true,"afterA":{"tick":1011,"step":12,"pending":{"actor":"Vince","what":"turn"},"debt":1,"money":{"bank":18,"dollars":180,"hand":2,"round":1,"pot":6,"potDollars":60,"past":0},"legal":null},"end":{"tick":1041,"step":12,"pending":{"actor":"Vince","what":"turn"},"debt":1,"money":{"bank":18,"dollars":180,"hand":2,"round":1,"pot":6,"potDollars":60,"past":0}},"trace":{"contacts":[{"tick":1008,"side":"right"}],"lifts":[{"tick":1010,"side":"right","struckAt":1008}],"reader":[{"tick":1010,"move":{"do":"push_stacks","stacks":1}}],"payments":[{"kind":"move","seat":"You","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":1010,"hand":1}],"refused":[]},"elapsedMs":301.43606199999977}
+
+ ✓ |unit| tests/B15500/call-collision.test.ts > a fresh call survives the lift of Space begun before my betting turn 305ms
+stdout | tests/B15500/call-collision.test.ts > Space begun on my betting turn still takes priority and is refused once
+{"spaceDown":{"tick":1010,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0}}}
+{"beforeA":{"tick":1031,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0}},"stamp":"shortcut:5:1:1:11:turn:a","legal":{"do":"push_stacks","stacks":1}}
+{"early":false,"afterA":{"tick":1032,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0},"legal":{"do":"push_stacks","stacks":1}},"end":{"tick":1062,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0}},"trace":{"contacts":[{"tick":1029,"side":"right"}],"lifts":[{"tick":1031,"side":"right","struckAt":1029}],"reader":[{"tick":1031,"move":{"do":"knock"}}],"payments":[],"refused":[{"kind":"move_refused","tried":"knock","reason":"knock_facing_a_bet","words":"a knock is a check, and there is a bet to answer: it is still his turn","tick":1031,"hand":1}]},"elapsedMs":122.45856099999992}
+
+ ✓ |unit| tests/B15500/call-collision.test.ts > Space begun on my betting turn still takes priority and is refused once 124ms
+stdout | tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=false
+{
+  cancel: [33mfalse[39m,
+  queued: [33m525[39m,
+  fresh: [33m705[39m,
+  settled: {
+    open: [33mfalse[39m,
+    presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m ],
+    changes: [ [33m504[39m, [33m580[39m ]
+  },
+  changes: [ [33m504[39m, [33m580[39m, [33m756[39m ],
+  presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m, [32m'watch.help'[39m ],
+  open: [33mtrue[39m
+}
+
+ ✓ |unit| tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=false 1331ms
+stdout | tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=true
+{
+  cancel: [33mtrue[39m,
+  queued: [33m525[39m,
+  fresh: [33m705[39m,
+  settled: { open: [33mtrue[39m, presses: [ [32m'watch.help'[39m ], changes: [ [33m504[39m ] },
+  changes: [ [33m504[39m, [33m756[39m ],
+  presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m ],
+  open: [33mfalse[39m
+}
+
+ ✓ |unit| tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=true 128ms
+
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  04:35:02
+   Duration  5.73s (transform 2.31s, setup 0ms, import 3.44s, tests 1.89s, environment 0ms)
+
