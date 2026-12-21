@@ -59,6 +59,7 @@ import { OWN, RATE, classOf as ownClassOf, duckOf, foldOf, levelOf, lineSpanOf, 
 import * as ownLevels from "./lib/levels.mjs";
 import { decode, bedIdsOf as ownBedIdsOf } from "./lib/loader.mjs";
 import { fromSrc } from "./lib/src.mjs";
+import { emberReader } from "./lib/ember.mjs";
 
 export { decode };
 
@@ -452,6 +453,7 @@ const rocketTrack = (take, row) => {
 };
 
 const { speakerOfLine, finiteMouth } = await fromSrc("sound", "line-mouth.ts");
+const { emberPlay } = await fromSrc("sound", "ember.ts");
 const { TAKE_SLICES, worldAt } = await fromSrc("capture", "worldtake.ts");
 const drawnHead = {
   Sal: (await fromSrc("scenes", "sal", "built", "headdrawn.ts")).headDrawnAt,
@@ -487,7 +489,7 @@ const lineHistory = (take, cfg) => {
   return indexed(soundCount, prefix) && count === sound.length && TAKE_SLICES.every(s => indexed(take.slices[s], slice));
 };
 
-const lineTrack = (take, cfg, row, man) => {
+const lineTrack = (take, cfg, row, man, ember = null) => {
   const { startTick, ticks, soundCount, sound } = take;
   if (!Number.isSafeInteger(row.tick) || row.tick < -startTick || row.tick >= ticks) return null;
   // A play written at T first belongs to state T+1. Look in that increment
@@ -504,7 +506,8 @@ const lineTrack = (take, cfg, row, man) => {
   for (let i = lo ? soundCount[lo - 1][1] : 0; i < soundCount[lo][1]; i++) {
     const original = sound[i];
     if (original?.tick === startTick + row.tick && original.id === row.id && original.take === row.take &&
-        speakerOfLine(original) === man && original.at.every((x, j) => x === row.at[j])) {
+        (ember ? emberPlay(original) : speakerOfLine(original) === man) &&
+        original.at.every((x, j) => x === row.at[j])) {
       found = true;
       break;
     }
@@ -529,7 +532,7 @@ const lineTrack = (take, cfg, row, man) => {
         // its original sound prefix (the face player reads both).
         const w = worldAt(take, state);
         if (!w.men?.[man] || !Array.isArray(w.talk?.speaking)) return cached;
-        const p = drawnHead[man](w, w.tick, cfg).mouth;
+        const p = ember ? ember(w) : drawnHead[man](w, w.tick, cfg).mouth;
         if (finiteMouth(p)) cached = p;
       } catch {
         // A partial pose must not discard the audio or borrow a future pose.
@@ -547,8 +550,15 @@ export const sourceTrackOf = (take, cfg = null) => {
   if (take.format !== "vr-poker-world-take" || !Array.isArray(slices) || !slices.length) return null;
   const thingId = (name) => typeof name === "string" && name.startsWith("thing:") ? name.slice(6) : "";
   const valid = (p) => Array.isArray(p) && p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
-  let history;
+  let history, ember;
   return (row) => {
+    if (emberPlay(row)) {
+      cfg ??= config();
+      history ??= lineHistory(take, cfg);
+      if (!history) return null;
+      ember ??= emberReader(take, cfg, worldAt, emberPlay, readManifest);
+      return lineTrack(take, cfg, row, "Sal", ember);
+    }
     if (row.kind === "line") {
       const man = speakerOfLine(row);
       if (!man) return null;

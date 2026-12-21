@@ -1,0 +1,52 @@
+2026-12-21T11:57:42,801262605+00:00
+B16329 2/3 red 120/240s
+29eae56bb236c1ab988d071e3623379f71ed29390c4c2b8a6ff415d2bb6e0c72  tests/B16329/ember.test.ts
+free=16968986624
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16329/ember.test.ts --no-file-parallelism --maxWorkers=1 --reporter=verbose
+
+
+ RUN  v4.1.12 .
+
+ ↓  unit  tests/B16329/ember.test.ts > rough: panner follows the same drawn tip as smoke from start; no stale poses
+ ↓  unit  tests/B16329/ember.test.ts > film: panner follows the same drawn tip as smoke from start; no stale poses
+ ↓  unit  tests/B16329/ember.test.ts > offline seeks match the far end, not the root or seat; incomplete and foreign evidence stays fixed
+ ↓  unit  tests/B16329/ember.test.ts > shipped dry stereo follows the measured pose, preserving piece and level; no added tracks
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16329/ember.test.ts [ tests/B16329/ember.test.ts ]
+AssertionError: expected undefined to match object { source: 'seat:Sal', key: null, …(4) }
+
+- Expected:
+{
+  "action": "play",
+  "key": null,
+  "kind": "sound",
+  "loop": false,
+  "source": "seat:Sal",
+  "tick": 5999,
+}
+
++ Received:
+undefined
+
+ ❯ tests/B16329/ember.test.ts:44:16
+     42|     if (row) { play = row; break; }
+     43|   }
+     44|   expect(play).toMatchObject({source:"seat:Sal",key:null,loop:false,ac…
+       |                ^
+     45|   expect(prior?.tick).toBe(play.tick);
+     46|   expect(play.at![1]).toBe(config.seat.tableHeightM);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 skipped (4)
+   Start at  11:57:45
+   Duration  11.02s (transform 3.40s, setup 0ms, import 4.28s, tests 6.57s, environment 0ms)
+
+2026-12-21T11:57:56,312694563+00:00
+exit=1

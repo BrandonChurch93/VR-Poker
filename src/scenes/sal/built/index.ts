@@ -43,6 +43,13 @@ let liveCigarTip: (() => [number, number, number]) | null = null;
 /** Live world-space position of the built Sal's cigar tip, or null when the stand-in is active. */
 export const builtCigarTip = (): [number, number, number] | null => (state.drawn === "built" && liveCigarTip ? liveCigarTip() : null);
 
+// The sound drawer runs after Sal. Never offer a different night's tip, an
+// old frame after a step, or an unposed model. No value goes into a step.
+let drawnWorld: Readonly<World> | undefined;
+let drawnTick = -1;
+export const cigarTipForDraw = (world: Readonly<World>) =>
+  drawnWorld === world && drawnTick === world.tick ? builtCigarTip() : null;
+
 let stepped = false;
 /** The switch a capture sets before it draws: true, the face in steps of faces.stepHz; false, smooth. The body's pose stays on the puppet step either way. */
 export const setStepped = (on: boolean): void => {
@@ -64,6 +71,7 @@ export const builtSal =
       state.drawn = "not built yet";
       state.why = why;
       state.man = null;
+      drawnWorld = undefined;
       liveCigarTip = null;
       return new Error(`Built Sal failed to load (${why})`);
     };
@@ -84,6 +92,7 @@ export const builtSal =
     seatSal(man, ctx.config);
     const unregSteps = registerSalHandSteps(man, ctx.config);
     const tip = cigarTipOf(man.head);
+    drawnWorld = undefined;
     liveCigarTip = tip ? () => cigarTipNow(man.head, tip) : null;
     stage.root.add(man.root);
     state.drawn = "built";
@@ -95,6 +104,10 @@ export const builtSal =
         if (disposed) return;
         man.stepped = stepped;
         man.drawAt(world, frame.tick);
+        if (state.man === man) {
+          drawnWorld = world;
+          drawnTick = frame.tick;
+        }
       },
       dispose() {
         if (disposed) return;
@@ -102,6 +115,7 @@ export const builtSal =
         unregSteps();
         man.dispose();
         if (state.man === man) {
+          drawnWorld = undefined;
           state.man = null;
           state.drawn = "not built yet";
           state.why = "disposed";

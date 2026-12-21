@@ -1,0 +1,73 @@
+2026-12-21T12:00:06,403513451+00:00
+B16329 3/3 single differential incl control preparation and typecheck, 180/360s
+free=16968966144
+9843d68a66a814031d5f3d23d361b114f9cdebf82db302c1979ca2cfc98910ca  out/work/B16329-stock/src/sound/player.ts
+67fa314bc507dc5910dc67c29e0b88343fba744c565f43ae57afbc65d2132913  out/work/B16329-stock/tools/mix.mjs
+7380ef422cd5194987b562f60ac33d2e113a4920e03f4e552f38c935bbcdd93c  src/scenes/sal/built/index.ts
+5e7327f06f864c14f90380a404390711fc26c9f349fc121f5ce6c0a7b6d8be69  src/sound/player.ts
+aaed6caa3f9706d349fbbd58dd1c4ce0d891fcd82cef1b82e914a5560a64203b  src/sound/ember.ts
+1f5029a17755415f4b27dccd70ec636a7ac2bc39a085e6816fcaa452aaf7bcac  tools/mix.mjs
+94a20893a8b2f59c3efde4373165d0a1eb9e2d5121823977b6f4e34465ac0e44  tools/lib/ember-poses.mjs
+213208a00f48d6ec27550d8ea91efa9698e6b3c84bbb6846f5eaea7adfceb3c7  tools/lib/ember.mjs
+7ce4afa50fa50c5d988f361fde96d5d76f10a9fd6c8f199d731eb95b4e4d4a6a  tests/B16329/ember.test.ts
+2026-12-21T12:01:37,920691075+00:00
+free=12616851456
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typeExit=0
+2026-12-21T12:01:47,418712842+00:00
+free=12616847360
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16329/ember.test.ts --no-file-parallelism --maxWorkers=1 --reporter=verbose
+
+
+ RUN  v4.1.12 .
+
+stdout | tests/B16329/ember.test.ts
+B16329 tell {"since":10496,"variant":2,"actual":10528,"draws":[{"tick":10505,"action":"play","id":"cigar.draw","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.303892,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":10528,"action":"play","id":"cigar.draw","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.418856,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16329/ember.test.ts
+B16329 stock {"play":{"tick":10528,"action":"play","id":"cigar.draw","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.418856,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"action":"puff his cigar","root":[0.015138764595260552,1.1351394244827853,-0.5521356769363491],"tip":[0.15273906200254528,1.1679721241503784,-0.5486723004673952],"feltGap":0.4781138076206039}
+
+stdout | tests/B16329/ember.test.ts > base 0cec9b9: prove the logged felt gap on the unmodified player and mixer first
+B16329 baseline src/sound/player.ts 9843d68a66a814031d5f3d23d361b114f9cdebf82db302c1979ca2cfc98910ca
+
+stdout | tests/B16329/ember.test.ts > base 0cec9b9: prove the logged felt gap on the unmodified player and mixer first
+B16329 baseline tools/mix.mjs 67fa314bc507dc5910dc67c29e0b88343fba744c565f43ae57afbc65d2132913
+
+stdout | tests/B16329/ember.test.ts > base 0cec9b9: prove the logged felt gap on the unmodified player and mixer first
+B16329 base RED {"panner":[0,0.74,-0.39999999999999997],"tip":[0.15273906200254525,1.1679721241503787,-0.5486723004673953],"gap":0.47811380762060407,"track":null,"pcm":"0185a506c2cc7eadd98ed4d9d9b273d199845642eadc86882a9bcbcdc90da342","used":{"sound|cigar.draw|2":{"file":"public/audio/opus/sfx/cigar.draw.3.ogg","sha256":"e7717adf3ed76931465a3a60efca031997a8bcb60b63b5ab65be53db5e08f57a","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":1.48,"seconds":1.48}},"immutable":true}
+
+ ✓  unit  tests/B16329/ember.test.ts > base 0cec9b9: prove the logged felt gap on the unmodified player and mixer first 1174ms
+stdout | tests/B16329/ember.test.ts > rough: panner follows the same drawn tip as smoke from start; no stale poses
+B16329 live {"tier":"rough","first":0,"max":0,"starts":1,"motion":0.013611917832352653,"frames":54,"filmDrift":2.5438405243138006e-16}
+
+ ✓  unit  tests/B16329/ember.test.ts > rough: panner follows the same drawn tip as smoke from start; no stale poses 439ms
+stdout | tests/B16329/ember.test.ts > film: panner follows the same drawn tip as smoke from start; no stale poses
+B16329 live {"tier":"film","first":0,"max":0,"starts":1,"motion":0.013611917832352653,"frames":54,"filmDrift":2.5438405243138006e-16}
+
+ ✓  unit  tests/B16329/ember.test.ts > film: panner follows the same drawn tip as smoke from start; no stale poses 571ms
+stdout | tests/B16329/ember.test.ts > offline seeks match the far end, not the root or seat; incomplete and foreign evidence stays fixed
+B16329 track {"order":[0,1,8,17,39,53,5,33,0],"errors":[0,0,0,0,0,0,0,0,0]}
+
+ ✓  unit  tests/B16329/ember.test.ts > offline seeks match the far end, not the root or seat; incomplete and foreign evidence stays fixed 1497ms
+stdout | tests/B16329/ember.test.ts > pose-only tail control: the sip hand carries the existing cigar away from the mouth
+B16329 hand {"holder":"R","tip":[-0.19354084260280757,0.9434587654656169,-0.3777508555215227],"offline":[-0.1935408426028078,0.9434587654656169,-0.37775085552152265],"live":[-0.19354084260280757,0.9434587654656169,-0.3777508555215227]}
+
+ ✓  unit  tests/B16329/ember.test.ts > pose-only tail control: the sip hand carries the existing cigar away from the mouth 1700ms
+stdout | tests/B16329/ember.test.ts > shipped dry stereo follows the measured pose, preserving piece and level; no added tracks
+B16329 mix {"samples":42386,"error":9.463466765733248e-8,"moving":"1830188fe56b92ff6193d3fe473d5a615d0dc7f7158f1d61e3f2b0d072aa456e","still":"0185a506c2cc7eadd98ed4d9d9b273d199845642eadc86882a9bcbcdc90da342","used":{"sound|cigar.draw|2":{"file":"public/audio/opus/sfx/cigar.draw.3.ogg","sha256":"e7717adf3ed76931465a3a60efca031997a8bcb60b63b5ab65be53db5e08f57a","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":1.48,"seconds":1.48}},"before":"b4e45339f3bb4aa877ab74410d6bc669732afe6c116ba197a64123fb9273d867","after":"b4e45339f3bb4aa877ab74410d6bc669732afe6c116ba197a64123fb9273d867"}
+
+ ✓  unit  tests/B16329/ember.test.ts > shipped dry stereo follows the measured pose, preserving piece and level; no added tracks 1533ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  12:01:49
+   Duration  22.74s (transform 3.53s, setup 0ms, import 4.32s, tests 18.26s, environment 0ms)
+
+differentialExit=0
+2026-12-21T12:02:12,668450463+00:00
+exit=0

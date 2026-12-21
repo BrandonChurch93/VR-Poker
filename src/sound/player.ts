@@ -32,6 +32,8 @@ import { placeOf } from "./places";
 import { motorPlace, motorPlay } from "./clipper";
 import { bindFlight } from "./flight";
 import { finiteMouth, speakerOfLine } from "./line-mouth";
+import { emberPlay } from "./ember";
+import { cigarTipForDraw } from "../scenes/sal/built";
 import { roomEars } from "./room";
 import { MOMENT } from "../talk/data";
 import { limiterCeilingDb, TUNING } from "./tuning";
@@ -58,6 +60,10 @@ const changedRow = (play: SoundEvent, change: SoundEvent): SoundEvent => {
 // A draw sees the completed step. The man caches this read; neither the stand-in mouth nor
 // the prediction for the next step belongs here. A missing read must not move an active panner.
 const lineMouth = (row: SoundEvent, world: Readonly<World>): Vec3 | null => {
+  if (emberPlay(row)) {
+    const tip = cigarTipForDraw(world);
+    return finiteMouth(tip) ? tip : row.at;
+  }
   const man = speakerOfLine(row);
   const p = man && world.men?.[man]?.headDrawn?.mouth;
   return finiteMouth(p) ? p : null;
@@ -1486,6 +1492,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
           if (keyed.get("clip.buzz") !== v) continue;
           const at = motorPlace(v.row.tick, world.tick, world.shop, world.things);
           if (at) place(v.panner, at);
+        } else if (v.panner && emberPlay(v.row)) {
+          // Loose plays overlap during a tell. Move each, including its tail.
+          place(v.panner, lineMouth(v.row, world) ?? v.row.at!);
         } else if (v.panner && v.row.kind === "line") {
           // Keep following through a held word, not through its released fade or replacement.
           if (v.row.key === null || keyed.get(v.row.key) !== v) continue;
