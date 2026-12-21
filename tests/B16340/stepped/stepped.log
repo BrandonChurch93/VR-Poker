@@ -1,0 +1,81 @@
+2026-12-21T12:19:57.888Z free 15658135552
+2026-12-21T12:19:58.221Z free 15658127360
+2026-12-21T12:20:07.035Z ready
+welcome {"utc":"2026-12-21T12:20:18.749Z","tick":13,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"Sal","what":"start_hand","round":null,"phase":"early","lines":["E1.01"],"starts":6,"note":"VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: There he is!\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet o"}
+welcome {"utc":"2026-12-21T12:20:18.793Z","tick":33,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"Sal","what":"start_hand","round":null,"phase":"early","lines":["E1.01"],"starts":6,"note":"VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: There he is!\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet o"}
+2026-12-21T12:20:18.796Z free 15656243200
+2026-12-21T12:20:25.897Z free 15656243200
+ante {"utc":"2026-12-21T12:20:29.737Z","tick":33,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"Sal","what":"start_hand","round":null,"phase":"early","lines":["E1.01"],"starts":6,"note":"VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: There he is!\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet o"}
+ante {"utc":"2026-12-21T12:20:32.248Z","tick":2133,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"Donnie","what":"ante","round":null,"phase":"early","lines":["E1.14"],"starts":6,"note":"VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: There he is!\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet o"}
+ante {"utc":"2026-12-21T12:20:33.832Z","tick":3513,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"Vince","what":"ante","round":null,"phase":"early","lines":[],"starts":6,"note":"VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: There he is!\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet o"}
+ante {"utc":"2026-12-21T12:20:34.004Z","tick":3573,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"Sal","what":"ante","round":null,"phase":"early","lines":["D4.02"],"starts":6,"note":"VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: There he is!\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet o"}
+ante {"utc":"2026-12-21T12:20:34.329Z","tick":3813,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"You","what":"ante","round":null,"phase":"early","lines":[],"starts":7,"note":"VR Poker, still being built.\nHand 1, ante | pot $20 | you $200 | Sal: ante | Sal: He sends a postcard. Well, he sent one.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, S"}
+2026-12-21T12:20:34.331Z free 15655411712
+2026-12-21T12:20:41.541Z free 15655411712
+bet {"utc":"2026-12-21T12:20:45.274Z","tick":3817,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"Sal","what":"shuffle","round":null,"phase":"early","lines":[],"starts":8,"note":"VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw"}
+bet {"utc":"2026-12-21T12:20:45.375Z","tick":3877,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"Sal","what":"deal","round":null,"phase":"early","lines":["D1.08"],"starts":8,"note":"VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw"}
+bet {"utc":"2026-12-21T12:20:45.922Z","tick":4177,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"Sal","what":"open_round","round":null,"phase":"early","lines":["D1.10"],"starts":8,"note":"VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw"}
+bet {"utc":"2026-12-21T12:20:46.542Z","tick":4537,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"Donnie","what":"turn","round":"before_draw","phase":"early","lines":[],"starts":8,"note":"VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw"}
+bet {"utc":"2026-12-21T12:20:47.035Z","tick":4777,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":false,"watch":-1,"actor":"You","what":"turn","round":"before_draw","phase":"early","lines":["A6.23"],"starts":8,"note":"VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw"}
+raise {"utc":"2026-12-21T12:20:47.081Z","tick":4781,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":true,"watch":-1,"actor":"You","what":"turn","round":"before_draw","phase":"early","lines":["A6.23"],"starts":8,"note":"VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw"}
+raise {"utc":"2026-12-21T12:20:47.269Z","tick":4831,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":true,"watch":-1,"actor":"You","what":"turn","round":"before_draw","phase":"early","lines":[],"starts":8,"note":"VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw"}
+2026-12-21T12:20:47.513Z watch 4882
+2026-12-21T12:20:47.513Z free 15654518784
+open {"utc":"2026-12-21T12:20:53.295Z","tick":4882,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":true,"up":true,"watch":4881,"actor":"You","what":"turn","round":"before_draw","phase":"early","lines":["E2.03"],"starts":11,"note":"VR Poker, still being built.\nHand 1, before draw | pot $50 | you $190 | 2c 8s 3s 2s 6s | You: turn | Sal: There's a bet. One stack to call, two to raise.\nMouse: aim, hold to take, release to put down."}
+open {"utc":"2026-12-21T12:20:53.351Z","tick":4902,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":true,"up":true,"watch":4881,"actor":"You","what":"turn","round":"before_draw","phase":"early","lines":["E2.03"],"starts":11,"note":"VR Poker, still being built.\nHand 1, before draw | pot $50 | you $190 | 2c 8s 3s 2s 6s | You: turn | Sal: There's a bet. One stack to call, two to raise.\nMouse: aim, hold to take, release to put down."}
+2026-12-21T12:20:53.353Z free 15654518784
+2026-12-21T12:21:00.744Z free 15654506496
+2026-12-21T12:21:05.315Z watch 4958
+2026-12-21T12:21:05.315Z free 15653601280
+close {"utc":"2026-12-21T12:21:12.653Z","tick":4958,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":true,"watch":4957,"actor":"You","what":"turn","round":"before_draw","phase":"early","lines":["E2.03"],"starts":12,"note":"VR Poker, still being built.\nHand 1, before draw | pot $50 | you $190 | 2c 8s 3s 2s 6s | You: turn | Sal: There's a bet. One stack to call, two to raise.\nMouse: aim, hold to take, release to put down."}
+close {"utc":"2026-12-21T12:21:12.697Z","tick":4978,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":true,"watch":4957,"actor":"You","what":"turn","round":"before_draw","phase":"early","lines":["E2.03"],"starts":12,"note":"VR Poker, still being built.\nHand 1, before draw | pot $50 | you $190 | 2c 8s 3s 2s 6s | You: turn | Sal: There's a bet. One stack to call, two to raise.\nMouse: aim, hold to take, release to put down."}
+return {"utc":"2026-12-21T12:21:12.708Z","tick":4982,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":true,"watch":4957,"actor":"You","what":"turn","round":"before_draw","phase":"early","lines":["E2.03"],"starts":12,"note":"VR Poker, still being built.\nHand 1, before draw | pot $50 | you $190 | 2c 8s 3s 2s 6s | You: turn | Sal: There's a bet. One stack to call, two to raise.\nMouse: aim, hold to take, release to put down."}
+return {"utc":"2026-12-21T12:21:27.718Z","tick":17322,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":true,"watch":4957,"actor":"You","what":"turn","round":"before_draw","phase":"early","lines":[],"starts":16,"note":"VR Poker, still being built.\nHand 1, before draw | pot $50 | you $190 | 2c 8s 3s 2s 6s | You: turn\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or ra"}
+return {"utc":"2026-12-21T12:21:42.724Z","tick":30422,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":true,"watch":4957,"actor":"You","what":"turn","round":"before_draw","phase":"early","lines":[],"starts":20,"note":"VR Poker, still being built.\nHand 1, before draw | pot $50 | you $190 | 2c 8s 3s 2s 6s | You: turn\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or ra"}
+return {"utc":"2026-12-21T12:21:57.730Z","tick":44932,"seed":1103960688,"mode":"live","seated":true,"autoplay":false,"screen":"seated","help":false,"up":true,"watch":4957,"actor":"You","what":"turn","round":"before_draw","phase":"early","lines":[],"starts":23,"note":"VR Poker, still being built.\nHand 1, before draw | pot $50 | you $190 | 2c 8s 3s 2s 6s | You: turn\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or ra"}
+Error: Unreached return
+2026-12-21T12:22:12.986Z {
+  starts: 25,
+  mapped: 25,
+  button: 2,
+  requests: 217,
+  sent: 107,
+  unique: 105,
+  old: 0,
+  badHash: 0,
+  external: 110,
+  missing: 0,
+  failed: 0,
+  errors: 0,
+  console: 6
+} [
+  {
+    tick: 4882,
+    utc: '2026-12-21T12:20:49.268Z',
+    time: 35.034666666666666,
+    state: 'running',
+    duration: 0.051,
+    args: [ 35.034666666666666, 0 ],
+    loop: false,
+    source: {
+      bytes: 1966,
+      sha256: 'dfaba94a9fdf52cdcd1dc271e82131d652d67fb1f3397b0f53274be3e4bc3168'
+    },
+    matches: [ 'audio/opus/sfx/watch.button.3.ogg' ]
+  },
+  {
+    tick: 4958,
+    utc: '2026-12-21T12:21:08.996Z',
+    time: 54.504,
+    state: 'running',
+    duration: 0.085,
+    args: [ 54.504, 0 ],
+    loop: false,
+    source: {
+      bytes: 2979,
+      sha256: '64ff938ebe254a314cb67916006e7dba7e2c4de210f56b8b5abd8e591ea1bbab'
+    },
+    matches: [ 'audio/opus/sfx/watch.button.1.ogg' ]
+  }
+]
+2026-12-21T12:22:14.930Z free 15654981632
