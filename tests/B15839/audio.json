@@ -1,0 +1,59 @@
+{
+  "audioTree": "f836bde3864a0230baf0af5b24b7d79bc5e03f7d",
+  "BLidentical": [
+    "packs/audio-0.4b152eda.bin",
+    "packs/audio-1.a97f341f.bin",
+    "packs/audio-2.58815cdf.bin",
+    "packs/audio-3.0e723ac1.bin",
+    "packs/audio-4.9d7c64c0.bin",
+    "packs/audio-5.b5a218a3.bin",
+    "packs/audio-6.97409e0f.bin",
+    "packs/audio-7.804cc400.bin",
+    "packs/audio-8.33e4924c.bin",
+    "packs/audio-9.86bea1c7.bin",
+    "packs/audio-10.93f17205.bin",
+    "packs/audio-11.0c8c2b44.bin",
+    "packs/audio-12.59ccbcad.bin",
+    "packs/audio-13.c2b78d41.bin",
+    "packs/audio-14.4f867c7e.bin",
+    "packs/audio-15.44c8d29f.bin",
+    "packs/audio-16.f45a11ff.bin",
+    "packs/audio-17.8c3dcbc2.bin",
+    "packs/audio-18.700acfad.bin",
+    "packs/audio-19.f4ecf920.bin",
+    "packs/audio-20.517b34f1.bin",
+    "packs/audio-index.9d6773ca.json",
+    "packs/faces.caf5b18c.json",
+    "packs/faces-later.decf76b4.json",
+    "audio/manifest.json",
+    "audio/opus/decode-test.ogg",
+    "audio/mp3/decode-test.mp3"
+  ],
+  "packManifestOnlyCommitChanged": true,
+  "audioMembers": 3162,
+  "sidecars": {
+    "cue": 24,
+    "line": 1196,
+    "sound": 50
+  },
+  "distinctCueIds": 12,
+  "transform": {
+    "removedProductionFields": [
+      "listenFirst",
+      "record"
+    ],
+    "retainedKeys": [
+      "items",
+      "notShipped",
+      "note",
+      "sets",
+      "version"
+    ],
+    "items": 772,
+    "sourceSHA256": "60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a",
+    "emittedSHA256": "2741c7de44c7778bd7511287ccfcb4993fe2c24199e5fd1dddd22fd9fdd025fc",
+    "identicalBL": true
+  },
+  "bytesWithSourceManifest": 97211682,
+  "memberInventory": "992eedb46a50be404237f9198de73e89a8cfe78c3583b9a03697b6c266bc385c"
+}

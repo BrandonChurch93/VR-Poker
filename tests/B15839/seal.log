@@ -1,0 +1,16 @@
+[
+  {
+    "file": "B15839-from-BL.tar.gz",
+    "count": 31,
+    "size": 2266570,
+    "archiveBytes": 781105,
+    "sha256": "4e31a6f0115350403d15ac2cd756bba93a45b47b3c64815f1a0ab7d963cdc916"
+  },
+  {
+    "file": "B15839-full.tar.gz",
+    "count": 128,
+    "size": 143879874,
+    "archiveBytes": 119916165,
+    "sha256": "8860a7bbb64dcd76c7e2b0c64f3689fc716b2281cce31208aa1666286b6b4c2c"
+  }
+]
