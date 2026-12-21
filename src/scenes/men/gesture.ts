@@ -34,6 +34,11 @@ const spans: Record<string, readonly [number, number, number]> = {
   "G5.11": [18, 20, 18], "G5.12": [26, 6, 18], "G5.16": [17, 17, 17], "G5.17": [16, 9, 16],
   "H1.05": [10, 6, 10], "H1.08": [6, 10, 6], "H1.13": [16, 10, 16], "H1.14": [17, 12, 17], "H1.17": [9, 17, 9],
 };
+// A quick check behind the ear with his free right hand. Six full
+// contact poses (both endpoints inclusive), then a whole step at rest.
+// Only selected before booking; a running stroke never changes pace.
+const fanCheckSpan = [12, 5, 12] as const;
+const spanOf = (g: { id: string; fanCheck?: true }) => g.fanCheck ? fanCheckSpan : spans[g.id]!;
 const freeActions = new Set([
   "idle", "lean in", "lean back", "turn to the player", "turn to a man", "nod", "laugh",
   "look at the player", "look at another man", "drum the rail", "fix his hair", "smooth his jacket",
@@ -84,9 +89,9 @@ export function gestureAt(s: ManState, tick: number, k: number) {
   return gestureStep(s.gesture, tick, k);
 }
 
-export function gestureStep(g: Pick<NonNullable<ManState["gesture"]>, "id" | "since" | "done"> | undefined, tick: number, k: number) {
+export function gestureStep(g: Pick<NonNullable<ManState["gesture"]>, "id" | "since" | "done" | "fanCheck"> | undefined, tick: number, k: number) {
   if (!g || g.done || g.since == null || tick < g.since || !spans[g.id]) return null;
-  const [rise, hold, fall] = spans[g.id]!;
+  const [rise, hold, fall] = spanOf(g);
   const step = Math.floor((tick - g.since) / k);
   // Reserve a full step at either end for the short money covers to
   // accelerate and settle. The hand must still be back before his ante.
@@ -108,10 +113,11 @@ function missedCut(world: Readonly<World>, man: ManName, tick: number, k: number
   }
   const voice = world.talk.speaking.find(l => l.speaker === man && l.lineId === c.id &&
     l.setOffTick === c.cue && l.momentId === (man === "Sal" ? "G5.m05" : "G5.m02"));
-  if (voice && voice.cutTick == null && g?.id === c.id && g.cue === (man === "Sal" ? voice.startTick : c.cue))
+  if (voice && voice.cutTick == null && voice.startTick <= tick && tick < voice.endTick &&
+      g?.id === c.id && g.cue === (man === "Sal" ? voice.startTick : c.cue))
     c.end = voice.endTick;
   if (c.end == null) return;
-  if (voice?.cutTick != null || (!voice && tick + k < c.end) || tick >= c.end + 96*k) {
+  if (voice?.cutTick != null || (!voice && tick < c.end) || tick >= c.end + 96*k) {
     delete s.clipperCue;
     return;
   }
@@ -121,11 +127,18 @@ function missedCut(world: Readonly<World>, man: ManName, tick: number, k: number
       world.things.owed?.some(r => r.hand === man && r.stacks > 0) || cashPoseAt(world,man,tick,k) ||
       world.things.list.some(t => t.kind === "glass" && t.owner === man && t.data.glassSince != null)) return;
   const [up,on,down] = spans[c.id]!;
-  const until = tick + k * (up + on + down);
-  if (until > knownNextTick(world,man,s,tick,hz,false,true)) return;
+  const gap = knownNextTick(world,man,s,tick,hz,false,true) - tick;
+  const short = gap < k * (up + on + down);
+  if (short) {
+    const pending = world.game.pending;
+    if (man !== "Donnie" || s.action !== "idle" || s.cards !== "held" ||
+        pending?.what !== "turn" || pending.actor === man ||
+        gap < k * (fanCheckSpan[0] + fanCheckSpan[1] + fanCheckSpan[2] + 1)) return;
+  }
   // No wait in the physical queue. The normal booking below gets one
   // step to accept this, with all its existing guards and no new speech.
   s.gesture = { event:c.event, id:c.id, cue:c.cue, until:tick+k };
+  if (short) s.gesture.fanCheck = true;
   delete s.clipperCue;
 }
 
@@ -185,6 +198,8 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
     // second step snaps the wrist back to rest. Don't start a new one.
     const counterFree = !s.counter || (s.counter.man === "Vince" && g.since != null);
     const free = gestureFree(s, tick) && !world.things.peanutActs?.some(a => a.man === man) &&
+      (!g.fanCheck || (s.cards === "held" && !s.carried.length && !s.handback && !s.heldBusiness &&
+        !s.showdownLoss && !cashPoseAt(world,man,tick,k))) &&
       (!g.event || (counterFree && !s.catchMotion && !s.dip && !s.homing &&
         !(man === "Donnie" && (world.shop.coinReach || coinStepAt(world.shop, tick, k))) &&
         !world.shop.dartHeld?.some(d => d.man === man))) &&
@@ -194,7 +209,7 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
         // A player can touch his hair between the call and his own ante.
         // Don't start a two-handed trip that the next wager will cut in half.
         // A glance by itself doesn't borrow a wrist or postpone the game.
-        const [up, on, down] = spans[g.id]!;
+        const [up, on, down] = spanOf(g);
         if (!g.event || eyesOnly(g.id) ||
             tick + k * (up + on + down) <= knownNextTick(world, man, s, tick, hz, false, true)) g.since = tick;
       }

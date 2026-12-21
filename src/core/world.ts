@@ -313,7 +313,7 @@ export interface ThingsSlice {
     man: "Donnie" | "Vince"; id: string; since: number; from: Vec3; at: Vec3; released: boolean;
     /** The hand may already be raised. Keep its interrupted pose clock, not
      * a new event or a cached bone from a previous draw. */
-    prior?: { id: string; since: number };
+    prior?: { id: string; since: number; fanCheck?: true };
   }[];
   list: Thing[];
   /** Counts used to make new ids, by kind. */
@@ -464,7 +464,7 @@ export interface ManState {
   };
   /** A direction can wait behind a deal, wager or guard. Only the system starts its body clock.
    * cue identifies the performance, since its first free step. A finished row cannot start twice. */
-  gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean; event?: string; thing?: string };
+  gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean; event?: string; thing?: string; fanCheck?: true };
   /** At most one pending touch per direction. Keep the receipt past recovery:
    * a queued line cannot call the hand back up. Saved along with the pose. */
   replies?: {

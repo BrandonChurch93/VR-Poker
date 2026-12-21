@@ -142,7 +142,8 @@ export const stepPeanutReplies = (world: World, tick: number, clock: ClockNumber
     nut.v = [0, 0, 0];
     nut.w = [0, 0, 0];
     const g = world.men[r.man].gesture;
-    const prior = g && !g.done && g.since != null && g.since <= tick + 1 ? { id: g.id, since: g.since } : null;
+    const prior = g && !g.done && g.since != null && g.since <= tick + 1 ?
+      { id: g.id, since: g.since, ...(g.fanCheck ? { fanCheck: g.fanCheck } : {}) } : null;
     (things.peanutActs ??= []).push({
       man: r.man, id: nut.id, since: tick + 1, from: [...nut.p], at: [...nut.p], released: false,
       ...(prior ? { prior } : {}),
