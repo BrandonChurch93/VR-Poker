@@ -1,0 +1,12 @@
+RUN  v4.1.12 /home/user/workspace/lighter15222
+
+stdout | tests/B15347/transfer.test.ts > fills my raised glass beside Donnie before aiming the same bottle at him
+TRANSFER {"lost":0.055391420654808676,"received":0.055391420654808565,"premature":[],"temper":0,"locked":"[\"glass.You\",\"whiskey_bottle\",521,374]","turn":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,200]"}
+GLASS {"limits":{"arm":0.46054899177323094,"lean":0.4410260763265592,"speed":0.8750000000000036},"cues":[["bottle.pickup","You"],["pour.own","You"]],"samples":[{"tick":694,"aimed":false,"p":[0.6176017,1.2521834,0.2],"mouth":[0.4792644703653015,1.2763455790614322,0.2],"axis":[-0.9685831438153256,0.24868995459571897,0],"glass":[0.482,1.0645,0.2],"head":[0.8693999427173709,1.264215247876467,-0.004582113895257655],"to":"glass.You","inTick":694},{"tick":899,"aimed":true,"p":[0.5812308,1.3003846,0.2248076],"mouth":[0.6819919257181972,1.3159997374056913,0.12824485859420187],"axis":[0.7090180113956133,0.18869662235524898,-0.6794755655859379],"glass":[0.482,1.0645,0.2],"head":[0.8753035615420329,1.2668989313239707,-0.000849427695377724],"to":"glass.You","inTick":752,"wet":899}],"spills":[694,695,696,697,698,699,700,701,899,900,901,902,903,904,905],"fill":59,"directed":34,"invalid":[],"shots":[899],"turn":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,200]","locked":"[\"glass.You\",\"whiskey_bottle\",521,374]","tick":933}
+
+ ✓ tests/B15347/transfer.test.ts > fills my raised glass beside Donnie before aiming the same bottle at him 3246ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  03:28:03
+   Duration  7.11s (transform 2.88s, setup 0ms, import 3.60s, tests 3.29s, environment 0ms)
