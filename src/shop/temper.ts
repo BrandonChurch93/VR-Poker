@@ -119,6 +119,10 @@ export function answeredEvent(state: TemperState, man: ManName): string {
   return name;
 }
 
+// C6.m03 has three distinct nth replies in one moment. Count accepted causes
+// for this night, independently of hand cooling and the table's catch counter.
+const vincePeanutsTonight = new WeakMap<TemperState, number>();
+
 export const createTemperState = (): TemperState => ({
   temper: { Sal: 0, Vince: 0, Donnie: 0 },
   ownWarning: {},
@@ -260,8 +264,14 @@ export const resolveTemperEvent = (
 
   // Determine whether the event's own moment gives a line this time (addendum 001 §5 item 6).
   const needsTrue = options.momentNeedsTrue ?? true;
-  const ownMomentGivesLine =
+  let ownMomentGivesLine =
     row.moment !== null && needsTrue && !state.spokenMomentsTonight.has(row.moment);
+  if (eventName === "hands.peanut.vince" && row.moment === "C6.m03") {
+    // Debounced contacts and silent throws during a dodge returned above.
+    const nth = (vincePeanutsTonight.get(state) ?? 0) + 1;
+    vincePeanutsTonight.set(state, nth);
+    ownMomentGivesLine = needsTrue && nth <= 3;
+  }
   if (ownMomentGivesLine && row.moment !== null) {
     state.spokenMomentsTonight.add(row.moment);
     // C6.m04 ("1st time; he throws one back at you") plays Donnie's returned peanut landing in front
@@ -396,4 +406,5 @@ export const resetTemperForNewNight = (state: TemperState): void => {
   state.vinceConfiscatedUids = [];
   state.lastEventTick.clear();
   state.spokenMomentsTonight.clear();
+  vincePeanutsTonight.delete(state);
 };
