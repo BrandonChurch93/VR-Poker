@@ -1967,6 +1967,8 @@ export class ShopEngine {
     nowHair.donnieMulletCut = hair.donnieMulletCut;
     nowHair.donnieMustacheWhole = hair.donnieMustacheWhole;
     nowHair.vinceHairCut = hair.vinceHairCut;
+    if (hair.vinceHairMask !== undefined) nowHair.vinceHairMask = hair.vinceHairMask;
+    else if (nowHair.vinceHairMask !== undefined) delete nowHair.vinceHairMask;
     shop.hair = keptRecord(nowHair, shop.hair);
     shop.lighterLit = this.recovery.room.lighterLit;
     // Keep long squeezes drawable after their play row leaves the renderer's bounded lookback.
