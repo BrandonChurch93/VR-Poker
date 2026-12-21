@@ -419,7 +419,7 @@ export const applyItemUseAction = (
       // The hand reader validates the camera's order against its thing id. A scripted snap has no physical grip.
       const source = heldItem?.kind === "camera" && !heldItem.scripted ? "thing:" + heldItem.uid : "camera";
       sounds.push({ id: "camera.shot", tick, source });
-      sounds.push({ id: "camera.print", tick, source });
+      // The sheet has not even left the slot. Its own motion is heard in noisesHeard.
       sounds.push({ id: "camera.charge", tick, source });
 
       const validSubject = isManName(action.centerMan) ? action.centerMan : null;

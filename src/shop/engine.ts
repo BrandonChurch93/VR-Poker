@@ -2077,7 +2077,7 @@ export class ShopEngine {
         const p = world.men?.[s.source]?.headDrawn?.p;
         if (isFiniteVec3(p) && p[1] > 0) at = clampInRoom(p, at);
       }
-      const namedSource = (s.id === "spray.burst" || s.id === "spray.stream" || s.id === "fire.ball" ||
+      const namedSource = (s.id === "camera.print" || s.id === "spray.burst" || s.id === "spray.stream" || s.id === "fire.ball" ||
         s.id.startsWith("ext.") || s.id.startsWith("tape.") || s.key === "boombox.tape") &&
         s.source?.startsWith(THING_SOURCE) ? s.source : null;
       addSound(world, {

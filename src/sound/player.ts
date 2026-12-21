@@ -24,6 +24,7 @@ import type { ClockNumbers } from "../core/tick";
 import type { SoundEvent, Vec3, World } from "../core/world";
 import type { AnalyserLike, AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
 import { BED_IDS } from "./book";
+import { brushPlace } from "./brush";
 import { classOf, fallsWithDistance, furtherUnderVoiceDb, gainDbOf, gainOfDb, isDeckMusic, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
 import type { Manifest } from "./manifest";
@@ -32,6 +33,8 @@ import { placeOf } from "./places";
 import { motorPlace, motorPlay } from "./clipper";
 import { bindFlight } from "./flight";
 import { finiteMouth, speakerOfLine } from "./line-mouth";
+import { emberPlay } from "./ember";
+import { cigarTipForDraw } from "../scenes/sal/built";
 import { roomEars } from "./room";
 import { MOMENT } from "../talk/data";
 import { limiterCeilingDb, TUNING } from "./tuning";
@@ -58,6 +61,10 @@ const changedRow = (play: SoundEvent, change: SoundEvent): SoundEvent => {
 // A draw sees the completed step. The man caches this read; neither the stand-in mouth nor
 // the prediction for the next step belongs here. A missing read must not move an active panner.
 const lineMouth = (row: SoundEvent, world: Readonly<World>): Vec3 | null => {
+  if (emberPlay(row)) {
+    const tip = cigarTipForDraw(world);
+    return finiteMouth(tip) ? tip : row.at;
+  }
   const man = speakerOfLine(row);
   const p = man && world.men?.[man]?.headDrawn?.mouth;
   return finiteMouth(p) ? p : null;
@@ -881,7 +888,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       panner.refDistance = TUNING.pannerRefDistanceM;
       // Only a plain sound falls with its distance; a row with no listed loudness plays as before M31.
       panner.rolloffFactor = fallsWithDistance(answer.class) || answer.missing === "lufs" ? TUNING.pannerRolloff : 0;
-      place(panner, lineMouth(row, world) ?? row.at);
+      const sleeve = brushPlace(row);
+      if (sleeve) place(panner, sleeve);
+      else place(panner, lineMouth(row, world) ?? row.at);
       out.connect(panner);
       out = panner;
       nodes.push(panner);
@@ -1475,7 +1484,10 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       const now = audio.currentTime;
       for (const v of [...keyed.values(), ...loose]) {
         if (v.endsAt <= now) drop(v);
-        else if (v.moves && v.panner) {
+        else if (v.panner && v.row.id === "felt.brush") {
+          const at = brushPlace(v.row);
+          if (at) place(v.panner, at);
+        } else if (v.moves && v.panner) {
           const at = placeOf(v.moves, world, config);
           if (at) place(v.panner, at);
         } else if (v.panner && (v.row.id === "rocket.launch" || v.row.id === "rocket.skitter")) {
@@ -1486,6 +1498,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
           if (keyed.get("clip.buzz") !== v) continue;
           const at = motorPlace(v.row.tick, world.tick, world.shop, world.things);
           if (at) place(v.panner, at);
+        } else if (v.panner && emberPlay(v.row)) {
+          // Loose plays overlap during a tell. Move each, including its tail.
+          place(v.panner, lineMouth(v.row, world) ?? v.row.at!);
         } else if (v.panner && v.row.kind === "line") {
           // Keep following through a held word, not through its released fade or replacement.
           if (v.row.key === null || keyed.get(v.row.key) !== v) continue;
