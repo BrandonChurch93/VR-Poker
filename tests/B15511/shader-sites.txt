@@ -1,0 +1,19 @@
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11974823936 14152978432  46% /
+out/work/site/p13545.rZcLIw {
+  sha256: '37889cf6e1a3094a81339975b954884a0eada0405201aebdcafd2915100d560c',
+  files: 4,
+  bytes: 7053917
+}
+../AK15511-shader-site {
+  sha256: '37889cf6e1a3094a81339975b954884a0eada0405201aebdcafd2915100d560c',
+  files: 4,
+  bytes: 7053917
+}
+public {
+  sha256: 'fd8f34c949c64072fe0f1209770141abe6aac09606e18286949f8aabe25fd651',
+  files: 3897,
+  bytes: 233683166
+}
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11981893632 14145908736  46% /

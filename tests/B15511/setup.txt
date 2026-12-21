@@ -1,0 +1,21 @@
+2026-12-20T21:49:03,778480173-07:00
+ba3be675201f7ba9cd3cd32427ebede5fd1aac0c cf439d71ff3891e9ac6a25752f97acf1ea34933f
+same AGENTS.md
+same kit/04-LOOK.md
+same kit/shared/quality-bar.md
+same tools/lib/reference-setup.mjs
+same tools/lib/facts.mjs
+same package.json
+same package-lock.json
+same tests/room.shaders.test.ts
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+2fb2084325d3d290102f5b715d45ab35b1020eef
+9b3d275849ff1fefce3391349e7805eee86095b0
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11485466624 14642335744  44% /
+15 <workspace>/out/AK15511-approved
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11563577344 14564225024  45% /
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11942178816 14185623552  46% /
+2026-12-20T21:49:09,502232720-07:00
