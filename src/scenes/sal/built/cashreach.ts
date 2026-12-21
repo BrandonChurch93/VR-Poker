@@ -11,12 +11,14 @@
 //
 // No memory: every reading is from the world given and the tick (his action, its args and start, the state's
 // `before` with its `span`, and the caught stack's own data). It moves no thing, starts no action, sets no
-// busy tick. It reads cashplay.ts and the line play's arm; it changes neither.
-import type * as THREE from "three";
+// busy tick. It reads the target and timing from cashplay.ts.
+import * as THREE from "three";
 
-import type { ThingsSlice } from "../../../core/world";
+import type { ManState, ThingsSlice } from "../../../core/world";
 import { CASH_ARM, cashPoseAt } from "../../men/cashplay";
-import { arm, type LinePose } from "../../men/lineplay";
+import { handFree } from "../../men/gesture";
+import type { LinePose } from "../../men/lineplay";
+import { solveArm } from "../../men/reach";
 
 /** The thing done to him that this answers. */
 export const CASH_EVENT = "hands.cash.sal";
@@ -51,13 +53,75 @@ export const salCashPoseAt = (world: CashWorld, tick: number, k: number): LinePo
   return { ...pose, R: { ...pose.R, share: pose.R.share * slow } };
 };
 
-/** Lays that pose on his right arm. True where it did. */
+// The room-facing direction of the money is not a realistic finger direction
+// for Sal. Forcing both at once bent his right wrist by 145 degrees. The
+// next bilateral wrist guard (even one requested by his LEFT glass) then
+// took the pad 305 mm off the money. Aim the joint chain at the actual pad
+// instead, leaving the guard in charge of both hands.
 export const makeCashReach = (root: THREE.Object3D, k: number) => {
-  const R = arm(root, "R");
-  return (world: CashWorld, tick: number): boolean => {
+  const node = (name: string) => root.getObjectByName(name);
+  const upper = node("upper_arm_R"), fore = node("forearm_R"), hand = node("hand_R"), pad = node("index_3_R");
+  const left = node("hand_L"), leftUpper = node("upper_arm_L"), leftFore = node("forearm_L");
+  const shoulder = new THREE.Vector3(), elbow = new THREE.Vector3(), goal = new THREE.Vector3();
+  const axis = new THREE.Vector3(), pole = new THREE.Vector3(), bend = new THREE.Vector3();
+  const from = new THREE.Vector3(), local = new THREE.Vector3(), turn = new THREE.Quaternion();
+  const parent = new THREE.Quaternion(), room = new THREE.Quaternion();
+  const aim = (bone: THREE.Object3D, origin: THREE.Vector3, end: THREE.Object3D, target: THREE.Vector3) => {
+    end.getWorldPosition(from).sub(origin).normalize();
+    turn.setFromUnitVectors(from, local.subVectors(target, origin).normalize());
+    bone.parent!.getWorldQuaternion(parent);
+    bone.getWorldQuaternion(room);
+    bone.quaternion.copy(parent.invert()).multiply(turn).multiply(room);
+    bone.updateMatrixWorld(true);
+  };
+  return (world: { readonly men: { readonly Sal: ManState }; readonly things?: Readonly<ThingsSlice> }, tick: number): boolean => {
     const pose = salCashPoseAt(world, tick, k);
-    if (!pose || !R || !(pose.R.share > 0)) return false;
-    R(pose.R);
+    const state = world.men.Sal;
+    if (!pose || !upper?.parent || !fore?.parent || !hand || !pad || !handFree(state, "R")) return false;
+    const { share, at, lift } = pose.R;
+    if (!(share > 0)) return false;
+
+    // His other hand's inward flourish (answer keys 19–30) crosses
+    // the catch, then retreats 98 mm in a step. Keep a quarter of that
+    // excursion from its resting side. The glass still gets the last say.
+    const step = Math.floor((tick - state.actionSince) / k);
+    if (left && leftUpper && leftFore && handFree(state, "L") && step >= 19 && step <= 30) {
+      root.worldToLocal(left.getWorldPosition(goal));
+      const inward = Math.max(0, .34 - goal.x) * .75;
+      if (inward > 0) {
+        goal.addScaledVector(local.set(1, -.6, .28), inward);
+        solveArm(leftUpper, leftFore, left, root.localToWorld(goal), left.getWorldQuaternion(turn));
+      }
+    }
+
+    // As the finger approaches, straighten the wrist along the forearm.
+    // The posed finger's own offset, not a fixed hand length, sets the turn.
+    pad.getWorldPosition(goal);
+    hand.worldToLocal(local.copy(goal)).normalize();
+    turn.setFromUnitVectors(local, from.copy(hand.position).normalize());
+    hand.quaternion.slerp(turn, share);
+    hand.updateMatrixWorld(true);
+    goal.lerp(from.fromArray(at), share);
+    goal.y += (lift ?? 0) * 4 * share * (1 - share);
+
+    // The forearm and hand together are the second link. Locate the
+    // elbow on the circle shared by the two links, easing out to the
+    // side instead of flipping across the chest as the flinch reverses.
+    upper.getWorldPosition(shoulder);
+    fore.getWorldPosition(elbow);
+    const a = shoulder.distanceTo(elbow), b = elbow.distanceTo(pad.getWorldPosition(from));
+    axis.subVectors(goal, shoulder);
+    const d = THREE.MathUtils.clamp(axis.length(), Math.abs(a - b) + .0001, (a + b) * .999);
+    axis.normalize();
+    const along = (a * a + d * d - b * b) / (2 * d);
+    bend.subVectors(elbow, shoulder);
+    bend.addScaledVector(axis, -axis.dot(bend)).normalize();
+    pole.set(-axis.z, -.25, axis.x);
+    pole.addScaledVector(axis, -axis.dot(pole)).normalize();
+    bend.lerp(pole, share).normalize();
+    elbow.copy(shoulder).addScaledVector(axis, along).addScaledVector(bend, Math.sqrt(Math.max(0, a * a - along * along)));
+    aim(upper, shoulder, fore, elbow);
+    aim(fore, elbow, pad, goal);
     return true;
   };
 };

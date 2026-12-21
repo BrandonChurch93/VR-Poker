@@ -3028,7 +3028,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     const mayPlayLine = !play && !servePlan && !carryingCutSip && !cutSipEase && !inHandNow;
     if (!fineStep && mayPlayLine && linePlay(world, tick)) order.push("line");
-    else if (!fineStep && mayPlayLine && cashReach(world, tick)) order.push("cash");
+    else if (!fineStep && mayPlayLine && cashReach(world, tick)) {
+      wristGuard.apply();
+      order.push("cash");
+    }
     if (servePlan) {
       // The slide back (./slideback.ts): the rig sets both collarbones to rest; his other one is given back
       // as his performance had it (MEASURED without: his other hold stepped 77 mm on the plan's first tick).
