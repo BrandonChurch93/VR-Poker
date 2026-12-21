@@ -1,0 +1,48 @@
+
+ RUN  v4.1.12 /home/user/workspace/shopaudit
+
+stdout | tests/B15549/crossed-price.test.ts > Sal collects both last tens for hairspray when one is a settled short offer
+B15549 Buy {"buy":10026,"offer":"stack.You.3","other":"stack.You.1","pot":12,"refusals":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9706,"hand":1}],"refunds":[{"seat":"Donnie","stacks":2,"dollars":20}]}
+B15549 change [33m10027[39m {"uid":"bought.4","orderId":"order_4","phase":"queued","paid":false,"pending":{"actor":"You","what":"turn"},"stage":"after_draw","cash":20,"pot":12,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"]}
+B15549 change [33m10047[39m {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":false,"pending":{"actor":"You","what":"turn"},"stage":"after_draw","cash":20,"pot":12,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"]}
+B15549 change [33m10048[39m {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"]}
+B15549 change [33m10049[39m {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,2,"stack.You.1",null],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.1","stack.You.3"],"past":[]}
+B15549 change [33m10056[39m {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,2,"stack.You.1",null],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"]}
+B15549 change [33m10120[39m {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,2,"stack.You.1",["stack.You.1"]],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"]}
+B15549 change [33m10240[39m {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,1,null,null],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.3"],"past":["stack.You.3"]}
+B15549 change [33m10420[39m {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,1,null,null],"pending":{"actor":"Donnie","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":["stack.You.3"],"past":["stack.You.3"]}
+B15549 change [33m10540[39m {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,1,null,null],"pending":{"actor":"You","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":["stack.You.3"],"past":["stack.You.3"]}
+B15549 end {"tick":15427,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10048,"hand":1}],"allIn":[{"kind":"player_all_in","by":"spending","amountStacks":0,"firstTonight":true,"tick":10048,"hand":1}],"returned":[{"kind":"stacks_returned","seat":"Donnie","stacks":2,"dollars":20,"tick":10048,"hand":1}],"takes":[{"tick":10240,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10048,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":1}],"owed":{"n":4,"to":"house","hand":"Sal","kind":"purchase","what":"hairspray","stacks":1,"since":10049,"spent":10048,"aim":null,"take":null,"usedAct":10120,"takes":1,"noHand":0},"firstServe":-1,"delivered":[],"can":[],"pending":{"actor":"You","what":"show"},"since":10540,"gate":{"level1TalkActive":false,"salDealing":false,"dealImminent":false,"salTakesMoney":false,"tableWaitsOnSal":false,"anteOwedDollars":0,"nightOver":false,"deferSpendToGame":true,"gameMoneySpent":[],"gameSpendRefused":false,"salServes":null,"gameStepDueInTicks":null,"handTakes":{"owed":false,"room":false,"priceOwed":true,"busy":false,"rollBroken":false}},"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"queue":[{"orderId":"order_4","uid":"bought.4","itemId":"hairspray","orderedAtTick":10026,"paidDollars":20,"paidStacks":2,"paid":true,"phase":"taking_payment","phaseSinceTick":10048,"behindTicks":5379,"clockTick":15427,"priceDueSince":10049}],"cash":[["stack.You.3","You","table",[-0.06328855649144827,0.761,0.06618524712344383],true,null,"pile"],["stack.You.1","You","away",[0,0.743,-0.499],true,null,"gone"]]}
+
+ × |unit| tests/B15549/crossed-price.test.ts > Sal collects both last tens for hairspray when one is a settled short offer 30791ms
+   → Sal must take BOTH original tens: expected [ 'stack.You.1' ] to deeply equal [ 'stack.You.1', 'stack.You.3' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15549/crossed-price.test.ts > Sal collects both last tens for hairspray when one is a settled short offer
+AssertionError: Sal must take BOTH original tens: expected [ 'stack.You.1' ] to deeply equal [ 'stack.You.1', 'stack.You.3' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "stack.You.1",[22m
+[32m-   "stack.You.3",[39m
+[2m  ][22m
+
+ ❯ tests/B15549/crossed-price.test.ts:151:83
+    149|   expect(w.tick - w.game.waitingSince).toBeGreaterThan(config.clock.ti…
+    150|   expect(row).toBeGreaterThan(0);
+    151|   expect(takes.flatMap(t => t.things).sort(), "Sal must take BOTH orig…
+       |                                                                                   ^
+    152|   for (const t of takes) expect(t).toMatchObject({ n: row, kind: "purc…
+    153|   expect(takes.at(-1)?.left).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  04:47:46
+   Duration  34.42s (transform 2.75s, setup 0ms, import 3.44s, tests 30.79s, environment 0ms)
+

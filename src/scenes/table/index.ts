@@ -313,11 +313,37 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "keys_lost":
       loseKeys(things, config.game.dealer as ManName, tick);
       break;
-    case "money_spent":
+    case "money_spent": {
       // Money thrown at a man that the game took as his (the lead's B8217; cashkept.ts): any other spend is not shown here.
       keepThrownCash(things, e, tick, clock);
       oweOf(things, e, tick);
+      // B15549: a settled short offer belongs to the player, not the pot. When
+      // this price ends his betting, bring it back where Sal can collect it.
+      // The game has cleared the offer; the table still has the debit tick's
+      // physical reader, before this step's pot returns, physics and moves.
+      if (e.to !== "house") break;
+      const events = world.game.happenings;
+      // Night.record can append a spoken line synchronously between the two game events.
+      let next = events.indexOf(e) + 1;
+      while (events[next]?.kind === "line_said" && events[next].tick === e.tick && events[next].hand === e.hand) next++;
+      const all = events[next];
+      if (all?.kind !== "player_all_in" || all.by !== "spending" || all.tick !== e.tick || all.hand !== e.hand ||
+          events.some(h => h.kind === "move" || h.kind === "ante_paid" || h.kind === "keys_matched")) break;
+      const held = world.shop.held;
+      const price = held[0];
+      if (held.length !== 1 || !price || price.item !== e.what || price.stacks !== e.stacks ||
+          (world.shop as { priceDue?: string }).priceDue !== price.uid ||
+          !world.shop.orders.some(o => o.uid === price.uid && o.item === price.item)) break;
+      const reader = world.hands.more.reader;
+      if (!reader.toldStacks || reader.unsettledStacks || reader.toldStacks > e.stacks) break;
+      const offer = pastTheLine(things, "You");
+      // Hands step before things: a new grip can precede the thing's heldBy.
+      if (offer.money.some(id => id === world.hands.left.holds || id === world.hands.right.holds ||
+          things.list.find(t => t.id === id)?.kind !== "stack")) break;
+      if (offer.stacks === reader.toldStacks && offer.money.sort().join(",") === reader.seenStacks)
+        returnRefusedStacks(things, tick, clock);
       break;
+    }
     case "move_refused":
       // The roll or the keys he put past his line and the game did not take (B1370, 1) go home by the slide
       // (letgo.ts). Too few stacks for the move is not that: they stay there and it is still his turn.
