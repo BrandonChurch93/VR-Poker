@@ -1,0 +1,167 @@
+Mon Dec 21 15:59:09 UTC 2026 free=13949116416 growth=536870912
+b365042efe58a2c2343f190e56eb7acac69da5d7
+997cd1d34710c916d2c81e382b0bdd2d254d1b5354a6886308c26c8f29d5e6a7  tests/B16681/flow-stop.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/fade81
+
+stdout | tests/B16681/flow-stop.test.ts > blast: only the live flow follows the moving source after STOP
+{"id":"ext.blast","start":1205,"rows":[[0,"play","thing:bought.1"],[12,"set","thing:bought.2"],[36,"stop","thing:bought.2"],[37,"play","thing:bought.2"]],"last":[0.05399999999999984,0.98,0.24],"tail":[{"i":36,"tankOrBottle":[0.04799999999999984,0.98,0.24],"old":[0.04799999999999984,0.98,0.24]},{"i":37,"tankOrBottle":[0.04199999999999984,0.98,0.24],"old":[0.04199999999999984,0.98,0.24]},{"i":38,"tankOrBottle":[0.035999999999999845,0.98,0.24],"old":[0.035999999999999845,0.98,0.24]}],"starts":2,"stopAt":0.666666666666667}
+
+stdout | tests/B16681/flow-stop.test.ts > stream: only the live flow follows the moving source after STOP
+{"id":"pour.stream","start":300,"rows":[[0,"play","thing:whiskey_bottle.0"],[12,"set","thing:beer_bottle.0"],[36,"stop",null]],"last":[0.10399999999999981,1.15,0.35],"tail":[{"i":36,"tankOrBottle":[0.09799999999999981,1.15,0.35],"old":[0.09799999999999981,1.15,0.35]},{"i":37,"tankOrBottle":[0.0919999999999998,1.15,0.35],"old":[0.0919999999999998,1.15,0.35]},{"i":38,"tankOrBottle":[0.0859999999999998,1.15,0.35],"old":[0.0859999999999998,1.15,0.35]}],"starts":1,"stopAt":0.666666666666667}
+
+ ❯ |unit| tests/B16681/flow-stop.test.ts (2 tests | 2 failed) 213ms
+   × blast: only the live flow follows the moving source after STOP 198ms
+   × stream: only the live flow follows the moving source after STOP 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16681/flow-stop.test.ts > blast: only the live flow follows the moving source after STOP
+AssertionError: old voice tick +36: expected [ 0.04799999999999984, 0.98, 0.24 ] to deeply equal [ 0.05399999999999984, 0.98, 0.24 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0.05399999999999984,[39m
+[31m+   0.04799999999999984,[39m
+[2m    0.98,[22m
+[2m    0.24,[22m
+[2m  ][22m
+
+ ❯ tests/B16681/flow-stop.test.ts:89:51
+     87|     if (audio.currentTime < stopAt - 1e-8) {
+     88|       tail.push({ i, tankOrBottle: [...b.p], old: at(id) });
+     89|       expect.soft(at(id), "old voice tick +" + i).toEqual(last);
+       |                                                   ^
+     90|     }
+     91|     if (restart && i > 36) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |unit| tests/B16681/flow-stop.test.ts > blast: only the live flow follows the moving source after STOP
+AssertionError: old voice tick +37: expected [ 0.04199999999999984, 0.98, 0.24 ] to deeply equal [ 0.05399999999999984, 0.98, 0.24 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0.05399999999999984,[39m
+[31m+   0.04199999999999984,[39m
+[2m    0.98,[22m
+[2m    0.24,[22m
+[2m  ][22m
+
+ ❯ tests/B16681/flow-stop.test.ts:89:51
+     87|     if (audio.currentTime < stopAt - 1e-8) {
+     88|       tail.push({ i, tankOrBottle: [...b.p], old: at(id) });
+     89|       expect.soft(at(id), "old voice tick +" + i).toEqual(last);
+       |                                                   ^
+     90|     }
+     91|     if (restart && i > 36) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |unit| tests/B16681/flow-stop.test.ts > blast: only the live flow follows the moving source after STOP
+AssertionError: old voice tick +38: expected [ 0.035999999999999845, 0.98, 0.24 ] to deeply equal [ 0.05399999999999984, 0.98, 0.24 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0.05399999999999984,[39m
+[31m+   0.035999999999999845,[39m
+[2m    0.98,[22m
+[2m    0.24,[22m
+[2m  ][22m
+
+ ❯ tests/B16681/flow-stop.test.ts:89:51
+     87|     if (audio.currentTime < stopAt - 1e-8) {
+     88|       tail.push({ i, tankOrBottle: [...b.p], old: at(id) });
+     89|       expect.soft(at(id), "old voice tick +" + i).toEqual(last);
+       |                                                   ^
+     90|     }
+     91|     if (restart && i > 36) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |unit| tests/B16681/flow-stop.test.ts > stream: only the live flow follows the moving source after STOP
+AssertionError: old voice tick +36: expected [ 0.09799999999999981, 1.15, 0.35 ] to deeply equal [ 0.10399999999999981, 1.15, 0.35 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0.10399999999999981,[39m
+[31m+   0.09799999999999981,[39m
+[2m    1.15,[22m
+[2m    0.35,[22m
+[2m  ][22m
+
+ ❯ tests/B16681/flow-stop.test.ts:89:51
+     87|     if (audio.currentTime < stopAt - 1e-8) {
+     88|       tail.push({ i, tankOrBottle: [...b.p], old: at(id) });
+     89|       expect.soft(at(id), "old voice tick +" + i).toEqual(last);
+       |                                                   ^
+     90|     }
+     91|     if (restart && i > 36) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |unit| tests/B16681/flow-stop.test.ts > stream: only the live flow follows the moving source after STOP
+AssertionError: old voice tick +37: expected [ 0.0919999999999998, 1.15, 0.35 ] to deeply equal [ 0.10399999999999981, 1.15, 0.35 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0.10399999999999981,[39m
+[31m+   0.0919999999999998,[39m
+[2m    1.15,[22m
+[2m    0.35,[22m
+[2m  ][22m
+
+ ❯ tests/B16681/flow-stop.test.ts:89:51
+     87|     if (audio.currentTime < stopAt - 1e-8) {
+     88|       tail.push({ i, tankOrBottle: [...b.p], old: at(id) });
+     89|       expect.soft(at(id), "old voice tick +" + i).toEqual(last);
+       |                                                   ^
+     90|     }
+     91|     if (restart && i > 36) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |unit| tests/B16681/flow-stop.test.ts > stream: only the live flow follows the moving source after STOP
+AssertionError: old voice tick +38: expected [ 0.0859999999999998, 1.15, 0.35 ] to deeply equal [ 0.10399999999999981, 1.15, 0.35 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0.10399999999999981,[39m
+[31m+   0.0859999999999998,[39m
+[2m    1.15,[22m
+[2m    0.35,[22m
+[2m  ][22m
+
+ ❯ tests/B16681/flow-stop.test.ts:89:51
+     87|     if (audio.currentTime < stopAt - 1e-8) {
+     88|       tail.push({ i, tankOrBottle: [...b.p], old: at(id) });
+     89|       expect.soft(at(id), "old voice tick +" + i).toEqual(last);
+       |                                                   ^
+     90|     }
+     91|     if (restart && i > 36) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  15:59:12
+   Duration  3.29s (transform 2.28s, setup 0ms, import 2.91s, tests 213ms, environment 0ms)
+
+
+real	0m5.710s
+user	0m5.887s
+sys	0m1.072s
+exit=1

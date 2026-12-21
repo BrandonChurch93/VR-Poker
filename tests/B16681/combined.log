@@ -1,0 +1,507 @@
+Mon Dec 21 15:59:27 UTC 2026 free=13949108224 growth=1073741824
+b365042efe58a2c2343f190e56eb7acac69da5d7
+997cd1d34710c916d2c81e382b0bdd2d254d1b5354a6886308c26c8f29d5e6a7  tests/B16681/flow-stop.test.ts
+dc50b16486f80423843dd590e7d136526a620709d5938017a8840232e87b0aa5  src/sound/player.ts
+
+ RUN  v4.1.12 /home/user/workspace/fade81
+
+ ✓ |unit| tests/livesound.player.test.ts (44 tests) 1361ms
+     ✓ plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57)  367ms
+stdout | tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > is held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night
+E1.01, said on tick 1 while its decode had not landed, was held 30 ticks and started 0 ms into its file, 500 ms behind the night (made-up clock; how that is heard: UNKNOWN)
+
+ ✓ |unit| tests/livesound.demand.test.ts (10 tests) 155ms
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > the whiskey_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick
+MEASURED, whiskey_bottle: 27 "spill" rows on ticks 492 to 518 (0.45 s); drink left the mouth on 251 ticks, to 742; the stream 265 ticks (4.42 s), gain 1.000; pour.end on tick 757, gain 0.377
+
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > the beer_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick
+MEASURED, beer_bottle: 27 "spill" rows on ticks 492 to 518 (0.45 s); drink left the mouth on 221 ticks, to 712; the stream 235 ticks (3.92 s), gain 1.000; pour.end on tick 727, gain 0.377
+
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > drink that stops running for less than POUR.holdSeconds is one pour; for longer it is two, each with its stop row and its end
+MEASURED, still 384 steps: drink ran [[409,951]], a gap of 8 ticks inside it; still 424 steps: [[409,797],[845,991]]
+
+stdout | tests/sound.pour.test.ts > the ranking card picked up and put down > sounds once on the tick a hand takes it, not while it is carried, and once on the tick it is at rest on the table again
+MEASURED, the ranking card: taken on tick 300, let go from 0.12 m on tick 390, at rest on the table on tick 395 (0 "landed" rows of the table's); card.ranking on ticks 300 and 395
+
+stdout | tests/sound.pour.test.ts > the dice shaken in the hand > back and forth at 1.2 m/s, a turn every 3 ticks: dice.shake on the third turn, then not again inside DICE_SHAKE.restSeconds
+MEASURED, the die shaken for 240 ticks from tick 300: dice.shake on ticks 310, 382, 454, 526
+
+ ✓ |unit| tests/sound.pour.test.ts (8 tests) 4645ms
+     ✓ the whiskey_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick  1474ms
+     ✓ the beer_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick  794ms
+     ✓ drink that stops running for less than POUR.holdSeconds is one pour; for longer it is two, each with its stop row and its end  1078ms
+     ✓ a die held still, carried slowly back and forth, or carried fast one way is not shaken  523ms
+ ✓ |unit| tests/livesound.leastfade.test.ts (10 tests) 1306ms
+     ✓ the rise and the fall of a loop with fadeTicks 0 are the same seconds in a clip's mix as on the page  1156ms
+ ❯ |unit| tests/livesound.heldlines.test.ts (0 test)
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, waiting
+{"kind":"extinguisher","mode":"waiting","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, waiting
+{"mode":"waiting","kind":"extinguisher","first":"left","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, loaded
+{"kind":"extinguisher","mode":"loaded","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, loaded
+{"mode":"loaded","kind":"extinguisher","first":"left","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, stopped
+{"kind":"extinguisher","mode":"stopped","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: left first, stopped
+{"mode":"stopped","kind":"extinguisher","first":"left","tick":1777,"blast":{"since":1230,"until":1776},"sources":[{"thing":"bought.2","since":1261,"until":1776}],"asks":[0,5,10,19.600000000000094],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"],[1775,"stop","thing:bought.2","ext.blast"]],"starts":0,"origin":1229,"expected":1.6166666666666671,"wrongTransfer":0.6166666666666671,"stale":2.0166666666666675,"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, waiting
+{"kind":"extinguisher","mode":"waiting","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, waiting
+{"mode":"waiting","kind":"extinguisher","first":"right","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, loaded
+{"kind":"extinguisher","mode":"loaded","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, loaded
+{"mode":"loaded","kind":"extinguisher","first":"right","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, stopped
+{"kind":"extinguisher","mode":"stopped","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > extinguisher: right first, stopped
+{"mode":"stopped","kind":"extinguisher","first":"right","tick":1777,"blast":{"since":1230,"until":1776},"sources":[{"thing":"bought.1","since":1261,"until":1776}],"asks":[0,5,10,19.600000000000094],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"],[1775,"stop","thing:bought.1","ext.blast"]],"starts":0,"origin":1229,"expected":1.6166666666666671,"wrongTransfer":0.6166666666666671,"stale":2.0166666666666675,"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, waiting
+{"kind":"hairspray","mode":"waiting","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, waiting
+{"mode":"waiting","kind":"hairspray","first":"left","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.2"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, loaded
+{"kind":"hairspray","mode":"loaded","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, loaded
+{"mode":"loaded","kind":"hairspray","first":"left","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.2"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, stopped
+{"kind":"hairspray","mode":"stopped","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: left first, stopped
+{"mode":"stopped","kind":"hairspray","first":"left","tick":1797,"blast":null,"asks":[0,5,10,19.933333333333408],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"],[1795,"stop","thing:bought.2","spray.stream"]],"starts":0,"origin":1309,"expected":0.6166666666666671,"wrongTransfer":1.6166666666666671,"stale":2.216666666666667,"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, waiting
+{"kind":"hairspray","mode":"waiting","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, waiting
+{"mode":"waiting","kind":"hairspray","first":"right","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.1"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, loaded
+{"kind":"hairspray","mode":"loaded","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, loaded
+{"mode":"loaded","kind":"hairspray","first":"right","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.1"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, stopped
+{"kind":"hairspray","mode":"stopped","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+stdout | tests/B16400/transfer.test.ts > hairspray: right first, stopped
+{"mode":"stopped","kind":"hairspray","first":"right","tick":1797,"blast":null,"asks":[0,5,10,19.933333333333408],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"],[1795,"stop","thing:bought.1","spray.stream"]],"starts":0,"origin":1309,"expected":0.6166666666666671,"wrongTransfer":1.6166666666666671,"stale":2.216666666666667,"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+ ✓ |unit| tests/B16400/transfer.test.ts (12 tests) 1518ms
+   ✓ extinguisher: left first, waiting  325ms
+stdout | tests/B16393/motor-return.test.ts > moving paid motor, visible: one current-position start at loop phase
+{"mode":"visible","motor":{"thing":"bought.2","since":1201},"tick":1706,"origin":[0.31,0.92,0.3],"current":[0.43,0.96,0.34],"starts":1,"expected":0.9000000000000004,"actual":0.9000000000000004,"pan":[0.43,0.96,0.34]}
+
+stdout | tests/B16393/motor-return.test.ts > moving paid motor, hidden: one current-position start at loop phase
+{"mode":"hidden","motor":{"thing":"bought.2","since":1201},"tick":1706,"origin":[0.31,0.92,0.3],"current":[0.43,0.96,0.34],"starts":1,"expected":0.9000000000000004,"actual":0.9000000000000004,"pan":[0.43,0.96,0.34]}
+
+stdout | tests/B16393/motor-return.test.ts > moving paid motor, player first: one current-position start at loop phase
+{"mode":"player first","motor":{"thing":"bought.2","since":1201},"tick":1706,"origin":[0.31,0.92,0.3],"current":[0.43,0.96,0.34],"starts":1,"expected":0.9000000000000004,"actual":0.9000000000000004,"pan":[0.43,0.96,0.34]}
+
+ ✓ |unit| tests/B16393/motor-return.test.ts (16 tests) 1633ms
+stdout | tests/B16448/pour-return.test.ts > current stream: waiting
+{"mode":"waiting","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+stdout | tests/B16448/pour-return.test.ts > current stream: loaded
+{"mode":"loaded","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+stdout | tests/B16448/pour-return.test.ts > current stream: both
+{"mode":"both","rows":[[660,"play","thing:beer_bottle.0"]],"tick":665,"starts":1,"expected":1.0666666666666667,"offset":1.0666666666666667,"pan":[0.22,1.15,0.35],"owner":[0.22,1.15,0.35]}
+
+stdout | tests/B16448/pour-return.test.ts > current stream: transfer
+{"mode":"transfer","rows":[[660,"play","thing:beer_bottle.0"],[664,"set","thing:whiskey_bottle.0"]],"tick":665,"starts":1,"expected":1.0666666666666667,"offset":1.0666666666666667,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+stdout | tests/B16448/pour-return.test.ts > current stream: paused
+{"mode":"paused","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+stdout | tests/B16448/pour-return.test.ts > current stream: old sip
+{"mode":"old sip","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+ ✓ |unit| tests/B16448/pour-return.test.ts (20 tests) 225ms
+stdout | tests/B16463/delayed.test.ts > a new squeeze after release plays normally from the new row, not the failed one
+{"kind":"extinguisher","path":"fresh","tick":843,"asks":4,"failedAt":10,"deadline":14,"now":14.050000000000201,"rows":[[603,"play"],[841,"stop"],[842,"play"]],"starts":[{"when":4.049999999999991,"offset":1}]}
+
+stdout | tests/B16463/delayed.test.ts > lighter continuously active at completion: one phase-correct start
+{"kind":"lighter","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > lighter released while waiting: honor the writer, including a dropped burning flare
+{"kind":"lighter","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > lighter retry observed waiting: refused hide cannot spend the first start
+{"kind":"lighter","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[601,"play"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > lighter retry observed waiting: refused hide cannot spend the first start
+{"kind":"lighter","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > hairspray continuously active at completion: one phase-correct start
+{"kind":"hairspray","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[613,"play"]],"starts":[{"when":4.033333333333324,"offset":4.8}]}
+
+stdout | tests/B16463/delayed.test.ts > hairspray released while waiting: honor the writer, including a dropped burning flare
+{"kind":"hairspray","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[613,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > hairspray retry observed waiting: refused hide cannot spend the first start
+{"kind":"hairspray","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[613,"play"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > hairspray retry observed waiting: refused hide cannot spend the first start
+{"kind":"hairspray","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[613,"play"]],"starts":[{"when":4.033333333333324,"offset":4.8}]}
+
+stdout | tests/B16463/delayed.test.ts > extinguisher continuously active at completion: one phase-correct start
+{"kind":"extinguisher","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[603,"play"]],"starts":[{"when":4.033333333333324,"offset":4.966666666666667}]}
+
+stdout | tests/B16463/delayed.test.ts > extinguisher released while waiting: honor the writer, including a dropped burning flare
+{"kind":"extinguisher","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[603,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > extinguisher retry observed waiting: refused hide cannot spend the first start
+{"kind":"extinguisher","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[603,"play"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > extinguisher retry observed waiting: refused hide cannot spend the first start
+{"kind":"extinguisher","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[603,"play"]],"starts":[{"when":4.033333333333324,"offset":4.966666666666667}]}
+
+stdout | tests/B16463/delayed.test.ts > flare continuously active at completion: one phase-correct start
+{"kind":"flare","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > flare released while waiting: honor the writer, including a dropped burning flare
+{"kind":"flare","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > flare retry observed waiting: refused hide cannot spend the first start
+{"kind":"flare","path":"hidden","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > flare retry observed waiting: refused hide cannot spend the first start
+{"kind":"flare","path":"visible","tick":843,"asks":4,"failedAt":10,"deadline":14,"now":14.050000000000201,"rows":[[601,"play"]],"starts":[{"when":4.049999999999991,"offset":5.016666666666667}]}
+
+stdout | tests/B16463/delayed.test.ts > clippers continuously active at completion: one phase-correct start
+{"kind":"clippers","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > clippers released while waiting: honor the writer, including a dropped burning flare
+{"kind":"clippers","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"],[841,"stop"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > clippers retry observed waiting: refused hide cannot spend the first start
+{"kind":"clippers","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[601,"play"]],"starts":[]}
+
+stdout | tests/B16463/delayed.test.ts > clippers retry observed waiting: refused hide cannot spend the first start
+{"kind":"clippers","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+stdout | tests/B16463/delayed.test.ts > lighter: losing the original grip while waiting cannot authorize a new hand
+{"kind":"lighter","path":"caught in other hand","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[]}
+
+ ✓ |unit| tests/B16463/delayed.test.ts (17 tests) 571ms
+stdout | tests/B16446/flame.test.ts > stock · between · phase, moving source, one strike and stop
+{"path":"between","source":"thing:lighter","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+stdout | tests/B16446/flame.test.ts > stock · hidden · phase, moving source, one strike and stop
+{"path":"hidden","source":"thing:lighter","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+stdout | tests/B16446/flame.test.ts > stock · waiting · phase, moving source, one strike and stop
+{"path":"waiting","source":"thing:lighter","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+stdout | tests/B16446/flame.test.ts > spare · between · phase, moving source, one strike and stop
+{"path":"between","source":"thing:bought.1","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+stdout | tests/B16446/flame.test.ts > spare · hidden · phase, moving source, one strike and stop
+{"path":"hidden","source":"thing:bought.1","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+stdout | tests/B16446/flame.test.ts > spare · waiting · phase, moving source, one strike and stop
+{"path":"waiting","source":"thing:bought.1","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+ ✓ |unit| tests/B16446/flame.test.ts (20 tests) 411ms
+stdout | tests/both-extinguishers/owner.test.ts > left: a new squeeze extinguishes a flare struck on the transfer tick, even after empty aim
+{"first":"left","transfer":1806,"flareUntil":null,"burn":false}
+{"first":"left","pinA":1801,"pinB":1803,"start":1805,"transfer":1806,"release":1807,"got":[[1801,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1803,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1805,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1805,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1806,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1807,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1807,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: a partial press and overlap keep the old owner; only its release transfers the loop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1209,"release":1211,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1211,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1211,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: stale spare cannot take the loop or swallow the last stop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: broken spare cannot take the loop or swallow the last stop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: untracked spare cannot take the loop or swallow the last stop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: stale owner yields to the other working horn, not to a closed return
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: broken owner yields to the other working horn, not to a closed return
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: untracked owner yields to the other working horn, not to a closed return
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: a new squeeze extinguishes a flare struck on the transfer tick, even after empty aim
+{"first":"right","transfer":1806,"flareUntil":null,"burn":false}
+{"first":"right","pinA":1801,"pinB":1803,"start":1805,"transfer":1806,"release":1807,"got":[[1801,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1803,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1805,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1805,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1806,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1807,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1807,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: a partial press and overlap keep the old owner; only its release transfers the loop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1209,"release":1211,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1211,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1211,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: stale spare cannot take the loop or swallow the last stop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: broken spare cannot take the loop or swallow the last stop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: untracked spare cannot take the loop or swallow the last stop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: stale owner yields to the other working horn, not to a closed return
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: broken owner yields to the other working horn, not to a closed return
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: untracked owner yields to the other working horn, not to a closed return
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > simultaneous first squeeze: left owns the tie even with right listed first
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1207,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+ ✓ |unit| tests/both-extinguishers/owner.test.ts (17 tests) 153ms
+stdout | tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade
+pour.stream R-L shares 3,8,14,20,29,36 [
+  [33m-0.7849573928117556[39m,
+  [33m0.858630734458157[39m,
+  [33m0.7733003311687346[39m,
+  [33m-0.8347036579915285[39m,
+  [33m0.8164089920180166[39m,
+  [33m0.8164089938678697[39m
+] steady 8536187b8df3b6eecd033b11e536f37aee2abfe774cc016c97125cd49f8a9797 moving 0884fe4aa51498c24d72993ec3af53b19364f662118b65d42f76c41c22e9cdeb
+
+stdout | tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade
+ext.blast R-L shares 3,8,14,20,29,36 [
+  [33m-0.6154229964649209[39m,
+  [33m0.7874863516803778[39m,
+  [33m0.6154229944152406[39m,
+  [33m-0.7583887982624777[39m,
+  [33m0.7368368642204496[39m,
+  [33m0.7368368665232364[39m
+] steady 11b966991ba8fcd267f506ba8dd8fbe04f43e5fefa8fc523f55d324a07dc9540 moving fc9135b89e9f242f7a0cceb523f735500b0658bd59c1b02b234d9ca7f1005505
+
+ ✓ |unit| tests/B16270/flow.test.ts (4 tests) 1071ms
+   ✓ pour: moves on either side of the handoff, including the pour hold, and freezes the fade  595ms
+   ✓ blast: moves on either side of the handoff, including the pour hold, and freezes the fade  448ms
+stdout | tests/both-extinguishers/swap.test.ts > left to right: same-tick switch of primed horns, one keyed loop, final stop and thaw
+{"first":"left","second":"right","start":1203,"swap":1213,"release":1394,"rows":[[1203,"ext.start","play",-0.27],[1203,"ext.blast","play",-0.27],[1394,"ext.blast","stop",0.27],[1394,"ext.end","play",0.27]]}
+
+stdout | tests/both-extinguishers/swap.test.ts > right to left: same-tick switch of primed horns, one keyed loop, final stop and thaw
+{"first":"right","second":"left","start":1203,"swap":1213,"release":1394,"rows":[[1203,"ext.start","play",0.27],[1203,"ext.blast","play",0.27],[1394,"ext.blast","stop",-0.27],[1394,"ext.end","play",-0.27]]}
+
+ ✓ |unit| tests/both-extinguishers/swap.test.ts (2 tests) 159ms
+stdout | tests/B16681/flow-stop.test.ts > blast: only the live flow follows the moving source after STOP
+{"id":"ext.blast","start":1205,"rows":[[0,"play","thing:bought.1"],[12,"set","thing:bought.2"],[36,"stop","thing:bought.2"],[37,"play","thing:bought.2"]],"last":[0.05399999999999984,0.98,0.24],"tail":[{"i":36,"tankOrBottle":[0.04799999999999984,0.98,0.24],"old":[0.05399999999999984,0.98,0.24]},{"i":37,"tankOrBottle":[0.04199999999999984,0.98,0.24],"old":[0.05399999999999984,0.98,0.24]},{"i":38,"tankOrBottle":[0.035999999999999845,0.98,0.24],"old":[0.05399999999999984,0.98,0.24]}],"starts":2,"stopAt":0.666666666666667}
+
+stdout | tests/B16681/flow-stop.test.ts > stream: only the live flow follows the moving source after STOP
+{"id":"pour.stream","start":300,"rows":[[0,"play","thing:whiskey_bottle.0"],[12,"set","thing:beer_bottle.0"],[36,"stop",null]],"last":[0.10399999999999981,1.15,0.35],"tail":[{"i":36,"tankOrBottle":[0.09799999999999981,1.15,0.35],"old":[0.10399999999999981,1.15,0.35]},{"i":37,"tankOrBottle":[0.0919999999999998,1.15,0.35],"old":[0.10399999999999981,1.15,0.35]},{"i":38,"tankOrBottle":[0.0859999999999998,1.15,0.35],"old":[0.10399999999999981,1.15,0.35]}],"starts":1,"stopAt":0.666666666666667}
+
+ ✓ |unit| tests/B16681/flow-stop.test.ts (2 tests) 205ms
+stdout | tests/sound.pourmiss.test.ts > a pour that misses every glass > the whiskey tipped over no glass: the drink lands wet, no glass gains, and the sound is the stream and its end alone
+MEASURED night.later seed 1987: drink left the bottle on 251 ticks (492 to 742), landed wet on 251 ticks (492 to 742) on felt; sound rows: 492 play pour.stream; 757 stop pour.stream; 757 play pour.end
+
+ ✓ |unit| tests/sound.pourmiss.test.ts (1 test) 1522ms
+     ✓ the whiskey tipped over no glass: the drink lands wet, no glass gains, and the sound is the stream and its end alone  1520ms
+ ✓ |unit| tests/livesound.looprows.test.ts (126 tests) 95492ms
+     ✓ buy.card: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1195ms
+     ✓ buy.short: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  3123ms
+     ✓ buy.again: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1237ms
+     ✓ buy.lighter: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  783ms
+     ✓ buy.whiskey_bottle: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  808ms
+     ✓ buy.glass: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  717ms
+     ✓ buy.beer: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  710ms
+     ✓ buy.dice: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  804ms
+     ✓ buy.peanuts: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  741ms
+     ✓ buy.darts: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  689ms
+     ✓ buy.ball: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  680ms
+     ✓ buy.quarters: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  715ms
+     ✓ buy.camera: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  754ms
+     ✓ buy.boombox: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  678ms
+     ✓ buy.hairspray: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  668ms
+     ✓ buy.flare: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  651ms
+     ✓ buy.firecrackers: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  726ms
+     ✓ buy.bottle_rocket: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  665ms
+     ✓ buy.extinguisher: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  692ms
+     ✓ buy.clippers: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  755ms
+     ✓ buy.tonic: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  776ms
+     ✓ use.lighter.flame.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  725ms
+     ✓ use.lighter.flame.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  781ms
+     ✓ use.lighter.flame.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  831ms
+     ✓ use.darts.bull: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  821ms
+     ✓ use.darts.hit.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  723ms
+     ✓ use.darts.hit.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  724ms
+     ✓ use.darts.hit.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  761ms
+     ✓ use.ball.catch.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  755ms
+     ✓ use.ball.catch.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  689ms
+     ✓ use.ball.head.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  669ms
+     ✓ use.ball.hit.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  670ms
+     ✓ use.ball.hit.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  730ms
+     ✓ use.ball.hit.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  652ms
+     ✓ use.quarters.hit.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  869ms
+     ✓ use.quarters.hit.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  954ms
+     ✓ use.quarters.hit.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  844ms
+     ✓ use.camera.shot.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  805ms
+     ✓ use.camera.shot.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  853ms
+     ✓ use.camera.shot.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  913ms
+     ✓ use.boombox.play: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1000ms
+     ✓ use.boombox.stop: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1225ms
+     ✓ use.hairspray.spray.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  788ms
+     ✓ use.hairspray.spray.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  727ms
+     ✓ use.hairspray.spray.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  708ms
+     ✓ use.hairspray.fire: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  924ms
+     ✓ use.hairspray.fire.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1063ms
+     ✓ use.hairspray.fire.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  973ms
+     ✓ use.hairspray.fire.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1136ms
+     ✓ use.flare.strike: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1312ms
+     ✓ use.firecrackers.string: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  953ms
+     ✓ use.firecrackers.single.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  813ms
+     ✓ use.firecrackers.single.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  733ms
+     ✓ use.firecrackers.single.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  728ms
+     ✓ use.bottle_rocket.launch: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  936ms
+     ✓ use.bottle_rocket.spent: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1088ms
+     ✓ use.extinguisher.blast.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  818ms
+     ✓ use.extinguisher.blast.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  800ms
+     ✓ use.extinguisher.blast.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  867ms
+     ✓ use.clippers.mullet.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1037ms
+     ✓ use.clippers.mustache.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  902ms
+     ✓ use.clippers.hair.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  904ms
+     ✓ use.clippers.sides.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  836ms
+     ✓ use.clippers.bald.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  800ms
+     ✓ use.clippers.newhair.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1362ms
+     ✓ use.clippers.skin.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  822ms
+     ✓ use.clippers.skin.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  804ms
+     ✓ use.clippers.skin.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  845ms
+     ✓ use.tonic.grow.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  801ms
+     ✓ use.tonic.grow.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1463ms
+     ✓ use.tonic.grow.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1528ms
+     ✓ use.tonic.nothing.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1138ms
+     ✓ use.tonic.nothing.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  790ms
+     ✓ use.tonic.nothing.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  730ms
+     ✓ use.tonic.shuffle: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  6609ms
+     ✓ hands.slap.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  374ms
+     ✓ hands.slap.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  361ms
+     ✓ hands.slap.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  373ms
+     ✓ hands.fist.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  374ms
+     ✓ hands.fist.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  378ms
+     ✓ hands.fist.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  368ms
+     ✓ hands.pat.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  356ms
+     ✓ hands.pat.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  366ms
+     ✓ hands.pat.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  365ms
+     ✓ hands.drink.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  843ms
+     ✓ hands.drink.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  731ms
+     ✓ hands.drink.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  734ms
+     ✓ hands.hair.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  329ms
+     ✓ hands.hair.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  331ms
+     ✓ hands.hair.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1008ms
+     ✓ hands.head.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  392ms
+     ✓ hands.jacket.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  339ms
+     ✓ hands.peanut.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  770ms
+     ✓ hands.peanut.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  732ms
+     ✓ hands.peanut.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  867ms
+     ✓ hands.cards.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  340ms
+     ✓ hands.cards.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  365ms
+     ✓ hands.cards.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  328ms
+     ✓ hands.cash.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  326ms
+     ✓ hands.cash.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  338ms
+     ✓ hands.cash.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  326ms
+     ✓ hands.throw.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  774ms
+     ✓ hands.throw.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  775ms
+     ✓ hands.throw.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  725ms
+     ✓ hands.cutter.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  308ms
+     ✓ hands.cutter.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  317ms
+     ✓ hands.cutter.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  380ms
+     ✓ hands.grab.cigar.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  315ms
+     ✓ hands.grab.toothpick.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  330ms
+     ✓ hands.grab.chain.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  330ms
+     ✓ hands.grab.glass.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  328ms
+     ✓ hands.grab.glass.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  326ms
+     ✓ hands.grab.glass.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  321ms
+     ✓ hands.grab.cards.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  324ms
+     ✓ hands.grab.cards.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  369ms
+     ✓ hands.grab.cards.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  333ms
+     ✓ hands.grab.money.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  321ms
+     ✓ hands.grab.money.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  317ms
+     ✓ hands.grab.money.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  311ms
+     ✓ temper.sal.2: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  420ms
+     ✓ temper.vince.2: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  417ms
+     ✓ temper.donnie.2: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  435ms
+     ✓ temper.sal.3: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  652ms
+     ✓ temper.vince.3: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  1030ms
+     ✓ temper.donnie.3: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  587ms
+stdout | tests/both-extinguishers/cues.test.ts > left first: no loop edge on a same-tick switch, stop and tail only on final release
+{"first":"left","reverse":false,"a":[-0.27,0.98,0.24],"b":[0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[-0.27,0.98,0.24]],[1203,"ext.pin","play",[0.27,0.98,0.24]],[1205,"ext.start","play",[-0.27,0.98,0.24]],[1205,"ext.blast","play",[-0.27,0.98,0.24]],[1225,"ext.blast","stop",[0.27,0.98,0.24]],[1225,"ext.end","play",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > left first, reversed list=false: both pins and the initial and final edges use their own tank
+{"first":"left","reverse":false,"a":[-0.27,0.98,0.24],"b":[0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[-0.27,0.98,0.24]],[1203,"ext.pin","play",[0.27,0.98,0.24]],[1205,"ext.start","play",[-0.27,0.98,0.24]],[1205,"ext.blast","play",[-0.27,0.98,0.24]],[1225,"ext.blast","stop",[0.27,0.98,0.24]],[1225,"ext.end","play",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > left first, reversed list=true: both pins and the initial and final edges use their own tank
+{"first":"left","reverse":true,"a":[-0.27,0.98,0.24],"b":[0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[-0.27,0.98,0.24]],[1203,"ext.pin","play",[0.27,0.98,0.24]],[1205,"ext.start","play",[-0.27,0.98,0.24]],[1205,"ext.blast","play",[-0.27,0.98,0.24]],[1225,"ext.blast","stop",[0.27,0.98,0.24]],[1225,"ext.end","play",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > right first: no loop edge on a same-tick switch, stop and tail only on final release
+{"first":"right","reverse":false,"a":[0.27,0.98,0.24],"b":[-0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[0.27,0.98,0.24]],[1203,"ext.pin","play",[-0.27,0.98,0.24]],[1205,"ext.start","play",[0.27,0.98,0.24]],[1205,"ext.blast","play",[0.27,0.98,0.24]],[1225,"ext.blast","stop",[-0.27,0.98,0.24]],[1225,"ext.end","play",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > right first, reversed list=false: both pins and the initial and final edges use their own tank
+{"first":"right","reverse":false,"a":[0.27,0.98,0.24],"b":[-0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[0.27,0.98,0.24]],[1203,"ext.pin","play",[-0.27,0.98,0.24]],[1205,"ext.start","play",[0.27,0.98,0.24]],[1205,"ext.blast","play",[0.27,0.98,0.24]],[1225,"ext.blast","stop",[-0.27,0.98,0.24]],[1225,"ext.end","play",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > right first, reversed list=true: both pins and the initial and final edges use their own tank
+{"first":"right","reverse":true,"a":[0.27,0.98,0.24],"b":[-0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[0.27,0.98,0.24]],[1203,"ext.pin","play",[-0.27,0.98,0.24]],[1205,"ext.start","play",[0.27,0.98,0.24]],[1205,"ext.blast","play",[0.27,0.98,0.24]],[1225,"ext.blast","stop",[-0.27,0.98,0.24]],[1225,"ext.end","play",[-0.27,0.98,0.24]]]}
+
+ ✓ |unit| tests/both-extinguishers/cues.test.ts (6 tests) 160ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.heldlines.test.ts [ tests/livesound.heldlines.test.ts ]
+Error: Cannot find module '../pipeline/sound/lib/heldnight.mjs' imported from /home/user/workspace/fade81/tests/livesound.heldlines.test.ts
+ ❯ tests/livesound.heldlines.test.ts:39:1
+     37| import { beforeAll, describe, expect, it } from "vitest";
+     38| // @ts-expect-error plain .mjs module, no types
+     39| import { heldNight, laterLines } from "../pipeline/sound/lib/heldnight…
+       | ^
+     40| import { startNight } from "../src/capture/worldtake";
+     41| import { clockNumbers, config } from "../src/core/config";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  315 passed (315)
+   Start at  15:59:30
+   Duration  126.90s (transform 3.83s, setup 0ms, import 13.50s, tests 110.59s, environment 2ms)
+
+
+real	2m9.176s
+user	2m41.642s
+sys	0m5.771s
+vitest=1
+Mon Dec 21 16:01:37 UTC 2026 free=13949001728 growth=1073741824
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m9.132s
+user	0m29.118s
+sys	0m4.176s
+typecheck=0
+
+real	2m18.389s
+user	3m10.800s
+sys	0m9.998s
+exit=1
