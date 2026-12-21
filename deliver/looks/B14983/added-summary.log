@@ -1,0 +1,237 @@
+Mon Dec 21 00:03:44 UTC 2026
+ ✓  unit  tests/opener-release-reach/night.test.ts > opener release, left retake at rest, release and physical ante 13713ms
+ ✓  unit  tests/opener-release-reach/night.test.ts > opener release, right retake at rest, release and physical ante 11045ms
+ ✓  unit  tests/rank-arm/night.test.ts > left ranking: from seated, F, reverse, drag, HOME, deliberate ante 7086ms
+ ✓  unit  tests/rank-arm/night.test.ts > left ranking: E held, F, reverse, drag, HOME, deliberate ante 6188ms
+ ✓  unit  tests/rank-arm/night.test.ts > right ranking: from seated, F, reverse, drag, HOME, deliberate ante 5427ms
+ ✓  unit  tests/rank-arm/night.test.ts > right ranking: E held, F, reverse, drag, HOME, deliberate ante 6747ms
+ ✓  unit  tests/keys-peanut-b14916/offer.test.ts > one paid peanut during the keys decision, one return and one settled ring 24749ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > left tab 5207ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > left blur 3685ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > left E-tab 3649ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > left E-blur 3610ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > left E-blur-rising 3237ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > left blur-empty 2155ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > left blur-opening 2967ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > right tab 3414ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > right blur 3172ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > right E-tab 4700ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > right E-blur 3505ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > right E-blur-rising 3445ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > right blur-empty 2020ms
+ ✓  unit  tests/rank-interrupt/night.test.ts > right blur-opening 2746ms
+ ✓  unit  tests/use-matrix-b14857/ball.test.ts > the first paid ball keeps its Sal hit when the same controller releases another paid ball in flight 6769ms
+ ✓  unit  tests/comeback-b14923/douse.test.ts > flare at showdown: douse before payout and deal again 6337ms
+ ✓  unit  tests/comeback-b14923/douse.test.ts > hairspray at showdown: douse before payout and deal again 4946ms
+ ✓  unit  tests/use-matrix-b14857/receipts.test.ts > one release: the first paid dart is caught on the control schedule 3614ms
+ ✓  unit  tests/use-matrix-b14857/receipts.test.ts > same: preserve the first dart receipt after another paid dart is released 1591ms
+ ✓  unit  tests/use-matrix-b14857/receipts.test.ts > earlier: preserve the first dart receipt after another paid dart is released 1277ms
+ ✓  unit  tests/paid-peanut-b14895/live.test.ts > same paid nut, same real hit and same C6 return despite the second release 7903ms
+ ✓  unit  tests/paid-peanut-b14895/live.test.ts > dropping another paid nut cannot manufacture a hit 2644ms
+ ✓  unit  tests/dealt-drift-b14866/approach.test.ts > hovering over the house card leaves all five dealt cards undisturbed 4652ms
+ ✓  unit  tests/dealt-drift-b14866/approach.test.ts > taking the house card crosses above the dealt row without a shove or a wager 3884ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a later ball and a banked ball can each hit once on the same tick 7ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a later dart and a banked ball can each hit once on the same tick 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a real table bounce before Sal does not spend the throw 7ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > simultaneous left and right grips, independent replies and exact expiry 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a tracked still drop under gravity is not a throw, even if nudged into a man 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a soft physical release remains a throw even with a still final sample 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a returned ball is not a second player throw, even though the table assigns it back to You 4ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: missing grip 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: wrong side 1ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: pickup changed 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: uid changed 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: untracked 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: tracking jump 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: recovery 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: correction 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: sent 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: no release 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: held elsewhere 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > rejects an unproven launch: stale release 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: away 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: path 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: rest 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: asleep 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: owner 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: reset 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > a cancelled flight cannot restart from lastHeld: expired 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > regripping with the other hand cancels the first launch; only the new release counts 0ms
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts > does not give ordinary room items a paid flight 1ms
+ ✓  unit  tests/ball-answer-b14927/answer.test.ts > another Donnie moment with the same stamp does not spend the catch 5ms
+ ✓  unit  tests/ball-answer-b14927/answer.test.ts > a catch line only belongs to its cause, not another ball held at the same time 4ms
+ ✓  unit  tests/ball-answer-b14927/answer.test.ts > a late previous throw cannot spend a new catch; older unstamped recordings keep the moment 8ms
+ ✓  unit  tests/ball-answer-b14927/answer.test.ts > unrelated speech postpones silence, cut lines and sounds do not, the cap stands 4ms
+ ✓  unit  tests/ball-answer-b14927/answer.test.ts > Donnie keeps the paid ball through his flare remark and throws it back after the catch reply 6279ms
+SUMMARY77 {"tier":"rough","held":1899,"exit":1971,"floor":2010,"pick":2062,"origin":[-0.9720703851541513,0.003,0.4030652087454243],"pickups":1,"firstTouch":2060,"air":2122,"rest":2151,"peakCash":0.017828011345943973,"peakR":0.02925046230612127,"peakL":0.007795195539207968,"miss":0,"minY":0.002999959856668859,"before":"[11,{\"actor\":\"You\",\"what\":\"turn\"},4,19,19]","skipped":[]}
+ ✓  unit  tests/B14977/precontact.test.ts > Vince actually picks up the ten before it rises: rough 4834ms
+SUMMARY77 {"tier":"film","held":1899,"exit":1971,"floor":2010,"pick":2062,"origin":[-0.9720703851541513,0.003,0.4030652087454243],"pickups":1,"firstTouch":2060,"air":2122,"rest":2151,"peakCash":0.017828011345943973,"peakR":0.02920748361730612,"peakL":0.007795195539207968,"miss":0,"minY":0.0029999608387032348,"before":"[11,{\"actor\":\"You\",\"what\":\"turn\"},4,19,19]","skipped":[]}
+ ✓  unit  tests/B14977/precontact.test.ts > Vince actually picks up the ten before it rises: film 3508ms
+ ✓  unit  tests/opener-cross-carry-b14883/trajectory.test.ts > clear opener drag, left retake: sightline, arm and landing 8176ms
+ ✓  unit  tests/opener-cross-carry-b14883/trajectory.test.ts > clear opener drag, right retake: sightline, arm and landing 5584ms
+ ✓  unit  tests/dice-recheck-b14841/launch.test.ts > right, room dice: a real hit is heard once through the next hand's first turn 7643ms
+ ✓  unit  tests/dice-recheck-b14841/launch.test.ts > right, same room swing: tracking loss on the release sample aborts both dice 2193ms
+ ✓  unit  tests/dice-recheck-b14841/launch.test.ts > left, paid: tracking loss AFTER launch does not cancel a companion-only impact 2334ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > records the striker, once per man per grip, in either order 9ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > separate grips of the same pair released on the same tick count independently 1ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > a retained throwTick is not a throw after rest, regrip or a slow put-down 4ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > a later real grip, even reversed, can be heard again 1ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > a launched mate survives the primary's rest and a later unrelated release 1ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > regripping the striker cancels it but not the other die in flight 1ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects unheld 1ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects loss 1ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects other order 1ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects missing pair 1ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects wrong tick 0ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects primary stopped 0ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects mate stopped 0ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects away 1ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects path 0ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects reheld 0ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects stale 4ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects future 0ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts > rejects expired 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > one less physical piece, same loose order, concurrent purchase untouched 6ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > neither an occluder nor one good reading permits a visible or uncertain sweep 1ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > a regrip followed by a quiet drop cannot reuse the old launch 1ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: opening 1ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: playing 1ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: finished 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: stock 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: missedGrip 1ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: missing 1ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: unserved 1ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: serving 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: justServed 1ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: actor 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: pending 1ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: matePending 1ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: newGrip 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: held 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: otherHand 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: kept 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: eviction 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: takeOff 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: jolt 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: return 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: otherPair 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: otherLaunch 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: missingPrimary 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: bothFallen 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: reversed 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: sawRestNow 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: fellLater 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: stillRolling 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: spinning 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: path 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: unsettledMate 0ms
+ ✓  unit  tests/dice-tidy-b14946/guards.test.ts > preserves both dice: oldLanding 0ms
+ ✓  unit  tests/shop-release-intent/drop.test.ts > releasing a different grip across the print is not an index tap 4203ms
+ ✓  unit  tests/ball-tidy-b14935/live.test.ts > one paid and picked-up pink ball: a free drop, no contact, hidden gap, second ante 8333ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > releases one loose slot, not a delivery, stock, a held ball or another order on the felt 6ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > requires a real hand gap and two good views fully outside the ball plus margin 1ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: waking 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: rolling 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: spinning 1ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: path 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: air 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: actor 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: grip 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: hand 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: pickup 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: command 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: gift 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: unowned 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: missing 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: wrongOrder 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: wrongItem 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: notDelivered 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: heldPrice 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: serving 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: actorReach 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: takeOff 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: taken 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: gone 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: catchRequest 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: caught 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: back 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: kept 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: jolt 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: script 0ms
+ ✓  unit  tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: rocketReturn 0ms
+ ✓  unit  tests/dice-tidy-b14946/live.test.ts > paid pair off Sal: only the floor companion leaves in an unseen hand gap 18622ms
+ ✓  unit  tests/dice-stamp-b14959/launch.test.ts > after a real pair launch led by primary the primary may be put back alone 16ms
+ ✓  unit  tests/dice-stamp-b14959/launch.test.ts > after a real pair launch led by companion the primary may be put back alone 3ms
+ ✓  unit  tests/dice-stamp-b14959/launch.test.ts > does not mistake two simultaneous individual releases for one paired launch 3ms
+ ✓  unit  tests/dice-stamp-b14959/launch.test.ts > a separate new throw of the primary must finish before the companion can go 3ms
+ ✓  unit  tests/dice-stamp-b14959/launch.test.ts > the fallen piece's own direct regrip cancels the witness 6ms
+ ✓  unit  tests/dice-stamp-b14959/launch.test.ts > the fallen piece's own beside regrip cancels the witness 5ms
+ ✓  unit  tests/dice-stamp-b14959/launch.test.ts > serializes the actual primary launch, not an inferred pairing 2ms
+ ✓  unit  tests/dice-stamp-b14959/launch.test.ts > serializes the actual companion launch, not an inferred pairing 2ms
+ ✓  unit  tests/dice-stamp-b14959/launch.test.ts > serializes the actual split launch, not an inferred pairing 2ms
+ ✓  unit  tests/dice-stamp-b14959/launch.test.ts > a stale witness cannot use the unmarked-flight compatibility rule 2ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > hears an immediate impact only once, even with repeated reads 6ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > a second grip need not be empty at first impact; each dart retains its own launch 1ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: no prior grip 1ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: wrong pickup 1ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: loss 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: recovering 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: correction 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: sent 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: handoff 1ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: replacement 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: stale 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: untracked grip 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: no release 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: regrip 1ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: rest 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: floor 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: away 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: path 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: wall 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: land 1ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: reset 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: expired 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > a new release after regrip starts a different flight, including the exact expiry boundary 0ms
+ ✓  unit  tests/empty-approach/guide.test.ts > keeps the empty right wrist on the arm through the leaned extinguisher pickup 4939ms
+ ✓  unit  tests/empty-approach/guide.test.ts > keeps the empty left wrist on the arm through the leaned extinguisher pickup 2966ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: missing sale 6ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: wrong sale 1ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: late sale 1ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: wrong bowl 1ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: wrong uid 1ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: missing source 0ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: later withdrawal 0ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: missing grip 0ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: tracking lost 1ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: wrong side 1ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: wrong grip 0ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: still 1ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: landed 1ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: expired 0ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: reset 1ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > no throw from a stale or unproved paid release: returned 0ms
+ ✓  unit  tests/paid-peanut-b14895/receipt.test.ts > a regrip cancels the first flight; only a new moving release can count, once 2ms
+ ✓  unit  tests/dice-twin/throw.test.ts > control: the primary hits Donnie and the shop answers once 3383ms
+ ✓  unit  tests/dice-twin/throw.test.ts > the bought companion alone hits Donnie: the same throw is heard once 2038ms
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > tracked left: case close to seated wrap 594ms
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > tracked right: case close to seated wrap 126ms
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > controller left: case close to seated wrap 101ms
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > controller right: case close to seated wrap 54ms
+ ✓  unit  tests/case-placement/opener.test.ts > a left-hand vertical opener drop clear of the house card stays put 365ms
+ ✓  unit  tests/case-placement/opener.test.ts > a right-hand vertical opener drop clear of the house card stays put 23ms
+ ✓  unit  tests/case-placement/opener.test.ts > a genuine overlap still slides off the house card 41ms
+ ✓  unit  tests/B14977/reservation.test.ts > the last floor sample still belongs to the player; the wrist withdraws without the ten 10ms
+ ✓  unit  tests/B14977/reservation.test.ts > an occupied right hand does not reserve or delay a normal return 1ms
+ ✓  unit  tests/B14977/reservation.test.ts > only one stack can reserve the right hand 1ms
+ ✓  unit  tests/shop-release-intent/plates.test.ts > left release cannot buy; first fresh stroke can 567ms
+ ✓  unit  tests/shop-release-intent/plates.test.ts > left release cannot back; first fresh stroke can 20ms
+ ✓  unit  tests/shop-release-intent/plates.test.ts > right release cannot buy; first fresh stroke can 18ms
+ ✓  unit  tests/shop-release-intent/plates.test.ts > right release cannot back; first fresh stroke can 17ms
+ ✓  unit  tests/b14979/portrait-mount.test.ts > loads each built portrait once under / before releasing the seat 1151ms
+ ✓  unit  tests/b14979/portrait-mount.test.ts > loads each built portrait once under /site/ before releasing the seat 81ms
+ Test Files  30 passed (30)
+      Tests  229 passed (229)
+   Duration  283.92s (transform 4.53s, setup 0ms, import 23.60s, tests 254.97s, environment 3ms)
+rc=0 sampled minimum bytes free=17601105920
+Mon Dec 21 00:08:31 UTC 2026
