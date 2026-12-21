@@ -133,6 +133,35 @@ export async function run(m:Manifest,blob:(p:string)=>ArrayBuffer,free:()=>numbe
       room.reaches(audio.destination) && (player.master as FakeGain).gain.calls.filter(c=>c.kind==="ramp"&&c.value>0).length===1,"bed/master");
     results.push({codec,id,age:late,capacity,hand,t,route,asked:site.asked,play,calls,offset,level,at,expectedPan,
       next:pan?.at??null,expectedNext:rows().at(-1)?.at,sets:rows().length-1,starts:sources(id).length,lateRows,faults});
+    // Additive checks after all original results. Copy the calls before any control input.
+    if(expectedStart && source && gain && level!==null){
+      const automation=gain.gain.calls.slice();
+      Object.assign(results.at(-1)!,{automation});
+      const ramp=automation.findIndex(c=>c.kind==="ramp");
+      if(late>15){
+        const first=automation[ramp], prior=automation[ramp-1];
+        check(prior?.kind==="set" && prior.value===0 && prior.time===1 &&
+          first?.value===level && first.time===1.05,"seek rise");
+        check(ramp>=0 && !automation.slice(ramp+1).some(c=>c.time<1.05),"interrupted rise");
+      } else check(ramp===-1 && automation.some(c=>c.kind==="set" && c.time===1 && c.value===level),"immediate gain");
+      if(late===60){
+        // Same key/position but a real level change, followed by a separate stop.
+        const changeAt=audio.currentTime;
+        addSound(world,{action:"set",id,key:id,at:pan?.at??null,gain:.5});
+        world.tick++;draw();
+        const changed=gain.gain.value;
+        check(changed===level*.5 && gain.gain.calls.slice(automation.length).some(c=>
+          c.kind==="set" && c.time===changeAt && c.value===changed),"changed gain");
+        audio.advance(1/hz);
+        const stopAt=audio.currentTime;
+        addSound(world,{action:"stop",id,key:id});
+        world.tick++;draw();
+        const extra=gain.gain.calls.slice(automation.length);
+        check(source.stopped===stopAt+.05 && extra.some(c=>c.kind==="ramp" && c.value===0 && c.time===stopAt+.05)
+          && sources(id).length===1,"explicit stop");
+        Object.assign(results.at(-1)!,{changeAt,changed,stopAt,stopped:source.stopped,extra});
+      }
+    }
     stop();sound.standUp();streetDoor(null);
   }
 }
