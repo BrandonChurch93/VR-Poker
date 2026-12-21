@@ -1,0 +1,22 @@
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16028/xr-refused-wake.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+ RUN  v4.1.12 <root>
+
+ ✓ |unit| tests/B16028/xr-refused-wake.test.ts > XR retry of a refused automatic graphics wake only > select reaches resume synchronously once, despite a hidden flat document 7ms
+ ✓ |unit| tests/B16028/xr-refused-wake.test.ts > XR retry of a refused automatic graphics wake only > squeeze reaches resume synchronously once, despite a hidden flat document 2ms
+ ✓ |unit| tests/B16028/xr-refused-wake.test.ts > XR retry of a refused automatic graphics wake only > coalesces a pending gesture retry and only a later action can retry a fresh rejection 2ms
+ ✓ |unit| tests/B16028/xr-refused-wake.test.ts > XR retry of a refused automatic graphics wake only > ignores an unresolved automatic resume even after its nudge microtask 1ms
+ ✓ |unit| tests/B16028/xr-refused-wake.test.ts > XR retry of a refused automatic graphics wake only > leaves a denied first Sit alone 1ms
+ ✓ |unit| tests/B16028/xr-refused-wake.test.ts > XR retry of a refused automatic graphics wake only > leaves a pending first Sit alone 1ms
+ ✓ |unit| tests/B16028/xr-refused-wake.test.ts > XR retry of a refused automatic graphics wake only > does not take an external suspension, even across loss and restore 1ms
+ ✓ |unit| tests/B16028/xr-refused-wake.test.ts > XR retry of a refused automatic graphics wake only > excludes stale, synthetic, nonvisible, off-seat, nonlive, held and desktop input 3ms
+ ✓ |unit| tests/B16028/xr-refused-wake.test.ts > XR retry of a refused automatic graphics wake only > retires action listeners at closing and on native end 6ms
+ ✓ |unit| tests/B16028/xr-refused-wake.test.ts > XR retry of a refused automatic graphics wake only > never revives a disposed clock during a previously bound session 1ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  09:08:23
+   Duration  923ms (transform 576ms, setup 0ms, import 739ms, tests 26ms, environment 0ms)

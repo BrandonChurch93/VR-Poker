@@ -1,0 +1,9 @@
+# B16028 · XR refused wake, start 2
+
+10/10 passed (rc 0) in [the isolated test commit](https://github.com/BrandonChurch93/VR-Poker/commit/41e51dbea4e557cb67a6cab17ac035579edd6f73), tree 3ce9197d8b07ef66ca6b755eb6907b70d5db5e46. The [product-only parent](https://github.com/BrandonChurch93/VR-Poker/commit/10022f4155ab435b97194e4411683b79cea0394c) is directly on R, tree 4b19794d7d4c3c31bf0e69b93fcf40557980fd01. Only src/main.ts, src/capture/api.ts, src/capture/headset.ts and src/sound/visibility.ts differ from [RED](https://github.com/BrandonChurch93/VR-Poker/commit/db4ca2d4fb42fea1bcb49bc302add5e079988997). The [fixture](./xr-refused-wake.test.ts) stayed at SHA256 7888d21846c68865b2fad0562376608801a45fc0214f2d3c52f12597a3b616cf before and after. Clean detached checkout both times.
+
+    npm test -- tests/B16028/xr-refused-wake.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+[Console](./green.txt), checkout root redacted; original SHA256 2af8b9cb3d0c86bcf69ab0329c4e958c08ad1bf1b6906f2f6e95f6a488792f9c. Same checkout dependencies and environment as [RED](./README.md), NO_COLOR=1, VRPOKER_AGENT=joined_shader_operator, VRPOKER_REFERENCE_COPY pointing to out/work/B15998. Dec 21 2026 09:08:21.133013–09:08:24.508289 UTC, 3.375 s elapsed, estimate 10 s, hard group SIGKILL deadline 20 s. Dedicated PGID 5747 verified gone naturally. Free disk 5,537,292,288 → 5,537,284,096 bytes (floor 5,368,709,120), available memory 7,531,204,608 bytes.
+
+Select and squeeze each reached the third resume call synchronously despite the hidden flat tab. The pending retry stayed at 3 calls until a fresh rejection and later action brought the count to 4. All seven controls remained green. This is unit coverage with modeled trusted input, not live stage boot, typecheck, headset activation, browser permission or audible output evidence.
