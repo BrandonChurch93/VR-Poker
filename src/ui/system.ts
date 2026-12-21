@@ -7,10 +7,10 @@ import { readingFocusTarget, stepReadingFocus, type FocusRamp } from "../capture
 import type { ManName } from "../game/events";
 import { clockNumbers, look, type ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
-import { armAim, SLEEVE } from "../hands/sleeve";
+import { armAim, SLEEVE, xrArmPose } from "../hands/sleeve";
 import { add, dot, len, norm, scale, sub, toLocal, toRoom } from "../hands/math";
 import { restPose } from "../hands/poses";
-import { watchSeat } from "../hands/watch-seat";
+import { watchSeat, watchWrist } from "../hands/watch-seat";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
 type ManPose = ReturnType<typeof manPose>;
 import { cardIdOf, pathAt, pathEnd, rowCardPose, startPath } from "../scenes/table/cards";
@@ -394,7 +394,7 @@ export const trialEPlayerObstacles = (
         const sliding = world.things.list.find((t) => t.id === more.slide!.id);
         if (sliding) reachObstacles.push(thingBox(sliding));
       } else if (side === "left" && watchActive) {
-        const ws = watchSeat(h.wrist, c).p;
+        const ws = watchSeat(watchWrist(world, c), c).p;
         reachObstacles.push({
           min: [ws[0] - 0.03, ws[1] - 0.03, ws[2] - 0.03],
           max: [ws[0] + 0.03, ws[1] + 0.03, ws[2] + 0.03],
@@ -418,7 +418,7 @@ export const trialEPlayerObstacles = (
     } else {
       restObstacles.push(...bareHandBoxes(wp, wq));
       if (side === "left") {
-        const ws = watchSeat(h.wrist, c).p;
+        const ws = watchSeat(watchWrist(world, c), c).p;
         restObstacles.push({
           min: [ws[0] - 0.025, ws[1] - 0.025, ws[2] - 0.025],
           max: [ws[0] + 0.025, ws[1] + 0.025, ws[2] + 0.025],
@@ -455,7 +455,7 @@ export const playerHandObstacles = (
     if (!wristOnly) {
       // armAim returns forearm/upper poses in hand-local frame; transform the sleeve's own cross-section
       // (SLEEVE.endHalfWideM x SLEEVE.endHalfDeepM) through wrist.q into room space out to SLEEVE.endM (0.52 m).
-      const aim = armAim(side, h.wrist, c);
+      const aim = armAim(side, xrArmPose(world, h.wrist, c), c);
       const pushRing = (pose: { p: Vec3; q: Quat }, z: number, hw: number, hd: number) => {
         let x0 = Infinity, y0 = Infinity, z0 = Infinity;
         let x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;

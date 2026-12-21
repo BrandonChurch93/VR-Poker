@@ -5,7 +5,7 @@
 // page's watch is (built.ts, clay-pose.ts showClayWatch). Whoever draws a watch on the wrist reads its place HERE, by
 // name, and holds no number of its own:
 //
-//   const seat = watchSeat(world.hands.left.wrist);   // a pose in the room
+//   const seat = watchSeat(watchWrist(world));   // a pose in the room
 //   // seat.p: the middle of the strap's outer face on the back of the arm, under the watch's middle
 //   // seat.q: the sleeve's frame there: +y out of the back of the arm, -z toward the fingers, +z up the arm
 //
@@ -16,7 +16,7 @@
 import { config, type ShowcaseConfig } from "../core/config";
 import type { Pose, Vec3, World } from "../core/world";
 import { add, qMul, rot } from "./math";
-import { CUFF, sleeveAim, shoulderOf } from "./sleeve";
+import { CUFF, sleeveAim, shoulderOf, xrArmPose, type ArmPose } from "./sleeve";
 
 export const WATCH_SEAT = {
   /** The bone the seat rides (clay-pose.ts): the sleeve's, which stands where the wrist is and turns by the wrist's bend. */
@@ -39,6 +39,12 @@ export const WATCH_SEAT = {
   strapWidthMm: 17.5,
   strapThickMm: 3.0,
 } as const;
+
+/** The strap follows the presented XR forearm, including a wrist still catching up. */
+export const watchWrist = (world: Readonly<World>, c: ShowcaseConfig = config): ArmPose => {
+  const { left, more } = world.hands;
+  return xrArmPose(world, more?.bodyWithHead && more.left?.shown ? more.left.shown : left.wrist, c);
+};
 
 /** The seat's pose in the room for the left wrist's pose: where the strap's back is and how it is turned, on this frame. */
 export const watchSeat = (wrist: Pose, c: ShowcaseConfig = config): Pose => {

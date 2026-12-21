@@ -3,7 +3,7 @@
 // Moves focus smoothly to the target within 0.2 s and back to config/look.json's base focusM
 // within 0.2 s when lowered or looked away from. Headset rendering (drawHeadset) never uses the lens.
 import type { Quat, Vec3, World } from "../core/world";
-import { WATCH_SEAT, watchSeat } from "../hands";
+import { WATCH_SEAT, watchSeat, watchWrist } from "../hands/watch-seat";
 import { kindOf } from "../scenes/table/kinds";
 import { helpOnWrist } from "../ui/help";
 
@@ -128,7 +128,7 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
         }
       }
       if (u.watchUp) {
-        const seat = watchSeat(wrist);
+        const seat = watchSeat(watchWrist(world));
         const dialY = WATCH_SEAT.dialAboveSeatMm / 1000;
         const r = WATCH_SEAT.dialDiameterMm / 2000;
         corners.push(
@@ -148,7 +148,7 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
         consider(hDepth, 0.85, corners);
       }
     } else {
-      const seat = watchSeat(wrist);
+      const seat = watchSeat(watchWrist(world));
       const dialY = WATCH_SEAT.dialAboveSeatMm / 1000;
       const r = WATCH_SEAT.dialDiameterMm / 2000;
       const center = worldPt(seat.p, seat.q, [0, dialY, 0]);

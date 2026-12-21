@@ -18,10 +18,11 @@ import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, s
 import { releaseHold } from "./release";
 import { emptyHandsMore, type HandMore, type HandsMore, type HeldBackBy, type ManPart } from "./state";
 import { farFromSpot, touchedSpot, watchSpots } from "./watch";
+import { watchWrist } from "./watch-seat";
 import { landPad, lyingCards, overThing, struckThing } from "./bare";
 import { handsTuning as T } from "./tuning";
 import { BOUND, REACH, STROKE_BACK, isBodied } from "./reach";
-import { headLean, shoulderOf, SLEEVE } from "./sleeve";
+import { headLean, shoulderOf, SLEEVE, xrArmPose } from "./sleeve";
 
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
@@ -1365,7 +1366,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const tip = handPoints("right", world.hands.right.wrist, world.hands.right.pinch, world.hands.right.curl).tips[1];
     let touching: string | null = null;
     if (tracked && (w.up || w.waitForClear || returning)) {
-      const spot = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen, left.wrist);
+      const seat = watchWrist(world, ctx.config);
+      const local = toLocal(left.wrist, tip);
+      const spot = touchedSpot(ctx.config, local, world.ui.helpOpen, seat, seat.p === left.wrist.p ? local : toLocal(seat, tip));
       // A raised dial can still have a folded or unfolding card. Keep testing the
       // standing pads for withdrawal, but never arm a hold through the animation.
       const fold = world.ui.helpFold;
@@ -1382,7 +1385,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         if (w.up && !more.right.recoveryStep && world.hands.right.holds === null &&
             inputs.hands.left?.joints?.length === 25 * 7 && r?.joints?.length === 25 * 7) {
           const measured = jointPlace(r.joints, JOINT["index-finger-tip"]);
-          const dial = more.left.real;
+          const dial = xrArmPose(world, more.left.real, ctx.config);
           if (finiteBounded3(measured)) {
             const actual = touchedSpot(ctx.config, toLocal(dial, measured), world.ui.helpOpen, dial);
             const pointing = r.pinch <= T.releasePinch && r.curl?.[1] <= T.releaseFist;
