@@ -1,0 +1,354 @@
+Mon Dec 21 12:40:20 UTC 2026
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+d4c7d5548685727b871323cc0338c17e9c107136
+2c861e3e4d380fff8f2c538006f79ad778b08cd7
+147304cac69ca05aa5fd076564d2e35766d519023705cb2f4c101afe16eae993  src/scenes/table/bought.ts
+8cddc983e5bb8f315e7eeee89919aabfaa5cff0f93976293a1715d487470ff8a  tests/B16369/plan.test.ts
+bff165e31e813cd9c9af3c80902c1c2a110a37ee9480cf1350c06f369fbfaa8d  tests/B16369/service.test.ts
+06bc618b4b6b23b8b109c1d351f7faf16cb4bcafcda414efd2f87a4ea459641f  tests/table.bought.test.ts
+e3604617a1e0a6986593362a9a15c3170837434741be73e635c346784a1b61ab  tests/table.serve.promises.test.ts
+375549931ccf812b92aad962c524dffc35bee914a216d4aa7b2f93a33b677555  tests/table.serve.places.test.ts
+6733b6f34497173dee40ed596f9e684fb1e216caeef56c56dd906232e730c10d  tests/shop.tapedoor.test.ts
+8e4dcbc9a75eede3ac0bad1ecd2105d082c7a9cd14166b3b5a0146b00618be59  tests/shop.kinds.test.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8544108544 17583693824  33% /
+
+ RUN  v4.1.12 <workspace>
+
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > has things on the felt to keep clear of 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > lighter: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 5ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > whiskey_bottle: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > glass: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > beer: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > dice: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 4ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > peanuts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > darts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 6ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > ball: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > quarters: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > camera: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > boombox: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 8ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > hairspray: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > flare: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > firecrackers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > bottle_rocket: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > extinguisher: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > clippers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > tonic: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > lighter: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > whiskey_bottle: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > glass: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > beer: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > dice: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > peanuts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > darts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > ball: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > quarters: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > camera: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > boombox: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > hairspray: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > flare: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > firecrackers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > bottle_rocket: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > extinguisher: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > clippers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > tonic: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > lighter: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > whiskey_bottle: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > glass: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > beer: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > dice: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > peanuts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > darts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > ball: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > quarters: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > camera: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > boombox: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > hairspray: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > flare: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > firecrackers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > bottle_rocket: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > extinguisher: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > clippers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on T's table at the start of a night > tonic: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > has things on the felt to keep clear of 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > lighter: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > whiskey_bottle: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > glass: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > beer: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > dice: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > peanuts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > darts: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 5ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > ball: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > quarters: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > camera: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > boombox: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > hairspray: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 3ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > flare: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > firecrackers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > bottle_rocket: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > extinguisher: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > clippers: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > tonic: each landed thing is clear of every other thing at rest and of the others of its order (promise 1) 2ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > lighter: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > whiskey_bottle: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > glass: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > beer: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > dice: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > peanuts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > darts: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > ball: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > quarters: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > camera: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > boombox: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > hairspray: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > flare: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > firecrackers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > bottle_rocket: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > extinguisher: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > clippers: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > tonic: no landing place, and no last stretch to one, is under a hand at rest (promise 2) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > lighter: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > whiskey_bottle: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > glass: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > beer: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > dice: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > peanuts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > darts: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > ball: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > quarters: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > camera: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > boombox: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > hairspray: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > flare: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > firecrackers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > bottle_rocket: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > extinguisher: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > clippers: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the landing places on a table in the middle of a later night > tonic: one hand, on the side of its place, carries the whole order; the come-down is within his palm's reach, and his fingertips reach it at rest (B368; B380, 3) 1ms
+ ✓ |unit| tests/table.serve.promises.test.ts > Sal's reach > is the reach Sal's scene measured on his seated skeleton (ruling B368) 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > Sal's reach > his right hand carries what lands on the player's left: with every place on the player's right taken, each order of the menu lands on the left, from his right side 88ms
+ ✓ |unit| tests/table.serve.promises.test.ts > Sal's reach > a place whose come-down his palm does not reach is not taken: with a shorter arm the search lands a thing nearer him or sends it by the floor 50ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > lighter: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 58ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > whiskey_bottle: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 88ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > glass: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 53ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > beer: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 57ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > dice: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 71ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > peanuts: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 52ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > darts: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 103ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > ball: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 53ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > quarters: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 53ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > camera: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 36ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > boombox: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 4ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > hairspray: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 53ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > flare: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 37ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > firecrackers: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 39ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > bottle_rocket: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 37ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > extinguisher: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 53ms
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > dice with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, dice: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > clippers: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 39ms
+ ✓ |unit| tests/table.serve.promises.test.ts > the way of a served thing, tick by tick (no hand is drawn on it by the table) > tonic: goes through no thing from Sal's edge to its place (promise 3), with his palm's place within reach the whole carried part 38ms
+ ✓ |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > the orders of several things are the dice and the darts, and they are set down more than 5 mm apart 0ms
+ ✓ |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > dice with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 50ms
+ ✓ |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > dice with 1 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 37ms
+ ✓ |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > dice with 2 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 37ms
+ ✓ |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > dice with 3 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 38ms
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, darts: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+ ✓ |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 36ms
+ ✓ |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 1 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 34ms
+ ✓ |unit| tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 2 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 35ms
+stdout | tests/table.serve.promises.test.ts > promise 2 where only the hands' boxes hold it (ruling B380, 5) > a felt with room left only under a resting hand: the search does not land a die there, and sends it by the floor
+MEASURED, a felt taken everywhere but under the right hand at rest (the most room there, hands left out: 25.5 mm at 0.11,0.34): the die lands on the floor
+
+ ✓ |unit| tests/table.serve.promises.test.ts > promise 2 where only the hands' boxes hold it (ruling B380, 5) > a felt with room left only under a resting hand: the search does not land a die there, and sends it by the floor 23ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > no thing of the table's own bears an order's name 44ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > an order's things are named from its one name 1ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > nothing is made while Sal takes the price or reaches under; the thing is made as the slide begins 358ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought lighter is carried to its place touching nothing, and stops as the phase ends 62ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought whiskey_bottle is carried to its place touching nothing, and stops as the phase ends 86ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought glass is carried to its place touching nothing, and stops as the phase ends 57ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought beer is carried to its place touching nothing, and stops as the phase ends 61ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought dice is carried to its place touching nothing, and stops as the phase ends 41ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought peanuts is carried to its place touching nothing, and stops as the phase ends 46ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought darts is carried to its place touching nothing, and stops as the phase ends 49ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought ball is carried to its place touching nothing, and stops as the phase ends 45ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought quarters is carried to its place touching nothing, and stops as the phase ends 43ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought camera is carried to its place touching nothing, and stops as the phase ends 27ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought boombox is carried to its place touching nothing, and stops as the phase ends 25ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought hairspray is carried to its place touching nothing, and stops as the phase ends 53ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought flare is carried to its place touching nothing, and stops as the phase ends 26ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought firecrackers is carried to its place touching nothing, and stops as the phase ends 26ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought bottle_rocket is carried to its place touching nothing, and stops as the phase ends 26ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought extinguisher is carried to its place touching nothing, and stops as the phase ends 42ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought clippers is carried to its place touching nothing, and stops as the phase ends 26ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought tonic is carried to its place touching nothing, and stops as the phase ends 25ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > the things that fit the felt and the things that go by the floor, as T's table lies at the start of a night 212ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a thing that goes by the floor is not drawn under the table, comes out from under its edge and slows to its place 11ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > what the shop sends away is taken away, every thing of the order; a thing in a hand is left there 23ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > a bought glass and a bought bottle hold whiskey; the same order is never made twice 19ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > the way of a thing being served is given whole from its first tick, and the thing keeps to it 18ms
+ ✓ |unit| tests/table.bought.test.ts > the bought things are the table's from the slide > the same night gives the same things 40ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > has a list for every order of the menu and for nothing else, none longer than config.table.serve.placesTriedMost 7ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > lighter: the list in the file is the list its maker makes now 1697ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > whiskey_bottle: the list in the file is the list its maker makes now 7967ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > glass: the list in the file is the list its maker makes now 189ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > beer: the list in the file is the list its maker makes now 304ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > dice: the list in the file is the list its maker makes now 0ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > peanuts: the list in the file is the list its maker makes now 144ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > darts: the list in the file is the list its maker makes now 214ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > ball: the list in the file is the list its maker makes now 216ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > quarters: the list in the file is the list its maker makes now 183ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > camera: the list in the file is the list its maker makes now 143ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > boombox: the list in the file is the list its maker makes now 0ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > hairspray: the list in the file is the list its maker makes now 278ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > flare: the list in the file is the list its maker makes now 235ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > firecrackers: the list in the file is the list its maker makes now 159ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > bottle_rocket: the list in the file is the list its maker makes now 205ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > extinguisher: the list in the file is the list its maker makes now 139ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > clippers: the list in the file is the list its maker makes now 232ms
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > tonic: the list in the file is the list its maker makes now 449ms
+stdout | tests/table.serve.places.test.ts > the places of the lists, measured one by one > whiskey_bottle: on T's table the first place is the place the whole search finds
+whiskey_bottle: the choice's room 31.417 mm to stack.Donnie.2, the search's 31.071 mm to the outline round the pile of 7 that stack.Donnie.0 is in
+
+stdout | tests/table.serve.places.test.ts > the places of the lists, measured one by one > glass: on T's table the first place is the place the whole search finds
+glass: the choice's room 38.551 mm to stack.Donnie.2, the search's 38.208 mm to the outline round the pile of 7 that stack.Donnie.0 is in
+
+stdout | tests/table.serve.places.test.ts > the places of the lists, measured one by one > beer: on T's table the first place is the place the whole search finds
+beer: the choice's room 47.725 mm to stack.Donnie.2, the search's 47.384 mm to the outline round the pile of 7 that stack.Donnie.0 is in
+
+ ✓ |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > the file is written as the maker writes it 2ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > flare: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 34ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > bottle_rocket: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 17ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > lighter: on T's table the first place is the place the whole search finds 15ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > whiskey_bottle: on T's table the first place is the place the whole search finds 7ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > glass: on T's table the first place is the place the whole search finds 5ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > beer: on T's table the first place is the place the whole search finds 5ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > dice: on T's table the first place is the place the whole search finds 24ms
+stdout | tests/table.serve.places.test.ts > the places of the lists, measured one by one > peanuts: on T's table the first place is the place the whole search finds
+peanuts: the choice's room 13.070 mm to stack.Donnie.2, the search's 12.718 mm to the outline round the pile of 7 that stack.Donnie.0 is in
+
+stdout | tests/table.serve.places.test.ts > the places of the lists, measured one by one > hairspray: on T's table the first place is the place the whole search finds
+hairspray: the choice's room 50.273 mm to stack.Donnie.2, the search's 49.933 mm to the outline round the pile of 7 that stack.Donnie.0 is in
+
+stdout | tests/table.serve.places.test.ts > the places of the lists, measured one by one > extinguisher: on T's table the first place is the place the whole search finds
+extinguisher: the choice's room 12.051 mm to stack.Donnie.2, the search's 11.699 mm to the outline round the pile of 7 that stack.Donnie.0 is in
+
+stdout | tests/table.serve.places.test.ts > the places of the lists, measured one by one > tonic: on T's table the first place is the place the whole search finds
+tonic: the choice's room 44.680 mm to dice.1, the search's 44.519 mm to the outline round the pile of 7 that stack.Donnie.0 is in
+
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > peanuts: on T's table the first place is the place the whole search finds 5ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > darts: on T's table the first place is the place the whole search finds 7ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > ball: on T's table the first place is the place the whole search finds 6ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > quarters: on T's table the first place is the place the whole search finds 6ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > camera: on T's table the first place is the place the whole search finds 9ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > boombox: on T's table the first place is the place the whole search finds 3ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > hairspray: on T's table the first place is the place the whole search finds 5ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > firecrackers: on T's table the first place is the place the whole search finds 5ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > extinguisher: on T's table the first place is the place the whole search finds 6ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > clippers: on T's table the first place is the place the whole search finds 6ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > tonic: on T's table the first place is the place the whole search finds 10ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > lighter: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 5ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > whiskey_bottle: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 6ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > glass: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 8ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > beer: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 7ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > dice: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 4ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > peanuts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > darts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 4ms
+stdout | tests/table.serve.places.test.ts > the full room (serve-list.ts, F) > with the lighter, a glass, the hairspray and a beer served in turn on T's table, each on the first clear place of its list, a fifth order (quarters) finds the felt by its list
+MEASURED the full room: lighter (0.23, 0.13), glass (0.18, 0.10), hairspray (-0.18, 0.07), beer (-0.17, 0.00); quarters by its list: felt at (0.17, 0.01), place 17 of 17, 2.06 mm clear of the felt's edge, a fixed place or a resting hand
+
+stdout | tests/table.serve.places.test.ts > the full room (serve-list.ts, F) > with the lighter, a glass, the hairspray and a beer served in turn on T's table, each on the first clear place of its list, a fifth order (ball) finds the felt by its list
+MEASURED the full room: lighter (0.23, 0.13), glass (0.18, 0.10), hairspray (-0.18, 0.07), beer (-0.17, 0.00); ball by its list: felt at (0.17, 0.01), place 16 of 16, 7.16 mm clear of the felt's edge, a fixed place or a resting hand
+
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > ball: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 7ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > quarters: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 7ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > camera: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > boombox: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 0ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > hairspray: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 6ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > flare: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 2ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > firecrackers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > bottle_rocket: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > extinguisher: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > clippers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 2ms
+ ✓ |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > tonic: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 4ms
+ ✓ |unit| tests/table.serve.places.test.ts > the full room (serve-list.ts, F) > with the lighter, a glass, the hairspray and a beer served in turn on T's table, each on the first clear place of its list, a fifth order (quarters) finds the felt by its list 13ms
+ ✓ |unit| tests/table.serve.places.test.ts > the full room (serve-list.ts, F) > with the lighter, a glass, the hairspray and a beer served in turn on T's table, each on the first clear place of its list, a fifth order (ball) finds the felt by its list 8ms
+ ✓ |unit| tests/shop.tapedoor.test.ts > the tape's door: eject opens it, the next play reseats the tape and shuts it, and tape.load is asked for on that play alone (B8306) > the first play finds the door shut: no note tape_loaded, no row tape.load, the door has not moved 5ms
+ ✓ |unit| tests/shop.tapedoor.test.ts > the tape's door: eject opens it, the next play reseats the tape and shuts it, and tape.load is asked for on that play alone (B8306) > stop does not move the door, and a play after a stop is no load 3ms
+ ✓ |unit| tests/shop.tapedoor.test.ts > the tape's door: eject opens it, the next play reseats the tape and shuts it, and tape.load is asked for on that play alone (B8306) > eject opens the door once, on its own tick, with no load; a second eject and a stop leave it open and unmoved 1ms
+ ✓ |unit| tests/shop.tapedoor.test.ts > the tape's door: eject opens it, the next play reseats the tape and shuts it, and tape.load is asked for on that play alone (B8306) > the play that finds the door open reseats the tape and shuts it: tape_loaded once, one row tape.load on that tick from the boombox, and the tape plays as any play (the radio down, its own length) 2ms
+ ✓ |unit| tests/shop.tapedoor.test.ts > the tape's door: eject opens it, the next play reseats the tape and shuts it, and tape.load is asked for on that play alone (B8306) > an eject with no tape playing opens the door all the same (the key is mechanical), and the play after it loads 1ms
+ ✓ |unit| tests/shop.tapedoor.test.ts > the tape's door: eject opens it, the next play reseats the tape and shuts it, and tape.load is asked for on that play alone (B8306) > the tape running out does not move the door: it stays shut, and the next play is no load 1ms
+ ✓ |unit| tests/shop.tapedoor.test.ts > the tape's door: eject opens it, the next play reseats the tape and shuts it, and tape.load is asked for on that play alone (B8306) > three rounds of eject and play ask for tape.load three times, once a round 3ms
+ ✓ |unit| tests/shop.tapedoor.test.ts > the tape's door: eject opens it, the next play reseats the tape and shuts it, and tape.load is asked for on that play alone (B8306) > keeps an ejected cassette through a save, a seek and a stop; one Play reseats it once 5ms
+ ✓ |unit| tests/shop.tapedoor.test.ts > the tape's door: eject opens it, the next play reseats the tape and shuts it, and tape.load is asked for on that play alone (B8306) > keeps the original end of the tape and restores the radio exactly once, including at night end 26ms
+ ✓ |unit| tests/shop.tapedoor.test.ts > the tape's door: eject opens it, the next play reseats the tape and shuts it, and tape.load is asked for on that play alone (B8306) > reads old saves and rejects a future hinge, an impossible duration or an open playing deck 1ms
+ ✓ |unit| tests/shop.tapedoor.test.ts > the tape's door: eject opens it, the next play reseats the tape and shuts it, and tape.load is asked for on that play alone (B8306) > a new night finds the door shut and unmoved, as it finds the tape stopped 0ms
+stdout | tests/B16369/service.test.ts > paid order: the handle leads from Sal's hand through the push and into reach
+paid {"charges":[3],"way":{"id":"bought.1","uid":"bought.1","item":"clippers","count":1,"index":0,"byFloor":false,"from":[0.19101825004738598,0.8564999999999999,-0.5248183287089299],"fromTick":774,"down":[0.2170402249539757,0.7565,0.09006260133750375],"downTick":836,"rest":[0.22,0.7565,0.16],"restTick":853,"arc":0.09385175758845833,"q":[0,1,0,6.123233995736766e-17],"side":1,"palm":[0.032,0.01650000000000007,-0.085]},"first":{"tick":774,"p":[0.19101825004738598,0.8564999999999999,-0.5248183287089299],"teeth":-0.08062056779732275,"handle":0.0804009543232569},"down":{"tick":836,"p":[0.2170402249539757,0.7565,0.09006260133750375],"teeth":-0.07502435760249779,"handle":0.07459615989715962},"last":{"tick":853,"p":[0.22,0.7565,0.16],"teeth":-0.0736777263818988,"handle":0.07320621541450568},"gap":0.024312601337503747,"maxTooth":-0.0736777263818988,"minHandle":0.07320621541450568,"hands":[0.8599202798738877,0.9884101467037445],"samples":80}
+
+ ✓ |unit| tests/B16369/service.test.ts > paid order: the handle leads from Sal's hand through the push and into reach 1935ms
+ ✓ |unit| tests/B16369/service.test.ts > lighter: planned centres, footprint and travel 9ms
+ ✓ |unit| tests/B16369/service.test.ts > whiskey_bottle: planned centres, footprint and travel 15ms
+ ✓ |unit| tests/B16369/service.test.ts > glass: planned centres, footprint and travel 16ms
+ ✓ |unit| tests/B16369/service.test.ts > beer: planned centres, footprint and travel 17ms
+ ✓ |unit| tests/B16369/service.test.ts > dice: planned centres, footprint and travel 74ms
+ ✓ |unit| tests/B16369/service.test.ts > peanuts: planned centres, footprint and travel 11ms
+ ✓ |unit| tests/B16369/service.test.ts > darts: planned centres, footprint and travel 20ms
+ ✓ |unit| tests/B16369/service.test.ts > ball: planned centres, footprint and travel 8ms
+ ✓ |unit| tests/B16369/service.test.ts > quarters: planned centres, footprint and travel 13ms
+ ✓ |unit| tests/B16369/service.test.ts > camera: planned centres, footprint and travel 10ms
+ ✓ |unit| tests/B16369/service.test.ts > boombox: planned centres, footprint and travel 19ms
+ ✓ |unit| tests/B16369/service.test.ts > hairspray: planned centres, footprint and travel 15ms
+ ✓ |unit| tests/B16369/service.test.ts > flare: planned centres, footprint and travel 6ms
+stdout | tests/B16369/service.test.ts > clippers: planned centres, footprint and travel
+table {"way":{"id":"bought.1","uid":"bought.1","item":"clippers","count":1,"index":0,"byFloor":false,"from":[0.19101825004738598,0.8564999999999999,-0.5248183287089299],"fromTick":10,"down":[0.2170402249539757,0.7565,0.09006260133750375],"downTick":71,"rest":[0.22,0.7565,0.16],"restTick":88,"arc":0.09385175758845833,"q":[0,1,0,6.123233995736766e-17],"side":1,"palm":[0.032,0.01650000000000007,-0.085]},"yaw":0,"cornerError":5.551115123125783e-17,"travel":0.7286106880361651,"lead":-0.9583251893665001}
+
+ ✓ |unit| tests/B16369/service.test.ts > firecrackers: planned centres, footprint and travel 7ms
+ ✓ |unit| tests/B16369/service.test.ts > bottle_rocket: planned centres, footprint and travel 6ms
+ ✓ |unit| tests/B16369/service.test.ts > extinguisher: planned centres, footprint and travel 10ms
+ ✓ |unit| tests/B16369/service.test.ts > clippers: planned centres, footprint and travel 9ms
+ ✓ |unit| tests/B16369/service.test.ts > tonic: planned centres, footprint and travel 7ms
+ ✓ |unit| tests/shop.kinds.test.ts > the bought things as kinds of loose thing > every thing of the menu is made as a kind that exists, a whole number of them, and nothing else is 4ms
+ ✓ |unit| tests/shop.kinds.test.ts > the bought things as kinds of loose thing > seven are second copies of the table's own kinds; each of the other eleven has a row of its own under its own part 1ms
+ ✓ |unit| tests/shop.kinds.test.ts > the bought things as kinds of loose thing > each of the shop's rows names a part of the register and a grip the hands have, and is a real thing's size and weight 3ms
+stdout | tests/B16369/plan.test.ts > original planned yaw versus issued service: ordinary
+paired {"layout":"ordinary","plan":{"on":"felt","at":[0.22,0.16],"yaw":0,"gap":0.02431,"nearest":"the felt's edge, a fixed place or a resting hand","room":0.02431,"down":[0.2170402249539757,0.09006260133750375],"arc":0.09385175758845833},"before":0.08145764109615251,"after":-0.08145764109615251,"minLead":0.08145764109615251,"maxDelta":1.3877787807814457e-17,"palmShift":0}
+
+stdout | tests/B16369/plan.test.ts > original planned yaw versus issued service: first cluster occupied
+paired {"layout":"first cluster occupied","plan":{"on":"floor","at":[0.352,0.86],"yaw":0,"gap":0.08499999999999996,"nearest":"the chair","room":0,"down":[0.352,0.86],"arc":0},"before":0.009123129043798379,"after":-0.00912312904379839,"minLead":0.009123129043798379,"maxDelta":1.3877787807814457e-17,"palmShift":0}
+
+stdout | tests/B16369/plan.test.ts > original planned yaw versus issued service: felt full
+paired {"layout":"felt full","plan":{"on":"floor","at":[0.352,0.86],"yaw":0,"gap":0.08499999999999996,"nearest":"the chair","room":0,"down":[0.352,0.86],"arc":0},"before":0.009123129043798379,"after":-0.00912312904379839,"minLead":0.009123129043798379,"maxDelta":1.3877787807814457e-17,"palmShift":0}
+
+ ✓ |unit| tests/B16369/plan.test.ts > original planned yaw versus issued service: ordinary 36ms
+ ✓ |unit| tests/B16369/plan.test.ts > original planned yaw versus issued service: first cluster occupied 16ms
+ ✓ |unit| tests/B16369/plan.test.ts > original planned yaw versus issued service: felt full 10ms
+
+ Test Files  7 passed (7)
+      Tests  261 passed (261)
+   Start at  12:40:23
+   Duration  27.34s (transform 3.48s, setup 0ms, import 7.84s, tests 18.37s, environment 1ms)
+
+Mon Dec 21 12:40:50 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8544169984 17583632384  33% /
+Mon Dec 21 12:40:58 UTC 2026
+tests=0 types=0
