@@ -10,6 +10,7 @@
 //   5. glasses lose what they lean past; strays of shop.alwaysComeBack are put back
 import type { Ctx, FrameInfo, HandSide, Inputs, ManState, Stage, System, Thing, Vec3, World } from "../../core/world";
 import { HAND_SIDES } from "../../core/world";
+import { beforeKeyPush } from "../../core/key-payment";
 import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { paceSeconds } from "../../game/gaps";
@@ -182,7 +183,11 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       // The player's own stacks already lie past the line where he pushed them; a man's are pushed for him.
       const there = e.seat === "You" ? takeWhereItLies(things, "You", e.stacks) : 0;
       const how: HandMoveKind = e.kind === "ante_paid" ? "ante" : e.move === "raise" ? "raise" : e.move === "call" ? "call" : "bet";
-      if (there < e.stacks) pushToPot(things, e.seat, e.stacks - there, tick, clock, e.seat === "You" ? undefined : { seat: e.seat, kind: how });
+      if (there < e.stacks) {
+        const record = e.seat === "You" && there === 0 && tick === world.tick + 1 ? beforeKeyPush(world, e) : undefined;
+        const taken = pushToPot(things, e.seat, e.stacks - there, tick, clock, e.seat === "You" ? undefined : { seat: e.seat, kind: how });
+        record?.(taken);
+      }
       // Unlike a bet, ante_paid does not report the excess. Only what
       // remains of his settled push is his to get back (a roll, whole).
       if (e.kind === "ante_paid" && e.seat === "You") {

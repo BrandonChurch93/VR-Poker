@@ -17,6 +17,7 @@ import { emptyReader } from "./state";
 import { isOpen, moreOf } from "./system";
 import { isBodied } from "./reach";
 import { readShortcut } from "./shortcuts";
+import { notePaymentKey } from "../core/key-payment";
 import { handsTuning as T } from "./tuning";
 
 const MAX_VALID_TICK = 1e9;
@@ -404,6 +405,8 @@ export const movesSystem = (port: TablePort): System => {
             break;
           }
           if (resume) r.shortcutPaymentTick = tick;
+          if (!waiting && !physical && !replaceStale && inputs.presses.length === 1 && !world.hands.autoplay)
+            notePaymentKey(world, move, press, ctx.config.game.stackValue);
         }
         if (move.do === "stake_keys" && port.keyStakeAway?.(world)) break;
         if (move.do === "show") {
