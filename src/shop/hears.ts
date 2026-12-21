@@ -27,12 +27,12 @@ import { grownPatchAt, hairAt, salsPartAt, toAnotherPart, vincePatchAt } from ".
 import { DONNIE_PATCH, SAL_PATCH, VINCE_PATCH, type ClippersZone, type HandOnManAction, type ItemUseAction } from "./items";
 import { orderUidOfThing, type LooseShopItem } from "./buying";
 import { lensOf, manInLens } from "./printpicture";
+import { printsOutOf } from "./printout";
 import { HELD_AT_AXIS, insideASolid, thingById } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
 import { flightStaysOverTheTop, launchPartAvailable, rocketBusy, ROCKET_FLIGHT } from "./rocket";
 import { manInStream, nozzleOf, SPRAY_EMIT_SECONDS, STREAM, streamRead } from "./stream";
 import { boughtUidOf, heldLitLighterOf, inTheRoom, pointOfThing, workingEnd } from "./things";
-
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
 
@@ -2173,18 +2173,20 @@ export const NOISE = { shakeSpeedMps: 0.9, shakeTurns: 3, shakeWindowSeconds: 0.
 
 /** One sound heard: its id in the sound's plan, the shop's thing it comes from (its place is the thing's), and the thing. */
 export interface HeardNoise {
-  readonly id: "drop.can_floor" | "ext.down" | "spray.shake" | "ball.floor" | "ball.table" | "ball.wall" | "darts.bounce";
-  readonly source: "hairspray" | "tonic" | "extinguisher" | "ball" | "floor";
+  readonly id: "drop.can_floor" | "ext.down" | "spray.shake" | "ball.floor" | "ball.table" | "ball.wall" | "darts.bounce" | "camera.print";
+  readonly source: "hairspray" | "tonic" | "extinguisher" | "ball" | "floor" | `thing:${string}`;
   readonly thing: string;
 }
 
 /** What is kept of each held can between ticks: where it was, the way it last went fast, the ticks of its turns, the tick it last rattled. */
 export interface NoiseMemory {
+  prints: Map<string, PrintMotion>;
+  quietUntil: Map<string, number>;
   cans: Map<string, { p: Vec3; way: Vec3 | null; turns: number[]; shookAt: number; sampleTick: number }>;
   dartImpact: WeakMap<HeardNoise, Vec3>;
   speed: WeakMap<HeardNoise, number>;
 }
-export const newNoiseMemory = (): NoiseMemory => ({ cans: new Map(), speed: new WeakMap(), dartImpact: new WeakMap() });
+export const newNoiseMemory = (): NoiseMemory => ({ cans: new Map(), prints: new Map(), quietUntil: new Map(), speed: new WeakMap(), dartImpact: new WeakMap() });
 
 /** The shaken, set down and dropped things of this tick. Reads the world; writes only `mem`. */
 export const noisesHeard = (world: Readonly<World>, tick: number, tickHz: number, mem: NoiseMemory): HeardNoise[] => {
@@ -2235,7 +2237,64 @@ export const noisesHeard = (world: Readonly<World>, tick: number, tickHz: number
     was.way = v;
   }
   for (const id of mem.cans.keys()) if (!seen.has(id)) mem.cans.delete(id);
+  for (const [id, until] of mem.quietUntil) if (tick >= until) mem.quietUntil.delete(id);
+  for (const t of list) {
+    if (t.kind === "print" && printShaken(world, t, tick, tickHz, mem))
+      out.push({ id: "camera.print", source: `thing:${t.id}`, thing: t.id });
+  }
+  for (const [id, motion] of mem.prints) if (motion.tick !== tick) mem.prints.delete(id);
   return out;
+};
+
+// B16332. Both kept pieces already contain several flaps. One play per
+// bout, with room for the longer piece (1.09 s) even across a re-grip.
+// Count complete strokes on one axis, not noisy frame-to-frame sign flips.
+interface PrintMotion {
+  side: HandSide; grab: number; tick: number; p: Vec3;
+  axis: Vec3 | null; since: number; fast: number; travel: number; strokes: number;
+}
+const printShaken = (world: Readonly<World>, t: Thing, tick: number, hz: number, mem: NoiseMemory): boolean => {
+  const side = t.heldBy;
+  if (side !== "left" && side !== "right") return false;
+  const h = world.hands?.[side], m = world.hands?.more?.[side];
+  if (!(hz > 0 && Number.isFinite(hz)) || !Number.isSafeInteger(tick) ||
+      t.where !== "hand" || t.owner !== "You" || t.data?.made !== t.id || t.data.path ||
+      !isPlace(t.p) || !h?.tracked || h.holds !== t.id || h.grip !== "pinch" || h.gripBlend !== 1 ||
+      !isPlace(m?.thing?.p) || !(len(sub(t.p, m.thing.p)) <= .001) || !m.thingInHand ||
+      m.recovering || m.recoveryStep || m.awaitingOpen ||
+      !Number.isSafeInteger(m.grabbedAt) || m.grabbedAt < 0 || m.grabbedAt > tick ||
+      world.shop?.gone?.includes(t.id) || printsOutOf(world).some(r => r.id === t.id && tick <= r.outTick)) return false;
+  const old = mem.prints.get(t.id);
+  if (!old || old.tick !== tick - 1 || old.side !== side || old.grab !== m.grabbedAt) {
+    mem.prints.set(t.id, { side, grab:m.grabbedAt, tick, p:[...t.p], axis:null, since:tick, fast:tick, travel:0, strokes:0 });
+    return false;
+  }
+  const delta = sub(t.p, old.p), distance = len(delta), speed = distance * hz;
+  old.p = [...t.p];
+  old.tick = tick;
+  if (!Number.isFinite(speed) || speed > 4) {
+    mem.prints.delete(t.id);
+    return false;
+  }
+  if (tick - old.fast > .18 * hz) old.axis = null;
+  if (speed < NOISE.shakeSpeedMps) return false;
+  old.fast = tick;
+  if (old.strokes > NOISE.shakeTurns && old.axis) return false; // still the same bout
+  const along = old.axis ? dot(delta, old.axis) : 0;
+  if (!old.axis || tick - old.since > NOISE.shakeWindowSeconds * hz || Math.abs(along) < .8 * distance) {
+    old.axis = scale(delta, 1 / distance);
+    old.since = tick;
+    old.strokes = 0;
+    old.travel = distance;
+  } else {
+    // After a stroke qualifies, only travel back along the axis counts.
+    old.travel = Math.max(0, old.travel + (old.strokes % 2 ? -along : along));
+  }
+  if (old.travel < .045) return false;
+  old.travel = 0;
+  if (++old.strokes <= NOISE.shakeTurns || mem.quietUntil.has(t.id)) return false;
+  mem.quietUntil.set(t.id, tick + Math.ceil(1.1 * hz));
+  return true;
 };
 
 // A wrist near the glass must not undo sayGrabbed's nearer-object veto.
