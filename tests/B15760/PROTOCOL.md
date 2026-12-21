@@ -1,0 +1,9 @@
+# B15760 | Frozen before start 1
+
+Base BF 570624497894a5f88d80ea0c329435096ed11d2f. One local offline worker, 30 s estimate / 60 s hard, >5 GiB before start and each context. No service, app page, input device or listening. No repeat of a live gameplay, held-line or natural-end-only effort. One batch, two routes, ten arms each.
+
+Production request join.say → talk engine startAsked → talk step → sound stepTalk. Request A5.31 at tick 47 and B7.02 at 239 (the reviewer replaces an active line). Require precisely play Sal, unmarked four-tick Sal stop, play Vince in that order; copy the actual writer rows unchanged. This is the production immediate request API, not evidence of two requests via UI or of an ordinary betting move producing this stop. Normal high-priority interruption marks atWord. No held files, pending word fall or deferred voice. Paired controls remove events, never change a flag.
+
+48 kHz native graph. Pause frame 76800, reject show, advance world with owned pause, accept retry. Current control at world 240: preserve the 3200-frame fade. Expired at 276: both full fade and natural duration have elapsed; expect no old signal from first returned sample. Draw immediately or after six ticks (100 ms target, native 128-frame quantization, actual frame recorded). Matched Vince alone, natural Sal, room, continuous room and siren controls. Forced Opus probe rejection for MP3 only.
+
+Sal donor before pause and Vince after seek fade: normalized dot >.999, gain within 0.1 dB. Measure pair minus Vince against frozen Sal at zero lag before draw and under the exact linear fade. Expired residual peak <−75 dBFS, active >.001, post-guard paired stereo subtract natural history and matched Vince-minus-bed, evaluate early and after 650 ms separately. Stereo late correlation >.99, gain within 0.1 dB. Require project guard verdict, no missing/extra starts and no lingering dialogue. A failure is saved and exits nonzero; do not rerun.
