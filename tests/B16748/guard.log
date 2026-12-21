@@ -1,0 +1,42 @@
+2026-12-21T09:39:30-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8883675136 17244127232  35% /
+3621e09e0629250c6bf2147fc239e8b9a985725f
+d4ed67c608e363686626dd885d42b41a678a3171
+v20.20.2
+100644 blob b2077195d72d81baffd66a6463069b2027861456	config/showcase.json
+100644 blob 841b22884a039c2b6c726156057367c02434f6a5	package.json
+100644 blob 311fe9aedbe1735f976057892739a223459a5644	package-lock.json
+100644 blob 28d40913e6254852cb8fe37ed391943dfe96fea0	tests/shop.rocketrelease.test.ts
+100644 blob b9f047222ad24ecdb79102460e419ee263a09231	src/hands/system.ts
+100644 blob 8f73c41cbfd81ae9b1c4242ef7f1f9d2330df580	src/hands/state.ts
+node_modules/.bin/vitest run --project unit tests/shop.rocketrelease.test.ts --maxWorkers=1 --retry=0 --no-color --reporter verbose
+
+ RUN  v4.1.12 /home/user/workspace/joint
+
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > on the step before the launch's the right hand holds the rocket by its own take; at the end of the launch's own step it holds nothing and the thing is away, in no hand, still
+MEASURED the launch's step is tick 1344: at the end of the step before, the right hand holds bought.1, grip one, gripBlend 1, the thing hand, heldBy right; at the end of the launch's step the right hand holds null, grip none, gripBlend 0, the thing away, heldBy null, v [0,0,0], w [0,0,0]; from the launch's step on a hand holds it on 0 of 384 steps
+
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > at the end of the launch's own step the hand's memory says the let-go: what it held, on that tick, and nothing of the hold is left in it
+MEASURED the right hand's memory at the end of the step before the launch's: lastHeld null, letGoAt -1, stage 0, thing a pose, thingInHand a pose; at the end of the launch's step (tick 1344): lastHeld bought.1, letGoAt 1344, stage 0, stageSince 1344, thing null, thingInHand null, thingFrom null, twoStage false, wrapped false, levelHeld false
+
+ ✓ |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > on the step before the launch's the right hand holds the rocket by its own take; at the end of the launch's own step it holds nothing and the thing is away, in no hand, still 4741ms
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > the same night with no launch is the same night to the step before the launch's: the right hand and its whole memory differ in nothing but the hand's number for the solids around it
+MEASURED at the end of the step before the launch's (tick 1344 and 1344) the right hand and its memory differ between the night with the launch and the night with none in 0 places; in the night with none the hand holds bought.1 and the shop says no launch (the step is the one given)
+
+ ✓ |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > at the end of the launch's own step the hand's memory says the let-go: what it held, on that tick, and nothing of the hold is left in it 1ms
+ ✓ |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > the same night with no launch is the same night to the step before the launch's: the right hand and its whole memory differ in nothing but the hand's number for the solids around it 3299ms
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > against the player's own let-go on the tick after: only the release times and contact geometry differ; 60 ticks on Donnie ducks only in the launch night
+MEASURED the shop's let-go on tick 1344 against the player's own on tick 1345: at the end of tick 1345 the right hand and its memory differ in 2 places: more.stageSince: 1344 against 1345; more.letGoAt: 1344 against 1345; 60 ticks on in 3 places: more.stageSince: 1344 against 1345; more.letGoAt: 1344 against 1345; more.seen.solids: 192.9578567228496 against 220.69080862192175
+MEASURED contact geometry at +60, launch and manual release { sum: [33m192.9578567228496[39m, headY: [33m0.5181802115319318[39m, dip: [32m'G4.18'[39m } { sum: [33m220.69080862192175[39m, headY: [33m1.2647661741027683[39m, dip: [90mundefined[39m }
+
+ ✓ |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > against the player's own let-go on the tick after: only the release times and contact geometry differ; 60 ticks on Donnie ducks only in the launch night 3ms
+ ✓ |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > with matched surroundings, opening by hand one tick apart changes only the two release times 60 ticks on 2899ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:39:33
+   Duration  15.44s (transform 3.45s, setup 0ms, import 4.32s, tests 10.95s, environment 0ms)
+
+status=0
+2026-12-21T09:39:48-07:00
