@@ -1,0 +1,2980 @@
+{
+  "browser": "159.0.8154.6",
+  "levels": {
+    "wavSha256": "fa9ee3cdcc8465646e4802df1cf0972f7c169282c81d0135f9d02c1121d4dc43",
+    "pcmSha256": "0a1d91c5ff1c41f675e03e593997135ed770cad17574e742ba1a6e29619eb985",
+    "samples": 384000,
+    "peakDbFS": -15.901046878221214,
+    "leftDbFS": -33.19670498728014,
+    "rightDbFS": -34.587766317008715,
+    "differenceDbFS": -34.09087361171466
+  },
+  "seed": 16339,
+  "preset": "night.first",
+  "lo": 7532,
+  "hi": 8012,
+  "rate": 48000,
+  "first": 7772,
+  "picks": [
+    3887,
+    3909
+  ],
+  "rail": {
+    "y": 0.752,
+    "inner": 0.517,
+    "outer": 0.6
+  },
+  "taps": [
+    {
+      "row": {
+        "tick": 7772,
+        "action": "play",
+        "id": "table.fingertap",
+        "kind": "sound",
+        "at": [
+          0.5476580055624175,
+          0.752,
+          -0.04025592817811518
+        ],
+        "source": "seat:Donnie",
+        "gain": 0.281145,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "observed": 7773,
+      "action": "drum the rail",
+      "since": 7764,
+      "until": 7832,
+      "listener": {
+        "p": [
+          0,
+          1.2,
+          0.9
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "radius": 0.5491355304568141,
+      "keys": [
+        "bed.fan_motor",
+        "bed.neon",
+        "bed.room_tone",
+        "bed.street",
+        "radio"
+      ]
+    },
+    {
+      "row": {
+        "tick": 7781,
+        "action": "play",
+        "id": "table.fingertap",
+        "kind": "sound",
+        "at": [
+          0.5250241374703098,
+          0.752,
+          -0.03866718058319917
+        ],
+        "source": "seat:Donnie",
+        "gain": 0.30435,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "observed": 7782,
+      "action": "drum the rail",
+      "since": 7764,
+      "until": 7832,
+      "listener": {
+        "p": [
+          0,
+          1.2,
+          0.9
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "radius": 0.5264460995968121,
+      "keys": [
+        "bed.fan_motor",
+        "bed.neon",
+        "bed.room_tone",
+        "bed.street",
+        "radio"
+      ]
+    },
+    {
+      "row": {
+        "tick": 7790,
+        "action": "play",
+        "id": "table.fingertap",
+        "kind": "sound",
+        "at": [
+          0.547605761048664,
+          0.752,
+          -0.038744384584959296
+        ],
+        "source": "seat:Donnie",
+        "gain": 0.332832,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "observed": 7791,
+      "action": "drum the rail",
+      "since": 7764,
+      "until": 7832,
+      "listener": {
+        "p": [
+          0,
+          1.2,
+          0.9
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "radius": 0.5489746778044992,
+      "keys": [
+        "bed.fan_motor",
+        "bed.neon",
+        "bed.room_tone",
+        "bed.street",
+        "radio"
+      ]
+    },
+    {
+      "row": {
+        "tick": 7799,
+        "action": "play",
+        "id": "table.fingertap",
+        "kind": "sound",
+        "at": [
+          0.5248918875220971,
+          0.752,
+          -0.037170043821833074
+        ],
+        "source": "seat:Donnie",
+        "gain": 0.433475,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "observed": 7800,
+      "action": "drum the rail",
+      "since": 7764,
+      "until": 7832,
+      "listener": {
+        "p": [
+          0,
+          1.2,
+          0.9
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "radius": 0.5262063338123429,
+      "keys": [
+        "bed.fan_motor",
+        "bed.neon",
+        "bed.room_tone",
+        "bed.street",
+        "radio"
+      ]
+    },
+    {
+      "row": {
+        "tick": 7808,
+        "action": "play",
+        "id": "table.fingertap",
+        "kind": "sound",
+        "at": [
+          0.5471096670265656,
+          0.752,
+          -0.03345828296333611
+        ],
+        "source": "seat:Donnie",
+        "gain": 0.269945,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "observed": 7809,
+      "action": "drum the rail",
+      "since": 7764,
+      "until": 7832,
+      "listener": {
+        "p": [
+          0,
+          1.2,
+          0.9
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "radius": 0.5481317765398884,
+      "keys": [
+        "bed.fan_motor",
+        "bed.neon",
+        "bed.room_tone",
+        "bed.street",
+        "radio"
+      ]
+    },
+    {
+      "row": {
+        "tick": 7816,
+        "action": "play",
+        "id": "table.fingertap",
+        "kind": "sound",
+        "at": [
+          0.5245715387664205,
+          0.752,
+          -0.033923753114510645
+        ],
+        "source": "seat:Donnie",
+        "gain": 0.277146,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "observed": 7817,
+      "action": "drum the rail",
+      "since": 7764,
+      "until": 7832,
+      "listener": {
+        "p": [
+          0,
+          1.2,
+          0.9
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "radius": 0.5256673095306046,
+      "keys": [
+        "bed.fan_motor",
+        "bed.neon",
+        "bed.room_tone",
+        "bed.street",
+        "radio"
+      ]
+    }
+  ],
+  "pans": [
+    {
+      "current": 7773,
+      "t": 129.552,
+      "at": [
+        0.5476580055624175,
+        0.752,
+        -0.04025592817811518
+      ],
+      "model": "HRTF"
+    },
+    {
+      "current": 7782,
+      "t": 129.70133333333334,
+      "at": [
+        0.5250241374703098,
+        0.752,
+        -0.03866718058319917
+      ],
+      "model": "HRTF"
+    },
+    {
+      "current": 7791,
+      "t": 129.85066666666665,
+      "at": [
+        0.547605761048664,
+        0.752,
+        -0.038744384584959296
+      ],
+      "model": "HRTF"
+    },
+    {
+      "current": 7800,
+      "t": 130,
+      "at": [
+        0.5248918875220971,
+        0.752,
+        -0.037170043821833074
+      ],
+      "model": "HRTF"
+    },
+    {
+      "current": 7809,
+      "t": 130.152,
+      "at": [
+        0.5471096670265656,
+        0.752,
+        -0.03345828296333611
+      ],
+      "model": "HRTF"
+    },
+    {
+      "current": 7817,
+      "t": 130.28533333333334,
+      "at": [
+        0.5245715387664205,
+        0.752,
+        -0.033923753114510645
+      ],
+      "model": "HRTF"
+    }
+  ],
+  "files": [
+    {
+      "key": "bed.room_tone#0",
+      "url": "audio/opus/sfx/bed.room_tone.ogg",
+      "frames": 1488000,
+      "channels": 2,
+      "sha256": "c47a6c606a6b3698599795c2c3638d64b1a7a3b14b9fe5e499b82926ff46cf07"
+    },
+    {
+      "key": "bed.fan_motor#0",
+      "url": "audio/opus/sfx/bed.fan_motor.ogg",
+      "frames": 1008000,
+      "channels": 2,
+      "sha256": "d1650b620e8f9bad9f65a0f1edd2f6663f7135beea1cb23ed6e5970e2fc54e4c"
+    },
+    {
+      "key": "bed.neon#0",
+      "url": "audio/opus/sfx/bed.neon.ogg",
+      "frames": 768000,
+      "channels": 2,
+      "sha256": "a0915bd0b8c0f1beeb8bd4161928a27b9e715c9bc0a847d399cfa5c4564c5292"
+    },
+    {
+      "key": "bed.street#0",
+      "url": "audio/opus/sfx/bed.street.ogg",
+      "frames": 1488000,
+      "channels": 2,
+      "sha256": "03e0cff4263e2d8721a7349d24527ca71807d8e002a0947471c6e3fab0ae6886"
+    },
+    {
+      "key": "radio.last_kiss_goodnight#0",
+      "url": "audio/opus/music/radio.last_kiss_goodnight.ogg",
+      "frames": 8936386,
+      "channels": 2,
+      "sha256": "3b59adf44e12c018e68d5a7962aca48c096da67a3f61b9a723060356990de9e9"
+    },
+    {
+      "key": "E1.01#0",
+      "url": "audio/opus/voice/E1.01.ogg",
+      "frames": 191520,
+      "channels": 1,
+      "sha256": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c"
+    },
+    {
+      "key": "fan.tick#0",
+      "url": "audio/opus/sfx/fan.tick.1.ogg",
+      "frames": 9120,
+      "channels": 2,
+      "sha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83"
+    },
+    {
+      "key": "fan.tick#1",
+      "url": "audio/opus/sfx/fan.tick.2.ogg",
+      "frames": 8640,
+      "channels": 2,
+      "sha256": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2"
+    },
+    {
+      "key": "E1.02#0",
+      "url": "audio/opus/voice/E1.02.ogg",
+      "frames": 51360,
+      "channels": 1,
+      "sha256": "9cb9e01171e6a2638bf67d0d4dffc5188980932555a486c50970295e65def5d2"
+    },
+    {
+      "key": "E1.03#0",
+      "url": "audio/opus/voice/E1.03.ogg",
+      "frames": 138720,
+      "channels": 1,
+      "sha256": "a0e471e69fde870b28fef2296d28e7343c5bd2069cd922f6a49eb7143f02c6af"
+    },
+    {
+      "key": "fan.tick#2",
+      "url": "audio/opus/sfx/fan.tick.3.ogg",
+      "frames": 30240,
+      "channels": 2,
+      "sha256": "cfdfd95762777d0de423cc76e43cd237f362dd3d8efe2dd6c123eceab3072365"
+    },
+    {
+      "key": "E1.04#0",
+      "url": "audio/opus/voice/E1.04.ogg",
+      "frames": 279840,
+      "channels": 1,
+      "sha256": "67c1e39f79fbd05566f2f148a120b2ecceada444fb684f35bcd56f863f697b28"
+    },
+    {
+      "key": "E1.05#0",
+      "url": "audio/opus/voice/E1.05.ogg",
+      "frames": 44640,
+      "channels": 1,
+      "sha256": "7df94a59267525e3ae0f2920d27f420135ae830f1a121936ef520747b23e081e"
+    },
+    {
+      "key": "E1.06#0",
+      "url": "audio/opus/voice/E1.06.ogg",
+      "frames": 37920,
+      "channels": 1,
+      "sha256": "809c56dc7a5544932e6e47eac7c2f995ca4d361333de216940d3f4cf4966347a"
+    },
+    {
+      "key": "E1.07#0",
+      "url": "audio/opus/voice/E1.07.ogg",
+      "frames": 119040,
+      "channels": 1,
+      "sha256": "cd1c48c4179770ee3bbb425006737e2e5163411ae661e7279dbaa0d2f8d28d8e"
+    },
+    {
+      "key": "E1.08#0",
+      "url": "audio/opus/voice/E1.08.ogg",
+      "frames": 117360,
+      "channels": 1,
+      "sha256": "b1cb9c29902ce12476e89f9fa32b1450f8dc0227af9edb29942600a1db261c9c"
+    },
+    {
+      "key": "E1.09#0",
+      "url": "audio/opus/voice/E1.09.ogg",
+      "frames": 88320,
+      "channels": 1,
+      "sha256": "ff78c0631967929386601fde74bd40f12c172ff91dff1810646e3609df85ead4"
+    },
+    {
+      "key": "E1.10#0",
+      "url": "audio/opus/voice/E1.10.ogg",
+      "frames": 84480,
+      "channels": 1,
+      "sha256": "ca81278b222d594cedd4d9b6124a5b9aa63e1d1a51eda19b1c4a16798ba0644d"
+    },
+    {
+      "key": "E1.11#0",
+      "url": "audio/opus/voice/E1.11.ogg",
+      "frames": 47520,
+      "channels": 1,
+      "sha256": "198191e8c76bb86b6e3d59b9df4f4041280453a7c66be5715565d75221cb8ca1"
+    },
+    {
+      "key": "E1.12#0",
+      "url": "audio/opus/voice/E1.12.ogg",
+      "frames": 92880,
+      "channels": 1,
+      "sha256": "33486724596488a4e797ad3e0fdffcdeea5fba83c328d30a30093f6273d5ed44"
+    },
+    {
+      "key": "glass.down_felt#3",
+      "url": "audio/opus/sfx/glass.down_felt.4.ogg",
+      "frames": 21120,
+      "channels": 2,
+      "sha256": "904922df263b9a61349b49f8dc759e4a270b102785d2c3882dda486e01a34589"
+    },
+    {
+      "key": "E1.13#0",
+      "url": "audio/opus/voice/E1.13.ogg",
+      "frames": 61440,
+      "channels": 1,
+      "sha256": "04835b0abba7b51b608199130743f81bafd00becf77fea4a948bc91b517ad7f9"
+    },
+    {
+      "key": "E1.14#0",
+      "url": "audio/opus/voice/E1.14.ogg",
+      "frames": 210000,
+      "channels": 1,
+      "sha256": "982abe199aaa6cede55c35f9ff89c39639dd706ccdbd64ca81ca7599dff5dde2"
+    },
+    {
+      "key": "E1.19#0",
+      "url": "audio/opus/voice/E1.19.ogg",
+      "frames": 90240,
+      "channels": 1,
+      "sha256": "b19322703bfcac9507c10903ff14019d245bad5612aefd7828efd51b5397ab72"
+    },
+    {
+      "key": "E1.20#0",
+      "url": "audio/opus/voice/E1.20.ogg",
+      "frames": 110400,
+      "channels": 1,
+      "sha256": "7836d0429ccff0e06a237d2916a6075d66bc6e96e41058b000cc7a7250f521e0"
+    },
+    {
+      "key": "E1.21#0",
+      "url": "audio/opus/voice/E1.21.ogg",
+      "frames": 97920,
+      "channels": 1,
+      "sha256": "2194d93f0664e7004ad35a78cf3d30869783f60daca3f83ff428bcc311f349f5"
+    },
+    {
+      "key": "E1.22#0",
+      "url": "audio/opus/voice/E1.22.ogg",
+      "frames": 204480,
+      "channels": 1,
+      "sha256": "8d6306e5e816b27ca7d4f88b71eb3f31b847368dea2bce7cb933cf72c82d0e1d"
+    },
+    {
+      "key": "beads.click#2",
+      "url": "audio/opus/sfx/beads.click.3.ogg",
+      "frames": 36000,
+      "channels": 2,
+      "sha256": "cf4e4b21ec5027c2328d627f74881a19ed500d8ea1937ba9c8138f354ea8f44f"
+    },
+    {
+      "key": "E1.23#0",
+      "url": "audio/opus/voice/E1.23.ogg",
+      "frames": 63840,
+      "channels": 1,
+      "sha256": "be711d01a15f10b7c9b591f64cb397b92a335cfa71c46a729ee1f51237b011e7"
+    },
+    {
+      "key": "E2.01#0",
+      "url": "audio/opus/voice/E2.01.ogg",
+      "frames": 230400,
+      "channels": 1,
+      "sha256": "a826f7a1f48997ca3b7f40e02f8cf10fbfa5b1c7f0121047858ad15e7fe6c496"
+    },
+    {
+      "key": "money.push#0",
+      "url": "audio/opus/sfx/money.push.1.ogg",
+      "frames": 38880,
+      "channels": 2,
+      "sha256": "af708abae0124911ff3648acda1faa21126d995cd50fbbd1c87d616f29d04185"
+    },
+    {
+      "key": "money.push#1",
+      "url": "audio/opus/sfx/money.push.2.ogg",
+      "frames": 40320,
+      "channels": 2,
+      "sha256": "a419d6b5cd59df5c30936a2e78a7e39f136bc1f3c582a9766c64314e141329df"
+    },
+    {
+      "key": "D4.02#0",
+      "url": "audio/opus/voice/D4.02.ogg",
+      "frames": 170880,
+      "channels": 1,
+      "sha256": "7ef1d71ad326247887d5af0ede60417406e425115b05c98a2ec937f4bde1e687"
+    },
+    {
+      "key": "cloth.leather#1",
+      "url": "audio/opus/sfx/cloth.leather.2.ogg",
+      "frames": 41280,
+      "channels": 2,
+      "sha256": "3f172dd49aeedd6bad50fa8c593d23e3ae8dcedfc5d40ecdea8344e75857fd3d"
+    },
+    {
+      "key": "chair.creak#2",
+      "url": "audio/opus/sfx/chair.creak.3.ogg",
+      "frames": 44640,
+      "channels": 2,
+      "sha256": "307f8fe1a7be3fdbfc154ef7711e5d62b1c0af07ba9663265cef0ae64a527bc6"
+    },
+    {
+      "key": "glass.down_felt#0",
+      "url": "audio/opus/sfx/glass.down_felt.1.ogg",
+      "frames": 21600,
+      "channels": 2,
+      "sha256": "253bb2e92be12f7d0d14af8792916da53424009bae34614cfd4708537fbc1434"
+    },
+    {
+      "key": "D1.11#0",
+      "url": "audio/opus/voice/D1.11.ogg",
+      "frames": 153840,
+      "channels": 1,
+      "sha256": "6872271027fdc6404e4870be53a84e95e5fea4bd87f57c0e8be369406538bacd"
+    },
+    {
+      "key": "cards.overhand#0",
+      "url": "audio/opus/sfx/cards.overhand.ogg",
+      "frames": 144000,
+      "channels": 2,
+      "sha256": "b73adaca32a78ce21e11de8b957971dc046c0519f684d6a6b09a0fdb7cf84adb"
+    },
+    {
+      "key": "neon.flicker#0",
+      "url": "audio/opus/sfx/neon.flicker.1.ogg",
+      "frames": 66720,
+      "channels": 2,
+      "sha256": "4b6f03d351336049a15a9f932230c146b9a44ded0a645c519c26cc2d925b1097"
+    },
+    {
+      "key": "D1.12#0",
+      "url": "audio/opus/voice/D1.12.ogg",
+      "frames": 106320,
+      "channels": 1,
+      "sha256": "1479af31f9193cb369bf38cc5b949f12620e374d518324d36ae88eb64a886e4f"
+    },
+    {
+      "key": "cigar.draw#1",
+      "url": "audio/opus/sfx/cigar.draw.2.ogg",
+      "frames": 55200,
+      "channels": 2,
+      "sha256": "eccad7b0ff3cdb6f9c10275e065b5ab8e88ef390cd75825a5e72a06772d9c79d"
+    },
+    {
+      "key": "D1.r03#0",
+      "url": "audio/opus/voice/D1.r03.ogg",
+      "frames": 109440,
+      "channels": 1,
+      "sha256": "1d652c44ae667a6b10596abd4686139375c559a1a70d64d6d44959bcfd3516c6"
+    },
+    {
+      "key": "D1.13#0",
+      "url": "audio/opus/voice/D1.13.ogg",
+      "frames": 104880,
+      "channels": 1,
+      "sha256": "9d23c1f39cdb1058666b3b90a98f223e8e138f656a728e41280abb005e30bed7"
+    },
+    {
+      "key": "D1.14#0",
+      "url": "audio/opus/voice/D1.14.ogg",
+      "frames": 156960,
+      "channels": 1,
+      "sha256": "88238f527dfb95e4c862489950caa4f1d2db655daad8d48b538bf2a6af757119"
+    },
+    {
+      "key": "cards.deal#3",
+      "url": "audio/opus/sfx/cards.deal.4.ogg",
+      "frames": 33120,
+      "channels": 2,
+      "sha256": "188d6a2cf041e7bf9ca98101e14e06fdafd2ace8b679f399679047e3b4b996ea"
+    },
+    {
+      "key": "cards.deal#2",
+      "url": "audio/opus/sfx/cards.deal.3.ogg",
+      "frames": 24960,
+      "channels": 2,
+      "sha256": "2bfc9c2c29dfaae98798b3306392a63921f7aa664f0f6191e08d804fa5de1e1c"
+    },
+    {
+      "key": "cards.deal#4",
+      "url": "audio/opus/sfx/cards.deal.5.ogg",
+      "frames": 13920,
+      "channels": 2,
+      "sha256": "7690eed4ad64875b021c57a1202c723b79c0a192aa160aa2381133325a243b33"
+    },
+    {
+      "key": "cards.pickup#1",
+      "url": "audio/opus/sfx/cards.pickup.2.ogg",
+      "frames": 71040,
+      "channels": 2,
+      "sha256": "9de18d7e6889c51a2391625fb5aa93e061b0ea50b0e9ebabb15ca646cc97eb2b"
+    },
+    {
+      "key": "cards.pickup#0",
+      "url": "audio/opus/sfx/cards.pickup.1.ogg",
+      "frames": 71040,
+      "channels": 2,
+      "sha256": "2a99be33aa49cb8a95c740d4118ff695251c3351b713f2ad03842dfd999e89e1"
+    },
+    {
+      "key": "B10.01#0",
+      "url": "audio/opus/voice/B10.01.ogg",
+      "frames": 72000,
+      "channels": 1,
+      "sha256": "7bb2459758405a76ae6499db1c8af164c93bef8c7cfb0105d48d5a4d21bb4005"
+    },
+    {
+      "key": "bed.radio_static#0",
+      "url": "audio/opus/sfx/bed.radio_static.ogg",
+      "frames": 768000,
+      "channels": 2,
+      "sha256": "893ac87f117fc94481b737ac4324a7b5408542aa78d79c8ef19fac8238f671ce"
+    },
+    {
+      "key": "F1.25#0",
+      "url": "audio/opus/voice/F1.25.ogg",
+      "frames": 43200,
+      "channels": 1,
+      "sha256": "46918cc751c0489d439529ffc401f118b55ac61a7c30d2950ea377871045ef92"
+    },
+    {
+      "key": "cloth.wool#2",
+      "url": "audio/opus/sfx/cloth.wool.3.ogg",
+      "frames": 41760,
+      "channels": 2,
+      "sha256": "9e1b7b44178364b296529fff044253b8516d0855e4685ad7661c55a3d02b3d59"
+    },
+    {
+      "key": "A6.08#0",
+      "url": "audio/opus/voice/A6.08.ogg",
+      "frames": 32160,
+      "channels": 1,
+      "sha256": "385d7eaa99e41c87154f59c3b0bddf5bbd00a57af525c465d31e6f8ff3da12dc"
+    },
+    {
+      "key": "table.knock#1",
+      "url": "audio/opus/sfx/table.knock.2.ogg",
+      "frames": 26400,
+      "channels": 2,
+      "sha256": "531f9e16d53cbfe9714ff93eef0fa5a01d6d86f8d774cab6b05ba8f4d1ed0f19"
+    },
+    {
+      "key": "radio.in_your_arms#0",
+      "url": "audio/opus/music/radio.in_your_arms.ogg",
+      "frames": 8100049,
+      "channels": 2,
+      "sha256": "a9d878407a05d8fd4ab68bf8e9808f9f566777f83513d121148e5287e0356e2d"
+    },
+    {
+      "key": "E2.02#0",
+      "url": "audio/opus/voice/E2.02.ogg",
+      "frames": 240960,
+      "channels": 1,
+      "sha256": "09262418d229abd665045c811a1c6ddf8d713ed3509dbf287e076acdf01c23d4"
+    },
+    {
+      "key": "cloth.leather#3",
+      "url": "audio/opus/sfx/cloth.leather.4.ogg",
+      "frames": 41760,
+      "channels": 2,
+      "sha256": "78a623240a1d372bc4121329a1e87a03ccb01232c93cbae98665b048cd9b57a2"
+    },
+    {
+      "key": "table.knock#3",
+      "url": "audio/opus/sfx/table.knock.4.ogg",
+      "frames": 21600,
+      "channels": 2,
+      "sha256": "aeb818808d0fd476b8bf43b0b87d9234daf1e5f682210d95cd12594a6c03e796"
+    },
+    {
+      "key": "cloth.wool#1",
+      "url": "audio/opus/sfx/cloth.wool.2.ogg",
+      "frames": 43680,
+      "channels": 2,
+      "sha256": "1b7c5851d8142020f089bce7ea6eeff631a4163fecda1d1553d4138b0121ec52"
+    },
+    {
+      "key": "B1.01#0",
+      "url": "audio/opus/voice/B1.01.ogg",
+      "frames": 62400,
+      "channels": 1,
+      "sha256": "71c35e4353493f8777c028dabb90b0ceb97f02a943d79b79aa827fb01e2f36a2"
+    },
+    {
+      "key": "A6.07#0",
+      "url": "audio/opus/voice/A6.07.ogg",
+      "frames": 72960,
+      "channels": 1,
+      "sha256": "edc9d43be33bfd73feaec3c075d9cf5afa119e5e9419cd73cf805ea88364a62a"
+    },
+    {
+      "key": "A6.01#0",
+      "url": "audio/opus/voice/A6.01.ogg",
+      "frames": 39360,
+      "channels": 1,
+      "sha256": "4e47c67c490a961aacc934ddaff1f7586e06b522d41a79f0c8b4d3979bc03b9d"
+    },
+    {
+      "key": "table.knock#0",
+      "url": "audio/opus/sfx/table.knock.1.ogg",
+      "frames": 25440,
+      "channels": 2,
+      "sha256": "3de0cebfba1fc5b5e15dca25bd0921d2d49d8daa1d643ebb08f9ad6aee5e9c3a"
+    },
+    {
+      "key": "A5.01#0",
+      "url": "audio/opus/voice/A5.01.ogg",
+      "frames": 71040,
+      "channels": 1,
+      "sha256": "4eef046b8a91b10be79d80d16195b862d603a7e1f84b987bb3a27943716e2da3"
+    },
+    {
+      "key": "cards.slide#3",
+      "url": "audio/opus/sfx/cards.slide.4.ogg",
+      "frames": 33120,
+      "channels": 2,
+      "sha256": "d3114610a4577b30651320f8d157d25dcde5f8af569d12e2ee4c3a497a0ac15e"
+    },
+    {
+      "key": "A5.16#0",
+      "url": "audio/opus/voice/A5.16.ogg",
+      "frames": 169920,
+      "channels": 1,
+      "sha256": "222bfdaa3c38ec5fb698250da016209f0d00cb6d1af23d19b4e0e2768228010a"
+    },
+    {
+      "key": "E2.04#0",
+      "url": "audio/opus/voice/E2.04.ogg",
+      "frames": 247680,
+      "channels": 1,
+      "sha256": "aa9523b75aab964669cadc8ffda950e027647ad05a384a6832590f257ae20dcd"
+    },
+    {
+      "key": "cloth.satin#0",
+      "url": "audio/opus/sfx/cloth.satin.1.ogg",
+      "frames": 44160,
+      "channels": 2,
+      "sha256": "30287b92edf8ce0776b0cb954cdddd2bf19031692aa05dd9377371c971aef3dc"
+    },
+    {
+      "key": "chair.creak#0",
+      "url": "audio/opus/sfx/chair.creak.1.ogg",
+      "frames": 37920,
+      "channels": 2,
+      "sha256": "f3ef6ac02503447fcd8a67897c344d1302261bc5ce18d6257f9508ccc37183c1"
+    },
+    {
+      "key": "cloth.satin#3",
+      "url": "audio/opus/sfx/cloth.satin.4.ogg",
+      "frames": 42240,
+      "channels": 2,
+      "sha256": "71ebd92a84156af42a00ea3825db9ce85a0bd40810aac6fe49c44e2f2b78f39f"
+    },
+    {
+      "key": "B6.01#0",
+      "url": "audio/opus/voice/B6.01.ogg",
+      "frames": 66720,
+      "channels": 1,
+      "sha256": "314f5f3fc9fce6852114f32375b533827c3df2e1869f1ce1c0338ae9eccf970d"
+    },
+    {
+      "key": "cigar.draw#2",
+      "url": "audio/opus/sfx/cigar.draw.3.ogg",
+      "frames": 71040,
+      "channels": 2,
+      "sha256": "e7717adf3ed76931465a3a60efca031997a8bcb60b63b5ab65be53db5e08f57a"
+    },
+    {
+      "key": "table.fingertap#0",
+      "url": "audio/opus/sfx/table.fingertap.ogg",
+      "frames": 23040,
+      "channels": 2,
+      "sha256": "facb17a3500d2f16072e9e1345d98af7604c3ab9e65500871ed7301c4394ff86"
+    }
+  ],
+  "starts": [
+    {
+      "key": "bed.room_tone#0",
+      "current": 0,
+      "now": 0,
+      "args": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "key": "bed.fan_motor#0",
+      "current": 0,
+      "now": 0,
+      "args": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "key": "bed.neon#0",
+      "current": 0,
+      "now": 0,
+      "args": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "key": "bed.street#0",
+      "current": 0,
+      "now": 0,
+      "args": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "key": "radio.last_kiss_goodnight#0",
+      "current": 1,
+      "now": 0.018666666666666668,
+      "args": [
+        0.018666666666666668,
+        94.93333333333334
+      ]
+    },
+    {
+      "key": "E1.01#0",
+      "current": 1,
+      "now": 0.018666666666666668,
+      "args": [
+        0.018666666666666668,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 80,
+      "now": 1.3333333333333333,
+      "args": [
+        1.3333333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 160,
+      "now": 2.6666666666666665,
+      "args": [
+        2.6666666666666665,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 240,
+      "now": 4,
+      "args": [
+        4,
+        0
+      ]
+    },
+    {
+      "key": "E1.02#0",
+      "current": 252,
+      "now": 4.2,
+      "args": [
+        4.2,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 320,
+      "now": 5.333333333333333,
+      "args": [
+        5.333333333333333,
+        0
+      ]
+    },
+    {
+      "key": "E1.03#0",
+      "current": 361,
+      "now": 6.018666666666666,
+      "args": [
+        6.018666666666666,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 400,
+      "now": 6.666666666666667,
+      "args": [
+        6.666666666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 480,
+      "now": 8,
+      "args": [
+        8,
+        0
+      ]
+    },
+    {
+      "key": "E1.04#0",
+      "current": 546,
+      "now": 9.101333333333333,
+      "args": [
+        9.101333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 560,
+      "now": 9.333333333333334,
+      "args": [
+        9.333333333333334,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 640,
+      "now": 10.666666666666666,
+      "args": [
+        10.666666666666666,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 720,
+      "now": 12,
+      "args": [
+        12,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 800,
+      "now": 13.333333333333334,
+      "args": [
+        13.333333333333334,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 880,
+      "now": 14.666666666666666,
+      "args": [
+        14.666666666666666,
+        0
+      ]
+    },
+    {
+      "key": "E1.05#0",
+      "current": 908,
+      "now": 15.133333333333333,
+      "args": [
+        15.133333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 960,
+      "now": 16,
+      "args": [
+        16,
+        0
+      ]
+    },
+    {
+      "key": "E1.06#0",
+      "current": 1009,
+      "now": 16.818666666666665,
+      "args": [
+        16.818666666666665,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 1040,
+      "now": 17.333333333333332,
+      "args": [
+        17.333333333333332,
+        0
+      ]
+    },
+    {
+      "key": "E1.07#0",
+      "current": 1068,
+      "now": 17.8,
+      "args": [
+        17.8,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 1120,
+      "now": 18.666666666666668,
+      "args": [
+        18.666666666666668,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 1200,
+      "now": 20,
+      "args": [
+        20,
+        0
+      ]
+    },
+    {
+      "key": "E1.08#0",
+      "current": 1229,
+      "now": 20.485333333333333,
+      "args": [
+        20.485333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 1280,
+      "now": 21.333333333333332,
+      "args": [
+        21.333333333333332,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 1360,
+      "now": 22.666666666666668,
+      "args": [
+        22.666666666666668,
+        0
+      ]
+    },
+    {
+      "key": "E1.09#0",
+      "current": 1421,
+      "now": 23.685333333333332,
+      "args": [
+        23.685333333333332,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 1440,
+      "now": 24,
+      "args": [
+        24,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 1520,
+      "now": 25.333333333333332,
+      "args": [
+        25.333333333333332,
+        0
+      ]
+    },
+    {
+      "key": "E1.10#0",
+      "current": 1543,
+      "now": 25.717333333333332,
+      "args": [
+        25.717333333333332,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 1600,
+      "now": 26.666666666666668,
+      "args": [
+        26.666666666666668,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 1680,
+      "now": 28,
+      "args": [
+        28,
+        0
+      ]
+    },
+    {
+      "key": "E1.11#0",
+      "current": 1694,
+      "now": 28.234666666666666,
+      "args": [
+        28.234666666666666,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 1760,
+      "now": 29.333333333333332,
+      "args": [
+        29.333333333333332,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 1840,
+      "now": 30.666666666666668,
+      "args": [
+        30.666666666666668,
+        0
+      ]
+    },
+    {
+      "key": "E1.12#0",
+      "current": 1873,
+      "now": 31.218666666666667,
+      "args": [
+        31.218666666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 1920,
+      "now": 32,
+      "args": [
+        32,
+        0
+      ]
+    },
+    {
+      "key": "glass.down_felt#3",
+      "current": 1981,
+      "now": 33.01866666666667,
+      "args": [
+        33.01866666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 2000,
+      "now": 33.333333333333336,
+      "args": [
+        33.333333333333336,
+        0
+      ]
+    },
+    {
+      "key": "E1.13#0",
+      "current": 2001,
+      "now": 33.352,
+      "args": [
+        33.352,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 2080,
+      "now": 34.666666666666664,
+      "args": [
+        34.666666666666664,
+        0
+      ]
+    },
+    {
+      "key": "E1.14#0",
+      "current": 2123,
+      "now": 35.384,
+      "args": [
+        35.384,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 2160,
+      "now": 36,
+      "args": [
+        36,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 2240,
+      "now": 37.333333333333336,
+      "args": [
+        37.333333333333336,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 2320,
+      "now": 38.666666666666664,
+      "args": [
+        38.666666666666664,
+        0
+      ]
+    },
+    {
+      "key": "E1.19#0",
+      "current": 2398,
+      "now": 39.968,
+      "args": [
+        39.968,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 2400,
+      "now": 40,
+      "args": [
+        40,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 2480,
+      "now": 41.333333333333336,
+      "args": [
+        41.333333333333336,
+        0
+      ]
+    },
+    {
+      "key": "E1.20#0",
+      "current": 2523,
+      "now": 42.050666666666665,
+      "args": [
+        42.050666666666665,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 2560,
+      "now": 42.666666666666664,
+      "args": [
+        42.666666666666664,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 2640,
+      "now": 44,
+      "args": [
+        44,
+        0
+      ]
+    },
+    {
+      "key": "E1.21#0",
+      "current": 2673,
+      "now": 44.552,
+      "args": [
+        44.552,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 2720,
+      "now": 45.333333333333336,
+      "args": [
+        45.333333333333336,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 2800,
+      "now": 46.666666666666664,
+      "args": [
+        46.666666666666664,
+        0
+      ]
+    },
+    {
+      "key": "E1.22#0",
+      "current": 2840,
+      "now": 47.333333333333336,
+      "args": [
+        47.333333333333336,
+        0
+      ]
+    },
+    {
+      "key": "beads.click#2",
+      "current": 2879,
+      "now": 47.984,
+      "args": [
+        47.984,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 2880,
+      "now": 48,
+      "args": [
+        48,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 2960,
+      "now": 49.333333333333336,
+      "args": [
+        49.333333333333336,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 3040,
+      "now": 50.666666666666664,
+      "args": [
+        50.666666666666664,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 3120,
+      "now": 52,
+      "args": [
+        52,
+        0
+      ]
+    },
+    {
+      "key": "E1.23#0",
+      "current": 3141,
+      "now": 52.352,
+      "args": [
+        52.352,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 3200,
+      "now": 53.333333333333336,
+      "args": [
+        53.333333333333336,
+        0
+      ]
+    },
+    {
+      "key": "E2.01#0",
+      "current": 3221,
+      "now": 53.68533333333333,
+      "args": [
+        53.68533333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 3280,
+      "now": 54.666666666666664,
+      "args": [
+        54.666666666666664,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 3360,
+      "now": 56,
+      "args": [
+        56,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 3440,
+      "now": 57.333333333333336,
+      "args": [
+        57.333333333333336,
+        0
+      ]
+    },
+    {
+      "key": "money.push#0",
+      "current": 3509,
+      "now": 58.48533333333334,
+      "args": [
+        58.48533333333334,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 3520,
+      "now": 58.666666666666664,
+      "args": [
+        58.666666666666664,
+        0
+      ]
+    },
+    {
+      "key": "money.push#1",
+      "current": 3539,
+      "now": 58.984,
+      "args": [
+        58.984,
+        0
+      ]
+    },
+    {
+      "key": "D4.02#0",
+      "current": 3554,
+      "now": 59.23466666666667,
+      "args": [
+        59.23466666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 3600,
+      "now": 60,
+      "args": [
+        60,
+        0
+      ]
+    },
+    {
+      "key": "cloth.leather#1",
+      "current": 3662,
+      "now": 61.034666666666666,
+      "args": [
+        61.034666666666666,
+        0
+      ]
+    },
+    {
+      "key": "chair.creak#2",
+      "current": 3667,
+      "now": 61.117333333333335,
+      "args": [
+        61.117333333333335,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 3680,
+      "now": 61.333333333333336,
+      "args": [
+        61.333333333333336,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 3760,
+      "now": 62.666666666666664,
+      "args": [
+        62.666666666666664,
+        0
+      ]
+    },
+    {
+      "key": "money.push#0",
+      "current": 3768,
+      "now": 62.8,
+      "args": [
+        62.8,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 3840,
+      "now": 64,
+      "args": [
+        64,
+        0
+      ]
+    },
+    {
+      "key": "glass.down_felt#0",
+      "current": 3849,
+      "now": 64.152,
+      "args": [
+        64.152,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 3920,
+      "now": 65.33333333333333,
+      "args": [
+        65.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 4000,
+      "now": 66.66666666666667,
+      "args": [
+        66.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "money.push#1",
+      "current": 4055,
+      "now": 67.584,
+      "args": [
+        67.584,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 4080,
+      "now": 68,
+      "args": [
+        68,
+        0
+      ]
+    },
+    {
+      "key": "D1.11#0",
+      "current": 4116,
+      "now": 68.6,
+      "args": [
+        68.6,
+        0
+      ]
+    },
+    {
+      "key": "cards.overhand#0",
+      "current": 4117,
+      "now": 68.61866666666667,
+      "args": [
+        68.61866666666667,
+        0
+      ]
+    },
+    {
+      "key": "neon.flicker#0",
+      "current": 4137,
+      "now": 68.952,
+      "args": [
+        68.952,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 4160,
+      "now": 69.33333333333333,
+      "args": [
+        69.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 4240,
+      "now": 70.66666666666667,
+      "args": [
+        70.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 4320,
+      "now": 72,
+      "args": [
+        72,
+        0
+      ]
+    },
+    {
+      "key": "D1.12#0",
+      "current": 4353,
+      "now": 72.552,
+      "args": [
+        72.552,
+        0
+      ]
+    },
+    {
+      "key": "cigar.draw#1",
+      "current": 4354,
+      "now": 72.568,
+      "args": [
+        72.568,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 4400,
+      "now": 73.33333333333333,
+      "args": [
+        73.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 4480,
+      "now": 74.66666666666667,
+      "args": [
+        74.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "D1.r03#0",
+      "current": 4498,
+      "now": 74.968,
+      "args": [
+        74.968,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 4560,
+      "now": 76,
+      "args": [
+        76,
+        0
+      ]
+    },
+    {
+      "key": "D1.13#0",
+      "current": 4626,
+      "now": 77.10133333333333,
+      "args": [
+        77.10133333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 4640,
+      "now": 77.33333333333333,
+      "args": [
+        77.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 4720,
+      "now": 78.66666666666667,
+      "args": [
+        78.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "D1.14#0",
+      "current": 4769,
+      "now": 79.48533333333333,
+      "args": [
+        79.48533333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 4800,
+      "now": 80,
+      "args": [
+        80,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 4880,
+      "now": 81.33333333333333,
+      "args": [
+        81.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 4960,
+      "now": 82.66666666666667,
+      "args": [
+        82.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#3",
+      "current": 5001,
+      "now": 83.352,
+      "args": [
+        83.352,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#2",
+      "current": 5024,
+      "now": 83.73333333333333,
+      "args": [
+        83.73333333333333,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#3",
+      "current": 5027,
+      "now": 83.784,
+      "args": [
+        83.784,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 5040,
+      "now": 84,
+      "args": [
+        84,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#4",
+      "current": 5054,
+      "now": 84.23466666666667,
+      "args": [
+        84.23466666666667,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#2",
+      "current": 5054,
+      "now": 84.23466666666667,
+      "args": [
+        84.23466666666667,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#3",
+      "current": 5077,
+      "now": 84.61866666666667,
+      "args": [
+        84.61866666666667,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#4",
+      "current": 5088,
+      "now": 84.8,
+      "args": [
+        84.8,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#3",
+      "current": 5103,
+      "now": 85.05066666666667,
+      "args": [
+        85.05066666666667,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#4",
+      "current": 5105,
+      "now": 85.08533333333334,
+      "args": [
+        85.08533333333334,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 5120,
+      "now": 85.33333333333333,
+      "args": [
+        85.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#2",
+      "current": 5130,
+      "now": 85.50133333333333,
+      "args": [
+        85.50133333333333,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#4",
+      "current": 5139,
+      "now": 85.65066666666667,
+      "args": [
+        85.65066666666667,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#3",
+      "current": 5141,
+      "now": 85.68533333333333,
+      "args": [
+        85.68533333333333,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#4",
+      "current": 5168,
+      "now": 86.13333333333334,
+      "args": [
+        86.13333333333334,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#2",
+      "current": 5176,
+      "now": 86.26666666666667,
+      "args": [
+        86.26666666666667,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#2",
+      "current": 5193,
+      "now": 86.552,
+      "args": [
+        86.552,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#4",
+      "current": 5194,
+      "now": 86.568,
+      "args": [
+        86.568,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 5200,
+      "now": 86.66666666666667,
+      "args": [
+        86.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#4",
+      "current": 5219,
+      "now": 86.984,
+      "args": [
+        86.984,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#3",
+      "current": 5225,
+      "now": 87.08533333333334,
+      "args": [
+        87.08533333333334,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#4",
+      "current": 5244,
+      "now": 87.4,
+      "args": [
+        87.4,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#2",
+      "current": 5244,
+      "now": 87.4,
+      "args": [
+        87.4,
+        0
+      ]
+    },
+    {
+      "key": "cards.pickup#1",
+      "current": 5253,
+      "now": 87.552,
+      "args": [
+        87.552,
+        0
+      ]
+    },
+    {
+      "key": "cards.pickup#0",
+      "current": 5273,
+      "now": 87.88533333333334,
+      "args": [
+        87.88533333333334,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 5280,
+      "now": 88,
+      "args": [
+        88,
+        0
+      ]
+    },
+    {
+      "key": "cards.pickup#1",
+      "current": 5285,
+      "now": 88.08533333333334,
+      "args": [
+        88.08533333333334,
+        0
+      ]
+    },
+    {
+      "key": "B10.01#0",
+      "current": 5356,
+      "now": 89.26666666666667,
+      "args": [
+        89.26666666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 5360,
+      "now": 89.33333333333333,
+      "args": [
+        89.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 5440,
+      "now": 90.66666666666667,
+      "args": [
+        90.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "bed.radio_static#0",
+      "current": 5477,
+      "now": 91.28533333333333,
+      "args": [
+        91.28533333333333,
+        0.5
+      ]
+    },
+    {
+      "key": "F1.25#0",
+      "current": 5495,
+      "now": 91.584,
+      "args": [
+        91.584,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 5520,
+      "now": 92,
+      "args": [
+        92,
+        0
+      ]
+    },
+    {
+      "key": "cloth.wool#2",
+      "current": 5568,
+      "now": 92.8,
+      "args": [
+        92.8,
+        0
+      ]
+    },
+    {
+      "key": "A6.08#0",
+      "current": 5570,
+      "now": 92.83466666666666,
+      "args": [
+        92.83466666666666,
+        0
+      ]
+    },
+    {
+      "key": "table.knock#1",
+      "current": 5589,
+      "now": 93.152,
+      "args": [
+        93.152,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 5600,
+      "now": 93.33333333333333,
+      "args": [
+        93.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "radio.in_your_arms#0",
+      "current": 5604,
+      "now": 93.4,
+      "args": [
+        93.40133333333333,
+        0.001333333333320752
+      ]
+    },
+    {
+      "key": "E2.02#0",
+      "current": 5660,
+      "now": 94.33333333333333,
+      "args": [
+        94.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 5680,
+      "now": 94.66666666666667,
+      "args": [
+        94.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "cloth.leather#3",
+      "current": 5704,
+      "now": 95.06666666666666,
+      "args": [
+        95.06666666666666,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 5760,
+      "now": 96,
+      "args": [
+        96,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 5840,
+      "now": 97.33333333333333,
+      "args": [
+        97.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 5920,
+      "now": 98.66666666666667,
+      "args": [
+        98.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "table.knock#3",
+      "current": 5959,
+      "now": 99.31733333333334,
+      "args": [
+        99.31733333333334,
+        0
+      ]
+    },
+    {
+      "key": "cloth.wool#1",
+      "current": 5968,
+      "now": 99.46666666666667,
+      "args": [
+        99.46666666666667,
+        0
+      ]
+    },
+    {
+      "key": "B1.01#0",
+      "current": 5971,
+      "now": 99.51733333333334,
+      "args": [
+        99.51733333333334,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 6000,
+      "now": 100,
+      "args": [
+        100,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 6080,
+      "now": 101.33333333333333,
+      "args": [
+        101.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "table.knock#1",
+      "current": 6157,
+      "now": 102.61866666666667,
+      "args": [
+        102.61866666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 6160,
+      "now": 102.66666666666667,
+      "args": [
+        102.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "A6.07#0",
+      "current": 6182,
+      "now": 103.03466666666667,
+      "args": [
+        103.03466666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 6240,
+      "now": 104,
+      "args": [
+        104,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 6320,
+      "now": 105.33333333333333,
+      "args": [
+        105.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "A6.01#0",
+      "current": 6326,
+      "now": 105.43466666666667,
+      "args": [
+        105.43466666666667,
+        0
+      ]
+    },
+    {
+      "key": "table.knock#0",
+      "current": 6345,
+      "now": 105.752,
+      "args": [
+        105.752,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 6400,
+      "now": 106.66666666666667,
+      "args": [
+        106.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "A5.01#0",
+      "current": 6416,
+      "now": 106.93333333333334,
+      "args": [
+        106.93333333333334,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 6480,
+      "now": 108,
+      "args": [
+        108,
+        0
+      ]
+    },
+    {
+      "key": "cards.slide#3",
+      "current": 6555,
+      "now": 109.25066666666666,
+      "args": [
+        109.25066666666666,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 6560,
+      "now": 109.33333333333333,
+      "args": [
+        109.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "A5.16#0",
+      "current": 6567,
+      "now": 109.45066666666666,
+      "args": [
+        109.45066666666666,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#2",
+      "current": 6598,
+      "now": 109.968,
+      "args": [
+        109.968,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#3",
+      "current": 6602,
+      "now": 110.03466666666667,
+      "args": [
+        110.03466666666667,
+        0
+      ]
+    },
+    {
+      "key": "cards.deal#4",
+      "current": 6605,
+      "now": 110.08533333333334,
+      "args": [
+        110.08533333333334,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 6640,
+      "now": 110.66666666666667,
+      "args": [
+        110.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 6720,
+      "now": 112,
+      "args": [
+        112,
+        0
+      ]
+    },
+    {
+      "key": "E2.04#0",
+      "current": 6779,
+      "now": 112.984,
+      "args": [
+        112.984,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 6800,
+      "now": 113.33333333333333,
+      "args": [
+        113.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "cloth.satin#0",
+      "current": 6811,
+      "now": 113.51733333333334,
+      "args": [
+        113.51733333333334,
+        0
+      ]
+    },
+    {
+      "key": "chair.creak#0",
+      "current": 6817,
+      "now": 113.61866666666667,
+      "args": [
+        113.61866666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 6880,
+      "now": 114.66666666666667,
+      "args": [
+        114.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 6960,
+      "now": 116,
+      "args": [
+        116,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 7040,
+      "now": 117.33333333333333,
+      "args": [
+        117.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 7120,
+      "now": 118.66666666666667,
+      "args": [
+        118.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "cloth.satin#3",
+      "current": 7189,
+      "now": 119.81866666666667,
+      "args": [
+        119.81866666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 7200,
+      "now": 120,
+      "args": [
+        120,
+        0
+      ]
+    },
+    {
+      "key": "B6.01#0",
+      "current": 7275,
+      "now": 121.25066666666666,
+      "args": [
+        121.25066666666666,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 7280,
+      "now": 121.33333333333333,
+      "args": [
+        121.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "table.knock#1",
+      "current": 7291,
+      "now": 121.51733333333334,
+      "args": [
+        121.51733333333334,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 7360,
+      "now": 122.66666666666667,
+      "args": [
+        122.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "cloth.satin#0",
+      "current": 7433,
+      "now": 123.88533333333334,
+      "args": [
+        123.88533333333334,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 7440,
+      "now": 124,
+      "args": [
+        124,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 7520,
+      "now": 125.33333333333333,
+      "args": [
+        125.33333333333333,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 7600,
+      "now": 126.66666666666667,
+      "args": [
+        126.66666666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 7680,
+      "now": 128,
+      "args": [
+        128,
+        0
+      ]
+    },
+    {
+      "key": "cigar.draw#2",
+      "current": 7708,
+      "now": 128.46666666666667,
+      "args": [
+        128.46666666666667,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#0",
+      "current": 7760,
+      "now": 129.33333333333334,
+      "args": [
+        129.33333333333334,
+        0
+      ]
+    },
+    {
+      "key": "table.fingertap#0",
+      "current": 7773,
+      "now": 129.552,
+      "args": [
+        129.552,
+        0
+      ]
+    },
+    {
+      "key": "table.fingertap#0",
+      "current": 7782,
+      "now": 129.70133333333334,
+      "args": [
+        129.70133333333334,
+        0
+      ]
+    },
+    {
+      "key": "table.fingertap#0",
+      "current": 7791,
+      "now": 129.85066666666665,
+      "args": [
+        129.85066666666665,
+        0
+      ]
+    },
+    {
+      "key": "table.fingertap#0",
+      "current": 7800,
+      "now": 130,
+      "args": [
+        130,
+        0
+      ]
+    },
+    {
+      "key": "table.fingertap#0",
+      "current": 7809,
+      "now": 130.152,
+      "args": [
+        130.152,
+        0
+      ]
+    },
+    {
+      "key": "table.fingertap#0",
+      "current": 7817,
+      "now": 130.28533333333334,
+      "args": [
+        130.28533333333334,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 7840,
+      "now": 130.66666666666666,
+      "args": [
+        130.66666666666666,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#2",
+      "current": 7920,
+      "now": 132,
+      "args": [
+        132,
+        0
+      ]
+    },
+    {
+      "key": "fan.tick#1",
+      "current": 8000,
+      "now": 133.33333333333334,
+      "args": [
+        133.33333333333334,
+        0
+      ]
+    }
+  ],
+  "stats": {
+    "running": true,
+    "started": 202,
+    "playing": 5,
+    "waitingForFile": 0,
+    "waitingForLine": 0,
+    "notLoaded": 0,
+    "late": 0,
+    "unknown": 0,
+    "noLevel": 0,
+    "skipped": [],
+    "lateRows": [],
+    "heldUnheard": 0,
+    "unheardRows": [],
+    "heldByPeak": 9,
+    "guardHolds": 12,
+    "guardHeldSeconds": 0.31654166666666667,
+    "guardDeepestDb": -2.021660303115323,
+    "guardUnseenSeconds": 171.38133333333334,
+    "guardWatched": true,
+    "limiter": "on",
+    "limiterWhy": null
+  },
+  "eventCount": 204,
+  "windowRows": [
+    {
+      "tick": 7599,
+      "action": "play",
+      "id": "fan.tick",
+      "kind": "sound",
+      "at": [
+        -0.797,
+        1.916,
+        -0.9
+      ],
+      "source": "fan",
+      "gain": 0.157642,
+      "take": 2,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7679,
+      "action": "play",
+      "id": "fan.tick",
+      "kind": "sound",
+      "at": [
+        -0.797,
+        1.916,
+        -0.9
+      ],
+      "source": "fan",
+      "gain": 0.179845,
+      "take": 1,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7707,
+      "action": "play",
+      "id": "cigar.draw",
+      "kind": "sound",
+      "at": [
+        0,
+        0.74,
+        -0.39999999999999997
+      ],
+      "source": "seat:Sal",
+      "gain": 0.313448,
+      "take": 2,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7759,
+      "action": "play",
+      "id": "fan.tick",
+      "kind": "sound",
+      "at": [
+        -0.797,
+        1.916,
+        -0.9
+      ],
+      "source": "fan",
+      "gain": 0.184701,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7772,
+      "action": "play",
+      "id": "table.fingertap",
+      "kind": "sound",
+      "at": [
+        0.5476580055624175,
+        0.752,
+        -0.04025592817811518
+      ],
+      "source": "seat:Donnie",
+      "gain": 0.281145,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7781,
+      "action": "play",
+      "id": "table.fingertap",
+      "kind": "sound",
+      "at": [
+        0.5250241374703098,
+        0.752,
+        -0.03866718058319917
+      ],
+      "source": "seat:Donnie",
+      "gain": 0.30435,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7790,
+      "action": "play",
+      "id": "table.fingertap",
+      "kind": "sound",
+      "at": [
+        0.547605761048664,
+        0.752,
+        -0.038744384584959296
+      ],
+      "source": "seat:Donnie",
+      "gain": 0.332832,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7799,
+      "action": "play",
+      "id": "table.fingertap",
+      "kind": "sound",
+      "at": [
+        0.5248918875220971,
+        0.752,
+        -0.037170043821833074
+      ],
+      "source": "seat:Donnie",
+      "gain": 0.433475,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7808,
+      "action": "play",
+      "id": "table.fingertap",
+      "kind": "sound",
+      "at": [
+        0.5471096670265656,
+        0.752,
+        -0.03345828296333611
+      ],
+      "source": "seat:Donnie",
+      "gain": 0.269945,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7816,
+      "action": "play",
+      "id": "table.fingertap",
+      "kind": "sound",
+      "at": [
+        0.5245715387664205,
+        0.752,
+        -0.033923753114510645
+      ],
+      "source": "seat:Donnie",
+      "gain": 0.277146,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7839,
+      "action": "play",
+      "id": "fan.tick",
+      "kind": "sound",
+      "at": [
+        -0.797,
+        1.916,
+        -0.9
+      ],
+      "source": "fan",
+      "gain": 0.157857,
+      "take": 1,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7919,
+      "action": "play",
+      "id": "fan.tick",
+      "kind": "sound",
+      "at": [
+        -0.797,
+        1.916,
+        -0.9
+      ],
+      "source": "fan",
+      "gain": 0.181249,
+      "take": 2,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 7999,
+      "action": "play",
+      "id": "fan.tick",
+      "kind": "sound",
+      "at": [
+        -0.797,
+        1.916,
+        -0.9
+      ],
+      "source": "fan",
+      "gain": 0.193948,
+      "take": 1,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    }
+  ]
+}

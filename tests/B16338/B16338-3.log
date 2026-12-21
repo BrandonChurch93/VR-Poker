@@ -1,0 +1,77 @@
+2026-12-21T12:11:19,456369330+00:00
+  PID  PGID
+26748 26746
+refs 7809196032
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+proof 7809191936
+build 2026-12-21T12:11:20.308Z 7809191936
+vite v8.4.1 building client environment for production...
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+transforming...
+✓ 524 modules transformed.
+rendering chunks...
+computing gzip size...
+out/work/second-opening/bundle/tests/B16338/index.html                          0.15 kB │ gzip:     0.14 kB
+out/work/second-opening/bundle/assets/PermanentMarker-Regular-DnjE0ONq.ttf     74.63 kB
+out/work/second-opening/bundle/assets/Lekton-Bold-C1Wa-41i.ttf                113.68 kB
+out/work/second-opening/bundle/assets/index-AtaVB-0e.js                     6,510.70 kB │ gzip: 1,618.89 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 4000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.48s
+launch 2026-12-21T12:11:22.291Z 7802478592
+stereo 2026-12-21T12:11:23.095Z 7801438208
+tick 600 first null files 12
+tick 1200 first null files 15
+tick 1800 first null files 19
+tick 2400 first null files 24
+tick 3000 first null files 28
+tick 3600 first null files 33
+tick 4200 first null files 39
+tick 4800 first null files 44
+tick 5400 first null files 50
+tick 6000 first null files 61
+tick 6600 first null files 67
+tick 7200 first null files 71
+tick 7773 first 7772 files 74
+tick 7800 first 7772 files 74
+{"levels":{"wavSha256":"fa9ee3cdcc8465646e4802df1cf0972f7c169282c81d0135f9d02c1121d4dc43","pcmSha256":"0a1d91c5ff1c41f675e03e593997135ed770cad17574e742ba1a6e29619eb985","samples":384000,"peakDbFS":-15.901046878221214,"leftDbFS":-33.19670498728014,"rightDbFS":-34.587766317008715,"differenceDbFS":-34.09087361171466},"ticks":[7532,8012],"taps":[{"tick":7772,"action":"play","id":"table.fingertap","kind":"sound","at":[0.5476580055624175,0.752,-0.04025592817811518],"source":"seat:Donnie","gain":0.281145,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":7781,"action":"play","id":"table.fingertap","kind":"sound","at":[0.5250241374703098,0.752,-0.03866718058319917],"source":"seat:Donnie","gain":0.30435,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":7790,"action":"play","id":"table.fingertap","kind":"sound","at":[0.547605761048664,0.752,-0.038744384584959296],"source":"seat:Donnie","gain":0.332832,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":7799,"action":"play","id":"table.fingertap","kind":"sound","at":[0.5248918875220971,0.752,-0.037170043821833074],"source":"seat:Donnie","gain":0.433475,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":7808,"action":"play","id":"table.fingertap","kind":"sound","at":[0.5471096670265656,0.752,-0.03345828296333611],"source":"seat:Donnie","gain":0.269945,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":7816,"action":"play","id":"table.fingertap","kind":"sound","at":[0.5245715387664205,0.752,-0.033923753114510645],"source":"seat:Donnie","gain":0.277146,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"pans":[{"current":7773,"t":129.552,"at":[0.5476580055624175,0.752,-0.04025592817811518],"model":"HRTF"},{"current":7782,"t":129.70133333333334,"at":[0.5250241374703098,0.752,-0.03866718058319917],"model":"HRTF"},{"current":7791,"t":129.85066666666665,"at":[0.547605761048664,0.752,-0.038744384584959296],"model":"HRTF"},{"current":7800,"t":130,"at":[0.5248918875220971,0.752,-0.037170043821833074],"model":"HRTF"},{"current":7809,"t":130.152,"at":[0.5471096670265656,0.752,-0.03345828296333611],"model":"HRTF"},{"current":7817,"t":130.28533333333334,"at":[0.5245715387664205,0.752,-0.033923753114510645],"model":"HRTF"}],"stats":{"running":true,"started":202,"playing":5,"waitingForFile":0,"waitingForLine":0,"notLoaded":0,"late":0,"unknown":0,"noLevel":0,"skipped":[],"lateRows":[],"heldUnheard":0,"unheardRows":[],"heldByPeak":9,"guardHolds":12,"guardHeldSeconds":0.31654166666666667,"guardDeepestDb":-2.021660303115323,"guardUnseenSeconds":171.38133333333334,"guardWatched":true,"limiter":"on","limiterWhy":null}}
+stage 2026-12-21T12:11:47.038Z 7797526528
+eyes 3887 2026-12-21T12:11:50.250Z 7797526528
+eyes 3887 bcbed6b377a727b384d42e99cd540ae3d008272833fff075bfb9ae4d57ae642d
+eyes 3909 2026-12-21T12:12:04.132Z 7795924992
+eyes 3909 1159921e77fdd6d5601b3eae68e74af87b87fd9be48564c54a3764f22a2167a5
+done 2026-12-21T12:12:08.568Z 7796031488
+inspect 7796031488
+[STREAM]
+codec_name=pcm_f32le
+sample_rate=48000
+channels=2
+time_base=1/48000
+duration_ts=384000
+[/STREAM]
+fa9ee3cdcc8465646e4802df1cf0972f7c169282c81d0135f9d02c1121d4dc43  out/work/second-opening/B16338-Donnie-rail.wav
+1952cb70650bdfbbbc4f97dae2d4b9a3e973481b9a978019bdc6b8ce610bf6e6  tests/B16338/receipt/audio.json
+bcbed6b377a727b384d42e99cd540ae3d008272833fff075bfb9ae4d57ae642d  tests/B16338/receipt/eyes-f3887.png
+1159921e77fdd6d5601b3eae68e74af87b87fd9be48564c54a3764f22a2167a5  tests/B16338/receipt/eyes-f3909.png
+ec2d27a58da06d9b30c3f3cf200bc19802817b606d088b68c89ed16e97d0460f  tests/B16338/receipt/eyes.json
+2026-12-21T12:12:08,697488634+00:00

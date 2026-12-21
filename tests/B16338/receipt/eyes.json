@@ -1,0 +1,102 @@
+{
+  "frames": [
+    {
+      "f": 3887,
+      "tick": 7774,
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body /assets/men/sal-body, head /assets/men/sal-head",
+          "set": "rough"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body /assets/men/vince-body, head /assets/men/vince-head",
+          "set": "rough"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body /assets/men/donnie-body, head /assets/men/donnie-head",
+          "set": "rough"
+        }
+      },
+      "format": {
+        "width": 1280,
+        "height": 720
+      },
+      "sceneTier": "rough",
+      "hashes": {
+        "commit": "1330216",
+        "config": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+        "look": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+      },
+      "plates": 0,
+      "plateBoxes": [],
+      "mouths": [
+        {
+          "man": "Sal",
+          "jawOpen": 0
+        },
+        {
+          "man": "Vince",
+          "jawOpen": 0
+        },
+        {
+          "man": "Donnie",
+          "jawOpen": 0
+        }
+      ],
+      "sha256": "bcbed6b377a727b384d42e99cd540ae3d008272833fff075bfb9ae4d57ae642d"
+    },
+    {
+      "f": 3909,
+      "tick": 7818,
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body /assets/men/sal-body, head /assets/men/sal-head",
+          "set": "rough"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body /assets/men/vince-body, head /assets/men/vince-head",
+          "set": "rough"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body /assets/men/donnie-body, head /assets/men/donnie-head",
+          "set": "rough"
+        }
+      },
+      "format": {
+        "width": 1280,
+        "height": 720
+      },
+      "sceneTier": "rough",
+      "hashes": {
+        "commit": "1330216",
+        "config": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+        "look": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+      },
+      "plates": 0,
+      "plateBoxes": [],
+      "mouths": [
+        {
+          "man": "Sal",
+          "jawOpen": 0
+        },
+        {
+          "man": "Vince",
+          "jawOpen": 0
+        },
+        {
+          "man": "Donnie",
+          "jawOpen": 0
+        }
+      ],
+      "sha256": "1159921e77fdd6d5601b3eae68e74af87b87fd9be48564c54a3764f22a2167a5"
+    }
+  ],
+  "missing": [],
+  "errors": []
+}
