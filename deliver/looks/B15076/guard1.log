@@ -1,0 +1,35 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/cards-b15069[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15076/guards.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 555[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps ordinary paths on a busy seat, wrong side, short clock, hold or single pinch [33m 528[2mms[22m[39m
+   [32m✓[39m a new grip cancels the pass without changing that card into a return[32m 9[2mms[22m[39m
+[31m   [31m×[31m a different packet passes the physical index pad of Vince[39m[32m 11[2mms[22m[39m
+[31m   [31m×[31m a different packet passes the physical index pad of Donnie[39m[32m 5[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15076/guards.test.ts[2m > [22ma different packet passes the physical index pad of Vince
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15076/guards.test.ts[2m > [22ma different packet passes the physical index pad of Donnie
+[31m[1mError[22m: ENOENT: no such file or directory, open '/home/user/workspace/cards-b15069/public/assets/men/sal-body.rough.glb'[39m
+[36m [2m❯[22m src/scenes/sal/built/testing.ts:[2m45:15[22m[39m
+    [90m 43|[39m   [34mensureNodeGlbEnv[39m()[33m;[39m
+    [90m 44|[39m   [35mreturn[39m [35mnew[39m [33mPromise[39m((ok[33m,[39m no) [33m=>[39m {
+    [90m 45|[39m     [35mconst[39m b [33m=[39m [34mreadFileSync[39m(file)[33m;[39m
+    [90m   |[39m               [31m^[39m
+    [90m 46|[39m     new GLTFLoader().parse(b.buffer.slice(b.byteOffset, b.byteOffset +…
+    [90m 47|[39m   })[33m;[39m
+[90m [2m❯[22m parseGlb src/scenes/sal/built/testing.ts:[2m44:10[22m[39m
+[90m [2m❯[22m joinFromDisk src/scenes/sal/built/testing.ts:[2m59:47[22m[39m
+[90m [2m❯[22m seatThree src/scenes/men/nightwrists.tool.ts:[2m63:21[22m[39m
+[90m [2m❯[22m load tests/B15076/measure.ts:[2m10:23[22m[39m
+[90m [2m❯[22m measure tests/B15076/measure.ts:[2m14:23[22m[39m
+[90m [2m❯[22m tests/B15076/guards.test.ts:[2m67:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 01:27:51
+[2m   Duration [22m 4.97s[2m (transform 3.38s, setup 0ms, import 4.24s, tests 555ms, environment 0ms)[22m

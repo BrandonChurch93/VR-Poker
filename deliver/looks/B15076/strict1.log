@@ -1,0 +1,7 @@
+tests/B15076/measure.ts(9,9): error TS7034: Variable 'rigs' implicitly has type 'any[]' in some locations where its type cannot be determined.
+tests/B15076/measure.ts(22,21): error TS7005: Variable 'rigs' implicitly has an 'any[]' type.
+tests/B15076/measure.ts(36,21): error TS7005: Variable 'rigs' implicitly has an 'any[]' type.
+tests/B15076/measure.ts(37,55): error TS7005: Variable 'rigs' implicitly has an 'any[]' type.
+tests/B15076/measure.ts(38,39): error TS7005: Variable 'rigs' implicitly has an 'any[]' type.
+tests/B15076/measure.ts(39,37): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/B15076/measure.ts(40,35): error TS7006: Parameter 'c' implicitly has an 'any' type.
