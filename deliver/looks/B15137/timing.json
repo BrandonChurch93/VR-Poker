@@ -1,0 +1,212 @@
+{
+  "tickRange": [
+    0,
+    1440
+  ],
+  "lines": [
+    {
+      "tick": 12,
+      "action": "play",
+      "id": "E3.04",
+      "kind": "line",
+      "at": [
+        0.6654,
+        1.2062,
+        -0.0014
+      ],
+      "source": "Donnie.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Donnie",
+      "offsetTicks": 0,
+      "fadeTicks": 0,
+      "shipped": true,
+      "sound": [
+        13.8,
+        122.4
+      ],
+      "first": [
+        "Pal!",
+        15.66,
+        35.04
+      ],
+      "last": [
+        "seat.",
+        96.84,
+        113.82
+      ]
+    },
+    {
+      "tick": 102,
+      "action": "play",
+      "id": "G1.01",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0,
+      "shipped": true,
+      "sound": [
+        103.8,
+        472.2
+      ],
+      "first": [
+        "House",
+        105.6,
+        117.6
+      ],
+      "last": [
+        "questions.",
+        433.74,
+        463.8
+      ]
+    },
+    {
+      "tick": 470,
+      "action": "play",
+      "id": "A1.01",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0,
+      "shipped": true,
+      "sound": [
+        471.8,
+        510.2
+      ],
+      "first": [
+        "Ante",
+        478.58,
+        492.02
+      ],
+      "last": [
+        "up.",
+        500.6,
+        505.52
+      ]
+    },
+    {
+      "tick": 1147,
+      "action": "play",
+      "id": "G3.11",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0,
+      "shipped": true,
+      "sound": [
+        1148.8,
+        1304.8
+      ],
+      "first": [
+        "Quarters,",
+        1150.6,
+        1178.32
+      ],
+      "last": [
+        "have.",
+        1281.88,
+        1301.14
+      ]
+    },
+    {
+      "tick": 1303,
+      "action": "play",
+      "id": "A1.10",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0,
+      "shipped": true,
+      "sound": [
+        1304.8,
+        1435.6
+      ],
+      "first": [
+        "One",
+        1304.8,
+        1322.2
+      ],
+      "last": [
+        "guy.",
+        1409.8,
+        1424.2
+      ]
+    },
+    {
+      "tick": 1752,
+      "action": "play",
+      "id": "A1.11",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0,
+      "shipped": true,
+      "sound": [
+        1753.8,
+        1882.8
+      ],
+      "first": [
+        "We're",
+        1754.4,
+        1764.12
+      ],
+      "last": [
+        "guy.",
+        1858.5,
+        1880.34
+      ]
+    }
+  ]
+}

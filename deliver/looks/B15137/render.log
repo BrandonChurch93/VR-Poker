@@ -1,0 +1,469 @@
+Mon Dec 21 01:55:05 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17395650560 8732151808  67% /
+12ae87145f6eddabe405728a8561f56d80172ce5
+5c39898ec8db97ecf1abb2a0f23d6d1fd754d7cf
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+  frame 7: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [290.9, 44.6, 445.6, 84.8] px, 1 of it in the picture
+  frame 8: a line sounds, a word begun, its plate not yet owed; Donnie's plate "Pal! Saved your seat." at [290.5, 36.6, 447.3, 77.7] px, 1 of it in the picture
+  frame 9: a line sounds, a word begun, its plate not yet owed; Donnie's plate "Pal! Saved your seat." at [290.1, 28.8, 449, 70.8] px, 1 of it in the picture
+  frame 10: a line sounds, the word "Pal!" owed; Donnie's plate "Pal! Saved your seat." at [289.8, 21.6, 450.7, 64.5] px, 1 of it in the picture
+  frame 11: a line sounds, the word "Pal!" owed; Donnie's plate "Pal! Saved your seat." at [289.4, 15.6, 452.1, 59.3] px, 1 of it in the picture
+  frame 12: a line sounds, the word "Pal!" owed; Donnie's plate "Pal! Saved your seat." at [289.2, 11.1, 453.2, 55.5] px, 1 of it in the picture
+  frame 13: a line sounds, the word "Pal!" owed; Donnie's plate "Pal! Saved your seat." at [289.1, 8.4, 453.8, 53.1] px, 1 of it in the picture
+  frame 14: a line sounds, the word "Pal!" owed; Donnie's plate "Pal! Saved your seat." at [289, 7.1, 454.2, 52] px, 1 of it in the picture
+  chunk 1 of 48: frames 0 to 14, 31.3 s
+  frame 15: a line sounds, the word "Pal!" owed; Donnie's plate "Pal! Saved your seat." at [289, 6.8, 454.4, 51.8] px, 1 of it in the picture
+  frame 16: a line sounds, the word "Pal!" owed; Donnie's plate "Pal! Saved your seat." at [289, 6.5, 454.7, 51.5] px, 1 of it in the picture
+  frame 17: a line sounds, the word "Pal!" owed; Donnie's plate "Pal! Saved your seat." at [289, 4.8, 456, 50.2] px, 1 of it in the picture
+  frame 18: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [289, 1, 459.1, 47.3] px, 1 of it in the picture
+  frame 19: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [291.3, 12.6, 464.9, 57.5] px, 1 of it in the picture
+  frame 20: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [291.7, 8.2, 469.9, 54.2] px, 1 of it in the picture
+  frame 21: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [292.3, 3.9, 475.2, 51.2] px, 1 of it in the picture
+  frame 22: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [293, 0.5, 480, 48.8] px, 1 of it in the picture
+  frame 23: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [302.5, 8.8, 480.1, 54.7] px, 1 of it in the picture
+  frame 24: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [303, 7.9, 482.1, 54.2] px, 1 of it in the picture
+  frame 25: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [303.3, 7.9, 482.9, 54.3] px, 1 of it in the picture
+  frame 26: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [303.5, 8.2, 483.1, 54.6] px, 1 of it in the picture
+  frame 27: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [303.8, 7.6, 484, 54.2] px, 1 of it in the picture
+  frame 28: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [304.1, 5.9, 485.7, 52.9] px, 1 of it in the picture
+  frame 29: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [304.3, 4.5, 486.7, 51.6] px, 1 of it in the picture
+  chunk 2 of 48: frames 15 to 29, 20.8 s
+  frame 30: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [304.4, 3.7, 486.9, 50.9] px, 1 of it in the picture
+  frame 31: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [304.4, 2.4, 487.2, 49.8] px, 1 of it in the picture
+  frame 32: a line sounds, a word begun, its plate not yet owed; Donnie's plate "Pal! Saved your seat." at [304.3, 0.1, 487.9, 47.8] px, 1 of it in the picture
+  frame 33: a line sounds, a word begun, its plate not yet owed; Donnie's plate "Pal! Saved your seat." at [162.2, 249.3, 313.7, 288.3] px, 1 of it in the picture
+  frame 34: a line sounds, the word "Saved" owed; Donnie's plate "Pal! Saved your seat." at [162.8, 245.8, 313.7, 284.5] px, 1 of it in the picture
+  frame 35: a line sounds, the word "Saved" owed; Donnie's plate "Pal! Saved your seat." at [163.8, 241.4, 313.6, 279.6] px, 1 of it in the picture
+  frame 36: a line sounds, the word "Saved" owed; Donnie's plate "Pal! Saved your seat." at [165.3, 235.9, 313.5, 273.5] px, 1 of it in the picture
+  frame 37: a line sounds, the word "Saved" owed; Donnie's plate "Pal! Saved your seat." at [167.2, 229.6, 313.2, 266.2] px, 1 of it in the picture
+  frame 38: a line sounds, the word "Saved" owed; Donnie's plate "Pal! Saved your seat." at [169.2, 222.2, 312.9, 258] px, 1 of it in the picture
+  frame 39: a line sounds, the word "Saved" owed; Donnie's plate "Pal! Saved your seat." at [171, 214.2, 312.7, 249.1] px, 1 of it in the picture
+  frame 40: a line sounds, the word "Saved" owed; Donnie's plate "Pal! Saved your seat." at [172.6, 205.5, 312.4, 239.7] px, 1 of it in the picture
+  frame 41: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [173.7, 196.6, 312.3, 230.2] px, 1 of it in the picture
+  frame 42: a line sounds, a word begun, its plate not yet owed; Donnie's plate "Pal! Saved your seat." at [174.5, 187.6, 312.2, 220.9] px, 1 of it in the picture
+  frame 43: a line sounds, a word begun, its plate not yet owed; Donnie's plate "Pal! Saved your seat." at [175, 179, 312.1, 211.9] px, 1 of it in the picture
+  frame 44: a line sounds, the word "your" owed; Donnie's plate "Pal! Saved your seat." at [175.2, 171, 312, 203.8] px, 1 of it in the picture
+  chunk 3 of 48: frames 30 to 44, 21.8 s
+  frame 45: a line sounds, the word "your" owed; Donnie's plate "Pal! Saved your seat." at [175.3, 164.1, 312, 196.8] px, 1 of it in the picture
+  frame 46: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [175.2, 158.5, 311.9, 191.1] px, 1 of it in the picture
+  frame 47: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [175.2, 154.4, 311.9, 187] px, 1 of it in the picture
+  frame 48: a line sounds, no word at this time; Donnie's plate "Pal! Saved your seat." at [175.1, 151.7, 311.9, 184.3] px, 1 of it in the picture
+  frame 52: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [300.5, 247.2, 444.3, 284.3] px, 1 of it in the picture
+  frame 53: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [300.5, 247.1, 444.2, 284.3] px, 1 of it in the picture
+  frame 54: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [300.5, 247.1, 444.2, 284.3] px, 1 of it in the picture
+  frame 55: a line sounds, the word "House" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [300.5, 247.3, 444.2, 284.5] px, 1 of it in the picture
+  frame 56: a line sounds, the word "House" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [300.7, 248.4, 445.1, 285.7] px, 1 of it in the picture
+  frame 57: a line sounds, the word "House" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [301, 250, 446.3, 287.6] px, 1 of it in the picture
+  frame 58: a line sounds, the word "House" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [301.3, 252.2, 448, 290.1] px, 1 of it in the picture
+  frame 59: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [301.6, 254.7, 449.9, 293] px, 1 of it in the picture
+  chunk 4 of 48: frames 45 to 59, 21.7 s
+  frame 60: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [302, 257.3, 451.9, 296] px, 1 of it in the picture
+  frame 61: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.4, 259.7, 454, 298.9] px, 1 of it in the picture
+  frame 62: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.6, 261.6, 455.7, 301.2] px, 1 of it in the picture
+  frame 63: a line sounds, the word "card." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.8, 263, 457, 302.8] px, 1 of it in the picture
+  frame 64: a line sounds, the word "card." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.8, 263.6, 457.6, 303.6] px, 1 of it in the picture
+  frame 65: a line sounds, the word "card." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.8, 263.8, 457.8, 303.8] px, 1 of it in the picture
+  frame 66: a line sounds, the word "card." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.8, 263.9, 458, 304] px, 1 of it in the picture
+  frame 67: a line sounds, the word "card." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [303.2, 266.5, 460.8, 307.3] px, 1 of it in the picture
+  frame 68: a line sounds, the word "card." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [304, 271.2, 466.2, 313.2] px, 1 of it in the picture
+  frame 69: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [304.4, 273.7, 469.6, 316.4] px, 1 of it in the picture
+  frame 70: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [304.3, 273.1, 469.9, 316] px, 1 of it in the picture
+  frame 71: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [304.2, 272.6, 470, 315.5] px, 1 of it in the picture
+  frame 72: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [304.1, 272.2, 470.1, 315.1] px, 1 of it in the picture
+  frame 73: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [304.1, 271.8, 470.2, 314.8] px, 1 of it in the picture
+  frame 74: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [304, 271.5, 470.1, 314.5] px, 1 of it in the picture
+  chunk 5 of 48: frames 60 to 74, 21.4 s
+  frame 75: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [303.9, 271, 469.5, 313.8] px, 1 of it in the picture
+  frame 76: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [303.8, 270.2, 468.3, 312.7] px, 1 of it in the picture
+  frame 77: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [303.6, 269.1, 466.6, 311.2] px, 1 of it in the picture
+  frame 78: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [303.4, 267.8, 464.6, 309.5] px, 1 of it in the picture
+  frame 79: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [303.1, 266.6, 462.7, 307.9] px, 1 of it in the picture
+  frame 80: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [303, 265.6, 461.1, 306.5] px, 1 of it in the picture
+  frame 81: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.8, 264.9, 459.9, 305.5] px, 1 of it in the picture
+  frame 82: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.8, 264.3, 459, 304.7] px, 1 of it in the picture
+  frame 83: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.7, 263.9, 458.3, 304.1] px, 1 of it in the picture
+  frame 84: a line sounds, the word "Anything" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.6, 263.6, 457.8, 303.7] px, 1 of it in the picture
+  frame 85: a line sounds, the word "Anything" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.6, 263.3, 457.4, 303.3] px, 1 of it in the picture
+  frame 86: a line sounds, the word "Anything" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.5, 263.1, 457, 303] px, 1 of it in the picture
+  frame 87: a line sounds, the word "Anything" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.5, 262.9, 456.8, 302.8] px, 1 of it in the picture
+  frame 88: a line sounds, the word "Anything" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.5, 262.8, 456.6, 302.7] px, 1 of it in the picture
+  frame 89: a line sounds, the word "Anything" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.5, 262.7, 456.5, 302.5] px, 1 of it in the picture
+  chunk 6 of 48: frames 75 to 89, 21.6 s
+  frame 90: a line sounds, the word "Anything" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.5, 262.7, 456.3, 302.4] px, 1 of it in the picture
+  frame 91: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.5, 262.6, 456.3, 302.4] px, 1 of it in the picture
+  frame 92: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.4, 262.6, 456.2, 302.3] px, 1 of it in the picture
+  frame 93: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.4, 262.5, 456.1, 302.3] px, 1 of it in the picture
+  frame 94: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.4, 262.5, 456, 302.2] px, 1 of it in the picture
+  frame 95: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.3, 262.3, 455.7, 302] px, 1 of it in the picture
+  frame 96: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [302.1, 262.1, 455.2, 301.6] px, 1 of it in the picture
+  frame 97: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [301.8, 261.6, 454.5, 301.1] px, 1 of it in the picture
+  frame 98: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [301.4, 261, 453.4, 300.4] px, 1 of it in the picture
+  frame 99: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [300.8, 260.3, 452.2, 299.4] px, 1 of it in the picture
+  frame 100: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [300.2, 259.3, 451, 298.3] px, 1 of it in the picture
+  frame 101: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [299.6, 258.3, 449.7, 297.1] px, 1 of it in the picture
+  frame 102: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [299, 257.3, 448.6, 296] px, 1 of it in the picture
+  frame 103: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [298.5, 256.3, 447.7, 294.9] px, 1 of it in the picture
+  frame 104: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [298, 255.5, 446.8, 294] px, 1 of it in the picture
+  chunk 7 of 48: frames 90 to 104, 19.0 s
+  frame 105: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297.6, 254.8, 446.2, 293.2] px, 1 of it in the picture
+  frame 106: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297.3, 254.3, 445.7, 292.6] px, 1 of it in the picture
+  frame 107: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297.1, 255.2, 446.6, 293.8] px, 1 of it in the picture
+  frame 108: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297.1, 259.5, 450.9, 299.3] px, 1 of it in the picture
+  frame 109: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297, 261.7, 453.7, 302.2] px, 1 of it in the picture
+  frame 110: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.8, 261.2, 453.9, 301.9] px, 1 of it in the picture
+  frame 111: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.6, 260.8, 453.9, 301.4] px, 1 of it in the picture
+  frame 112: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.5, 260.4, 453.9, 301.1] px, 1 of it in the picture
+  frame 113: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.5, 260.1, 454, 300.8] px, 1 of it in the picture
+  frame 114: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.4, 259.8, 453.9, 300.5] px, 1 of it in the picture
+  frame 115: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 259.4, 453.4, 300] px, 1 of it in the picture
+  frame 116: a line sounds, the word "got" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 258.6, 452.4, 299] px, 1 of it in the picture
+  frame 117: a line sounds, the word "got" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 257.5, 451, 297.5] px, 1 of it in the picture
+  frame 118: a line sounds, the word "got" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 256.4, 449.4, 295.9] px, 1 of it in the picture
+  frame 119: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 255.2, 447.8, 294.4] px, 1 of it in the picture
+  chunk 8 of 48: frames 105 to 119, 18.7 s
+  frame 120: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 254.3, 446.5, 293.1] px, 1 of it in the picture
+  frame 121: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 253.6, 445.6, 292.2] px, 1 of it in the picture
+  frame 122: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 253, 444.8, 291.4] px, 1 of it in the picture
+  frame 123: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 252.6, 444.2, 290.9] px, 1 of it in the picture
+  frame 124: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 252.3, 443.8, 290.4] px, 1 of it in the picture
+  frame 125: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 252, 443.5, 290.1] px, 1 of it in the picture
+  frame 126: a line sounds, the word "under" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 251.8, 443.2, 289.8] px, 1 of it in the picture
+  frame 127: a line sounds, the word "under" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 251.7, 443, 289.6] px, 1 of it in the picture
+  frame 128: a line sounds, the word "under" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 251.6, 442.8, 289.5] px, 1 of it in the picture
+  frame 129: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 251.5, 442.7, 289.4] px, 1 of it in the picture
+  frame 130: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 251.4, 442.6, 289.3] px, 1 of it in the picture
+  frame 131: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 251.4, 442.6, 289.2] px, 1 of it in the picture
+  frame 132: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 251.3, 442.5, 289.1] px, 1 of it in the picture
+  frame 133: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 251.3, 442.5, 289.1] px, 1 of it in the picture
+  frame 134: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 251.3, 442.4, 289] px, 1 of it in the picture
+  chunk 9 of 48: frames 120 to 134, 19.1 s
+  frame 135: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 251.2, 442.3, 288.9] px, 1 of it in the picture
+  frame 136: a line sounds, the word "table." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.3, 251.1, 442.2, 288.8] px, 1 of it in the picture
+  frame 137: a line sounds, the word "table." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.4, 250.9, 442, 288.5] px, 1 of it in the picture
+  frame 138: a line sounds, the word "table." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.5, 250.6, 441.7, 288.2] px, 1 of it in the picture
+  frame 139: a line sounds, the word "table." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.6, 250.3, 441.5, 287.7] px, 1 of it in the picture
+  frame 140: a line sounds, the word "table." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.7, 249.9, 441.3, 287.2] px, 1 of it in the picture
+  frame 141: a line sounds, the word "table." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [296.9, 249.4, 441.2, 286.7] px, 1 of it in the picture
+  frame 142: a line sounds, the word "table." owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [297, 248.9, 441.1, 286.1] px, 1 of it in the picture
+  frame 143: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297.1, 248.4, 441.1, 285.7] px, 1 of it in the picture
+  frame 144: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297.2, 248, 441.2, 285.2] px, 1 of it in the picture
+  frame 145: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297.3, 247.7, 441.2, 284.9] px, 1 of it in the picture
+  frame 146: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297.4, 247.4, 441.3, 284.6] px, 1 of it in the picture
+  frame 147: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297.6, 249, 443.1, 286.6] px, 1 of it in the picture
+  frame 148: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [298, 253, 447.6, 291.7] px, 1 of it in the picture
+  frame 149: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [298.2, 255.1, 450.6, 294.5] px, 1 of it in the picture
+  chunk 10 of 48: frames 135 to 149, 18.6 s
+  frame 150: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [298.2, 254.7, 450.9, 294.2] px, 1 of it in the picture
+  frame 151: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [298.2, 254.3, 451, 293.8] px, 1 of it in the picture
+  frame 152: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [298.1, 254, 451.1, 293.6] px, 1 of it in the picture
+  frame 153: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [298.1, 253.8, 451.2, 293.3] px, 1 of it in the picture
+  frame 154: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [298.1, 253.5, 451.1, 293.1] px, 1 of it in the picture
+  frame 155: a line sounds, a word begun, its plate not yet owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [298.1, 253.1, 450.7, 292.5] px, 1 of it in the picture
+  frame 156: a line sounds, the word "No" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [298, 252.4, 449.7, 291.6] px, 1 of it in the picture
+  frame 157: a line sounds, the word "No" owed; Sal's plate "House card. Anything on it,\nI got it under the table." at [298, 251.4, 448.3, 290.3] px, 1 of it in the picture
+  frame 158: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297.9, 250.3, 446.7, 288.7] px, 1 of it in the picture
+  frame 159: a line sounds, no word at this time; Sal's plate "House card. Anything on it,\nI got it under the table." at [297.8, 249.2, 445.2, 287.3] px, 1 of it in the picture
+  frame 160: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.7, 248.3, 443.9, 286.1] px, 1 of it in the picture
+  frame 161: a line sounds, a word begun, its plate not yet owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.7, 247.6, 443, 285.2] px, 1 of it in the picture
+  frame 162: a line sounds, a word begun, its plate not yet owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.7, 247.1, 442.2, 284.5] px, 1 of it in the picture
+  frame 163: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.6, 246.7, 441.6, 283.9] px, 1 of it in the picture
+  frame 164: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.6, 246.4, 441.2, 283.5] px, 1 of it in the picture
+  chunk 11 of 48: frames 150 to 164, 18.8 s
+  frame 165: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.6, 246.2, 440.9, 283.2] px, 1 of it in the picture
+  frame 166: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.6, 246, 440.6, 283] px, 1 of it in the picture
+  frame 167: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.6, 245.8, 440.4, 282.8] px, 1 of it in the picture
+  frame 168: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.6, 245.7, 440.3, 282.6] px, 1 of it in the picture
+  frame 169: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.6, 245.6, 440.1, 282.5] px, 1 of it in the picture
+  frame 170: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.6, 245.6, 440.1, 282.4] px, 1 of it in the picture
+  frame 171: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.5, 245.5, 440, 282.4] px, 1 of it in the picture
+  frame 172: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.5, 245.5, 439.9, 282.3] px, 1 of it in the picture
+  frame 173: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.5, 245.5, 439.9, 282.3] px, 1 of it in the picture
+  frame 174: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.5, 245.4, 439.8, 282.2] px, 1 of it in the picture
+  frame 175: a line sounds, the word "refunds," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.5, 245.4, 439.7, 282.1] px, 1 of it in the picture
+  frame 176: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.5, 245.2, 439.5, 281.9] px, 1 of it in the picture
+  frame 177: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.5, 245.1, 439.2, 281.7] px, 1 of it in the picture
+  frame 178: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.5, 244.8, 438.9, 281.4] px, 1 of it in the picture
+  frame 179: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.5, 244.5, 438.5, 280.9] px, 1 of it in the picture
+  chunk 12 of 48: frames 165 to 179, 19.2 s
+  frame 180: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.4, 244.1, 438.2, 280.5] px, 1 of it in the picture
+  frame 181: a line sounds, a word begun, its plate not yet owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.4, 243.6, 437.9, 280] px, 1 of it in the picture
+  frame 182: a line sounds, a word begun, its plate not yet owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.4, 243.2, 437.7, 279.5] px, 1 of it in the picture
+  frame 183: a line sounds, the word "no" owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.4, 242.8, 437.6, 279] px, 1 of it in the picture
+  frame 184: a line sounds, the word "no" owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.3, 242.4, 437.5, 278.7] px, 1 of it in the picture
+  frame 185: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.3, 242.2, 437.4, 278.4] px, 1 of it in the picture
+  frame 186: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.3, 241.9, 437.4, 278.2] px, 1 of it in the picture
+  frame 187: a line sounds, a word begun, its plate not yet owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.4, 243.2, 438.9, 279.8] px, 1 of it in the picture
+  frame 188: a line sounds, a word begun, its plate not yet owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.8, 247, 443.3, 284.6] px, 1 of it in the picture
+  frame 189: a line sounds, the word "receipts," owed; Sal's plate "No refunds, no receipts,\nno questions." at [298, 249, 446.1, 287.3] px, 1 of it in the picture
+  frame 190: a line sounds, the word "receipts," owed; Sal's plate "No refunds, no receipts,\nno questions." at [298, 248.7, 446.3, 287.1] px, 1 of it in the picture
+  frame 191: a line sounds, the word "receipts," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.9, 248.4, 446.4, 286.8] px, 1 of it in the picture
+  frame 192: a line sounds, the word "receipts," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.9, 248.2, 446.5, 286.6] px, 1 of it in the picture
+  frame 193: a line sounds, the word "receipts," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.9, 248, 446.6, 286.4] px, 1 of it in the picture
+  frame 194: a line sounds, the word "receipts," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.8, 247.8, 446.5, 286.2] px, 1 of it in the picture
+  chunk 13 of 48: frames 180 to 194, 20.6 s
+  frame 195: a line sounds, the word "receipts," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.8, 247.4, 446.1, 285.7] px, 1 of it in the picture
+  frame 196: a line sounds, the word "receipts," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.7, 246.7, 445.2, 284.8] px, 1 of it in the picture
+  frame 197: a line sounds, the word "receipts," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.7, 245.8, 443.9, 283.6] px, 1 of it in the picture
+  frame 198: a line sounds, the word "receipts," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.6, 244.7, 442.3, 282.1] px, 1 of it in the picture
+  frame 199: a line sounds, the word "receipts," owed; Sal's plate "No refunds, no receipts,\nno questions." at [297.5, 243.7, 440.9, 280.7] px, 1 of it in the picture
+  frame 200: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.4, 242.8, 439.7, 279.6] px, 1 of it in the picture
+  frame 201: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.4, 242.2, 438.7, 278.7] px, 1 of it in the picture
+  frame 202: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.3, 241.4, 437.8, 277.8] px, 1 of it in the picture
+  frame 203: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297.2, 240.3, 436.7, 276.4] px, 1 of it in the picture
+  frame 204: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [297, 238.7, 435.1, 274.3] px, 1 of it in the picture
+  frame 205: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [296.8, 236.2, 432.8, 271.4] px, 1 of it in the picture
+  frame 206: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [296.5, 233.3, 430.1, 267.8] px, 1 of it in the picture
+  frame 207: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [296.1, 230.1, 427.1, 263.9] px, 1 of it in the picture
+  frame 208: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [295.8, 227.2, 424.4, 260.5] px, 1 of it in the picture
+  frame 209: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [295.6, 225, 422.3, 257.8] px, 1 of it in the picture
+  chunk 14 of 48: frames 195 to 209, 21.4 s
+  frame 210: a line sounds, a word begun, its plate not yet owed; Sal's plate "No refunds, no receipts,\nno questions." at [295.4, 223.4, 420.7, 255.8] px, 1 of it in the picture
+  frame 211: a line sounds, a word begun, its plate not yet owed; Sal's plate "No refunds, no receipts,\nno questions." at [295.3, 222.1, 419.5, 254.3] px, 1 of it in the picture
+  frame 212: a line sounds, the word "no" owed; Sal's plate "No refunds, no receipts,\nno questions." at [295.1, 221.2, 418.6, 253.1] px, 1 of it in the picture
+  frame 213: a line sounds, the word "no" owed; Sal's plate "No refunds, no receipts,\nno questions." at [295.1, 220.4, 417.9, 252.2] px, 1 of it in the picture
+  frame 214: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [295, 219.9, 417.4, 251.5] px, 1 of it in the picture
+  frame 215: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [295, 219.5, 417, 251] px, 1 of it in the picture
+  frame 216: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [294.9, 219.1, 416.6, 250.6] px, 1 of it in the picture
+  frame 217: a line sounds, a word begun, its plate not yet owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.9, 218.9, 416.4, 250.3] px, 1 of it in the picture
+  frame 218: a line sounds, a word begun, its plate not yet owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.9, 218.7, 416.2, 250] px, 1 of it in the picture
+  frame 219: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.9, 218.5, 416.1, 249.8] px, 1 of it in the picture
+  frame 220: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218.4, 416, 249.7] px, 1 of it in the picture
+  frame 221: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218.3, 415.9, 249.6] px, 1 of it in the picture
+  frame 222: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218.2, 415.8, 249.5] px, 1 of it in the picture
+  frame 223: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218.2, 415.7, 249.4] px, 1 of it in the picture
+  frame 224: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218.1, 415.7, 249.4] px, 1 of it in the picture
+  chunk 15 of 48: frames 210 to 224, 21.1 s
+  frame 225: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218.1, 415.7, 249.3] px, 1 of it in the picture
+  frame 226: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218.1, 415.6, 249.3] px, 1 of it in the picture
+  frame 227: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218.1, 415.6, 249.3] px, 1 of it in the picture
+  frame 228: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218, 415.6, 249.3] px, 1 of it in the picture
+  frame 229: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218, 415.6, 249.3] px, 1 of it in the picture
+  frame 230: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218, 415.6, 249.2] px, 1 of it in the picture
+  frame 231: a line sounds, the word "questions." owed; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218, 415.6, 249.2] px, 1 of it in the picture
+  frame 232: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218, 415.6, 249.2] px, 1 of it in the picture
+  frame 233: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218, 415.6, 249.2] px, 1 of it in the picture
+  frame 234: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218, 415.6, 249.2] px, 1 of it in the picture
+  frame 235: a line sounds, no word at this time; Sal's plate "No refunds, no receipts,\nno questions." at [294.8, 218, 415.6, 249.2] px, 1 of it in the picture
+  frame 236: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.2] px, 1 of it in the picture
+  frame 237: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.2] px, 1 of it in the picture
+  frame 238: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.2] px, 1 of it in the picture
+  frame 239: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.2] px, 1 of it in the picture
+  chunk 16 of 48: frames 225 to 239, 20.3 s
+  frame 240: a line sounds, a word begun, its plate not yet owed; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.2] px, 1 of it in the picture
+  frame 241: a line sounds, a word begun, its plate not yet owed; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.2] px, 1 of it in the picture
+  frame 242: a line sounds, the word "Ante" owed; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.2] px, 1 of it in the picture
+  frame 243: a line sounds, the word "Ante" owed; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 244: a line sounds, the word "Ante" owed; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 245: a line sounds, the word "Ante" owed; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 246: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 247: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 248: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 249: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 250: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 251: a line sounds, a word begun, its plate not yet owed; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 252: a line sounds, a word begun, its plate not yet owed; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 253: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 254: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  chunk 17 of 48: frames 240 to 254, 21.0 s
+  frame 255: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 256: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 257: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 258: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 259: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 260: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 261: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 262: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 263: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 264: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 265: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 266: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 267: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 268: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 269: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  chunk 18 of 48: frames 255 to 269, 20.0 s
+  frame 270: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  frame 271: a line sounds, no word at this time; Sal's plate "Ante up." at [241.2, 286.1, 396, 326.1] px, 1 of it in the picture
+  chunk 19 of 48: frames 270 to 284, 20.6 s
+  chunk 20 of 48: frames 285 to 299, 19.9 s
+  chunk 21 of 48: frames 300 to 314, 20.2 s
+  chunk 22 of 48: frames 315 to 329, 20.6 s
+  chunk 23 of 48: frames 330 to 344, 21.0 s
+  chunk 24 of 48: frames 345 to 359, 20.6 s
+  chunk 25 of 48: frames 360 to 374, 20.4 s
+  chunk 26 of 48: frames 375 to 389, 20.6 s
+  chunk 27 of 48: frames 390 to 404, 19.9 s
+  chunk 28 of 48: frames 405 to 419, 20.6 s
+  chunk 29 of 48: frames 420 to 434, 22.3 s
+  chunk 30 of 48: frames 435 to 449, 21.0 s
+  chunk 31 of 48: frames 450 to 464, 20.9 s
+  chunk 32 of 48: frames 465 to 479, 21.4 s
+  chunk 33 of 48: frames 480 to 494, 20.6 s
+  chunk 34 of 48: frames 495 to 509, 20.3 s
+  chunk 35 of 48: frames 510 to 524, 19.4 s
+  chunk 36 of 48: frames 525 to 539, 20.0 s
+  chunk 37 of 48: frames 540 to 554, 18.3 s
+  chunk 38 of 48: frames 555 to 569, 20.1 s
+  frame 574: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 575: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 576: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 577: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 578: a line sounds, the word "Quarters," owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 579: a line sounds, the word "Quarters," owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 580: a line sounds, the word "Quarters," owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 581: a line sounds, the word "Quarters," owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 582: a line sounds, the word "Quarters," owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 583: a line sounds, the word "Quarters," owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 584: a line sounds, the word "Quarters," owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  chunk 39 of 48: frames 570 to 584, 18.8 s
+  frame 585: a line sounds, the word "Quarters," owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 586: a line sounds, the word "Quarters," owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 587: a line sounds, the word "Quarters," owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 588: a line sounds, the word "Quarters," owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 589: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 590: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 591: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 592: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 593: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 594: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 595: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 596: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 597: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 598: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 599: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  chunk 40 of 48: frames 585 to 599, 18.0 s
+  frame 600: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 601: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 602: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 603: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 604: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 605: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 606: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 607: a line sounds, the word "for" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 608: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 609: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 610: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 611: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 612: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 613: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 614: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  chunk 41 of 48: frames 600 to 614, 17.4 s
+  frame 615: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 616: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 617: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 618: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 619: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 620: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 621: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 622: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 623: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 624: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 625: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 626: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 627: a line sounds, the word "jukebox" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 628: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 629: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  chunk 42 of 48: frames 615 to 629, 17.9 s
+  frame 630: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 631: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 632: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 633: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 634: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 635: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 636: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 637: a line sounds, the word "don't" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 638: a line sounds, the word "don't" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 639: a line sounds, the word "don't" owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 640: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 641: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 642: a line sounds, a word begun, its plate not yet owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 643: a line sounds, the word "have." owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 644: a line sounds, the word "have." owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  chunk 43 of 48: frames 630 to 644, 17.7 s
+  frame 645: a line sounds, the word "have." owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 646: a line sounds, the word "have." owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 647: a line sounds, the word "have." owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 648: a line sounds, the word "have." owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 649: a line sounds, the word "have." owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 650: a line sounds, the word "have." owed; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 651: a line sounds, no word at this time; Sal's plate "Quarters, for the jukebox\nI don't have." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 652: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 653: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 654: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 655: a line sounds, the word "One" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 656: a line sounds, the word "One" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 657: a line sounds, the word "One" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 658: a line sounds, the word "One" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 659: a line sounds, the word "One" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  chunk 44 of 48: frames 645 to 659, 19.1 s
+  frame 660: a line sounds, the word "One" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 661: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 662: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 663: a line sounds, the word "stack" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 664: a line sounds, the word "stack" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 665: a line sounds, the word "stack" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 666: a line sounds, the word "stack" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 667: a line sounds, the word "stack" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 668: a line sounds, the word "stack" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 669: a line sounds, the word "stack" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 670: a line sounds, the word "stack" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 671: a line sounds, the word "stack" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 672: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 673: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 674: a line sounds, the word "past" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  chunk 45 of 48: frames 660 to 674, 18.1 s
+  frame 675: a line sounds, the word "past" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 676: a line sounds, the word "past" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 677: a line sounds, the word "past" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 678: a line sounds, the word "past" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 679: a line sounds, the word "past" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 680: a line sounds, the word "past" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 681: a line sounds, the word "past" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 682: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 683: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 684: a line sounds, the word "the" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 685: a line sounds, the word "the" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 686: a line sounds, the word "the" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 687: a line sounds, the word "the" owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 688: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 689: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  chunk 46 of 48: frames 675 to 689, 17.8 s
+  frame 690: a line sounds, the word "line," owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 691: a line sounds, the word "line," owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 692: a line sounds, the word "line," owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 693: a line sounds, the word "line," owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 694: a line sounds, the word "line," owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 695: a line sounds, the word "line," owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 696: a line sounds, the word "line," owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 697: a line sounds, the word "line," owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 698: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 699: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 700: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 701: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 702: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 703: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 704: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  chunk 47 of 48: frames 690 to 704, 17.5 s
+  frame 705: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 706: a line sounds, a word begun, its plate not yet owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 707: a line sounds, the word "guy." owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 708: a line sounds, the word "guy." owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 709: a line sounds, the word "guy." owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 710: a line sounds, the word "guy." owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 711: a line sounds, the word "guy." owed; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 712: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 713: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 714: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 715: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 716: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  frame 717: a line sounds, no word at this time; Sal's plate "One stack past the line,\nnew guy." at [242.2, 282.5, 394.9, 322] px, 1 of it in the picture
+  chunk 48 of 48: frames 705 to 719, 17.5 s
+Clip: out/work/clips/B15137-quarters.mp4, 720 frames = 24 s x 30, 640x360, h264 yuv420p with aac, 7.92 MB; take phase6.quarters-bought seed 1987 (bdd17577a01e), view eyes, tier rough; 983.6 s this run.
+Sound mixed from the shipped files.
+Sound: 63 played, 0 skipped for a missing file; -18 LUFS, true peak -2.48 dB over the whole take.
+
+real	16m24.992s
+user	0m48.179s
+sys	0m14.732s
