@@ -1,0 +1,41 @@
+
+> vr-poker@0.0.0 test
+> vitest run --project=unit tests/B16526/thumb.test.ts tests/B16518/settled.test.ts tests/hands.wrap.test.ts tests/hands.covered-stack.test.ts tests/hands.glass-side.test.ts tests/hands.clearance-and-parity.test.ts tests/hands.twohand.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/B16518[39m
+
+[90mstdout[2m | tests/B16518/settled.test.ts[2m > [22m[2mavoids reading the pose of non-dice to construct discarded shapes
+[22m[39m{
+  things: [33m137[39m,
+  aimShapes: [33m137[39m,
+  settledShapes: [33m2[39m,
+  nonDiePositionReads: { before: [33m135[39m, after: [33m0[39m }
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16518/settled.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 375[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.covered-stack.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.clearance-and-parity.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1639[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces zero felt/rail clipping across all five gameplay reach zones for both left and right hands [33m 1209[2mms[22m[39m
+     [33m[2m✓[22m[39m produces zero NaNs and valid unit quaternions across extreme XR orientations in controllerHand, skeleton, handsSystem, and poseClayHand [33m 333[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.wrap.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 115[2mms[22m[39m
+[90mstdout[2m | tests/B16526/thumb.test.ts[2m > [22m[2mavoids non-wrap position reads every moving tick while still recording stack history
+[22m[39m{
+  ticks: [33m8[39m,
+  things: [33m137[39m,
+  nonWrapNonStackPositionReads: { old: [33m128[39m, fast: [33m0[39m }
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16526/thumb.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 192[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.glass-side.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 93[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.twohand.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 4495[2mms[22m[39m
+     [33m[2m✓[22m[39m grants at most one owner when both hands pinch the exact same chip stack, fan, house card, or loose card on the same tick [33m 1333[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps left hand holding the card fan undisturbed while right hand grabs/tosses chips, knocks felt, and taps the wrist watch (held fan and empty left) [33m 1284[2mms[22m[39m
+     [33m[2m✓[22m[39m completes rapid left <-> right chip-stack handoffs over 120 ticks with zero NaN, zero clipping, zero false knocks, and bit-exact determinism [33m 952[2mms[22m[39m
+     [33m[2m✓[22m[39m completes rapid left <-> right house-card handoffs over 120 ticks with zero NaN, zero clipping, zero false knocks, and bit-exact determinism [33m 895[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m42 passed[39m[22m[90m (42)[39m
+[2m   Start at [22m 15:01:07
+[2m   Duration [22m 7.11s[2m (transform 5.10s, setup 0ms, import 8.74s, tests 6.92s, environment 1ms)[22m
+

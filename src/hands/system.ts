@@ -914,7 +914,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // the grip. It is set only on a tick the hand moved, from where hand and thing are, so a still hand keeps it.
     if (st.holds === null && !samePose(nextReal, before)) {
       let ready = 0;
-      for (const s of port.near(world, toRoom(nextReal, palmPointLocal(side)), PRESHAPE_FROM + 0.2, side)) {
+      const palm = toRoom(nextReal, palmPointLocal(side)), reach = PRESHAPE_FROM + 0.2;
+      for (const s of port.nearWrapped?.(world, palm, reach, side) ?? port.near(world, palm, reach, side)) {
         if (!isWrapped(s) || !finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) continue;
         const off = dist(toRoom(nextReal, gripOf(side, s).thingInHand.p), s.p);
         if (off >= PRESHAPE_FROM || wrapAxis(side, qMul(qConj(nextReal.q), qSafe(s.q))).angle > WRAP_WITHIN) continue;
