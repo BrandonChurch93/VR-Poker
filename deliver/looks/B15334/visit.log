@@ -1,0 +1,125 @@
+{
+  startTick: 0,
+  tick: 0,
+  autoplay: false,
+  over: false,
+  standInSystems: [ 'moves' ]
+} 15331 capture night.later-after-bust rough
+2026-12-21T03:23:48.938Z [
+  13, 13, 13, 2,
+  11,  0,  0, 1
+] welcome {}
+2026-12-21T03:23:55.596Z [
+  7051, 7051, 7051,
+    95,  617,    0,
+     0,   37
+] pushed {}
+2026-12-21T03:24:01.318Z [
+  18051, 18051, 18051,
+    262,   617,     0,
+      0,    93
+] null {}
+2026-12-21T03:24:11.736Z [
+  38051, 38051, 38051,
+    540,   617,   200,
+      0,   200
+] null {}
+2026-12-21T03:24:21.680Z [
+  58051, 58051, 58051,
+    851,   617,   400,
+      0,   319
+] null {}
+2026-12-21T03:24:31.694Z [
+  78051, 78051, 78051,
+   1159,   617,   400,
+      0,   427
+] null {}
+2026-12-21T03:24:43.185Z [
+  98051, 98051, 98051,
+   1429,   640,   600,
+      0,   530
+] null {}
+2026-12-21T03:24:57.257Z [
+  115660, 115660,
+  115660,   1705,
+     640,    800,
+       0,    632
+] end {}
+{
+  kind: 'night_started',
+  seed: 15331,
+  nightNumber: 4,
+  lastNightBust: true,
+  startDollars: 200,
+  tick: 0,
+  hand: 0,
+  observed: 1
+} {
+  lineId: 'B12.22',
+  speaker: 'Sal',
+  what: 'line',
+  startTick: 12,
+  setOffTick: 0,
+  endTick: 137,
+  cutTick: null,
+  momentId: 'B12.m06',
+  observed: 13
+} [
+  {
+    kind: 'night_ended',
+    reason: 'left',
+    handsPlayed: 21,
+    playerDollars: 620,
+    tick: 115659,
+    hand: 21,
+    observed: 115660
+  }
+] {
+  night_started: 1,
+  line_said: 632,
+  hand_started: 21,
+  ante_called: 21,
+  ante_paid: 84,
+  shuffle_started: 21,
+  deal_started: 21,
+  deal_done: 21,
+  betting_round_started: 41,
+  turn_started: 214,
+  drink_poured_for: 3,
+  move: 214,
+  tell_shows: 21,
+  nudge_due: 7,
+  betting_round_ended: 41,
+  draw_started: 21,
+  draw_turn_started: 70,
+  cards_swapped: 70,
+  showdown_started: 19,
+  hand_shown: 55,
+  pot_ended: 21,
+  pot_pushed: 21,
+  tell_stops: 21,
+  hand_ended: 21,
+  man_tops_up: 4,
+  move_refused: 9,
+  cards_seen: 2,
+  roll_broken: 1,
+  player_all_in: 2,
+  betting_round_skipped: 1,
+  stacks_returned: 1,
+  player_showed_after_win: 1,
+  player_left: 1,
+  night_ended: 1
+} {
+  tick: 115660,
+  n: 1705,
+  quiet: 0,
+  maxQuiet: 640,
+  top: 800,
+  house: 0,
+  deck: 115660,
+  cash: 115660,
+  faults: {},
+  over: true,
+  greet: true,
+  pot: true
+}

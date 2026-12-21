@@ -1,0 +1,82 @@
+1 7170 early cash showdown Sal two_pair 280 0 {"Donnie":110,"You":110,"Vince":190,"Sal":390}
+2 12320 early cash showdown Vince three_of_a_kind 170 0 {"Donnie":70,"You":100,"Vince":300,"Sal":330}
+3 16968 early cash showdown Vince three_of_a_kind 190 0 {"Donnie":10,"You":90,"Vince":430,"Sal":270}
+top up 18304 Donnie 200
+4 20620 early cash everyone_folded Donnie straight 80 0 {"Donnie":250,"You":80,"Vince":420,"Sal":250}
+5 27192 middle cash showdown Vince three_of_a_kind 240 0 {"Donnie":190,"You":20,"Vince":600,"Sal":190}
+6 31576 middle cash showdown You straight 60 0 {"Donnie":170,"You":60,"Vince":590,"Sal":180}
+7 36557 middle cash showdown Sal three_of_a_kind 140 0 {"Donnie":110,"You":50,"Vince":580,"Sal":260}
+8 41478 middle cash showdown Sal pair 150 0 {"Donnie":50,"You":40,"Vince":560,"Sal":350}
+9 46332 middle cash showdown You two_pair 130 0 {"Donnie":10,"You":130,"Vince":520,"Sal":340}
+top up 47580 Donnie 200
+10 51764 middle cash showdown Vince two_pair 140 0 {"Donnie":190,"You":90,"Vince":620,"Sal":300}
+11 58732 middle cash showdown You three_of_a_kind 280 0 {"Donnie":110,"You":290,"Vince":540,"Sal":260}
+12 64348 middle cash showdown Vince pair 100 0 {"Donnie":100,"You":260,"Vince":610,"Sal":230}
+13 68904 late cash showdown Vince pair 110 0 {"Donnie":80,"You":220,"Vince":680,"Sal":220}
+14 73708 late cash showdown You pair 100 0 {"Donnie":50,"You":290,"Vince":670,"Sal":190}
+15 78973 late cash showdown Sal three_of_a_kind 200 0 {"Donnie":30,"You":230,"Vince":610,"Sal":330}
+top up 83497 Donnie 200
+16 85604 late cash showdown Vince two_pair 280 0 {"Donnie":160,"You":160,"Vince":820,"Sal":260}
+17 94137 late cash showdown Sal three_of_a_kind 280 0 {"Donnie":90,"You":90,"Vince":750,"Sal":470}
+18 99372 late cash showdown You pair 100 0 {"Donnie":60,"You":160,"Vince":720,"Sal":460}
+19 104060 late cash everyone_folded You three_of_a_kind 180 0 {"Donnie":40,"You":260,"Vince":660,"Sal":440}
+top up 106865 Donnie 200
+20 108608 late cash showdown You two_pair 220 0 {"Donnie":170,"You":410,"Vince":650,"Sal":370}
+21 114908 late cash showdown You three_of_a_kind 300 0 {"Donnie":80,"You":620,"Vince":560,"Sal":340}
+{
+  kind: 'night_ended',
+  reason: 'left',
+  handsPlayed: 21,
+  playerDollars: 620,
+  tick: 115659,
+  hand: 21,
+  observed: 115660
+}
+verified settlements 21 total 1600
+all starts 632 { cue: 3, line: 624, sound: 5 }
+spoken 624 { Donnie: 139, Sal: 395, Vince: 90 }
+spoken by moment block {
+  A1: 23,
+  A10: 4,
+  A11: 1,
+  A12: 2,
+  A13: 10,
+  A2: 13,
+  A3: 51,
+  A4: 7,
+  A5: 130,
+  A6: 139,
+  A7: 38,
+  A8: 15,
+  A9: 34,
+  B1: 53,
+  B10: 1,
+  B12: 1,
+  B2: 7,
+  B3: 3,
+  B5: 2,
+  B6: 1,
+  B7: 2,
+  C2: 2,
+  D1: 13,
+  D2: 52,
+  D3: 8,
+  D5: 1,
+  E4: 6,
+  E8: 1,
+  E9: 4
+}
+unique spoken moments 86
+unique spoken lines 213 once rows started 136
+adjacent spoken repeats [] once repeats []
+first spoken {
+  lineId: 'B12.22',
+  speaker: 'Sal',
+  what: 'line',
+  startTick: 12,
+  setOffTick: 0,
+  endTick: 137,
+  cutTick: null,
+  momentId: 'B12.m06',
+  observed: 13
+}
