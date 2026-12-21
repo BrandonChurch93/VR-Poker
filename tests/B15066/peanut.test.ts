@@ -73,7 +73,7 @@ for (const phase of phases) for (const target of MEN_SOLIDS) it(phase+" paid pea
   const replies: unknown[] = [];
   let pose: Pose | undefined, pinch = 0, play = false, asked = -1;
   let swing: ReturnType<typeof stroke> | undefined, swingStart = -1;
-  let peakSpeed = 0, reach = 0, dealPrompt = -1, spent = 0, ticks = 0;
+  let peakSpeed = 0, reach = 0, pickupReach = 0, dealPrompt = -1, spent = 0, ticks = 0;
   n.setSource({name:planner.name, at(tick, world) {
     const input = planner.at(tick,world), h = input.hands.right;
     if (input.presses.length || h.holds !== undefined || input.hands.left.holds !== undefined)
@@ -86,6 +86,7 @@ for (const phase of phases) for (const target of MEN_SOLIDS) it(phase+" paid pea
       if (swing) swing.feed(h,tick-swingStart);
       peakSpeed = Math.max(peakSpeed,dist(h.wrist.p,world.hands.right.wrist.p)*hz);
       if (swing) reach = Math.max(reach,dist(h.wrist.p,shoulderOf("right",config)));
+      else pickupReach = Math.max(pickupReach,dist(h.wrist.p,shoulderOf("right",config)));
     }
     const {pending,stepNumber} = world.game;
     if (play && pending?.actor === "You" && asked !== stepNumber) {
@@ -133,7 +134,7 @@ for (const phase of phases) for (const target of MEN_SOLIDS) it(phase+" paid pea
   step(120);
   // Deal lasts only one input tick. Time the reach during the shuffle
   // using the ante take-to-impact interval, not a change to the game clock.
-  const lead = {Sal:167,Vince:167,Donnie:167}[man];
+  const lead = 167; // 92 pickup + 61 stroke + 14 free flight for each man
   play = true;
   while (phase==="deal" ? dealPrompt<0 || w.tick-dealPrompt < Math.round(paceSeconds.shuffle*hz)-lead :
     w.game.view!.stage!==phase) step();
@@ -155,7 +156,10 @@ for (const phase of phases) for (const target of MEN_SOLIDS) it(phase+" paid pea
   const made = nut.data.madeAt;
   expect(made).toBeLessThanOrEqual(grabbed);
   expect(made).toBeGreaterThanOrEqual(take);
-  move(add(pick,[0,.16,0]),15);
+  // Lift clear, then draw the nut back to the player before the swing.
+  // The bowl itself is farther away: report that reach separately.
+  move(add(pick,[0,.09,0]),5);
+  move([.20,1.015,.51],10);
   swingStart = w.tick;
   swing = stroke("right",w.hands.right.wrist,nut.p,target);
   step(swing.closed.length);
@@ -191,7 +195,7 @@ for (const phase of phases) for (const target of MEN_SOLIDS) it(phase+" paid pea
   const sent = shop.dispatchedEvents().filter(e=>e.event.startsWith("hands.peanut."));
   const told = events.filter(e=>e.kind==="thing_done" && e.name.startsWith("hands.peanut."));
   console.log("B15066",JSON.stringify({phase,man,buy,served,paid,bowl:bowl.id,take,made,grabbed,id,release,
-    held,wrist,peakSpeed,reach,fromStage,trace,impact,lead:impact && impact.tick-take,heard,sent,told,replies,
+    pick,pickupReach,held,wrist,peakSpeed,reach,fromStage,trace,impact,lead:impact && impact.tick-take,heard,sent,told,replies,
     stages,dealPrompt,presses,pot,push,end,ledger,cash,ticks}));
   expect(held[2]).toBeGreaterThan(.35);
   expect(wrist![2]).toBeGreaterThan(.3);
