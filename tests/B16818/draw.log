@@ -1,0 +1,51 @@
+GIT_NO_LAZY_FETCH=1 timeout 170 node tests/B16818/seat.mjs grip lift spray
+{
+  name: 'grip',
+  tick: 6193,
+  assets: 'rough',
+  drawn: {
+    built: [ 'sal', 'vince', 'donnie' ],
+    fellBack: [],
+    flagged: 0,
+    standIns: 0,
+    registerKnown: false,
+    continuing: true
+  },
+  missing: { faces: 152, audio: 12 }
+}
+dfca65213db3519023a3116428289b111e5bd1c3c149527cef2a069c9ef9e3e5 tests/B16818/grip.png
+{
+  name: 'lift',
+  tick: 6272,
+  assets: 'rough',
+  drawn: {
+    built: [ 'sal', 'vince', 'donnie' ],
+    fellBack: [],
+    flagged: 0,
+    standIns: 0,
+    registerKnown: false,
+    continuing: true
+  },
+  missing: { faces: 152, audio: 12 }
+}
+ca009b6da8ab6982ba4c39551dfcbd8309bf161083024e2bed42b4ab6c2b0c6e tests/B16818/lift.png
+{
+  name: 'spray',
+  tick: 6305,
+  assets: 'rough',
+  drawn: {
+    built: [ 'sal', 'vince', 'donnie' ],
+    fellBack: [],
+    flagged: 0,
+    standIns: 0,
+    registerKnown: false,
+    continuing: true
+  },
+  missing: { faces: 152, audio: 12 }
+}
+ef856f9223d68c0f2fe1ce9a61dc304185e2d17d221c23c0210cedecb35b5deb tests/B16818/spray.png
+
+exit 0
+timeout 90 node_modules/.bin/tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --strict --skipLibCheck --resolveJsonModule --isolatedModules --types node,vite/client tests/B16818/post-grip.test.ts
+
+exit 0

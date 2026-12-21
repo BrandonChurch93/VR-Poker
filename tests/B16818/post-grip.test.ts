@@ -267,7 +267,7 @@ it("after a bottle-diverted roll, use real fingers to recover the same can and r
       log({phase:"reach",...evidence()});
     if(i>15 && src.idle() && (full>=0 || grip<0))break;
   }
-  log({phase:"afterTake",grip,full,rise,...evidence(),sprays:sprayRows()});
+  log({phase:"afterTake",grip,full,peakRise:rise,...evidence(),sprays:sprayRows()});
   assert(grip>rest && full>=grip && w.hands.left.holds===id && can.heldBy==="left");
   // Same feedback as the initial use, with a fresh trigger. Aim from the player's
   // side of the table rather than extending the wrist to the dealer's seat.
@@ -283,7 +283,7 @@ it("after a bottle-diverted roll, use real fingers to recover the same can and r
     if(i===74)snap("spray");
   }
   aim=-1;
-  log({phase:"used",rise,...evidence(),sounds:sprayRows(),hits:hitRows()});
+  log({phase:"used",peakRise:rise,...evidence(),sounds:sprayRows(),hits:hitRows()});
   assert(rise>.08);
   assert(sprayRows().some(o=>o.tick>=full && o.source==="thing:"+id && (o.id==="spray.burst" || o.id==="spray.stream")));
   resuming=true;
