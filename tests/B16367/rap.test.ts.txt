@@ -1,0 +1,124 @@
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { SkinnedMesh, Vector3 } from "three";
+import { expect, it } from "vitest";
+import { config } from "../../src/core/config";
+import { createEngine } from "../../src/core/engine";
+import { makeSystems } from "../../src/core/systems";
+import type { World } from "../../src/core/world";
+import { seatSal, type BuiltSal } from "../../src/scenes/sal/built/man";
+import { headPlanAt } from "../../src/scenes/sal/built/headdrawn";
+import { joinFromDisk } from "../../src/scenes/sal/built/testing";
+import { TABLE } from "../../src/scenes/table/layout";
+import { placeOf } from "../../src/sound/places";
+import { readTheList } from "../../src/sound/testing/listread";
+import { SAL_ANTE_RAP } from "../../src/sound/system";
+
+const say=(d:object)=>console.info("RAP",JSON.stringify(d));
+const hash=(d:object)=>createHash("sha256").update(JSON.stringify(d)).digest("hex");
+const copy=(w:World):World=>JSON.parse(JSON.stringify(w));
+const clip=SAL_ANTE_RAP.clip;
+function sequence(hand:number,since:number,cut=false){
+  const {systems}=makeSystems({config,playerByHands:false});
+  const seed=47+hand;
+  const engine=createEngine({seed,mode:"capture",config,systems:systems.map(s=>s.name!=="game"?s:{
+    ...s,step(w:World,_:unknown,t:number){
+      const stacks=config.game.anteStacks;
+      w.game.happenings=t===since-2?[{kind:"ante_called",tick:t,hand,stacks,dollars:stacks*config.game.stackValue}]:[];
+    },
+  })});
+  const w=engine.world,frames=new Map<number,World>();
+  w.men.Sal.nextBusinessAt=1000;
+  while(w.tick<=since+92){
+    if(cut && w.tick===8) w.men.Sal.inbox.push({action:"lean back",args:["pleased"]});
+    if(w.tick>=since-1 && w.tick<=since+56) frames.set(w.tick,copy(w));
+    engine.step();
+  }
+  const rows=w.sound.events.filter(e=>e.id==="table.knock"&&e.action==="play"&&e.source==="seat:Sal");
+  const mark=frames.get(since+28)!,s=mark.men.Sal;
+  const stripped=w.sound.events.map(e=>rows.includes(e)?{...e,at:null}:e);
+  say({hand,since,cut,seed,rows,action:s.action,args:s.args,variant:s.variant,span:s.actionUntil-s.actionSince,
+    start:s.actionSince,look:s.lookAt,target:s.lookPoint,actorCut:s.cut,before:s.before,cutOf:s.cutOf,
+    history:s.befores,nonPosition:hash({...w,sound:{...w.sound,events:stripped}})});
+  expect.soft(rows.map(e=>e.tick)).toEqual(hand%3===2?[since+28]:[]);
+  return {hand,since,cut,frames,mark,rows};
+}
+
+// Select skin by dominant bone as in handskin.tool.ts, then use THREE's
+// actual skinned vertex position, with all weights and the body transforms.
+function skin(man:BuiltSal,side:"R"|"L"){
+  const points:{m:SkinnedMesh;i:number;joint:string}[]=[];
+  const pattern=new RegExp("^(hand|thumb|index|middle|ring|little)(_\\d)?_"+side+"$");
+  man.root.traverse(m=>{
+    if(!(m instanceof SkinnedMesh)) return;
+    const weights=m.geometry.getAttribute("skinWeight"),indices=m.geometry.getAttribute("skinIndex");
+    if(!weights||!indices) return;
+    for(let i=0;i<weights.count;i++){
+      let k=0;
+      for(let j=1;j<4;j++) if(weights.getComponent(i,j)>weights.getComponent(i,k)) k=j;
+      const joint=m.skeleton.bones[indices.getComponent(i,k)]?.name;
+      if(joint && pattern.test(joint) && weights.getComponent(i,k)>0) points.push({m,i,joint});
+    }
+  });
+  expect(points.length).toBeGreaterThan(20);
+  return ()=>{
+    const v=new Vector3(),low=new Vector3(0,Infinity,0),any=low.clone();
+    let joint="",mesh="",index=-1,n=0;
+    for(const {m,i,joint:b} of points){
+      m.getVertexPosition(i,v).applyMatrix4(m.matrixWorld);
+      if(v.y<any.y) any.copy(v);
+      if(Math.hypot(v.x,v.z)>TABLE.feltRadius) continue;
+      n++;
+      if(v.y<low.y){low.copy(v);joint=b;mesh=m.name;index=i;}
+    }
+    return {n,total:points.length,mesh,joint,index,low:low.toArray(),overMm:1000*(low.y-TABLE.feltY),any:any.toArray()};
+  };
+}
+
+it("compares Sal's one ante cue against the rendered skin and both recorded downs",async()=>{
+  await readTheList();
+  const record=JSON.parse(readFileSync("src/scenes/sal/built/record.seated.film.json","utf8")).actions.performances
+    .find((a:{name:string})=>a.name===clip);
+  const downs=record.held.filter((_:number,i:number)=>record.heldNames[i]==="rap_down");
+  expect(downs).toEqual([7,13]);
+  say({clip,downs,steps:record.steps,moveSha:record.moveSha,felt:TABLE.feltY,radius:TABLE.feltRadius});
+  sequence(1,60); sequence(3,60);
+  const runs=[sequence(2,60),sequence(5,80),sequence(8,100),sequence(2,60,true)];
+  for(const tier of ["rough","film"] as const){
+    const man=await joinFromDisk(tier);
+    seatSal(man,config);
+    try{
+      const R=skin(man,"R"),L=skin(man,"L");
+      for(const {hand,since,cut,frames,mark,rows} of runs){
+        const seat=placeOf("seat:Sal",mark,config)!;
+        const read=(w:World)=>{
+          const shown=man.drawAt(w,w.tick);
+          man.root.updateMatrixWorld(true);
+          const r=R(),l=L(),plan=headPlanAt(w.men.Sal,w.tick,config);
+          const at=rows[0]?.at??seat;
+          const gap=(skin:typeof r)=>skin.n?new Vector3(...skin.low).distanceTo(new Vector3(...at))*1000:null;
+          return {tier,hand,since,cut,tick:w.tick,now:shown.now,mix:shown.mix,chain:plan.chain.length,
+            yaw:shown.face.shoulders.yaw,seat,at,r,l,gapR:gap(r),gapL:gap(l)};
+        };
+        const first=read(mark);
+        say(first);
+        expect.soft(first.now.name).toBe(clip);
+        expect.soft(first.now.step).toBe(7);
+        expect.soft(!!first.mix).toBe(first.chain>0);
+        for(const step of [13,4,10,6,8,9]) say(read(frames.get(since+step*4)!));
+        const seek=read(mark);
+        for(const frame of frames.values()) if(frame.tick<mark.tick) man.drawAt(frame,frame.tick);
+        const forward=read(mark);
+        const same=(other:typeof first)=>Math.max(...(["r","l"] as const).map(side=>
+          new Vector3(...first[side].any).distanceTo(new Vector3(...other[side].any))*1000));
+        say({tier,hand,since,cut,seek:same(seek),forward:same(forward)});
+        expect.soft(same(seek)).toBeLessThan(.01);
+        expect.soft(same(forward)).toBeLessThan(.01);
+        if(!cut){
+          expect.soft(first.r.overMm,"first right hand down vs felt").toBeLessThanOrEqual(5);
+          expect.soft(first.gapR??Infinity,"cue vs first right hand down").toBeLessThanOrEqual(5);
+        }
+      }
+    }finally{man.dispose();}
+  }
+},130000);
