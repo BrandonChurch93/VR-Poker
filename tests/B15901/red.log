@@ -1,0 +1,348 @@
+
+ RUN  v4.1.12 <isolated-worktree>
+
+stdout | tests/B15901/session.test.ts > leave / visible
+{"action":"leave","scenario":"visible","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible","label":"action","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+{"action":"leave","scenario":"visible","label":"deliberate","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+
+stdout | tests/B15901/session.test.ts > leave / hidden
+{"action":"leave","scenario":"hidden","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"hidden","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"hidden","label":"event","visible":"hidden","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"hidden","label":"event","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"hidden","label":"action","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+{"action":"leave","scenario":"hidden","label":"deadline","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+
+ ✓ tests/B15901/session.test.ts > leave / visible 2670ms
+stdout | tests/B15901/session.test.ts > leave / visible-blurred
+{"action":"leave","scenario":"visible-blurred","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible-blurred","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible-blurred","label":"event","visible":"visible-blurred","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible-blurred","label":"event","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"visible-blurred","label":"action","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+{"action":"leave","scenario":"visible-blurred","label":"deadline","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+
+ × tests/B15901/session.test.ts > leave / hidden 970ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     735,
++     'watch.leave'
+    ]
+  ]
+stdout | tests/B15901/session.test.ts > leave / zero
+{"action":"leave","scenario":"zero","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"event","visible":"visible-blurred","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"event","visible":"hidden","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"event","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"zero","label":"action","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+{"action":"leave","scenario":"zero","label":"deadline","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+
+ × tests/B15901/session.test.ts > leave / visible-blurred 795ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     735,
++     'watch.leave'
+    ]
+  ]
+stdout | tests/B15901/session.test.ts > leave / stale
+{"action":"leave","scenario":"stale","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"event","visible":"hidden","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"event","visible":"visible-blurred","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"event","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"stale","label":"stale tick","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+{"action":"leave","scenario":"stale","label":"deadline","visible":"visible","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+
+ × tests/B15901/session.test.ts > leave / zero 734ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     735,
++     'watch.leave'
+    ]
+  ]
+stdout | tests/B15901/session.test.ts > leave / obscured
+{"action":"leave","scenario":"obscured","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"obscured","label":"age 59","visible":"visible","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"obscured","label":"event","visible":"visible-blurred","reads":734,"seatOwed":false,"placements":1,"tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"leave","scenario":"obscured","label":"action","visible":"visible-blurred","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+{"action":"leave","scenario":"obscured","label":"deadline","visible":"visible-blurred","reads":735,"seatOwed":false,"placements":1,"tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true}
+
+ × tests/B15901/session.test.ts > leave / stale 752ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     735,
++     'watch.leave'
+    ]
+  ]
+stdout | tests/B15901/session.test.ts > seat / visible
+{"action":"seat","scenario":"visible","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible","label":"action","visible":"visible","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible","label":"seat applied","visible":"visible","reads":609,"seatOwed":false,"placements":2,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible","label":"deliberate","visible":"visible","reads":614,"seatOwed":false,"placements":2,"tick":614,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ × tests/B15901/session.test.ts > leave / obscured 707ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     735,
++     'watch.leave'
+    ]
+  ]
+stdout | tests/B15901/session.test.ts > seat / hidden
+{"action":"seat","scenario":"hidden","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"event","visible":"hidden","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"event","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"action","visible":"visible","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"deadline","visible":"visible","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"hidden","label":"seat applied","visible":"visible","reads":609,"seatOwed":false,"placements":2,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ ✓ tests/B15901/session.test.ts > seat / visible 572ms
+stdout | tests/B15901/session.test.ts > seat / visible-blurred
+{"action":"seat","scenario":"visible-blurred","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"event","visible":"visible-blurred","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"event","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"action","visible":"visible","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"deadline","visible":"visible","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"visible-blurred","label":"seat applied","visible":"visible","reads":609,"seatOwed":false,"placements":2,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ × tests/B15901/session.test.ts > seat / hidden 559ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     609,
++     'watch.seat'
+    ]
+  ]
+stdout | tests/B15901/session.test.ts > seat / zero
+{"action":"seat","scenario":"zero","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"event","visible":"visible-blurred","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"event","visible":"hidden","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"event","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"action","visible":"visible","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"deadline","visible":"visible","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"zero","label":"seat applied","visible":"visible","reads":609,"seatOwed":false,"placements":2,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ × tests/B15901/session.test.ts > seat / visible-blurred 618ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     609,
++     'watch.seat'
+    ]
+  ]
+stdout | tests/B15901/session.test.ts > seat / stale
+{"action":"seat","scenario":"stale","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"event","visible":"hidden","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"event","visible":"visible-blurred","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"event","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"stale tick","visible":"visible","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"deadline","visible":"visible","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"stale","label":"seat applied","visible":"visible","reads":609,"seatOwed":false,"placements":2,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ × tests/B15901/session.test.ts > seat / zero 581ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     609,
++     'watch.seat'
+    ]
+  ]
+stdout | tests/B15901/session.test.ts > seat / obscured
+{"action":"seat","scenario":"obscured","label":"action","visible":"visible","reads":504,"seatOwed":false,"placements":1,"tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"age 59","visible":"visible","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"event","visible":"visible-blurred","reads":608,"seatOwed":false,"placements":1,"tick":608,"touching":"seat","since":548,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"action","visible":"visible-blurred","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"deadline","visible":"visible-blurred","reads":609,"seatOwed":true,"placements":1,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+{"action":"seat","scenario":"obscured","label":"seat applied","visible":"visible-blurred","reads":609,"seatOwed":false,"placements":2,"tick":609,"touching":"seat","since":548,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[609,"watch.seat"]],"moves":[],"exits":[],"nightOver":false}
+
+ × tests/B15901/session.test.ts > seat / stale 575ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     609,
++     'watch.seat'
+    ]
+  ]
+stdout | tests/B15901/session.test.ts > same held lighter survives obscured and stale reads, with a working trigger on return
+{"visibilityState":"hidden","tick":170,"held":true,"opens":[]}
+{"visibilityState":"visible-blurred","tick":176,"held":true,"opens":[]}
+{"visibilityState":"visible","tick":182,"held":true,"opens":[]}
+
+ × tests/B15901/session.test.ts > seat / obscured 570ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     609,
++     'watch.seat'
+    ]
+  ]
+ ✓ tests/B15901/session.test.ts > same held lighter survives obscured and stale reads, with a working trigger on return 494ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B15901/session.test.ts > leave / hidden
+ FAIL  tests/B15901/session.test.ts > leave / visible-blurred
+ FAIL  tests/B15901/session.test.ts > leave / zero
+ FAIL  tests/B15901/session.test.ts > leave / stale
+ FAIL  tests/B15901/session.test.ts > leave / obscured
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     735,
++     'watch.leave'
+    ]
+  ]
+
+- Expected
++ Received
+
+  [
+    [
+      504,
+      "watch.help",
+    ],
++   [
++     735,
++     "watch.leave",
++   ],
+  ]
+
+ ❯ cancelled tests/B15901/session.test.ts:201:12
+    199|   if(seatOwed) step();
+    200|   const cancelled=()=>{
+    201|     assert.deepEqual(presses,[[504,"watch.help"]]);
+       |            ^
+    202|     assert(!moves.length && !exits.length && !w.game.view?.nightOver);
+    203|     assert.equal(session.counts().seated,1); assert.equal(watch().touc…
+ ❯ tests/B15901/session.test.ts:205:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/B15901/session.test.ts > seat / hidden
+ FAIL  tests/B15901/session.test.ts > seat / visible-blurred
+ FAIL  tests/B15901/session.test.ts > seat / zero
+ FAIL  tests/B15901/session.test.ts > seat / stale
+ FAIL  tests/B15901/session.test.ts > seat / obscured
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      504,
+      'watch.help'
++   ],
++   [
++     609,
++     'watch.seat'
+    ]
+  ]
+
+- Expected
++ Received
+
+  [
+    [
+      504,
+      "watch.help",
+    ],
++   [
++     609,
++     "watch.seat",
++   ],
+  ]
+
+ ❯ cancelled tests/B15901/session.test.ts:201:12
+    199|   if(seatOwed) step();
+    200|   const cancelled=()=>{
+    201|     assert.deepEqual(presses,[[504,"watch.help"]]);
+       |            ^
+    202|     assert(!moves.length && !exits.length && !w.game.view?.nightOver);
+    203|     assert.equal(session.counts().seated,1); assert.equal(watch().touc…
+ ❯ tests/B15901/session.test.ts:205:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 3 passed (13)
+   Start at  07:44:33
+   Duration  14.93s (transform 3.32s, setup 0ms, import 4.10s, tests 10.65s, environment 0ms)
+
