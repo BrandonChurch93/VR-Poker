@@ -1,0 +1,94 @@
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15067/ -t (Sal|Vince)' 'ante'|'(deal|before_draw)'|'(Sal|Vince)' 'draw'
+
+
+ RUN  v4.1.12 /home/user/workspace/beer67
+
+stdout | tests/B15067/paid.test.ts > paid beer 'Sal' 'ante'
+grip {"stage":"ante","man":"Sal","uid":"bought.1","side":"right","served":1233,"grip":1307,"picked":"bought.1","pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}}}
+take {"stage":"ante","man":"Sal","uid":"bought.1","side":"right","served":1233,"grip":1307,"pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}},"holds":"bought.1","fill":1}
+pour {"item":"beer","stage":"ante","man":"Sal","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1446,"d":0.32258171542444636,"firstSpill":1446,"firstFlow":1446,"flowTicks":83,"minD":0.3223429994803497,"before":1,"after":0.8178730725422408,"lostL":0.0646550592475045,"wetOn":"felt","dry":[null,null,null],"wet":[1926,null,null],"peakArm":0.8285563167749141,"peakLean":0.45000000000000007,"peakSpeed":0.7787954858797677}
+settled {"item":"beer","stage":"ante","man":"Sal","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1446,"d":0.32258171542444636,"firstSpill":1446,"firstFlow":1446,"flowTicks":83,"minD":0.3223429994803497,"before":1,"after":0.8178730725422408,"lostL":0.0646550592475045,"wetOn":"felt","dry":[null,null,null],"wet":[1926,null,null],"peakArm":0.8285563167749141,"peakLean":0.45000000000000007,"peakSpeed":0.7787954858797677,"dispatch":[{"event":"hands.drink.sal","man":"Sal","moment":"H1.m10","raisedTick":1446,"dispatchedTick":1446,"givenTick":1447}],"answer":null,"sounds":[[1446,"Sal"]],"pot":160,"winner":["You"],"end":6172,"next":7429}
+pass {"item":"beer","stage":"ante","man":"Sal","trigger":1446,"end":6172,"next":7429}
+
+stdout | tests/B15067/paid.test.ts > paid beer 'Vince' 'ante'
+grip {"stage":"ante","man":"Vince","uid":"bought.1","side":"right","served":1233,"grip":1307,"picked":"bought.1","pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}}}
+take {"stage":"ante","man":"Vince","uid":"bought.1","side":"right","served":1233,"grip":1307,"pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}},"holds":"bought.1","fill":1}
+pour {"item":"beer","stage":"ante","man":"Vince","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1446,"d":0.3252528804738911,"firstSpill":1446,"firstFlow":1446,"flowTicks":83,"minD":0.322490227676286,"before":1,"after":0.8178730743144683,"lostL":0.06465505861836375,"wetOn":"floor","dry":[null,null,null],"wet":[null,null,1926],"peakArm":0.624611674487973,"peakLean":0.4500000000000002,"peakSpeed":1.0979327473553715}
+settled {"item":"beer","stage":"ante","man":"Vince","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1446,"d":0.3252528804738911,"firstSpill":1446,"firstFlow":1446,"flowTicks":83,"minD":0.322490227676286,"before":1,"after":0.8178730743144683,"lostL":0.06465505861836375,"wetOn":"floor","dry":[null,null,null],"wet":[null,null,1926],"peakArm":0.624611674487973,"peakLean":0.4500000000000002,"peakSpeed":1.0979327473553715,"dispatch":[{"event":"hands.drink.vince","man":"Vince","moment":"H1.m11","raisedTick":1446,"dispatchedTick":1446,"givenTick":1447}],"answer":null,"sounds":[[1446,"Vince"]],"pot":160,"winner":["You"],"end":5896,"next":7153}
+pass {"item":"beer","stage":"ante","man":"Vince","trigger":1446,"end":5896,"next":7153}
+
+stdout | tests/B15067/paid.test.ts > paid beer 'Sal' 'deal'
+grip {"stage":"deal","man":"Sal","uid":"bought.1","side":"right","served":1233,"grip":1307,"picked":"bought.1","pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}}}
+take {"stage":"deal","man":"Sal","uid":"bought.1","side":"right","served":1233,"grip":1307,"pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}},"holds":"bought.1","fill":1}
+pour {"item":"beer","stage":"deal","man":"Sal","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1804,"d":0.3223222040018656,"firstSpill":1804,"firstFlow":1804,"flowTicks":83,"minD":0.3129092208872577,"before":1,"after":0.8178730793304965,"lostL":0.06465505683767375,"wetOn":"felt","dry":[null,null,null],"wet":[2284,null,null],"peakArm":0.7999162608151874,"peakLean":0.4500000000000001,"peakSpeed":1.000048682147401}
+settled {"item":"beer","stage":"deal","man":"Sal","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1804,"d":0.3223222040018656,"firstSpill":1804,"firstFlow":1804,"flowTicks":83,"minD":0.3129092208872577,"before":1,"after":0.8178730793304965,"lostL":0.06465505683767375,"wetOn":"felt","dry":[null,null,null],"wet":[2284,null,null],"peakArm":0.7999162608151874,"peakLean":0.4500000000000001,"peakSpeed":1.000048682147401,"dispatch":[{"event":"hands.drink.sal","man":"Sal","moment":"H1.m10","raisedTick":1804,"dispatchedTick":1804,"givenTick":1805}],"answer":null,"sounds":[[1804,"Sal"]],"pot":160,"winner":["You"],"end":5900,"next":7157}
+pass {"item":"beer","stage":"deal","man":"Sal","trigger":1804,"end":5900,"next":7157}
+
+stdout | tests/B15067/paid.test.ts > paid beer 'Donnie' 'deal'
+grip {"stage":"deal","man":"Donnie","uid":"bought.1","side":"right","served":1233,"grip":1307,"picked":"bought.1","pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}}}
+take {"stage":"deal","man":"Donnie","uid":"bought.1","side":"right","served":1233,"grip":1307,"pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}},"holds":"bought.1","fill":1}
+pour {"item":"beer","stage":"deal","man":"Donnie","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1804,"d":0.32250488013268064,"firstSpill":1804,"firstFlow":1804,"flowTicks":83,"minD":0.31416033078965533,"before":1,"after":0.8178730760835164,"lostL":0.06465505799035166,"wetOn":"floor","dry":[null,null,null],"wet":[null,2284,null],"peakArm":0.5500000000000003,"peakLean":0.2747599756048714,"peakSpeed":0.5130667812972912}
+settled {"item":"beer","stage":"deal","man":"Donnie","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1804,"d":0.32250488013268064,"firstSpill":1804,"firstFlow":1804,"flowTicks":83,"minD":0.31416033078965533,"before":1,"after":0.8178730760835164,"lostL":0.06465505799035166,"wetOn":"floor","dry":[null,null,null],"wet":[null,2284,null],"peakArm":0.5500000000000003,"peakLean":0.2747599756048714,"peakSpeed":0.5130667812972912,"dispatch":[{"event":"hands.drink.donnie","man":"Donnie","moment":"H1.m12","raisedTick":1804,"dispatchedTick":1804,"givenTick":1805}],"answer":true,"sounds":[[1804,"Donnie"]],"pot":160,"winner":["You"],"end":5836,"next":7091}
+pass {"item":"beer","stage":"deal","man":"Donnie","trigger":1804,"end":5836,"next":7091}
+
+stdout | tests/B15067/paid.test.ts > paid beer 'Vince' 'deal'
+grip {"stage":"deal","man":"Vince","uid":"bought.1","side":"right","served":1233,"grip":1307,"picked":"bought.1","pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}}}
+take {"stage":"deal","man":"Vince","uid":"bought.1","side":"right","served":1233,"grip":1307,"pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}},"holds":"bought.1","fill":1}
+pour {"item":"beer","stage":"deal","man":"Vince","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1804,"d":0.3227519152638463,"firstSpill":1804,"firstFlow":1804,"flowTicks":83,"minD":0.3211389127521317,"before":1,"after":0.8178730744048083,"lostL":0.06465505858629306,"wetOn":"floor","dry":[null,null,null],"wet":[null,null,2284],"peakArm":0.603600795132733,"peakLean":0.4500000000000001,"peakSpeed":1.0979327473553715}
+settled {"item":"beer","stage":"deal","man":"Vince","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1804,"d":0.3227519152638463,"firstSpill":1804,"firstFlow":1804,"flowTicks":83,"minD":0.3211389127521317,"before":1,"after":0.8178730744048083,"lostL":0.06465505858629306,"wetOn":"floor","dry":[null,null,null],"wet":[null,null,2284],"peakArm":0.603600795132733,"peakLean":0.4500000000000001,"peakSpeed":1.0979327473553715,"dispatch":[{"event":"hands.drink.vince","man":"Vince","moment":"H1.m11","raisedTick":1804,"dispatchedTick":1804,"givenTick":1805}],"answer":null,"sounds":[[1804,"Vince"]],"pot":160,"winner":["You"],"end":5836,"next":7091}
+pass {"item":"beer","stage":"deal","man":"Vince","trigger":1804,"end":5836,"next":7091}
+
+stdout | tests/B15067/paid.test.ts > paid beer 'Sal' 'before_draw'
+grip {"stage":"before_draw","man":"Sal","uid":"bought.1","side":"right","served":1233,"grip":1307,"picked":"bought.1","pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}}}
+take {"stage":"before_draw","man":"Sal","uid":"bought.1","side":"right","served":1233,"grip":1307,"pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}},"holds":"bought.1","fill":1}
+pour {"item":"beer","stage":"before_draw","man":"Sal","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1805,"d":0.3224499023488827,"firstSpill":1805,"firstFlow":1805,"flowTicks":83,"minD":0.3129092208872577,"before":1,"after":0.8178730776933438,"lostL":0.06465505741886293,"wetOn":"felt","dry":[null,null,null],"wet":[2285,null,null],"peakArm":0.7999162608151874,"peakLean":0.4500000000000001,"peakSpeed":1.000048682147401}
+settled {"item":"beer","stage":"before_draw","man":"Sal","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1805,"d":0.3224499023488827,"firstSpill":1805,"firstFlow":1805,"flowTicks":83,"minD":0.3129092208872577,"before":1,"after":0.8178730776933438,"lostL":0.06465505741886293,"wetOn":"felt","dry":[null,null,null],"wet":[2285,null,null],"peakArm":0.7999162608151874,"peakLean":0.4500000000000001,"peakSpeed":1.000048682147401,"dispatch":[{"event":"hands.drink.sal","man":"Sal","moment":"H1.m10","raisedTick":1805,"dispatchedTick":1805,"givenTick":1806}],"answer":null,"sounds":[[1805,"Sal"]],"pot":160,"winner":["You"],"end":5900,"next":7158}
+pass {"item":"beer","stage":"before_draw","man":"Sal","trigger":1805,"end":5900,"next":7158}
+
+stdout | tests/B15067/paid.test.ts > paid beer 'Donnie' 'before_draw'
+grip {"stage":"before_draw","man":"Donnie","uid":"bought.1","side":"right","served":1233,"grip":1307,"picked":"bought.1","pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}}}
+take {"stage":"before_draw","man":"Donnie","uid":"bought.1","side":"right","served":1233,"grip":1307,"pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}},"holds":"bought.1","fill":1}
+pour {"item":"beer","stage":"before_draw","man":"Donnie","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1805,"d":0.3223969472046945,"firstSpill":1805,"firstFlow":1805,"flowTicks":83,"minD":0.3141602465931676,"before":1,"after":0.8178730790228211,"lostL":0.06465505694689849,"wetOn":"floor","dry":[null,null,null],"wet":[null,2285,null],"peakArm":0.5500000000000003,"peakLean":0.27491721531447244,"peakSpeed":0.5152668761881541}
+settled {"item":"beer","stage":"before_draw","man":"Donnie","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1805,"d":0.3223969472046945,"firstSpill":1805,"firstFlow":1805,"flowTicks":83,"minD":0.3141602465931676,"before":1,"after":0.8178730790228211,"lostL":0.06465505694689849,"wetOn":"floor","dry":[null,null,null],"wet":[null,2285,null],"peakArm":0.5500000000000003,"peakLean":0.27491721531447244,"peakSpeed":0.5152668761881541,"dispatch":[{"event":"hands.drink.donnie","man":"Donnie","moment":"H1.m12","raisedTick":1805,"dispatchedTick":1805,"givenTick":1806}],"answer":true,"sounds":[[1805,"Donnie"]],"pot":160,"winner":["You"],"end":5836,"next":7091}
+pass {"item":"beer","stage":"before_draw","man":"Donnie","trigger":1805,"end":5836,"next":7091}
+
+stdout | tests/B15067/paid.test.ts > paid beer 'Vince' 'before_draw'
+grip {"stage":"before_draw","man":"Vince","uid":"bought.1","side":"right","served":1233,"grip":1307,"picked":"bought.1","pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}}}
+take {"stage":"before_draw","man":"Vince","uid":"bought.1","side":"right","served":1233,"grip":1307,"pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}},"holds":"bought.1","fill":1}
+pour {"item":"beer","stage":"before_draw","man":"Vince","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1805,"d":0.32240573141498896,"firstSpill":1805,"firstFlow":1805,"flowTicks":83,"minD":0.3211389127521317,"before":1,"after":0.81787307446635,"lostL":0.06465505856444573,"wetOn":"floor","dry":[null,null,null],"wet":[null,null,2285],"peakArm":0.603600795132733,"peakLean":0.4500000000000001,"peakSpeed":1.0979327473553715}
+settled {"item":"beer","stage":"before_draw","man":"Vince","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1805,"d":0.32240573141498896,"firstSpill":1805,"firstFlow":1805,"flowTicks":83,"minD":0.3211389127521317,"before":1,"after":0.81787307446635,"lostL":0.06465505856444573,"wetOn":"floor","dry":[null,null,null],"wet":[null,null,2285],"peakArm":0.603600795132733,"peakLean":0.4500000000000001,"peakSpeed":1.0979327473553715,"dispatch":[{"event":"hands.drink.vince","man":"Vince","moment":"H1.m11","raisedTick":1805,"dispatchedTick":1805,"givenTick":1806}],"answer":null,"sounds":[[1805,"Vince"]],"pot":160,"winner":["You"],"end":5836,"next":7091}
+pass {"item":"beer","stage":"before_draw","man":"Vince","trigger":1805,"end":5836,"next":7091}
+
+stdout | tests/B15067/paid.test.ts > paid beer 'Sal' 'draw'
+grip {"stage":"draw","man":"Sal","uid":"bought.1","side":"right","served":1233,"grip":1307,"picked":"bought.1","pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}}}
+take {"stage":"draw","man":"Sal","uid":"bought.1","side":"right","served":1233,"grip":1307,"pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}},"holds":"bought.1","fill":1}
+pour {"item":"beer","stage":"draw","man":"Sal","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":2911,"d":0.32378791000017854,"firstSpill":2911,"firstFlow":2911,"flowTicks":83,"minD":0.31975221177226393,"before":1,"after":0.81787307598567,"lostL":0.06465505802508713,"wetOn":"felt","dry":[null,null,null],"wet":[3391,null,null],"peakArm":0.9005179197788135,"peakLean":0.4500000000000001,"peakSpeed":1.2085599452820444}
+settled {"item":"beer","stage":"draw","man":"Sal","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":2911,"d":0.32378791000017854,"firstSpill":2911,"firstFlow":2911,"flowTicks":83,"minD":0.31975221177226393,"before":1,"after":0.81787307598567,"lostL":0.06465505802508713,"wetOn":"felt","dry":[null,null,null],"wet":[3391,null,null],"peakArm":0.9005179197788135,"peakLean":0.4500000000000001,"peakSpeed":1.2085599452820444,"dispatch":[{"event":"hands.drink.sal","man":"Sal","moment":"H1.m10","raisedTick":2911,"dispatchedTick":2911,"givenTick":2912}],"answer":null,"sounds":[[2911,"Sal"]],"pot":160,"winner":["You"],"end":6076,"next":7332}
+pass {"item":"beer","stage":"draw","man":"Sal","trigger":2911,"end":6076,"next":7332}
+
+stdout | tests/B15067/paid.test.ts > paid beer 'Vince' 'draw'
+grip {"stage":"draw","man":"Vince","uid":"bought.1","side":"right","served":1233,"grip":1307,"picked":"bought.1","pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}}}
+take {"stage":"draw","man":"Vince","uid":"bought.1","side":"right","served":1233,"grip":1307,"pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}},"holds":"bought.1","fill":1}
+pour {"item":"beer","stage":"draw","man":"Vince","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":2911,"d":0.32249032357659724,"firstSpill":2911,"firstFlow":2911,"flowTicks":83,"minD":0.32244380646387394,"before":1,"after":0.8178730711987274,"lostL":0.06465505972445176,"wetOn":"floor","dry":[null,null,null],"wet":[null,null,3391],"peakArm":0.6275669314205192,"peakLean":0.4500000000000001,"peakSpeed":1.0979327473553715}
+settled {"item":"beer","stage":"draw","man":"Vince","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":2911,"d":0.32249032357659724,"firstSpill":2911,"firstFlow":2911,"flowTicks":83,"minD":0.32244380646387394,"before":1,"after":0.8178730711987274,"lostL":0.06465505972445176,"wetOn":"floor","dry":[null,null,null],"wet":[null,null,3391],"peakArm":0.6275669314205192,"peakLean":0.4500000000000001,"peakSpeed":1.0979327473553715,"dispatch":[{"event":"hands.drink.vince","man":"Vince","moment":"H1.m11","raisedTick":2911,"dispatchedTick":2911,"givenTick":2912}],"answer":null,"sounds":[[2911,"Vince"]],"pot":160,"winner":["You"],"end":5836,"next":7091}
+pass {"item":"beer","stage":"draw","man":"Vince","trigger":2911,"end":5836,"next":7091}
+
+ ✓ |unit| tests/B15067/paid.test.ts (21 tests | 11 skipped) 186424ms
+   ✓ paid beer 'Sal' 'ante'  22591ms
+   ✓ paid beer 'Vince' 'ante'  18471ms
+   ✓ paid beer 'Sal' 'deal'  18035ms
+   ✓ paid beer 'Donnie' 'deal'  18145ms
+   ✓ paid beer 'Vince' 'deal'  17533ms
+   ✓ paid beer 'Sal' 'before_draw'  18141ms
+   ✓ paid beer 'Donnie' 'before_draw'  17873ms
+   ✓ paid beer 'Vince' 'before_draw'  17712ms
+   ✓ paid beer 'Sal' 'draw'  19251ms
+   ✓ paid beer 'Vince' 'draw'  18625ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed | 11 skipped (21)
+   Start at  01:21:31
+   Duration  190.11s (transform 2.84s, setup 0ms, import 3.52s, tests 186.42s, environment 0ms)
+

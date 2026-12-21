@@ -1,0 +1,22 @@
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15067/ -t Donnie.*ante
+
+
+ RUN  v4.1.12 /home/user/workspace/beer67
+
+stdout | tests/B15067/paid.test.ts > paid beer 'Donnie' 'ante'
+grip {"stage":"ante","man":"Donnie","uid":"bought.1","side":"right","served":1233,"grip":1307,"picked":"bought.1","pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}}}
+take {"stage":"ante","man":"Donnie","uid":"bought.1","side":"right","served":1233,"grip":1307,"pickup":{"tick":1290,"gripToBottleM":0.03144216715949781,"degrees":36.07821146213335,"near":{"id":"bought.1","d":0.03144216715949781}},"holds":"bought.1","fill":1}
+pour {"item":"beer","stage":"ante","man":"Donnie","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1446,"d":0.32249027279061937,"firstSpill":1446,"firstFlow":1446,"flowTicks":83,"minD":0.31365323747754364,"before":1,"after":0.8178730734403455,"lostL":0.06465505892867733,"wetOn":"floor","dry":[null,null,null],"wet":[null,1926,null],"peakArm":0.5500000000000003,"peakLean":0.2800637980176915,"peakSpeed":0.5463623336197927}
+settled {"item":"beer","stage":"ante","man":"Donnie","price":10,"uid":"bought.1","served":1233,"side":"right","grip":1307,"trigger":1446,"d":0.32249027279061937,"firstSpill":1446,"firstFlow":1446,"flowTicks":83,"minD":0.31365323747754364,"before":1,"after":0.8178730734403455,"lostL":0.06465505892867733,"wetOn":"floor","dry":[null,null,null],"wet":[null,1926,null],"peakArm":0.5500000000000003,"peakLean":0.2800637980176915,"peakSpeed":0.5463623336197927,"dispatch":[{"event":"hands.drink.donnie","man":"Donnie","moment":"H1.m12","raisedTick":1446,"dispatchedTick":1446,"givenTick":1447}],"answer":true,"sounds":[[1446,"Donnie"]],"pot":160,"winner":["You"],"end":5944,"next":7202}
+pass {"item":"beer","stage":"ante","man":"Donnie","trigger":1446,"end":5944,"next":7202}
+
+ ✓ |unit| tests/B15067/paid.test.ts (21 tests | 20 skipped) 21865ms
+   ✓ paid beer 'Donnie' 'ante'  21821ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 20 skipped (21)
+   Start at  01:20:58
+   Duration  25.54s (transform 2.81s, setup 0ms, import 3.52s, tests 21.87s, environment 0ms)
+
