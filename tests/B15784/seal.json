@@ -1,0 +1,16 @@
+[
+  {
+    "file": "BI-from-BH.tar.gz",
+    "count": 31,
+    "size": 2261144,
+    "archiveBytes": 780110,
+    "sha256": "54a6ab6aacd857cc095b8143ae298bbdf2c75f93ef0813a4740219a5636c2577"
+  },
+  {
+    "file": "BI-full.tar.gz",
+    "count": 128,
+    "size": 143874448,
+    "archiveBytes": 119915951,
+    "sha256": "014db3a31d8c08bd355efb2bd7ddf5041e6d9d86f63f54bfdcb1b7ab327a634b"
+  }
+]
