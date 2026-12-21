@@ -1,0 +1,11 @@
+RUN  v4.1.12 /home/user/workspace/lighter15222
+
+stdout | tests/B15361/ember.test.ts > G4.22: every Sal ember follows the room through the paid blast, frost and same-hand thaw
+EMBER {"uid":"bought.1","price":40,"settled":1233,"taken":1439,"pin":1487,"hit":1489,"line":1609,"lineEnd":1776,"thaw":2076,"outTicks":586,"litTicks":92,"before":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,160]","trace":[{"label":"primed","t":1489,"out":false,"values":[[2.4000000953674316],[2.4000000953674316]],"action":"idle"},{"label":"hit","t":1490,"out":true,"values":[[0],[0]],"action":"idle"},{"label":"G4.22","t":1610,"out":true,"values":[[0],[0]],"action":"answer"},{"label":"released","t":1777,"out":true,"values":[[0],[0]],"action":"idle"},{"label":"clear","t":2076,"out":false,"values":[[2.4000000953674316],[2.4000000953674316]],"action":"idle"},{"label":"restored","t":2166,"out":false,"values":[[2.4000000953674316],[2.4000000953674316]],"action":"idle"}],"actors":[{"tier":"rough","count":1,"wrong":0,"litErrors":0,"peakSuppressed":0},{"tier":"film","count":1,"wrong":0,"litErrors":0,"peakSuppressed":0}]}
+
+ ✓ tests/B15361/ember.test.ts > G4.22: every Sal ember follows the room through the paid blast, frost and same-hand thaw 9153ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  03:31:52
+   Duration  13.38s (transform 3.24s, setup 0ms, import 4.03s, tests 9.19s, environment 0ms)
