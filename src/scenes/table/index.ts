@@ -972,8 +972,10 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
     stepPours(things, safeTick, clock.tickHz, world);
     // A glass held up, a clink, a man's sip out of his own glass (drinks.ts; B8051).
     stepDrinks(world, safeTick, clock.tickHz);
-    // Settled debris waits for a safe gap, never holding up the next hand.
-    stepBroken(world, inputs?.head, safeTick, clock, inputs?.headsetField ? undefined : inputs?.desktopFovYDegrees, inputs?.hands);
+    // A fallback head can draw the room but cannot establish it is unseen.
+    // The fade can repeat a handover stamp on later ticks. Keep settling and returns running.
+    const cleanupHead = inputs?.xrViewerGap || inputs?.xrHandoverAt !== undefined ? undefined : inputs?.head;
+    stepBroken(world, cleanupHead, safeTick, clock, inputs?.headsetField ? undefined : inputs?.desktopFovYDegrees, inputs?.hands);
     restoreMountedProps(world, inputs, safeTick);
     bringBackStrays(things, safeTick, clock, "floor", world.men?.Vince, { world, inputs });
     checkRockets(things, lifted);

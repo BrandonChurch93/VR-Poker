@@ -3,6 +3,7 @@
 // the performance file and the tick, and reads no letter time and no word time.
 // The order of who owns what is kit/14-FACES.md, section 6, last point, and CONTRACT section 6.
 import { clockNumbers, shapeNames } from "../core/config";
+import type { ShopSlice } from "../core/world";
 import { staringBack, watchingBrow } from "../core/stare";
 import { faceStep } from "../core/tick";
 import { faceActAdds } from "./acts";
@@ -83,6 +84,25 @@ const laughCapAt = (
     if (ease > 0) return { active: true, ease };
   }
   return { active: false, ease: undefined };
+};
+
+// G5.15: Sal tosses his hair back FIRST. The shuffle owns both hands,
+// and another voice can hold the floor. Read the shop's one-shot stamp on
+// the head grid, independent of any spoken file or body action.
+const withHairToss = (pitch: number, input: FaceInput, tick: number): number => {
+  if (input.man !== "Sal" || input.appliedLook?.headPitch !== undefined) return pitch;
+  // Face-only readers have no shop. Do not require or widen their shared world.
+  const world: FaceInput["world"] & { shop?: Readonly<Pick<ShopSlice, "hair" | "salHairTossAt">> } = input.world;
+  const shop = world.shop;
+  const since = shop?.salHairTossAt;
+  if (since === undefined || !Number.isSafeInteger(since) || since < 0 || tick <= since) return pitch;
+  const hair = shop?.hair;
+  if (!hair || hair.salBald || hair.salNewHairCut || hair.salSidesCut) return pitch;
+  const step = (tick - since) * input.config.faces.stepHz / input.config.clock.tickHz;
+  if (step >= 9) return pitch;
+  // Three steps up, one held, five back to the unchanged look at the deck.
+  const lift = 10 * RAD * smooth01(Math.min(step / 3, (9 - step) / 5));
+  return Math.min(pitch, Math.max(-liveOf(input.config).headMaxDegrees.up * RAD, pitch - lift));
 };
 
 // A shorter take may end before a later word in the performance file. During
@@ -286,7 +306,9 @@ export const faceAt = (input: FaceInput): Face => {
   // The head: where the look aims it, the listening, the laugh shake, and the line's nods.
   // Head-bone nods/lifts stay on the global puppet step grid (`tick`) so bones never step between puppet steps.
   const headLine = stepped && input.tick !== tick ? lineAt({ ...input, tick }, c) : line;
-  let pitch = withHeadAccents(look.head.pitch + headPitch, input, tick, headLine);
+  const accented = withHeadAccents(look.head.pitch + headPitch, input, tick, headLine);
+  let pitch = withHairToss(accented, input, tick);
+  const tossing = pitch !== accented;
   // B1771 (3) / B1811 (4) / B1815 (3) / B1959 (3): Cap whole downward head pitch (body pose + our head pitch) to <= 30.0 deg
   // normally, and ease smoothly to LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man] (-2.0 deg for Sal) over the laugh window so no
   // drawn step snaps > 0.30 rad while the laugh's peak pose remains untouched.
@@ -350,7 +372,7 @@ export const faceAt = (input: FaceInput): Face => {
   }
   const finalPitch = input.appliedLook?.headPitch !== undefined ? input.appliedLook.headPitch : pitch;
 
-  return {
+  const face: Face = {
     man,
     tick: input.tick,
     step,
@@ -367,6 +389,7 @@ export const faceAt = (input: FaceInput): Face => {
     ...(laughWeight > 0 ? { laughWeight } : {}),
     ...(act ? { act: { id: act.id, frame: act.frame } } : {}),
   };
+  return tossing ? reaimFaceEyes(face, world, tick, c, input.seat, numbers) : face;
 };
 
 /**
@@ -433,7 +456,8 @@ export const turnAt = (input: FaceInput): FaceTurn => {
   const { adds, headYaw, headPitch, laughSoundActive } = addsAt(world, man, tick, c, input.body, line, laughSound, input.wordlessStart);
 
   const headLine = stepped && input.tick !== tick ? lineAt({ ...input, tick }, c) : line;
-  let pitch = withHeadAccents(look.head.pitch + headPitch, input, tick, headLine);
+  const accented = withHeadAccents(look.head.pitch + headPitch, input, tick, headLine);
+  let pitch = withHairToss(accented, input, tick);
 
   if (input.seat) {
     const sf = input.seat.forward;

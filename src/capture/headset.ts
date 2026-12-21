@@ -74,8 +74,12 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
       // of that read goes to the game on this tick: both hands missing, no presses.
       if (frame) live.observe?.(tick, world);
       const missing = noHeadsetHand();
+      // A fallback or repaired head is not a fresh viewer. Report any pending
+      // gap here too, but only the first ordinary XR tick consumes its serial.
+      const viewerGap = frame && (!frame.head || frame.viewerUnavailable || (frame.viewerGapSerial ?? 0) !== seenGap);
       return {
         tick, head: frame?.head ?? last.head, stereoView: null,
+        ...(viewerGap ? { xrViewerGap: true as const } : {}),
         ...(!frame ? { xrHandoverAt: tick } : {}),
         ...(frame?.headsetField ? { headsetField: frame.headsetField } : {}),
         hands: {
