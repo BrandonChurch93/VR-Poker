@@ -1,0 +1,16 @@
+Start 2, shell excerpt (rejected before the subsequent chained commands):
+git sparse-checkout add --no-cone '/pipeline/**/*.ts' '/pipeline/**/*.mts' '/pipeline/**/*.js' '/pipeline/**/*.mjs' '/pipeline/**/*.json' '/parts/PARTS.json'
+error: unknown option `no-cone'
+usage: git sparse-checkout add [--skip-checks] (--stdin | <patterns>)
+exit 129
+
+Start 3, shell excerpt:
+git sparse-checkout add '/pipeline/**/*.ts' '/pipeline/**/*.mts' '/pipeline/**/*.js' '/pipeline/**/*.mjs' '/pipeline/**/*.json' '/parts/PARTS.json' && ls pipeline/blender/sal/{sal,body}.json parts/PARTS.json && cp ../setup16391.log tests/B16391/setup.log && git status --short && sed -n '110,141p' src/talk/adapter.ts && ls tests/B16391
+parts/PARTS.json
+pipeline/blender/sal/body.json
+pipeline/blender/sal/sal.json
+?? out/detached/
+?? tests/B16391/
+[adapter.ts excerpt omitted]
+setup.log
+exit 0

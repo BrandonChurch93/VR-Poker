@@ -1,0 +1,140 @@
+// UNRUN PROPOSAL ONLY. Isolate ordinary non-cut leans, not interrupted actions.
+import { createHash } from "node:crypto";
+import { Quaternion, SkinnedMesh, Vector3 } from "three";
+import { expect, it } from "vitest";
+import { config } from "../../src/core/config";
+import { createEngine } from "../../src/core/engine";
+import { makeSystems } from "../../src/core/systems";
+import type { World } from "../../src/core/world";
+import type { GameEvent } from "../../src/game/events";
+import { seatSal, type BuiltSal } from "../../src/scenes/sal/built/man";
+import { joinFromDisk, boneNumbers } from "../../src/scenes/sal/built/testing";
+import { TABLE } from "../../src/scenes/table/layout";
+import { kindOf } from "../../src/scenes/table/kinds";
+import { readTheList } from "../../src/sound/testing/listread";
+
+const first = 60, k = config.clock.tickHz / config.clock.puppetStepHz;
+const hash = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
+const mm = (v: number) => Math.round(v * 1e6) / 1000;
+const xyz = (v: Vector3) => v.toArray().map(mm);
+function sequence(seed: number, cause: "startle" | "loss") {
+  const at = { tick:first-2, hand:2 };
+  const event: GameEvent = cause === "startle"
+    ? {...at,kind:"thing_done",name:"use.firecrackers.string",man:null}
+    : {...at,kind:"pot_ended",endedBy:"showdown",keysHand:false,winners:["You"],potStacks:6,
+        potDollars:6*config.game.stackValue,shares:{You:6},oddStacksLeft:0,putInStacks:{You:2,Sal:2,Vince:1,Donnie:1},
+        lostAtTheEnd:["Sal"],tie:null,lastBetOrRaiseBy:"You",lastBetOrRaiseCalled:true,
+        winnerKind:"two_pair",winnerStrength:"strong",winnerWasBluffing:false};
+  const {systems} = makeSystems({config,playerByHands:false});
+  const engine = createEngine({seed,mode:"capture",config,systems:systems.map(s=>s.name!=="game"?s:{
+    ...s,step(w:World,_:unknown,t:number){ w.game.happenings=t===at.tick?[event]:[]; },
+  })});
+  const w = engine.world, frames: World[] = [];
+  w.men.Sal.nextBusinessAt=1000;
+  while(w.tick<=first+34*k) {
+    if(w.tick===first+1) {
+      const s=w.men.Sal;
+      if(s.action!=="lean back" || s.actionSince!==first || s.variant!==1) return null;
+    }
+    if(w.tick>=first-1) frames.push(JSON.parse(JSON.stringify(w)));
+    engine.step();
+  }
+  return {seed,cause,event,frames,state:hash(w)};
+}
+
+function armPoints(man: BuiltSal) {
+  const points: {mesh:SkinnedMesh;i:number;side:"L"|"R"}[]=[];
+  man.root.traverse(mesh=>{
+    if(!(mesh instanceof SkinnedMesh)) return;
+    const ix=mesh.geometry.getAttribute("skinIndex"),wt=mesh.geometry.getAttribute("skinWeight");
+    for(let i=0;i<ix.count;i++) {
+      for(const side of ["L","R"] as const) {
+        let amount=0;
+        for(let j=0;j<4;j++) {
+          const name=mesh.skeleton.bones[ix.getComponent(i,j)]?.name;
+          if(name?.endsWith("_"+side) && /^(forearm|hand|thumb|index|middle|ring|little)_/.test(name)) amount+=wt.getComponent(i,j);
+        }
+        if(amount>.01) points.push({mesh,i,side});
+      }
+    }
+  });
+  return points;
+}
+
+it("checks the existing lean-back.2 hold boundary from two ordinary events",async()=>{
+  await readTheList();
+  const cases=[];
+  for(const cause of ["startle","loss"] as const) {
+    let picked:ReturnType<typeof sequence>=null;
+    for(const seed of [49,2,3,1987,5,9,23,40,48,50,51,52]) {
+      picked=sequence(seed,cause);
+      if(picked) break;
+    }
+    if(!picked) throw Error("No natural variant 1 for "+cause);
+    expect(picked.frames[0].men.Sal.action).toBe("idle");
+    cases.push(picked);
+  }
+  for(const tier of ["rough","film"] as const) {
+    const man=await joinFromDisk(tier);
+    seatSal(man,config);
+    try {
+      const points=armPoints(man);
+      expect(points.length).toBeGreaterThan(100);
+      const position=(name:string)=>man.root.getObjectByName(name)!.getWorldPosition(new Vector3());
+      const v=new Vector3(),q=new Vector3();
+      for(const {seed,cause,event,frames,state} of cases) {
+        const seek=(w:World)=>{
+          man.drawAt(w,w.tick);
+          man.root.updateMatrixWorld(true);
+          return hash(boneNumbers(man));
+        };
+        const direct=seek(frames[6*k+1]);
+        seek(frames[13*k+1]);
+        expect.soft(seek(frames[6*k+1])).toEqual(direct);
+        let previous:Vector3[]|undefined, pair=false;
+        const track=[];
+        for(const w of frames) {
+          const shown=man.drawAt(w,w.tick);
+          man.root.updateMatrixWorld(true);
+          const joints=["hand_R","hand_L","upper_arm_R","upper_arm_L","shoulder_R","shoulder_L","middle_3_R","middle_3_L"].map(position);
+          const d=joints.map((p,i)=>previous?p.distanceTo(previous[i]):0);
+          previous=joints;
+          const tick=w.tick, step=shown.now.step;
+          const pose=hash(boneNumbers(man));
+          track.push([tick,shown.now.name,step,pose]);
+          if(tick===first+6*k) {
+            expect(shown.now.name).toBe("sal.action.lean-back.2");
+            expect(step).toBe(6);
+            expect.soft(pose).toBe(direct);
+            pair=true;
+          }
+          if(tick>=first+4*k && tick<first+8*k) {
+            const boxes=w.things.list.filter(t=>t.where==="table" && t.p[2]<-.1).map(t=>({
+              id:t.id,p:new Vector3(...t.p),inv:new Quaternion(...t.q).invert(),
+              half:new Vector3(...kindOf(t.kind).size).multiplyScalar(.5),
+            }));
+            let table=Infinity,prop=Infinity,nearest="";
+            for(const {mesh,i,side} of points) {
+              mesh.getVertexPosition(i,v).applyMatrix4(mesh.matrixWorld);
+              const r=Math.hypot(v.x,v.z);
+              if(r<=TABLE.radius) table=Math.min(table,v.y-TABLE.feltY-(r>TABLE.feltRadius?TABLE.railRise:0));
+              for(const b of boxes) {
+                if(v.distanceTo(b.p)>b.half.length()+Math.max(0,prop)*2) continue;
+                q.subVectors(v,b.p).applyQuaternion(b.inv);
+                const gap=Math.max(Math.abs(q.x)-b.half.x,Math.abs(q.y)-b.half.y,Math.abs(q.z)-b.half.z);
+                if(gap<prop){prop=gap;nearest=side+":"+b.id;}
+              }
+            }
+            console.log(JSON.stringify({tier,seed,cause,tick,step,table:mm(table),prop:mm(prop),nearest}));
+            expect.soft(Math.min(table,prop)).toBeGreaterThanOrEqual(0);
+          }
+          console.log(JSON.stringify({tier,seed,cause,tick,now:shown.now,mix:shown.mix,yaw:shown.face.shoulders.yaw,
+            joints:joints.map(xyz),delta:d.map(mm),pose}));
+          if(tick>=first+4*k && tick<=first+7*k) expect.soft(d[0]).toBeLessThanOrEqual(.060);
+        }
+        expect(pair).toBe(true);
+        console.log(JSON.stringify({tier,seed,cause,event,state,track:hash(track)}));
+      }
+    } finally {man.dispose();}
+  }
+},320000);
