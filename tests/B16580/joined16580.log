@@ -1,0 +1,10 @@
+B16580 start 3/3 corrected source + typecheck + Vitest 300s cutoff 600s projection 2GiB + floor 5GiB per stage
+Mon Dec 21 15:19:22 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10443800576 15684001792  40% /
+error: unknown option `no-cone'
+usage: git sparse-checkout add [--skip-checks] (--stdin | <patterns>)
+
+    --skip-checks         skip some sanity checks on the given paths that might give false positives
+    --[no-]stdin          read patterns from standard in
+
