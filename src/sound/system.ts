@@ -31,7 +31,7 @@ import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { hasGiver, isRefundAction, moveOf, placeOnMove } from "../scenes/table/handsteps";
 import { drawnOnMove, stepsOnMove } from "../scenes/table/onmove";
-import { handOf, pathAt, pathEnd } from "../scenes/table/cards";
+import { handOf, pathAt, pathEnd, rowCardPose } from "../scenes/table/cards";
 import { placeOf as tablePlace, TABLE } from "../scenes/table/layout";
 import { KEYS_ACTION, KEYS_TAKE, keysStepsOf } from "../scenes/sal/built/keys";
 import { beatOfFileMark, performanceAt, TELL_ACTION, TELL_PERFORMANCE, VARIANT_PERFORMANCES } from "../scenes/sal/built/played";
@@ -575,6 +575,24 @@ const stepGame = (world: World, ctx: Ctx, inputs: Inputs) => {
       continue;
     }
     const s = placePayment(world, inputs, e, soundOfHappening(e));
+    // Only a turn in place. A fan can still be coming down; Sal has his own delayed show.
+    if (s && e.kind === "hand_shown" && (e.seat === "Donnie" || e.seat === "Vince") &&
+        e.tick === world.tick && world.game.view?.stage === "showdown" && world.game.view.handNumber === e.hand &&
+        world.game.view.seats[e.seat]?.inHand && e.cards?.length === 5 && world.things?.list) {
+      const row = handOf(world.things, e.seat);
+      if (row.length === 5 && new Set(row.map(t => t.id)).size === 5 && row.every((t, i) => {
+        const d = t.data, card = e.cards[i], { p, q } = rowCardPose(e.seat, i);
+        return t.owner === e.seat && t.where === "table" && t.heldBy === null && t.asleep &&
+          d.slot === i && d.spot === "row" && d.faceUp === false && d.on === "felt" &&
+          !d.path && d.fanUp === undefined && d.showUp === undefined && d.showFrom === undefined &&
+          card && d.rank === card.rank && d.suit === card.suit &&
+          p.every((v, k) => t.v?.[k] === 0 && t.w?.[k] === 0 && Math.abs(t.p?.[k] - v) < .001) &&
+          q.every((v, k) => Math.abs(t.q?.[k] - v) < 1e-6);
+      })) {
+        sounding(world, ctx, { ...s, at: [...row[2]!.p] });
+        continue;
+      }
+    }
     // One flutter for the whole opponent hand. The table assigns individual discard paths
     // next tick; use their common pile on the felt, not a predicted first card or its height.
     if (s && e.kind === "move" && e.move === "fold" && e.seat !== "You" && e.tick === world.tick &&
