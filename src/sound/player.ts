@@ -794,6 +794,12 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       // It had ended already.
     }
     v.endsAt = now + fadeSeconds;
+    // A flow's SET carries the live loop between vessels. Once stopped,
+    // its fade stays at the last drawn position, even on a fresh squeeze.
+    const row = v.row;
+    if (row.kind === "sound" && row.loop && row.key === row.id && v.moves &&
+        ((row.id === "ext.blast" && /^thing:bought\.[1-9]\d*$/.test(v.moves)) ||
+         (row.id === POUR_KEY && v.moves.startsWith("thing:") && v.moves.length > 6))) v.moves = null;
     if (v.row.key !== null && keyed.get(v.row.key) === v) keyed.delete(v.row.key);
     loose.add(v);
   };
