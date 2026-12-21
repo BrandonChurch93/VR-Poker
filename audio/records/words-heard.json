@@ -83897,6 +83897,74 @@
    "model": "medium.en",
    "when": "Dec 21, 2026, 11:10 AM MT",
    "file": "audio/voice/cuts/F1.38.wav"
+  },
+  "f37cb4d355ed87db58fdad38d6dbe5230dc247c5e5783ee1f2a71f0d29e45db4:small.en": {
+   "text": "Ugh...",
+   "words": [
+    {
+     "w": "Ugh...",
+     "start": 0,
+     "end": 1.2,
+     "p": 0.494
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:12 AM MT",
+   "file": "audio/voice/source/F1.41.take1.wav"
+  },
+  "cddb7cd4ca7557bb6ff2bc1ad446091d6806857170b7b67d0ecea6da152c2d23:small.en": {
+   "text": "Ugh.",
+   "words": [
+    {
+     "w": "Ugh.",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.599
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:12 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.41.take1/F1.41.wav"
+  },
+  "f37cb4d355ed87db58fdad38d6dbe5230dc247c5e5783ee1f2a71f0d29e45db4:medium.en": {
+   "text": "ugh... ugh...",
+   "words": [
+    {
+     "w": "ugh...",
+     "start": 0,
+     "end": 1.3,
+     "p": 0.423
+    },
+    {
+     "w": "ugh...",
+     "start": 1.3,
+     "end": 2.14,
+     "p": 0.843
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:12 AM MT",
+   "file": "audio/voice/source/F1.41.take1.wav"
+  },
+  "cddb7cd4ca7557bb6ff2bc1ad446091d6806857170b7b67d0ecea6da152c2d23:medium.en": {
+   "text": "Ugh... Ugh...",
+   "words": [
+    {
+     "w": "Ugh...",
+     "start": 0,
+     "end": 0.7,
+     "p": 0.482
+    },
+    {
+     "w": "Ugh...",
+     "start": 1.2,
+     "end": 1.96,
+     "p": 0.769
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:12 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.41.take1/F1.41.wav"
   }
  },
  "rows": {
