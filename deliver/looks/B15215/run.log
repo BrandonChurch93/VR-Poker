@@ -1,0 +1,20 @@
+0.112 Tesla T4, 620.70.10
+4.371 {'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'lost': False, 'failed': None}
+16.266 seated.jpg rough step 1 tick 15
+17.794 first frame passed
+76.123 KeyA @ 3611 step 5 pot 30
+76.300 ante.jpg rough step 6 tick 3618
+91.499 Space @ 4534 step 11 pot 40
+103.164 Digit2 @ 5234 step 16 pot 40
+103.450 Digit4 @ 5251 step 16 pot 40
+103.934 marked.jpg rough step 16 tick 5276
+105.486 KeyD @ 5373 step 16 pot 40
+112.982 exchanged.jpg rough step 19 tick 5819
+121.533 KeyA @ 6336 step 21 pot 60
+133.834 showdown.jpg rough step 26 tick 7070
+135.981 KeyS @ 7203 step 26 pot 100
+151.020 payout.jpg rough step 30 tick 8101
+159.819 KeyW @ 8633 step 35 pot 30
+160.682 KeyH @ 8685 step 35 pot 30
+162.599 guide.jpg rough step 35 tick 8788
+164.935 finished
