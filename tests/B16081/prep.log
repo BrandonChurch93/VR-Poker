@@ -1,0 +1,21 @@
+B16081 prep #1 20s limit 40s
+Mon Dec 21 09:33:02 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9714716672 16413085696  38% /
+5ca14a9a225317f5ee9ebfea832f401e537fb703
+  PID  PGID COMMAND
+32595 32594 bash
+2f951982c2c196e462796fde6d7f6090f002f14d
+af708abae0124911ff3648acda1faa21126d995cd50fbbd1c87d616f29d04185  public/audio/opus/sfx/money.push.1.ogg
+60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a  public/audio/manifest.json
+6b419dcda13ff7cdef7e64a999b6fff9d5996b8f82855d9a5c0cc6fa76179bb2  ../cashV/tests/B16063/red.log
+e188b657e14ac165ffd86ddf245f6f863699bcfcd63bdcf38ddd99d69a5453c4  ../cashV/tests/B16063/green.log
+10329 public/audio/opus/sfx/money.push.1.ogg
+/usr/bin/ffmpeg
+?? tests/B16063/paid-place.test.ts
+
+real	0m0.704s
+user	0m0.080s
+sys	0m0.078s
+rc=0
+Mon Dec 21 09:33:02 UTC 2026
