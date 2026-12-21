@@ -1,0 +1,45 @@
+pipeline/heads/vince/tripo/facings_trial/block.ts(6,29): error TS2503: Cannot find namespace 'THREE'.
+pipeline/heads/vince/tripo/facings_trial/block.ts(8,21): error TS2503: Cannot find namespace 'THREE'.
+pipeline/heads/vince/tripo/facings_trial/block.ts(9,41): error TS2503: Cannot find namespace 'THREE'.
+pipeline/heads/vince/tripo/facings_trial/block.ts(14,146): error TS18046: 'v' is of type 'unknown'.
+pipeline/heads/vince/tripo/facings_trial/block.ts(18,27): error TS2503: Cannot find namespace 'THREE'.
+pipeline/heads/vince/tripo/facings_trial/block.ts(57,57): error TS2304: Cannot find name 'REFACE_STEP'.
+pipeline/heads/vince/tripo/facings_trial/block.ts(85,26): error TS2503: Cannot find namespace 'THREE'.
+pipeline/heads/vince/tripo/facings_trial/block.ts(88,58): error TS2503: Cannot find namespace 'THREE'.
+pipeline/heads/vince/tripo/scratch/pl/gap.mts(1,34): error TS2307: Cannot find module '/tmp/vh/join/src/faces/live' or its corresponding type declarations.
+pipeline/heads/vince/tripo/scratch/pl/gap.mts(2,51): error TS2307: Cannot find module '/tmp/vh/join/tests/faces.sheet-reader' or its corresponding type declarations.
+pipeline/look/bench/hands_tools/card_pick.ts(9,24): error TS1375: 'await' expressions are only allowed at the top level of a file when that file is a module, but this file has no imports or exports. Consider adding an empty 'export {}' to make this file a module.
+pipeline/look/bench/hands_tools/card_pick.ts(16,5): error TS2451: Cannot redeclare block-scoped variable 'open'.
+pipeline/look/bench/hands_tools/card_pick.ts(25,7): error TS2367: This comparison appears to be unintentional because the types 'boolean' and '(url?: string | URL | undefined, target?: string | undefined, features?: string | undefined) => Window | null' have no overlap.
+pipeline/look/bench/hands_tools/card_pick.ts(26,5): error TS2630: Cannot assign to 'open' because it is a function.
+pipeline/look/bench/hands_tools/run_views.ts(446,7): error TS2322: Type '(Shot | { hands: DrawnHand[]; things: DrawnThing[]; name: string; page: string; cam: Cam; mmPerPx: number; marks?: undefined; note?: undefined; } | { name: string; ... 5 more ...; note?: undefined; } | { ...; } | { ...; } | { ...; })[]' is not assignable to type 'Shot[]'.
+  Type 'Shot | { hands: DrawnHand[]; things: DrawnThing[]; name: string; page: string; cam: Cam; mmPerPx: number; marks?: undefined; note?: undefined; } | { name: string; ... 5 more ...; note?: undefined; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'Shot'.
+    Type '{ hands: DrawnHand[]; things: DrawnThing[]; name: string; page: string; cam: Cam; mmPerPx: number; marks?: undefined; note?: undefined; }' is not assignable to type 'Shot'.
+      Types of property 'page' are incompatible.
+        Type 'string' is not assignable to type '"seat" | "studio"'.
+pipeline/look/bench/shop_pass54/tools/fing.ts(2,29): error TS2307: Cannot find module '/home/user/workspace/wt-shop/src/capture/presets' or its corresponding type declarations.
+pipeline/look/bench/shop_pass54/tools/fing.ts(3,28): error TS2307: Cannot find module '/home/user/workspace/wt-shop/src/capture/worldtake' or its corresponding type declarations.
+pipeline/look/bench/shop_pass54/tools/fing.ts(4,24): error TS2307: Cannot find module '/home/user/workspace/wt-shop/src/core/config' or its corresponding type declarations.
+pipeline/look/bench/shop_pass54/tools/fing.ts(5,27): error TS2307: Cannot find module '/home/user/workspace/wt-shop/src/core/world' or its corresponding type declarations.
+pipeline/look/bench/shop_pass54/tools/fing.ts(6,28): error TS2307: Cannot find module '/home/user/workspace/wt-shop/src/hands/math' or its corresponding type declarations.
+pipeline/look/bench/shop_pass54/tools/fing.ts(7,57): error TS2307: Cannot find module '/home/user/workspace/wt-shop/src/hands/skeleton' or its corresponding type declarations.
+pipeline/look/bench/shop_pass54/tools/fing.ts(8,34): error TS2307: Cannot find module '/home/user/workspace/wt-shop/src/shop/cardhands' or its corresponding type declarations.
+pipeline/look/bench/shop_pass54/tools/fing.ts(9,36): error TS2307: Cannot find module '/home/user/workspace/wt-shop/src/shop/card' or its corresponding type declarations.
+pipeline/look/bench/shop_pass54/tools/fing.ts(10,98): error TS2307: Cannot find module '/home/user/workspace/wt-shop/src/shop/touch' or its corresponding type declarations.
+pipeline/look/bench/shop_pass54/tools/fing.ts(39,36): error TS7006: Parameter 'n' implicitly has an 'any' type.
+pipeline/look/bench/shop_pass54/tools/fing.ts(39,39): error TS7006: Parameter 'k' implicitly has an 'any' type.
+pipeline/look/bench/shop_pass54/tools/fing.ts(39,71): error TS7031: Binding element 'n' implicitly has an 'any' type.
+pipeline/look/bench/shop_pass54/tools/fing.ts(48,27): error TS7006: Parameter 't' implicitly has an 'any' type.
+pipeline/look/bench/shop_tools/capnights.ts(212,38): error TS2339: Property 'item' does not exist on type 'never'.
+pipeline/look/bench/shop_tools/capnights.ts(340,54): error TS2339: Property 'calledOff' does not exist on type '{ named: number; done: number; takenByPlayer: number; gaveUp: number; orderLeft: number; each: string[]; }'.
+pipeline/look/bench/shop_tools/thingsnights.probe.ts(15,28): error TS2307: Cannot find module '../src/capture/worldtake' or its corresponding type declarations.
+pipeline/look/bench/shop_tools/thingsnights.probe.ts(39,46): error TS7006: Parameter 'x' implicitly has an 'any' type.
+pipeline/look/bench/shop_tools/thingsnights.probe.ts(43,32): error TS7006: Parameter 'x' implicitly has an 'any' type.
+pipeline/look/bench/shop_tools/thingsnights.probe.ts(50,39): error TS7006: Parameter 'e' implicitly has an 'any' type.
+pipeline/look/bench/table_tools/fall_count.ts(11,38): error TS2307: Cannot find module '../src/core/config' or its corresponding type declarations.
+pipeline/look/bench/table_tools/fall_count.ts(12,30): error TS2307: Cannot find module '../src/core/random' or its corresponding type declarations.
+pipeline/look/bench/table_tools/fall_count.ts(13,81): error TS2307: Cannot find module '../src/core/world' or its corresponding type declarations.
+pipeline/look/bench/table_tools/fall_count.ts(14,119): error TS2307: Cannot find module '../src/scenes/table' or its corresponding type declarations.
+pipeline/look/bench/table_tools/fall_count.ts(51,45): error TS7006: Parameter 'g' implicitly has an 'any' type.
+pipeline/look/bench/table_tools/fall_count.ts(51,180): error TS7006: Parameter 'g' implicitly has an 'any' type.
+EXTENDED=1

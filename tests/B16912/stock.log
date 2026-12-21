@@ -1,0 +1,6 @@
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/faces.backed22.test.ts(13,26): error TS2307: Cannot find module '../kit/notes/third_reader/backed22' or its corresponding type declarations.
+STOCK=1
