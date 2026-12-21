@@ -101,6 +101,7 @@ async function failed(id = bed) {
     };
   };
   return { sound, player, loader, add, draw, audio, back, complete, asks, fire,
+    endNight: () => { world.game.over = true; },
     newNight: () => { world = emptyWorld(config, 16383, "live"); } };
 }
 
@@ -140,7 +141,7 @@ it.each(["before draw", "hidden", "player first"] as const)("active room bed, re
   unchanged();
 });
 
-it.each(["stop", "replace", "stand", "new log", "shutdown", "reset"] as const)(
+it.each(["stop", "replace", "stand", "new log", "shutdown", "reset", "night over"] as const)(
   "completed retry cannot revive a bed after %s", async action => {
     const h = await failed();
     await h.back();
@@ -149,6 +150,7 @@ it.each(["stop", "replace", "stand", "new log", "shutdown", "reset"] as const)(
     if (action === "stop") h.add(row(bed, 900, { action: "stop" }));
     if (action === "replace") h.add(row(card, 900, { key: bed }));
     if (action === "stand") h.sound.standUp();
+    if (action === "night over") h.endNight();
     if (action === "new log") h.newNight();
     if (action === "shutdown") h.fire("pagehide", false);
     if (action === "reset") resetPackCaches();
