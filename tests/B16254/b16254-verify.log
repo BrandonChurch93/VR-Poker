@@ -1,0 +1,239 @@
+7277055fd0daadca3338b1c7d66e66cf7031cd8d
+02a90402eb9093a92f15a7c0b3488acb44e26dee
+5b51d1706ae08a6bacdbe21ddf55fb3c459b3cee97841708b0f9f0cd4ca26bbc  tests/B16254/slide.test.ts
+73d6614f942fc435d085c1997625a1f5001a388c6bc101795c71b71df12b54f6  tools/mix.mjs
+2026-12-21T11:07:14,349127920+00:00
+15
+17311076352
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/hc[39m
+
+[90mstdout[2m | tests/tools.places.test.ts[2m > [22m[2ma placed row (M40 (b))[2m > [22m[2mreads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none
+[22m[39mThe nine places, both ears together, MEASURED (the page's figures are STATED): 1 Sal's mouth: page 1.55, mixer 1.55, page less mixer 0.00 dB; 2 Donnie's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 3 Vince's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 4 the radio's shelf: page 1.37, mixer 1.37, page less mixer 0.00 dB (trimmed); 5 the tape's place: page 0.58, mixer 0.57, page less mixer 0.01 dB (trimmed); 6 the fan: page -2.98, mixer -2.98, page less mixer 0.00 dB (trimmed); 7 the neon: page -1.23, mixer -1.23, page less mixer 0.00 dB (trimmed); 8 the street: page 1.48, mixer 1.55, page less mixer -0.07 dB; 9 the middle of the felt: page 2.43, mixer 1.46, page less mixer 0.97 dB.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 3373[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves the room's tail of a click with no place where it was: mix.roomTailBelowDryDb under the click's own samples, either way [33m 470[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the split between the ears equal power at every place: the gain moves both ears by the same amount [33m 912[2mms[22m[39m
+     [33m[2m✓[22m[39m reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none [33m 411[2mms[22m[39m
+     [33m[2m✓[22m[39m has a trim only where the place stood more than 1.0 dB from the page with the one gain alone, and each trim is at a place of the page's column [33m 342[2mms[22m[39m
+     [33m[2m✓[22m[39m lays the gain on after the room is fed: the room's tail of a placed click does not move with it [33m 403[2mms[22m[39m
+[90mstdout[2m | tests/B16254/slide.test.ts[2m > [22m[2mpaid shop.flare: places the shipped 1.18 s piece at the drawn order, then leaves the landing silent
+[22m[39mrecorded [33m739[39m {
+  tick: [33m747[39m,
+  action: [32m'play'[39m,
+  id: [32m'shop.slide'[39m,
+  kind: [32m'sound'[39m,
+  at: [ [33m0[39m, [33m0.74[39m, [33m-0.39999999999999997[39m ],
+  source: [32m'Sal'[39m,
+  gain: [33m1[39m,
+  take: [33m1[39m,
+  rate: [33m1[39m,
+  loop: [33mfalse[39m,
+  key: [1mnull[22m,
+  offsetTicks: [33m0[39m,
+  fadeTicks: [33m0[39m
+}
+file {
+  file: [32m'public/audio/opus/sfx/shop.slide.2.ogg'[39m,
+  sha256: [32m'aae18fc12a34d03a270d77c29db76800fc13949129c311c0a6b7c47a9ab4f4ba'[39m,
+  by: [32m"the list's shipped file"[39m,
+  road: [32m'shipped'[39m,
+  why: [32m"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole"[39m,
+  cut: [1mnull[22m,
+  gainDb: [33m0[39m,
+  sourceSeconds: [33m1.18[39m,
+  seconds: [33m1.18[39m
+} 80 model middles [ [33m0.19101825004738598[39m, [33m0.859[39m, [33m-0.5248183287089299[39m ] [ [33m0.22434126941649526[39m, [33m0.8839135722898864[39m, [33m-0.13791535532779933[39m ] [ [33m0.25[39m, [33m0.759[39m, [33m0.16000000000000003[39m ] wrong positions incl tail [33m0[39m
+audible [33m69[39m outside bounds [33m0[39m [
+  {
+    n: [33m12[39m,
+    actual: [33m0.21301948688161104[39m,
+    fixed: [33m0[39m,
+    expected: [33m0.2118565086992199[39m
+  },
+  {
+    n: [33m49[39m,
+    actual: [33m0.3275439667965399[39m,
+    fixed: [33m0[39m,
+    expected: [33m0.32580003178657396[39m
+  },
+  {
+    n: [33m73[39m,
+    actual: [33m0.44405018026058485[39m,
+    fixed: [33m0[39m,
+    expected: [33m0.4425917812565851[39m
+  }
+] stereo 18f8e89345e555d8f2bcbfb9e7a7949eb890d5b5c743b3998fa62d0ecc84ee25 fixed e4aa536c56fbdef9e5a872088d91d2f9fcb30a93847a356718ebb82190351319
+
+[90mstdout[2m | tests/B16254/slide.test.ts[2m > [22m[2mstationary delivery and Vince's actual down cue stay byte-identical to no trajectory
+[22m[39mstatic Sal f5b8d5589a3307bfb5704b364fd2a4cd066486ed43ecb0740acb79786ca24975 f5b8d5589a3307bfb5704b364fd2a4cd066486ed43ecb0740acb79786ca24975
+static [1mnull[22m 6e40b15759e0b2b484b69c9c93b1ea20dd25cdacbb29a119b52c14f1b1960efa 6e40b15759e0b2b484b69c9c93b1ea20dd25cdacbb29a119b52c14f1b1960efa
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16254/slide.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 4249[2mms[22m[39m
+   [33m[2m✓[22m[39m paid shop.flare: places the shipped 1.18 s piece at the drawn order, then leaves the landing silent [33m 3481[2mms[22m[39m
+   [33m[2m✓[22m[39m stationary delivery and Vince's actual down cue stay byte-identical to no trajectory [33m 764[2mms[22m[39m
+[90mstdout[2m | tests/tools.mixsilent.test.ts[2m > [22m[2mthe night of B8628 made again: E2.05 not ready at its start, live, seed 1987, the list read[2m > [22m[2mthe talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one
+[22m[39mMEASURED: E2.05 talk 6592-6828 (236 ticks, silent; its file 315 ticks), row silent:true; next line A6.27 at 6840; before B8637 the mix laid E2.05 to tick 6907, 67 ticks over A6.27; now it lays none of it. The page's 109.87 s to 113.80 s are measures.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.mixsilent.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 9088[2mms[22m[39m
+     [33m[2m✓[22m[39m lays nothing of it down: the mix is the mix without the row, sample for sample; its file is not asked for; no turn under a voice; skipped with its own reason [33m 614[2mms[22m[39m
+     [33m[2m✓[22m[39m the same row without the mark is played whole and turns the plain sound down: a take whose lines were all ready is fully voiced [33m 425[2mms[22m[39m
+     [33m[2m✓[22m[39m the talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one [33m 8043[2mms[22m[39m
+[90mstdout[2m | tests/tools.mix.test.ts[2m > [22m[2mthe list's loudness of beds and loops against the mixer's own measure (M31)[2m > [22m[2mstands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was
+[22m[39mM31, MEASURED on the shipped files of the first set: 22 pieces of beds and loops on the list; 15 numbers compared, 8 pieces with no loudness on the list (pour.stream, lighter.flame, tape.hiss, spray.stream, flare.burn, ext.blast, clip.buzz, clip.cut); the widest 0.04 dB apart (bed.room_tone, foldLufs against the fold: the list -40.4, the mixer -40.36); read over both channels: bed.room_tone (the list -37.2, the mixer -37.23).
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.mix.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1587[2mms[22m[39m
+     [33m[2m✓[22m[39m stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was [33m 1393[2mms[22m[39m
+[90mstdout[2m | tests/B16253/tape.test.ts[2m > [22m[2mtape.donnie: follows the purchased deck through carry, release and stop, respecting its own distance law
+[22m[39mtape.donnie R-L shares 3,8,13,22,30,35 [
+  [33m-0.6461136465188311[39m,
+  [33m0.6461136421352226[39m,
+  [33m-0.6461136445737953[39m,
+  [33m0.646113644477616[39m,
+  [33m0.646113642796144[39m,
+  [33m0.6461136423974868[39m
+] distance ratio [33m1[39m fixed SHA256 39b5842d519127d70711f0cf68e5f88e55a0b5d0a42b9030461086c212a8fe36
+
+[90mstdout[2m | tests/B16253/tape.test.ts[2m > [22m[2mtape.hiss: follows the purchased deck through carry, release and stop, respecting its own distance law
+[22m[39mtape.hiss R-L shares 3,8,13,22,30,35 [
+  [33m-0.646113643832033[39m,
+  [33m0.6461136463807409[39m,
+  [33m-0.646113644776164[39m,
+  [33m0.6461136415707052[39m,
+  [33m0.6461136471546592[39m,
+  [33m0.646113646109136[39m
+] distance ratio [33m0.5000000001561231[39m fixed SHA256 3cec5ccc28ab6976868c82bad36f7181ec45afee0c69dc2b0cf09d9551d708fb
+
+[90mstdout[2m | tests/B16253/tape.test.ts[2m > [22m[2mkeeps both attacks behind the radio static and uses the position at the deferred start
+[22m[39mdeferred sample starts [ [33m7200[39m, [33m7200[39m ] shares [33m0.6461136470717511[39m [33m-0.64611364429588[39m
+
+[90mstdout[2m | tests/B16253/tape.test.ts[2m > [22m[2mkeeps stationary stereo exactly, ignoring ambiguous, broken, absent and mismatched purchases
+[22m[39mstationary pair SHA256 63af23a44f5ab26d583c5fbc61bf59405f29f5bc5fe0ea150902c59c3c0fd526
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16253/tape.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 5319[2mms[22m[39m
+   [33m[2m✓[22m[39m tape.donnie: follows the purchased deck through carry, release and stop, respecting its own distance law [33m 1693[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps both attacks behind the radio static and uses the position at the deferred start [33m 927[2mms[22m[39m
+   [33m[2m✓[22m[39m seeks the current deck in pre-roll, rebinds on replacement only and keeps the clip interior [33m 381[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps stationary stereo exactly, ignoring ambiguous, broken, absent and mismatched purchases [33m 1674[2mms[22m[39m
+   [33m[2m✓[22m[39m never borrows a trajectory for a button, generic source, wrong key or one-shot [33m 354[2mms[22m[39m
+[90mstdout[2m | tests/B16231/flame.test.ts[2m > [22m[2mfollows only the lit lighter in local time, holds missing positions and freezes the release fade
+[22m[39mshipped {
+  [32m'sound|lighter.flame|0'[39m: {
+    file: [32m'public/audio/opus/sfx/lighter.flame.ogg'[39m,
+    sha256: [32m'b5b5a3e4c93208c44ab3013041d3b94f456bcbefddbfdcbe639e94de0660a544'[39m,
+    by: [32m"the list's shipped file"[39m,
+    road: [32m'shipped'[39m,
+    why: [32m"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 6.5 s, the piece's loop on the list, which the page loops"[39m,
+    cut: { start: [33m0.5[39m, end: [33m6.5[39m },
+    gainDb: [33m0[39m,
+    sourceSeconds: [33m7[39m,
+    seconds: [33m6[39m
+  }
+} R-L energy shares at 3,7,10,12,16 [
+  [33m-0.6008782132172831[39m,
+  [33m0.6008782116853304[39m,
+  [33m0.6008782134766532[39m,
+  [33m0.6008782133809395[39m,
+  [33m0.6008782135176799[39m
+]
+
+[90mstdout[2m | tests/B16231/flame.test.ts[2m > [22m[2mkeeps gain-only sets on the active ID, accepts an explicit handoff, and respects a fixed source
+[22m[39mset path R-L energy shares [
+  [33m-0.6008782150015113[39m,
+  [33m0.6008782165147029[39m,
+  [33m-0.600878212583083[39m,
+  [33m0.6008782116853304[39m,
+  [33m-0.6008782133809395[39m
+]
+
+[90mstdout[2m | tests/B16231/flame.test.ts[2m > [22m[2mkeeps stationary, unrelated, unkeyed and one-shot paths byte-identical to no trajectory
+[22m[39mstationary stereo Float32 SHA256 7694225a6b469927058de0225e6160d81e1992cb4483692db12eab5eab083131 without slices 7694225a6b469927058de0225e6160d81e1992cb4483692db12eab5eab083131
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16231/flame.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1395[2mms[22m[39m
+   [33m[2m✓[22m[39m follows only the lit lighter in local time, holds missing positions and freezes the release fade [33m 390[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps stationary, unrelated, unkeyed and one-shot paths byte-identical to no trajectory [33m 655[2mms[22m[39m
+[90mstdout[2m | tests/B16235/ears.test.ts[2m > [22m[2mturns a sustained shipped line at the local ticks and preserves clip timing
+[22m[39mE2.04 R-L shares at 3,8,16 [ [33m1[39m, [33m-1[39m, [33m1[39m ] peak dB [33m-2.9[39m
+
+[90mstdout[2m | tests/B16235/ears.test.ts[2m > [22m[2mcombines a held flame's move and a head turn without a snap
+[22m[39mlighter R-L shares at 3,8,12,17 [ [33m1[39m, [33m-1[39m, [33m1[39m, [33m-1[39m ] midpoint L/R [33m0.9966618832776513[39m
+
+[90mstdout[2m | tests/B16235/ears.test.ts[2m > [22m[2mprojects onto local right and forward, keeps world fall and centers the local vertical
+[22m[39mcompound pose {
+  left: [33m0.30901699437494745[39m,
+  right: [33m0.9510565162951535[39m,
+  distanceM: [33m13[39m,
+  fall: [33m0.07692307692307693[39m
+}
+
+[90mstdout[2m | tests/B16235/ears.test.ts[2m > [22m[2mkeeps original stereo bytes for absent, invalid or identity poses, legacy tracks and unplaced room tone
+[22m[39mfixed stereo SHA256 868310b9ad4ab0ff5081f963f0dcd4e2039b9ed02f85f2915a7d6149e6b44244 room SHA256 16ea969e449b5b17067dc2e3e65e1b45dd544498b456ce178876e5ba08a182ad
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16235/ears.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1204[2mms[22m[39m
+   [33m[2m✓[22m[39m turns a sustained shipped line at the local ticks and preserves clip timing [33m 388[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps original stereo bytes for absent, invalid or identity poses, legacy tracks and unplaced room tone [33m 708[2mms[22m[39m
+[90mstdout[2m | tests/B16217/listener.test.ts[2m > [22m[2mmoves a sustained Sal line across the ears with constant power and no step at a slice boundary
+[22m[39mSal L-R before/after, max relative jump, power error, head reads [33m-0.07270479947328568[39m [33m0.07270479947328568[39m [33m0.0007404185494881771[39m [33m1.0037709508026182e-7[39m [33m17[39m
+
+[90mstdout[2m | tests/B16217/listener.test.ts[2m > [22m[2mtracks distance independently of a keyed loop's gain change and stop fade
+[22m[39mloop relative gains [
+     [33m1[39m, [33m0.75[39m, [33m0.5[39m,
+  [33m0.25[39m,  [33m0.5[39m, [33m0.5[39m,
+  [33m0.25[39m,    [33m0[39m
+]
+
+[90mstdout[2m | tests/B16217/listener.test.ts[2m > [22m[2mkeeps a stationary mix byte-identical including same-key replacement, set and stop
+[22m[39mstationary Float32 pair SHA256 c7f22a231a07bcb60a7f9c766ba2d13b8059625617f2eae88574cba2d12dcb5d
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16217/listener.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 187[2mms[22m[39m
+[90mstdout[2m | tests/B16246/flare.test.ts[2m > [22m[2mtracks the named flare through release and rolling, not another order, away pose or stop fade
+[22m[39mshipped flare {
+  [32m'sound|flare.burn|0'[39m: {
+    file: [32m'public/audio/opus/sfx/flare.burn.ogg'[39m,
+    sha256: [32m'139c13a54b24a4f0620b09fa4efee4fc3002a7666a04f8258fa40f9cda0fce40'[39m,
+    by: [32m"the list's shipped file"[39m,
+    road: [32m'shipped'[39m,
+    why: [32m"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 10.5 s, the piece's loop on the list, which the page loops"[39m,
+    cut: { start: [33m0.5[39m, end: [33m10.5[39m },
+    gainDb: [33m0[39m,
+    sourceSeconds: [33m11[39m,
+    seconds: [33m10[39m
+  }
+} R-L shares 2,6,10,14,17,19,21,25 [
+  [33m-0.6461136389486136[39m,
+  [33m0.6461136380321283[39m,
+  [33m-0.6461136403834489[39m,
+  [33m0.6461136376432248[39m,
+  [33m0.6461136397840685[39m,
+  [33m0.6461136350225797[39m,
+  [33m0.6461136382416625[39m,
+  [33m0.6461136379876055[39m
+]
+
+[90mstdout[2m | tests/B16246/flare.test.ts[2m > [22m[2mseeks from pre-roll and follows a new purchase only on a new keyed play
+[22m[39mseparate plays R-L shares 2,16,22 [ [33m0.6461136352700817[39m, [33m0.6461136344182807[39m, [33m-0.6461136378970255[39m ]
+
+[90mstdout[2m | tests/B16246/flare.test.ts[2m > [22m[2mleaves stationary, wrong thing, wrong key and anonymous controls byte-identical
+[22m[39mfixed stereo SHA256 50e356f11852a45a490394959ae2a7a5751d22f800d2dc2a80cfb7eb3a648484
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16246/flare.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1885[2mms[22m[39m
+   [33m[2m✓[22m[39m tracks the named flare through release and rolling, not another order, away pose or stop fade [33m 562[2mms[22m[39m
+   [33m[2m✓[22m[39m leaves stationary, wrong thing, wrong key and anonymous controls byte-identical [33m 1203[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m      Tests [22m [1m[32m47 passed[39m[22m[90m (47)[39m
+[2m   Start at [22m 11:07:16
+[2m   Duration [22m 39.94s[2m (transform 3.66s, setup 0ms, import 10.13s, tests 28.29s, environment 1ms)[22m
+
+2026-12-21T11:07:56,921420728+00:00
+15
+17311059968
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+2026-12-21T11:08:06,465375846+00:00
+
+real	0m52.188s
+user	1m27.336s
+sys	0m11.671s

@@ -1,0 +1,138 @@
+2026-12-21T11:06:37,842691210+00:00
+ce59316541e9fa0942febbcc80615e9ec28db3ed
+8db4a8eddeac33910b192d2cab78de22e8a96e76
+b167190ad712cc48d83d49a814262cb99ce8339e30045f062a8800b57f5898dc  tests/B16254/slide.test.ts
+2082a7ee9d13e72cf0e662dfadc9f60c232507360d8e9cbc975a9b144fa884c6  tools/mix.mjs
+15
+17311223808
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/hc[39m
+
+[90mstdout[2m | tests/B16254/slide.test.ts[2m > [22m[2mpaid shop.flare: places the shipped 1.18 s piece at the drawn order, then leaves the landing silent
+[22m[39mrecorded [33m739[39m {
+  tick: [33m747[39m,
+  action: [32m'play'[39m,
+  id: [32m'shop.slide'[39m,
+  kind: [32m'sound'[39m,
+  at: [ [33m0[39m, [33m0.74[39m, [33m-0.39999999999999997[39m ],
+  source: [32m'Sal'[39m,
+  gain: [33m1[39m,
+  take: [33m1[39m,
+  rate: [33m1[39m,
+  loop: [33mfalse[39m,
+  key: [1mnull[22m,
+  offsetTicks: [33m0[39m,
+  fadeTicks: [33m0[39m
+}
+file {
+  file: [32m'public/audio/opus/sfx/shop.slide.2.ogg'[39m,
+  sha256: [32m'aae18fc12a34d03a270d77c29db76800fc13949129c311c0a6b7c47a9ab4f4ba'[39m,
+  by: [32m"the list's shipped file"[39m,
+  road: [32m'shipped'[39m,
+  why: [32m"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole"[39m,
+  cut: [1mnull[22m,
+  gainDb: [33m0[39m,
+  sourceSeconds: [33m1.18[39m,
+  seconds: [33m1.18[39m
+} 80 model middles [ [33m0.19101825004738598[39m, [33m0.859[39m, [33m-0.5248183287089299[39m ] [ [33m0.22434126941649526[39m, [33m0.8839135722898864[39m, [33m-0.13791535532779933[39m ] [ [33m0.25[39m, [33m0.759[39m, [33m0.16000000000000003[39m ] wrong positions incl tail [33m91[39m
+audible [33m69[39m outside bounds [33m69[39m [
+  { n: [33m12[39m, actual: [33m0[39m, fixed: [33m0[39m, expected: [33m0.2118565086992199[39m },
+  { n: [33m49[39m, actual: [33m0[39m, fixed: [33m0[39m, expected: [33m0.32580003178657396[39m },
+  { n: [33m73[39m, actual: [33m0[39m, fixed: [33m0[39m, expected: [33m0.4425917812565851[39m }
+] stereo e4aa536c56fbdef9e5a872088d91d2f9fcb30a93847a356718ebb82190351319 fixed e4aa536c56fbdef9e5a872088d91d2f9fcb30a93847a356718ebb82190351319
+
+[90mstdout[2m | tests/B16254/slide.test.ts[2m > [22m[2mstationary delivery and Vince's actual down cue stay byte-identical to no trajectory
+[22m[39mstatic Sal f5b8d5589a3307bfb5704b364fd2a4cd066486ed43ecb0740acb79786ca24975 f5b8d5589a3307bfb5704b364fd2a4cd066486ed43ecb0740acb79786ca24975
+static [1mnull[22m 6e40b15759e0b2b484b69c9c93b1ea20dd25cdacbb29a119b52c14f1b1960efa 6e40b15759e0b2b484b69c9c93b1ea20dd25cdacbb29a119b52c14f1b1960efa
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16254/slide.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 4396[2mms[22m[39m
+[31m   [31m×[31m paid shop.flare: places the shipped 1.18 s piece at the drawn order, then leaves the landing silent[39m[33m 3631[2mms[22m[39m
+[31m   [31m×[31m freezes on interruption even if the same UID and path return, and never invents the start of a pre-roll[39m[32m 3[2mms[22m[39m
+   [33m[2m✓[22m[39m stationary delivery and Vince's actual down cue stay byte-identical to no trajectory [33m 761[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16254/slide.test.ts[2m > [22mpaid shop.flare: places the shipped 1.18 s piece at the drawn order, then leaves the landing silent
+[31m[1mAssertionError[22m: expected 69 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 69[39m
+
+[36m [2m❯[22m tests/B16254/slide.test.ts:[2m115:18[22m[39m
+    [90m113|[39m   assert[33m.[39m[34mequal[39m([33mJSON[39m[33m.[39m[34mstringify[39m(t)[33m,[39m original)[33m;[39m
+    [90m114|[39m   [34massert[39m(audible [33m>[39m [34m55[39m)[33m;[39m
+    [90m115|[39m   [34mexpect[39m(misses)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m116|[39m   [34massert[39m(samples[33m.[39m[34mevery[39m(s [33m=>[39m [33mMath[39m[33m.[39m[34mabs[39m(s[33m.[39mactual[33m-[39ms[33m.[39mfixed) [33m>[39m [34m.04[39m))[33m;[39m
+    [90m117|[39m   assert[33m.[39m[34mequal[39m(wrong[33m,[39m [34m0[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16254/slide.test.ts[2m > [22mfreezes on interruption even if the same UID and path return, and never invents the start of a pre-roll
+[31m[1mAssertionError[22m: expected [ [ +0, 0.74, -0.4 ], …(5) ] to deeply equal [ [ +0, 0.74, -0.4 ], …(5) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -8,25 +8,25 @@[39m
+[2m      0,[22m
+[2m      0.74,[22m
+[2m      -0.4,[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     0.3,[39m
+[32m-     0.8,[39m
+[32m-     -0.3,[39m
+[31m+     0,[39m
+[31m+     0.74,[39m
+[31m+     -0.4,[39m
+[2m    ],[22m
+[2m    [[22m
+[32m-     0.3,[39m
+[32m-     0.8,[39m
+[32m-     -0.3,[39m
+[31m+     0,[39m
+[31m+     0.74,[39m
+[31m+     -0.4,[39m
+[2m    ],[22m
+[2m    [[22m
+[32m-     0.3,[39m
+[32m-     0.8,[39m
+[32m-     -0.3,[39m
+[31m+     0,[39m
+[31m+     0.74,[39m
+[31m+     -0.4,[39m
+[2m    ],[22m
+[2m    [[22m
+[32m-     0.3,[39m
+[32m-     0.8,[39m
+[32m-     -0.3,[39m
+[31m+     0,[39m
+[31m+     0.74,[39m
+[31m+     -0.4,[39m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16254/slide.test.ts:[2m152:54[22m[39m
+    [90m150|[39m     cases[33m.[39m[34mpush[39m(t)[33m;[39m
+    [90m151|[39m   }
+    [90m152|[39m   for (const t of cases) expect(positions(t,play,6)).toEqual([at,at,fi…
+    [90m   |[39m                                                      [31m^[39m
+    [90m153|[39m   expect(positions(fixture(),{...play,tick:-12},6)).toEqual(Array(6).f…
+    [90m154|[39m   [35mconst[39m old [33m=[39m [34mfixture[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 11:06:40
+[2m   Duration [22m 8.81s[2m (transform 3.37s, setup 0ms, import 4.23s, tests 4.40s, environment 0ms)[22m
+
+
+real	0m11.343s
+user	0m13.837s
+sys	0m1.817s
