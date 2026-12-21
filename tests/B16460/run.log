@@ -1,0 +1,12 @@
+B16460, Dec 21 2026 MST. Selected console records, timestamps from local UTC clock converted to MT.
+07:21:12 local available 17189568512 bytes. Launch: pplx gpu run -- modal run --detach job.py
+App ID: ap-goMpNL2Qg3aVIfNhByjmB1
+Before apt install: 549755678720 bytes available, guard >7516192768
+Before pip install: 549755678720 bytes available, guard >5905580032
+Function call ID: fc-01MACFPCV5YG5AB69S1WE65DX1
+07:22:19 submitter exit 0, timed out waiting for final app logs. Not used as a completion signal.
+07:23:11 pplx gpu logs ap-goMpNL2Qg3aVIfNhByjmB1 (last two lines, decoded)
+seat ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2) 46.14560106115319
+committed vr-poker-b16460 /receipt.json /evidence.zip {'ok': True, 'free': 549750710272, 'returncode': 0, 'device': 'Tesla T4, 620.70.10', 'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'seconds': 44.964055712000004, 'bytes': 669701, 'sha256': '6895c44b3a94be78bc083c902182bdb20b9bf328bef5c237641975c37f80c867'}
+07:23:14 pplx gpu file vr-poker-b16460 /receipt.json out/work/receipt.json (exit 1)
+{"error":{"code":"UNKNOWN_ERROR","message":"Could not read managed GPU file: credential resolution denied (404)","command":"gpu.file"}}
