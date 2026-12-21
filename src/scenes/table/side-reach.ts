@@ -77,7 +77,7 @@ export function reserveSide(list: ThingsSlice["list"], t: Thing, tick: number, l
       const phase = Math.max(0, withdrawing(d.sideCancel, tick - 1, d.sideSince));
       const spare = left - (approach + 1 - phase);
       const [x, y, z] = t.p, pad = onPaper(t.p);
-      if (spare >= (d.stackHeldTicks ? 80 : 64) && Math.abs(y - .003) <= .0001 &&
+      if (spare >= 64 && Math.abs(y - .003) <= .0001 &&
           Math.hypot(x - Number(d.sideX), z - Number(d.sideZ)) <= .05 &&
           Math.hypot(x - pad[0], z - pad[2]) <= .012) {
         d.sideSince = tick - phase;
@@ -131,7 +131,7 @@ export function sidePose(world: { men: { Vince: ManState }; things?: ThingsSlice
       } else share = ease(1 - elapsed / recovery);
     }
   } else if (t.where !== "floor" || t.heldBy) return;
-  if (d.sideResumed && d.sideCancel == null) at = onPaper(at);
+  if (d.sideResumed && d.sideCancel == null && (t.where === "floor" || t.where === "man")) at = onPaper(at);
   if (!share) return;
   const bend = share * Math.max(0, 1 - at[1] / sideThrow[1]);
   const q = knock?.row ? qAxis([0, 0, 1], -.21 * knock.out * share) : qAxis([1, 0, 0], .99 * bend);

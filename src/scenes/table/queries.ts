@@ -1397,7 +1397,10 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   const exit = floorStack && typeof t.data.stackExit === "number" ? t.data.stackExit : tick;
   // Borrow only the shortfall for pickup and travel, never free flight or
   // floor time. A second grip contributes its own ticks, not the gap before it.
-  const carried = exit < tick && typeof t.data.stackHeldTicks === "number" ? t.data.stackHeldTicks : 0;
+  // A resumed side pickup has already budgeted both legs from the original
+  // exit. Its extra reach time is never charged back to the player's hand.
+  const carried = exit < tick && !(grip && t.data.sideResumed) && typeof t.data.stackHeldTicks === "number"
+    ? t.data.stackHeldTicks : 0;
   clearStackExit(t);
   const pickup = 40;
   const left = exit + most - tick;
