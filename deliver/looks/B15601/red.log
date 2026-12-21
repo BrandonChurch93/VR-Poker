@@ -1,0 +1,132 @@
+Mon Dec 21 05:07:31 UTC 2026
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 14345768  11169664  57% /
+External copy 16/16 and 15/15 verified
+
+> vr-poker@0.0.0 test
+> vitest run tests/hands.night-key-cycle.test.ts --maxWorkers=1 --no-cache --retry=0 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15595/AQ[39m
+
+[90mstdout[2m | tests/hands.night-key-cycle.test.ts[2m > [22m[2mone desktop listener set: masked and repeated keys, same-draw reseat, win, watch leave and next night
+[22m[39m[vr-poker] Hand 1, ante | pot $30 | you $200 | You: ante | Donnie: I heard he doesn't even like Florida.
+Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.
+[vr-poker] Hand 1, draw | pot $70 | you $180 | 5s Qd Qh 7h 5h | You: draw
+Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.
+[vr-poker] Hand 1, draw | pot $70 | you $180 | 5s Qd [Qh] 7h 5h | You: draw
+Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.
+
+[90mstdout[2m | tests/hands.night-key-cycle.test.ts[2m > [22m[2mone desktop listener set: masked and repeated keys, same-draw reseat, win, watch leave and next night
+[22m[39m[vr-poker] Hand 1, draw | pot $70 | you $180 | 5s Qd Qh 7h 5h | You: draw
+Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.
+INTERRUPT blur [33m8693[39m [33m8843[39m
+INTERRUPT visibilitychange [33m8896[39m [33m9046[39m
+INTERRUPT pagehide [33m9099[39m [33m9249[39m
+
+[90mstdout[2m | tests/hands.night-key-cycle.test.ts[2m > [22m[2mone desktop listener set: masked and repeated keys, same-draw reseat, win, watch leave and next night
+[22m[39mKEY-CYCLE {"sent":["shortcut:17:1:1:5:ante:a","shortcut:17:1:1:11:turn:b","shortcut:17:1:1:16:draw:d","shortcut:17:1:1:20:turn:b","shortcut:17:1:1:23:turn:b","shortcut:17:1:1:26:push_pot:s","shortcut:17:2:1:5:ante:a"],"routed":[{"type":"key","code":"KeyW","down":true},{"type":"key","code":"KeyW","down":false},{"type":"key","code":"KeyH","down":true},{"type":"key","code":"KeyH","down":false},{"type":"key","code":"KeyL","down":true},{"type":"key","code":"KeyL","down":false},{"type":"cancel"},{"type":"key","code":"KeyL","down":true},{"type":"key","code":"KeyL","down":false},{"type":"cancel"},{"type":"key","code":"KeyL","down":true},{"type":"key","code":"KeyL","down":false},{"type":"cancel"},{"type":"key","code":"KeyL","down":true},{"type":"key","code":"KeyL","down":false}],"decisions":[[3570,{"do":"push_stacks","stacks":1}],[4373,{"do":"push_stacks","stacks":1}],[5228,{"do":"knock"}],[5807,{"do":"push_stacks","stacks":2}],[6479,{"do":"push_stacks","stacks":4}],[7204,{"do":"show"}],[8391,{"do":"thing","name":"watch.help","man":null,"happenedTick":8390}],[9362,{"do":"leave"}],[396,{"do":"push_stacks","stacks":1}]],"shows":1,"greetings":["E3.07"],"tick":396,"pending":{"actor":"Sal","what":"shuffle"},"night":2,"end":null}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/hands.night-key-cycle.test.ts[2m > [22mone desktop listener set: masked and repeated keys, same-draw reseat, win, watch leave and next night[33m 20247[2mms[22m[39m
+[31m   → open on the current decision, not the old ante: expected 'Hand 1, ante | pot $30 | you $200 | Y…' to contain 'Hand 1, before draw | pot $40 | you $…'[39m
+[31m   → the old prompt must not remain: expected 'Hand 1, ante | pot $30 | you $200 | Y…' not to contain 'You: ante'[39m
+[31m   → mark before another picture: expected 'Hand 1, draw | pot $70 | you $180 | 5…' to contain 'Hand 1, draw | pot $70 | you $180 | 5…'[39m
+[31m   → restore the mark before another picture: expected 'Hand 1, draw | pot $70 | you $180 | 5…' to contain 'Hand 1, draw | pot $70 | you $180 | 5…'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.night-key-cycle.test.ts[2m > [22mone desktop listener set: masked and repeated keys, same-draw reseat, win, watch leave and next night
+[31m[1mAssertionError[22m: open on the current decision, not the old ante: expected 'Hand 1, ante | pot $30 | you $200 | Y…' to contain 'Hand 1, before draw | pot $40 | you $…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Hand 1, [7mbefore draw[27m | pot $[7m4[27m0 | you $[7m19[27m0 | [7m5s Qd Qh 7h 5h | You: turn[27m[39m
+[31m+ Hand 1, [7mante[27m | pot $[7m3[27m0 | you $[7m20[27m0 | [7mYou: ante | Donnie: I heard he doesn't even like Florida.[27m[39m
+[31m+ Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.[39m
+
+[36m [2m❯[22m tests/hands.night-key-cycle.test.ts:[2m139:85[22m[39m
+    [90m137|[39m     [34mtap[39m([32m"`"[39m)[33m;[39m
+    [90m138|[39m     [34mexpect[39m(note[33m.[39mhidden)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m139|[39m     expect.soft(note.textContent, "open on the current decision, not t…
+    [90m   |[39m                                                                                     [31m^[39m
+    [90m140|[39m     expect.soft(note.textContent, "the old prompt must not remain").no…
+    [90m141|[39m     [34mexpect[39m([live[33m.[39mtick[33m,[39m sent[33m.[39mlength])[33m.[39m[34mtoEqual[39m([turnTick[33m,[39m [34m1[39m])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.night-key-cycle.test.ts[2m > [22mone desktop listener set: masked and repeated keys, same-draw reseat, win, watch leave and next night
+[31m[1mAssertionError[22m: the old prompt must not remain: expected 'Hand 1, ante | pot $30 | you $200 | Y…' not to contain 'You: ante'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- You: ante[39m
+[31m+ Hand 1, ante | pot $30 | you $200 | You: ante | Donnie: I heard he doesn't even like Florida.[39m
+[31m+ Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.[39m
+
+[36m [2m❯[22m tests/hands.night-key-cycle.test.ts:[2m140:73[22m[39m
+    [90m138|[39m     [34mexpect[39m(note[33m.[39mhidden)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m139|[39m     expect.soft(note.textContent, "open on the current decision, not t…
+    [90m140|[39m     expect.soft(note.textContent, "the old prompt must not remain").no…
+    [90m   |[39m                                                                         [31m^[39m
+    [90m141|[39m     [34mexpect[39m([live[33m.[39mtick[33m,[39m sent[33m.[39mlength])[33m.[39m[34mtoEqual[39m([turnTick[33m,[39m [34m1[39m])[33m;[39m
+    [90m142|[39m     [34mtap[39m([32m"`"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.night-key-cycle.test.ts[2m > [22mone desktop listener set: masked and repeated keys, same-draw reseat, win, watch leave and next night
+[31m[1mAssertionError[22m: mark before another picture: expected 'Hand 1, draw | pot $70 | you $180 | 5…' to contain 'Hand 1, draw | pot $70 | you $180 | 5…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Hand 1, draw | pot $70 | you $180 | 5s Qd [7m[[27mQh[7m][27m 7h 5h | You: draw[39m
+[31m+ Hand 1, draw | pot $70 | you $180 | 5s Qd Qh 7h 5h | You: draw[39m
+[31m+ Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.[39m
+
+[36m [2m❯[22m tests/hands.night-key-cycle.test.ts:[2m161:66[22m[39m
+    [90m159|[39m     [35mconst[39m marked [33m=[39m [34mtableLine[39m(first[33m,[39m config[33m.[39mgame[33m.[39mstackValue[33m,[39m [[34m2[39m])[33m;[39m
+    [90m160|[39m     [34mexpect[39m(marked)[33m.[39mnot[33m.[39m[34mtoBe[39m(clean)[33m;[39m
+    [90m161|[39m     expect.soft(note.textContent, "mark before another picture").toCon…
+    [90m   |[39m                                                                  [31m^[39m
+    [90m162|[39m     [34mtap[39m([32m"3"[39m)[33m;[39m
+    [90m163|[39m     expect.soft(note.textContent, "remove the mark before another pict…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.night-key-cycle.test.ts[2m > [22mone desktop listener set: masked and repeated keys, same-draw reseat, win, watch leave and next night
+[31m[1mAssertionError[22m: restore the mark before another picture: expected 'Hand 1, draw | pot $70 | you $180 | 5…' to contain 'Hand 1, draw | pot $70 | you $180 | 5…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Hand 1, draw | pot $70 | you $180 | 5s Qd [7m[[27mQh[7m][27m 7h 5h | You: draw[39m
+[31m+ Hand 1, draw | pot $70 | you $180 | 5s Qd Qh 7h 5h | You: draw[39m
+[31m+ Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.[39m
+
+[36m [2m❯[22m tests/hands.night-key-cycle.test.ts:[2m165:78[22m[39m
+    [90m163|[39m     expect.soft(note.textContent, "remove the mark before another pict…
+    [90m164|[39m     [34mtap[39m([32m"3"[39m)[33m;[39m
+    [90m165|[39m     expect.soft(note.textContent, "restore the mark before another pic…
+    [90m   |[39m                                                                              [31m^[39m
+    [90m166|[39m     expect([first.tick, sent.length, mine("draw")]).toEqual([drawTick,…
+    [90m167|[39m     [34mtap[39m([32m"`"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 05:07:34
+[2m   Duration [22m 24.05s[2m (transform 2.94s, setup 0ms, import 3.64s, tests 20.25s, environment 0ms)[22m
+
+
+real	0m26.530s
+user	0m34.170s
+sys	0m1.884s
+VITEST_EXIT=1
+Mon Dec 21 05:07:58 UTC 2026
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 14345784  11169648  57% /
+External copy 16/16 and 15/15 verified
