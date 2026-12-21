@@ -1,0 +1,107 @@
+Mon Dec 21 03:53:16 MST 2026
+317d96984dc86df92338cd9233a65115fde5f2852f674c03a039e783522c2b76  tests/B16235/ears.test.ts
+01d09421f151fb8c22becda7ccbf6adfb8f515d0487be8b395fa231cba65f09e  tools/mix.mjs
+99b9dcb8ba20353cf6bb0a92633869cf001fb8a2f074f32902debb22f388b82d  tools/lib/mixer.mjs
+aa9523b75aab964669cadc8ffda950e027647ad05a384a6832590f257ae20dcd  public/audio/opus/voice/E2.04.ogg
+c47a6c606a6b3698599795c2c3638d64b1a7a3b14b9fe5e499b82926ff46cf07  public/audio/opus/sfx/bed.room_tone.ogg
+b5b5a3e4c93208c44ab3013041d3b94f456bcbefddbfdcbe639e94de0660a544  public/audio/opus/sfx/lighter.flame.ogg
+15
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19293343744 6834458624  74% /
+
+ RUN  v4.1.12 /home/user/workspace/lean
+
+stdout | tests/B16235/ears.test.ts > turns a sustained shipped line at the local ticks and preserves clip timing
+E2.04 R-L shares at 3,8,16 [ 0, 0, 0 ] peak dB -5.91
+
+stdout | tests/B16235/ears.test.ts > combines a held flame's move and a head turn without a snap
+lighter R-L shares at 3,8,12,17 [ 0, 0, 0, 0 ] midpoint L/R 1
+
+stdout | tests/B16235/ears.test.ts > projects onto local right and forward, keeps world fall and centers the local vertical
+compound pose {
+  left: 0.8592301117031739,
+  right: 0.5115893031940283,
+  distanceM: 13,
+  fall: 0.07692307692307693
+}
+
+stdout | tests/B16235/ears.test.ts > keeps original stereo bytes for absent, invalid or identity poses, legacy tracks and unplaced room tone
+fixed stereo SHA256 868310b9ad4ab0ff5081f963f0dcd4e2039b9ed02f85f2915a7d6149e6b44244 room SHA256 16ea969e449b5b17067dc2e3e65e1b45dd544498b456ce178876e5ba08a182ad
+
+ ❯  unit  tests/B16235/ears.test.ts (4 tests | 3 failed) 1262ms
+   × turns a sustained shipped line at the local ticks and preserves clip timing 447ms
+   × combines a held flame's move and a head turn without a snap 187ms
+   × projects onto local right and forward, keeps world fall and centers the local vertical 1ms
+   ✓ keeps original stereo bytes for absent, invalid or identity poses, legacy tracks and unplaced room tone  625ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16235/ears.test.ts > turns a sustained shipped line at the local ticks and preserves clip timing
+AssertionError: expected [ +0, +0, +0 ] to deeply equal [ 1, -1, 1 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   -1,
+-   1,
++   0,
++   0,
++   0,
+  ]
+
+ ❯ tests/B16235/ears.test.ts:40:18
+     38|   for (const ear of ["left", "right"] as const)
+     39|     expect(clip[ear].slice(stride, -stride)).toEqual(m[ear].slice(5 * …
+     40|   expect(shares).toEqual([1, -1, 1]);
+       |                  ^
+     41| });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   unit  tests/B16235/ears.test.ts > combines a held flame's move and a head turn without a snap
+AssertionError: expected [ +0, +0, +0, +0 ] to deeply equal [ 1, -1, 1, -1 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   -1,
+-   1,
+-   -1,
++   0,
++   0,
++   0,
++   0,
+  ]
+
+ ❯ tests/B16235/ears.test.ts:57:18
+     55|   expect(m.stats.played).toBe(1);
+     56|   expect(Math.abs(ratio - 1)).toBeLessThan(.02);
+     57|   expect(shares).toEqual([1, -1, 1, -1]);
+       |                  ^
+     58| });
+     59|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   unit  tests/B16235/ears.test.ts > projects onto local right and forward, keeps world fall and centers the local vertical
+AssertionError: expected 0.5115893031940283 to be close to 0.9510565162951535, received difference is 0.43946721310112524, but expected 5e-13
+ ❯ tests/B16235/ears.test.ts:70:19
+     68|   expect(m.fall).toBe(1 / 13);
+     69|   expect(m.left ** 2 + m.right ** 2).toBeCloseTo(1, 12);
+     70|   expect(m.right).toBeCloseTo(Math.sin(.4 * Math.PI), 12);
+       |                   ^
+     71|   expect(ear([-4, 3, 12], q.map(v => -v))).toEqual(m);
+     72|   for (const a of [origin, [0, 0, 1], [1e-12, -1e-12, 1]]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  03:53:19
+   Duration  5.27s (transform 3.06s, setup 0ms, import 3.83s, tests 1.26s, environment 0ms)

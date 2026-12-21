@@ -1,0 +1,13 @@
+Mon Dec 21 03:52:45 MST 2026
+15
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19215163392 6912638976  74% /
+Switched to a new branch 'agent/b16235-ears'
+80e827fab2c4a5e5d71fa7c59907467ee7d76c73
+0942d302109307624c062ee4135077f997fdbb5b
+v20.20.2
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+01d09421f151fb8c22becda7ccbf6adfb8f515d0487be8b395fa231cba65f09e  tools/mix.mjs
+99b9dcb8ba20353cf6bb0a92633869cf001fb8a2f074f32902debb22f388b82d  tools/lib/mixer.mjs
+  "version": "4.1.12",
+Mon Dec 21 03:52:46 MST 2026
