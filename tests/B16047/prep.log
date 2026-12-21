@@ -1,0 +1,41 @@
+Mon Dec 21 09:21:22 UTC 2026
+prep_PGID=16831
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8431386624 17696415744  33% /
+100644 c9c750db46ab7bfef9364d4d43798d4e62e87b70 0	tests/livesound.again-slot.test.ts
+100644 11bc20cdf3043755d85ca84d9304a78e31b85c0e 0	tests/livesound.demand.test.ts
+100644 d9caea2a748d2d40a0b22e06d8f0be0226f57c22 0	tests/livesound.failload.test.ts
+100644 953a24e024a2a9c438d1281ffd635af3948bf4b4 0	tests/livesound.held.test.ts
+100644 1af067bda3fa6120ede35efd5a8be083b9882efa 0	tests/livesound.limiter.test.ts
+100644 2c45babbe1115272a693d42fe468c56203acc7c2 0	tests/livesound.loader.test.ts
+100644 11c21df49b37a1f2031b7af91fe829a8128bb705 0	tests/livesound.pageshut.test.ts
+100644 ffa25c14bf29cc3cdb4b3c0eceba80e9ad35563e 0	tests/livesound.player.test.ts
+100644 59afcb8b49b23b54337e7308276dc43bec4815cb 0	tests/livesound.start.test.ts
+100644 8ff616b72c876bdd24b068315901427e459c1afa 0	tests/livesound.visibility.test.ts
+100644 23454392c5d1f7bd96d5b5661866d919995fccdf 0	tests/page.packed-audio-recovery.test.ts
+100644 f90efd12d7ba415eeff174d7416597d5acde4b14 0	tests/page.seat-visibility.test.ts
+619f39edf7fe4176b8e9b39d88a35fed4cba5e40
+0db1e33e0db48615703f0c63b5b766670559820d
+v20.20.2
+10.8.2
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+@iwsdk/core 1.1.0 1.1.0
+three npm:super-three@0.185.0 0.185.0
+@types/node 20.19.43 20.19.43
+iwer 2.9.2 2.9.2
+playwright-core 1.65.2 1.65.2
+tsx 4.23.15 4.23.15
+typescript 7.0.2 7.0.2
+vite 8.4.1 8.4.1
+vitest 4.1.12 4.1.12
+/home/user/workspace/night-u/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+15
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+356:          name: "unit",
+## agent/b16046-u-inventory
+Mon Dec 21 09:21:29 UTC 2026
+
+real	0m7.027s
+user	0m1.619s
+sys	0m5.975s

@@ -1,0 +1,196 @@
+Mon Dec 21 09:22:05 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8810524672 17317277696  34% /
+619f39edf7fe4176b8e9b39d88a35fed4cba5e40
+0db1e33e0db48615703f0c63b5b766670559820d
+vitest_PGID=17961
++ exec node_modules/.bin/vitest run --project unit tests/livesound.again-slot.test.ts tests/livesound.failload.test.ts tests/livesound.held.test.ts tests/livesound.pageshut.test.ts tests/livesound.player.test.ts tests/livesound.start.test.ts tests/livesound.visibility.test.ts tests/page.packed-audio-recovery.test.ts --maxWorkers=2 --retry=0 --no-cache --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace/night-u
+
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: while the page lives (the control) > first play: a wordless sound wanted before its turn is the next file asked for, and loads on one ask 11ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: while the page lives (the control) > a wordless file that failed once is asked again when its wait is over 15ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: while the page lives (the control) > brought back: a wordless file given up is asked for by nothing until it is wanted, not before the last wait is over, and then loads 5ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: the page shut down for good > a file whose load failed and waits to be asked again is asked for no more 19ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: the page shut down for good > files on their way are interrupted: no other file is asked for, and idle() and buttonReady end though files are left in the queue 2ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: the page shut down for good > files on their way that come WHOLE after the shutdown are not decoded and set off no request 4ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: the page shut down for good > a file never asked for is not asked for after the shutdown, by want, buffer, demand or begin, and its demand ends 2ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the loader: the page shut down for good > a start waiting for its last ask of the list makes no ask when its timer comes after the shutdown, and leaves no timer 9ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > CONTROL, the page alive: a pack interrupted twice is asked again after its wait and comes 24ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > a pack interrupted earlier, its wait over after the shutdown, is asked for no more 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > a pack on its way that the shutdown interrupts is not asked for again at once 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > a pack never asked for is not asked for after the shutdown 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > where nothing was asked before it, no manifest, index, pack or prefetch is asked for after the shutdown 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs: the page shut down for good > the first faces file on its way that the shutdown interrupts is not asked for again, and none is asked for anew 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > a pack the hiding interrupts is asked again at once and comes; a pack never asked for is asked for after the return 2ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > plays nothing, and does not wake the audio, before the press 161ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > a pack that failed twice while the page was hidden is asked again after the return, when its wait is over, and comes 2ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > the loader on the packs' own page state: kept, the files the hiding interrupted are asked again and the whole queue loads; shut for good, it stops 17ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the packs and the loader: a page the browser keeps (back-forward cache) > the loader on the packs' own page state: a wordless file given up while the page was hidden has its asks once over at the return, and comes 6ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > empty: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 19ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > cut short: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 12ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > too long: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 13ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > interrupted: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 16ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > a pack that comes empty, cut short or interrupted never reaches the decoder > 503: no file of it is decoded or called missing or undecodable; when the pack comes whole, every file loads 9ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > the control: on a living page the same decodes come back and their files are loaded 14ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a line's decode that comes back after the shutdown gives no loaded line and no buffer, and nothing follows it 12ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a sound's decode that comes back after the shutdown gives no loaded sound and no buffer 11ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a decode that FAILS after the shutdown (a decoder closed under it) is not written down as a file that does not decode 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > a line fetched and not yet decoded is given to no decoder after the shutdown, by want or by demand 14ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > the start's probe: its decode that comes back after the shutdown does not make a start that is ready 1ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > drops a late manifest before parsing or decoding it 2ms
+ ✓ |unit| tests/livesound.pageshut.test.ts > the decoder: a decode on its way when the page shuts down for good > drops a late probe before parsing or decoding it 1ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > wakes the audio in the press and plays from then on 43ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > opens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2) 20ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > is silent again when the player stands up, and plays again at the next press 21ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > holds a browser's audio that runs without a press until the press 19ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > starts no source for a capture's world, though the log is written all the same 25ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > makes no audio context at all where the page never asks for the sound, as a capture does not 6ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > reads a line's length for a capture from the list alone, the same as live play has it 5ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > leaves the log untouched: the night played live gives the log of the night captured 76ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > places a voice at the man's mouth and the beds at their things; the room tone is everywhere 19ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > moves the listener with the player's head 20ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > follows a sound carried in a hand 24ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > sets no level on a bus: the four stand at 1, and the row's own gain carries the level of its class 13ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is 11ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > holds a line under mix.truePeakMaxDb by its listed peak, and counts it (decision B50) 24ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > turns the table's sounds down by mix.voiceOverRestMinDb while a voice sounds, and back after 25ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a line to mix.voiceLufs from its measured loudness, and plays a sound at the level in its row 23ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > plays the piece the row names 30ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > loops a bed between the list's loop points 18ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > stops a line that is cut off, and lets go of what has ended 37ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > holds a line that is fetched and not decoded, decodes it, and starts it at its own first sample 29ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > makes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file 8ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > skips a sound whose file is not loaded, counts it, and goes on 11ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the radio as one small speaker: one channel, a narrow band, from its place 26ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57) 429ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > rechecks a lost alternate probe only on a due ask; back at 1000 ms 175ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > rechecks a lost alternate probe only on a due ask; back at 5000 ms 7ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > rechecks a lost alternate probe only on a due ask; back at Infinity ms 6ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > shares a lost test across more than one recovery slot and uses the loose test on return 9ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > keeps an alternate test verdict of missing across later asks 4ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > keeps an alternate test verdict of refused across later asks 4ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > keeps an alternate test verdict of empty across later asks 3ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > keeps an alternate test verdict of undecodable across later asks 3ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > shares the clean retry, then a single new probe and alternate pack for both clips 5ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > does not ask for another codec if the original succeeds after 0 interruptions 3ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > does not ask for another codec if the original succeeds after 1 interruptions 3ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > keeps recovered bytes under the line budget and decodes on demand without re-fetching 3ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > does not fetch clips in an alternate format the browser cannot decode 3ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > never retries an Opus decoder already rejected at start 4ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > still refuses to start if neither decoder works 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > a whole pack held at packs/second-test.bin cannot starve the last greeting or finish idle early 4ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > a whole pack held at packs/second-voices.bin cannot starve the last greeting or finish idle early 5ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > counts two dead packs as one failed ask, last attempt recovers=false 5ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > counts two dead packs as one failed ask, last attempt recovers=true 4ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > Sit does not wait for packs/second-test.bin; a reset abandons the pending response 3ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12362: recover a failed voice pack without changing the selected sound set > Sit does not wait for packs/second-voices.bin; a reset abandons the pending response 3ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > warms only the opening by default for 'first' with 2 opening packs 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > warms only the opening by default for 'second' with 2 opening packs 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > warms only the opening by default for 'first' with undefined opening packs 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > warms only the opening by default for 'first' with 1 opening packs 0ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > warms only the opening by default for 'first' with 3 opening packs 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > warms the welcome before first-night groups only in the selected set: 'first' 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > warms the welcome before first-night groups only in the selected set: 'second' 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > warms the welcome before first-night groups only in the selected set: null 0ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > follows the first-night transfers with only the marked voices for 'first' 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > follows the first-night transfers with only the marked voices for 'second' 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > follows the first-night transfers with only the marked voices for null 0ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > never guesses later groups from file names, or expands a numeric limit 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > does not start the later voice group after the page drops this generation 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > keeps later sound cold when an older index has no first-load boundary 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > warms both split groups and shares the retry with the MP3 reader, never asking for the rejected set 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > respects the first-load selection for 'first' at limit 99 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > respects the first-load selection for 'second' at limit 1 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B12346: deferred audio follows the decoder that passed the probe > respects the first-load selection for null at limit 99 0ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > shares one clean index retry after offline, including with prefetch 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > shares one clean index retry after not JSON, including with prefetch 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > shares one clean index retry after no entries, including with prefetch 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > shares one clean index retry after missing tail, including with prefetch 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > shares one clean index retry after wrong binary, including with prefetch 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > never gives even a valid-looking first line from a 503 pack 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > never gives even a valid-looking first line from a cut off pack 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > never gives even a valid-looking first line from a page pack 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > never gives even a valid-looking first line from a empty pack 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > never gives even a valid-looking first line from a overlong pack 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > bounds repeated requests to packs/index.json during an outage and recovers on demand 4ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > bounds repeated requests to packs/audio-1.bin during an outage and recovers on demand 3ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > does not let a discarded request evict or retry over a newer start 1ms
+ ✓ |unit| tests/page.packed-audio-recovery.test.ts > B9279: the public player's packed voices recover as a group > lets the direct list proceed without waiting for an optional pack index 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it 26ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > feeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36) 177ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > takes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4) 5ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > names each row it counts late, with why: past its file's end, or read too long after its tick (the manager's call 191, M101) 26ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > gives a sample under mix.truePeakMaxDb back as it is, and never passes its ceiling 107ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > starts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > is one fixed table between the master and the output, made from the config and the tuning alone 11ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where the browser cannot run it, the graph is master -> curve as before, and the stats line says so 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads before "Sit down", the graph is master -> limiter -> curve -> output, with nothing round it 5ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program does not load, the graph is master -> curve as before, and the stats line says why 7ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program fails on the sound's thread, it is taken out at once and the curve stands alone 20ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads only after "Sit down", it is not put in under a sound: the curve alone until the next "Sit down" 18ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts nothing under the threshold, and nothing at it 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts one hold for samples close together, how long it lasted, and how deep the highest sample was taken 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts a stretch handed over twice once, and says how much it never saw 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > reads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line 6ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > M37: the stats take a reading of their own when they are asked for: what came since the last drawn frame is counted, or told as not seen 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > keeps no count on a player made without the guard, and says so 1ms
+ ✓ |unit| tests/livesound.failload.test.ts > a file whose fetch fails is asked again, three times in all (B9255) > the numbers of the rule 3ms
+ ✓ |unit| tests/livesound.failload.test.ts > a file whose fetch fails is asked again, three times in all (B9255) > fails once, comes at the second ask: loaded, asked twice, and not asked again before its wait is over 11ms
+ ✓ |unit| tests/livesound.failload.test.ts > a file whose fetch fails is asked again, three times in all (B9255) > fails three times: 'failed', asked exactly three times, said once and not as 'not on the site', never asked again 9ms
+ ✓ |unit| tests/livesound.failload.test.ts > a file whose fetch fails is asked again, three times in all (B9255) > a file the site says it has not is asked once, as before, and is 'missing', not 'failed' 4ms
+ ✓ |unit| tests/livesound.failload.test.ts > a file whose fetch fails is asked again, three times in all (B9255) > asked for from many sides at once while its second ask is on its way: one ask 7ms
+ ✓ |unit| tests/livesound.failload.test.ts > a file whose fetch fails is asked again, three times in all (B9255) > many files failed at once: asked again one at a time, each exactly twice, never more at once than the loader's own 13ms
+ ✓ |unit| tests/livesound.failload.test.ts > a file whose fetch fails is asked again, three times in all (B9255) > one of them fails again: no file is asked for the longer wait, and then the rest come 12ms
+ ✓ |unit| tests/livesound.failload.test.ts > a file whose fetch fails is asked again, three times in all (B9255) > a file's last failed ask holds the others too: while every ask fails, one ask in four seconds at most 6ms
+ ✓ |unit| tests/livesound.failload.test.ts > a file whose fetch fails is asked again, three times in all (B9255) > a piece of music that came at its second ask, was let go and is wanted again starts its count again 7ms
+ ✓ |unit| tests/livesound.failload.test.ts > a failed fetch in a night, with the player leaving and coming back (B9255) > the room's tone fails once: it is asked again a second on and starts at the place in its loop the night has come to 164ms
+ ✓ |unit| tests/livesound.failload.test.ts > a failed fetch in a night, with the player leaving and coming back (B9255) > the player stands up and sits down while it waits, and again after: no ask is added, and the tone starts once at each return 43ms
+ ✓ |unit| tests/livesound.failload.test.ts > a failed fetch in a night, with the player leaving and coming back (B9255) > the radio's piece fails every time: three asks in the whole night, a second and then four apart, across a leaving and a return 52ms
+ ✓ |unit| tests/livesound.failload.test.ts > what the browser's fetch answers: 'not on the site' only where the site says so (B9255) > bytes from a pack, or from the file itself 1ms
+ ✓ |unit| tests/livesound.failload.test.ts > what the browser's fetch answers: 'not on the site' only where the site says so (B9255) > null (asked once): 404, 410, or the site's own page in the file's place 0ms
+ ✓ |unit| tests/livesound.failload.test.ts > what the browser's fetch answers: 'not on the site' only where the site says so (B9255) > a throw (asked again): the fetch failing, a body cut short, another status, a site in packs whose pack gave nothing 2ms
+ ✓ |unit| tests/livesound.again-slot.test.ts > B12374: a failed voice that is asked again does not wait behind the background's places > is asked at once by a want, and the next by a demand, while one big pack holds every place 207ms
+ ✓ |unit| tests/livesound.again-slot.test.ts > B12374: a failed voice that is asked again does not wait behind the background's places > CONTROL: with places free the same loss is recovered as before, by the same asks 6ms
+ ✓ |unit| tests/livesound.again-slot.test.ts > B12374: a failed voice that is asked again does not wait behind the background's places > a demand for the file being asked again, while every place is taken, is given the one load: nothing is asked or decoded twice 6ms
+ ✓ |unit| tests/livesound.again-slot.test.ts > B12374: a failed voice that is asked again does not wait behind the background's places > a file the list keeps out of the first load is not asked again before the button's share is in, as before 5ms
+ ✓ |unit| tests/livesound.again-slot.test.ts > B12374: a failed voice that is asked again does not wait behind the background's places > the latch is let go when the asked-again file does not decode, and when its second pack is lost too 8ms
+ ✓ |unit| tests/livesound.again-slot.test.ts > B12374: a failed voice that is asked again does not wait behind the background's places > TEARDOWN with every place taken: after the page is shut for good nothing is fetched, decoded or started, whatever lands or is asked 4ms
+ ✓ |unit| tests/livesound.again-slot.test.ts > B12374: a failed voice that is asked again does not wait behind the background's places > CONTROL for the teardown: with the page not shut the same landings are kept and decoded, and a later want is asked 4ms
+ ✓ |unit| tests/livesound.start.test.ts > the start of the sound (addendum 005) > loads the first set where its probe decodes, and asks for nothing of the second 154ms
+ ✓ |unit| tests/livesound.start.test.ts > the start of the sound (addendum 005) > with the first decode made to fail, loads the second set in its place 16ms
+ ✓ |unit| tests/livesound.start.test.ts > the start of the sound (addendum 005) > with both decodes made to fail, takes the failed start: no game runs, and it says why 3ms
+ ✓ |unit| tests/livesound.start.test.ts > the start of the sound (addendum 005) > takes the failed start where the browser gives no audio context at all 1ms
+ ✓ |unit| tests/livesound.start.test.ts > the start of the sound (addendum 005) > falls to the second set where the first set's probe is not on the site 15ms
+ ✓ |unit| tests/livesound.start.test.ts > the start of the sound (addendum 005) > answers the same when asked twice, and decodes each probe once 47ms
+ ✓ |unit| tests/livesound.start.test.ts > the start of the sound (addendum 005) > lets a capture run in a browser that decodes nothing: nothing plays in a capture 2ms
+ ✓ |unit| tests/livesound.start.test.ts > a site with no sound on it > is a failed start once the sound has shipped: a fault of the build never reaches a player 2ms
+ ✓ |unit| tests/livesound.start.test.ts > a site with no sound on it > runs silent and says so until the sound has shipped 2ms
+ ✓ |unit| tests/livesound.start.test.ts > a site with no sound on it > has its switch set as the repo stands: SOUND_IS_SHIPPED is true exactly when public/audio/manifest.json is there 0ms
+ ✓ |unit| tests/livesound.start.test.ts > before the page has asked > says so in the stats line, and nothing was made or fetched 1ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > leaves capture, the lobby, and a context suspended elsewhere alone 204ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > keeps the graph, cursor, live sources and player, even on duplicate events 29ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > waits for a pending Sit down, but not after cancellation 9ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > coalesces show/hide behind a suspend, then a hide behind a resume 4ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > restores a late pause only if still seated and visible 7ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > never resumes after shutdown, even with a return in flight 0ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > does not own a rejected pause; retries a refused resume in the next visible press 5ms
+ ✓ |unit| tests/livesound.held.test.ts > a row of the list with no shipped file (tape.load, rocket.launch) > both are rows of the list 2ms
+ ✓ |unit| tests/livesound.held.test.ts > a row of the list with no shipped file (tape.load, rocket.launch) > the log writes the row, with the planner's own pieces and with the list that ships: the night's log does not change when the file comes 45ms
+ ✓ |unit| tests/livesound.held.test.ts > a row of the list with no shipped file (tape.load, rocket.launch) > the live player starts nothing for it and counts it: silent, counted in stats.unknown, no error, and the row beside it plays 157ms
+
+ Test Files  8 passed (8)
+      Tests  171 passed (171)
+   Start at  09:22:08
+   Duration  7.32s (transform 4.67s, setup 0ms, import 9.14s, tests 3.39s, environment 1ms)
+
+
+real	0m9.619s
+user	0m15.297s
+sys	0m2.405s
+RC=0
+## agent/b16046-u-inventory
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8810557440 17317244928  34% /
+Mon Dec 21 09:22:15 UTC 2026

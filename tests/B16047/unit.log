@@ -1,0 +1,208 @@
+Mon Dec 21 09:21:35 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8810479616 17317322752  34% /
+619f39edf7fe4176b8e9b39d88a35fed4cba5e40
+0db1e33e0db48615703f0c63b5b766670559820d
+vitest_PGID=17221
++ exec node_modules/.bin/vitest run --project unit tests/livesound.visibility.test.ts tests/livesound.player.test.ts tests/livesound.start.test.ts tests/livesound.loader.test.ts tests/livesound.pageshut.test.ts tests/livesound.demand.test.ts tests/livesound.failload.test.ts tests/livesound.again-slot.test.ts tests/livesound.held.test.ts tests/livesound.limiter.test.ts tests/page.seat-visibility.test.ts tests/page.packed-audio-recovery.test.ts --maxWorkers=2 --retry=0 --no-cache --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace/night-u
+
+stdout | tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > is held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night
+E1.01, said on tick 1 while its decode had not landed, was held 30 ticks and started 0 ms into its file, 500 ms behind the night (made-up clock; how that is heard: UNKNOWN)
+
+ ✓ |unit| tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > is held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night 132ms
+ ✓ |unit| tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > the same man's next line waits by the held line's lag: held 12 ticks, the line plays to its own end and the next starts 12 ticks behind the night, at its own first sample 4ms
+ ✓ |unit| tests/livesound.demand.test.ts > a line that waits for the held line before it, and gets a newer row under its key (the lead's B3783 (2)) > is dropped: the newer row takes its place, the dropped line never starts, late or otherwise, and nothing is counted skipped or late 5ms
+ ✓ |unit| tests/livesound.demand.test.ts > a row's later lines are asked for at the row's start (the lead's B3771 (2)) > names the later lines by the row's own play: a sequence the lines after it, a pick the lines that answer, a who those and the other men's 1ms
+ ✓ |unit| tests/livesound.demand.test.ts > a row's later lines are asked for at the row's start (the lead's B3771 (2)) > while the row's first line is speaking its next line is decoded, a line of no row is not, and the next line starts on its own tick, not held 3ms
+ ✓ |unit| tests/livesound.demand.test.ts > a sound asked for before its file is here > is fetched at once, beside the four files on their way and not behind them 3ms
+ ✓ |unit| tests/livesound.demand.test.ts > a sound asked for before its file is here > with no key and its file here within TUNING.lateSeconds of its row starts at its first sample; a tick past it, it is counted late and not played (a TRIAL for the lead's B3520 (4), not ruled) 6ms
+ ✓ |unit| tests/livesound.demand.test.ts > a sound asked for before its file is here > with no key and its file 14,286 ms behind its row (a line held to 0.35 files a second) is not played: three rows of one piece half a second apart are each counted late, none starts, and the file is loaded for the next asking (the TRIAL; before it all three started in one instant) 4ms
+ ✓ |unit| tests/livesound.demand.test.ts > a sound asked for before its file is here > under a key is let go by its stop row: the file comes all the same and nothing starts (seen red on the hunk as it came: started 1) 3ms
+ ✓ |unit| tests/livesound.demand.test.ts > a sound asked for before its file is here > under a key and not stopped starts when its file comes, at the place in its file the night has come to, as a loop held for its file does 5ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list of sounds > gives a file's address in each set from the lead's shape 3ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list of sounds > is read without a throw, whatever came off the wire, and names what it left out 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list of sounds > gives a line's length from the measured length stored with its file 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list of sounds > ranks a sound's pieces from the softest to the hardest by their measured peak 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > is the beds, the played sounds of the game's own, the first night's lines and the game's other sounds, then the rest 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > reads the packed replies before any wait on the effects (first set) 6ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > reads the packed replies before any wait on the effects (second set) 4ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > gets every Lou reply right after the introduction without holding Sit down for a reply 3ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > asks the site for the files in that order, after the list and the probe 3ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > puts the game's own sounds that a line of the code plays ahead of the first night's lines, and leaves the sounds nothing plays yet behind them (the lead's B2484 (2)) 4ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > holds as going ahead every sound of rank 2 or 3 that a line of the code plays, and beside them only the street's three (the lead's B2484 (2)) 1218ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > asks for every played effect of rank 2 or 3 after the ten opening lines and before other dialogue, at up to 311,429 ms on a line held to 0.35 files a second 188ms
+ ✓ |unit| tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > its numbers are the manager's starting numbers: it looks ahead about 5 ms, comes back with about 100 ms, and its delay is inside one tick 2ms
+ ✓ |unit| tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > under mix.truePeakMaxDb nothing changes, sample for sample after the delay: two unlike ears of noise up to the threshold itself 18ms
+ ✓ |unit| tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > holds the sum at mix.truePeakMaxDb by sample, with ONE gain for both ears: no sample leaves over it, and the two ears are turned alike 982ms
+stdout | tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > M41's proof (i) on the arithmetic: tones at 110 Hz and 1 kHz driven 3.4 dB over leave with all harmonics together under -80 dB, the peak at the threshold
+The limiter's arithmetic, MEASURED in node: a 110 Hz tone 3.4 dB over: all harmonics together -138.2 dB against the tone, highest sample -1.3500 dB, the gain between -3.4000 and -3.3998 dB.
+The limiter's arithmetic, MEASURED in node: a 1000 Hz tone 3.4 dB over: all harmonics together -150.1 dB against the tone, highest sample -1.3500 dB, the gain between -3.4000 and -3.4000 dB.
+
+ ✓ |unit| tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > M41's proof (i) on the arithmetic: tones at 110 Hz and 1 kHz driven 3.4 dB over leave with all harmonics together under -80 dB, the peak at the threshold 433ms
+stdout | tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > goes down in time and without a step, and comes back to exactly 1: after a burst 3.4 dB over, the samples leave bit for bit again
+The limiter's arithmetic, MEASURED in node: a burst 3.4 dB over for 100 ms: deepest gain -3.400 dB, the largest step of the gain between two samples 2.56e-3 (0.0222 dB), back at exactly 1 354.5 ms after the burst's last sample left.
+
+ ✓ |unit| tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > goes down in time and without a step, and comes back to exactly 1: after a burst 3.4 dB over, the samples leave bit for bit again 13ms
+ ✓ |unit| tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > is the same every time, and the same whether it is fed in one piece or in the sound thread's pieces of 128 19ms
+ ✓ |unit| tests/livesound.limiter.test.ts > the limiter in front of the guard's curve (M41, point 4) > the text the sound's thread loads is that same function: run as the browser runs it, it gives the same samples 22ms
+ ✓ |unit| tests/page.seat-visibility.test.ts > seated desktop visibility > sees a tab hidden before sitting, but not blur, a headset or the lobby 4ms
+ ✓ |unit| tests/page.seat-visibility.test.ts > seated desktop visibility > retries a refused return only on a visible trusted pointerdown 1ms
+ ✓ |unit| tests/page.seat-visibility.test.ts > seated desktop visibility > retries a refused return only on a visible trusted keydown 1ms
+ ✓ |unit| tests/page.seat-visibility.test.ts > seated desktop visibility > ignores a late refusal after a reversal or a new seat 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > fetches nothing but the list and the probe before it is told to begin 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > keeps music back until it is wanted, and lets it go again 6ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > brings a sound that is asked for before its place in the queue comes to the front: on a line held to 0.35 files a second its asked piece is loaded no later than 14,286 ms from the asking (the lead's B2472 (4)) 14ms
+ ✓ |unit| tests/livesound.loader.test.ts > the order of loading > gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night 2023ms
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 635 lines on the list, 635 with a timing, 3488 words, 0 not passed.
+
+ ✓ |unit| tests/livesound.loader.test.ts > is this line loaded > is never yes before the line's file is decoded 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > is this line loaded > keeps the decoded lines inside their budget: the rest stay as they came and are decoded when wanted 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > is this line loaded > lets go no line that is wanted and not yet played while its want is fresh: two wanted at once both stand, one not wanted again for 10 s is let go, a played one at once (the lead's B2359 (7), B2384 (2)) 2ms
+ ✓ |unit| tests/livesound.loader.test.ts > is this line loaded > is no for a line the list does not hold; such a line may be called and plays silent 5ms
+ ✓ |unit| tests/livesound.loader.test.ts > the button's share and a line's decode (the lead's B3654 A; B2309 (3)) > counts a line toward the button's share when its file is fetched: a decode that never comes back does not hold buttonReady(), and the decode goes on behind it 4ms
+ ✓ |unit| tests/livesound.loader.test.ts > a file that is not there > is 'not loaded', logged once, and the rest is loaded 13ms
+ ✓ |unit| tests/livesound.loader.test.ts > a file that is not there > is logged once however often it is asked for 4ms
+ ✓ |unit| tests/livesound.loader.test.ts > a file that is not there > that does not decode is logged once too, and the game goes on 1ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's 54ms
+ ✓ |unit| tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives no timing to a sound, to a line the list has none for, or to a timing that cannot be read 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.again-slot.test.ts [ tests/livesound.again-slot.test.ts ]
+Error: Cannot find module '../../audio/FORMAT.json' imported from /home/user/workspace/night-u/src/sound/index.ts
+ ❯ src/sound/index.ts:21:1
+     19| //   3. `system` is registered in the slot "sound". Its draw plays the…
+     20| //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine(…
+     21| import format from "../../audio/FORMAT.json";
+       | ^
+     22| import { clockNumbers, config as theConfig } from "../core/config";
+     23| import type { AudioPackNotice } from "../core/packs";
+ ❯ tests/livesound.again-slot.test.ts:2:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |unit| tests/livesound.failload.test.ts [ tests/livesound.failload.test.ts ]
+Error: Cannot find module '../../audio/FORMAT.json' imported from /home/user/workspace/night-u/src/sound/index.ts
+ ❯ src/sound/index.ts:21:1
+     19| //   3. `system` is registered in the slot "sound". Its draw plays the…
+     20| //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine(…
+     21| import format from "../../audio/FORMAT.json";
+       | ^
+     22| import { clockNumbers, config as theConfig } from "../core/config";
+     23| import type { AudioPackNotice } from "../core/packs";
+ ❯ tests/livesound.failload.test.ts:10:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |unit| tests/livesound.held.test.ts [ tests/livesound.held.test.ts ]
+Error: Cannot find module '../../audio/FORMAT.json' imported from /home/user/workspace/night-u/src/sound/index.ts
+ ❯ src/sound/index.ts:21:1
+     19| //   3. `system` is registered in the slot "sound". Its draw plays the…
+     20| //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine(…
+     21| import format from "../../audio/FORMAT.json";
+       | ^
+     22| import { clockNumbers, config as theConfig } from "../core/config";
+     23| import type { AudioPackNotice } from "../core/packs";
+ ❯ tests/livesound.held.test.ts:12:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |unit| tests/livesound.pageshut.test.ts [ tests/livesound.pageshut.test.ts ]
+Error: Cannot find module '../../audio/FORMAT.json' imported from /home/user/workspace/night-u/src/sound/index.ts
+ ❯ src/sound/index.ts:21:1
+     19| //   3. `system` is registered in the slot "sound". Its draw plays the…
+     20| //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine(…
+     21| import format from "../../audio/FORMAT.json";
+       | ^
+     22| import { clockNumbers, config as theConfig } from "../core/config";
+     23| import type { AudioPackNotice } from "../core/packs";
+ ❯ tests/livesound.pageshut.test.ts:10:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |unit| tests/livesound.player.test.ts [ tests/livesound.player.test.ts ]
+Error: Cannot find module '../../audio/FORMAT.json' imported from /home/user/workspace/night-u/src/sound/index.ts
+ ❯ src/sound/index.ts:21:1
+     19| //   3. `system` is registered in the slot "sound". Its draw plays the…
+     20| //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine(…
+     21| import format from "../../audio/FORMAT.json";
+       | ^
+     22| import { clockNumbers, config as theConfig } from "../core/config";
+     23| import type { AudioPackNotice } from "../core/packs";
+ ❯ tests/livesound.player.test.ts:7:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |unit| tests/livesound.start.test.ts [ tests/livesound.start.test.ts ]
+Error: Cannot find module '../../audio/FORMAT.json' imported from /home/user/workspace/night-u/src/sound/index.ts
+ ❯ src/sound/index.ts:21:1
+     19| //   3. `system` is registered in the slot "sound". Its draw plays the…
+     20| //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine(…
+     21| import format from "../../audio/FORMAT.json";
+       | ^
+     22| import { clockNumbers, config as theConfig } from "../core/config";
+     23| import type { AudioPackNotice } from "../core/packs";
+ ❯ tests/livesound.start.test.ts:11:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |unit| tests/livesound.visibility.test.ts [ tests/livesound.visibility.test.ts ]
+Error: Cannot find module '../../audio/FORMAT.json' imported from /home/user/workspace/night-u/src/sound/index.ts
+ ❯ src/sound/index.ts:21:1
+     19| //   3. `system` is registered in the slot "sound". Its draw plays the…
+     20| //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine(…
+     21| import format from "../../audio/FORMAT.json";
+       | ^
+     22| import { clockNumbers, config as theConfig } from "../core/config";
+     23| import type { AudioPackNotice } from "../core/packs";
+ ❯ tests/livesound.visibility.test.ts:2:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |unit| tests/page.packed-audio-recovery.test.ts [ tests/page.packed-audio-recovery.test.ts ]
+Error: Cannot find module '../../audio/FORMAT.json' imported from /home/user/workspace/night-u/src/sound/index.ts
+ ❯ src/sound/index.ts:21:1
+     19| //   3. `system` is registered in the slot "sound". Its draw plays the…
+     20| //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine(…
+     21| import format from "../../audio/FORMAT.json";
+       | ^
+     22| import { clockNumbers, config as theConfig } from "../core/config";
+     23| import type { AudioPackNotice } from "../core/packs";
+ ❯ tests/page.packed-audio-recovery.test.ts:2:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  8 failed | 4 passed (12)
+      Tests  47 passed (47)
+   Start at  09:21:37
+   Duration  6.85s (transform 4.09s, setup 0ms, import 5.11s, tests 5.23s, environment 1ms)
+
+
+real	0m9.330s
+user	0m13.420s
+sys	0m2.540s
+RC=1
+## agent/b16046-u-inventory
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8810500096 17317302272  34% /
+Mon Dec 21 09:21:44 UTC 2026
