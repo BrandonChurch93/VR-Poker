@@ -1366,6 +1366,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     }
     const toEyes = sub(head.p, left.wrist.p);
     w.up = left.tracked && len(toEyes) <= T.watchWithinM && dot(rot(left.wrist.q, [0, 1, 0]), norm(toEyes)) >= T.watchFacing;
+    // A head lean alone can lower and raise the dial under a stationary
+    // fingertip. Keep checking for real withdrawal even while it is down.
+    if (more.bodyWithHead && !w.up && w.touching === "watch") w.waitForClear = true;
     const tip = handPoints("right", world.hands.right.wrist, world.hands.right.pinch, world.hands.right.curl).tips[1];
     let touching: string | null = null;
     if (tracked && (w.up || w.waitForClear || returning)) {
