@@ -836,13 +836,17 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // The shop's own init (it runs after this one: its slot is later) starts the night's lists.
     },
     step(world: World, _inputs: Inputs, tick: number): void {
-      // world.hands.moves is the reader's, emptied by it before this system on every tick. The game takes the
-      // list on this tick, after the reader's own moves of the tick.
+      // Leave closes game.player immediately. Deliver the previous tick's batch in order
+      // before that boundary, or a refusal already shown on the card never reaches the game.
+      if (givenCursor === dispatched.length) return;
+      const moves = world.hands.moves;
+      const leave = moves.findIndex(move => move.do === "leave");
+      let at = leave < 0 ? moves.length : leave;
       for (; givenCursor < dispatched.length; givenCursor++) {
         const e = dispatched[givenCursor];
         // The tick of the use travels with it (the lead's ruling B429, point 2 (a)): the game says it on
         // `thing_done`, and the talk counts the wait before the answer's first line from it, not from this tick.
-        world.hands.moves.push({ do: "thing", name: e.event, man: e.man, happenedTick: e.dispatchedTick,
+        moves.splice(at++, 0, { do: "thing", name: e.event, man: e.man, happenedTick: e.dispatchedTick,
           ...(e.answerTo ? { answerTo: e.answerTo } : {}) });
         e.givenTick = tick;
       }

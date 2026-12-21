@@ -301,7 +301,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   const pickPlay = makePickPlay(root, head, k);
   const cashHold = makeLeftCashHold(root, "Vince", k);
   const counter = makeCounter(root, k);
-  const sideDraw = makeSideDraw(root);
+  const sideDraw = makeSideDraw(root, body.holds.L);
   // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
   const handAnswer = makeHandAnswer(root, "Vince", c);
   const bowlHand = makeBowlHand(root, c);

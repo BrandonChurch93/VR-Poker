@@ -426,7 +426,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const m: HandMore = moreOf(world)[side];
     const wasTracked = st.tracked;
     const validPos = Boolean(input?.wrist) && finiteBounded3(input.wrist.p);
-    st.tracked = Boolean(input?.tracked) && validPos;
+    // XR can replace a controller with joints (or back) without a missing
+    // frame. A closed replacement did not pick up the old device's cards.
+    // Give just this grip the normal loss return and fresh-open interlock.
+    const replaced = st.holds !== null && m.seen?.cardByJoints !== undefined &&
+      isBodied(input) && m.seen.cardByJoints !== Boolean(input.joints) && isClosed(input);
+    st.tracked = Boolean(input?.tracked) && validPos && !replaced;
     const hz = Number.isFinite(ctx.clock.tickHz) && ctx.clock.tickHz > 0 ? ctx.clock.tickHz : 60;
     // Before the still-hand shortcut, and before the last step clears recovering.
     // This is the clay wrist's motion, not a measured sweep across the felt.
@@ -1268,6 +1273,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       !was.cardsTap &&
       !m.cardsTap;
     m.seen = { pinch: inPinch, curl: [...inCurl] as FiveFingers, holds: input.holds, solids: solidsNow, settled };
+    if (isBodied(input) && (heldShape?.kind === "card" || heldShape?.kind === "fan"))
+      m.seen.cardByJoints = Boolean(input.joints);
     return false;
   };
 

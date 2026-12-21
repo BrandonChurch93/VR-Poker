@@ -1,6 +1,9 @@
 import { Object3D, Quaternion, SkinnedMesh, Vector3 } from "three";
 import type { World } from "../../core/world";
 import { sidePose } from "../table/side-reach";
+import { fanCardPose } from "../table/cards";
+import { kindOf } from "../table/kinds";
+import { fanHoldOf } from "./holds";
 import { solveArm } from "./reach";
 
 // Read the actual posed distal skin, not the origin of the last phalanx.
@@ -21,7 +24,7 @@ function fingertips(root: Object3D) {
   return pads;
 }
 
-export function makeSideDraw(root: Object3D) {
+export function makeSideDraw(root: Object3D, hold: Object3D) {
   const trunk = root.getObjectByName("spine_1");
   const limb = (side: string) => ({
     upper: root.getObjectByName("upper_arm_" + side),
@@ -39,15 +42,18 @@ export function makeSideDraw(root: Object3D) {
     const left = l.hand.getWorldPosition(new Vector3()), lq = l.hand.getWorldQuaternion(new Quaternion());
     const right = r.hand.getWorldPosition(new Vector3()), rq = r.hand.getWorldQuaternion(new Quaternion());
     const v = new Vector3(), tip = new Vector3();
+    const offsets = p.knock?.row ? [] as Vector3[] : undefined;
     for (const { mesh, i } of pads) {
       mesh.getVertexPosition(i, v).applyMatrix4(mesh.matrixWorld).sub(right);
+      offsets?.push(v.clone());
       if (v.lengthSq() > tip.lengthSq()) tip.copy(v);
     }
     if (!tip.lengthSq()) return false;
 
     // Bring the fingers outside the rail before descending. Tip-down puts
     // even the lowest vertex on the paper rather than under the boards.
-    const u = p.share, across = u * (2 - u);
+    const u = p.knock ? 1 : p.share, across = u * (2 - u);
+    const home = p.knock && right.clone(), turnHome = p.knock && rq.clone();
     right.x += (p.at[0] - right.x) * across;
     right.z += (p.at[2] - right.z) * across;
     right.y += (p.at[1] + tip.length() - right.y) * u * u;
@@ -60,7 +66,50 @@ export function makeSideDraw(root: Object3D) {
     trunk.position.copy(trunk.parent.worldToLocal(v.fromArray(pivot)));
     trunk.updateMatrixWorld(true);
     solveArm(l.upper, l.fore, l.hand, left, lq);
+    if (p.knock && home && turnHome) {
+      // Keep the ask's left hand, face and body performance. Once the ten
+      // leaves, tap the near card with the same tip. In a laid row the
+      // neighbour overlaps the centre, so knock on the exposed short end.
+      const fan = fanHoldOf("Vince", {
+        p: hold.getWorldPosition(v).toArray(), q: hold.getWorldQuaternion(new Quaternion()).toArray(),
+      });
+      const shoulder = r.upper.getWorldPosition(v);
+      const ends = [0, 4].map(i => new Vector3(...fanCardPose(fan, i, 5).p));
+      const card = p.knock.row ? new Vector3(...p.knock.row).add(new Vector3(-.028, 0, .019)) :
+        ends[0].distanceTo(shoulder) < ends[1].distanceTo(shoulder) ? ends[0] : ends[1];
+      const aim = card.clone().sub(shoulder).normalize();
+      const tap = new Quaternion().setFromUnitVectors(down, aim).multiply(rq);
+      const offset = aim.multiplyScalar(right.y - p.at[1]);
+      if (offsets) {
+        // The longest finger is lowest for a vertical pickup, but not when
+        // the wrist turns across the felt. Seat the supporting pad, not the
+        // farthest vertex, on the same point of the card's upper surface.
+        const turnPad = tap.clone().multiply(turnHome.clone().invert());
+        offset.y = Infinity;
+        for (const local of offsets) {
+          v.copy(local).applyQuaternion(turnPad);
+          if (v.y < offset.y) offset.copy(v);
+        }
+        card.y += kindOf("card").size[1] / 2;
+      }
+      right.lerp(card.sub(offset), p.knock.out).lerp(home, p.knock.back);
+      rq.slerp(tap, p.knock.out).slerp(turnHome, p.knock.back);
+    }
     solveArm(r.upper, r.fore, r.hand, right, rq);
+    if (p.knock?.row) {
+      // While turning in and out another pad can become the support.
+      // Check the solved skin too, so that chord never dips into the felt.
+      let low = Infinity;
+      for (const { mesh, i } of pads) {
+        mesh.getVertexPosition(i, v).applyMatrix4(mesh.matrixWorld);
+        low = Math.min(low, v.y);
+      }
+      const lift = p.knock.row[1] + kindOf("card").size[1] / 2 - low;
+      if (lift > 0) {
+        right.y += lift;
+        solveArm(r.upper, r.fore, r.hand, right, rq);
+      }
+    }
     return true;
   };
 }

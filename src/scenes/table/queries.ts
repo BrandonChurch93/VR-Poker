@@ -1464,11 +1464,11 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
           t.data.stackHeldUntil = tick + 1;
         }
       } else clearStackExit(t);
-      const canReach = t.where === "floor" && t.asleep && isFree(t) && alwaysComesBack(t) &&
+      const canReach = t.where === "floor" && isFree(t) && alwaysComesBack(t) &&
         t.owner === "You" && moneySpotOf(t) === "pile" && !cashNotForAHand(things, t) &&
-        !!sideFree(vince, tick + 1);
-      checkSide(t, tick, canReach);
-      if (canReach) {
+        sideFree(vince, tick + 1, t.data.sideSince != null);
+      checkSide(t, tick, canReach, vince);
+      if (canReach && t.asleep) {
         const left = Number(t.data.stackExit) + Math.round(config.shop.returnSeconds * clock.tickHz) - tick;
         const phase = reserveSide(things.list, t, tick, left);
         if (phase === "wait") continue;
