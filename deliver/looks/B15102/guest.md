@@ -19,3 +19,13 @@ MEASURED: A normal L hold on the open Help card registered from tick 382. At 474
 MEASURED: At tick 1162 of night 1 the UI had entered the over state. The returned lobby in lobby.jpg said “Good night. The chair is still warm if you want another go.” Sit down, How to play and Credits were present. Clicking Sit down in that same guest session started night 2; at tick 16 it was seated on hand 0, $200 at the player, $0 in the pot, $800 total. The lobby still is a return view, not a photograph of the initial load.
 
 MEASURED: On night 2, at tick 56, the E3.07 caption was “You came back. Huh.” The returning greeting is visible in welcome-back.jpg.
+
+## Night 2, hand 1: one live mouse ante
+
+MEASURED: At tick 124 the table entered hand 1, ante stage. At 188 the caption read A1.02 “Ante up, gentlemen.” (stake.jpg). At 284 the pot was $10, at 296 it was $20 and at 316 it was $30 with the player next.
+
+MEASURED: One normal left-button drag in the 858×458 top viewport started at (305,393). At tick 340 the left hand held stack.You.13. Slow pointer moves through (317,379), (334,365), (351,353), (369,341), (386,332), (404,325) brought the stack to the line (carry.jpg). At 412 it was still held; after release at (404,325), the hand was empty by 429. At 485 the stack lay asleep on the felt, with the pot still at $30. The player did not pay twice.
+
+MEASURED: At tick 513, 19:04:34 MT, the player had contributed one stack, all four seats had $190 each, and the pot held $40. Total $800. The table was waiting on Sal to shuffle (paid.jpg). These amounts come from read-only game state, not an overlay or an inference from the pictures. The nine JPEGs in images.csv are in visit order, with dimensions, blob IDs and SHA256 digests. Screenshots document visible moments near the state samples, not exact tick readbacks.
+
+UNKNOWN at this checkpoint: draw, showdown and payout on this guest visit. A paid ante is not a completed hand.
