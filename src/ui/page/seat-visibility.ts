@@ -1,12 +1,12 @@
-// One visit to the desktop table. Unlike blur (which only releases controls),
-// hiding the page or losing WebGL pauses the clock that owns speech and the room's sounds.
+// WebGL loss holds speech on either display. Only desktop play follows tab visibility;
+// an immersive session can keep drawing while its flat document is hidden.
 export function watchSeatVisibility(
   desktop: () => boolean,
   visibility: ((hidden: boolean) => Promise<boolean>) & {
     retryStart?: () => Promise<boolean>;
     needsGesture?: () => boolean;
   },
-  context?: { canvas: EventTarget; lost: () => boolean },
+  context?: { canvas: EventTarget; lost: () => boolean; xrSeated?: () => boolean },
 ): () => void {
   const visit = new AbortController();
   const { signal } = visit;
@@ -30,11 +30,20 @@ export function watchSeatVisibility(
     if (retry || visibility.needsGesture?.()) sync(true);
   };
   const changed = () => sync();
+  const graphicsChanged = () => {
+    if (signal.aborted) return;
+    if (context?.xrSeated?.()) {
+      // The existing owner alone may wake its suspended audio clock. Never
+      // borrow a desktop gesture or a hidden tab's state for the headset.
+      void visibility(context.lost());
+    } else sync();
+  };
   document.addEventListener("visibilitychange", changed, { signal });
-  context?.canvas.addEventListener("webglcontextlost", changed, { signal });
-  context?.canvas.addEventListener("webglcontextrestored", changed, { signal });
+  context?.canvas.addEventListener("webglcontextlost", graphicsChanged, { signal });
+  context?.canvas.addEventListener("webglcontextrestored", graphicsChanged, { signal });
   window.addEventListener("pointerdown", press, { capture: true, signal });
   window.addEventListener("keydown", press, { capture: true, signal });
-  sync(); // The tab may have gone away while the opening lines were loading.
+  if (context?.lost()) graphicsChanged(); // Loss can precede attachment.
+  else sync(); // The tab may have gone away while the opening lines were loading.
   return () => visit.abort();
 }

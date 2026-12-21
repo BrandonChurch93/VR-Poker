@@ -54,7 +54,7 @@ import type { Ctx, SoundEvent, Thing, ThingHappening, Vec3, World } from "../cor
 import { CIGAR, cigarEndsOf } from "../shop/cigar";
 import { litLighterOf as litLighter } from "../shop/things";
 import { isSounding, quiet, sounding } from "./log";
-
+import { isPastLineOf } from "../scenes/table/money";
 export interface ThingSound {
   /** What happened to the thing (the table's word). */
   what: ThingHappening["what"];
@@ -154,12 +154,12 @@ const thingOf = (list: readonly Thing[], id: string): Thing | undefined => {
 };
 
 /** Does the log hold a row of this sound that started inside the last `ticks` ticks. Read from the end; the log is in tick order. */
-const soundedWithin = (events: readonly SoundEvent[], id: string, tick: number, ticks: number, placedOnly = false): boolean => {
+const soundedWithin = (events: readonly SoundEvent[], id: string, tick: number, ticks: number, placedOnly: boolean | "stake" = false): boolean => {
   for (let i = events.length - 1; i >= 0; i--) {
     const e = events[i]!;
     if (e.tick <= tick - ticks) return false;
-    // `placedOnly`: only a row with a place of its own and no named source (a thing's or a hand's, not a seat's).
-    if (e.id === id && e.action === "play" && e.tick <= tick && (!placedOnly || (e.source === null && e.at !== null))) return true;
+    if (e.id === id && e.action === "play" && e.tick <= tick && (!placedOnly || (e.source === null && e.at !== null)))
+      return placedOnly !== "stake" || dropPastLine(e.at);
   }
   return false;
 };
@@ -575,14 +575,14 @@ const SET_DOWN: Readonly<Record<string, Readonly<Record<string, string>>>> = {
  * its commit time (config game.commitSeconds, 1.2 s; MEASURED at the keys offer, preset keys.offer: laid at tick
  * 129, staked at 206), and the sound played keys.drop for it THEN, at the seat. The keys' own coming down (a row
  * with a place and no named source: a landing, or the hand's laying them down) is that drop: the game's row that
- * comes this soon after it sounds no second time (tests/sound.keyshand.test.ts holds this number over the game's).
+ * comes this soon after it sounds no second time if laid past the line (tests/sound.realhands.test.ts).
  * A stake with no hand in it (a key, a script, keys that lay there from before) sounds at the seat as before.
  */
 export const KEYS_HAND = { id: "keys.handle", once: 1.5, down: "keys.drop", stakeSeconds: 2.5 } as const;
 
-/** Did the keys' own coming down sound (a placed row of keys.drop) inside KEYS_HAND.stakeSeconds before this tick, or on it. */
-export const keysDownHeard = (world: Readonly<World>, tickHz: number): boolean =>
-  soundedWithin(world.sound.events, KEYS_HAND.down, world.tick, Math.round(KEYS_HAND.stakeSeconds * tickHz) + 1, true);
+/** The latest placed drop within stakeSeconds decides: a home drop supersedes any older crossing. */
+export const keysDownHeard = (world: Readonly<World>, tickHz: number, purpose?: "stake"): boolean =>
+  soundedWithin(world.sound.events, KEYS_HAND.down, world.tick, Math.round(KEYS_HAND.stakeSeconds * tickHz) + 1, purpose ?? true);
 /** THING_SOUNDS' own `once` of the four set-down sounds. */
 const SET_DOWN_ONCE_SECONDS = 0.5;
 /**
@@ -964,3 +964,6 @@ export const stepLeft = (world: World, ctx: Ctx): SoundEvent | null => {
   for (let i = 0; i < rows.length; i++) if (rows[i]?.kind === "player_left") return sounding(world, ctx, { id: "chair.scrape", source: "seat:You" }) ?? null;
   return null;
 };
+
+const dropPastLine = (at: Vec3 | null): boolean =>
+  Array.isArray(at) && at.length === 3 && [at[0], at[1], at[2]].every(Number.isFinite) && isPastLineOf("You", [at[0], at[2]]);
