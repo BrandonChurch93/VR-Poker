@@ -1,0 +1,16 @@
+Selected Vitest #1 output (transcription; times in seconds on FakeAudio).
+test files: 1 failed; tests: 1 failed; duration 3.36s; test 481ms
+row bed.radio_static key=bed.radio_static play tick=4885 gain=0.501187 fadeTicks=18
+row bed.radio_static key=bed.radio_static stop tick=4984 gain=0 fadeTicks=18
+row tape.hiss key=boombox.hiss play tick=4985 gain=1 fadeTicks=0
+row tape.donnie key=boombox.tape play tick=4985 gain=1 fadeTicks=0
+bed.radio_static start=81.43333333333 offset=0.5 stop=83.3833333333299
+  gain set 0 at 81.43333333333 ramp 0.4400477427086484 at 81.73333333333
+  gain set 0.4400477427086484 at 83.0833333333299 ramp 0 at 83.3833333333299
+tape.donnie start=83.09999999999657 offset=0 stop=null
+  gain set 0.49260634334957726 at 83.09999999999657
+tape.hiss start=83.09999999999657 offset=0.5 stop=null
+  gain set 0 at 83.09999999999657 ramp 1 at 83.14999999999657
+overlap=[0.28333333333333144,0.28333333333333144] now=83.09999999999657
+AssertionError: static must be gone when either cassette source starts: expected 0.28333333333333144 to be less than or equal to 1e-9
+tests/B15831/static-tape.test.ts:88:90
