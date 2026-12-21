@@ -1659,7 +1659,7 @@ export class ShopEngine {
    * No part the world has handed out is written into. On a tick on which nothing of the shop's has changed this
    * makes no array and no object (tests/shop.syncworld-alloc.test.ts).
    */
-  syncWorld(world: World, fromSoundIndex = 0): number {
+  syncWorld(world: World, fromSoundIndex = 0, playback?: (world: World, hook: ShopSoundHook) => { take: number; gain: number } | undefined): number {
     const shop = world.shop;
     // Use the same clock as addSound. Keep a snapshot for each burning order, not just the most recent sound.
     if (this.litStrings.length) {
@@ -2059,6 +2059,7 @@ export class ShopEngine {
         s.source?.startsWith(THING_SOURCE) ? s.source : null;
       addSound(world, {
         id: s.id,
+        ...playback?.(world, s),
         source: atFlare && s.id === "flare.burn" ? atFlare : namedSource ?? placement.source,
         ...(placement.at ? { at: placement.at } : {}),
         ...(s.kind ? { kind: s.kind } : {}),
