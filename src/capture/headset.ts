@@ -13,7 +13,7 @@ import type { ShowcaseConfig } from "../core/config";
 import { HEADSET_MODE, HEADSET_SPACE, headsetHand, headsetSessionInit, noHeadsetHand, readHeadsetFrame, seatFromHead, type HeadsetFrame, type XRHeadsetFrameLike, type XRInputSourceLike } from "../core/headset";
 import { headFromXR } from "../hands/sources/tracked";
 import { isClosed } from "../hands/system";
-import type { Inputs, InputSource, Pose, World } from "../core/world";
+import type { Inputs, InputSource, Pose, StereoSample, StereoView, World } from "../core/world";
 
 /** A new session may begin with both hands already closed and no intervening
  * frame of missing joints. Report the break once, on the next ordinary tick,
@@ -43,7 +43,7 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
         const guardRight = right.tracked && isClosed(right);
         if (!guardLeft && !guardRight) return next;
         const missing = noHeadsetHand();
-        return { ...next, hands: {
+        return { ...next, stereoView: null, hands: {
           left: guardLeft ? headsetHand("left", missing, left) : left,
           right: guardRight ? headsetHand("right", missing, right) : right,
         } };
@@ -57,7 +57,7 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
       if (frame) live.observe?.(tick, world);
       const missing = noHeadsetHand();
       return {
-        tick, head: frame?.head ?? last.head,
+        tick, head: frame?.head ?? last.head, stereoView: null,
         ...(!frame ? { xrHandoverAt: tick } : {}),
         ...(frame?.headsetField ? { headsetField: frame.headsetField } : {}),
         hands: {
@@ -78,6 +78,12 @@ export interface HeadsetSession {
    * headset gave no head yet, or the seat was placed in this very frame (its cameras still have the old space).
    */
   frame(frame: unknown, again?: boolean): boolean;
+  /** Only between frame() and drawn(), for ticks sourced from that exact frame. */
+  stereoAt(sample: Inputs, tick: number): StereoView | null;
+  /** Record a submitted stereo picture even if it advanced no ticks. */
+  drawn(): void;
+  /** A gap or transition invalidates both sides of the pair. */
+  discardView(): void;
   /** The newest frame read, in room space; null before the seat is placed. */
   latest(): HeadsetFrame | null;
   /** The room's origin in the headset's floor space; null before the seat is placed. */
@@ -149,11 +155,19 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
   const wasEnabled = renderer.xr.enabled;
   let bound = false;
   let ended = false;
+  let closing = false;
+  let previous: StereoSample | null = null;
+  let active: XRFrame | null = null;
+  const discardView = () => {
+    previous = null;
+    active = null;
+  };
   let whenEnded: () => void = () => {};
   const hasEnded = new Promise<void>((resolve) => (whenEnded = resolve));
   const closed = () => {
     if (ended) return;
     ended = true;
+    discardView();
     whenEnded();
     // Only a session that actually started may stop the night and its sound.
     if (bound) o.onEnd();
@@ -183,11 +197,29 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
   // B8022 (b): "Set my seat again" asked for and not yet done. The press lasts one tick; a frame in which the
   // headset gives no head cannot place the seat, so the ask is kept and tried again on the next frame.
   let owed = false;
+  session.addEventListener("visibilitychange", discardView);
+  session.addEventListener("inputsourceschange", discardView);
+  base.addEventListener?.("reset", discardView);
+  // Three reads getViewerPose(getReferenceSpace()) before the page callback.
+  // Its current frame expires on return. Never pair a different room, session
+  // or callback with the pose we sampled, even if the head didn't move.
+  const inFrame = () => active !== null && !ended && !closing && !owed &&
+    session.visibilityState === "visible" && active.session === session &&
+    renderer.xr.isPresenting && renderer.xr.getFrame?.() === active &&
+    renderer.xr.getReferenceSpace() === room;
 
   return {
     frame(given, again = false) {
-      if (ended) return false;
+      if (active || again) discardView(); // prior frame not confirmed, or recenter
+      if (ended || closing || !given || typeof given !== "object") {
+        discardView();
+        return false;
+      }
       const frame = given as XRHeadsetFrameLike;
+      if ("session" in frame && (frame.session !== session || renderer.xr.getFrame?.() !== given)) {
+        discardView();
+        return false;
+      }
       frames++;
       let fresh = false;
       if (again) owed = true;
@@ -197,19 +229,43 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
         owed = false;
         seat = seatFromHead(head, config);
         // The offset is the pose of the new space's origin in the base space: the room's origin, by the seat.
+        room?.removeEventListener?.("reset", discardView);
         room = base.getOffsetReferenceSpace(new XRRigidTransform({ x: seat.p[0], y: seat.p[1], z: seat.p[2] }, { x: seat.q[0], y: seat.q[1], z: seat.q[2], w: seat.q[3] }));
+        room.addEventListener?.("reset", discardView);
         renderer.xr.setReferenceSpace(room);
         seated++;
         fresh = true;
       }
       latest = readHeadsetFrame(frame, Array.from(session.inputSources) as unknown as XRInputSourceLike[], room);
+      active = given as XRFrame;
+      if (fresh || !latest.stereo || !inFrame()) discardView();
       return !fresh;
     },
-    latest: () => latest,
+    stereoAt(sample, tick) {
+      if (!inFrame()) {
+        discardView();
+        return null;
+      }
+      const current = latest?.stereo;
+      if (!current || !previous || !Number.isSafeInteger(tick) || tick < 0 ||
+          sample.tick !== tick || sample.head !== latest?.head || sample.xrHandoverAt !== undefined ||
+          sample.desktopFovXDegrees !== undefined || sample.desktopFovYDegrees !== undefined ||
+          !current.head.p.every((v, i) => v === sample.head.p[i]) ||
+          !current.head.q.every((v, i) => v === sample.head.q[i])) return null;
+      return { ...current, tick, previous };
+    },
+    drawn() {
+      previous = inFrame() ? latest?.stereo ?? null : null;
+      active = null;
+    },
+    discardView,
+    latest: () => ended || closing ? null : latest,
     seat: () => seat,
     counts: () => ({ frames, seated }),
     ended: () => ended,
     end: async () => {
+      closing = true;
+      discardView();
       if (!ended) await session.end().catch(() => {});
       await hasEnded;
     },

@@ -9,7 +9,7 @@
 //                                 this file (seatViews, below): the views from the seat the kit names by unit
 // "eyes" is not in the list: it is the player's head of the world at that tick.
 import { config } from "../core/config";
-import { stillInputs, type Vec3 } from "../core/world";
+import { stillInputs, type Inputs, type Vec3 } from "../core/world";
 import { stillViews } from "../scenes/room/views";
 import { CRATE, MAN_HOLD, SEATS, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT, eyesOf } from "../scenes/table/layout";
 import { VIEW_SHOP_THINGS } from "../shop/showrows";
@@ -153,3 +153,26 @@ export const gameViewNames = (): string[] => Object.keys(gameViews);
  * the frame, in thirds) can only pass at that angle. `aspect` is the frame's width over its height.
  */
 export const eyesFovDegrees = (c: { formats: { seatFovDegrees: number } }, _aspect: number): number => c.formats.seatFovDegrees;
+
+/** Horizontal angle of a centred perspective camera. Use the render target, not the mouse's startup aspect. */
+export const horizontalFovDegrees = (vertical: number, aspect: number): number =>
+  2 * Math.atan(Math.tan(vertical * (Math.PI / 180) / 2) * aspect) * (180 / Math.PI);
+
+/** B14919. A carried pose can still contain either field. Neither is evidence
+ * of the current frame unless this tick came from the desktop eyes. */
+export const desktopEyesInput = (sample: Inputs, tick: number, width: number, height: number, desktopEyes: boolean): Inputs => {
+  // A forwarded or frozen sample cannot certify XR. Only a session inside its
+  // own frame callback can add a current pair, after this adapter.
+  if (sample.stereoView) sample = { ...sample, stereoView: null };
+  const y = sample.desktopFovYDegrees;
+  if (desktopEyes && sample.tick === tick && Number.isSafeInteger(tick) && tick >= 0 &&
+      sample.stereoView === undefined && sample.headsetField === undefined && sample.xrHandoverAt === undefined &&
+      Number.isFinite(width) && width > 0 && Number.isFinite(height) && height > 0 &&
+      y !== undefined && y > 0 && y < 180 && y === eyesFovDegrees(config, width / height)) {
+    const x = horizontalFovDegrees(y, width / height);
+    if (x > 0 && x < 180) return { ...sample, desktopFovXDegrees: x };
+  }
+  if (!("desktopFovXDegrees" in sample || "desktopFovYDegrees" in sample)) return sample;
+  const { desktopFovXDegrees: _x, desktopFovYDegrees: _y, ...rest } = sample;
+  return rest;
+};
