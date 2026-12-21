@@ -6,8 +6,8 @@ import { config } from "../../src/core/config";
 import { stillInputs, type HandSide, type SpokenLine } from "../../src/core/world";
 import { gripFor } from "../../src/hands/grips";
 import { add, dot, lerp3, norm, qSlerp, rot, sub, toLocal } from "../../src/hands/math";
-import { carryPose, closedFor, CURLS, graspPose, knockPose, lookPose, pressPose, restPose, watchPose, type HandPose } from "../../src/hands/poses";
-import { JOINT, jointPlace, jointsOf } from "../../src/hands/skeleton";
+import { carryPose, closedFor, CURLS, graspPose, knockPose, lookPose, pressPose, restPose, watchPose, wristFor, type HandPose } from "../../src/hands/poses";
+import { JOINT, jointPlace, jointsOf, pinchPointLocal } from "../../src/hands/skeleton";
 import { trackedHands } from "../../src/hands/sources/tracked";
 import { moreOf } from "../../src/hands/system";
 import { tablePort } from "../../src/hands/table-port";
@@ -31,10 +31,11 @@ for (const card of [true, false]) {
     const { engine } = night, w = engine.world, first = stillInputs(0, config);
     const rest = { left: restPose("left", config), right: restPose("right", config) };
     const pose = { ...rest };
+    const head = { ...first.head };
     const joints = (s: HandSide) => jointsOf(s, pose[s], pose[s].pinch, pose[s].curl);
     let lost = false;
     night.setSource(trackedHands(() => ({
-      head: first.head, left: joints("left"), right: lost ? null : joints("right"),
+      head, left: joints("left"), right: lost ? null : joints("right"),
     }), first));
     const balance = () => {
       const v = w.game.view!;
@@ -97,7 +98,10 @@ for (const card of [true, false]) {
           assert.equal(l.lineId, line);
           assert.equal(l.momentId, moment);
         }
-        for (const l of w.talk.started) if (l.lineId.startsWith("B11.")) starts.push(l);
+        for (const l of w.talk.started) if (l.lineId.startsWith("B11.")) {
+          starts.push(l);
+          console.log(JSON.stringify({ facts, l, play: w.sound.events.filter(e => e.id === line) }));
+        }
       }
     }
     function go(s: HandSide, to: HandPose, n: number) {
@@ -144,7 +148,21 @@ for (const card of [true, false]) {
     let evidence;
     if (card) {
       const shape = tablePort.shape(w, "ranking_card")!, g = gripFor("right", shape);
-      const open = graspPose("right", config, shape), pinch = { ...open, ...closedFor(g) };
+      // As in hands.guide-edges, lean and put the actual pinch on the paper.
+      // The wrist that centres a carried guide is not the point that pinches one.
+      const lean = add(first.head.p, [0, -0.03375, -0.225]);
+      function bend(toPaper: boolean) {
+        for (let i = 1; i <= 24; i++) {
+          const u = toPaper ? i / 24 : 1 - i / 24;
+          head.p = lerp3(first.head.p, lean, u);
+          head.q = [-Math.sin(0.225 * u), 0, 0, Math.cos(0.225 * u)];
+          step(1);
+        }
+      }
+      bend(true);
+      const open = graspPose("right", config, shape);
+      open.p = wristFor(open.q, pinchPointLocal("right"), add(shape.p, [0.048, 0.008, 0.028]));
+      const pinch = { ...open, ...closedFor(g) };
       go("right", up(open, 0.12), 36);
       go("right", open, 16);
       step(24);
@@ -155,17 +173,21 @@ for (const card of [true, false]) {
       step(30);
       assert.equal(w.hands.right.holds, shape.id);
       go("right", up(pinch, 0.16), 20);
+      bend(false);
       go("right", lookPose("right", config, g, first.head.p, shape.kind), 42);
       step(180);
       const p = paper(), facing = dot(rot(p.q, [0, 1, 0]), norm(sub(first.head.p, p.p)));
       evidence = { held: p.heldBy, hinge: hinge(), rise: p.p[1] - felt, facing };
+      console.log(JSON.stringify(evidence));
       assert(p.where === "hand" && p.heldBy === "right" && hinge() === 1);
       assert(evidence.rise > 0.1 && facing > 0.6, JSON.stringify(evidence));
+      bend(true);
       go("right", up(pinch, 0.16), 42);
       go("right", pinch, 20);
       pose.right = open;
       step(18);
       go("right", up(open, 0.14), 18);
+      bend(false);
       go("right", rest.right, 36);
       step(60);
       assert.equal(paper().where, "table");
@@ -175,7 +197,7 @@ for (const card of [true, false]) {
       go("left", dial, 40);
       step(60);
       assert(w.ui.watchUp && !w.ui.helpOpen);
-      const point = (item: "watch" | "seat", off: number) => pressPose(config, dial, item, off);
+      const point = (item: "watch" | "seat" | "leave", off: number) => pressPose(config, dial, item, off);
       // Tracking resumes already touching the button. Only withdrawal and a fresh crossing may open help.
       lost = true;
       step(4);
@@ -197,13 +219,19 @@ for (const card of [true, false]) {
       const height = helpSheetAt(w, config)?.heightM;
       assert.equal(height, helpOnWrist(config).heightM);
       evidence = { height, hiddenRank: w.ui.handName, missingTicks: 4 };
-      go("right", rest.right, 28);
+      go("right", { ...rest.right, curl: CURLS.open }, 28);
       step(120);
-      go("right", point("seat", 0.06), 28);
-      go("right", point("seat", 0), 10);
+      assert(!moreOf(w).right.awaitingOpen);
+      // Stay above both labels on approach and withdrawal (hands.watch-reconnect).
+      go("right", point("watch", 0.08), 30);
+      go("right", point("leave", 0.068), 16);
+      go("right", point("seat", 0.068), 10);
+      go("right", point("seat", 0), 16);
       step(10);
-      go("right", point("seat", 0.06), 10);
+      go("right", point("seat", 0.068), 12);
+      console.log(JSON.stringify({ evidence, seatTicks, taps, watch: moreOf(w).watch }));
       assert(seatTicks > 0 && seatTicks < hz && w.ui.helpOpen);
+      go("right", point("leave", 0.068), 12);
       go("right", point("watch", 0.06), 18);
       tap();
       assert(!w.ui.helpOpen);
