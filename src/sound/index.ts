@@ -295,7 +295,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       if (mustFail(start)) return false;
       sat = true;
       loader?.begin();
-      if (player) visibility.start(player.resume());
+      if (player) visibility.start(player.resume(), player.resume);
       return true;
     },
     /** Live desktop only. False on refusal; a visible user gesture may retry. */

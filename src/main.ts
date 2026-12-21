@@ -522,6 +522,7 @@ const page: Page = {
       if (livePage) unwatchSeat = watchSeatVisibility(
         () => !pageShutDown() && api.seated() && !api.headset.state().on,
         sound.visibility,
+        { canvas, lost: () => api.contextHold.state().lost },
       );
       const w = api.state() as World;
       world = w; // Accept input at the seated boundary, even before the first onDrawn.
