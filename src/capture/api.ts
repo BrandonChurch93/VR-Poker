@@ -95,6 +95,8 @@ export interface StageOptions {
   gag?: string | null;
   /** Called after each frame drawn in live play, with the game's world (null on the Phase 0 test scene) and the frame's own time stamp. */
   onDrawn?: (world: World | null, stampMs: number) => void;
+  /** A seated desktop turn advanced behind a pending picture. Not a drawn frame. */
+  onFencedAdvance?: (world: World) => void;
   /** Called if the first frame cannot be drawn (uncaught throw on first draw, or WebGL context lost before frame 0 and unrecovered past the hold bound; B2633 (2)). */
   onFirstDrawFailed?: (error: unknown) => void;
   /** Called when a headset session has ended, by the night's end, by the player leaving, or by the headset's own button. */
@@ -633,6 +635,19 @@ export const createStage = (o: StageOptions) => {
       let liveFence: WebGLSync | null = null;
       const fenceGate = createFenceGate();
       let lastLiveDrawEnd: number | null = null;
+      const forgetLostFrame = () => {
+        liveFence = null;
+        fenceGate.reset();
+        lastLiveDrawEnd = null;
+        before = null;
+      };
+      if (liveLike) {
+        // Loss and restoration can both happen between callbacks. The old
+        // context's fence must not be queried or deleted in its replacement.
+        const lost = () => { if (desktopSeat()) forgetLostFrame(); };
+        o.canvas.addEventListener("webglcontextlost", lost);
+        onPageShutdown(() => o.canvas.removeEventListener("webglcontextlost", lost));
+      }
       // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
       // from the session's own frames (with the session's frame) while a session runs.
       const loop = (ms: number, xrFrame?: unknown) => {
@@ -646,12 +661,8 @@ export const createStage = (o: StageOptions) => {
         if (contextHold.lost() || compiling) {
           desktop.clear();
           headset?.discardView();
-          if (contextHold.lost()) {
-            liveFence = null;
-            fenceGate.reset();
-            lastLiveDrawEnd = null;
-          }
-          before = null;
+          if (contextHold.lost()) forgetLostFrame();
+          else before = null;
           return;
         }
         const session = headset && !headset.ended() && renderer.xr.isPresenting ? headset : null;
@@ -706,12 +717,18 @@ export const createStage = (o: StageOptions) => {
           // Match the desktop. A player ending a session by hand still leaves immediately.
           if (readyForLobby(night.engine.world, stepped)) void session.end();
         } else {
-          if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && liveFence) {
+          // Stats and probe draw continuously in the lobby, then measure the regular seated game.
+          const useFence = !o.syncLiveFrames && (!o.continuousIdle ||
+            (liveLike && seated && !stepped && !!night && !take && !worldTake));
+          if (!frozenIdle && useFence && liveFence) {
             if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) {
               // The night advanced even though the previous picture is still in flight.
               // Never wait for the GPU to hear a short line, and never submit a second picture.
               if (night && desktopSeat() && !take && !worldTake) {
                 syncFencedSound(night.engine, followed, { tier, diagnostic, captions });
+                if (followed > 0 && !stepped && o.mode === "live" && !night.engine.world.hands.autoplay) {
+                  o.onFencedAdvance?.(night.engine.world);
+                }
               }
               return;
             }
@@ -750,7 +767,7 @@ export const createStage = (o: StageOptions) => {
                 unpaintRest();
               }
             }
-          } else if (!o.continuousIdle && !o.syncLiveFrames) {
+          } else if (useFence) {
             const drawEnd = performance.now();
             const drawMs = drawEnd - drawStart;
             const frameMs = lastLiveDrawEnd === null ? drawMs : Math.max(drawMs, drawEnd - lastLiveDrawEnd);
