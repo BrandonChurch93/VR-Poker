@@ -114,6 +114,12 @@ it("Sal collects both last tens for hairspray when one is a settled short offer"
   for (let i = 0; i < 5400; i++) {
     const tick = w.tick;
     step();
+    if (w.game.happenings.some(h => h.kind === "money_spent")) {
+      const { toldStacks, seenStacks, unsettledStacks } = w.hands.more.reader;
+      console.log("B15549 debit", JSON.stringify({ tick, settled: past(), toldStacks, seenStacks,
+        unsettledStacks: unsettledStacks ?? 0, held: w.shop.held, orders: w.shop.orders,
+        events: w.game.happenings.map(h => h.kind), pending: w.game.pending }));
+    }
     const owed = debt();
     if (owed && row < 0) row = owed.n;
     for (const t of w.things.owedTakes ?? []) if (t.tick === tick && t.what === "hairspray") takes.push(t);
