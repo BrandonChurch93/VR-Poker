@@ -1,0 +1,65 @@
+B16012 #1 estimate 90s group cap 180s
+Mon Dec 21 08:59:56 UTC 2026
+fae4f280577d0568418eb5fff7ef97ca829a8cd6
+b77881f3bf6f14286ebb38533b6c5f55719c441f
+32d0dbaed52761cbe55b52151a0fa79ae377cb89
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  34% /
+PGID=13525
+
+ RUN  v4.1.12 /home/user/workspace/shopK
+
+stdout | tests/B16012/floor.test.ts > B16012: the first floor clatter is where the released dart lands
+timing {"timed":"the list read","items":772,"lines":657,"linesTimed":635,"wordRows":635,"wordKept":597,"wordTimes":true,"said":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."}
+press {"tick":30,"press":"shop.buy:darts"}
+purchase {"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"darts","tick":31,"hand":0}
+served {"tick":971,"id":"bought.1.3","darts":[["bought.1","bought.1",[0.2,0.746,0.15]],["bought.1.2","bought.1",[0.22,0.746,0.15]],["bought.1.3","bought.1",[0.24,0.746,0.15]]]}
+held {"tick":1271,"aim":[1.15,1,0.9],"id":"bought.1.3","wrist":[1.1661093,1.047517,0.9822326],"p":[1.15,1,0.9],"v":[0,0,0]}
+contact {"tick":1297,"at":[1.15,0.006,0.9],"speed":4.414500000000002,"id":"bought.1.3","read":1298,"actual":[1.15,0.006,0.9],"hand":null}
+first impact audio [{"tick":1297,"action":"play","id":"darts.bounce","kind":"sound","at":[0,0.02,0.3],"source":"floor","gain":0.949205,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]
+error metres 1.2971877273548345
+press {"tick":1298,"press":"move:{\"do\":\"push_stacks\",\"stacks\":1}"}
+accepted {"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":1298,"hand":1}
+deal {"kind":"deal_started","tick":1598,"hand":1}
+return {"prior":5,"next":8,"ante":1,"deal":1598,"tick":1599}
+
+ ×  unit  tests/B16012/floor.test.ts > B16012: the first floor clatter is where the released dart lands 3989ms
+   → darts.bounce must start at the original table contact: expected [ +0, 0.02, 0.3 ] to deeply equal [ 1.15, 0.006, 0.9 ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16012/floor.test.ts > B16012: the first floor clatter is where the released dart lands
+AssertionError: darts.bounce must start at the original table contact: expected [ +0, 0.02, 0.3 ] to deeply equal [ 1.15, 0.006, 0.9 ]
+
+- Expected
++ Received
+
+  [
+-   1.15,
+-   0.006,
+-   0.9,
++   0,
++   0.02,
++   0.3,
+  ]
+
+ ❯ tests/B16012/floor.test.ts:111:71
+    109|   expect(rows).toHaveLength(1);
+    110|   expect(rows[0]).toMatchObject({ source: "floor", tick: impact.tick }…
+    111|   expect(at, "darts.bounce must start at the original table contact").…
+       |                                                                       ^
+    112| }, 180000);
+    113|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:59:59
+   Duration  8.06s (transform 3.09s, setup 0ms, import 3.87s, tests 3.99s, environment 0ms)
+
+
+real	0m10.326s
+user	0m14.169s
+sys	0m1.245s
