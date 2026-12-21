@@ -1,0 +1,36 @@
+{
+  sha256: '378bfbfde7118bc53dafba58ed3010da7c6cef3d002048bb6b69d92fc7aa1e9d',
+  files: 124,
+  bytes: 143838343
+}
+2026-12-21T02:25:12.145Z node tools/visitor.mjs --address http://127.0.0.1:39301/ --seed 2 --every 108 --again --storage-refused --out out/work/B15211/guest
+visitor: http://127.0.0.1:39301/?seed=2
+  first view after 9 s, seated after 21.8 s (measures of this machine); seed 2
+  tick   3930  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   5008  before_draw: check: Space knocks on the felt
+  tick   5943  draw: keep all five: Space knocks with the free hand while the other holds the cards
+  tick   7021  after_draw: check: Space knocks on the felt
+  tick   8367  after_draw: call: 4 stacks carried past the line (stack.You.12, stack.You.13, stack.You.10, stack.You.11)
+  tick   9181  after_draw: call: 2 stacks carried past the line (stack.You.8, stack.You.9)
+  tick   9714  showdown: show: the cards turned face up with F and laid on the felt
+  tick  11114  ante: the hand is over: hand 2 has started
+  tick  11296  the help on the watch: W, then H: the help is open
+  tick  12058  after the leaving: 540 ticks of farewell stepped; game.over true, the page seated: false
+  tick  12058  leaving: L held for 2.2 s with the help open: the night is over (left); the page shows "Sit down" again
+  again: the page kept nothing when the night ended; its memory was written 0 times from the load to then (each write refused: --storage-refused)
+  again: "Sit down" pressed in the same page: seated, night 2, first line E3.04 (E3.m01, Donnie) after 5 ticks
+  again: the page loaded anew in the same browser (kept there: nothing), "Sit down" pressed: seated, night 1, first line E1.02 (E1.m01, Sal) after 248 ticks
+  again: no fault; stills out/work/B15211/guest/again.png, out/work/B15211/guest/reloaded.png
+  the hand: ante, check, keep all five, check, call, call, show; ticks 12 to 11114; ended by showdown, won by Vince
+  money: 800 dollars before, 800 after: the same sum
+  keys pressed: Space, KeyF, KeyW, KeyH, KeyL; keys that name a move outright (A, B, D, S, Y, 1 to 5): none
+  page errors: 0
+  the page says of what it draws: {"built":["sal","vince","donnie"],"fellBack":[],"flagged":0,"standIns":23,"registerKnown":true,"continuing":true}
+  clip: out/work/B15211/guest/hand.mp4, 57 pictures, no two nearer than 108 ticks, shown 0.5555555555555556 a second (a record of the pass, not a film)
+  stills: out/work/B15211/guest/first.png, out/work/B15211/guest/seated.png, out/work/B15211/guest/end.png, out/work/B15211/guest/help.png, out/work/B15211/guest/left.png; state: out/work/B15211/guest/state.before.json, out/work/B15211/guest/state.after.json
+visitor: PASS, a visit from sitting down to leaving, with one whole hand by mouse hands and the help on the watch, was played at http://127.0.0.1:39301/?seed=2.
+2026-12-21T02:45:23.612Z 0 98 [] {
+  sha256: '378bfbfde7118bc53dafba58ed3010da7c6cef3d002048bb6b69d92fc7aa1e9d',
+  files: 124,
+  bytes: 143838343
+}

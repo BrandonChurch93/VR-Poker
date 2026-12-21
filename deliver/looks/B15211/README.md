@@ -31,3 +31,13 @@ The [mouse-hand trace](mouse.log) reports the ante at 3930 (one stack, stack.You
 At 7021 the visitor checked with Space after the draw. The first call at 8367 carried four stacks (.12, .13, .10 and .11) past the line. The full-frame prompts are [“Forty to you.”](forty.jpg) from p00019 and [“Twenty to you.”](twenty.jpg) from p00028.
 
 At 9181 two more stacks (.8 and .9) crossed the line. At 9714 the visitor turned the cards with F and laid them on the felt. The [showdown log](showdown.log) and [hand](show.jpg) (p00033), [“Straight.”](straight.jpg) (p00036), [“Vince takes it.”](winner.jpg) (p00038) and [payout motion](payout.jpg) (p00045) record that sequence. The money check uses game balances rather than a count of pictured bills.
+
+## Result
+
+PASS locally. [Job 15419](visitor.log) finished at 7:45:23 PM MT, exit 0. [Visitor record](visitor.json): HTTP 200, nine pointer downs on the canvas, Space, F, W, H and L; no direct move keys. Vince won 22 stacks ($220) with an eight-high straight against Sal’s jacks and sevens and the guest’s king high. The guest put in $10 + $40 + $20.
+
+At tick 11114 [hand two](end.jpg) awaited Donnie’s ante. [State after](state.after.json): Donnie $190 + guest $130 + Vince $350 + Sal $130 + pot $0 = $800, matching the opening. At 11296 W then H opened [watch Help](help.jpg). Holding L for 2.2 seconds led to [Sit down](left.jpg) at 12058 after 540 farewell ticks. The [same page](again.jpg) seated night 2, Donnie E3.04 after five ticks. After a [reload](reloaded.jpg), the visitor seated night 1, Sal E1.02 after 248 ticks. No storage writes or return faults.
+
+No page errors, recorded console errors, missing local files or actor fallbacks. The page reported 23 stand-ins. This one visit did not exercise discarding or real headset controls. It did not measure public access or performance.
+
+The loopback server observed 98 distinct requested files. The whole siteHash remained unchanged and the independently read [after manifest](site.after.tsv) is byte-for-byte identical to [the original](site.tsv). [JPEG inventory](jpg.tsv) gives file, bytes, SHA-256 and Git blob ID for each of 15 full-frame 1280×720 stills. The final five use the same source basenames as the visitor PNGs and the same conversion as above.
