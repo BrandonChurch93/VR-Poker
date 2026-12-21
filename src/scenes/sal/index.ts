@@ -2,6 +2,7 @@
 import { SAL } from "./character";
 import { builtSal } from "./built";
 import { salCigar } from "./built/knock";
+import { noteDealHeadHit } from "./built/recoil";
 import { wholeSteps } from "./built/played";
 import type { System } from "../../core/world";
 import { HEAD_DRAWN_SIZE, headDrawnAt, headDrawnNextAt, type TakeOffSeen } from "./built/headdrawn";
@@ -34,6 +35,7 @@ const seeing: System = {
   step(world, inputs, tick, ctx) {
     const hit = salCigar.before(world, tick);
     sal.step(world, inputs, tick, ctx);
+    noteDealHeadHit(world);
     salCigar.after(world, tick, ctx, hit);
     const named = world.shop?.takeOff;
     if (!named) return;
