@@ -209,6 +209,13 @@ const makeStage = (): Api => {
           noteBox.hidden = !noteOpen;
           return;
         }
+        // Plain Tab switches hands. Let Shift+Tab leave the game natively,
+        // with a tab stop to return to even when the lobby buttons are hidden.
+        if (e.code === "Tab" && e.shiftKey && livePage && !api.headset.state().on && !focused()) {
+          canvas.tabIndex = 0;
+          canvas.focus({ preventScroll: true });
+          return;
+        }
         const code = mouseCode(e);
         if (livePage && !api.headset.state().on && mouseTakesKey(world, code, focused())) {
           // A key of the mouse hands: the page's own doing of it (Tab moving the focus, Space scrolling) is stopped.
@@ -507,6 +514,7 @@ const page: Page = {
     sessionEnded.push(listener);
   },
   standUp() {
+    canvas.removeAttribute("tabindex");
     shortcuts.clear();
     leaveSound();
     void started.then(
