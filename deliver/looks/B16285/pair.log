@@ -1,0 +1,36 @@
+2026-12-21T11:22:16,580778122+00:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8901402624 17226399744  35% /
+Switched to a new branch 'agent/b16285-stock'
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50  config/look.json
+18b0d5fded126dd5065768f279f34d3ce627ac1bd715e7b8ec1b5017930a394a  tools/still.mjs
+d422e7fef4a422d8fb765028d828431d7acc2247d5601f3d2746931aa96bbd61  pipeline/look/bench/shop_tools/capture.mjs
+e19d7951abe1f01c6386cab7dcd90f3a352d62fc3fba71f5d91132a80480bcd2  pipeline/look/bench/shop_tools/gags.mjs
+a5cafe3f5b4ae578cb8ac774efe3182dc63be3f2
+8ff94b7304a1f567dd63456a6a474b8ec25b9c32
+2026-12-21T11:22:16,861427465+00:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8901468160 17226334208  35% /
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+Still: ../out/b16285/shop.things.png
+View shop.things, frame 4 of take show.things (seed 1987, take 2ab2fd4024c9), tier film (16 samples), 2720x1530.
+Loaded in 8.3 s, drawn in 195.35 s. One sample: 1,575,779 triangles in 329 draws. Built: the page gave no count for this scene (the game's scene gives none; only the Phase 0 test scene does).
+Face shapes: the page named none for this scene (the game's scene names none; only the Phase 0 test scene does).
+Men: Sal built (film), Vince built (film), Donnie built (film). Stand-ins: 23 of 1,838 rows of the register are stand-ins (sound 23); 0 flagged on this page; 23 in all.
+2026-12-21T11:25:41,669722394+00:00
+9d8ba2a11ba66b209dacc3c876c2804a7da13ca3ab07e3b4a10cb58827e9d5cb  /home/user/workspace/out/b16285/shop.things.png
+d8886979838d0137b35113cf60a8a5576de8fc2d9151ff9732941d4d607422e2  /home/user/workspace/out/b16285/shop.things.png.record.json
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8900116480 17227685888  35% /
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+[film] gag.use.tonic.grow.sal  frame 682  Sal G5.13  208.36s
+[film] 1 pictures in /home/user/workspace/out/b16285/hair; 0 error(s)
+2026-12-21T11:29:22,843284832+00:00
+3b8fa5f27d3bd071b3e5916ec49d6f8b36cb5f44c420686a3aeedbbc55c8597e  /home/user/workspace/out/b16285/hair/gag.use.tonic.grow.sal.film.jpg
+18c934ac8c2bcaa1c82b4ea5ee20d39dc9def5df6138b4b4ed8e8d0c78ab287b  /home/user/workspace/out/b16285/hair/gag.use.tonic.grow.sal.film.jpg.record.json
+a73a90cc50c3d61a2606c055e85721146260c7a6d798cf070ee9a04f51cb8867  /home/user/workspace/out/b16285/hair/gags.film.json
