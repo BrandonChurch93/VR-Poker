@@ -1,0 +1,138 @@
+// Real street schedule/writer and sound path. Fixture supplies a calm hand, not a played game.
+// The decoder recognizes shipped byte strings but returns only modeled metadata, never PCM evidence.
+import { createHash } from "node:crypto";
+import { config } from "../../src/core/config";
+import { addSound, emptyWorld } from "../../src/core/world";
+import { initRoom, streetPath } from "../../src/scenes/room/room";
+import { carTicks, sirenHands, stepStreet, streetDoor } from "../../src/scenes/room/street";
+import { createSound } from "../../src/sound/index";
+import { stepWatch } from "../../src/sound/watch";
+import { FakeAudio, FakeBuffer, FakeGain, FakePanner, fakeSite, settle } from "../../src/sound/testing/fake-audio";
+import { ctxOf } from "../../src/sound/testing/night";
+import { watchSeatVisibility } from "../../src/ui/page/seat-visibility";
+
+const siren="street.siren_pass", car="street.car_pass", watch="watch.button", bed="bed.room_tone";
+const ids=[siren,car,watch,bed], seed=1987, hz=60;
+const hash=(b:ArrayBuffer)=>createHash("sha256").update(new Uint8Array(b)).digest("hex");
+const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
+type Piece={file:string;seconds:number;lufsChannels?:number};
+type Manifest={items:Record<string,{pieces:Piece[]}>;sets:Record<string,{dir:string;ext:string;probe:string}>};
+
+export async function run(m:Manifest,blob:(p:string)=>ArrayBuffer,free:()=>number,results:unknown[]){
+  const items=Object.fromEntries(ids.map(id=>[id,m.items[id]!]));
+  const files:Record<string,string|ArrayBuffer>={"audio/manifest.json":JSON.stringify({...m,items})};
+  const meta=new Map<string,{codec:string;seconds:number;channels:number;file:string}>();
+  for(const {dir,ext,probe} of Object.values(m.sets)){
+    for(const p of [{file:probe,seconds:.1,lufsChannels:1},...ids.flatMap(id=>items[id]!.pieces)]){
+      const path="audio/"+dir+"/"+p.file+"."+ext;
+      const b=blob(path);
+      files[path]=b;
+      meta.set(hash(b),{codec:dir,seconds:p.seconds,channels:p.lufsChannels??1,file:p.file});
+    }
+  }
+  for(const codec of ["opus","mp3"]) for(const age of [0,15,16,60,719,720,721,-1]){
+    const faults:string[]=[];
+    const check=(ok:boolean,why:string)=>{if(!ok) faults.push(why)};
+    const capacity=free(), control=age===-1, late=control?60:age, id=control?car:siren;
+    const site=fakeSite(files), audio=new FakeAudio();
+    const page=Object.assign(new EventTarget(),{hidden:false}), input=new EventTarget();
+    Object.assign(globalThis,{document:page,window:input});
+    const sound=createSound({makeAudio:()=>audio,fetchBytes:site.fetchBytes,async decode(bytes){
+      const p=meta.get(hash(bytes));
+      if(!p || p.codec!==codec) throw Error("unsupported");
+      return new FakeBuffer(p.channels,Math.round(48000*p.seconds),48000,p.codec);
+    }});
+    const route=await sound.prepare();
+    check(route.set===(codec==="opus"?"first":"second"),"codec");
+    const {loader,player}=sound.parts();
+    if(!loader||!player) throw Error("no player");
+    await loader.idle();
+    loader.want(ids);
+    await Promise.all(ids.flatMap(k=>items[k]!.pieces.map((_,i)=>loader.demand(k,i))));
+    await loader.idle();
+    check(ids.every(k=>items[k]!.pieces.every((_,i)=>!!loader.buffer(k,i))),"preload");
+    let calls=0,release!:()=>void;
+    const pending=new Promise<void>(r=>{release=r});
+    const native=audio.resume.bind(audio);
+    audio.resume=async()=>{
+      calls++;
+      if(calls===2) return pending;
+      await native();
+      if(calls===3) release();
+    };
+    check(sound.sitDown(),"sit");
+    const stop=watchSeatVisibility(()=>true,sound.visibility);
+    await settle();
+    const ctx=ctxOf(seed), world=emptyWorld(config,seed,"live");
+    initRoom(world,ctx);
+    const hand=sirenHands(seed,config.game.phases)[0]!;
+    const t=control?carTicks(seed,300*hz,hz)[0]!:1000;
+    const records:{hand:number;startTick:number}[]=[];
+    streetDoor({sirenDue:()=>{records.push({hand,startTick:world.tick});return true},sirensOf:()=>records});
+    world.tick=t-2;
+    addSound(world,{id:bed,key:bed,loop:true,source:"room"});
+    world.tick++;
+    const draw=()=>player.sync(world);
+    draw();
+    audio.advance(1);
+    const sources=(k:string)=>audio.starts.filter(s=>items[k]!.pieces.some((_,i)=>loader.buffer(k,i)===s.buffer));
+    const room=sources(bed)[0];
+    if(late){
+      for(const hidden of [true,false]){
+        page.hidden=hidden;
+        page.dispatchEvent(new Event("visibilitychange"));
+        await settle();
+      }
+      check(calls===2 && audio.state==="suspended","pending");
+    }
+    const write=(n:number)=>{
+      world.tick=t+n;
+      world.game.happenings=!control && !n?[{kind:"hand_started",tick:t,hand,dealer:"player",blind:1} as never]:[];
+      stepStreet(world,world.tick,ctx);
+      if(control&&!n){
+        world.hands.presses=["watch.help"];
+        stepWatch(world,ctx);
+        world.hands.presses=[];
+      }
+      world.tick++;
+    };
+    for(let i=0;i<=late;i++){write(i);if(late)draw()}
+    const rows=()=>world.sound.events.filter(r=>r.id===id);
+    const play=rows()[0]!;
+    check(ctx.clock.tickHz===hz && records.length===Number(!control) && play?.tick===t && play.key===id &&
+      play.kind==="sound" && !play.loop && play.gain===1 && play.rate===1 && (control||play.take===0) &&
+      rows().filter(r=>r.action==="play").length===1,"writer");
+    if(control) check(world.sound.events.some(r=>r.id===watch),"watch row");
+    if(late){
+      check(audio.currentTime===1 && !sources(id).length && !sources(watch).length,"frozen");
+      input.dispatchEvent(Object.defineProperty(new Event("pointerdown"),"isTrusted",{value:true}));
+      await settle();
+    }
+    check(audio.state==="running" && calls===(late?3:1),"resume");
+    draw();draw();
+    const source=sources(id)[0],gain=source?.outputs[0] as FakeGain|undefined;
+    const pan=gain?.outputs.find(p=>p instanceof FakePanner) as FakePanner|undefined;
+    const expectedStart=!control && late<720, target=late>15?late/hz:0;
+    const expectedPan=rows().at(-1)?.at,at=pan?.at??null;
+    const offset=source?.started?.offset??null,level=gain?.gain.value??null;
+    const lateRows=player.stats().lateRows;
+    check(sources(id).length===Number(expectedStart),"start count");
+    if(expectedStart && source){
+      check(offset===target && source.started?.when===1 && !source.loop && source.reaches(audio.destination),"seek/connection");
+      check(source.buffer===loader.buffer(siren,0) && source.buffer?.duration===12 &&
+        Math.abs((level??0)-10**((-43+14.9)/20))<1e-8,"take/gain");
+      check(same(at,expectedPan) && same(play.at,streetPath.from),"initial pan");
+    }
+    if(control) check(!sources(watch).length && [car,watch].every(k=>lateRows.some(r=>r.id===k && r.why==="came too late")),"unrelated late");
+    if(late>=720) check(lateRows.some(r=>r.id===siren && r.intoSeconds===late/hz),"end gate");
+    for(let n=late+1;n<=late+6;n++){write(n);audio.advance(1/hz);draw()}
+    draw();
+    if(expectedStart && source && late+6<720) check(!same(at,pan?.at) && same(pan?.at,rows().at(-1)?.at),"movement");
+    check(sources(id).length<=1 && rows().filter(r=>r.action==="play").length===1,"duplicate");
+    check(!!room && room===sources(bed)[0] && sources(bed).length===1 && room.stopped===null &&
+      room.reaches(audio.destination) && (player.master as FakeGain).gain.calls.filter(c=>c.kind==="ramp"&&c.value>0).length===1,"bed/master");
+    results.push({codec,id,age:late,capacity,hand,t,route,asked:site.asked,play,calls,offset,level,at,expectedPan,
+      next:pan?.at??null,expectedNext:rows().at(-1)?.at,sets:rows().length-1,starts:sources(id).length,lateRows,faults});
+    stop();sound.standUp();streetDoor(null);
+  }
+}
