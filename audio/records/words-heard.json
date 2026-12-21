@@ -84313,6 +84313,118 @@
    "model": "medium.en",
    "when": "Dec 21, 2026, 11:28 AM MT",
    "file": "audio/voice/cuts/F1.14.wav"
+  },
+  "d673064da36c002ee9e1ea28f655c0d31192687d60e00470e43a0e307ff3fb50:small.en": {
+   "text": "Ahem.",
+   "words": [
+    {
+     "w": "Ahem.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.557
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:31 AM MT",
+   "file": "audio/voice/source/F1.10.take1.wav"
+  },
+  "0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e:small.en": {
+   "text": "ahem",
+   "words": [
+    {
+     "w": "ahem",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.54
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:31 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.10.take1/F1.10.wav"
+  },
+  "d673064da36c002ee9e1ea28f655c0d31192687d60e00470e43a0e307ff3fb50:medium.en": {
+   "text": "Ahem.",
+   "words": [
+    {
+     "w": "Ahem.",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.561
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:31 AM MT",
+   "file": "audio/voice/source/F1.10.take1.wav"
+  },
+  "0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e:medium.en": {
+   "text": "Ahem.",
+   "words": [
+    {
+     "w": "Ahem.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.563
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:31 AM MT",
+   "file": "audio/voice/cuts/F1.10.wav"
+  },
+  "08b4bbafc18df98cb73d4799752f330218f7b9e4697958bda896ea9a577e614a:small.en": {
+   "text": "Ugh...",
+   "words": [
+    {
+     "w": "Ugh...",
+     "start": 0,
+     "end": 1.46,
+     "p": 0.435
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:33 AM MT",
+   "file": "audio/voice/source/F1.46.take1.wav"
+  },
+  "67e17a949cbe157ea525754df2a9c9578be25dde7d5f673ec412abefef685f11:small.en": {
+   "text": "Ahh...",
+   "words": [
+    {
+     "w": "Ahh...",
+     "start": 0,
+     "end": 1.4,
+     "p": 0.265
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:33 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.46.take1/F1.46.wav"
+  },
+  "08b4bbafc18df98cb73d4799752f330218f7b9e4697958bda896ea9a577e614a:medium.en": {
+   "text": "Sigh...",
+   "words": [
+    {
+     "w": "Sigh...",
+     "start": 0,
+     "end": 1.4,
+     "p": 0.571
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:33 AM MT",
+   "file": "audio/voice/source/F1.46.take1.wav"
+  },
+  "67e17a949cbe157ea525754df2a9c9578be25dde7d5f673ec412abefef685f11:medium.en": {
+   "text": "Sigh...",
+   "words": [
+    {
+     "w": "Sigh...",
+     "start": 0,
+     "end": 1.36,
+     "p": 0.557
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:33 AM MT",
+   "file": "audio/voice/cuts/F1.46.wav"
   }
  },
  "rows": {
@@ -117088,6 +117200,78 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 21, 2026, 11:28 AM MT"
+  },
+  "F1.10": {
+   "id": "F1.10",
+   "piece": "rest9",
+   "take": "F1.10.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.10.take1.wav",
+    "start": 0.09,
+    "end": 0.86
+   },
+   "sha256": "0e4e6ee25da8a3cb",
+   "first": {
+    "model": "small.en",
+    "heard": "ahem",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ahem"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 21, 2026, 11:31 AM MT"
+  },
+  "F1.46": {
+   "id": "F1.46",
+   "piece": "rest9",
+   "take": "F1.46.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.46.take1.wav",
+    "start": 0.04,
+    "end": 1.46
+   },
+   "sha256": "67e17a949cbe157e",
+   "first": {
+    "model": "small.en",
+    "heard": "Ahh...",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ahh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 21, 2026, 11:33 AM MT"
   }
  }
 }

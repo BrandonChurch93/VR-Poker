@@ -12,7 +12,8 @@ import { ballImpact, rememberImpact } from "./impact-at";
 import type { HandSide, Inputs, Pose, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { HEAD_GATE_LEAN } from "../hands/head-ball";
-import { add, dot, len, rot, scale, sub } from "../hands/math";
+import { add, dot, len, qMul, rot, scale, sub } from "../hands/math";
+import { isBodied } from "../hands/reach";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
 import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
@@ -1280,13 +1281,18 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           // Sal's bald top from his sides, or his sides from his bald top, likewise (./clipzone.ts; B11136).
           // Clippers that are only near him (HEAD_REACH_M) cut nothing: B3301 (4).
           const centreZone = man !== null ? zoneOf(man, world, here) : null;
-          const atHair = man !== null && centreZone !== null && (centreZone === "mustache" || atHairOf(world, man, here));
-          // The gate and all motion measurements stay at the held centre.
-          // Only the paint and the side of an accepted cut use the teeth.
-          const face = atHair && man === "Sal" && world.shop?.hair?.salBald &&
+          const inReach = man !== null && centreZone !== null && (centreZone === "mustache" || atHairOf(world, man, here));
+          // B16871: keep acquisition and stroke measurements at the held
+          // centre. A settled player's cutting face can straddle a paint seam.
+          const physical = inReach && mem.on.has(id) && settled &&
+            ((man === "Donnie" && (centreZone === "skin" || centreZone === "mullet")) ||
+             (man === "Sal" && world.shop?.hair?.salBald && (centreZone === "skin" || centreZone === "sides"))) &&
+            playerClippers(world, inputs, side, thing);
+          const face = physical && (man === "Sal" || man === "Donnie") ? paintedEdge(world, man, thing) : inReach && man === "Sal" && world.shop?.hair?.salBald &&
             (centreZone === "skin" || centreZone === "sides") && mem.on.has(id)
             ? salToothContact(world, here, heldPose(side, thing), world.hands.more?.[side]?.thing) : null;
-          const zone = face?.zone ?? centreZone;
+          const zone = face?.zone ?? (physical ? null : centreZone);
+          const atHair = inReach && zone !== null;
           const cameToHair = atHair && !mem.zoneAt.has(id);
           const was = mem.zoneAt.get(id);
           const toOtherPart = atHair && man !== null && zone !== null && was !== undefined && toAnotherPart(man, was, zone);
@@ -1445,7 +1451,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
               const contact = { item: "clippers", kind: "cut", man, zone } as const;
               if (drawnThen !== FAR && drawnThen !== null && man === "Donnie" && zone === "mullet") {
                 // Equal thirds of the hanging hair in node X, as in faces/hair.ts.
-                const x = inHeadsAxes(drawnThen, here)[0] + donnieHead.middleOwn[0]!;
+                const x = (face?.own ?? inHeadsAxes(drawnThen, here))[0] + donnieHead.middleOwn[0]!;
                 const { min, max } = DONNIE_MULLET_BOX_M;
                 const dx = x - (min[0] + max[0]) / 2;
                 out.push({ ...contact, [DONNIE_PATCH]: Math.abs(dx) < (max[0] - min[0]) / 6 ? 1 : dx < 0 ? 2 : 4 });
@@ -1750,6 +1756,53 @@ const clipSize = kindOf("clippers").size;
 const clipMM = clipSize[2] / 103;
 export const CLIPPERS_FACE_M: Vec3 = [-1.5 * clipMM, 9 * clipMM - clipSize[1] / 2, clipSize[2] / 2];
 export const CLIPPERS_HALF_THICKNESS_M = 3 * clipMM;
+
+// Only a coherent, seated hand has supplied a cutting orientation. A legacy
+// grip point by itself says nothing about which way the teeth face. Compare
+// wrist-local and room turns up to sign, allowing pose rounding only.
+const playerClippers = (w: Readonly<World>, input: Readonly<Inputs> | undefined, side: HandSide, tool: Thing): boolean => {
+  const raw = input?.hands?.[side], h = w.hands[side], m = w.hands.more?.[side];
+  if (!raw?.tracked || !h.tracked || raw.holds !== tool.id || isBodied(raw) || w.hands.more?.bodyWithHead ||
+      input?.stereoView !== undefined || tool.where !== "hand" || tool.heldBy !== side ||
+      !m?.thing || !m.thingInHand || m.recovering || m.recoveryStep || m.awaitingOpen) return false;
+  const valid = (p: Pose) => isPlace(p?.p) && Array.isArray(p.q) && p.q.length === 4 &&
+    p.q.every(Number.isFinite) && Math.abs(Math.hypot(...p.q) - 1) < 1e-5;
+  if (![h.wrist, m.thing, m.thingInHand, tool, raw.wrist].every(valid)) return false;
+  if (raw.joints && !(dist(raw.wrist.p, raw.joints) <= 1e-5)) return false;
+  const q = qMul(h.wrist.q, m.thingInHand.q);
+  const same = (a: Pose) => Math.abs(q.reduce((sum, n, i) => sum + n * a.q[i]!, 0)) > 1 - 1e-6;
+  return dist(add(h.wrist.p, rot(h.wrist.q, m.thingInHand.p)), m.thing.p) < 1e-5 && same(m.thing) && same(tool);
+};
+
+// Test the table's final metal rectangle, not the casing, and never grow
+// the head by a second allowance. If a flat edge crosses several cells, take
+// one painted point nearest the face centre. A miss is not a skin event.
+const paintedEdge = (w: Readonly<World>, man: "Sal" | "Donnie", pose: Pose) => {
+  const h = drawnHeadOf(w, man, pose.p);
+  if (!h || h === FAR || outOfHead(h, pose.p, 0) <= 1 || !atHairOf(w, man, pose.p)) return null;
+  let closest = Infinity, paint: Vec3 | undefined, skin: Vec3 | undefined;
+  for (let x = -6; x <= 6; x++) for (let y = -1; y <= 1; y++) {
+    const dx = x / 6 * CLIPPERS_HALF_EDGE_M, dy = y * CLIPPERS_HALF_THICKNESS_M;
+    const at = add(pose.p, rot(pose.q, add(CLIPPERS_FACE_M, [dx, dy, 0])));
+    const own = inHeadsAxes(h, at);
+    // The hanging mullet has its own geometry beyond the scalp. Do not
+    // give its box the centre test's 60 mm allowance a second time.
+    const inMullet = man === "Donnie" && own.every((v, i) => {
+      const n = v + donnieHead.middleOwn[i]! - (i === 2 ? DONNIE_HEAD_NODE_Z_M : 0);
+      return n >= DONNIE_MULLET_BOX_M.min[i]! && n <= DONNIE_MULLET_BOX_M.max[i]!;
+    });
+    if (!inMullet && outOfHead(h, at, 0) > 1) continue;
+    if (man === "Sal" && salsPartAt(own, h.halfM) === "bald") continue;
+    if (!inMullet && !hairAt(man, man === "Sal" ? "grey" : "hair", own, h.halfM)) {
+      skin ??= own;
+    } else if (dx * dx + dy * dy < closest) {
+      closest = dx * dx + dy * dy;
+      paint = own;
+    }
+  }
+  if (paint) return { own: paint, zone: man === "Sal" ? "sides" as const : "mullet" as const };
+  return skin ? { own: skin, zone: "skin" as const } : null;
+};
 
 // B11140: skin must not take grey off. Resolve a disagreement only when
 // the actual cutting end enters the head from outside and the face reads
