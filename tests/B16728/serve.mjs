@@ -5,8 +5,9 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { build } from "esbuild";
 
+const control = process.argv[2] === "fixed";
 const js = (await build({
-  entryPoints: ["tests/B16728/live.js"], write: false, bundle: true,
+  entryPoints: [control ? "tests/B16728/fixed.js" : "tests/B16728/live.js"], write: false, bundle: true,
   platform: "browser", format: "esm", define: {"import.meta.env.BASE_URL": '"/"'},
 })).outputFiles[0].contents;
 const files = new Map();
@@ -16,12 +17,12 @@ for (const path of ["manifest.json", ...["opus","mp3"].flatMap(dir =>
   files.set("/audio/"+path,data);
   console.log(path,data.length,createHash("sha256").update(data).digest("hex"));
 }
-const port = 18728;
+const port = control ? 18729 : 18728;
 const server = createServer(async(req,res)=>{
   res.setHeader("Cache-Control","no-store");
   if (req.headers.host !== "127.0.0.1:"+port) return res.writeHead(403).end();
   if (req.url==="/") return res.writeHead(200,{"Content-Type":"text/html"}).end(
-    '<button disabled>Run native handoffs</button><pre>Loading</pre><script type="module" src="/live.js"></script>');
+    '<button disabled>Run native '+(control?"fixed controls":"handoffs")+'</button><pre>Loading</pre><script type="module" src="/live.js"></script>');
   if (req.url==="/live.js") return res.writeHead(200,{"Content-Type":"text/javascript"}).end(js);
   if (files.has(req.url)) {
     console.log("GET",req.url);
