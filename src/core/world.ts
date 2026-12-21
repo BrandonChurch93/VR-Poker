@@ -1109,6 +1109,8 @@ export interface ShopSlice {
   /** Dealer-locked jacket hits. Pending until hit + 1; then the ordinal of the matching
    * stamped Sal dart event for the men's next step. The shop drops it on that step. */
   salDartBounces?: { id: string; hit: number; ordinal?: number }[];
+  /** A paid push owns Vince's throwing hand. Resolve this jacket hit next tick without removing the dart. */
+  vinceDartBounces?: { id: string; hit: number }[];
   returns?: ShopReturn[];
   kept?: VinceKept[];
   taken?: string[];

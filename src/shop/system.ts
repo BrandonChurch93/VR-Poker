@@ -54,6 +54,8 @@ import { cigarStep, newCigarMemory } from "./cigar";
 import { askCatch, CATCH, newStickMemory, salDartAwayTick, STICK, sticksStep } from "./stuck";
 import { coinsStep, newCoinMemory, writeCoins } from "./coins";
 import { gestureFree, handFree } from "../scenes/men/gesture";
+import { PUSH_KINDS } from "../scenes/men/reach";
+import { stepsOnMove } from "../scenes/table/onmove";
 import { serveAfterOf } from "./serveafter";
 import { TAKE_ACTIONS } from "../scenes/table/handsteps";
 import { askBallCatch, ballCatchHand, ballHitAt, ballStep, newBallMemory, type FeltKinds } from "./ballback";
@@ -404,7 +406,7 @@ const canUse = (engine: ShopEngine, action: ItemUseAction): boolean =>
  * or it bounces off his jacket")? Sal's catching hand is the men's own choice (src/scenes/men/catch.ts): his left
  * while his right takes money (handsteps.ts, TAKE_ACTIONS), his right at any other time; that hand is free as the
  * men say (gesture.ts, handFree: no cards held in his left, nothing carried in it). With none free the dart is not
- * asked of the table: it bounces off him as it does off a man who catches nothing. Vince's catch is as it was.
+ * asked of the table: it bounces off him as it does off a man who catches nothing. Vince's push is checked below.
  */
 const dartHandFree = (world: Readonly<World>, man: ManName, tick: number, config: ShowcaseConfig, queue: ShopEngine["buying"]["queue"]): boolean => {
   if (man !== "Sal") return true;
@@ -436,6 +438,22 @@ const dartHandFree = (world: Readonly<World>, man: ManName, tick: number, config
   // same with 13, 25, 36 and 44 ticks and steps of 183, 175, 170 and 124 mm.)
   if (serveAfterOf(world.things.list, tick) !== null) return false;
   return handFree(s, "R");
+};
+
+// G3.05 uses R for both the catch and the return. A push (men/reach)
+// owns that same hand through letGo inclusive. Neither cards in L nor a
+// betting phase alone can turn a catch into a bounce.
+const pushingThroughThrow = (world: Readonly<World>, caught: number, hz: number): boolean => {
+  const v = world.men.Vince;
+  const thrown = caught + Math.max(1, Math.round(CATCH.holdSeconds * hz));
+  if (v.actionSince > caught || v.actionUntil <= thrown) return false;
+  return world.things.list.some(t => {
+    if (t.kind !== "stack" || t.owner !== null || t.data.spot !== "pot" || t.data.mvSeat !== "Vince" ||
+        t.data.mvAction !== v.action || t.data.mvSince !== v.actionSince || t.data.mvAlone === true) return false;
+    const on = stepsOnMove(world.things.list, t);
+    return !!on && !on.alone && PUSH_KINDS.has(on.move.kind) && on.move.cutAt === null &&
+      on.steps.touch <= caught && on.steps.letGo >= thrown;
+  });
 };
 
 /**
@@ -909,6 +927,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       noiseMemory = newNoiseMemory();
       stickMemory = newStickMemory();
       delete world.shop.salDartBounces;
+      delete world.shop.vinceDartBounces;
       coinMemory = newCoinMemory();
       writeCoins(world.shop, coinMemory);
       ballMemory = newBallMemory();
@@ -939,6 +958,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // preceding step are due below; a new contact has its own id and tick.
       let dealerHits = world.shop.salDartBounces;
       if (dealerHits) delete world.shop.salDartBounces;
+      let vinceHits = world.shop.vinceDartBounces;
+      if (vinceHits) delete world.shop.vinceDartBounces;
       if (world.shop.peanutReplies) delete world.shop.peanutReplies;
       if (world.shop.peanutHit) delete world.shop.peanutHit;
       let returnId: string | null = null;
@@ -952,6 +973,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       for (const h of world.game.happenings) {
         if (h.kind === "night_started" && safeTick > 0) {
           dealerHits = undefined;
+          vinceHits = undefined;
           answers.clear();
           delete world.shop.salBareFeltAt;
           delete world.shop.salHairTossAt;
@@ -1063,6 +1085,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
                 s.actionSince <= safeTick + 1 && s.actionUntil > away && s.busyUntil !== null && s.busyUntil > away) {
               (world.shop.salDartBounces ??= []).push({ id: thrown.thing, hit: safeTick });
               // As with a refused stick, no second request on the rebound.
+              stickMemory.refused.add(thrown.thing);
+            } else if (thrown.man === "Vince" && pushingThroughThrow(world, safeTick + 1, engine.config.clock.tickHz)) {
+              (world.shop.vinceDartBounces ??= []).push({ id: thrown.thing, hit: safeTick });
               stickMemory.refused.add(thrown.thing);
             } else askCatch(stickMemory, thrown.thing, thrown.man);
           }
@@ -1215,6 +1240,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       if (!gate.nightOver) {
         for (const c of darts.caught) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName, caught: true });
         for (const c of darts.missed) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName });
+        // Same clock as a failed catch. No table request, held dart or
+        // board credit. Never substitute a different order for this one.
+        if (vinceHits) for (const b of vinceHits) {
+          if (b.hit + 1 !== safeTick) continue;
+          const order = orderUidOfThing(b.id);
+          if (order && world.things.list.some(t => t.id === b.id && t.kind === "dart" && t.data.bought === order))
+            giveUse(engine, { item: "darts", kind: "throw_at_man", man: "Vince" }, b.id, b.id);
+        }
         // Same clock and use as a missed catch, without ever naming this id
         // to the table for removal. A debounced hit has no body event to skip.
         if (dealerHits) for (const b of dealerHits) {
