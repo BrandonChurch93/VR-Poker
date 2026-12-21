@@ -1,0 +1,64 @@
+
+ RUN  v4.1.12 .
+
+stdout | tests/B16805/Thursday.test.ts > blocks prefetch itself and observes real pool exclusion, not an artificial held play
+{"mode":"network","target":"D1.42","firstNotice":null,"gameTicks":[0,420,600,720,780],"selected":[[882,"D1.15","D1.m05",877],[1084,"D1.16","D1.m05",877],[1155,"D1.17","D1.m05",877]],"notes":[{"tick":877,"moment":"","note":"passed over, not loaded yet: D1.m07; the exchange or story is drawn from the others"}],"trace":[{"tick":-1,"id":"D1.42","event":"fetch"},{"tick":-1,"id":"D1.43","event":"fetch"},{"tick":-1,"id":"D1.43","event":"bytes"},{"tick":-1,"id":"D1.43","event":"decode"},{"tick":-1,"id":"D1.43","event":"decoded"},{"tick":-1,"id":"D1.44","event":"fetch"},{"tick":-1,"id":"D1.44","event":"bytes"},{"tick":-1,"id":"D1.44","event":"decode"},{"tick":-1,"id":"D1.44","event":"decoded"},{"tick":954,"id":"D1.42","event":"release"},{"tick":954,"id":"D1.42","event":"bytes"}],"points":[{"tick":882,"state":"waiting","ready":false,"waiting":0,"speaking":["D1.15"]},{"tick":953,"state":"waiting","ready":false,"waiting":0,"speaking":["D1.15"]},{"tick":954,"state":"fetched","ready":true,"waiting":0,"speaking":["D1.15"]},{"tick":1028,"state":"fetched","ready":true,"waiting":0,"speaking":["D1.15"]},{"tick":1093,"state":"fetched","ready":true,"waiting":0,"speaking":["D1.16"]}],"waits":0,"peak":95.94561767578125}
+
+ ✓ |unit| tests/B16805/Thursday.test.ts > blocks prefetch itself and observes real pool exclusion, not an artificial held play 291ms
+stdout | tests/B16805/Thursday.test.ts > distinguishes a held head from a queued successor and a warm start on the same event ticks
+{"mode":"warm","target":"D1.42","firstNotice":877,"gameTicks":[0,420,600,720,780],"selected":[[882,"D1.42","D1.m07",877],[1028,"D1.43","D1.m07",877],[1093,"D1.44","D1.m07",877]],"notes":[],"trace":[{"tick":-1,"id":"D1.42","event":"fetch"},{"tick":-1,"id":"D1.42","event":"bytes"},{"tick":-1,"id":"D1.42","event":"decode"},{"tick":-1,"id":"D1.42","event":"decoded"},{"tick":-1,"id":"D1.43","event":"fetch"},{"tick":-1,"id":"D1.43","event":"bytes"},{"tick":-1,"id":"D1.43","event":"decode"},{"tick":-1,"id":"D1.43","event":"decoded"},{"tick":-1,"id":"D1.44","event":"fetch"},{"tick":-1,"id":"D1.44","event":"bytes"},{"tick":-1,"id":"D1.44","event":"decode"},{"tick":-1,"id":"D1.44","event":"decoded"},{"tick":882,"id":"D1.43","event":"player.want"},{"tick":882,"id":"D1.44","event":"player.want"},{"tick":942,"id":"D1.43","event":"player.want"},{"tick":942,"id":"D1.44","event":"player.want"},{"tick":1002,"id":"D1.43","event":"player.want"},{"tick":1002,"id":"D1.44","event":"player.want"},{"tick":1028,"id":"D1.44","event":"player.want"}],"points":[{"tick":882,"state":"loaded","ready":true,"waiting":0,"speaking":["D1.42"]},{"tick":953,"state":"loaded","ready":true,"waiting":0,"speaking":["D1.42"]},{"tick":954,"state":"loaded","ready":true,"waiting":0,"speaking":["D1.42"]},{"tick":1028,"state":"loaded","ready":true,"waiting":0,"speaking":["D1.43"]},{"tick":1093,"state":"loaded","ready":true,"waiting":0,"speaking":["D1.44"]}],"waits":0,"peak":95.98590087890625}
+
+ × |unit| tests/B16805/Thursday.test.ts > distinguishes a held head from a queued successor and a warm start on the same event ticks 123ms
+   → expected [ …(3) ] to deeply equal [ …(3) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16805/Thursday.test.ts > distinguishes a held head from a queued successor and a warm start on the same event ticks
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    [
+      882,
+      "D1.42",
+      "D1.m07",
+-     882,
++     877,
+    ],
+    [
+      1028,
+      "D1.43",
+      "D1.m07",
+-     882,
++     877,
+    ],
+    [
+      1093,
+      "D1.44",
+      "D1.m07",
+-     882,
++     877,
+    ],
+  ]
+
+ ❯ run tests/B16805/Thursday.test.ts:181:20
+    179|     return;
+    180|   }
+    181|   expect(selected).toEqual(ids.map((id,i) => [due+[0,146,211][i], id, …
+       |                    ^
+    182|   expect(waits).toBe(mode === "held" ? hold : 0);
+    183|   expect(trace.filter(e => e.id === target && e.event === "decoded")).…
+ ❯ tests/B16805/Thursday.test.ts:219:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  10:32:36
+   Duration  3.55s (transform 2.31s, setup 0ms, import 2.97s, tests 416ms, environment 0ms)
+
+vitest=1
+tsc=0
