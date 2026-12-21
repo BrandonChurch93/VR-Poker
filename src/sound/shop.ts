@@ -2,7 +2,7 @@ import { valueAt } from "../core/random";
 import type { Ctx, World } from "../core/world";
 import type { ShopSoundHook } from "../shop/catalog";
 import { impactAt } from "../shop/impact-at";
-import { SOUND } from "./book";
+import { SOUND, soundingSpanOf } from "./book";
 import { gainOfDb, trimDbOf } from "./levels";
 import { forceOfSpeed, gainOfForce, indexOf, pieceOfForce, rankedOf } from "./log";
 import { TUNING } from "./tuning";
@@ -27,7 +27,14 @@ export const shopPlayback = (ctx: Ctx) => (world: World, hook: ShopSoundHook, sp
   const spreadDb = (ctx.random.stream(`sound.level.${id}`).next() * 2 - 1) * TUNING.levelSpreadDb;
   const nominal = force === undefined ? 1 : gainOfForce(force);
   const gain = Math.min(1, nominal * gainOfDb(spreadDb + trimDbOf(id, ctx.config.mix)));
-  return { take, gain: Math.round(gain * 1e6) / 1e6 };
+  const play = { take, gain: Math.round(gain * 1e6) / 1e6 };
+  // Contact is now, but one splash has 980 ms of quiet before the water.
+  // Keep 80 ms of lead like its partner. Seek in the chosen cut, never move the action.
+  if (id === "tonic.splash") {
+    const start = soundingSpanOf(id, take)?.start ?? 0;
+    if (start > 0.08) return { ...play, offsetTicks: Math.floor((start - 0.08) * ctx.clock.tickHz) };
+  }
+  return play;
 };
 
 // Only the thrown drink has both a table impact and two liquid takes.
