@@ -1,0 +1,28 @@
+
+ RUN  v4.1.12 /home/user/workspace/referee199/X15324
+
+stdout | tests/B15438/patches.test.ts > rough: existing scalp coordinates and separate paid-tool passes under two turns
+{"tier":"rough","matrix":[1.549999952316284,-2.5596627682006323e-12,-3.496303073446949e-12,0,2.5596667797486705e-12,1.5500004291528007,0.0000014104426537264736,0,3.496228914018351e-12,-0.0000014104136906722964,1.5499686002724906,0,3.7753076047419464e-13,0.2757498025894165,0.14487071001052854,1],"total":848,"firm":733,"mismatches":0,"examples":[],"chosen":[{"i":3554,"x":0.0014768849359825253,"at":[0.004309877225908723,0.23518347147861354,0.04528374749969215],"estimate":0.001490243371554015,"hair":true},{"i":3761,"x":-0.05471276119351387,"at":[-0.08130987301167733,0.21027921263359575,-0.01368281198781552],"estimate":-0.05374830516882408,"hair":true},{"i":1919,"x":0.05405474826693535,"at":[0.08316573710259287,0.19550558559051825,0.056405811661301264],"estimate":0.05236499167909217,"hair":true}]}
+
+stdout | tests/B15438/patches.test.ts > rough: existing scalp coordinates and separate paid-tool passes under two turns
+{"tier":"rough","turn":-1.22,"seen":["use.clippers.newhair.sal","use.clippers.newhair.sal","use.clippers.newhair.sal","use.clippers.skin.sal"],"masks":[1,3,7],"cuts":["play","stop","play","stop","play","stop"],"motor":["play"],"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":true,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salNewHairMask":7},"dollars":120}
+{"tier":"rough","turn":1.22,"seen":["use.clippers.newhair.sal","use.clippers.newhair.sal","use.clippers.newhair.sal","use.clippers.skin.sal"],"masks":[4,6,7],"cuts":["play","stop","play","stop","play","stop"],"motor":["play"],"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":true,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salNewHairMask":7},"dollars":120}
+
+ ✓ |unit| tests/B15438/patches.test.ts > rough: existing scalp coordinates and separate paid-tool passes under two turns 463ms
+stdout | tests/B15438/patches.test.ts > film: existing scalp coordinates and separate paid-tool passes under two turns
+{"tier":"film","matrix":[1.549999952316284,-2.5596627682006323e-12,-3.496303073446949e-12,0,2.5596667797486705e-12,1.5500004291528007,0.0000014104426537264736,0,3.496228914018351e-12,-0.0000014104136906722964,1.5499686002724906,0,3.7753076047419464e-13,0.2757498025894165,0.14487071001052854,1],"total":13169,"firm":11630,"mismatches":0,"examples":[],"chosen":[{"i":9278,"x":0.0003953639534302056,"at":[0.0026187633013014236,0.2427039136918209,-0.006715128266116352],"estimate":0.0003992021298718861,"hair":true},{"i":7562,"x":-0.05455157533288002,"at":[-0.08079319312059496,0.20669447706855315,0.033618521332271306],"estimate":-0.053414963303609654,"hair":true},{"i":8616,"x":0.05520633980631828,"at":[0.0869597663837656,0.20589189329,0.006750471055084556],"estimate":0.05481275250565522,"hair":true}]}
+
+stdout | tests/B15438/patches.test.ts > film: existing scalp coordinates and separate paid-tool passes under two turns
+{"tier":"film","turn":-1.22,"seen":["use.clippers.newhair.sal","use.clippers.newhair.sal","use.clippers.newhair.sal","use.clippers.skin.sal"],"masks":[1,3,7],"cuts":["play","stop","play","stop","play","stop"],"motor":["play"],"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":true,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salNewHairMask":7},"dollars":120}
+{"tier":"film","turn":1.22,"seen":["use.clippers.newhair.sal","use.clippers.newhair.sal","use.clippers.newhair.sal","use.clippers.skin.sal"],"masks":[4,6,7],"cuts":["play","stop","play","stop","play","stop"],"motor":["play"],"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":true,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salNewHairMask":7},"dollars":120}
+
+ ✓ |unit| tests/B15438/patches.test.ts > film: existing scalp coordinates and separate paid-tool passes under two turns 565ms
+ ✓ |unit| tests/B15438/patches.test.ts > generic script retains centre semantics without any extra keys 6ms
+ ✓ |unit| tests/B15441/strips.test.ts > Sal rough: cuts follow rest-scalp x, accumulate and reset on the original shell 151ms
+ ✓ |unit| tests/B15441/strips.test.ts > Sal film: cuts follow rest-scalp x, accumulate and reset on the original shell 737ms
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  04:04:58
+   Duration  6.19s (transform 2.72s, setup 0ms, import 3.94s, tests 1.92s, environment 0ms)
+
