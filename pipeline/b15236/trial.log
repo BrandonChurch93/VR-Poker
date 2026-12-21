@@ -1,0 +1,47 @@
+
+ RUN  v4.1.12 /home/user/workspace/lighter15222
+
+stdout | pipeline/b15236/crown.test.ts > rest control through next turn
+CROWN {"hit":false,"deal":596,"until":884,"target":[-0.632281057371724,1.3643247156565161,0.1557086735685112],"required":0.9197950925881486,"maxLean":1.1102230246251565e-16,"arm":0.4407096549884062,"drawn":0.4407096549884062,"speed":0,"peakHead":0,"path":[[596,3.9523761560840343,-0.4766830930756116,null],[604,3.9515011734432433,-0.47500259278010465,null],[612,3.936483119273801,-0.4386327153855321,null],[620,3.92330853863928,-0.3586632608343702,null],[628,3.987446165519789,-0.2949142612506956,null],[636,4.029955520984509,-0.2809904157897054,null],[644,4.029201307974811,-0.27961699628761666,null],[652,4.0278908754076586,-0.2789279400701825,null],[660,4.026625749283045,-0.27822885846124384,null],[668,4.025523448854217,-0.27755639736509496,null],[676,4.0242152762208026,-0.2768640883311412,null],[684,4.029269314094536,-0.29253460271141485,null],[692,4.063126993687706,-0.38751320920505833,null],[700,4.074808506551467,-0.47396404520509916,null]],"heard":[],"sent":[],"sounds":[],"lines":[],"spans":[{"from":600,"to":880,"state":"idle/none/false/open_round/////now"},{"from":884,"to":960,"state":"look at his cards/held/false/open_round/////1042"},{"from":964,"to":980,"state":"idle/held/true/open_round/////1042"},{"from":984,"to":1180,"state":"idle/held/true/turn/////1240"},{"from":1184,"to":1336,"state":"idle/held/true/turn/////1359"}],"firstFree":-1,"starts":[],"start":-1,"due":-1,"back":-1,"sweep":[],"maxError":0,"end":4624,"next":5879,"ledger":2,"presses":[[292,"shortcut:1060:4:1:5:ante:a"],[1181,"shortcut:1060:4:1:11:turn:a"],[1903,"shortcut:1060:4:1:16:draw:d"],[2688,"shortcut:1060:4:1:21:turn:a"],[3490,"shortcut:1060:4:1:26:show:s"],[5024,"shortcut:1060:4:2:36:ante:a"]],"outcome":[{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":3879,"hand":1},{"kind":"pot_pushed","to":["You"],"tick":4485,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":320,"Vince":160,"Sal":160},"tick":4624,"hand":1}],"faults":[]}
+
+stdout | pipeline/b15236/crown.test.ts > seated left controller on Vince's hair while Sal deals
+CROWN {"hit":true,"deal":596,"until":884,"target":[-0.632281057371724,1.3643247156565161,0.1557086735685112],"required":0.9197950925881486,"maxLean":0.3797951067089859,"arm":0.5399999858791715,"drawn":0.5167905887735379,"speed":1.020048986935059,"peakHead":0.47474386573519206,"path":[[596,3.9523761560840343,-0.4766830930756116,null],[604,3.4235101567657664,-0.3887363866346768,null],[612,2.8787334525790906,-0.27467756987992464,null],[620,2.3237175679583437,-0.14198354295390503,null],[628,1.8349747005346773,-0.039876385970090744,null],[636,1.3667400727119436,0.026735857791361714,null],[643,0.9853938025880902,0.08100280757618926,"face"],[644,0.9395026838290633,0.08899999999999994,"face"],[645,0.9395046739001469,0.08899938005620212,"face"],[646,0.9395046739001469,0.08899938005620212,"face"],[647,0.9395046739001469,0.08899938005620212,"face"],[648,0.9397325937201826,0.08934069505530451,"face"],[649,0.9396130898069331,0.08939317571765995,"face"],[650,0.9392647402920419,0.08954613526011114,"face"],[651,0.9387019271376995,0.08979320361548386,"face"],[652,0.9381769876675408,0.09047864855728174,"face"],[653,0.937226528793447,0.090895761097873,"face"],[654,0.9361009040402559,0.09138947263600318,"face"],[655,0.9348127062372318,0.09195412917466465,"face"],[656,0.9336274562589143,0.0929386413183734,"face"],[657,0.9772104965241574,0.08631599690004156,"face"],[660,1.1211320991626361,0.06813391722720628,null],[668,1.5755946339794267,0.021161057708715257,null],[676,2.0887579516071124,-0.030906505109450366,null],[684,2.6227276080844444,-0.08321901778049563,null],[692,3.166757826190882,-0.13562003751412524,null],[700,3.7155482673664033,-0.18621200673490068,null]],"landing":{"tick":645,"up":0.08899938005620212,"radius":0.9395046739001469,"dealer":"deal","stage":"before_draw","real":[-0.632281057371724,1.3643247156565161,0.1557086735685112]},"heard":[{"tick":645,"by":"touch","what":"hair_ruffle.Vince"}],"sent":[{"event":"hands.hair.vince","man":"Vince","moment":"H1.m14","raisedTick":645,"dispatchedTick":645,"givenTick":646}],"sounds":[["hair.ruffle","Vince"]],"lines":[690],"spans":[{"from":600,"to":644,"state":"idle/none/false/open_round/////now"},{"from":648,"to":880,"state":"idle/none/false/open_round/H1.14/645//1031/now"},{"from":884,"to":960,"state":"look at his cards/held/false/open_round/H1.14/645//1031/1042"},{"from":964,"to":980,"state":"idle/held/true/open_round/H1.14/645//1031/1042"},{"from":984,"to":1164,"state":"idle/held/true/turn/H1.14/645/984/1031/1240"},{"from":1168,"to":1180,"state":"idle/held/true/turn/////1240"},{"from":1184,"to":1336,"state":"idle/held/true/turn/////1359"}],"firstFree":964,"starts":[984],"start":984,"due":1240,"back":1168,"sweep":[[-0.05699997138578161,0.1550000004511426,0.0859999423350881],[-0.05667390072559271,0.15638899120124836,0.08204051355769985],[-0.05577983808968641,0.16013740004845983,0.07118401716309847],[-0.054444000550405436,0.1653098687295049,0.05496313193549497],[-0.05279261117071328,0.17038974611556648,0.03491054155361124],[-0.05095189044494744,0.1735681767460442,0.012558901515932919],[-0.04904806734942303,0.17356818194612894,-0.010559057658107107],[-0.04720735455990672,0.1703897702547804,-0.03291067381076738],[-0.04555597190691056,0.16530989425811973,-0.05296326518290828],[-0.04422013951218697,0.1601374258780613,-0.0691841503927347],[-0.0433260780728986,0.15638901571169,-0.0800406480806026],[-0.04300000852044686,0.15500002486984857,-0.0840000766099191],[-0.04300000852044698,0.15500002486984846,-0.08400007660991882]],"maxError":8.235335540514888e-8,"end":4624,"next":5879,"ledger":2,"presses":[[292,"shortcut:1060:4:1:5:ante:a"],[1181,"shortcut:1060:4:1:11:turn:a"],[1903,"shortcut:1060:4:1:16:draw:d"],[2688,"shortcut:1060:4:1:21:turn:a"],[3490,"shortcut:1060:4:1:26:show:s"],[5024,"shortcut:1060:4:2:36:ante:a"]],"outcome":[{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":3879,"hand":1},{"kind":"pot_pushed","to":["You"],"tick":4485,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":320,"Vince":160,"Sal":160},"tick":4624,"hand":1}],"faults":[]}
+
+ ❯ pipeline/b15236/crown.test.ts (2 tests | 2 failed) 16040ms
+   × rest control through next turn 8277ms
+   × seated left controller on Vince's hair while Sal deals 7304ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  pipeline/b15236/crown.test.ts > rest control through next turn
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ pipeline/b15236/crown.test.ts:151:1
+    149| }
+    150| let rest:ReturnType<typeof run>;
+    151| it("rest control through next turn",()=>{rest=run();expect(rest.heard)…
+       | ^
+    152| it("seated left controller on Vince's hair while Sal deals",()=>{
+    153|   const h=run(rest.target);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  pipeline/b15236/crown.test.ts > seated left controller on Vince's hair while Sal deals
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ pipeline/b15236/crown.test.ts:152:1
+    150| let rest:ReturnType<typeof run>;
+    151| it("rest control through next turn",()=>{rest=run();expect(rest.heard)…
+    152| it("seated left controller on Vince's hair while Sal deals",()=>{
+       | ^
+    153|   const h=run(rest.target);
+    154|   for(const r of [rest,h]){
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  02:39:01
+   Duration  20.07s (transform 3.10s, setup 0ms, import 3.87s, tests 16.04s, environment 0ms)
+
