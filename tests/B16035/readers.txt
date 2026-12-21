@@ -1,0 +1,20 @@
+Before 15931785216 2026-12-21 09:17:55.130012+00:00
+PGID 7555
+{
+  "notice": "LATE RECORD; address process exit 124",
+  "results": [
+    {
+      "status": "pass",
+      "detail": "FILMING.md holds all 10: how to run `capture` at the film tier, the camera interface, a line, a gag, a hand of chosen cards, a thing bought and used, the measured cost of a frame at 1920x1080, the measured cost of a frame at 3840x2160, what is MEASURED, what is UNKNOWN"
+    },
+    {
+      "status": "pass",
+      "detail": "36 of 36 addresses of FILMING.md play: each read by the page's own reader and started by the game's own start, stepped by ticks with no browser (tools/lib/gate-plays.ts); among them a line, a gag, a hand of chosen cards, a thing bought and a thing used"
+    },
+    {
+      "status": "pass",
+      "detail": "all 9 review parameters have an example: tier, seed, preset, cards, line, gag, captions, stats, view"
+    }
+  ]
+}
+After 15931777024 2026-12-21 09:17:56.346405+00:00 wall 1.2163486469999043 exit 0

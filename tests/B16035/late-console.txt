@@ -1,0 +1,41 @@
+  PID  PGID   SID COMMAND
+ 6953  6953  6906 timeout
+ 6955  6953  6906 bash
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+PLAYS  ?mode=capture&tier=film&w=1920&h=1080&preset=hand.whole&seed=1987&captions=0: preset hand.whole, seed 1987
+PLAYS  ?mode=capture&tier=film&w=1920&h=1080&preset=hand.deal&line=E2.02&captions=0: preset hand.deal, seed 1987; line E2.02 said at tick 4026
+PLAYS  ?preset=night.first: preset night.first, seed 1987
+PLAYS  ?preset=night.later: preset night.later, seed 1987
+PLAYS  ?preset=night.later-after-bust: preset night.later-after-bust, seed 1987
+PLAYS  ?preset=hand.ante: preset hand.ante, seed 1987
+PLAYS  ?preset=hand.deal: preset hand.deal, seed 1987
+PLAYS  ?preset=hand.before-draw: preset hand.before-draw, seed 1987
+PLAYS  ?preset=hand.draw: preset hand.draw, seed 1987
+PLAYS  ?preset=hand.after-draw: preset hand.after-draw, seed 1987
+PLAYS  ?preset=hand.showdown: preset hand.showdown, seed 1987
+PLAYS  ?preset=hand.pot: preset hand.pot, seed 1987
+PLAYS  ?preset=hand.whole: preset hand.whole, seed 1987
+PLAYS  ?preset=review.hand: preset review.hand, seed 27
+PLAYS  ?preset=keys.offer: preset keys.offer, seed 3
+PLAYS  ?preset=keys.hand: preset keys.hand, seed 3
+PLAYS  ?preset=shop.card.in-hand: preset shop.card.in-hand, seed 1987
+PLAYS  ?preset=shop.card.held: preset shop.card.held, seed 1987
+PLAYS  ?preset=shop.card.where-it-lies: preset shop.card.where-it-lies, seed 1987
+PLAYS  ?preset=show.things: preset show.things, seed 1987
+PLAYS  ?preset=hand.deal&line=E2.02: preset hand.deal, seed 1987; line E2.02 said at tick 4026
+PLAYS  ?preset=night.later&line=A1.01&captions=0: preset night.later, seed 1987; line A1.01 said at tick 0
+PLAYS  ?preset=hand.before-draw&cards=As,Ks,Qs,Js,10s: preset hand.before-draw, seed 1987; cards 10s 11s 12s 13s 14s dealt to the player by tick 4417
+PLAYS  ?preset=night.first&seed=1987&cards=As,Kd,10h,9c,2s: preset night.first, seed 1987; cards 10h 13d 14s 2s 9c dealt to the player by tick 4027
+PLAYS  ?gag=buy.card: preset night.first, seed 1987; gag buy.card: 1 presses taken, its event raised
+PLAYS  ?gag=buy.short: preset night.first, seed 1987; gag buy.short: 5 presses taken, its event raised
+PLAYS  ?gag=buy.again: preset night.first, seed 1987; gag buy.again: 2 presses taken, its event raised
+PLAYS  ?gag=buy.lighter: preset night.first, seed 1987; gag buy.lighter: 1 presses taken, its event raised
+PLAYS  ?preset=shop.lighter: preset shop.lighter, seed 1987; gag buy.lighter: 1 presses taken, its event raised
+PLAYS  ?preset=night.later&gag=buy.flare: preset night.later, seed 1987; gag buy.flare: 1 presses taken, its event raised
+PLAYS  ?gag=use.darts.bull: preset night.first, seed 1987; gag use.darts.bull: 2 presses taken, its event raised
+PLAYS  ?preset=gag.use.darts.bull: preset gag.use.darts.bull, seed 1987; gag use.darts.bull: 2 presses taken, its event raised
+PLAYS  ?gag=hands.slap.sal: preset night.first, seed 1987; gag hands.slap.sal: 1 presses taken, its event raised
+PLAYS  ?preset=gag.hands.slap.sal: preset gag.hands.slap.sal, seed 1987; gag hands.slap.sal: 1 presses taken, its event raised
+PLAYS  ?gag=temper.sal.2: preset night.first, seed 1987; gag temper.sal.2: 2 presses taken, its event raised
+PLAYS  ?preset=gag.temper.sal.2: preset gag.temper.sal.2, seed 1987; gag temper.sal.2: 2 presses taken, its event raised
+Plays: 36 of 36 addresses of FILMING.md play.
