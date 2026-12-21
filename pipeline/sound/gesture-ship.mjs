@@ -12,6 +12,7 @@ import { loadAll, makeRow, ROOT } from "../faces/faces.mjs";
 import { fileText } from "../faces/lib/format.mjs";
 import { readWav } from "../faces/lib/wav.mjs";
 import { voicedAttack } from "./lib/voiced-attack.mjs";
+import { holdGesturePeak } from "./lib/gesture-level.mjs";
 import { fromSrc } from "../../tools/lib/src.mjs";
 
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -118,6 +119,8 @@ export async function stageGesture({ id, cut, sha256, out }) {
     assert.equal(output[f.file].slice(0, 16), f.sha256);
   }
   assert.equal(output[entry.files.opus.timing], output[entry.files.mp3.timing]);
+  const { gainDbOf } = await fromSrc("sound", "levels.ts");
+  const level = holdGesturePeak(entry, dest, config.mix, gainDbOf);
   entry.listenFirst = ["Wordless gesture " + id + ": review the named cut; listening unknown.",
     ...peakFlags(entry, config.mix, "opus"), ...timingFlags(entry)];
   const voice = [...old.record.voice, entry].sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
@@ -132,6 +135,7 @@ export async function stageGesture({ id, cut, sha256, out }) {
     role: ["F1.12", "F1.13"].includes(id) ? "breath-only" : "wordless" };
   assert.ok(matches(manifest, proposal), "gesture metadata would not load");
   const item = manifest.items[id], timingFile = entry.files.opus.timing;
+  assert.equal(gainDbOf("voice", item.pieces[0], config.mix).gainDb, level.after);
   const faceWav = dest(entry.source);
   const made = makeRow(all, row, { voice: { ...readWav(faceWav), wavFile: entry.source,
     wavSeconds: pcm.seconds, seconds: item.pieces[0].seconds, characters: [], wordTimes: [],
@@ -149,7 +153,7 @@ export async function stageGesture({ id, cut, sha256, out }) {
   for (const f of [face, indexPath, manifestPath, source, source.replace(/\.wav$/, ".json"),
     entry.source, "pulse-record.json"]) remember(f);
   const receipt = { proposal, pulse: stem, inputs: { wav: sha256, json: hash(raw),
-    index: sum(input(indexPath)), manifest: sum(input(manifestPath)) }, output };
+    index: sum(input(indexPath)), manifest: sum(input(manifestPath)) }, output, level };
   put(dest("receipt.json"), JSON.stringify(receipt, null, 2) + "\n");
   return receipt;
 }
