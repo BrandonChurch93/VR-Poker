@@ -1,0 +1,69 @@
+
+> vr-poker@0.0.0 test
+> vitest run --project browser --maxWorkers=1 tests/room.shaders.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/night-flow
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stderr | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+✗ Build failed in 543ms
+
+ ❯ |browser| tests/room.shaders.test.ts (2 tests | 2 failed) 1139ms
+     × compiles and links every rough room program with walls and a developed photo drawn 1136ms
+     × compiles and links every film room program with walls and a developed photo drawn 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser| tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+ FAIL  |browser| tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+Error: Build failed with 2 errors:
+
+[UNRESOLVED_IMPORT] Could not resolve '../../tools/emulator/hands-map' in src/capture/emulated.ts
+   ╭─[ src/capture/emulated.ts:5:48 ]
+   │
+ 5 │ import { EMULATED_FINGERS, emulatedHand } from "../../tools/emulator/hands-map";
+   │                                                ────────────────┬───────────────  
+   │                                                                ╰───────────────── Module not found.
+   │ 
+   │ Help: 'src/capture/emulated.ts' is imported by the following path:
+   │         - src/capture/emulated.ts
+   │         - src/main.ts
+   │         - index.html
+───╯
+
+[UNRESOLVED_IMPORT] Could not resolve '../../tools/emulator/xr-emulator' in src/capture/emulated.ts
+   ╭─[ src/capture/emulated.ts:6:33 ]
+   │
+ 6 │ import { installEmulator } from "../../tools/emulator/xr-emulator";
+   │                                 ─────────────────┬────────────────  
+   │                                                  ╰────────────────── Module not found.
+   │ 
+   │ Help: 'src/capture/emulated.ts' is imported by the following path:
+   │         - src/capture/emulated.ts
+   │         - src/main.ts
+   │         - index.html
+───╯
+
+ ❯ aggregateBindingErrorsIntoJsError node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18
+ ❯ unwrapBindingResult node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128
+ ❯ #build node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26
+ ❯ buildEnvironment node_modules/vite/dist/node/chunks/node.js:35240:66
+ ❯ Object.build node_modules/vite/dist/node/chunks/node.js:35680:19
+ ❯ buildSite tools/lib/frozen.mjs:50:3
+
+ ❯ tools/lib/frozen.mjs:110:20
+ ❯ checkTier tests/room.shaders.test.ts:26:16
+ ❯ tests/room.shaders.test.ts:163:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  04:46:48
+   Duration  7.75s (transform 3.04s, setup 0ms, import 6.37s, tests 1.14s, environment 0ms)
+
