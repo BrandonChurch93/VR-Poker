@@ -1,0 +1,44 @@
+> vr-poker@0.0.0 test
+> vitest run tests/livesound.playedshop.test.ts tests/livesound.played.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+ RUN  v4.1.12 <X>
+
+ ✓  unit  tests/livesound.played.test.ts > src/sound/PLAYED.md > the game's own is 89 rows of the list, and every one of them is in the table once 6ms
+ ✓  unit  tests/livesound.played.test.ts > src/sound/PLAYED.md > a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 3ms
+ ✓  unit  tests/livesound.played.test.ts > src/sound/PLAYED.md > the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) 1279ms
+ ✓  unit  tests/livesound.played.test.ts > src/sound/PLAYED.md > the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 3ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 2ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) 1311ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 1245ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 2ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 2ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 1ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 2ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 3ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's 1282ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 1ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault 1242ms
+ ✓  unit  tests/livesound.played.test.ts > the tool, on a made-up tree > a road that is no longer in the code is a failure of the tool, not a silence 1ms
+ ✓  unit  tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > a hook with the id as a string plays it, a hook in a comment does not, and a name is followed to its const just above 2ms
+ ✓  unit  tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > a hook that says stop is no play and stands apart; a line that only names the id plays nothing 1ms
+ ✓  unit  tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the verdict is the two proofs together: the file real, and a line that plays it 0ms
+ ✓  unit  tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the radio's piece counts by the config's list and the radio's writer; the tape by the hook of music.tape.id; a piece in neither is not played 0ms
+ ✓  unit  tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > a hook the tool reads no id from is told, and a sound of the game's own that a hook plays is named apart 1ms
+ ✓  unit  tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the table of the game's own (played.mjs) counts a hook of the shop as a play, names the road's end in its words, and stops when a hook plays a row and the road's end is gone 2ms
+ ✓  unit  tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the road's end, the page's systems and the radio's writer must be found, or the tool fails and writes nothing 2ms
+ ✓  unit  tests/livesound.playedshop.test.ts > a hook whose id is handed to its method (the shop's heardNoise, Dec 15, 2026) > counts the ids of the function whose rows a caller hands to the method, at their own lines, and says the road 1ms
+ ✓  unit  tests/livesound.playedshop.test.ts > a hook whose id is handed to its method (the shop's heardNoise, Dec 15, 2026) > counts nothing when no caller hands the method a row's id, when the function is gone, or when the hook stands outside the method 1ms
+ ✓  unit  tests/livesound.playedshop.test.ts > src/sound/PLAYED-SHOP-MUSIC.md > holds every row of the shop and every piece of music once, and no other row 5ms
+ ✓  unit  tests/livesound.playedshop.test.ts > src/sound/PLAYED-SHOP-MUSIC.md > is what the tool writes now 2013ms
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  07:59:45
+   Duration  9.02s (transform 157ms, setup 0ms, import 227ms, tests 8.42s, environment 0ms)
+
+
+real	0m11.423s
+user	0m12.341s
+sys	0m0.953s

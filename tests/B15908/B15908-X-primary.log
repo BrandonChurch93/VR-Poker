@@ -1,0 +1,8 @@
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --check
+
+sound:played: src/sound/PLAYED.md is what the tool writes now (89 rows, 89 played today, 0 planned (RULED), 0 UNKNOWN; 543 files read).
+
+real	0m1.605s
+user	0m1.566s
+sys	0m0.118s
