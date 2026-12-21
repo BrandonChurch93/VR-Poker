@@ -84201,6 +84201,62 @@
    "model": "medium.en",
    "when": "Dec 21, 2026, 11:23 AM MT",
    "file": "audio/voice/cuts/F1.11.wav"
+  },
+  "b1a011dbbd8ece3a7042dc517d47e3ca0aae6cb22fdd3313786a6e3bd5910f96:small.en": {
+   "text": "Phew!",
+   "words": [
+    {
+     "w": "Phew!",
+     "start": 0,
+     "end": 0.8,
+     "p": 0.774
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:26 AM MT",
+   "file": "audio/voice/source/F1.12.take1.wav"
+  },
+  "5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3:small.en": {
+   "text": "Phew",
+   "words": [
+    {
+     "w": "Phew",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.746
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:26 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.12.take1/F1.12.wav"
+  },
+  "b1a011dbbd8ece3a7042dc517d47e3ca0aae6cb22fdd3313786a6e3bd5910f96:medium.en": {
+   "text": "Phew.",
+   "words": [
+    {
+     "w": "Phew.",
+     "start": 0,
+     "end": 0.82,
+     "p": 0.803
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:26 AM MT",
+   "file": "audio/voice/source/F1.12.take1.wav"
+  },
+  "5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3:medium.en": {
+   "text": "Phew",
+   "words": [
+    {
+     "w": "Phew",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.777
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:26 AM MT",
+   "file": "audio/voice/cuts/F1.12.wav"
   }
  },
  "rows": {
@@ -116904,6 +116960,42 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 21, 2026, 11:23 AM MT"
+  },
+  "F1.12": {
+   "id": "F1.12",
+   "piece": "rest9",
+   "take": "F1.12.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.12.take1.wav",
+    "start": 0.11,
+    "end": 1.42
+   },
+   "sha256": "5795a641342d0013",
+   "first": {
+    "model": "small.en",
+    "heard": "Phew",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "phew"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 21, 2026, 11:26 AM MT"
   }
  }
 }
