@@ -1,6 +1,7 @@
 // Private B16986 stage, real game clocks, ordinary autoplay control plus one
 // independent setAutoplay(false) equivalent. No forced gesture, talk or RNG.
 import { gesturesAt } from "../../src/faces/gesture-cue";
+import { expectedStart } from "./onset.mjs";
 import { speechReserved } from "../../src/sound/wordless-reservation";
 import { ticksToFiller } from "../../src/talk/system";
 import { it, vi } from "vitest";
@@ -292,7 +293,8 @@ async function replay(take,receipt,codec,id) {
 function measure(info,recorded,r,codec) {
   const [onset,id]=info, {take,receipt,original}=recorded;
   const label=[take.seed,onset,id,codec];
-  const {man,seconds,burst}=data.get(id), count=Number(recorded.cues.some(a=>a.id===id&&!a.reserved)&&!recorded.live.talk.length);
+  const {man,seconds,burst}=data.get(id);
+  const {count}=expectedStart({...recorded,id,onset},original.words,k=>load(codec,k).length);
   const [word,atTick]=r.words.find(([,t])=>t>=onset)??[];
   const delay=atTick-onset;
   const starts=JSON.parse(receipt.text).starts;
