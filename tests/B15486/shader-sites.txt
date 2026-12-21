@@ -1,0 +1,15 @@
+out/work/site/p2188.aKrjQS {
+  sha256: '0bc6ef6c05639fa2230fbc17704c6973cf6c06beeaf53ac1dbc7cbd3a6eae098',
+  files: 4,
+  bytes: 7053122
+}
+../AH15486-shader-site {
+  sha256: '0bc6ef6c05639fa2230fbc17704c6973cf6c06beeaf53ac1dbc7cbd3a6eae098',
+  files: 4,
+  bytes: 7053122
+}
+public {
+  sha256: 'fd8f34c949c64072fe0f1209770141abe6aac09606e18286949f8aabe25fd651',
+  files: 3897,
+  bytes: 233683166
+}

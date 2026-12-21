@@ -1,0 +1,24 @@
+{"diagnostic":"isolated buildPage, not stock acceptance; no game engine or lobby still","fixture":"6bd5b04557556ebd8d91477ee202a8d5c1d4105dd760d919cebc18cc18b715f0","source":"2bfd00204ba8c056d9ee69fab1eb89189cf9e4203497712ebd5b3ec4f424e39d","cssPage":"45e795ed1ad35c15ce362ed8548267fb4220c263e028a8ac2ff449a7be0c8dd4","esbuild":"0.27.0","playwright":"1.65.1"}
+{"browser":"159.0.8154.6"}
+{"id":"how-to","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"how-to","points":{"margin":[100.5,136],"outside":[65.5,136],"content":[247.125,58],"bounds":{"x":90.5,"y":16,"width":640,"height":368,"top":16,"right":730.5,"bottom":384,"left":90.5},"scroll":320}}
+{"id":"how-to","label":"content","ok":true,"open":true,"scroll":320,"focus":"how-to","closeFocus":false}
+{"id":"how-to","label":"margin","ok":false,"open":false,"scroll":0,"focus":"how-open","closeFocus":false}
+{"id":"how-to","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"how-to","label":"backdrop","ok":true,"open":false,"scroll":0,"focus":"how-open","closeFocus":false}
+{"id":"how-to","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"how-to","label":"Escape","ok":true,"open":false,"scroll":0,"focus":"how-open","closeFocus":false}
+{"id":"how-to","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"how-to","label":"Close","ok":true,"open":false,"scroll":0,"focus":"how-open","closeFocus":false}
+{"id":"credits-box","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"credits-box","points":{"margin":[100.5,136],"outside":[65.5,136],"content":[125.5,81],"bounds":{"x":90.5,"y":16,"width":640,"height":368,"top":16,"right":730.5,"bottom":384,"left":90.5},"scroll":247}}
+{"id":"credits-box","label":"content","ok":true,"open":true,"scroll":247,"focus":"credits-box","closeFocus":false}
+{"id":"credits-box","label":"margin","ok":false,"open":false,"scroll":0,"focus":"credits-open","closeFocus":false}
+{"id":"credits-box","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"credits-box","label":"backdrop","ok":true,"open":false,"scroll":0,"focus":"credits-open","closeFocus":false}
+{"id":"credits-box","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"credits-box","label":"Escape","ok":true,"open":false,"scroll":0,"focus":"credits-open","closeFocus":false}
+{"id":"credits-box","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"credits-box","label":"Close","ok":true,"open":false,"scroll":0,"focus":"credits-open","closeFocus":false}
+{"failures":["how-to: margin","credits-box: margin"]}
+{"error":"Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'how-to: margin',\n+   'credits-box: margin'\n+ ]\n- []"}

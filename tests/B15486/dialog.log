@@ -1,0 +1,38 @@
+2026-12-20T21:27:31,045947150-07:00
+a74a4a7feb5c946f3f558fd5283a8678fd3dd327
+daaf4e38a24ac5a753b9e7bd296d35c7e4af3985
+15
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9229676544 16898125824  36% /
+6bd5b04557556ebd8d91477ee202a8d5c1d4105dd760d919cebc18cc18b715f0  tests/B15478/dialog.mjs
+c44d249c1d1967fc4c35d876d2253bd1e510d1a7c7cf3051b616e054a005d489  ../AH15486-proof/dialog-runner.txt
+timeout 60s node --input-type=module -e "$(cat ../AH15486-proof/dialog-runner.txt)"
+2026-12-20T21:27:31,404802706-07:00
+http://127.0.0.1:43045/ 159.0.8154.6
+{"id":"how-to","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"how-to","points":{"margin":[100.5,136],"outside":[65.5,136],"content":[247.125,58],"bounds":{"x":90.5,"y":16,"width":640,"height":368,"top":16,"right":730.5,"bottom":384,"left":90.5},"scroll":320}}
+{"id":"how-to","label":"content","ok":true,"open":true,"scroll":320,"focus":"how-to","closeFocus":false}
+{"id":"how-to","label":"margin","ok":true,"open":true,"scroll":320,"focus":"how-to","closeFocus":false}
+{"id":"how-to","label":"backdrop","ok":true,"open":false,"scroll":0,"focus":"how-open","closeFocus":false}
+{"id":"how-to","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"how-to","label":"Escape","ok":true,"open":false,"scroll":0,"focus":"how-open","closeFocus":false}
+{"id":"how-to","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"how-to","label":"Close","ok":true,"open":false,"scroll":0,"focus":"how-open","closeFocus":false}
+{"id":"credits-box","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"credits-box","points":{"margin":[100.5,136],"outside":[65.5,136],"content":[125.5,81],"bounds":{"x":90.5,"y":16,"width":640,"height":368,"top":16,"right":730.5,"bottom":384,"left":90.5},"scroll":247}}
+{"id":"credits-box","label":"content","ok":true,"open":true,"scroll":247,"focus":"credits-box","closeFocus":false}
+{"id":"credits-box","label":"margin","ok":true,"open":true,"scroll":247,"focus":"credits-box","closeFocus":false}
+{"id":"credits-box","label":"backdrop","ok":true,"open":false,"scroll":0,"focus":"credits-open","closeFocus":false}
+{"id":"credits-box","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"credits-box","label":"Escape","ok":true,"open":false,"scroll":0,"focus":"credits-open","closeFocus":false}
+{"id":"credits-box","label":"opens with Close focused","ok":true,"open":true,"scroll":0,"focus":"","closeFocus":true}
+{"id":"credits-box","label":"Close","ok":true,"open":false,"scroll":0,"focus":"credits-open","closeFocus":false}
+{"failures":[]}
+{"statuses":{"200":212},"failed":[],"consoleLines":["info: [vr-poker] VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."]}
+browserConnectedAfterClose false
+server.missing []
+listeningAfterClose false
+2026-12-20T21:27:48,735626225-07:00
+exit=0
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9229680640 16898121728  36% /

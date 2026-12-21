@@ -1,0 +1,25 @@
+import {serveDirs} from "./tools/lib/frozen.mjs";
+import {launch} from "./tools/lib/browser.mjs";
+import {checkDialogs} from "./tests/B15478/dialog.mjs";
+const server=await serveDirs(["out/work/play/site"]);
+try {
+  const s=await launch({width:821,height:400,frameLimit:true});
+  try {
+    console.log(server.address,s.browser.version());
+    const statuses={}, failed=[];
+    s.page.on("response", r=>{statuses[r.status()]=(statuses[r.status()]||0)+1});
+    s.page.on("requestfailed", r=>failed.push([new URL(r.url()).pathname,r.failure()?.errorText]));
+    try {
+      await checkDialogs(s.page,server.address,row=>console.log(JSON.stringify(row)));
+    } finally {
+      console.log(JSON.stringify({statuses,failed,consoleLines:s.consoleLines}));
+    }
+  } finally {
+    await s.close();
+    console.log("browserConnectedAfterClose",s.browser.isConnected());
+  }
+} finally {
+  console.log("server.missing",server.missing);
+  await server.close();
+  console.log("listeningAfterClose",server.server.listening);
+}
