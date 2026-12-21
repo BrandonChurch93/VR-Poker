@@ -1,0 +1,581 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8210145280 17917657088  32% /
+1e6813541fcfb20fb28f12f43161aeb5c231c940
+ src/sound/system.ts | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
++ node_modules/.bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --types node,vite/client --resolveJsonModule --isolatedModules src/core/facts.d.ts src/sound/system.ts tests/B16652/fold.test.ts
++ types=0
++ node --input-type=module -e 'import {startVitest} from "vitest/node"; const v=await startVitest("test",process.argv.slice(1),{config:false,watch:false,run:true,maxWorkers:2,silent:false,reporters:["verbose"],testTimeout:170000});await v.close()' tests/B16652/fold.test.ts tests/B16153/fold.test.ts tests/B16155/draw-slide.test.ts tests/hands.qa5-bluff.test.ts tests/table.cards.test.ts tests/table.foldclear.test.ts tests/table.fanrow.test.ts tests/table.rowwait.test.ts tests/table.handsteps.test.ts tests/table.carryfan.test.ts tests/table.rideround.test.ts tests/table.cardrows.test.ts tests/table.cardstop.test.ts tests/table.dealclear.test.ts tests/sound.handknock.test.ts tests/sound.patknock.test.ts tests/sound.checkknock.test.ts tests/sound.shuffle.test.ts
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/table.dealclear.test.ts > a dealt card goes over what stands on the felt (B8026, 4 i) > hand.whole, seed 2, a made-up dealer's hand that lets go 30 mm over the felt: no dealt card is over 1 mm inside a thing at rest on the table, none steps over 60 mm in a tick, and each ends where it lands
+MEASURED hand.whole, seed 2, the made-up dealer: 27 dealt cards went on from the hand over 353 card-ticks; 0 card-ticks over 1 mm inside a thing (none); deepest 0.00 mm; longest step 48.92 mm; most added over the straight way 56.1 mm; highest over the felt as it goes 58.2 mm.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 2, made-up giver): 48 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Vince fold card":5,"Sal call stack":1,"Donnie call stack":1,"Donnie discard card":1,"Sal discard card":3,"Sal pot stack":7}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 53.7 mm: card.12, Vince fold, tick 5278, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+ ✓ tests/table.handsteps.test.ts > the names a scene registers against (handsteps.ts) > no giver, no answer and an answer that cannot be: no steps, counted once a move by seat and kind 5ms
+ ✓ tests/table.handsteps.test.ts > the names a scene registers against (handsteps.ts) > the reader: stands until the touch, rides at the hold, goes on with no step over 60 mm, lands on the tick it says 3ms
+ ✓ tests/table.handsteps.test.ts > the names a scene registers against (handsteps.ts) > an action cut before the hand has the thing: it goes alone, in 0.2 s or more, never in one tick; cut while it rides: it goes on from where it was 3ms
+ ✓ tests/table.handsteps.test.ts > the names a scene registers against (handsteps.ts) > an action cut on the let-go tick itself is no cut before the let go: its slide is its own, and after a late let go it goes by the late road; a tick sooner the least stands 3ms
+stdout | tests/table.dealclear.test.ts > a dealt card goes over what stands on the felt (B8026, 4 i) > hand.whole, seed 5, a made-up dealer's hand that lets go 30 mm over the felt: no dealt card is over 1 mm inside a thing at rest on the table, none steps over 60 mm in a tick, and each ends where it lands
+MEASURED hand.whole, seed 5, the made-up dealer: 27 dealt cards went on from the hand over 377 card-ticks; 0 card-ticks over 1 mm inside a thing (none); deepest 0.00 mm; longest step 48.92 mm; most added over the straight way 56.1 mm; highest over the felt as it goes 58.2 mm.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card goes over what stands on the felt (B8026, 4 i) > hand.whole, seed 2, a made-up dealer's hand that lets go 30 mm over the felt: no dealt card is over 1 mm inside a thing at rest on the table, none steps over 60 mm in a tick, and each ends where it lands 15209ms
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 5, made-up giver): 49 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Donnie bet stack":3,"Vince fold card":5,"Sal raise stack":2,"Donnie call stack":1,"Donnie discard card":3,"Sal discard card":1,"Sal call stack":4}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 59.3 mm: card.33, Donnie discard, tick 6219, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+ ✓ tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick 16071ms
+stdout | tests/table.dealclear.test.ts > a dealt card goes over what stands on the felt (B8026, 4 i) > hand.whole, seed 9, a made-up dealer's hand that lets go 30 mm over the felt: no dealt card is over 1 mm inside a thing at rest on the table, none steps over 60 mm in a tick, and each ends where it lands
+MEASURED hand.whole, seed 9, the made-up dealer: 30 dealt cards went on from the hand over 381 card-ticks; 0 card-ticks over 1 mm inside a thing (none); deepest 0.00 mm; longest step 48.92 mm; most added over the straight way 56.1 mm; highest over the felt as it goes 58.2 mm.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card goes over what stands on the felt (B8026, 4 i) > hand.whole, seed 5, a made-up dealer's hand that lets go 30 mm over the felt: no dealt card is over 1 mm inside a thing at rest on the table, none steps over 60 mm in a tick, and each ends where it lands 13450ms
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 9, made-up giver): 49 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":30,"Donnie discard card":1,"Vince discard card":3,"Sal discard card":3,"Vince call stack":2,"Sal call stack":2,"Donnie fold card":5}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 52.7 mm: card.32, Donnie discard, tick 6114, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+ ✓ tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick 13389ms
+stdout | tests/table.dealclear.test.ts > a dealt card is nowhere higher than what it clears (B8040, 2) > hand.whole, seed 2, the made-up dealer: no dealt card is over 1 mm higher, off its straight way, than 4 mm over the top of a thing at rest less 0.5 mm for each mm its reach is outside the thing's outline
+MEASURED hand.whole, seed 2, the made-up dealer: 353 card-ticks of 27 dealt cards; 0 card-ticks over 1 mm higher than what the card clears there; the most 0.0 mm; most added over the straight way 56.1 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card goes over what stands on the felt (B8026, 4 i) > hand.whole, seed 9, a made-up dealer's hand that lets go 30 mm over the felt: no dealt card is over 1 mm inside a thing at rest on the table, none steps over 60 mm in a tick, and each ends where it lands 11520ms
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's
+Hand steps, MEASURED (hand.whole, seed 2, no giver): drawn elsewhere than the world has it 0; no steps {"Donnie ante":1,"Vince ante":1,"Sal ante":1,"Sal deal":340,"Vince fold":11,"Sal call":1,"Donnie call":1,"Donnie discard":1,"Sal pot":7}.
+
+ ✓ tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick 12054ms
+stdout | tests/table.dealclear.test.ts > a dealt card is nowhere higher than what it clears (B8040, 2) > hand.whole, seed 5, the made-up dealer: no dealt card is over 1 mm higher, off its straight way, than 4 mm over the top of a thing at rest less 0.5 mm for each mm its reach is outside the thing's outline
+MEASURED hand.whole, seed 5, the made-up dealer: 377 card-ticks of 27 dealt cards; 0 card-ticks over 1 mm higher than what the card clears there; the most 0.0 mm; most added over the straight way 56.1 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is nowhere higher than what it clears (B8040, 2) > hand.whole, seed 2, the made-up dealer: no dealt card is over 1 mm higher, off its straight way, than 4 mm over the top of a thing at rest less 0.5 mm for each mm its reach is outside the thing's outline 11534ms
+stdout | tests/table.handsteps.test.ts > every thing of one move carries the place of the highest of them (HandMove.top) > hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own
+The window, MEASURED (hand.whole, seed 2): the preset's 6840 ticks and 300 more, to tick 9005; the pot first read on a hand's move at tick 8681.
+Top of a move, MEASURED (hand.whole, seed 2, made-up giver): 13 stamped moves of stacks, each with the place of the highest of its move; 4 of them are not the highest themselves.
+
+ ✓ tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's 11855ms
+ ✓ tests/table.handsteps.test.ts > stampMen writes a gather as "gather the cards" and a pot as "pull in the pot", whatever the man does > he is doing something else: the stamp waits the puppet step, then names the move's own action with no hand at it; no giver is asked and the thing goes alone 3ms
+ ✓ tests/table.handsteps.test.ts > stampMen writes a gather as "gather the cards" and a pot as "pull in the pot", whatever the man does > he is doing the move's own action, begun before or after the move's first tick: its variant and start are written at once 0ms
+ ✓ tests/table.handsteps.test.ts > stampMen writes a gather as "gather the cards" and a pot as "pull in the pot", whatever the man does > every other kind is written as before: the action he began on the move's first tick or after, or what he is doing when the wait is over 0ms
+ ✓ tests/table.handsteps.test.ts > every thing of one move carries the place of the highest of them (HandMove.top) > stampTop: the highest's place on each; of two as high the first to go; a thing stamped alone has its own place 0ms
+stdout | tests/table.dealclear.test.ts > a dealt card is nowhere higher than what it clears (B8040, 2) > hand.whole, seed 9, the made-up dealer: no dealt card is over 1 mm higher, off its straight way, than 4 mm over the top of a thing at rest less 0.5 mm for each mm its reach is outside the thing's outline
+MEASURED hand.whole, seed 9, the made-up dealer: 381 card-ticks of 30 dealt cards; 0 card-ticks over 1 mm higher than what the card clears there; the most 0.0 mm; most added over the straight way 56.1 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is nowhere higher than what it clears (B8040, 2) > hand.whole, seed 5, the made-up dealer: no dealt card is over 1 mm higher, off its straight way, than 4 mm over the top of a thing at rest less 0.5 mm for each mm its reach is outside the thing's outline 12491ms
+stdout | tests/table.handsteps.test.ts > a card that goes alone with a way from a man's hand still on it (HandMove.ride) > night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them
+A card alone with a way from the hand, MEASURED (night.first, seed 2, 14,000 ticks, givers with no answer at the three seats, dealt cards left out): steps of a card as drawn over 60 mm 0; the longest 50.0 mm, card.9 at tick 8026, Sal gather; 13 cards went alone with a way from a hand on them, their longest step 44.6 mm
+Sal's cards let go from his fan, MEASURED (the same night): 4: card.51 first 6052, stood in his fan the tick before true, starts 0.0 mm from there, a way from his hand on it true, in a hand on 0 ticks, went 423 mm, longest step 39.5 mm, lies on the discards true; card.10 first 6053, stood in his fan the tick before true, starts 0.0 mm from there, a way from his hand on it true, in a hand on 0 ticks, went 406 mm, longest step 38.0 mm, lies on the discards true; card.37 first 6054, stood in his fan the tick before true, starts 0.0 mm from there, a way from his hand on it true, in a hand on 0 ticks, went 425 mm, longest step 39.7 mm, lies on the discards true; card.4 first 11620, stood in his fan the tick before true, starts 0.0 mm from there, a way from his hand on it true, in a hand on 0 ticks, went 411 mm, longest step 38.4 mm, lies on the discards true
+
+ ✓ tests/table.handsteps.test.ts > every thing of one move carries the place of the highest of them (HandMove.top) > hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own 12605ms
+ ✓ tests/table.handsteps.test.ts > a card that goes alone with a way from a man's hand still on it (HandMove.ride) > the reader: the go's first step is 50 mm less the way's step, 10 mm at the least, and the landing tick says so; a move with no such way goes as before 4ms
+stdout | tests/table.handsteps.test.ts > a card that goes alone with a way from a man's hand still on it (HandMove.ride) > the same night with Sal's exchange switched off: all moves including his four discards are written late; none is let go from his fan
+The switch off, MEASURED (night.first, seed 2, 14,000 ticks): 17 moves with a way from a hand (card.8|5355, card.35|5913, card.10|6051, card.37|6051, card.51|6051, card.11|10895, card.15|10895, card.16|10895, card.2|11473, card.5|11473, card.10|11473, card.4|11617, card.18|13147, card.21|13147, card.24|13147, card.37|13147, card.43|13147), their longest step 44.6 mm; let go from his fan 0; steps over 60 mm 0
+
+ ✓ tests/table.handsteps.test.ts > a card that goes alone with a way from a man's hand still on it (HandMove.ride) > night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them 9519ms
+stdout | tests/table.dealclear.test.ts > a dealt card comes down evenly from the last thing it goes over to its place (B8040, 2) > 7. hand.whole, seed 2, the made-up dealer: after its last tick over a thing no dealt card comes down more in a tick than 1 mm over the largest of its most in a tick until then, its height there shared over the ticks left less one, and 0.5 of its step across
+MEASURED hand.whole, seed 2, the made-up dealer: 11 dealt cards over 10 mm above their place at their last tick over a thing, two ticks or more before the end; the most one came down in a tick after it 10.3 mm (card.42|4180, 14 ticks before the way's end at tick 4228, from 20.0 mm over its place 16 ticks before); 0 ticks over the even fall. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is nowhere higher than what it clears (B8040, 2) > hand.whole, seed 9, the made-up dealer: no dealt card is over 1 mm higher, off its straight way, than 4 mm over the top of a thing at rest less 0.5 mm for each mm its reach is outside the thing's outline 11128ms
+stdout | tests/table.handsteps.test.ts > a man's push is stamped on the tick the game says it > night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before
+A man's push stamped on the game's own tick, MEASURED (night.first, seed 2, 14,000 ticks): pushes by Vince or Donnie with stacks of their own 11; stamped at the end of the tick the game said them 11
+
+ ✓ tests/table.handsteps.test.ts > a card that goes alone with a way from a man's hand still on it (HandMove.ride) > the same night with Sal's exchange switched off: all moves including his four discards are written late; none is let go from his fan 8672ms
+ ✓ tests/table.handsteps.test.ts > a man's push is stamped on the tick the game says it > night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before 6879ms
+stdout | tests/table.dealclear.test.ts > a dealt card comes down evenly from the last thing it goes over to its place (B8040, 2) > 7. hand.whole, seed 5, the made-up dealer: after its last tick over a thing no dealt card comes down more in a tick than 1 mm over the largest of its most in a tick until then, its height there shared over the ticks left less one, and 0.5 of its step across
+MEASURED hand.whole, seed 5, the made-up dealer: 13 dealt cards over 10 mm above their place at their last tick over a thing, two ticks or more before the end; the most one came down in a tick after it 10.3 mm (card.49|4080, 14 ticks before the way's end at tick 4128, from 20.0 mm over its place 16 ticks before); 0 ticks over the even fall. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card comes down evenly from the last thing it goes over to its place (B8040, 2) > 7. hand.whole, seed 2, the made-up dealer: after its last tick over a thing no dealt card comes down more in a tick than 1 mm over the largest of its most in a tick until then, its height there shared over the ticks left less one, and 0.5 of its step across 11556ms
+stdout | tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 2, made-up hands, the hand as the preset plays it: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it
+MEASURED hand.whole, seed 2, made-up hands, the hand as the preset plays it: 12 given-up cards on their way over 305 card-ticks; 0 card-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 46.70 mm; highest over the felt 266.4 mm, most added over the straight way 16.0 mm; not read: 54 things a card lay under or against, 4 card-ticks in them; lying 31735 card-ticks, 0 in a thing
+
+stdout | tests/table.dealclear.test.ts > a dealt card comes down evenly from the last thing it goes over to its place (B8040, 2) > 7. hand.whole, seed 9, the made-up dealer: after its last tick over a thing no dealt card comes down more in a tick than 1 mm over the largest of its most in a tick until then, its height there shared over the ticks left less one, and 0.5 of its step across
+MEASURED hand.whole, seed 9, the made-up dealer: 11 dealt cards over 10 mm above their place at their last tick over a thing, two ticks or more before the end; the most one came down in a tick after it 10.3 mm (card.44|4556, 14 ticks before the way's end at tick 4604, from 20.0 mm over its place 16 ticks before); 0 ticks over the even fall. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card comes down evenly from the last thing it goes over to its place (B8040, 2) > 7. hand.whole, seed 5, the made-up dealer: after its last tick over a thing no dealt card comes down more in a tick than 1 mm over the largest of its most in a tick until then, its height there shared over the ticks left less one, and 0.5 of its step across 11839ms
+stdout | tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 2, made-up hands, the player's five cards given up from his row: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it
+MEASURED hand.whole, seed 2, made-up hands, the player's five cards given up from his row: 5 given-up cards on their way over 322 card-ticks; 0 card-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 29.92 mm; highest over the felt 58.2 mm, most added over the straight way 58.0 mm; not read: 0 things a card lay under or against, 0 card-ticks in them; lying 648 card-ticks, 0 in a thing
+
+ ✓ tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 2, made-up hands, the hand as the preset plays it: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it 15869ms
+stdout | tests/table.dealclear.test.ts > a dealt card is not thrown up beside a pile it does not get over (B8040, 2) > hand.whole, seed 2, the made-up dealer, Donnie's 15 banded stacks in one pile beside his cards' places: a card dealt to him that is at no tick over the pile's top is not over 1 mm off its straight way where its outline can reach the pile, is in no thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, the made-up dealer, a pile of 15 banded stacks 90 mm high at 346, 11 mm: 5 cards dealt to Donnie went on from the hand, 2 of them where their outline can reach the pile (4 card-ticks), 0 over its top; the most a card beside it is off its straight way 0.0 mm; 0 lifted beside it and never over it; 0 card-ticks over 1 mm inside a thing; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card comes down evenly from the last thing it goes over to its place (B8040, 2) > 7. hand.whole, seed 9, the made-up dealer: after its last tick over a thing no dealt card comes down more in a tick than 1 mm over the largest of its most in a tick until then, its height there shared over the ticks left less one, and 0.5 of its step across 10523ms
+stdout | tests/table.dealclear.test.ts > a dealt card is not thrown up beside a pile it does not get over (B8040, 2) > hand.whole, seed 5, the made-up dealer, Donnie's 15 banded stacks in one pile beside his cards' places: a card dealt to him that is at no tick over the pile's top is not over 1 mm off its straight way where its outline can reach the pile, is in no thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, the made-up dealer, a pile of 15 banded stacks 90 mm high at 346, 11 mm: 5 cards dealt to Donnie went on from the hand, 2 of them where their outline can reach the pile (4 card-ticks), 0 over its top; the most a card beside it is off its straight way 0.0 mm; 0 lifted beside it and never over it; 0 card-ticks over 1 mm inside a thing; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is not thrown up beside a pile it does not get over (B8040, 2) > hand.whole, seed 2, the made-up dealer, Donnie's 15 banded stacks in one pile beside his cards' places: a card dealt to him that is at no tick over the pile's top is not over 1 mm off its straight way where its outline can reach the pile, is in no thing, and none steps over 60 mm in a tick 3499ms
+stdout | tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 2, made-up hands, the player's five cards given up from the top of his highest stack, a die on the first one's way 80 mm short of its end: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it
+MEASURED hand.whole, seed 2, made-up hands, the player's five cards given up from the top of his highest stack, a die on the first one's way 80 mm short of its end: 5 given-up cards on their way over 187 card-ticks; 0 card-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 36.61 mm; highest over the felt 129.2 mm, most added over the straight way 20.0 mm; not read: 75 things a card lay under or against, 0 card-ticks in them; lying 783 card-ticks, 0 in a thing
+
+ ✓ tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 2, made-up hands, the player's five cards given up from his row: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it 4698ms
+stdout | tests/table.dealclear.test.ts > a dealt card is not thrown up beside a pile it does not get over (B8040, 2) > hand.whole, seed 9, the made-up dealer, Donnie's 15 banded stacks in one pile beside his cards' places: a card dealt to him that is at no tick over the pile's top is not over 1 mm off its straight way where its outline can reach the pile, is in no thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, the made-up dealer, a pile of 15 banded stacks 90 mm high at 346, 11 mm: 5 cards dealt to Donnie went on from the hand, 2 of them where their outline can reach the pile (4 card-ticks), 0 over its top; the most a card beside it is off its straight way 0.0 mm; 0 lifted beside it and never over it; 0 card-ticks over 1 mm inside a thing; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is not thrown up beside a pile it does not get over (B8040, 2) > hand.whole, seed 5, the made-up dealer, Donnie's 15 banded stacks in one pile beside his cards' places: a card dealt to him that is at no tick over the pile's top is not over 1 mm off its straight way where its outline can reach the pile, is in no thing, and none steps over 60 mm in a tick 3505ms
+stdout | tests/table.dealclear.test.ts > a dealt card is not lifted for a thing its reach does not come to (B8040, 2) > hand.whole, seed 2, the made-up dealer, a pile of banded stacks 57 mm from the straight way to the player's first place: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, the made-up dealer, a pile of 7 banded stacks 42 mm high at -177, 4 mm, its near side 57 mm from the way: 1 cards dealt to the player's first place, 4 card-ticks beside the pile, the nearest a card's middle is to the pile's outline 57.0 mm (its reach 54.7); the most it is off its straight way beside it, over what the other things there clear, 0.0 mm; 0 card-ticks lifted; 0 card-ticks over 1 mm inside a thing; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is not thrown up beside a pile it does not get over (B8040, 2) > hand.whole, seed 9, the made-up dealer, Donnie's 15 banded stacks in one pile beside his cards' places: a card dealt to him that is at no tick over the pile's top is not over 1 mm off its straight way where its outline can reach the pile, is in no thing, and none steps over 60 mm in a tick 3812ms
+stdout | tests/table.dealclear.test.ts > a dealt card is not lifted for a thing its reach does not come to (B8040, 2) > hand.whole, seed 5, the made-up dealer, a pile of banded stacks 57 mm from the straight way to the player's first place: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, the made-up dealer, a pile of 7 banded stacks 42 mm high at -177, 4 mm, its near side 57 mm from the way: 1 cards dealt to the player's first place, 4 card-ticks beside the pile, the nearest a card's middle is to the pile's outline 57.0 mm (its reach 54.7); the most it is off its straight way beside it, over what the other things there clear, 0.0 mm; 0 card-ticks lifted; 0 card-ticks over 1 mm inside a thing; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is not lifted for a thing its reach does not come to (B8040, 2) > hand.whole, seed 2, the made-up dealer, a pile of banded stacks 57 mm from the straight way to the player's first place: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick 3366ms
+stdout | tests/table.dealclear.test.ts > a dealt card is not lifted for a thing its reach does not come to (B8040, 2) > hand.whole, seed 9, the made-up dealer, a pile of banded stacks 57 mm from the straight way to the player's first place: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, the made-up dealer, a pile of 7 banded stacks 42 mm high at -177, 4 mm, its near side 57 mm from the way: 1 cards dealt to the player's first place, 4 card-ticks beside the pile, the nearest a card's middle is to the pile's outline 57.0 mm (its reach 54.7); the most it is off its straight way beside it, over what the other things there clear, 0.0 mm; 0 card-ticks lifted; 0 card-ticks over 1 mm inside a thing; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is not lifted for a thing its reach does not come to (B8040, 2) > hand.whole, seed 5, the made-up dealer, a pile of banded stacks 57 mm from the straight way to the player's first place: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick 3448ms
+stdout | tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 5, made-up hands, the hand as the preset plays it: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it
+MEASURED hand.whole, seed 5, made-up hands, the hand as the preset plays it: 12 given-up cards on their way over 287 card-ticks; 0 card-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 46.70 mm; highest over the felt 265.9 mm, most added over the straight way 22.0 mm; not read: 72 things a card lay under or against, 2 card-ticks in them; lying 31135 card-ticks, 0 in a thing
+
+ ✓ tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 2, made-up hands, the player's five cards given up from the top of his highest stack, a die on the first one's way 80 mm short of its end: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it 3972ms
+stdout | tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 5, made-up hands, the player's five cards given up from his row: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it
+MEASURED hand.whole, seed 5, made-up hands, the player's five cards given up from his row: 5 given-up cards on their way over 320 card-ticks; 0 card-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 29.82 mm; highest over the felt 58.2 mm, most added over the straight way 58.0 mm; not read: 0 things a card lay under or against, 0 card-ticks in them; lying 650 card-ticks, 0 in a thing
+
+ ✓ tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 5, made-up hands, the hand as the preset plays it: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it 14696ms
+stdout | tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 5, made-up hands, the player's five cards given up from the top of his highest stack, a die on the first one's way 80 mm short of its end: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it
+MEASURED hand.whole, seed 5, made-up hands, the player's five cards given up from the top of his highest stack, a die on the first one's way 80 mm short of its end: 5 given-up cards on their way over 187 card-ticks; 0 card-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 36.57 mm; highest over the felt 129.1 mm, most added over the straight way 20.0 mm; not read: 70 things a card lay under or against, 0 card-ticks in them; lying 783 card-ticks, 0 in a thing
+
+ ✓ tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 5, made-up hands, the player's five cards given up from his row: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it 3790ms
+stdout | tests/table.dealclear.test.ts > a dealt card is not lifted for a pile its turned outline passes beside (B8040, 2) > 8. hand.whole, seed 2, the made-up dealer, a pile of banded stacks beside the last of the straight way to the player's first place, the card's turned outline within 3 mm of the pile's and no nearer: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, the made-up dealer, a pile of 15 banded stacks 90 mm high at -233.7, 435.7 mm, its middle 82.25 mm from the way (its outline 50.75 mm; the card reaches 54.7 mm all round) and 30 mm beyond its end: the card's outline, turned a whole turn evenly with the way, comes within 2.90 mm of the pile's the nearer way round and 2.90 mm as it was dealt (turns 1; read every 0.5 mm of the last 200 mm of the way); 1 cards dealt to the player's first place, 6 card-ticks beside the pile, the nearest of 35 drawn points 5.14 mm from the pile's outline; lifted off the straight way there and over what the other things clear, the most 0.0 mm on 0 card-ticks; 0 card-ticks inside a thing; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is not lifted for a thing its reach does not come to (B8040, 2) > hand.whole, seed 9, the made-up dealer, a pile of banded stacks 57 mm from the straight way to the player's first place: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick 3940ms
+stdout | tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 9, made-up hands, the hand as the preset plays it: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it
+MEASURED hand.whole, seed 9, made-up hands, the hand as the preset plays it: 15 given-up cards on their way over 345 card-ticks; 0 card-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 46.78 mm; highest over the felt 267.5 mm, most added over the straight way 10.0 mm; not read: 80 things a card lay under or against, 2 card-ticks in them; lying 17518 card-ticks, 0 in a thing
+
+ ✓ tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 5, made-up hands, the player's five cards given up from the top of his highest stack, a die on the first one's way 80 mm short of its end: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it 3796ms
+stdout | tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 9, made-up hands, the player's five cards given up from his row: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it
+MEASURED hand.whole, seed 9, made-up hands, the player's five cards given up from his row: 5 given-up cards on their way over 321 card-ticks; 0 card-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 29.92 mm; highest over the felt 58.2 mm, most added over the straight way 58.0 mm; not read: 0 things a card lay under or against, 0 card-ticks in them; lying 649 card-ticks, 0 in a thing
+
+ ✓ tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 9, made-up hands, the hand as the preset plays it: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it 12338ms
+stdout | tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 9, made-up hands, the player's five cards given up from the top of his highest stack, a die on the first one's way 80 mm short of its end: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it
+MEASURED hand.whole, seed 9, made-up hands, the player's five cards given up from the top of his highest stack, a die on the first one's way 80 mm short of its end: 5 given-up cards on their way over 187 card-ticks; 0 card-ticks over 1 mm in a thing (none); deepest 0.00 mm; longest step 36.57 mm; highest over the felt 129.1 mm, most added over the straight way 20.0 mm; not read: 70 things a card lay under or against, 0 card-ticks in them; lying 783 card-ticks, 0 in a thing
+
+ ✓ tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 9, made-up hands, the player's five cards given up from his row: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it 4168ms
+stdout | tests/table.dealclear.test.ts > a dealt card is not lifted for a pile its turned outline passes beside (B8040, 2) > 8. hand.whole, seed 5, the made-up dealer, a pile of banded stacks beside the last of the straight way to the player's first place, the card's turned outline within 3 mm of the pile's and no nearer: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, the made-up dealer, a pile of 15 banded stacks 90 mm high at -233.7, 435.7 mm, its middle 82.25 mm from the way (its outline 50.75 mm; the card reaches 54.7 mm all round) and 30 mm beyond its end: the card's outline, turned a whole turn evenly with the way, comes within 2.90 mm of the pile's the nearer way round and 10.68 mm as it was dealt (turns -1; read every 0.5 mm of the last 200 mm of the way); 1 cards dealt to the player's first place, 6 card-ticks beside the pile, the nearest of 35 drawn points 10.95 mm from the pile's outline; lifted off the straight way there and over what the other things clear, the most 0.0 mm on 0 card-ticks; 0 card-ticks inside a thing; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is not lifted for a pile its turned outline passes beside (B8040, 2) > 8. hand.whole, seed 2, the made-up dealer, a pile of banded stacks beside the last of the straight way to the player's first place, the card's turned outline within 3 mm of the pile's and no nearer: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick 16095ms
+stdout | tests/table.foldclear.test.ts > a card a hand carries is never drawn under the felt (B8026, 4 ii) > hand.whole, seed 2, made-up hands whose hold dips 10 mm under where the card lay: no carried card is drawn lower than it lies on the felt there
+MEASURED hand.whole, seed 2, made-up hands that dip 10 mm: 1191 card-ticks of 40 cards carried by a hand; the lowest under where a card lies on the felt there 0.00 mm
+
+ ✓ tests/table.foldclear.test.ts > a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii) > hand.whole, seed 9, made-up hands, the player's five cards given up from the top of his highest stack, a die on the first one's way 80 mm short of its end: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it 4152ms
+stdout | tests/table.dealclear.test.ts > a dealt card is not lifted for a pile its turned outline passes beside (B8040, 2) > 8. hand.whole, seed 9, the made-up dealer, a pile of banded stacks beside the last of the straight way to the player's first place, the card's turned outline within 3 mm of the pile's and no nearer: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, the made-up dealer, a pile of 15 banded stacks 90 mm high at -233.7, 435.7 mm, its middle 82.25 mm from the way (its outline 50.75 mm; the card reaches 54.7 mm all round) and 30 mm beyond its end: the card's outline, turned a whole turn evenly with the way, comes within 2.90 mm of the pile's the nearer way round and 2.90 mm as it was dealt (turns 1; read every 0.5 mm of the last 200 mm of the way); 1 cards dealt to the player's first place, 6 card-ticks beside the pile, the nearest of 35 drawn points 5.14 mm from the pile's outline; lifted off the straight way there and over what the other things clear, the most 0.0 mm on 0 card-ticks; 0 card-ticks inside a thing; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is not lifted for a pile its turned outline passes beside (B8040, 2) > 8. hand.whole, seed 5, the made-up dealer, a pile of banded stacks beside the last of the straight way to the player's first place, the card's turned outline within 3 mm of the pile's and no nearer: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick 16132ms
+stdout | tests/table.dealclear.test.ts > a dealt card does not come down into a pile its turning outline is still over (B8026, i) > 9. hand.whole, seed 2, the made-up dealer, a pile of 12 banded stacks 10 mm beside and 80 mm short of Vince's first place: no card dealt to that place is over 1 mm inside the pile, each lies at its place when its way ends, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, the made-up dealer, a pile of 12 banded stacks 72 mm high, its middle 10 mm beside and 80 mm short of Vince's first place (-260, -66 mm), 16.8 mm clear of the card as it lies (35 points): 1 cards dealt there; inside the pile, the deepest 0.00 mm, over 1 mm on 0 card-ticks; 0 not at the place when the way ends; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card is not lifted for a pile its turned outline passes beside (B8040, 2) > 8. hand.whole, seed 9, the made-up dealer, a pile of banded stacks beside the last of the straight way to the player's first place, the card's turned outline within 3 mm of the pile's and no nearer: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick 16666ms
+stdout | tests/table.foldclear.test.ts > a card a hand carries is never drawn under the felt (B8026, 4 ii) > hand.whole, seed 5, made-up hands whose hold dips 10 mm under where the card lay: no carried card is drawn lower than it lies on the felt there
+MEASURED hand.whole, seed 5, made-up hands that dip 10 mm: 378 card-ticks of 27 cards carried by a hand; the lowest under where a card lies on the felt there 0.00 mm
+
+ ✓ tests/table.foldclear.test.ts > a card a hand carries is never drawn under the felt (B8026, 4 ii) > hand.whole, seed 2, made-up hands whose hold dips 10 mm under where the card lay: no carried card is drawn lower than it lies on the felt there 11864ms
+stdout | tests/table.dealclear.test.ts > a dealt card does not come down into a pile its turning outline is still over (B8026, i) > 9. hand.whole, seed 5, the made-up dealer, a pile of 12 banded stacks 10 mm beside and 80 mm short of Vince's first place: no card dealt to that place is over 1 mm inside the pile, each lies at its place when its way ends, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, the made-up dealer, a pile of 12 banded stacks 72 mm high, its middle 10 mm beside and 80 mm short of Vince's first place (-260, -66 mm), 16.8 mm clear of the card as it lies (35 points): 1 cards dealt there; inside the pile, the deepest 0.00 mm, over 1 mm on 0 card-ticks; 0 not at the place when the way ends; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card does not come down into a pile its turning outline is still over (B8026, i) > 9. hand.whole, seed 2, the made-up dealer, a pile of 12 banded stacks 10 mm beside and 80 mm short of Vince's first place: no card dealt to that place is over 1 mm inside the pile, each lies at its place when its way ends, and none steps over 60 mm in a tick 3254ms
+stdout | tests/table.dealclear.test.ts > a dealt card does not come down into a pile its turning outline is still over (B8026, i) > 9. hand.whole, seed 9, the made-up dealer, a pile of 12 banded stacks 10 mm beside and 80 mm short of Vince's first place: no card dealt to that place is over 1 mm inside the pile, each lies at its place when its way ends, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, the made-up dealer, a pile of 12 banded stacks 72 mm high, its middle 10 mm beside and 80 mm short of Vince's first place (-260, -66 mm), 16.8 mm clear of the card as it lies (35 points): 1 cards dealt there; inside the pile, the deepest 0.00 mm, over 1 mm on 0 card-ticks; 0 not at the place when the way ends; 0 steps over 60 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.dealclear.test.ts > a dealt card does not come down into a pile its turning outline is still over (B8026, i) > 9. hand.whole, seed 5, the made-up dealer, a pile of 12 banded stacks 10 mm beside and 80 mm short of Vince's first place: no card dealt to that place is over 1 mm inside the pile, each lies at its place when its way ends, and none steps over 60 mm in a tick 3358ms
+ ✓ tests/table.dealclear.test.ts > a dealt card does not come down into a pile its turning outline is still over (B8026, i) > 9. hand.whole, seed 9, the made-up dealer, a pile of 12 banded stacks 10 mm beside and 80 mm short of Vince's first place: no card dealt to that place is over 1 mm inside the pile, each lies at its place when its way ends, and none steps over 60 mm in a tick 3664ms
+stdout | tests/table.foldclear.test.ts > a card that rides a hold that is not at it goes over what stands in its way (B8040, 3) > hand.whole, seed 2, the dealer's two holds 78 mm over the felt and not at the cards: no gathered card is over 1 mm in a thing at rest on the table while it rides or goes, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, the dealer's holds not at the cards: 27 gathered cards, 999 card-ticks riding and 438 going; in a thing over 1 mm: 0 card-ticks, the deepest 0.00 mm (none); the highest a card is drawn over the felt 327.9 mm; the longest step 50.00 mm
+
+ ✓ tests/table.foldclear.test.ts > a card a hand carries is never drawn under the felt (B8026, 4 ii) > hand.whole, seed 5, made-up hands whose hold dips 10 mm under where the card lay: no carried card is drawn lower than it lies on the felt there 12009ms
+ ✓ tests/table.cards.test.ts > the deck > is 52 cards, each named once by src/game/cards.ts, squared face down at T's item 11 8ms
+ ✓ tests/table.cards.test.ts > the deck > 1,000 scripted deals leave exactly 52 cards in the game 15105ms
+ ✓ tests/table.cards.test.ts > the deal > lands five cards in a row for each player within the layout tolerance, face down, and nothing goes through anything on the way 150ms
+ ✓ tests/table.cards.test.ts > the deal > a dealt card flies, lands and slides to its place along a path that is a closed form of the tick 4ms
+ ✓ tests/table.cards.test.ts > the deal > folds and discards go past the line, face down, to T's discard pile 18ms
+ ✓ tests/table.cards.test.ts > the fan > shows backs to the men and faces to the holder, from every seat 23ms
+ ✓ tests/table.cards.test.ts > the fan > is what the player's row picks up as, in his hand, and turned round it shows the men his cards 445ms
+ ✓ tests/table.cards.test.ts > money > is banded stacks and rolls worth what the config says, in front of each seat 8ms
+ ✓ tests/table.cards.test.ts > money > counts what crossed the line: stacks and a roll carried over by the player's hand and let go 162ms
+stdout | tests/table.cards.test.ts > money > a pushed stack drags over the felt and stops like paper
+MEASURED a pushed stack: dragged 130.6 mm with a hand that went 166.7 mm, slid on 5.6 mm in 8 ticks after the hand stopped, its outline never nearer than 47.0 mm to a card
+
+ ✓ tests/table.cards.test.ts > money > a pushed stack drags over the felt and stops like paper 35ms
+ ✓ tests/table.cards.test.ts > money > puts the pot in the middle: a man's stacks go from his pile past his line to T's item 9 30ms
+ ✓ tests/table.cards.test.ts > money > gives the two numbers of the line from the layout, and the view from above 1ms
+ ✓ tests/table.cards.test.ts > what comes back > a card thrown off the table is put back in its place through a man's hand, inside shop.returnSeconds of landing 41ms
+stdout | tests/table.cards.test.ts > Sal's fan lies flat while his hands are at other work > after a sip cut with the glass in his hand, for the steps he carries it home and the blend after; not after a sip cut before he took it
+MEASURED sip.1 grab 12, back 45: cut at step 28, the fan stays flat 25 steps (carried 16 + blend 9); cut at step 10: 9 steps
+
+ ✓ tests/table.cards.test.ts > glasses > have a level that follows the state: level in the room, less when leant too far, none when knocked over 41ms
+ ✓ tests/table.cards.test.ts > Sal's fan lies flat while his hands are at other work > through gathering the cards, sliding and taking stacks back and serving (Sal's scene, the lead's B726) 1ms
+ ✓ tests/table.cards.test.ts > Sal's fan lies flat while his hands are at other work > after a sip cut with the glass in his hand, for the steps he carries it home and the blend after; not after a sip cut before he took it 1ms
+stdout | tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 1. Sal's five let go at yaw 0, a half turn from his row, to the pile: no turn over 30 degrees in a tick, nor over the way's own rule with the path's turn beside it
+MEASURED Sal's five let go at yaw 0, six places of his hand, three piles: the most turn in a tick 16.8 degrees (the bar 30; the way's own rule at 12 ticks 19.5)
+
+stdout | tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 3. let go at any yaw round: no turn over 30 degrees in a tick
+MEASURED Sal's five let go at every 5 degrees round, the pile -30, 0 and 25 on from there: the most turn in a tick 27.9 degrees (let go at -100, card 0, the pile 25 on, tick 12)
+
+ ✓ tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 1. Sal's five let go at yaw 0, a half turn from his row, to the pile: no turn over 30 degrees in a tick, nor over the way's own rule with the path's turn beside it 39ms
+ ✓ tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 2. a card let go lying as his row lies, the yaw named or left out: the same turn to the last digit, the three men 53ms
+ ✓ tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 3. let go at any yaw round: no turn over 30 degrees in a tick 74ms
+stdout | tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 4. between two ticks too, Sal's five let go at yaw 0: about its own normal the short turn and the path's and no more, nothing turned back but the path's own, the normal never back, 30 degrees in any one tick's time
+MEASURED Sal's five let go at yaw 0, read at 16 places a tick (192 places a way): about its own normal 66.4 degrees in all at the most (a whole turn is 360), 4.69 of it turned back at the most; in any one tick's time 16.8 degrees at the most; between two places 1.05; its normal back from the pile's 0.0000 degrees at the most
+
+stdout | tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 5. between two ticks too, let go at any yaw round with the path turning under the card: 30 degrees in any one tick's time, the normal never back, nothing turned back but the path's own, no whole turn
+MEASURED Sal's five let go at every 5 degrees round, six places of his hand, the pile -30, 0 and 25 on, read at 16 places a tick: 6480 ways; in any one tick's time 28.0 degrees at the most (hand 0, let go at -100, card 0, the pile 25 on); the normal back 0.000 degrees at the most; turned back past the path's own 0.00; about its own normal 294.5 degrees in all at the most
+
+ ✓ tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 4. between two ticks too, Sal's five let go at yaw 0: about its own normal the short turn and the path's and no more, nothing turned back but the path's own, the normal never back, 30 degrees in any one tick's time 69ms
+ ✓ tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 5. between two ticks too, let go at any yaw round with the path turning under the card: 30 degrees in any one tick's time, the normal never back, nothing turned back but the path's own, no whole turn 2330ms
+stdout | tests/table.foldclear.test.ts > a card that rides a hold that is not at it goes over what stands in its way (B8040, 3) > hand.whole, seed 5, the dealer's two holds 78 mm over the felt and not at the cards: no gathered card is over 1 mm in a thing at rest on the table while it rides or goes, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, the dealer's holds not at the cards: 27 gathered cards, 945 card-ticks riding and 438 going; in a thing over 1 mm: 0 card-ticks, the deepest 0.00 mm (none); the highest a card is drawn over the felt 327.9 mm; the longest step 50.00 mm
+
+ ✓ tests/table.foldclear.test.ts > a card that rides a hold that is not at it goes over what stands in its way (B8040, 3) > hand.whole, seed 2, the dealer's two holds 78 mm over the felt and not at the cards: no gathered card is over 1 mm in a thing at rest on the table while it rides or goes, and none steps over 60 mm in a tick 12966ms
+stdout | tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 6. Vince's and Donnie's five the same, from the hand each holds his fan in: 30 degrees in any one tick's time, the normal never back, nothing turned back but the path's own, no whole turn
+MEASURED Vince's five (his row at yaw 90) let go at every 5 degrees round, six places of his hand, the pile -30, 0 and 25 on, read at 16 places a tick: 6480 ways; in any one tick's time 26.6 degrees at the most (hand 0, let go at 5, card 4, the pile 25 on); the normal back 0.000 degrees at the most; turned back past the path's own 0.00; about its own normal 294.6 degrees in all at the most
+MEASURED Donnie's five (his row at yaw -90) let go at every 5 degrees round, six places of his hand, the pile -30, 0 and 25 on, read at 16 places a tick: 6480 ways; in any one tick's time 27.8 degrees at the most (hand 0, let go at 140, card 0, the pile 25 on); the normal back 0.000 degrees at the most; turned back past the path's own 0.00; about its own normal 294.6 degrees in all at the most
+
+ ✓ tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 6. Vince's and Donnie's five the same, from the hand each holds his fan in: 30 degrees in any one tick's time, the normal never back, nothing turned back but the path's own, no whole turn 7118ms
+stdout | tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 7. the starts a night has with the path turning to 120 degrees either way under the card: 30 degrees in any one tick's time, the normal never back, nothing turned back but the path's own, no whole turn
+MEASURED Vince's five let go at yaw 90, six places of his hand, the pile -120 to 120 on by 15, read at 16 places a tick: 510 ways; in any one tick's time 23.0 degrees at the most (hand 0, card 0, the pile 120 on); the normal back 0.000 degrees at the most
+MEASURED Donnie's five let go at yaw -90, six places of his hand, the pile -120 to 120 on by 15, read at 16 places a tick: 510 ways; in any one tick's time 28.7 degrees at the most (hand 0, card 0, the pile 120 on); the normal back 0.000 degrees at the most
+MEASURED Sal's five let go at yaw 0, six places of his hand, the pile -120 to 120 on by 15, read at 16 places a tick: 510 ways; in any one tick's time 26.3 degrees at the most (hand 0, card 4, the pile -120 on); the normal back 0.000 degrees at the most
+
+ ✓ tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 7. the starts a night has with the path turning to 120 degrees either way under the card: 30 degrees in any one tick's time, the normal never back, nothing turned back but the path's own, no whole turn 709ms
+ □ tests/table.rideround.test.ts > a card that leaves a hand onto a path goes round as the path started (B8738) > 8. Sal's let go as his row lies (yaw 180) with the path turning 60 to 120 degrees on under the card: 30.1 to 40.8 degrees in a tick's time
+stdout | tests/table.fanrow.test.ts > the player's fan let go over the felt goes down to its row, and does not jump (B1271, 2) > THE BAR (B528): 120 let-goes, no card steps over 60 mm in a tick from the hand to the row; all five lie on the same tick, in the row, turned as the row lies
+the fan's row rule, 120 let-goes (36 by his own row, 30 laid face up): longest step of a card 49.6 mm (bar 60), greatest turn in a tick 24.5 degrees, 6 to 18 ticks, the longest way of a card 591.0 mm; 21 cards came to lie on a thing that lay there
+
+ ✓ tests/table.fanrow.test.ts > the player's fan let go over the felt goes down to its row, and does not jump (B1271, 2) > THE BAR (B528): 120 let-goes, no card steps over 60 mm in a tick from the hand to the row; all five lie on the same tick, in the row, turned as the row lies 1327ms
+stdout | tests/table.fanrow.test.ts > the player's fan let go over the felt goes down to its row, and does not jump (B1271, 2) > player_showed_after_win while the row is coming down: every card goes on from where it is and comes to lie face up, no step over 60 mm
+shown on its way down: longest step 48.9 mm, greatest turn in a tick 19.2 degrees, lying 8 ticks after the show
+
+stdout | tests/table.fanrow.test.ts > the player's fan let go over the felt goes down to its row, and does not jump (B1271, 2) > hand_shown while the row is coming down: every card goes on from where it is and comes to lie face up, no step over 60 mm
+shown on its way down: longest step 48.9 mm, greatest turn in a tick 19.2 degrees, lying 8 ticks after the show
+
+ ✓ tests/table.fanrow.test.ts > the player's fan let go over the felt goes down to its row, and does not jump (B1271, 2) > a hand takes the fan out of the air on its way down: all five come up again as one fan from where they are; let go again they go down anew; thrown, they fly 34ms
+ ✓ tests/table.fanrow.test.ts > the player's fan let go over the felt goes down to its row, and does not jump (B1271, 2) > player_showed_after_win while the row is coming down: every card goes on from where it is and comes to lie face up, no step over 60 mm 23ms
+ ✓ tests/table.fanrow.test.ts > the player's fan let go over the felt goes down to its row, and does not jump (B1271, 2) > hand_shown while the row is coming down: every card goes on from where it is and comes to lie face up, no step over 60 mm 22ms
+ ✓ tests/table.fanrow.test.ts > the player's fan let go over the felt goes down to its row, and does not jump (B1271, 2) > only the current X clears a held fan and a pinched card, face down and without a stale grip 47ms
+ ✓ tests/table.fanrow.test.ts > the player's fan let go over the felt goes down to its row, and does not jump (B1271, 2) > a held draw sends 1, 3 and 5 off together, keeps 2 and 4 in the grip and deals exactly three new cards 53ms
+ ✓ tests/table.fanrow.test.ts > the player's fan let go over the felt goes down to its row, and does not jump (B1271, 2) > the optional S lays the fan and the other hand's single card up together, changing no opponent's row 31ms
+ ✓ tests/table.fanrow.test.ts > the player's fan let go over the felt goes down to its row, and does not jump (B1271, 2) > the row on its way down is not there for the men's game to turn or take until it lies: a card on the way is no card lying in the row 17ms
+stderr | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+a built file of Vince's was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/public/assets/men/vince-body.rough.glb'
+
+stderr | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+a built file of Vince's was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/public/assets/men/vince-body.film.glb'
+
+ × tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own 324ms
+   → a stand-in was asked for
+ × tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own 10ms
+   → a stand-in was asked for
+stdout | tests/table.foldclear.test.ts > a card that rides a hold that is not at it goes over what stands in its way (B8040, 3) > hand.whole, seed 9, the dealer's two holds 78 mm over the felt and not at the cards: no gathered card is over 1 mm in a thing at rest on the table while it rides or goes, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, the dealer's holds not at the cards: 30 gathered cards, 1050 card-ticks riding and 458 going; in a thing over 1 mm: 0 card-ticks, the deepest 0.00 mm (none); the highest a card is drawn over the felt 327.9 mm; the longest step 50.00 mm
+
+ ✓ tests/table.foldclear.test.ts > a card that rides a hold that is not at it goes over what stands in its way (B8040, 3) > hand.whole, seed 5, the dealer's two holds 78 mm over the felt and not at the cards: no gathered card is over 1 mm in a thing at rest on the table while it rides or goes, and none steps over 60 mm in a tick 18915ms
+stdout | tests/sound.checkknock.test.ts > a man's check sounds once, on the step the hand drawn of him comes down > seed 2, 24,000 ticks: every check of the three men on the drawn hand's tick, none on the move
+MEASURED seed 2: 9 checks of the three men, each one table.knock on the drawn hand's step: Donnie check.2 +24 (action from 4584 to 4668), Vince check.2 +20 (action from 4856 to 4920), Sal check.1 +28 (action from 5016 to 5056), Donnie check.3 +28 (action from 6424 to 6484), Vince check.1 +16 (action from 6932 to 7016), Sal check.1 +28 (action from 7068 to 7108), Donnie check.2 +24 (action from 9272 to 9356), Donnie check.3 +28 (action from 22576 to 22636), Vince check.1 +16 (action from 22964 to 23048); table.knock rows of the night: 17
+
+ ✓ tests/sound.checkknock.test.ts > a man's check sounds once, on the step the hand drawn of him comes down > the landing steps are the table guard's: Donnie 6, 6, 7; Vince 4, 5; Sal's is his record's rap_down, 7 4ms
+ ✓ tests/sound.checkknock.test.ts > a man's check sounds once, on the step the hand drawn of him comes down > seed 2, 24,000 ticks: every check of the three men on the drawn hand's tick, none on the move 15116ms
+stdout | tests/sound.checkknock.test.ts > a man's check sounds once, on the step the hand drawn of him comes down > the sound alone: a knock that runs to its landing step is one row on that tick; cut before it, or never taken up, none
+MEASURED the sound alone: whole, one row at Sal v0 check.1 +28, Sal v1 check.1 +28, Sal v2 check.1 +28, Vince v1 check.2 +20, Vince v2 check.1 +16, Donnie v0 check.1 +24, Donnie v1 check.2 +24, Donnie v2 check.3 +28 ticks of the action; cut one step before, 0 rows; no knock taken up, 0 rows
+
+ ✓ tests/sound.checkknock.test.ts > a man's check sounds once, on the step the hand drawn of him comes down > the sound alone: a knock that runs to its landing step is one row on that tick; cut before it, or never taken up, none 72ms
+stdout | tests/table.foldclear.test.ts > a card that rides a hold is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 2, the dealer's two holds not at the cards: no gathered card that rides is over 1 mm higher than 4 mm over the top of a thing its outline comes within 5 mm of on its way, less 25 mm for each tick from there
+MEASURED hand.whole, seed 2, the dealer's holds not at the cards: 27 gathered cards, 999 card-ticks riding, 110 of them lifted over 1 mm, the highest 284.2 mm over the felt; 0 card-ticks over 1 mm higher than what the card comes over, the most 0.0 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.foldclear.test.ts > a card that rides a hold that is not at it goes over what stands in its way (B8040, 3) > hand.whole, seed 9, the dealer's two holds 78 mm over the felt and not at the cards: no gathered card is over 1 mm in a thing at rest on the table while it rides or goes, and none steps over 60 mm in a tick 14659ms
+ ✓ tests/table.rowwait.test.ts > a man's row waits for his glass (rowwait.ts) > on the table of a real night: it goes up when his hand is free and the cards are still his, and not after a fold, an exchange or the hand's end 15434ms
+stdout | tests/sound.handknock.test.ts > the player's knuckles on the table > a strike is one knock row and one table.knock on that tick at the place struck; a hand laid down is neither
+MEASURED table and sound stepped alone: knock row on tick 10 at 0.050, 0.740, 0.360, 1.50 m/s on felt; table.knock plays: 10 gain 0.51
+
+ ✓ tests/sound.handknock.test.ts > the player's knuckles on the table > a strike is one knock row and one table.knock on that tick at the place struck; a hand laid down is neither 537ms
+stdout | tests/sound.handknock.test.ts > the player's knuckles on the table > a second strike inside the piece starts no second piece; a strike after it does
+MEASURED knock rows on ticks 10, 32, 71; table.knock plays on 10, 71
+
+ ✓ tests/sound.handknock.test.ts > the player's knuckles on the table > a second strike inside the piece starts no second piece; a strike after it does 39ms
+ ✓ tests/sound.handknock.test.ts > the player's knuckles on the table > the game's knock of the player's seat that follows his knuckles is the same knock: not played again 63ms
+ ✓ tests/sound.handknock.test.ts > the player's knuckles on the table > the window is longer than the hands' own wait for the hand to come up 0ms
+stdout | tests/table.foldclear.test.ts > a card that rides a hold is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 5, the dealer's two holds not at the cards: no gathered card that rides is over 1 mm higher than 4 mm over the top of a thing its outline comes within 5 mm of on its way, less 25 mm for each tick from there
+MEASURED hand.whole, seed 5, the dealer's holds not at the cards: 27 gathered cards, 945 card-ticks riding, 110 of them lifted over 1 mm, the highest 284.2 mm over the felt; 0 card-ticks over 1 mm higher than what the card comes over, the most 0.0 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.foldclear.test.ts > a card that rides a hold is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 2, the dealer's two holds not at the cards: no gathered card that rides is over 1 mm higher than 4 mm over the top of a thing its outline comes within 5 mm of on its way, less 25 mm for each tick from there 12122ms
+stdout | tests/sound.shuffle.test.ts > the shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts) > a played night (seed 3, 23,000 ticks): five shuffles, each sounded once on the tick Sal's hands start, 1 to 4 ticks after the game says it; the fourth is the strips and sounds cards.overhand
+MEASURED, night.first seed 3, 23,000 ticks: 3788 cards.riffle (+3, gain 0.324); 7856 cards.riffle (+2, gain 0.374); 11808 cards.riffle (+4, gain 0.406); 16596 cards.overhand (+2, gain 0.303); 22260 cards.riffle (+3, gain 0.363)
+
+ ✓ tests/sound.shuffle.test.ts > the shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts) > names two sounds of the list with kept takes; cards.overhand left the plan and goes ahead at rank 3; one puppet step is 4 ticks; the men's variant 1 is the overhand 5ms
+ ✓ tests/sound.shuffle.test.ts > the shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts) > the reading alone: one row, on the tick his hands start, 1 to 4 ticks after the game says it; the strips sound cards.overhand, the riffles and the long cuts cards.riffle 4ms
+ ✓ tests/sound.shuffle.test.ts > the shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts) > the reading alone: where no man takes the shuffle up within one puppet step the riffle is written then, once; an old shuffle of his, another action and another man's shuffle are not it; nothing said, nothing written 1ms
+ ✓ tests/sound.shuffle.test.ts > the shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts) > a played night (seed 3, 23,000 ticks): five shuffles, each sounded once on the tick Sal's hands start, 1 to 4 ticks after the game says it; the fourth is the strips and sounds cards.overhand 14788ms
+stdout | tests/table.foldclear.test.ts > a card that rides a hold is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 9, the dealer's two holds not at the cards: no gathered card that rides is over 1 mm higher than 4 mm over the top of a thing its outline comes within 5 mm of on its way, less 25 mm for each tick from there
+MEASURED hand.whole, seed 9, the dealer's holds not at the cards: 30 gathered cards, 1050 card-ticks riding, 165 of them lifted over 1 mm, the highest 284.2 mm over the felt; 0 card-ticks over 1 mm higher than what the card comes over, the most 0.0 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.foldclear.test.ts > a card that rides a hold is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 5, the dealer's two holds not at the cards: no gathered card that rides is over 1 mm higher than 4 mm over the top of a thing its outline comes within 5 mm of on its way, less 25 mm for each tick from there 17964ms
+stdout | tests/sound.shuffle.test.ts > the shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts) > a night with no men's engine (seed 3, 6,000 ticks): the riffle alone, one puppet step after the game says it; with the game's plain sounds off, no shuffle sounds
+MEASURED, no men, seed 3, 6,000 ticks: said on 3785; 3789 cards.riffle
+
+ ✓ tests/sound.shuffle.test.ts > the shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts) > a night with no men's engine (seed 3, 6,000 ticks): the riffle alone, one puppet step after the game says it; with the game's plain sounds off, no shuffle sounds 4917ms
+stdout | tests/hands.qa5-bluff.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.qa5-bluff.test.ts > scripted reveals the winning bluff after all folds
+deal scripted 1390 [
+  { rank: 6, suit: 'h' },
+  { rank: 10, suit: 'h' },
+  { rank: 8, suit: 's' },
+  { rank: 13, suit: 'd' },
+  { rank: 12, suit: 'c' }
+] 0
+pot scripted 1995 {
+  kind: 'pot_ended',
+  endedBy: 'everyone_folded',
+  keysHand: false,
+  winners: [ 'You' ],
+  potStacks: 5,
+  potDollars: 50,
+  shares: { You: 5 },
+  oddStacksLeft: 0,
+  putInStacks: { Donnie: 1, You: 2, Vince: 1, Sal: 1 },
+  lostAtTheEnd: [],
+  tie: null,
+  lastBetOrRaiseBy: 'You',
+  lastBetOrRaiseCalled: false,
+  winnerKind: 'high_card',
+  winnerStrength: 'weak',
+  winnerWasBluffing: true,
+  tick: 1994,
+  hand: 1
+} { actor: 'Sal', what: 'push_pot' } [ '523 push_stacks', '1576 push_stacks' ]
+{"source":"scripted","reveal":true,"pushes":[523,1576],"held":[1608,2649,1041],"won":1994,"start":1995,"facing":2011,"shows":[2083],"pushed":2508,"ended":2648,"reads":["523 push_stacks","1576 push_stacks","2083 show","2084 show_cards_to"],"lines":[{"lineId":"B13.01","speaker":"Sal","what":"line","startTick":2364,"setOffTick":2083,"endTick":2508,"cutTick":null,"momentId":"B13.m01"},{"lineId":"B13.02","speaker":"Donnie","what":"line","startTick":2520,"setOffTick":2083,"endTick":2702,"cutTick":null,"momentId":"B13.m01"}],"plays":[["B13.01",2364,null],["B13.02",2520,null]],"hand":[{"kind":"player_showed_after_win","handKind":"high_card","lessThanAPair":true,"tick":2083,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":190,"You":230,"Vince":190,"Sal":190},"tick":2648,"hand":1}]}
+
+ ✓ tests/hands.qa5-bluff.test.ts > scripted reveals the winning bluff after all folds 7258ms
+stdout | tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 2, made-up hands, the hand as the preset plays it: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way
+MEASURED hand.whole, seed 2, made-up hands, the hand as the preset plays it: 12 given-up cards on their way, 27 card-ticks lifted over 1 mm, the highest 266.4 mm over the felt; 0 card-ticks over 1 mm higher than what the card comes over, the most 0.0 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.foldclear.test.ts > a card that rides a hold is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 9, the dealer's two holds not at the cards: no gathered card that rides is over 1 mm higher than 4 mm over the top of a thing its outline comes within 5 mm of on its way, less 25 mm for each tick from there 14089ms
+stdout | tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 2, made-up hands, the player's five cards given up from his row: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way
+MEASURED hand.whole, seed 2, made-up hands, the player's five cards given up from his row: 5 given-up cards on their way, 195 card-ticks lifted over 1 mm, the highest 58.2 mm over the felt; 0 card-ticks over 1 mm higher than what the card comes over, the most 0.0 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 2, made-up hands, the hand as the preset plays it: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way 12419ms
+stdout | tests/hands.qa5-bluff.test.ts > scripted keeps the same bluff private
+deal scripted 1390 [
+  { rank: 6, suit: 'h' },
+  { rank: 10, suit: 'h' },
+  { rank: 8, suit: 's' },
+  { rank: 13, suit: 'd' },
+  { rank: 12, suit: 'c' }
+] 0
+pot scripted 1995 {
+  kind: 'pot_ended',
+  endedBy: 'everyone_folded',
+  keysHand: false,
+  winners: [ 'You' ],
+  potStacks: 5,
+  potDollars: 50,
+  shares: { You: 5 },
+  oddStacksLeft: 0,
+  putInStacks: { Donnie: 1, You: 2, Vince: 1, Sal: 1 },
+  lostAtTheEnd: [],
+  tie: null,
+  lastBetOrRaiseBy: 'You',
+  lastBetOrRaiseCalled: false,
+  winnerKind: 'high_card',
+  winnerStrength: 'weak',
+  winnerWasBluffing: true,
+  tick: 1994,
+  hand: 1
+} { actor: 'Sal', what: 'push_pot' } [ '523 push_stacks', '1576 push_stacks' ]
+{"source":"scripted","reveal":false,"pushes":[523,1576],"held":[1608,2665,1057],"won":1994,"start":1995,"facing":-1,"shows":[],"pushed":2524,"ended":2664,"reads":["523 push_stacks","1576 push_stacks"],"lines":[],"plays":[],"hand":[{"kind":"hand_ended","dollarsAfter":{"Donnie":190,"You":230,"Vince":190,"Sal":190},"tick":2664,"hand":1}]}
+
+ ✓ tests/hands.qa5-bluff.test.ts > scripted keeps the same bluff private 5440ms
+stdout | tests/hands.qa5-bluff.test.ts > mouse reveals the winning bluff after all folds
+deal mouse 1408 [
+  { rank: 6, suit: 'h' },
+  { rank: 10, suit: 'h' },
+  { rank: 8, suit: 's' },
+  { rank: 13, suit: 'd' },
+  { rank: 12, suit: 'c' }
+] 0
+pot mouse 2043 {
+  kind: 'pot_ended',
+  endedBy: 'everyone_folded',
+  keysHand: false,
+  winners: [ 'You' ],
+  potStacks: 5,
+  potDollars: 50,
+  shares: { You: 5 },
+  oddStacksLeft: 0,
+  putInStacks: { Donnie: 1, You: 2, Vince: 1, Sal: 1 },
+  lostAtTheEnd: [],
+  tie: null,
+  lastBetOrRaiseBy: 'You',
+  lastBetOrRaiseCalled: false,
+  winnerKind: 'high_card',
+  winnerStrength: 'weak',
+  winnerWasBluffing: true,
+  tick: 2042,
+  hand: 1
+} { actor: 'Sal', what: 'push_pot' } [ '541 push_stacks', '1604 push_stacks' ]
+{"source":"mouse","reveal":true,"pushes":[541,1604],"held":[1654,2697,1043],"won":2042,"start":2043,"facing":2051,"shows":[2123],"pushed":2556,"ended":2696,"reads":["541 push_stacks","1604 push_stacks","2121 show_cards_to","2123 show"],"lines":[{"lineId":"B13.01","speaker":"Sal","what":"line","startTick":2412,"setOffTick":2123,"endTick":2556,"cutTick":null,"momentId":"B13.m01"},{"lineId":"B13.02","speaker":"Donnie","what":"line","startTick":2568,"setOffTick":2123,"endTick":2750,"cutTick":null,"momentId":"B13.m01"}],"plays":[["B13.01",2412,null],["B13.02",2568,null]],"hand":[{"kind":"player_showed_after_win","handKind":"high_card","lessThanAPair":true,"tick":2123,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":190,"You":230,"Vince":190,"Sal":190},"tick":2696,"hand":1}]}
+
+ ✓ tests/hands.qa5-bluff.test.ts > mouse reveals the winning bluff after all folds 6772ms
+stdout | tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 5, made-up hands, the hand as the preset plays it: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way
+MEASURED hand.whole, seed 5, made-up hands, the hand as the preset plays it: 12 given-up cards on their way, 41 card-ticks lifted over 1 mm, the highest 265.9 mm over the felt; 0 card-ticks over 1 mm higher than what the card comes over, the most 0.0 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 2, made-up hands, the player's five cards given up from his row: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way 3793ms
+stdout | tests/hands.qa5-bluff.test.ts > mouse keeps the same bluff private
+deal mouse 1408 [
+  { rank: 6, suit: 'h' },
+  { rank: 10, suit: 'h' },
+  { rank: 8, suit: 's' },
+  { rank: 13, suit: 'd' },
+  { rank: 12, suit: 'c' }
+] 0
+pot mouse 2043 {
+  kind: 'pot_ended',
+  endedBy: 'everyone_folded',
+  keysHand: false,
+  winners: [ 'You' ],
+  potStacks: 5,
+  potDollars: 50,
+  shares: { You: 5 },
+  oddStacksLeft: 0,
+  putInStacks: { Donnie: 1, You: 2, Vince: 1, Sal: 1 },
+  lostAtTheEnd: [],
+  tie: null,
+  lastBetOrRaiseBy: 'You',
+  lastBetOrRaiseCalled: false,
+  winnerKind: 'high_card',
+  winnerStrength: 'weak',
+  winnerWasBluffing: true,
+  tick: 2042,
+  hand: 1
+} { actor: 'Sal', what: 'push_pot' } [ '541 push_stacks', '1604 push_stacks' ]
+{"source":"mouse","reveal":false,"pushes":[541,1604],"held":[1654,2713,1059],"won":2042,"start":2043,"facing":-1,"shows":[],"pushed":2572,"ended":2712,"reads":["541 push_stacks","1604 push_stacks"],"lines":[],"plays":[],"hand":[{"kind":"hand_ended","dollarsAfter":{"Donnie":190,"You":230,"Vince":190,"Sal":190},"tick":2712,"hand":1}]}
+
+ ✓ tests/hands.qa5-bluff.test.ts > mouse keeps the same bluff private 6498ms
+stdout | tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 5, made-up hands, the player's five cards given up from his row: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way
+MEASURED hand.whole, seed 5, made-up hands, the player's five cards given up from his row: 5 given-up cards on their way, 174 card-ticks lifted over 1 mm, the highest 58.2 mm over the felt; 0 card-ticks over 1 mm higher than what the card comes over, the most 0.0 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 5, made-up hands, the hand as the preset plays it: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way 13383ms
+stdout | tests/B16155/draw-slide.test.ts > a real single discard sounds where it rests, not at the seat
+live [ 4 ] 6618 [ 'card.42' ] [ 0.14388258714395533, 0.74015, 0.06718530615149808 ] [ 0.14388258714395533, 0.74015, 0.06718530615149808 ] 2 0.397316
+
+ ✓ tests/B16155/draw-slide.test.ts > a real single discard sounds where it rests, not at the seat 12483ms
+stdout | tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 9, made-up hands, the hand as the preset plays it: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way
+MEASURED hand.whole, seed 9, made-up hands, the hand as the preset plays it: 15 given-up cards on their way, 30 card-ticks lifted over 1 mm, the highest 267.5 mm over the felt; 0 card-ticks over 1 mm higher than what the card comes over, the most 0.0 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 5, made-up hands, the player's five cards given up from his row: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way 3885ms
+stdout | tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 9, made-up hands, the player's five cards given up from his row: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way
+MEASURED hand.whole, seed 9, made-up hands, the player's five cards given up from his row: 5 given-up cards on their way, 194 card-ticks lifted over 1 mm, the highest 58.2 mm over the felt; 0 card-ticks over 1 mm higher than what the card comes over, the most 0.0 mm. Headset: UNKNOWN.
+
+ ✓ tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 9, made-up hands, the hand as the preset plays it: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way 11737ms
+ ✓ tests/table.foldclear.test.ts > a given-up card is lifted only for a thing its outline comes over (B8040, 2) > hand.whole, seed 9, made-up hands, the player's five cards given up from his row: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within 5 mm of on that way 4193ms
+stdout | tests/table.cardrows.test.ts > M49, the engine's side: a row for every card dealt, written before it leaves > night.first, seed 2: one row a card at the deal and at the draw, with its seat, its leaving tick, its rest tick and the place it stops
+The card rows, MEASURED (night.first, seed 2, the first hand, ticks at 60 a second). The deal: 20 cards, pathFly 13 to 22 ticks, pathSlide 17 to 17 ticks, from leaving to rest 30 to 39 ticks, from the row to the rest 58 to 299 ticks. The draw: 8 cards, pathFly 13 to 24 ticks, pathSlide 17 to 17 ticks, from leaving to rest 30 to 41 ticks, from the row to the rest 48 to 83 ticks. The card's own "landed" row is at the same place on the felt and at most 0.0012 m higher.
+
+ ✓ tests/table.cardrows.test.ts > M49, the engine's side: a row for every card dealt, written before it leaves > night.first, seed 2: one row a card at the deal and at the draw, with its seat, its leaving tick, its rest tick and the place it stops 6262ms
+stdout | tests/B16155/draw-slide.test.ts > two discards make one centred slide, identical live and in capture
+live [ 4, 0 ] 6875 [ 'card.42', 'card.15' ] [ 0.14305876854486171, 0.7403, 0.06878583258842105 ] [ 0.14305876854486171, 0.7403, 0.06878583258842105 ] 2 0.397316
+capture [ 4, 0 ] 6875 [ 'card.42', 'card.15' ] [ 0.14305876854486171, 0.7403, 0.06878583258842105 ] [ 0.14305876854486171, 0.7403, 0.06878583258842105 ] 2 0.397316
+
+ ✓ tests/B16155/draw-slide.test.ts > two discards make one centred slide, identical live and in capture 22635ms
+ ✓ tests/B16155/draw-slide.test.ts > a throw at Vince returns without a trade or player slide 5585ms
+stdout | tests/table.cardrows.test.ts > M49, the engine's side: a row for every card dealt, written before it leaves > review.hand: one row a card at the deal and at the draw, with its seat, its leaving tick, its rest tick and the place it stops
+The card rows, MEASURED (review.hand, seed 27, the first hand, ticks at 60 a second). The deal: 20 cards, pathFly 13 to 22 ticks, pathSlide 17 to 17 ticks, from leaving to rest 30 to 39 ticks, from the row to the rest 58 to 299 ticks. The draw: 7 cards, pathFly 13 to 24 ticks, pathSlide 17 to 17 ticks, from leaving to rest 30 to 41 ticks, from the row to the rest 48 to 72 ticks. The card's own "landed" row is at the same place on the felt and at most 0.0012 m higher.
+
+ ✓ tests/table.cardrows.test.ts > M49, the engine's side: a row for every card dealt, written before it leaves > review.hand: one row a card at the deal and at the draw, with its seat, its leaving tick, its rest tick and the place it stops 32194ms
+stdout | tests/table.cardrows.test.ts > M49, the engine's side: a row for every card dealt, written before it leaves > night.first, seed 3: one row a card at the deal and at the draw, with its seat, its leaving tick, its rest tick and the place it stops
+The card rows, MEASURED (night.first, seed 3, the first hand, ticks at 60 a second). The deal: 20 cards, pathFly 13 to 22 ticks, pathSlide 17 to 17 ticks, from leaving to rest 30 to 39 ticks, from the row to the rest 58 to 299 ticks. The draw: 7 cards, pathFly 13 to 13 ticks, pathSlide 17 to 17 ticks, from leaving to rest 30 to 30 ticks, from the row to the rest 48 to 72 ticks. The card's own "landed" row is at the same place on the felt and at most 0.0012 m higher.
+
+ ✓ tests/table.cardrows.test.ts > M49, the engine's side: a row for every card dealt, written before it leaves > night.first, seed 3: one row a card at the deal and at the draw, with its seat, its leaving tick, its rest tick and the place it stops 5105ms
+stdout | tests/B16652/fold.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16153/fold.test.ts > one flutter at the first discard, including one card out of five; same live and captured
+{"mode":"live","gesture":"five","folds":[2025],"landed":[{"tick":2059,"id":"card.3","at":[0.145,0.74015,-0.2]},{"tick":2061,"id":"card.22","at":[0.12,0.7404499999999999,-0.225]},{"tick":2064,"id":"card.10","at":[0.165,0.7404499999999999,-0.24]},{"tick":2066,"id":"card.14","at":[0.165,0.7407499999999999,-0.24]},{"tick":2068,"id":"card.6","at":[0.12,0.7413499999999998,-0.225]}],"cues":[{"tick":2059,"action":"play","id":"cards.toss","kind":"sound","at":[0.145,0.74015,-0.2],"source":"seat:You","gain":0.331547,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+{"mode":"capture","gesture":"five","folds":[2025],"landed":[{"tick":2059,"id":"card.3","at":[0.145,0.74015,-0.2]},{"tick":2061,"id":"card.22","at":[0.12,0.7404499999999999,-0.225]},{"tick":2064,"id":"card.10","at":[0.165,0.7404499999999999,-0.24]},{"tick":2066,"id":"card.14","at":[0.165,0.7407499999999999,-0.24]},{"tick":2068,"id":"card.6","at":[0.12,0.7413499999999998,-0.225]}],"cues":[{"tick":2059,"action":"play","id":"cards.toss","kind":"sound","at":[0.145,0.74015,-0.2],"source":"seat:You","gain":0.331547,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+{"mode":"live","gesture":"split","folds":[2244],"landed":[{"tick":2281,"id":"card.3","at":[0.12,0.74015,-0.225]}],"cues":[{"tick":2281,"action":"play","id":"cards.toss","kind":"sound","at":[0.12,0.74015,-0.225],"source":"seat:You","gain":0.331547,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+{"mode":"live","gesture":"X","folds":[1642],"landed":[{"tick":1710,"id":"card.22","at":[0.12,0.74015,-0.225]},{"tick":1712,"id":"card.3","at":[0.145,0.7404499999999999,-0.2]},{"tick":1714,"id":"card.10","at":[0.165,0.7407499999999999,-0.24]},{"tick":1717,"id":"card.6","at":[0.12,0.7410499999999999,-0.225]},{"tick":1722,"id":"card.14","at":[0.165,0.7410499999999999,-0.24]}],"cues":[{"tick":1710,"action":"play","id":"cards.toss","kind":"sound","at":[0.12,0.74015,-0.225],"source":"seat:You","gain":0.331547,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+{"mode":"live","gesture":"named","folds":[1642],"landed":[{"tick":1710,"id":"card.22","at":[0.12,0.74015,-0.225]},{"tick":1712,"id":"card.3","at":[0.145,0.7404499999999999,-0.2]},{"tick":1714,"id":"card.10","at":[0.165,0.7407499999999999,-0.24]},{"tick":1717,"id":"card.6","at":[0.12,0.7410499999999999,-0.225]},{"tick":1722,"id":"card.14","at":[0.165,0.7410499999999999,-0.24]}],"cues":[{"tick":1642,"action":"play","id":"cards.toss","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.331547,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ tests/B16153/fold.test.ts > one flutter at the first discard, including one card out of five; same live and captured 22900ms
+ ✓ tests/B16153/fold.test.ts > no stale flutter after cancel 1ms
+ ✓ tests/B16153/fold.test.ts > no stale flutter after gather 0ms
+ ✓ tests/B16153/fold.test.ts > no stale flutter after exit 1ms
+ ✓ tests/B16153/fold.test.ts > no stale flutter after reset 0ms
+stdout | tests/table.cardstop.test.ts > the house card pushed to its left stops at the ashtray (the lead's B1829, 2b) > pushed to the left at 0.2 m/s it stops short of the ashtray and moves nothing
+[cardstop] 0.2 m/s: the card went 1.52 mm to the left, 0.00 mm along z; from the ashtray's outline 5.61 mm at the start, 4.35 mm at the least, 4.35 mm at the end
+
+ ✓ tests/table.cardstop.test.ts > the house card pushed to its left stops at the ashtray (the lead's B1829, 2b) > pushed to the left at 0.2 m/s it stops short of the ashtray and moves nothing 652ms
+stdout | tests/table.cardstop.test.ts > the house card pushed to its left stops at the ashtray (the lead's B1829, 2b) > pushed to the left at 0.5 m/s it stops short of the ashtray and moves nothing
+[cardstop] 0.5 m/s: the card went 1.52 mm to the left, 0.00 mm along z; from the ashtray's outline 5.61 mm at the start, 4.35 mm at the least, 4.35 mm at the end
+
+stdout | tests/table.cardstop.test.ts > the house card pushed to its left stops at the ashtray (the lead's B1829, 2b) > pushed to the left at 2 m/s it stops short of the ashtray and moves nothing
+[cardstop] 2 m/s: the card went 1.52 mm to the left, 0.00 mm along z; from the ashtray's outline 5.61 mm at the start, 4.35 mm at the least, 4.35 mm at the end
+
+ ✓ tests/table.cardstop.test.ts > the house card pushed to its left stops at the ashtray (the lead's B1829, 2b) > pushed to the left at 0.5 m/s it stops short of the ashtray and moves nothing 60ms
+ ✓ tests/table.cardstop.test.ts > the house card pushed to its left stops at the ashtray (the lead's B1829, 2b) > pushed to the left at 2 m/s it stops short of the ashtray and moves nothing 22ms
+stdout | tests/B16652/fold.test.ts > each opponent's one fold sounds from the common discard pile, still on the move tick
+hand Vince [
+  [ 'card.29', 0, 'man', 'Vince', null, 'fan', false ],
+  [ 'card.22', 1, 'man', 'Vince', null, 'fan', false ],
+  [ 'card.26', 2, 'man', 'Vince', null, 'fan', false ],
+  [ 'card.43', 3, 'man', 'Vince', null, 'fan', false ],
+  [ 'card.32', 4, 'man', 'Vince', null, 'fan', false ]
+]
+hand Sal [
+  [ 'card.36', 0, 'man', 'Sal', null, 'fan', false ],
+  [ 'card.44', 1, 'man', 'Sal', null, 'fan', false ],
+  [ 'card.20', 2, 'man', 'Sal', null, 'fan', false ],
+  [ 'card.7', 3, 'man', 'Sal', null, 'fan', false ],
+  [ 'card.30', 4, 'man', 'Sal', null, 'fan', false ]
+]
+hand Donnie [
+  [ 'card.9', 0, 'man', 'Donnie', null, 'fan', false ],
+  [ 'card.33', 1, 'man', 'Donnie', null, 'fan', false ],
+  [ 'card.0', 2, 'man', 'Donnie', null, 'fan', false ],
+  [ 'card.49', 3, 'man', 'Donnie', null, 'fan', false ],
+  [ 'card.46', 4, 'man', 'Donnie', null, 'fan', false ]
+]
+{"pile":[0.141,0.74,-0.217],"folds":[{"seat":"Vince","tick":1704,"ids":["card.29","card.22","card.26","card.43","card.32"],"landed":[{"id":"card.29","at":[0.12,0.74015,-0.225],"delta":31,"metres":0.022472705667097585},{"id":"card.22","at":[0.165,0.74015,-0.24],"delta":35,"metres":0.03324187870743771},{"id":"card.26","at":[0.145,0.7407499999999999,-0.2],"delta":39,"metres":0.017480346106413327},{"id":"card.43","at":[0.12,0.7410499999999999,-0.225],"delta":43,"metres":0.02249672198343571},{"id":"card.32","at":[0.165,0.7410499999999999,-0.24],"delta":59,"metres":0.033258119309425786}]},{"seat":"Sal","tick":1844,"ids":["card.36","card.44","card.20","card.7","card.30"],"landed":[{"id":"card.36","at":[0.145,0.7416499999999998,-0.2],"delta":31,"metres":0.017542020978211118},{"id":"card.44","at":[0.12,0.7419499999999998,-0.225],"delta":35,"metres":0.022556650903890828},{"id":"card.30","at":[0.12,0.7422499999999997,-0.225],"delta":36,"metres":0.02258456331213864},{"id":"card.20","at":[0.165,0.7419499999999998,-0.24],"delta":39,"metres":0.03329868616026764},{"id":"card.7","at":[0.145,0.7428499999999997,-0.2],"delta":43,"metres":0.017695267728971998}]},{"seat":"Donnie","tick":1994,"ids":["card.9","card.33","card.0","card.49","card.46"],"landed":[{"id":"card.9","at":[0.165,0.7431499999999996,-0.24],"delta":31,"metres":0.033390455223012434},{"id":"card.33","at":[0.145,0.7431499999999996,-0.2],"delta":35,"metres":0.017746055899832993},{"id":"card.46","at":[0.145,0.7434499999999996,-0.2],"delta":35,"metres":0.017801755531407486},{"id":"card.0","at":[0.12,0.7437499999999996,-0.225],"delta":39,"metres":0.02278294318124848},{"id":"card.49","at":[0.165,0.7437499999999996,-0.24],"delta":43,"metres":0.03345239154380442}]}],"plays":[{"tick":1704,"action":"play","id":"cards.toss","kind":"sound","at":[0.141,0.74,-0.217],"source":"seat:Vince","gain":0.304962,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1844,"action":"play","id":"cards.toss","kind":"sound","at":[0.141,0.74,-0.217],"source":"seat:Sal","gain":0.328646,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1994,"action":"play","id":"cards.toss","kind":"sound","at":[0.141,0.74,-0.217],"source":"seat:Donnie","gain":0.384274,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ tests/B16652/fold.test.ts > each opponent's one fold sounds from the common discard pile, still on the move tick 5216ms
+ ✓ tests/B16652/fold.test.ts > an abstract fold preserves the original fallback: Vince 1ms
+ ✓ tests/B16652/fold.test.ts > an abstract fold preserves the original fallback: You 1ms
+ ✓ tests/B16652/fold.test.ts > an abstract fold preserves the original fallback: disabled 0ms
+stdout | tests/sound.patknock.test.ts > keeping all five at the draw > in a played night every draw sounds once on its tick at its seat: a knock for none, a slide for some
+MEASURED night.first seed 9, the player dealt a full house, to tick 30000: 15 draws said; 4 kept all five, each one table.knock on its tick at its seat (7501 You; 13279 You; 19162 You; 24717 You); 11 gave up cards, each one cards.slide
+
+ ✓ tests/sound.patknock.test.ts > keeping all five at the draw > by the rule: none given up is the knock at the seat, any given up is the cards slid 4ms
+ ✓ tests/sound.patknock.test.ts > keeping all five at the draw > in a played night every draw sounds once on its tick at its seat: a knock for none, a slide for some 19496ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+ FAIL  tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+Error: a stand-in was asked for
+ ❯ noStandIn tests/table.carryfan.test.ts:43:15
+     41|       const stage = { root, scene: new THREE.Scene(), camera: new THRE…
+     42|       const noStandIn = (): never => {
+     43|         throw new Error("a stand-in was asked for");
+       |               ^
+     44|       };
+     45|       const vince = await builtVince({ site: "/", standIn: noStandIn, …
+ ❯ asBefore src/scenes/vince/built/index.ts:64:14
+ ❯ src/scenes/vince/built/index.ts:77:14
+ ❯ tests/table.carryfan.test.ts:45:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  2 failed | 129 passed | 1 todo (132)
+   Start at  15:46:11
+   Duration  397.00s (transform 8.09s, setup 0ms, import 21.99s, tests 750.68s, environment 2ms)
+
++ tests=1
++ echo tsc=0 vitest=1
+tsc=0 vitest=1
++ exit 1
+
+real	6m39.895s
+user	15m36.547s
+sys	0m11.698s
