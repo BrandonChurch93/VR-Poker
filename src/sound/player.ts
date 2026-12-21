@@ -957,6 +957,16 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     if (row.key !== null) givenUp.delete(row.key);
     // B2264 (2)-(3): A line the talk started silent is stamped on the row itself; pass it over and count it via skip(row) without re-asking or holding it in waiting.
     if (row.kind === "line" && row.silent) {
+      // The new caption takes his turn even in silence. An earlier line still waiting
+      // must not start under it; leave a voice that already started alone.
+      if (!row.loop && row.key?.startsWith("line:")) {
+        const older = waiting.get(row.key);
+        if (older?.kind === "line" && !older.loop && older.key === row.key && older.tick < row.tick) {
+          countUnheard(older, row, "another row took its key");
+          waiting.delete(row.key);
+          notBefore.delete(row.key);
+        }
+      }
       skip(row);
       return;
     }
