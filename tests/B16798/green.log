@@ -1,0 +1,110 @@
+
+ RUN  v4.1.12 .
+
+stdout | tests/B16409/slack.test.ts > a reviewed gesture stays cold after ordinary demand frees enough decoded space unless proactively decoded
+free-space opportunity {
+  fetched: [
+    'audio/manifest.json',
+    'audio/opus/probe.ogg',
+    'audio/opus/voice/A1.01.ogg',
+    'audio/opus/voice/A2.01.ogg',
+    'audio/opus/voice/B1.01.ogg',
+    'audio/opus/voice/F1.43.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.ogg'
+  ],
+  decoded: [ 'probe', 'A1.01', 'A2.01', 'F1.43' ],
+  state: 'loaded',
+  bytes: 192000
+}
+
+ ✓  unit  tests/B16409/slack.test.ts > a reviewed gesture stays cold after ordinary demand frees enough decoded space unless proactively decoded 11ms
+ ✓  unit  tests/B16409/slack.test.ts > unchanged normal loading: empty 1ms
+ ✓  unit  tests/B16409/slack.test.ts > unchanged normal loading: changed 1ms
+ ✓  unit  tests/B16409/slack.test.ts > unchanged normal loading: unchecked 1ms
+ ✓  unit  tests/B16409/slack.test.ts > unchanged normal loading: duplicate 1ms
+ ✓  unit  tests/B16409/slack.test.ts > unchanged normal loading: speaker 1ms
+ ✓  unit  tests/B16409/slack.test.ts > unchanged normal loading: role 1ms
+ ✓  unit  tests/B16409/slack.test.ts > unchanged normal loading: F1.17 1ms
+ ✓  unit  tests/B16409/slack.test.ts > unchanged normal loading: F1.44 1ms
+ ✓  unit  tests/B16409/slack.test.ts > actual bytes or failure prevent speculative retention: large 1ms
+ ✓  unit  tests/B16409/slack.test.ts > actual bytes or failure prevent speculative retention: reject 1ms
+ ✓  unit  tests/B16409/slack.test.ts > a pending gesture cannot block priority or reclaim released space 1ms
+ ✓  unit  tests/B16409/slack.test.ts > a pending gesture cannot block shutdown or reclaim released space 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > no production reader or new play from the shipping list, even with test approvals 5ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.07' 'Sal' — exact clock, immutable input, one opportunity 4ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.09' 'Sal' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.10' 'Sal' — exact clock, immutable input, one opportunity 3ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.11' 'Sal' — exact clock, immutable input, one opportunity 5ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.12' 'Sal' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.13' 'Sal' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.14' 'Sal' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.15' 'Sal' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.17' 'Vince' — exact clock, immutable input, one opportunity 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.21' 'Vince' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.28' 'Vince' — exact clock, immutable input, one opportunity 2ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.30' 'Vince' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.36' 'Donnie' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.37' 'Donnie' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.38' 'Donnie' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.39' 'Donnie' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.40' 'Donnie' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.41' 'Donnie' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.42' 'Donnie' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.43' 'Donnie' — exact clock, immutable input, one opportunity 6ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.44' 'Donnie' — exact clock, immutable input, one opportunity 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > 'F1.46' 'Donnie' — exact clock, immutable input, one opportunity 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > rejects other speakers, aliases, replacement stems, failed timing and duplicate acceptance 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 never appears late after absent 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 never appears late after cold 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 never appears late after skip 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 never appears late after hidden 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 never appears late after resume 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 never appears late after page 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 never appears late after seek 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 never appears late after cut 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 never appears late after capture 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 never appears late after no face 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 never appears late after missing mouth 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > real player sync joins a private metadata-only source once; hide disconnects before a resume 143ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.42 exact final onset across 1 real engine ticks only 14ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.42 exact final onset across 2 real engine ticks only 6ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.42 exact final onset across 3 real engine ticks only 5ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.42 exact final onset across 4 real engine ticks only 4ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.42 rejects pause within a real four-step batch 2ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.42 rejects skip within a real four-step batch 4ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.42 rejects duplicate within a real four-step batch 2ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.42 rejects cold within a real four-step batch 3ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 exact final onset across 1 real engine ticks only 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 exact final onset across 2 real engine ticks only 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 exact final onset across 3 real engine ticks only 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 exact final onset across 4 real engine ticks only 1ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 rejects pause within a real four-step batch 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 rejects skip within a real four-step batch 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 rejects duplicate within a real four-step batch 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.43 rejects cold within a real four-step batch 0ms
+ ✓  unit  tests/B16401/wordless.test.ts > F1.42 already seen at the raw clock never gets a second opportunity from a step 0ms
+ ✓  unit  tests/B16312/mouth.test.ts > accepts exactly three own finite numbers and matching placed speech 3ms
+ ↓  unit  tests/B16312/mouth.test.ts > follows the real post-step live getter from the first to last file tick without touching the night
+ ↓  unit  tests/B16312/mouth.test.ts > places before start and leaves loose replacement and cut tails where last heard
+ ↓  unit  tests/B16312/mouth.test.ts > uses current position at held decode, not a delayed pose or offset
+ ↓  unit  tests/B16312/mouth.test.ts > keeps row then last valid through gaps, returns to tracking, honors explicit placement
+ ↓  unit  tests/B16312/mouth.test.ts > does not redirect mismatches, wordless sounds or unplaced lines
+stdout | tests/B16798/follow.test.ts > moves the same attached private panner; gaps hold, recovery follows, pause detaches
+{"initial":[0.2,1.1,-0.4],"positions":[[0.31,1.16,-0.42],[0.31,1.16,-0.42],[0.31,1.16,-0.42],[0.31,1.16,-0.42],[0.31,1.16,-0.42],[0.27,1.09,-0.38]],"detached":[0.27,1.09,-0.38],"connected":false}
+
+ ✓  unit  tests/B16798/follow.test.ts > moves the same attached private panner; gaps hold, recovery follows, pause detaches 137ms
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"source":"Sal.mouth"} 3ms
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"source":null} 3ms
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"source":"Donnie.mouth.extra"} 3ms
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"key":"gesture:Donnie.extra"} 3ms
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"key":"gesture:Sal"} 3ms
+ ✓  unit  tests/B16798/follow.test.ts > does not borrow a mouth for {"key":"room:Donnie"} 3ms
+ ✓  unit  tests/B16798/follow.test.ts > a logged lookalike is not the private offer 4ms
+ ✓  unit  tests/B16798/follow.test.ts > an explicit set detaches the private place 3ms
+
+ Test Files  4 passed (4)
+      Tests  76 passed | 5 skipped (81)
+   Start at  10:24:38
+   Duration  4.38s (transform 7.19s, setup 0ms, import 10.84s, tests 461ms, environment 0ms)
+
+vitest=0
+tsc=0
