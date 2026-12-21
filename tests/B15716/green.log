@@ -1,0 +1,27 @@
+2026-12-21T06:02:21,262082087+00:00
+60e5cb6ef5157f06ad9b74ff0a9b505cdbdfe399
+free bytes 5795672064, copy checks 15, import and frozen test checks passed
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15716/visible-loss.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15661[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mvisible loss without any frame: suspend the running clock once, then resume once[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mneither pause clears the other, tab hidden first = true[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mneither pause clears the other, tab hidden first = false[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22ma seat taken during loss is paused; after timeout restoration cannot wake it[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22ma restore racing a pending native pause resumes only after that pause[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mrefused restore cannot retry while lost or on an untrusted press[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mno control of headset[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mno control of externalPause[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mno control of stand[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 06:02:24
+[2m   Duration [22m 422ms[2m (transform 117ms, setup 0ms, import 139ms, tests 15ms, environment 0ms)[22m
+
+2026-12-21T06:02:25,010329089+00:00
+exit=0
