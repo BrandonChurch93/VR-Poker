@@ -245,8 +245,8 @@ it.each(["immediate","cards"] as const)("real third pour: exact live bottle, vol
     const parked:Pose={q:g.q,p:[-.26,1.18,.48]};
     move("left",parked,42,[-.21,.171,-.356]);step(12);
     const upright=sub(mouthPointOf(beer),parked.p), aim:Vec3=[-.66,0,-.75];
-    const radial:Vec3=[upright[0],0,upright[2]], back=scale(aim,-1);
-    const twist=Math.atan2(cross(radial,back)[1],dot(radial,back));
+    const radial:Vec3=[upright[0],0,upright[2]], reverseAim=scale(aim,-1);
+    const twist=Math.atan2(cross(radial,reverseAim)[1],dot(radial,reverseAim));
     const yaw=qAxis([0,1,0],Math.max(-1.45,Math.min(1.45,twist)));
     const axis=norm(cross([0,1,0],aim));
     const lipAt:Vec3=[-.455,1.46,.30];
