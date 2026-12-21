@@ -1,0 +1,63 @@
+457cd2e72cf32e5102dbb8ace374dcd413c9cbea 3d2bb1deda5154073a3c56e7b04dec0497fb7c5d
+Mon Dec 21 12:57:36 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20096983040 6030819328  77% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B16355[39m
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: player first[32m 223[2mms[22m[39m
+[31m   → expected [ 'waiting', 'waiting' ] to deeply equal [ 'failed', 'failed' ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: loader first[32m 67[2mms[22m[39m
+[31m   → expected [ 'waiting', 'waiting' ] to deeply equal [ 'failed', 'failed' ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: release spray[32m 77[2mms[22m[39m
+[31m   → expected [ 'waiting', 'waiting' ] to deeply equal [ 'failed', 'failed' ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: hidden release tank[32m 66[2mms[22m[39m
+[31m   → expected [ 'waiting', 'waiting' ] to deeply equal [ 'failed', 'failed' ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: stop both[32m 69[2mms[22m[39m
+[31m   → expected [ 'waiting', 'waiting' ] to deeply equal [ 'failed', 'failed' ][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: player first
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: loader first
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: release spray
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: hidden release tank
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: stop both
+[31m[1mAssertionError[22m: expected [ 'waiting', 'waiting' ] to deeply equal [ 'failed', 'failed' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "failed",[39m
+[32m-   "failed",[39m
+[31m+   "waiting",[39m
+[31m+   "waiting",[39m
+[2m  ][22m
+
+[36m [2m❯[22m rig tests/B16395/loops.test.ts:[2m102:20[22m[39m
+    [90m100|[39m     [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m101|[39m   }
+    [90m102|[39m   [34mexpect[39m([34mstates[39m())[33m.[39m[34mtoEqual[39m([[32m"failed"[39m[33m,[39m [32m"failed"[39m])[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m103|[39m   [34mexpect[39m(asks)[33m.[39m[34mtoEqual[39m([[33mLOAD_ASKS[39m[33m,[39m [33mLOAD_ASKS[39m])[33m;[39m
+    [90m104|[39m   [34mtick[39m([35mfalse[39m[33m,[39m [35mfalse[39m)[33m;[39m [34mdraw[39m()[33m;[39m
+[90m [2m❯[22m tests/B16395/loops.test.ts:[2m120:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[90m (5)[39m
+[2m   Start at [22m 12:57:39
+[2m   Duration [22m 3.87s[2m (transform 2.54s, setup 0ms, import 3.19s, tests 503ms, environment 0ms)[22m
+
+vitest=1
+Mon Dec 21 12:57:43 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16408018944 9719783424  63% /
+src/scenes/men/gesture.ts(117,66): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+src/scenes/men/gesture.ts(168,59): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+src/scenes/men/gesture.ts(247,71): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+tsc=1
+Mon Dec 21 12:57:45 UTC 2026
