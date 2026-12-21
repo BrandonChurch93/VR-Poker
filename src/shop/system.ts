@@ -48,6 +48,7 @@ import { crackerJolt, placeOfThing, rocketJolt } from "./jolt";
 import { stepMountedImpact } from "./impacts/flight";
 import { heldLaunch, stepHeldImpact } from "./impacts/held";
 import { stepPropFrost } from "./propfrost";
+import { applyFrost } from "./comeback";
 import { stepBlastSources } from "./blast";
 import { cigarStep, newCigarMemory } from "./cigar";
 import { askCatch, CATCH, newStickMemory, salDartAwayTick, STICK, sticksStep } from "./stuck";
@@ -1136,7 +1137,16 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         // One keyed loop of each kind. A same-tick change of hands must not
         // stop/restart a voice, regardless of which hand was read first.
         const horns = workMemory.squeezing;
-        if (horns.left || horns.right) engine.followBlast(horns.left?.id, horns.right?.id);
+        if (horns.left || horns.right) {
+          engine.followBlast(horns.left?.id, horns.right?.id);
+          // A horn back on clear skin restores only the temporary coating.
+          // Neither a held aim nor a crossing during the reply extends it.
+          if (engine.extinguisherBlasting) for (const horn of [horns.left, horns.right]) {
+            const man = horn?.reentry;
+            if (man && engine.recovery.men[man].frostedUntilTick === null && world.shop.marks[man].frostUntil === null)
+              applyFrost(engine.recovery, man, engine.tick, engine.config);
+          }
+        }
         if (workedClippers) {
           if (!workMemory.cuttingVoices.size) stopClippersCut(engine.recovery, engine.tick, engine.sounds);
           if (!workMemory.buzzing.size) stopClippersBuzz(engine.recovery, engine.tick, engine.sounds);

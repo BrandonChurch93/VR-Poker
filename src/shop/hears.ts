@@ -636,7 +636,7 @@ export interface WorkMemory {
   /** The thing a hand held with its index finger open: the next closing works it. */
   armed: Record<HandSide, string | null>;
   /** One hit per man per uninterrupted squeeze, even when the stream crosses him again. */
-  squeezing: Record<HandSide, { id: string; hit: Set<ManName> } | null>;
+  squeezing: Record<HandSide, { id: string; hit: Set<ManName>; on?: ManName | null; reentry?: ManName | null } | null>;
   /** Plain spray only. A squeeze through a flame is a single puff, not a repeating ignition. */
   mist: Record<HandSide, { id: string; afterBurst: number; hit: Set<ManName>; atFlame: boolean } | null>;
   /** Things switched on, opened, or with the pin pulled or the fuse lit, by id. */
@@ -1228,6 +1228,10 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         const active = mem.squeezing[side];
         if (!active) break;
         const on = aimedAt();
+        // A fresh physical crossing is not another use. Keep the hit set
+        // until release, even if the first coating has completely thawed.
+        active.reentry = on && active.on !== on && active.hit.has(on) ? on : null;
+        active.on = on;
         // A fresh squeeze puts fires out even when the shared voice is already running.
         if (worked)
           out.push({ item: "extinguisher", kind: "squeeze", men: on ? [on] : [] });
