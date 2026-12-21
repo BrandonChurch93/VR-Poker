@@ -25,12 +25,14 @@ const reportDir = resolve("out/work/play");
 const dist = resolve(reportDir, "site");
 const stampPath = resolve(reportDir, "dist.stamp.json");
 const mark = distOfTree({ root, distDir: dist, stampPath, embedded: true });
-if (!mark.ok || mark.tree.changes || mark.stamp.lobbyStill !== true || missingParts(dist).length)
+if (!mark.ok || mark.tree.changes || mark.stamp.commit !== commit ||
+    mark.stamp.lobbyStill !== true || missingParts(dist).length)
   throw Error(mark.why || "Incomplete or dirty player");
 // Both embedded variants set stamp.embedded. Distinguish the smaller shared
 // player via its successful build report, then check the actual site bytes.
 const report = JSON.parse(readFileSync(resolve(reportDir, "build.json"), "utf8"));
-if (report.play !== true || report.embedded !== true || report.commit !== commit ||
+// tools/lib/paths.mjs commit() records git --short; pin this release's exact seven characters.
+if (report.play !== true || report.embedded !== true || report.commit !== commit.slice(0, 7) ||
     !Array.isArray(report.fails) || report.fails.length || report.files !== 128 ||
     report.totalBytes !== 143864091) throw Error("Not the AS player release");
 const site = siteHash(dist);
