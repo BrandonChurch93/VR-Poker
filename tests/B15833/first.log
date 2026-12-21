@@ -1,0 +1,45 @@
+Mon Dec 21 07:12:41 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9771372544 16356429824  38% /
+MemAvailable:    7373236 kB
+44b7d5ada6c7a685ef292a861ae37e0e773ae14e
+v20.20.2
+TAP version 13
+# Subtest: warm 1987: press during the old 18-tick fall, all frames through the dry splice
+ok 1 - warm 1987: press during the old 18-tick fall, all frames through the dry splice
+  ---
+  duration_ms: 571.756153
+  ...
+# Subtest: rise, open plateau, same-tick stop either order, and an earlier actual zero
+ok 2 - rise, open plateau, same-tick stop either order, and an earlier actual zero
+  ---
+  duration_ms: 779.916168
+  ...
+# Subtest: pending stop, simultaneous replacement, replay, offsets and original end ticks
+ok 3 - pending stop, simultaneous replacement, replay, offsets and original end ticks
+  ---
+  duration_ms: 527.734656
+  ...
+# Subtest: no collision: keep unrelated rows and reject wrong IDs, keys, kinds and loops
+ok 4 - no collision: keep unrelated rows and reject wrong IDs, keys, kinds and loops
+  ---
+  duration_ms: 946.866909
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3052.371452
+
+real	0m3.208s
+user	0m5.235s
+sys	0m0.196s
+exit=0
+Mon Dec 21 07:12:44 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9771376640 16356425728  38% /
+MemAvailable:    7374712 kB
