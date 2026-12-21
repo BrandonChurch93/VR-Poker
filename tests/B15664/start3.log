@@ -1,0 +1,17 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15664/stream.test.ts > counts only the first uninterrupted neck stream through Donnie after sipping and filling a glass
+B15664 {"limits":{"arm":0.5103903411882372,"lean":0.4464918812251797,"speed":0.8750000000000036},"locked":"[\"glass.You\",\"whiskey_bottle\",697,374]","turn":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,200]","tick":1017,"errors":[],"sip":[528,556,29],"glass":[887,921,35],"misses":[922,970,49],"near":[949,967,18],"hits":[971,1016,46],"deep":41,"received":0.032686054184987545,"out":0.10449514154024853,"samples":[{"tick":922,"lip":[0.49041448300240414,1.4040023227466272,0.24772044501338553],"head":[0.8772450002756587,1.2644757297100913,-0.003366358505574995],"half":[0.12824,0.1984,0.14209],"q":[-0.006616138908095489,-0.6682946491525625,-0.005944167312523029,0.7438435020183767],"neck":0.24229283385793537,"loss":0.0010000000000000009,"spill":false,"distance":0.6159456208684754,"clearance":3.3198503602424645,"entry":null,"floor":{"y":0.752,"name":"rail"}},{"tick":949,"lip":[0.6967834830024041,1.420875322746627,0.12983124501338555],"head":[0.8755586877856977,1.263263997421588,-0.0009194570714008317],"half":[0.12824,0.1984,0.14209],"q":[-0.0008618405822238042,-0.744455646681739,-0.0009609559271659415,0.6676706702545729],"neck":0.21529283385793535,"loss":0.0010000000000000009,"spill":false,"distance":0.3978727145987589,"clearance":1.6374829338917591,"entry":null,"floor":{"y":0,"name":"floor"}},{"tick":971,"lip":[0.7726144830024041,1.498805822746627,0.08139774501338554],"head":[0.8753053916140509,1.2641459468216119,-0.0009346626868245306],"half":[0.12824,0.1984,0.14209],"q":[-0.00012596378849087425,-0.7446143694772883,-0.00014051710473338838,0.6674948727563438],"neck":0.1934283267231379,"loss":0.0009749068221822088,"spill":false,"distance":0.3672417652480744,"clearance":0.9775750720138145,"entry":0.1929127474804786,"floor":{"y":0,"name":"floor"}}],"premature":[null,null,0],"minLipY":0.13952659303653592,"minC":0.5932333329128965,"firstHeadY":1.2644757297100913,"peakRise":0.0010077978023221856,"peak":1,"wet":1451,"contacts":[971],"shots":[["hands.drink.donnie",971]]}
+
+ ✓ |unit| tests/B15664/stream.test.ts > counts only the first uninterrupted neck stream through Donnie after sipping and filling a glass 3589ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  05:45:06
+   Duration  7.56s (transform 3.02s, setup 0ms, import 3.76s, tests 3.63s, environment 0ms)
+
+
+real	0m9.816s
+user	0m12.703s
+sys	0m1.478s
