@@ -1,0 +1,70 @@
+{
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "sha256": "bc285e395e0b937efc5e51f815f25e5fa8e3045b73e958ba5098200939e0a232",
+  "readers": [
+    {
+      "text": "Ugh.",
+      "words": [
+        {
+          "w": "Ugh.",
+          "start": 0,
+          "end": 0.64,
+          "p": 0.543
+        }
+      ],
+      "model": "small.en",
+      "when": "Dec 21, 2026, 11:35 AM MT",
+      "file": "tests/B16882/F1.41.wav"
+    },
+    {
+      "text": "Ugh.",
+      "words": [
+        {
+          "w": "Ugh.",
+          "start": 0,
+          "end": 0.58,
+          "p": 0.507
+        }
+      ],
+      "model": "medium.en",
+      "when": "Dec 21, 2026, 11:35 AM MT",
+      "file": "tests/B16882/F1.41.wav"
+    }
+  ],
+  "verdict": {
+    "id": "F1.41",
+    "piece": "rest9",
+    "take": "F1.41.take1",
+    "kind": "sound",
+    "alone": true,
+    "spoken": "(no words: a cue or a wordless sound)",
+    "cut": {
+      "file": "audio/voice/source/F1.41.take1.wav",
+      "start": 0,
+      "end": 1.005
+    },
+    "sha256": "bc285e395e0b937e",
+    "first": {
+      "model": "small.en",
+      "heard": "Ugh.",
+      "pass": true,
+      "want": [],
+      "got": [],
+      "missing": [],
+      "twice": [],
+      "neighbour": [],
+      "other": [],
+      "syllablesLeftOut": [
+        "ugh"
+      ]
+    },
+    "second": null,
+    "verdict": "passed",
+    "pass": true,
+    "fault": false,
+    "remake": false,
+    "listenFirst": false,
+    "by": "the first hearing",
+    "when": "Dec 21, 2026, 11:35 AM MT"
+  }
+}

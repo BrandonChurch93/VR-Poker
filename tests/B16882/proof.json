@@ -1,0 +1,123 @@
+{
+  "proposalOnly": true,
+  "canonicalEligibility": false,
+  "source": "audio/voice/source/F1.41.take1.wav",
+  "sourceHash": "f37cb4d355ed87db58fdad38d6dbe5230dc247c5e5783ee1f2a71f0d29e45db4",
+  "sourceDb": -6.452633558228458,
+  "rate": 48000,
+  "samples": 103680,
+  "runs": [
+    {
+      "from": 0.08,
+      "to": 0.86
+    },
+    {
+      "from": 1.15,
+      "to": 1.91
+    }
+  ],
+  "silence": {
+    "from": 0.86,
+    "to": 1.15,
+    "after": 1
+  },
+  "gapSeconds": 0.29,
+  "minimumGap": 0.2,
+  "minimumSound": 0.3,
+  "edgeLimit": -46.452633558228456,
+  "edge": 960,
+  "fade": 240,
+  "selected": 0,
+  "files": [
+    {
+      "file": "F1.41.wav",
+      "sha256": "bc285e395e0b937efc5e51f815f25e5fa8e3045b73e958ba5098200939e0a232",
+      "from": 0,
+      "to": 48240,
+      "seconds": 1.005,
+      "rawEdges": [
+        -78.26779887263511,
+        -59.93871990163661
+      ],
+      "cutEdges": [
+        -84.28839878591474,
+        -59.93871990163661
+      ],
+      "fullScale": 0,
+      "lufs": -21.6,
+      "truePeak": -6.3,
+      "peakDb": -6.5,
+      "soundSeconds": 0.61,
+      "stopStart": false,
+      "bursts": {
+        "count": 1,
+        "lengths": [
+          0.61
+        ],
+        "gaps": [],
+        "widest": 0,
+        "stopStart": {
+          "named": false,
+          "by": [],
+          "why": []
+        },
+        "apart": false
+      },
+      "checks": {
+        "unalteredInterior": true,
+        "oneBurst": true,
+        "duration": true,
+        "quietRaw": true,
+        "quietBothEnds": true,
+        "noClipping": true,
+        "notSilent": true,
+        "noStopStart": true
+      }
+    },
+    {
+      "file": "second.wav",
+      "sha256": "97087cb7d06e4abef43b67402d9e2a8a863287e36384fcda91de64ff3d67bc3e",
+      "from": 48240,
+      "to": 98880,
+      "seconds": 1.055,
+      "rawEdges": [
+        -63.46054508275024,
+        -80.76657360480111
+      ],
+      "cutEdges": [
+        -66.78717351808073,
+        -80.76657360480111
+      ],
+      "fullScale": 0,
+      "lufs": -29.4,
+      "truePeak": -12.7,
+      "peakDb": -12.8,
+      "soundSeconds": 0.69,
+      "stopStart": false,
+      "bursts": {
+        "count": 1,
+        "lengths": [
+          0.69
+        ],
+        "gaps": [],
+        "widest": 0,
+        "stopStart": {
+          "named": false,
+          "by": [],
+          "why": []
+        },
+        "apart": false
+      },
+      "checks": {
+        "unalteredInterior": true,
+        "oneBurst": true,
+        "duration": true,
+        "quietRaw": true,
+        "quietBothEnds": true,
+        "noClipping": true,
+        "notSilent": true,
+        "noStopStart": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "F1.41",
+  "speaker": "Donnie",
+  "kind": "sound",
+  "piece": "F1.41",
+  "of": "rest9",
+  "made": "one line alone",
+  "take": "F1.41.take1",
+  "model": "eleven_v4",
+  "text_sent": "[muffled] Ugh.",
+  "scene": {
+    "file": "audio/voice/source/F1.41.take1.wav",
+    "start": 0,
+    "end": 1.005
+  },
+  "seconds": 1.005,
+  "words": null,
+  "proposalOnly": true,
+  "listenFirst": true,
+  "pulses": [
+    {
+      "start": 0.11,
+      "peak": 0.33,
+      "end": 0.73,
+      "level": -15.4,
+      "underLoudest": 0
+    }
+  ],
+  "pulsesBy": {
+    "how": "slices of 10 ms by RMS, evened over 3 slices; a slice sounds within 25 dB of the loudest; two tops are two pulses where the level between them falls 6 dB or more under the lower top (pipeline/sound/lib/laugh.mjs, laughPulses)",
+    "times": "seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends",
+    "level": "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain",
+    "note": "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it."
+  }
+}
