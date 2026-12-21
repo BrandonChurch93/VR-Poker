@@ -10,3 +10,11 @@ The visitor reported the first view at 8.8 seconds and the seat at 16 seconds. S
 
 - first.jpg · Sit down, loading at 100%.
 - seated.jpg · All three opponents in view, “There he is!”.
+
+## Mouse play checkpoint
+
+These are the observation ticks in the visitor trace, not exact shutter ticks. At 3926 the ante crossed the line (stack.You.14). The visitor checked at 5004, kept all five at 5939 and checked again at 7017. At 8363 it reported carrying four more stacks across (stack.You.12, .13, .10, .11). The knocks use Space, with a real mouse-hand hold at draw.
+
+- ante.jpg · p00008 · The reaching hand at the ante.
+- draw.jpg · p00014 · Cards lifted, draw instructions overhead.
+- forty.jpg · p00019 · Money in motion under “Forty to you.”

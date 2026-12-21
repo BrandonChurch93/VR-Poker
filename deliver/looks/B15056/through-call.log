@@ -1,0 +1,14 @@
+Mon Dec 21 01:08:52 UTC 2026
+10402 {
+  sha256: '17b0d8177af724c901f424be0108ca04bf9b91e348788b55a2d3664695860a46',
+  files: 124,
+  bytes: 143821130
+}
+10413 node tools/visitor.mjs --address http://127.0.0.1:35915/ --seed 2 --every 108 --again --storage-refused --out out/work/B15056guest
+visitor: http://127.0.0.1:35915/?seed=2
+  first view after 8.8 s, seated after 16 s (measures of this machine); seed 2
+  tick   3926  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   5004  before_draw: check: Space knocks on the felt
+  tick   5939  draw: keep all five: Space knocks with the free hand while the other holds the cards
+  tick   7017  after_draw: check: Space knocks on the felt
+  tick   8363  after_draw: call: 4 stacks carried past the line (stack.You.12, stack.You.13, stack.You.10, stack.You.11)
