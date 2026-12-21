@@ -1,0 +1,88 @@
+2026-12-21T05:49:47,851585911-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8863813632 17263988736  34% /
+Cloning into 'combined'...
+info: Could not add alternate for '/home/user/workspace/joined': reference repository '/home/user/workspace/joined' is shallow
+a8dd5ed500cfca3a0bcc298665adf6ec59ed7639 d4805c80a7cc901873487f1260fa5bbea83142f9
+tree d4805c80a7cc901873487f1260fa5bbea83142f9
+parent eceb7df972c9a4cd24ce2df2eaf4ec9d8dd18f08
+metadata tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0 local
+ea09cd01c20f8262bdb3aff6ccfc837ffad1a83c local
+9b28dd943615a2b3162da06bc7b0bec37eb8166b local
+33ec8bc186ee179f71c68d0fd639281b628a777c local
+6876e24c8ce6127e5a2b8ada02d04c2274cfd99c local
+fb701d47b6e13f94bd5d0e22595ee39f07f23b99 local
+e7b423b31219df75d06b03fab418c80c53f2c996 local
+c64a953b56ad3b485c08dcd42517079532433a5d local
+0bdc611a47dafdafdf47d6f3c364a5954e28348f local
+9179d5f05563c0f34921e150d4e07781a302e250 local
+126f5732bfc3f0aa532ede4275efc34a10e1dfc3 local
+42baffdcfc26713ca234a790675fa72a3fd33a4b local
+8b842b08f2a38969e8472d156e57cdf5c5116723 local
+9dccb4bb6b0906bae9c400be60b3cd29113d0317 local
+461b55e7a9904764baef7f83c92dde0309262d19 local
+837c26b41487b6d7873b47921ef591d7ff6611f7 local
+Switched to a new branch 'agent/b16383-joined'
+/home/user/workspace/combined/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+v20.20.2
+10.8.2
+Google Chrome for Testing 159.0.8154.6 
+54566e61340e4d53602a993d4de28f6f2056fea9 parts/PARTS.json
+32db6a0b515180eb46200ead3eaf40f857f2bd29 audio/FORMAT.json
+c6816c8153126ecab13ea1157950b1a9bbeb37aa public/audio/manifest.json
+841b22884a039c2b6c726156057367c02434f6a5 package.json
+311fe9aedbe1735f976057892739a223459a5644 package-lock.json
+b0e8492d3daf48e93a7a797ca216e535fb0501ab public/assets/men/sal-body.rough.glb
+6677ab79ec050b6ec5f2879f6bb0320cc1967659 public/assets/men/sal-body.film.glb
+f7e0655d1d6983b9ea745dc621edba57651bef6f public/assets/men/sal-head.rough.glb
+b069756197ec8d64b9c097c6580904c717657c3b public/assets/men/sal-head.film.glb
+0a1c47861cb4d56e9bd6a4e7e2b7c7525614795f public/assets/men/donnie-head.rough.glb
+a6ffa9b7f2edcbbd351c8fe7b3d8fe54b761074a public/assets/men/donnie-head.film.glb
+b8de1b3f95d5de4ba7b3567688b892013957f8fc public/assets/men/vince-head.rough.glb
+4bcaaff2541e780a61e9c549424e8c0e0a355568 public/assets/men/vince-head.film.glb
+fe53e0792c44f82cbe5105e83c9533498f34b709 src/sound/index.ts
+3aefa44d9d0b2e5a1de4225b174fd521876dbb52 src/sound/loader.ts
+c29311e31d5f2b2989c72dce248b8416c26bd800 src/sound/visibility.ts
+2f3ca3395079d7fe9260bb5ddf78fc1313da926e src/hands/sources/mouse.ts
+93be3d3e2e9c8ed6ab69f03135ce7ac6d60812bd tests/B16363/prefix.test.ts
+c24606d22d5233f62ed856cec860793c25531b98 tests/B16373/lifetime.test.ts
+0e9f997379e5317db562298fbdd31dea314901ec tests/B16365/camera-tap.test.ts
+mp3/music files:
+5
+mp3/sfx files:
+305
+mp3/voice files:
+1270
+opus/music files:
+5
+opus/sfx files:
+305
+opus/voice files:
+1270
+2026-12-21T05:50:20,372273924-07:00
+free=16346906624 npm ci --no-audit --no-fund
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 6s
+porcelain empty
+exit=0
+2026-12-21T05:50:26,480903364-07:00
