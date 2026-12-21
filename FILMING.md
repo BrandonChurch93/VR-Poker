@@ -24,6 +24,8 @@ The numbers, from `config/showcase.json` (STATED):
 
 Use Node 20.19 or later in the 20.x line, or Node 22.12 or later. You need a WebGL2 browser and the full Tripo assets. The build and local tools use Chrome or Chromium (`VRPOKER_BROWSER` selects the executable); clips also need FFmpeg and ffprobe. No headset is needed.
 
+The full clone includes the cast in `public/assets/men/`: a head and a body for each of Sal, Vince and Donnie, each in rough and film versions (12 GLB files). Use those files, not trial exports. The [Tripo technical record](https://github.com/BrandonChurch93/VR-Poker/blob/4e3f70bef42423a8c6f0386d831ed5b135acb978/deliver/looks/B15048/technical-record.md) identifies the head files. Builds F (`47fb7b45d`) and T (`8d86c9561`) share the same cast directory, but the shared player does not include the recording tiers.
+
 Build from a full Git clone. The build automatically prepares and verifies an independent picture copy under `out/work/` using local Git objects. Leave `VRPOKER_REFERENCE_COPY` unset unless you already have a verified copy for this commit under `out/` or `deliver/` (see **Run** in `README.md`). A missing or damaged copy stops the build. Serve only the prebuilt `dist/` contents.
 
 By address. Run `npm ci`, then `npm run build`. Serve `dist/` locally, for example with `npx --no-install vite preview --host 127.0.0.1`, and append this query to the local root:
@@ -253,7 +255,7 @@ STATED: `npm run clip` mixes the take's sound events offline using `mix` in `con
 
 ### December 20, 2026: one frame from the seat
 
-MEASURED on clean commit `00b604d7f55381726b8322f3f995ce98c4a7d0b9`: frame 30 took **126.1 seconds at 1920x1080** and **355.1 seconds at 3840x2160**. Each film measurement was the first draw on a fresh page. The time for later frames, variation between runs and performance on a graphics card are UNKNOWN. Before scheduling a render, measure again on the target machine and revision.
+MEASURED in software on clean commit `00b604d7f55381726b8322f3f995ce98c4a7d0b9`: frame 30 took **126.1 seconds at 1920x1080** and **355.1 seconds at 3840x2160**. Each film measurement was the first draw on a fresh page. Later frames, variation between runs and GPU performance at these two sizes are UNKNOWN. Before scheduling a render, measure again on the target machine and revision.
 
 `node tools/lib/filming-check.mjs` built a fresh local copy and ran the three sizes in sequence. It exited 0 in 531.2 seconds wall time (530.6 seconds in the record). Each page used `hand.deal`, seed 1987, captions off. All three takes had the same SHA-256, 480 ticks and 241 frames. Line `E2.02` was in the sound events through frame 30 at every size. That checks the event, not audibility.
 
@@ -273,6 +275,10 @@ At 1280x720 only, `setCamera([0.9, 1.35, 1.6], [0, 0.95, -0.6], 35)` drew a diff
 Local records only, not published: `out/work/gate/filming-check.json` (4,696 bytes, SHA-256 `419ea672ed4532d2f6b9c86e733d42c3038f43885abe4d8da6aab24fb27841c0`) and the PNGs beside it, `filming-check.<width>x<height>.eyes.png` and `filming-check.1280x720.free.png`. These paths are relative to the measurement checkout. The JSON includes the take and film PNG hashes.
 
 Preserve the previous records and pictures first. Run `node tools/lib/filming-check.mjs` without `--no-4k`. In `out/work/gate/filming-check.json`, check `pass`, `fourK` and three completed steps. Record the machine, commit, browser, renderer, samples and each film row’s `eyes.drawSeconds`. The timing includes drawing, PNG export, transfer and decoding the base64, not page load or take creation. The camera round trip is tested only at rough tier.
+
+### December 20, 2026: separate GPU capture at 1280x720
+
+MEASURED on O (`51cc0f740`), not T: the [Tesla T4 capture record](https://github.com/BrandonChurch93/VR-Poker/blob/9889206e4bfe9afade15f7faaef97d51b4dfcce0/deliver/looks/B15212/README.md) covers 17 offline frames at 1280x720. For the 12 film-tier frames of `hand.deal` numbered 24 through 35, the median synchronized draw took 204.60 ms (range 169.90 to 655.60 ms). Readback and JPEG export were timed separately. Do not compare this draw time directly with the software PNG totals above or use it as a live frame rate.
 
 ### December 15, 2026: historical benchmark and projections
 
@@ -328,7 +334,7 @@ Historical measurements from December 15, 2026, on c0d9bd55 unless the line name
 UNKNOWN:
 
 - Real-headset frame rate, comfort, hand feel and picture quality. An emulator cannot establish these.
-- The cost of a frame on a machine with a graphics card: every measure here is software WebGL on a processor.
+- GPU frame costs at 1920x1080 and 3840x2160. The T4 sample in section 5 covers 1280x720 only.
 - How any picture looks to an eye and how any sound is heard: a tool drew and mixed them; nobody judged them for this paper.
 - Whether a whole night fits in one browser take. A successful night in the engine does not establish that the page can store, transfer and replay that much text. For a long take, follow `tools/lib/takepieces.mjs`: keep the text in the page, read it in chunks and check the full length and hash before drawing.
 - Which stand-ins affect a given shot: check `npm run parts` for the build, then inspect `vrPoker.info()` and the `standins` view for that frame. An incomplete sound register does not by itself mean a visible part is missing.
