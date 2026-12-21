@@ -1,0 +1,9 @@
+Sun Dec 20 17:16:07 MST 2026
+3e91f0f805d937ffd288424d32cac14f68062696
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/root       25793428 9776084  15739348  39% /
+node tools/visitor.mjs --address http://127.0.0.1:17474/site/ --seed 1987 --moves swap --again --storage-refused --out ../guest92 estimate 14m cap 28m clean
+visitor: http://127.0.0.1:17474/site/?seed=1987
+  first view after 9.2 s, seated after 17.2 s (measures of this machine); seed 1987
+  tick   3928  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   4826  before_draw: check: Space knocks on the felt
