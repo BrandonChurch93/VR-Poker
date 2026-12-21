@@ -36,7 +36,7 @@ export const ROW_RIM_M = 0.01;
 export type MouseDo = "switch" | "knock" | "turn" | "lift" | "lower" | "tip" | "lean" | "watch" | "help" | "seat" | "leave";
 export type MouseEvent =
   /** The pointer, -1 to 1 across the picture and -1 (bottom) to 1 (top). */
-  | { type: "move"; x: number; y: number }
+  | { type: "move"; x: number; y: number; padPath?: readonly { x: number; y: number }[] }
   | { type: "down"; shift?: boolean }
   | { type: "up" }
   /** Pointer lost, not released: no throw, lay-down or play. */
@@ -6192,6 +6192,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (padOccupied(world) || s.watchKey !== pad.item || pad.since !== world.ui.helpSince || s.yaw !== pad.yaw || s.pitch !== pad.pitch ||
         dist(wrist.p, pad.wrist.p) > 1e-5 || qAngle(wrist.q, pad.wrist.q) > 0.002 || padAt(world) !== pad.item) disarmPad();
   };
+  const visitPad = (world: Readonly<World>, { x, y }: { x: number; y: number }) => {
+    if (!Number.isFinite(x) || !Number.isFinite(y) || Math.abs(x) > 1 || Math.abs(y) > 1) return disarmPad();
+    s.x = x;
+    s.y = y;
+    checkPad(world);
+  };
   const latch = (h: Hand) => {
     delete h.regrab;
     delete h.switchedAway;
@@ -6377,12 +6383,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const take = (world: Readonly<World>, event: MouseEvent) => {
     if (s.pad) {
       if (event.type === "move") {
-        if (!Number.isFinite(event.x) || !Number.isFinite(event.y) || Math.abs(event.x) > 1 || Math.abs(event.y) > 1) disarmPad();
-        else {
-          s.x = event.x;
-          s.y = event.y;
-          checkPad(world); // every sample, including off and back within one tick
+        // Only an armed pad observes intermediate samples. Once disarmed,
+        // coming back in this same event cannot start another hold.
+        if (event.padPath) for (const sample of event.padPath) {
+          if (s.pad === "spent") break;
+          visitPad(world, sample);
         }
+        visitPad(world, event);
         return;
       }
       if (event.type === "up" || event.type === "cancel") {

@@ -277,7 +277,25 @@ const makeStage = (): Api => {
         // The mouse hands: the pointer over the picture, -1 to 1 across and -1 (bottom) to 1 (top).
         const point = (e: PointerEvent | WheelEvent) => {
           const box = canvas.getBoundingClientRect();
-          if (box.width > 0 && box.height > 0) api.mouse({ type: "move", x: ((e.clientX - box.left) / box.width) * 2 - 1, y: 1 - ((e.clientY - box.top) / box.height) * 2 });
+          if (box.width > 0 && box.height > 0) {
+            const position = (p: MouseEvent) => ({
+              x: ((p.clientX - box.left) / box.width) * 2 - 1,
+              y: 1 - ((p.clientY - box.top) / box.height) * 2,
+            });
+            // Keep a single move for aim and dragging. A held watch pad also
+            // needs the path before the endpoint, even on a slow frame.
+            let padPath: ReturnType<typeof position>[] | undefined;
+            if (pointer && e.type === "pointermove" && "getCoalescedEvents" in e) {
+              const samples = e.getCoalescedEvents?.();
+              if (samples?.length) {
+                const last = samples[samples.length - 1];
+                const repeatsEnd = last.clientX === e.clientX && last.clientY === e.clientY;
+                const count = repeatsEnd ? samples.length - 1 : samples.length;
+                if (count) padPath = samples.slice(0, count).map(position);
+              }
+            }
+            api.mouse({ type: "move", ...position(e), ...(padPath && { padPath }) });
+          }
           return box;
         };
         window.addEventListener("resize", cancelIfShifted);
