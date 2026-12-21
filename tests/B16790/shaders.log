@@ -1,0 +1,40 @@
+2026-12-21T17:25:29Z
+free=10897985536 required=7 GiB incl projected 2 GiB
+c90997f50d76ea6d2de7e34136c269f243d45c9d
+7ddfb2dcb5ef1e5f56b8e7dc264d4b9f7b0de16a
+clean
+100644 blob 2c001291b32fd3bb05c711631df9e71808fe5dbb	src/sound/player.ts
+100644 blob 2fb2084325d3d290102f5b715d45ab35b1020eef	tests/room.shaders.test.ts
+77b9c46aedb199be053241d2c19ec4d9b7bff556ef8a685de8efef3be28f1a6e  src/sound/player.ts
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/out/joint90
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn 31345ms
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn 180645ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:25:31
+   Duration  218.34s (transform 3.46s, setup 0ms, import 6.17s, tests 211.99s, environment 0ms)
+
+
+real	3m40.710s
+user	0m17.516s
+sys	0m4.088s
+vitest rc=0
+2026-12-21T17:29:10Z
+free=10890797056 required=7 GiB incl projected 2 GiB
+c90997f50d76ea6d2de7e34136c269f243d45c9d
+7ddfb2dcb5ef1e5f56b8e7dc264d4b9f7b0de16a
+clean
