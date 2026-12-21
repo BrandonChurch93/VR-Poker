@@ -8,9 +8,10 @@ import * as THREE from "three";
 import { eyesFovDegrees, gameViews } from "../../src/capture/views";
 import { startNight } from "../../src/capture/worldtake";
 import { clockNumbers, config } from "../../src/core/config";
-import type { World } from "../../src/core/world";
+import type { InputSource, World } from "../../src/core/world";
 import { sub } from "../../src/hands/math";
 import { mouseHands } from "../../src/hands/sources/mouse";
+import { scriptedHands } from "../../src/hands/sources/scripted";
 import { tablePort } from "../../src/hands/table-port";
 import { salCashPoseAt } from "../../src/scenes/sal/built/cashreach";
 import { joinFromDisk } from "../../src/scenes/sal/built/testing";
@@ -19,9 +20,37 @@ import { readTheList } from "../../src/sound/testing/listread";
 // trace.trusted (dac33f2f). No placed stack, injected hits, cues or arm poses.
 const seed = 16422, id = "stack.You.14", clock = clockNumbers();
 const K = Math.round(clock.tickHz / clock.puppetStepHz);
-const frames = new Map<number, World>();
+const mouseFrames = new Map<number, World>();
+const cases = { MOUSE: mouseFrames, ALONE: new Map<number,World>(), RUNNING: new Map<number,World>() };
 const cash = (w: World) => w.things.list.find(t => t.id === id)!;
+// The throws from men.salcash, sampling every adjacent tick, including
+// the transition from the previous action, not just whole puppet steps.
+beforeAll(()=>{
+  for(const [frames,lead] of [[cases.ALONE,560],[cases.RUNNING,30]] as const){
+    const n=startNight({preset:"night.later",seed:1987});
+    const w=n.engine.world;
+    const hands=scriptedHands(config,tablePort,n.engine.ctx.random,[]);
+    const source:InputSource & {gripBlend:number}={name:"scripted",gripBlend:1,at:(t,w)=>hands.at(t,w)};
+    n.setSource(source);
+    n.engine.step(lead);
+    const eye=tablePort.layout(w).menEyes.Sal;
+    hands.add([{do:"take",hand:"left",thing:id},{do:"toss",hand:"left",toward:[eye[0],eye[2]]},{do:"rest",hand:"left"}]);
+    let previous:World|undefined;
+    for(let i=0;i<420;i++){
+      n.engine.step(1);
+      if (salCashPoseAt(w,w.tick,K)) {
+        if(!frames.size && previous) frames.set(previous.tick,previous);
+        frames.set(w.tick,structuredClone(w));
+      } else if(frames.size){
+        frames.set(w.tick,structuredClone(w));
+        break;
+      } else previous=structuredClone(w);
+    }
+    assert(frames.size>2);
+  }
+},60000);
 beforeAll(async () => {
+  const frames=mouseFrames;
   await readTheList();
   const n = startNight({ preset: "night.later", mode: "live", seed, byHands: true, autoplay: false });
   const { aim, from } = gameViews["room.v1"], aspect = 16 / 9;
@@ -57,8 +86,9 @@ beforeAll(async () => {
 
 // A separate body-only assertion. The stack is NOT expected to move here.
 // The still-RED table question remains in B16430 at d904942.
-for (const tier of ["rough","film"] as const) it(tier+": hands stay safe through the live catch", async()=>{
-  const man=await joinFromDisk(tier,{stepped:false});
+for (const [scenario,frames] of Object.entries(cases))
+for (const tier of ["rough","film"] as const) it(scenario+" "+tier+": hands stay safe through the catch", async()=>{
+  const man=await joinFromDisk(tier,{stepped:scenario!=="MOUSE"});
   try {
     seatSal(man,config);
     const mesh=man.root.getObjectByName("sal_body") as THREE.SkinnedMesh;
@@ -126,7 +156,7 @@ for (const tier of ["rough","film"] as const) it(tier+": hands stay safe through
       const dp=prev?prev.p.distanceTo(p):0;
       const tip=prev?Math.max(...[...l,...r].map((v,i)=>v.distanceTo([...prev!.l,...prev!.r][i]))):0;
       const gap=pose?p.distanceTo(new THREE.Vector3(...pose.R.at)):null;
-      console.log("ARM "+JSON.stringify({tier,tick,left,right,dl,dr,tip,dp,sep,glass,money,share:pose?.R.share,gap,wrist:r[0],pad:p}));
+      console.log("ARM "+JSON.stringify({tier,scenario,tick,left,right,dl,dr,tip,dp,sep,glass,money,share:pose?.R.share,gap,wrist:r[0],pad:p}));
       if(pose?.R.share===1){fullGap=Math.max(fullGap,gap!);full++;}
       for(const [x,z] of [left,right]){
         maxFlex=Math.max(maxFlex,Math.abs(x));maxRadial=Math.max(maxRadial,-z);maxUlnar=Math.max(maxUlnar,z);
@@ -135,12 +165,14 @@ for (const tier of ["rough","film"] as const) it(tier+": hands stay safe through
       minHands=Math.min(minHands,sep);minGlass=Math.min(minGlass,glass);minMoney=Math.min(minMoney,money);
       prev={l,r,p};samples.set(tick,matrices());
     }
-    for(const tick of [736,648,766,660,737,648,678,679,675,652,671,678]){
+    const ticks=[...frames.keys()];
+    const seeks=scenario==="MOUSE"?[736,648,766,660,737,648,678,679,675,652,671,678]:ticks.reverse();
+    for(const tick of seeks){
       man.drawAt(frames.get(tick)!,tick);
       man.root.updateMatrixWorld(true);
       seek=Math.max(seek,...matrices().map((n,i)=>Math.abs(n-samples.get(tick)![i])));
     }
-    console.log("RESULT "+JSON.stringify({tier,skin:[L.skin.length,R.skin.length],minHands,minGlass,minMoney,maxFlex,maxRadial,maxUlnar,
+    console.log("RESULT "+JSON.stringify({tier,scenario,skin:[L.skin.length,R.skin.length],minHands,minGlass,minMoney,maxFlex,maxRadial,maxUlnar,
       maxLeft,maxRight,maxPad,maxTip,full,fullGap,seek}));
     expect(full).toBeGreaterThan(0);
     expect.soft(fullGap).toBeLessThan(.003);
