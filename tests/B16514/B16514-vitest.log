@@ -1,0 +1,561 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/spray16509[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22msilent until Sit down[2m > [22mplays nothing, and does not wake the audio, before the press[32m 149[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22msilent until Sit down[2m > [22mwakes the audio in the press and plays from then on[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22msilent until Sit down[2m > [22mopens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2)[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22msilent until Sit down[2m > [22mis silent again when the player stands up, and plays again at the next press[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22msilent until Sit down[2m > [22mholds a browser's audio that runs without a press until the press[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22min capture nothing plays[2m > [22mstarts no source for a capture's world, though the log is written all the same[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22min capture nothing plays[2m > [22mmakes no audio context at all where the page never asks for the sound, as a capture does not[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22min capture nothing plays[2m > [22mreads a line's length for a capture from the list alone, the same as live play has it[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22min capture nothing plays[2m > [22mleaves the log untouched: the night played live gives the log of the night captured[32m 60[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mevery sound from its place, heard from the player's head[2m > [22mplaces a voice at the man's mouth and the beds at their things; the room tone is everywhere[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mevery sound from its place, heard from the player's head[2m > [22mmoves the listener with the player's head[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mevery sound from its place, heard from the player's head[2m > [22mfollows a sound carried in a hand[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mlevels by mix[2m > [22msets no level on a bus: the four stand at 1, and the row's own gain carries the level of its class[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mlevels by mix[2m > [22mbrings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mlevels by mix[2m > [22mholds a line under mix.truePeakMaxDb by its listed peak, and counts it (decision B50)[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mlevels by mix[2m > [22mturns the table's sounds down by mix.voiceOverRestMinDb while a voice sounds, and back after[32m 41[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mlevels by mix[2m > [22mbrings a line to mix.voiceLufs from its measured loudness, and plays a sound at the level in its row[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mplays the piece the row names[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mloops a bed between the list's loop points[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mstops a line that is cut off, and lets go of what has ended[32m 35[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mholds a line that is fetched and not decoded, decodes it, and starts it at its own first sample[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mmakes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe pieces and the loops[2m > [22mskips a sound whose file is not loaded, counts it, and goes on[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mplays the radio as one small speaker: one channel, a narrow band, from its place[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mplays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57)[33m 376[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe list of sounds[2m > [22mgives a file's address in each set from the lead's shape[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe list of sounds[2m > [22mis read without a throw, whatever came off the wire, and names what it left out[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe list of sounds[2m > [22mgives a line's length from the measured length stored with its file[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe list of sounds[2m > [22mranks a sound's pieces from the softest to the hardest by their measured peak[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22mis the beds, the played sounds of the game's own, the first night's lines and the game's other sounds, then the rest[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22mreads the packed replies before any wait on the effects (first set)[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22mreads the packed replies before any wait on the effects (second set)[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22mgets every Lou reply right after the introduction without holding Sit down for a reply[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22masks the site for the files in that order, after the list and the probe[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22mputs the game's own sounds that a line of the code plays ahead of the first night's lines, and leaves the sounds nothing plays yet behind them (the lead's B2484 (2))[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22mholds as going ahead every sound of rank 2 or 3 that a line of the code plays, and beside them only the street's three (the lead's B2484 (2))[33m 1234[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mplays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mfeeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36)[32m 172[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mtakes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4)[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe radio and the one short room[2m > [22mnames each row it counts late, with why: past its file's end, or read too long after its tick (the manager's call 191, M101)[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard at the master (decision B74)[2m > [22mgives a sample under mix.truePeakMaxDb back as it is, and never passes its ceiling[32m 117[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22masks for every played effect of rank 2 or 3 after the ten opening lines and before other dialogue, at up to 311,429 ms on a line held to 0.35 files a second[32m 229[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard at the master (decision B74)[2m > [22mstarts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard at the master (decision B74)[2m > [22mis one fixed table between the master and the output, made from the config and the tuning alone[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe limiter in front of the fixed curve (the manager's call M41, point 4)[2m > [22mwhere the browser cannot run it, the graph is master -> curve as before, and the stats line says so[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe limiter in front of the fixed curve (the manager's call M41, point 4)[2m > [22mwhere it loads before "Sit down", the graph is master -> limiter -> curve -> output, with nothing round it[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe limiter in front of the fixed curve (the manager's call M41, point 4)[2m > [22mwhere its program does not load, the graph is master -> curve as before, and the stats line says why[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe limiter in front of the fixed curve (the manager's call M41, point 4)[2m > [22mwhere its program fails on the sound's thread, it is taken out at once and the curve stands alone[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe limiter in front of the fixed curve (the manager's call M41, point 4)[2m > [22mwhere it loads only after "Sit down", it is not put in under a sound: the curve alone until the next "Sit down"[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mcounts nothing under the threshold, and nothing at it[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mcounts one hold for samples close together, how long it lasted, and how deep the highest sample was taken[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mcounts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mcounts a stretch handed over twice once, and says how much it never saw[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mreads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mM37: the stats take a reading of their own when they are asked for: what came since the last drawn frame is counted, or told as not seen[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.player.test.ts[2m > [22mthe guard keeps count (the manager's call M37)[2m > [22mkeeps no count on a player made without the guard, and says so[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22mfetches nothing but the list and the probe before it is told to begin[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22mkeeps music back until it is wanted, and lets it go again[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22mbrings a sound that is asked for before its place in the queue comes to the front: on a line held to 0.35 files a second its asked piece is loaded no later than 14,286 ms from the asking (the lead's B2472 (4))[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe order of loading[2m > [22mgives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night[33m 1891[2mms[22m[39m
+[90mstdout[2m | tests/livesound.loader.test.ts[2m > [22m[2mthe list's timing of a voice line, handed through as the list carries it[2m > [22m[2mgives every line of the shipped list its timing, the same numbers as the list's
+[22m[39mThe list's timing: 635 lines on the list, 635 with a timing, 3488 words, 0 not passed.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mis this line loaded[2m > [22mis never yes before the line's file is decoded[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mis this line loaded[2m > [22mkeeps the decoded lines inside their budget: the rest stay as they came and are decoded when wanted[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mis this line loaded[2m > [22mlets go no line that is wanted and not yet played while its want is fresh: two wanted at once both stand, one not wanted again for 10 s is let go, a played one at once (the lead's B2359 (7), B2384 (2))[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mis this line loaded[2m > [22mis no for a line the list does not hold; such a line may be called and plays silent[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe button's share and a line's decode (the lead's B3654 A; B2309 (3))[2m > [22mcounts a line toward the button's share when its file is fetched: a decode that never comes back does not hold buttonReady(), and the decode goes on behind it[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22ma file that is not there[2m > [22mis 'not loaded', logged once, and the rest is loaded[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22ma file that is not there[2m > [22mis logged once however often it is asked for[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22ma file that is not there[2m > [22mthat does not decode is logged once too, and the game goes on[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe list's timing of a voice line, handed through as the list carries it[2m > [22mgives every line of the shipped list its timing, the same numbers as the list's[32m 64[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.loader.test.ts[2m > [22mthe list's timing of a voice line, handed through as the list carries it[2m > [22mgives no timing to a sound, to a line the list has none for, or to a timing that cannot be read[32m 1[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mTHE CLOCK COMES BACK, the same man's next line on the stop row: the held voice says its word out, the next line starts as its level begins to fall, once, from its first sample
+[22m[39mRECEIPT suspended, the clock comes back, the same man's next line: runs 597; wrong 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mTHE CLOCK COMES BACK, the same man's next line on the stop row: the held voice says its word out, the next line starts as its level begins to fall, once, from its first sample[33m 3449[2mms[22m[39m
+[90mstdout[2m | tests/B16480/stale-shot.test.ts[2m > [22m[2mdoes not thaw an expired paid string under the later live table
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mTHE CLOCK NEVER COMES BACK, the same man's next line: nothing of the held word is cut and nothing new has sounded; the night goes on and nothing waits for a tick
+[22m[39mRECEIPT suspended, the clock never comes back, the same man's next line: runs 597; wrong 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mTHE CLOCK NEVER COMES BACK, the same man's next line: nothing of the held word is cut and nothing new has sounded; the night goes on and nothing waits for a tick[33m 2986[2mms[22m[39m
+[90mstdout[2m | tests/B16480/stale-shot.test.ts[2m > [22m[2mdoes not thaw an expired paid string under the later live table
+[22m[39mSHOT80 {"tick":940,"take":0,"live":{"tick":944,"audio":16.733333333333665,"state":"suspended","stopped":null,"connected":true,"starts":1},"justBefore":{"tick":1180,"audio":16.733333333333665,"state":"suspended","stopped":null,"connected":true,"starts":1},"atEnd":{"tick":1181,"audio":16.733333333333665,"state":"suspended","stopped":16.733333333333665,"connected":false,"starts":1},"beforeRetry":{"tick":1211,"audio":16.733333333333665,"state":"suspended","stopped":16.733333333333665,"connected":false,"starts":1},"beforeDraw":{"tick":1211,"audio":16.733333333333665,"state":"running","stopped":16.733333333333665,"connected":false,"starts":1}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mdoes not thaw an expired paid string under the later live table[33m 3248[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mexpires at rate 2 / offset 30, no earlier, next shot still plays[32m 76[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mexpires at rate 0.5 / offset 60, no earlier, next shot still plays[32m 74[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mhandles a failed wake between the last suspended draw and the trusted press[32m 76[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mcounts a late first draw once; an offset is already in source seconds after start[32m 73[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22ma zero-rate fixture has no natural game expiry[32m 67[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mno failed wake: preserving a pending resume never spends the loose shot[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mexclusion: no progress[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mexclusion: current[32m 74[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mexclusion: external[32m 69[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mexclusion: different log[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mexclusion: normal[32m 69[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16480/stale-shot.test.ts[2m > [22mexclusion: stand[32m 98[2mms[22m[39m
+[90mstdout[2m | tests/B16509/refused-spray.test.ts[2m > [22m[2mdoes not thaw an already released paid spray after its whole fade elapsed during a refused wake
+[22m[39mSPRAY09 {"rows":[{"tick":613,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":625,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3}],"before":{"tick":628,"time":1.4166666666666652,"state":"suspended","starts":1,"connected":true,"stopped":null,"levelTarget":1},"expired":{"tick":629,"time":1.4166666666666652,"state":"suspended","starts":1,"connected":false,"stopped":1.4166666666666652,"levelTarget":0},"retrying":{"tick":659,"time":1.4166666666666652,"state":"suspended","starts":1,"connected":false,"stopped":1.4166666666666652,"levelTarget":0},"awake":{"tick":659,"time":1.4166666666666652,"state":"running","starts":1,"connected":false,"stopped":1.4166666666666652,"levelTarget":0},"drawn":{"tick":659,"time":1.4166666666666652,"state":"running","starts":1,"connected":false,"stopped":1.4166666666666652,"levelTarget":0}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mdoes not thaw an already released paid spray after its whole fade elapsed during a refused wake[32m 252[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mkeeps the ordinary running release fade[32m 67[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mpreserves a still-held spray across refusal without a second start[32m 83[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mdoes not truncate a fall still due at trusted retry[32m 85[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mpreserves a pending wake that succeeds, even after the release[32m 73[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mdoes not consume a fresh same-key squeeze while the old stop is unread[32m 67[2mms[22m[39m
+[90mstdout[2m | tests/B16447/flare.test.ts[2m > [22m[2mresumes the original flare after drop without a draw during loading
+[22m[39m{"row":{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[-0.31,0.92,0.3],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0},"flare":{"since":1201,"until":2401,"thing":"bought.1"},"receipts":[{"uid":"bought.1","item":"flare","tick":229},{"uid":"bought.2","item":"flare","tick":829}]}
+
+[90mstdout[2m | tests/B16447/flare.test.ts[2m > [22m[2mresumes the original flare after drop without a draw during loading
+[22m[39m{"mode":"drop","where":"air","tick":1813,"origin":[-0.31,0.92,0.3],"current":[-0.19,1.06,0.23],"starts":1,"expected":0.6833333333333336,"actual":0.6833333333333336,"pan":[-0.19,1.06,0.23]}
+
+[90mstdout[2m | tests/B16447/flare.test.ts[2m > [22m[2mresumes the original flare after hand without a draw during loading
+[22m[39m{"mode":"hand","where":"hand","tick":1813,"origin":[-0.31,0.92,0.3],"current":[-0.19,1.06,0.23],"starts":1,"expected":0.6833333333333336,"actual":0.6833333333333336,"pan":[-0.19,1.06,0.23]}
+
+[90mstdout[2m | tests/B16447/flare.test.ts[2m > [22m[2mresumes the original flare after hidden without a draw during loading
+[22m[39m{"mode":"hidden","where":"air","tick":1813,"origin":[-0.31,0.92,0.3],"current":[-0.19,1.06,0.23],"starts":1,"expected":0.6833333333333336,"actual":0.6833333333333336,"pan":[-0.19,1.06,0.23]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mresumes the original flare after drop without a draw during loading[33m 358[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mresumes the original flare after hand without a draw during loading[32m 69[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mresumes the original flare after hidden without a draw during loading[32m 83[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after out[32m 86[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after expired[32m 69[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after changed[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after stale[32m 74[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after unbounded[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after missing[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after away[32m 72[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after spoof[32m 74[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after unpaid[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after duplicate[32m 65[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after late receipt[32m 70[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after nonfinite[32m 101[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after wrong kind[32m 62[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after broken[32m 68[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after pause[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after refused[32m 69[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16447/flare.test.ts[2m > [22mdoes not recover a burn after night over[32m 69[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, waiting
+[22m[39m{"kind":"extinguisher","mode":"waiting","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, waiting
+[22m[39m{"mode":"waiting","kind":"extinguisher","first":"left","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, loaded
+[22m[39m{"kind":"extinguisher","mode":"loaded","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, loaded
+[22m[39m{"mode":"loaded","kind":"extinguisher","first":"left","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: left first, waiting[33m 407[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, stopped
+[22m[39m{"kind":"extinguisher","mode":"stopped","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, stopped
+[22m[39m{"mode":"stopped","kind":"extinguisher","first":"left","tick":1777,"blast":{"since":1230,"until":1776},"sources":[{"thing":"bought.2","since":1261,"until":1776}],"asks":[0,5,10,19.600000000000094],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"],[1775,"stop","thing:bought.2","ext.blast"]],"starts":0,"origin":1229,"expected":1.6166666666666671,"wrongTransfer":0.6166666666666671,"stale":2.0166666666666675,"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: left first, loaded[32m 143[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, waiting
+[22m[39m{"kind":"extinguisher","mode":"waiting","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, waiting
+[22m[39m{"mode":"waiting","kind":"extinguisher","first":"right","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: left first, stopped[32m 125[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, loaded
+[22m[39m{"kind":"extinguisher","mode":"loaded","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, loaded
+[22m[39m{"mode":"loaded","kind":"extinguisher","first":"right","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: right first, waiting[32m 126[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, stopped
+[22m[39m{"kind":"extinguisher","mode":"stopped","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, stopped
+[22m[39m{"mode":"stopped","kind":"extinguisher","first":"right","tick":1777,"blast":{"since":1230,"until":1776},"sources":[{"thing":"bought.1","since":1261,"until":1776}],"asks":[0,5,10,19.600000000000094],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"],[1775,"stop","thing:bought.1","ext.blast"]],"starts":0,"origin":1229,"expected":1.6166666666666671,"wrongTransfer":0.6166666666666671,"stale":2.0166666666666675,"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, waiting
+[22m[39m{"kind":"hairspray","mode":"waiting","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, waiting
+[22m[39m{"mode":"waiting","kind":"hairspray","first":"left","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.2"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: right first, loaded[32m 107[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: right first, stopped[32m 98[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, loaded
+[22m[39m{"kind":"hairspray","mode":"loaded","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, loaded
+[22m[39m{"mode":"loaded","kind":"hairspray","first":"left","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.2"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: left first, waiting[32m 124[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, stopped
+[22m[39m{"kind":"hairspray","mode":"stopped","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, stopped
+[22m[39m{"mode":"stopped","kind":"hairspray","first":"left","tick":1797,"blast":null,"asks":[0,5,10,19.933333333333408],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"],[1795,"stop","thing:bought.2","spray.stream"]],"starts":0,"origin":1309,"expected":0.6166666666666671,"wrongTransfer":1.6166666666666671,"stale":2.216666666666667,"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: left first, loaded[32m 114[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, waiting
+[22m[39m{"kind":"hairspray","mode":"waiting","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, waiting
+[22m[39m{"mode":"waiting","kind":"hairspray","first":"right","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.1"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: left first, stopped[32m 128[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, loaded
+[22m[39m{"kind":"hairspray","mode":"loaded","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, loaded
+[22m[39m{"mode":"loaded","kind":"hairspray","first":"right","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.1"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, stopped
+[22m[39m{"kind":"hairspray","mode":"stopped","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, stopped
+[22m[39m{"mode":"stopped","kind":"hairspray","first":"right","tick":1797,"blast":null,"asks":[0,5,10,19.933333333333408],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"],[1795,"stop","thing:bought.1","spray.stream"]],"starts":0,"origin":1309,"expected":0.6166666666666671,"wrongTransfer":1.6166666666666671,"stale":2.216666666666667,"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: right first, waiting[32m 102[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: right first, loaded[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: right first, stopped[32m 101[2mms[22m[39m
+[90mstdout[2m | tests/livesound.return.test.ts[2m > [22m[2mthe player leaves a night and comes back to it (B9252)[2m > [22m[2mleft in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site
+[22m[39mMEASURED left at tick 17000, back at 17400: 7 sources started in the frame of the return (bed.room_tone, bed.fan_motor, bed.neon, bed.street, bed.radio_static, radio.in_your_arms, D2.01); asked of the site since: 0; counted late 5 (was 0)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.return.test.ts[2m > [22mthe player leaves a night and comes back to it (B9252)[2m > [22mthe radio's own order here: a piece, the gap, the next piece[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.return.test.ts[2m > [22mthe player leaves a night and comes back to it (B9252)[2m > [22mleft in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site[33m 611[2mms[22m[39m
+[90mstdout[2m | tests/livesound.return.test.ts[2m > [22m[2mthe player leaves a night and comes back to it (B9252)[2m > [22m[2mthe lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard
+[22m[39mMEASURED 12 lines said, the player away 600 ticks: decodes since the return 1; files fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched loaded
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.return.test.ts[2m > [22mthe player leaves a night and comes back to it (B9252)[2m > [22mthe lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard[32m 111[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.return.test.ts[2m > [22mthe player leaves a night and comes back to it (B9252)[2m > [22mis exact at the end: read at the tick its file ends a line is not decoded, read one tick before it is[32m 81[2mms[22m[39m
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2ma new squeeze after release plays normally from the new row, not the failed one
+[22m[39m{"kind":"extinguisher","path":"fresh","tick":843,"asks":4,"failedAt":10,"deadline":14,"now":14.050000000000201,"rows":[[603,"play"],[841,"stop"],[842,"play"]],"starts":[{"when":4.049999999999991,"offset":1}]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mlighter continuously active at completion: one phase-correct start
+[22m[39m{"kind":"lighter","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mlighter released while waiting: honor the writer, including a dropped burning flare
+[22m[39m{"kind":"lighter","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"],[841,"stop"]],"starts":[]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mlighter retry observed waiting: refused hide cannot spend the first start
+[22m[39m{"kind":"lighter","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[601,"play"]],"starts":[]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mlighter retry observed waiting: refused hide cannot spend the first start
+[22m[39m{"kind":"lighter","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mhairspray continuously active at completion: one phase-correct start
+[22m[39m{"kind":"hairspray","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[613,"play"]],"starts":[{"when":4.033333333333324,"offset":4.8}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22ma new squeeze after release plays normally from the new row, not the failed one[32m 223[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mlighter continuously active at completion: one phase-correct start[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mlighter released while waiting: honor the writer, including a dropped burning flare[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mlighter retry observed waiting: refused hide cannot spend the first start[32m 29[2mms[22m[39m
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mhairspray released while waiting: honor the writer, including a dropped burning flare
+[22m[39m{"kind":"hairspray","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[613,"play"],[841,"stop"]],"starts":[]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mhairspray retry observed waiting: refused hide cannot spend the first start
+[22m[39m{"kind":"hairspray","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[613,"play"]],"starts":[]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mhairspray retry observed waiting: refused hide cannot spend the first start
+[22m[39m{"kind":"hairspray","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[613,"play"]],"starts":[{"when":4.033333333333324,"offset":4.8}]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mextinguisher continuously active at completion: one phase-correct start
+[22m[39m{"kind":"extinguisher","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[603,"play"]],"starts":[{"when":4.033333333333324,"offset":4.966666666666667}]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mextinguisher released while waiting: honor the writer, including a dropped burning flare
+[22m[39m{"kind":"extinguisher","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[603,"play"],[841,"stop"]],"starts":[]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mextinguisher retry observed waiting: refused hide cannot spend the first start
+[22m[39m{"kind":"extinguisher","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[603,"play"]],"starts":[]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mextinguisher retry observed waiting: refused hide cannot spend the first start
+[22m[39m{"kind":"extinguisher","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[603,"play"]],"starts":[{"when":4.033333333333324,"offset":4.966666666666667}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mhairspray continuously active at completion: one phase-correct start[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mhairspray released while waiting: honor the writer, including a dropped burning flare[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mhairspray retry observed waiting: refused hide cannot spend the first start[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mextinguisher continuously active at completion: one phase-correct start[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mextinguisher released while waiting: honor the writer, including a dropped burning flare[32m 19[2mms[22m[39m
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mflare continuously active at completion: one phase-correct start
+[22m[39m{"kind":"flare","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mflare released while waiting: honor the writer, including a dropped burning flare
+[22m[39m{"kind":"flare","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mflare retry observed waiting: refused hide cannot spend the first start
+[22m[39m{"kind":"flare","path":"hidden","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mflare retry observed waiting: refused hide cannot spend the first start
+[22m[39m{"kind":"flare","path":"visible","tick":843,"asks":4,"failedAt":10,"deadline":14,"now":14.050000000000201,"rows":[[601,"play"]],"starts":[{"when":4.049999999999991,"offset":5.016666666666667}]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mclippers continuously active at completion: one phase-correct start
+[22m[39m{"kind":"clippers","path":"continuous","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mextinguisher retry observed waiting: refused hide cannot spend the first start[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mflare continuously active at completion: one phase-correct start[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mflare released while waiting: honor the writer, including a dropped burning flare[32m 46[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mflare retry observed waiting: refused hide cannot spend the first start[32m 36[2mms[22m[39m
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mclippers released while waiting: honor the writer, including a dropped burning flare
+[22m[39m{"kind":"clippers","path":"release","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"],[841,"stop"]],"starts":[]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mclippers retry observed waiting: refused hide cannot spend the first start
+[22m[39m{"kind":"clippers","path":"hidden","tick":841,"asks":4,"failedAt":10,"deadline":14,"now":14.016666666666866,"rows":[[601,"play"]],"starts":[]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mclippers retry observed waiting: refused hide cannot spend the first start
+[22m[39m{"kind":"clippers","path":"visible","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[{"when":4.033333333333324,"offset":5}]}
+
+[90mstdout[2m | tests/B16463/delayed.test.ts[2m > [22m[2mlighter: losing the original grip while waiting cannot authorize a new hand
+[22m[39m{"kind":"lighter","path":"caught in other hand","tick":842,"asks":4,"failedAt":10,"deadline":14,"now":14.033333333333534,"rows":[[601,"play"]],"starts":[]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mclippers continuously active at completion: one phase-correct start[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mclippers released while waiting: honor the writer, including a dropped burning flare[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mclippers retry observed waiting: refused hide cannot spend the first start[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16463/delayed.test.ts[2m > [22mlighter: losing the original grip while waiting cannot authorize a new hand[32m 19[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mANOTHER MAN SPEAKS while the clock stands (in the wait, and once the next line is put off; the clock comes back, and never): his line is started in the frame its row is read and is never stopped
+[22m[39mRECEIPT suspended, another man speaks meanwhile: runs 2388; wrong 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mANOTHER MAN SPEAKS while the clock stands (in the wait, and once the next line is put off; the clock comes back, and never): his line is started in the frame its row is read and is never stopped[33m 11972[2mms[22m[39m
+[90mstdout[2m | tests/B16446/flame.test.ts[2m > [22m[2mstock · between · phase, moving source, one strike and stop
+[22m[39m{"path":"between","source":"thing:lighter","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+[90mstdout[2m | tests/B16446/flame.test.ts[2m > [22m[2mstock · hidden · phase, moving source, one strike and stop
+[22m[39m{"path":"hidden","source":"thing:lighter","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+[90mstdout[2m | tests/B16446/flame.test.ts[2m > [22m[2mstock · waiting · phase, moving source, one strike and stop
+[22m[39m{"path":"waiting","source":"thing:lighter","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+[90mstdout[2m | tests/B16446/flame.test.ts[2m > [22m[2mspare · between · phase, moving source, one strike and stop
+[22m[39m{"path":"between","source":"thing:bought.1","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+[90mstdout[2m | tests/B16446/flame.test.ts[2m > [22m[2mspare · hidden · phase, moving source, one strike and stop
+[22m[39m{"path":"hidden","source":"thing:bought.1","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+[90mstdout[2m | tests/B16446/flame.test.ts[2m > [22m[2mspare · waiting · phase, moving source, one strike and stop
+[22m[39m{"path":"waiting","source":"thing:bought.1","tick":1395,"expected":2.2333333333333325,"offset":2.2333333333333325,"at":[0.11,0.94,0.33],"starts":1}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mstock · between · phase, moving source, one strike and stop[32m 177[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mstock · hidden · phase, moving source, one strike and stop[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mstock · waiting · phase, moving source, one strike and stop[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mspare · between · phase, moving source, one strike and stop[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mspare · hidden · phase, moving source, one strike and stop[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mspare · waiting · phase, moving source, one strike and stop[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · out[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · stop[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · changed hand[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · swapped back[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · other flame[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · unnamed[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · wrong owner[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · stale grip[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · not in hand[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · nonfinite[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · missing receipt[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · wrong source[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · wrong key[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16446/flame.test.ts[2m > [22mno stale restart · night over[32m 21[2mms[22m[39m
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: waiting
+[22m[39m{"mode":"waiting","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: loaded
+[22m[39m{"mode":"loaded","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: both
+[22m[39m{"mode":"both","rows":[[660,"play","thing:beer_bottle.0"]],"tick":665,"starts":1,"expected":1.0666666666666667,"offset":1.0666666666666667,"pan":[0.22,1.15,0.35],"owner":[0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: transfer
+[22m[39m{"mode":"transfer","rows":[[660,"play","thing:beer_bottle.0"],[664,"set","thing:whiskey_bottle.0"]],"tick":665,"starts":1,"expected":1.0666666666666667,"offset":1.0666666666666667,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: paused
+[22m[39m{"mode":"paused","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16448/pour-return.test.ts[2m > [22m[2mcurrent stream: old sip
+[22m[39m{"mode":"old sip","rows":[[660,"play","thing:whiskey_bottle.0"]],"tick":664,"starts":1,"expected":1.05,"offset":1.05,"pan":[-0.22,1.15,0.35],"owner":[-0.22,1.15,0.35]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: waiting[32m 154[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: loaded[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: both[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: transfer[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: paused[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mcurrent stream: old sip[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: hold[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: stopped[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: drinking[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: released[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: away[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: duplicate[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: bad point[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: bad hand[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: wrong kind[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: sealed[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: broken[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: spoof[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mno new start: ended[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16448/pour-return.test.ts[2m > [22mrequires the writer's live run, not an arbitrary loop or a cloned log[32m 5[2mms[22m[39m
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: dry
+[22m[39m{"mode":"dry","tick":662,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+{"mode":"dry","origin":660,"tick":663,"phase":1.0333333333333334,"offset":1.0333333333333334,"pan":[-0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: set down
+[22m[39m{"mode":"set down","tick":662,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"air"}
+{"mode":"set down","origin":660,"tick":663,"phase":1.0333333333333334,"offset":1.0333333333333334,"pan":[0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: sip
+[22m[39m{"mode":"sip","tick":662,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"sip":661,"where":"hand"}
+{"mode":"sip","origin":660,"tick":663,"phase":1.0333333333333334,"offset":1.0333333333333334,"pan":[0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: hidden
+[22m[39m{"mode":"hidden","tick":662,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+{"mode":"hidden","origin":660,"tick":663,"phase":1.0333333333333334,"offset":1.0333333333333334,"pan":[-0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: set
+[22m[39m{"mode":"set","tick":663,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"],[661,"set","thing:beer_bottle.0"]],"where":"hand"}
+{"mode":"set","origin":660,"tick":664,"phase":1.05,"offset":1.05,"pan":[0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: stop
+[22m[39m{"mode":"stop","tick":662,"starts":0,"expected":0,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: live
+[22m[39m{"mode":"live","tick":662,"starts":1,"expected":1,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+{"mode":"live","origin":660,"tick":662,"phase":1.0166666666666666,"offset":1.0166666666666666,"pan":[-0.22,1.15,0.35]}
+
+[90mstdout[2m | tests/B16452/hold.test.ts[2m > [22m[2mobserved retry through a dry gap: ordinary
+[22m[39m{"mode":"ordinary","tick":662,"starts":1,"expected":1,"rows":[[660,"play","thing:whiskey_bottle.0"]],"where":"hand"}
+{"mode":"ordinary","origin":660,"tick":662,"phase":1,"offset":1,"pan":[-0.22,1.15,0.35]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: dry[32m 152[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: set down[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: sip[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: hidden[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: set[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: stop[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: live[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16452/hold.test.ts[2m > [22mobserved retry through a dry gap: ordinary[32m 6[2mms[22m[39m
+[90mstdout[2m | tests/livesound.demand.test.ts[2m > [22m[2ma line called while its decode has not landed (the lead's B3654 A)[2m > [22m[2mis held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night
+[22m[39mE1.01, said on tick 1 while its decode had not landed, was held 30 ticks and started 0 ms into its file, 500 ms behind the night (made-up clock; how that is heard: UNKNOWN)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma line called while its decode has not landed (the lead's B3654 A)[2m > [22mis held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night[32m 151[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma line called while its decode has not landed (the lead's B3654 A)[2m > [22mthe same man's next line waits by the held line's lag: held 12 ticks, the line plays to its own end and the next starts 12 ticks behind the night, at its own first sample[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma line that waits for the held line before it, and gets a newer row under its key (the lead's B3783 (2))[2m > [22mis dropped: the newer row takes its place, the dropped line never starts, late or otherwise, and nothing is counted skipped or late[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma row's later lines are asked for at the row's start (the lead's B3771 (2))[2m > [22mnames the later lines by the row's own play: a sequence the lines after it, a pick the lines that answer, a who those and the other men's[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma row's later lines are asked for at the row's start (the lead's B3771 (2))[2m > [22mwhile the row's first line is speaking its next line is decoded, a line of no row is not, and the next line starts on its own tick, not held[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma sound asked for before its file is here[2m > [22mis fetched at once, beside the four files on their way and not behind them[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma sound asked for before its file is here[2m > [22mwith no key and its file here within TUNING.lateSeconds of its row starts at its first sample; a tick past it, it is counted late and not played (a TRIAL for the lead's B3520 (4), not ruled)[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma sound asked for before its file is here[2m > [22mwith no key and its file 14,286 ms behind its row (a line held to 0.35 files a second) is not played: three rows of one piece half a second apart are each counted late, none starts, and the file is loaded for the next asking (the TRIAL; before it all three started in one instant)[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma sound asked for before its file is here[2m > [22munder a key is let go by its stop row: the file comes all the same and nothing starts (seen red on the hunk as it came: started 1)[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.demand.test.ts[2m > [22ma sound asked for before its file is here[2m > [22munder a key and not stopped starts when its file comes, at the place in its file the night has come to, as a loop held for its file does[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mretires an already-live Donnie before trusted wake once his natural game end passed[32m 178[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mnormal suspension leaves existing sources and ownership alone[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mexternal suspension leaves existing sources and ownership alone[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22ma written speech cut before natural expiry retains the stop row's fade[32m 42[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mleaves capture, the lobby, and a context suspended elsewhere alone[32m 154[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mkeeps the graph, cursor, live sources and player, even on duplicate events[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mwaits for a pending Sit down, but not after cancellation[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mcoalesces show/hide behind a suspend, then a hide behind a resume[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mrestores a late pause only if still seated and visible[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mnever resumes after shutdown, even with a return in flight[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mdoes not own a rejected pause; retries a refused resume in the next visible press[32m 5[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mA STOP ROW FOR THE NEXT LINE while the clock stands (in the wait, and once it is put off): the next line never sounds, and the held voice still says its word out when the clock comes back
+[22m[39mRECEIPT suspended, the next line stopped meanwhile: runs 1194; wrong 0; runs in which a source set for a later time was taken back before it sounded: 597
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mA STOP ROW FOR THE NEXT LINE while the clock stands (in the wait, and once it is put off): the next line never sounds, and the held voice still says its word out when the clock comes back[33m 5956[2mms[22m[39m
+[90mstdout[2m | tests/B16432/frozen-seat.test.ts[2m > [22m[2mno old watch path at the next press, even before drawing a fresh log
+[22m[39mprevious watch { at: [33m1.01[39m, stopped: [33m1.01[39m, routed: [33mfalse[39m }
+
+[90mstdout[2m | tests/B16432/frozen-seat.test.ts[2m > [22m[2mno pending duck release from the last seat, dry and wet; radio untouched
+[22m[39mfading voice {
+  at: [33m1.21[39m,
+  stopped: [33m1.21[39m,
+  routed: [33mfalse[39m,
+  dryWet: [
+    { kind: [32m'set'[39m, value: [33m1[39m, time: [33m1.21[39m },
+    { kind: [32m'set'[39m, value: [33m1[39m, time: [33m1.21[39m }
+  ]
+}
+
+[90mstdout[2m | tests/B16432/frozen-seat.test.ts[2m > [22m[2mdisconnects a falling radio gap and the scheduled cassette hiss before it can begin
+[22m[39mhandoff { when: [33m1[39m, offset: [33m1[39m } [33m1.2[39m [33mfalse[39m
+handoff { when: [33m1.25[39m, offset: [33m1[39m } [33m1.2[39m [33mfalse[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16432/frozen-seat.test.ts[2m > [22mno old watch path at the next press, even before drawing a fresh log[32m 152[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16432/frozen-seat.test.ts[2m > [22mno pending duck release from the last seat, dry and wet; radio untouched[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16432/frozen-seat.test.ts[2m > [22mdisconnects a falling radio gap and the scheduled cassette hiss before it can begin[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16432/frozen-seat.test.ts[2m > [22mpause without departing keeps the source; running stand keeps the normal fade[32m 3[2mms[22m[39m
+[90mstdout[2m | tests/B15762/return.test.ts[2m > [22m[2mdoes not start the same loose tap twice on a frozen return
+[22m[39msame row table.fingertap [33m100[39m return [33m107[39m starts [ [ [33m1[39m, [33m0[39m, [33mtrue[39m ] ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22mdoes not start the same loose tap twice on a frozen return[32m 172[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22mplays distinct same-id same-tick taps; uninterrupted frames do not duplicate them[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22ma queued tap not yet drawn is eligible on return, as is a new tap afterwards[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22ma source scheduled on a frozen external clock has not begun playing[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22mrebuilds the loop and resumes the spoken line from its own clock[32m 12[2mms[22m[39m
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: no intervening draw
+[22m[39m{"delayed":false,"short":false,"tick":104,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: delayed decode
+[22m[39m{"delayed":true,"short":false,"tick":104,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: suspended again
+[22m[39m{"delayed":false,"short":false,"tick":104,"when":1,"stop":1.06,"now":1.06,"connected":false,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mone watch start after thaw: short clip dropped
+[22m[39m{"delayed":false,"short":true,"tick":104,"when":1,"stop":null,"now":1.06,"connected":false,"starts":[{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mexit before any clock advance disconnects now and leaves exactly one eligible return
+[22m[39m{"delayed":false,"short":false,"tick":101,"when":1,"stop":1,"now":1,"connected":false,"starts":[{"when":1,"offset":0},{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2mexit before any clock advance disconnects now and leaves exactly one eligible return
+[22m[39m{"delayed":false,"short":false,"tick":101,"when":1,"stop":1,"now":1,"connected":false,"starts":[{"when":1,"offset":0},{"when":1,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2monly the exact thawed object is consumed, not a second watch row
+[22m[39m{"delayed":false,"short":false,"tick":102,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0},{"when":1.06,"offset":0}]}
+
+[90mstdout[2m | tests/B16341/thaw.test.ts[2m > [22m[2monly the exact thawed object is consumed, not a second watch row
+[22m[39m{"delayed":false,"short":false,"tick":102,"when":1,"stop":1.11,"now":1.06,"connected":true,"starts":[{"when":1,"offset":0},{"when":1.06,"offset":0}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: no intervening draw[32m 165[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: delayed decode[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: suspended again[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mone watch start after thaw: short clip dropped[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22mexit before any clock advance disconnects now and leaves exactly one eligible return[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16341/thaw.test.ts[2m > [22monly the exact thawed object is consumed, not a second watch row[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.held.test.ts[2m > [22ma row of the list with no shipped file (tape.load, rocket.launch)[2m > [22mboth are rows of the list[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.held.test.ts[2m > [22ma row of the list with no shipped file (tape.load, rocket.launch)[2m > [22mthe log writes the row, with the planner's own pieces and with the list that ships: the night's log does not change when the file comes[32m 50[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.held.test.ts[2m > [22ma row of the list with no shipped file (tape.load, rocket.launch)[2m > [22mthe live player starts nothing for it and counts it: silent, counted in stats.unknown, no error, and the row beside it plays[32m 175[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mTHE LOG REPLACED, AND STAND UP THEN A NEW NIGHT, while the next line is put off: the key is free (the same man's new line starts in the frame its row is read), the line put off never sounds, the held voice is ended there
+[22m[39mRECEIPT suspended, the log replaced / stand up and a new night, the next line put off: runs 1194; wrong 0; runs in which a source set for a later time was taken back before it sounded: 1194
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mTHE LOG REPLACED, AND STAND UP THEN A NEW NIGHT, while the next line is put off: the key is free (the same man's new line starts in the frame its row is read), the line put off never sounds, the held voice is ended there[33m 5942[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mOUT OF STEP BY A PART OF A TICK (the audio clock a part of a tick ahead of the night, and behind it): the held voice's fall begins at its word's end in the file to the part of a tick, and the same man's next line never starts before it
+[22m[39mRECEIPT out of step by a part of a tick: runs 4776; wrong 0; in step, the same man's next line starts at the most 0.37000000000000455 ticks after the fall begins
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mOUT OF STEP BY A PART OF A TICK (the audio clock a part of a tick ahead of the night, and behind it): the held voice's fall begins at its word's end in the file to the part of a tick, and the same man's next line never starts before it[33m 19558[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mTHE CLOCK STOOD BEFORE THE STOP ROW WAS READ (the voice short of where the night takes it to be), another man's line on the stop row: the held voice goes on no further than the end of the word it is really saying
+[22m[39mRECEIPT the clock stood before the read, another man beside: lines 596, runs 1154; wrong 0; the longest a held voice went on after its stop row was read: 26 ticks [D1.157, the clock stood 45 ticks]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mTHE CLOCK STOOD BEFORE THE STOP ROW WAS READ (the voice short of where the night takes it to be), another man's line on the stop row: the held voice goes on no further than the end of the word it is really saying[33m 5162[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mA SECOND STOP ROW FOR THE HELD LINE while the clock stands (marked and with no mark; in the wait, and once the next line is put off): the held voice goes on no further than its word's end, nothing of it comes back, and the next line, where it sounds, starts once, from its first sample, no sooner than the fall begins
+[22m[39mRECEIPT suspended, a second stop row for the held line: runs 2388; wrong 0; [the held line is stopped again, marked, in the wait: held voice ended at once 0, at its word's end 597; the next line sounded 0, never sounded 597] [the held line is stopped again, marked, put off: held voice ended at once 0, at its word's end 597; the next line sounded 597, never sounded 0] [the held line is stopped again, no mark, in the wait: held voice ended at once 597, at its word's end 0; the next line sounded 0, never sounded 597] [the held line is stopped again, no mark, put off: held voice ended at once 0, at its word's end 597; the next line sounded 597, never sounded 0]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mA SECOND STOP ROW FOR THE HELD LINE while the clock stands (marked and with no mark; in the wait, and once the next line is put off): the held voice goes on no further than its word's end, nothing of it comes back, and the next line, where it sounds, starts once, from its first sample, no sooner than the fall begins[33m 11232[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mTHE CLOCK STOOD BEFORE THE READ, the same man's next line; and THE CLOCK STANDS ON BOTH SIDES OF THE READ (same man, other man): the held voice ends at the end of the word it is really saying, the same man's next line starts once, from its first sample, no sooner than the fall begins, another man's line in the frame its row is read
+[22m[39mRECEIPT the clock stood before the read (same man), and on both sides (same man, other man): lines 596, runs 6519; wrong 0; runs in which the voice stands inside a word when the row is read (it goes on to that word's end; in the others it ends at once): 1410, of them inside an earlier word than the night's: 1410; runs in which the same man's next line starts after the read, as the fall begins: 940
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mTHE CLOCK STOOD BEFORE THE READ, the same man's next line; and THE CLOCK STANDS ON BOTH SIDES OF THE READ (same man, other man): the held voice ends at the end of the word it is really saying, the same man's next line starts once, from its first sample, no sooner than the fall begins, another man's line in the frame its row is read[33m 33098[2mms[22m[39m
+[90mstdout[2m | tests/talk.heldword-suspend.test.ts[2m > [22m[2mA FORCED INTERRUPTION (the one stop row, no mark) with the clocks in step, the clock standing after the read, and standing on both sides: the held voice is ended where it stands when the row is read; the same man's next line sounds once, from its first sample, no sooner; another man's line in the frame its row is read
+[22m[39mRECEIPT a forced interruption (one stop row, no mark), in step, the clock standing after the read, and on both sides: runs 3580; wrong 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/talk.heldword-suspend.test.ts[2m > [22mA FORCED INTERRUPTION (the one stop row, no mark) with the clocks in step, the clock standing after the read, and standing on both sides: the held voice is ended where it stands when the row is read; the same man's next line sounds once, from its first sample, no sooner; another man's line in the frame its row is read[33m 15916[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m      Tests [22m [1m[32m239 passed[39m[22m[90m (239)[39m
+[2m   Start at [22m 14:53:57
+[2m   Duration [22m 120.49s[2m (transform 5.71s, setup 0ms, import 17.92s, tests 132.33s, environment 2ms)[22m
+

@@ -1,0 +1,80 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/spray16509[39m
+
+[90mstdout[2m | tests/B16509/refused-spray.test.ts[2m > [22m[2mdoes not thaw an already released paid spray after its whole fade elapsed during a refused wake
+[22m[39mSPRAY09 {"rows":[{"tick":613,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":625,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3}],"before":{"tick":628,"time":1.4166666666666652,"state":"suspended","starts":1,"connected":true,"stopped":null,"levelTarget":1},"expired":{"tick":629,"time":1.4166666666666652,"state":"suspended","starts":1,"connected":true,"stopped":null,"levelTarget":1},"retrying":{"tick":659,"time":1.4166666666666652,"state":"suspended","starts":1,"connected":true,"stopped":null,"levelTarget":1},"awake":{"tick":659,"time":1.4166666666666652,"state":"running","starts":1,"connected":true,"stopped":null,"levelTarget":1},"drawn":{"tick":659,"time":1.4166666666666652,"state":"running","starts":1,"connected":true,"stopped":1.4666666666666652,"levelTarget":0}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mdoes not thaw an already released paid spray after its whole fade elapsed during a refused wake[32m 263[2mms[22m[39m
+[31m   → expected { tick: 629, …(6) } to match object { time: 1.4166666666666652, …(3) }
+(3 matching properties omitted from actual)[39m
+[31m   → expected { tick: 659, …(6) } to match object { time: 1.4166666666666652, …(3) }
+(3 matching properties omitted from actual)[39m
+[31m   → expected { tick: 659, …(6) } to match object { time: 1.4166666666666652, …(3) }
+(3 matching properties omitted from actual)[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mkeeps the ordinary running release fade[32m 70[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mpreserves a still-held spray across refusal without a second start[32m 77[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mdoes not truncate a fall still due at trusted retry[32m 71[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mpreserves a pending wake that succeeds, even after the release[32m 71[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mdoes not consume a fresh same-key squeeze while the old stop is unread[32m 69[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mdoes not thaw an already released paid spray after its whole fade elapsed during a refused wake
+[31m[1mAssertionError[22m: expected { tick: 629, …(6) } to match object { time: 1.4166666666666652, …(3) }
+(3 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "connected": false,[39m
+[31m+   "connected": true,[39m
+[2m    "starts": 1,[22m
+[32m-   "stopped": 1.4166666666666652,[39m
+[31m+   "stopped": null,[39m
+[2m    "time": 1.4166666666666652,[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B16509/refused-spray.test.ts:[2m158:25[22m[39m
+    [90m156|[39m   s[33m.[39m[34munbind[39m()[33m;[39m
+    [90m157|[39m   [35mfor[39m ([35mconst[39m sample [35mof[39m [expired[33m,[39m retrying[33m,[39m awake])
+    [90m158|[39m     expect.soft(sample).toMatchObject({ time: frozen, stopped: frozen,…
+    [90m   |[39m                         [31m^[39m
+    [90m159|[39m })[33m;[39m
+    [90m160|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mdoes not thaw an already released paid spray after its whole fade elapsed during a refused wake
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16509/refused-spray.test.ts[2m > [22mdoes not thaw an already released paid spray after its whole fade elapsed during a refused wake
+[31m[1mAssertionError[22m: expected { tick: 659, …(6) } to match object { time: 1.4166666666666652, …(3) }
+(3 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "connected": false,[39m
+[31m+   "connected": true,[39m
+[2m    "starts": 1,[22m
+[32m-   "stopped": 1.4166666666666652,[39m
+[31m+   "stopped": null,[39m
+[2m    "time": 1.4166666666666652,[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B16509/refused-spray.test.ts:[2m158:25[22m[39m
+    [90m156|[39m   s[33m.[39m[34munbind[39m()[33m;[39m
+    [90m157|[39m   [35mfor[39m ([35mconst[39m sample [35mof[39m [expired[33m,[39m retrying[33m,[39m awake])
+    [90m158|[39m     expect.soft(sample).toMatchObject({ time: frozen, stopped: frozen,…
+    [90m   |[39m                         [31m^[39m
+    [90m159|[39m })[33m;[39m
+    [90m160|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 14:52:39
+[2m   Duration [22m 4.19s[2m (transform 2.70s, setup 0ms, import 3.40s, tests 622ms, environment 0ms)[22m
+
