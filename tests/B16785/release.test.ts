@@ -253,3 +253,67 @@ it("a promoted single or stale return at draw time cannot consume the slot",()=>
     expect(shown()).toBe(false);
   }finally{shop.dispose()}
 });
+
+it("can end on the release itself; the previous clear observation survives a plain data copy but not a new night",()=>{
+  const {w,mem,step,last,can}=fixture();
+  step();
+  const end=w.tick;
+  const copy=structuredClone(mem);
+  const give=(m:typeof mem)=>keepStep(w,end,m,[],true,TABLE.feltY,TABLE.feltRadius);
+  const reset=newKeepMemory();
+  expect(reset).toEqual({kept:[]});
+  expect(give(reset).back).toEqual([]);
+  expect(give(copy).back).toMatchObject([{id:can.id,returnedAt:end,overflow:{id:last.id}}]);
+  expect(copy).toEqual(reset);
+  const sent=step(true)!;
+  expect(sent.returnedAt).toBe(end);
+  expect(mem).toEqual(reset);
+  const {shop,models}=drawer();
+  try {
+    const ids=models(w).map(m=>m.userData.thingId).sort();
+    expect(ids).toEqual(w.things.list.filter(t=>t===can || (t.data.made && t!==last)).map(t=>t.id).sort());
+  } finally {shop.dispose()}
+});
+
+it("an order with no original omission cannot acquire one on any later wake",()=>{
+  const {w,can,last}=fixture();
+  const m=newKeepMemory();
+  w.things.list.splice(w.things.list.indexOf(last),1);
+  delete w.shop.kept;
+  can.where="hand";can.heldBy="left";w.hands.left.holds=can.id;
+  const take=keepStep(w,w.tick++,m,[can.id],false,TABLE.feltY,TABLE.feltRadius);
+  expect(take.taken).toEqual([can.id]);
+  expect(m.kept[0]).not.toHaveProperty("overflow");
+  w.things.list.push(last);
+  can.where="away";can.heldBy=null;w.hands.left.holds=null;
+  for(let i=0;i<5;i++){
+    w.shop.kept=structuredClone(m.kept);
+    last.asleep=i!==1;
+    const result=keepStep(w,w.tick++,m,[],i===4,TABLE.feltY,TABLE.feltRadius);
+    if(i===4){
+      expect(result.back).toHaveLength(1);
+      expect(result.back[0]).not.toHaveProperty("overflow");
+    }
+  }
+});
+
+it.each(["new order", "owner", "missed tick", "foreign back", "other hand", "other man", "different made row"])(
+  "discards the observation after %s even if pressure looks clear later",change=>{
+    const {w,can,last,step}=fixture();
+    step();
+    const copy=structuredClone(w);
+    switch(change){
+      case "new order": w.shop.bought[0]!.tick++; break;
+      case "owner": last.owner="Vince"; break;
+      case "missed tick": w.tick++; break;
+      case "foreign back": Object.assign(w.shop,{back:[{id:"bought.301",p:[0,1,0],v:[1,1,1]}]}); break;
+      case "other hand": w.hands.right.holds=can.id; break;
+      case "other man": w.shop.dartHeld=[{id:"bought.201",man:"Sal",from:[0,1,0],q:[0,0,0,1],since:w.tick-2}]; break;
+      case "different made row": last.data.made="made.903"; break;
+    }
+    step();
+    Object.assign(w,{shop:copy.shop,hands:copy.hands});
+    last.owner="You";last.data.made=last.id;
+    step();step();
+    expect(step(true)).not.toHaveProperty("overflow");
+  });

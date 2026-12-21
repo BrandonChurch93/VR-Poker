@@ -56,8 +56,7 @@ export interface VinceBack extends BallBack {
 // Compare ordinary allocation with and without the physical purchase. Carry
 // forward only the identity already out of view, never a drawer index. The
 // purchase must win even without the player's higher grip priority.
-const overflowAt = (world: Readonly<World>, id: string, taking: boolean): Overflow | undefined => {
-  const all = world.things.list;
+const overflowAt = (world: Readonly<World>, id: string, taking: boolean, all = world.things.list): Overflow | undefined => {
   if (all.length <= MAX_DRAWN_THINGS || !Array.isArray(world.shop?.bought)) return;
   const uid = orderUidOfThing(id);
   const sources = all.filter(t => t?.id === id);
@@ -91,8 +90,57 @@ export const stillReserved = (world: Readonly<World>, row: { id: string; overflo
 };
 export interface KeepMemory {
   kept: VinceKept[];
+  // Private history, never a draw claim or part of a kept row.
+  wake?: {
+    id: string; since: number; boughtAt: number; owner: Thing["owner"];
+    member: Overflow; memberOwner: Thing["owner"];
+    seen: number; clear: boolean;
+  };
 }
 export const newKeepMemory = (): KeepMemory => ({ kept: [] });
+
+// A canceled reservation stays canceled. Only watch an isolated wake: the
+// same single, if still sleeping at that instant, must have remained the
+// ordinary omission. No substitution on loss of ownership or a missed tick.
+const observeWake = (world: Readonly<World>, tick: number, mem: KeepMemory, k: VinceKept): Overflow | undefined => {
+  const prev = mem.wake;
+  delete mem.wake;
+  const member = prev?.member ?? k.overflow;
+  const kept = vinceKeptOf(world);
+  const published = kept[0];
+  if (!member || mem.kept.length !== 1 || !k.away || k.man !== "Vince" || k.since >= tick ||
+      kept.length !== 1 || !published?.away || published.man !== k.man ||
+      published.id !== k.id || published.since !== k.since || published.slot !== k.slot ||
+      world.shop.ballHeld?.length || world.shop.dartHeld?.length ||
+      (world.shop as { back?: BallBack[] }).back?.length) return;
+  const all = world.things.list;
+  const source = all.find(t => t?.id === k.id);
+  const single = all.find(t => t?.id === member.id);
+  const uid = orderUidOfThing(k.id);
+  const order = world.shop.bought?.find(o => o?.uid === uid);
+  if (!source || !order || !single || single.kind !== member.kind || madeRowOf(single) !== member.made ||
+      !finite3(single.v) || !finite3(single.w) || !finite3(single.p) ||
+      single.heldBy !== null || (single.where !== "table" && single.where !== "floor") ||
+      single.data.path || boughtUidOf(single) || world.hands.left.holds === k.id || world.hands.right.holds === k.id) return;
+  if (prev) {
+    if (published.overflow || prev.seen !== tick - 1 || prev.id !== k.id || prev.since !== k.since ||
+        prev.boughtAt !== order.tick || prev.owner !== source.owner || prev.memberOwner !== single.owner) return;
+  } else if (single.asleep !== false || published.overflow?.id !== member.id ||
+             published.overflow.kind !== member.kind || published.overflow.made !== member.made ||
+             !stableOverflow({ ...single, asleep: true })) return;
+
+  // During motion check identity and priority only. A moving member can
+  // never count as clear. Both clear observations use the actual list.
+  const clear = stableOverflow(single);
+  if (!clear && single.asleep !== false) return;
+  const rows = clear ? all : all.map((t): Thing =>
+    t === single ? { ...t, asleep: true, v: [0, 0, 0], w: [0, 0, 0] } : t);
+  const now = overflowAt(world, k.id, false, rows);
+  if (!now || now.id !== member.id || now.kind !== member.kind || now.made !== member.made) return;
+  mem.wake = { id: k.id, since: k.since, boughtAt: order.tick, owner: source.owner,
+    member: { ...member }, memberOwner: single.owner, seen: tick, clear };
+  return clear && prev?.clear ? now : undefined;
+};
 
 export interface KeepOfTick {
   /** The orders named gone on this tick (world.shop.gone). */
@@ -124,15 +172,19 @@ export const vinceGivingHand = (world: Readonly<World>): Vec3 | null => {
  * gave his things back on this tick (both the engine's). Reads the world and `mem`; writes only `mem`.
  */
 export const keepStep = (world: Readonly<World>, tick: number, mem: KeepMemory, took: readonly string[], handOver: boolean, feltY: number, feltRadius: number, kinds?: FeltKinds): KeepOfTick => {
+  if (mem.wake && (took.length || mem.kept.length !== 1)) delete mem.wake;
   if (took.length === 0 && mem.kept.length === 0) return NOTHING;
   const list: readonly Thing[] = Array.isArray(world.things?.list) ? world.things.list : [];
   let orders: string[] | null = null;
   let taken: string[] | null = null;
   let back: VinceBack[] | null = null;
   let changed = false;
+  let fresh: Overflow | undefined;
   // What the table has set away since it was asked.
   for (const k of mem.kept) {
-    if (k.overflow && !stillReserved(world, k)) {
+    const canceled = k.overflow && !stillReserved(world, k);
+    if (!took.length && (canceled || mem.wake)) fresh = observeWake(world, tick, mem, k);
+    if (canceled) {
       delete k.overflow;
       changed = true;
     }
@@ -186,7 +238,9 @@ export const keepStep = (world: Readonly<World>, tick: number, mem: KeepMemory, 
     mem.kept.splice(i--, 1);
     changed = true;
     const hand = vinceGivingHand(world);
-    const continuity = k.overflow ? { overflow: k.overflow, returnedAt: tick } : {};
+    const overflow = k.overflow ?? fresh;
+    delete mem.wake;
+    const continuity = overflow ? { overflow, returnedAt: tick } : {};
     // His system writes no hand (a world without the men): it comes down on the felt before the player.
     if (hand === null) {
       (back ??= []).push({ id: k.id, p: [0, feltY + 0.15, feltRadius * 0.4], v: [0, 0, 0], ...continuity });
