@@ -453,8 +453,8 @@ export const hisRow = (world: World, me: ManName, T: number, ctx: Ctx, talks: Sp
       night.made.set(row.id, (night.made.get(row.id) ?? 0) + 1);
       night.log.push({ id: row.id, man: me, tick: T, endTick: T + ticks });
       const source = `${me}.mouth`;
-      // Like talk, stamp a late voice or face once. Loading never moves the gesture or reopens its window.
       addSound(world, { id: row.id, kind: "line", source, at: placeOf(source, world, ctx.config), key: keyOf(me),
+        // Like talk, stamp a late voice or face once. Loading never moves the gesture or reopens its window.
         silent: !wordlessReadyAtStart(world, row.id) });
     }
   }
