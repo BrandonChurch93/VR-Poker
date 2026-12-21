@@ -1,0 +1,64 @@
+2026-12-21T06:21:53,552241141+00:00
+afbcdc4457e86327974feeca4a02468d2207fd9f
+3834959744e711d583483571ea83e6ac2db21f19
+f729555e1269768686e3d5d13fbf2a6c3fb948c385ebfd6b3275a40988b4ed59  tests/B15750/live-before.test.ts
+3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c  public/audio/opus/voice/E1.01.ogg
+9cb9e01171e6a2638bf67d0d4dffc5188980932555a486c50970295e65def5d2  public/audio/opus/voice/E1.02.ogg
+c47a6c606a6b3698599795c2c3638d64b1a7a3b14b9fe5e499b82926ff46cf07  public/audio/opus/sfx/bed.room_tone.ogg
+edf3dea7e207ed470ddbe8181a159a25d987330621e7fd6b91b582186c76c3e1  public/audio/opus/sfx/street.siren_pass.ogg
+refs=15
+free=5792952320
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15750/live-before.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15661[39m
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mretires an already-live Donnie before trusted wake once his natural game end passed[32m 217[2mms[22m[39m
+[31m   → expected { expiredBeforePress: false, …(1) } to deeply equal { expiredBeforePress: true, …(1) }[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mnormal suspension leaves existing sources and ownership alone[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mexternal suspension leaves existing sources and ownership alone[32m 84[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22ma written speech cut before natural expiry retains the stop row's fade[32m 35[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mretires an already-live Donnie before trusted wake once his natural game end passed
+[31m[1mAssertionError[22m: expected { expiredBeforePress: false, …(1) } to deeply equal { expiredBeforePress: true, …(1) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,8 +1,12 @@[39m
+[2m  {[22m
+[32m-   "expiredBeforePress": true,[39m
+[31m+   "expiredBeforePress": false,[39m
+[2m    "voices": [[22m
+[31m+     {[39m
+[31m+       "id": "E1.01",[39m
+[31m+       "offset": 0,[39m
+[31m+     },[39m
+[2m      {[22m
+[2m        "id": "E1.02",[22m
+[2m        "offset": 0.5,[22m
+[2m      },[22m
+[2m    ],[22m
+
+[36m [2m❯[22m tests/B15750/live-before.test.ts:[2m151:42[22m[39m
+    [90m149|[39m   s[33m.[39m[34mleave[39m()[33m;[39m
+    [90m150|[39m   [35mconst[39m voices [33m=[39m s[33m.[39m[34mlive[39m()[33m.[39m[34mfilter[39m(row [33m=>[39m row[33m.[39mid[33m.[39m[34mstartsWith[39m([32m"E1."[39m))[33m;[39m
+    [90m151|[39m   expect({ expiredBeforePress, voices }).toEqual({ expiredBeforePress:…
+    [90m   |[39m                                          [31m^[39m
+    [90m152|[39m })[33m;[39m
+    [90m153|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 06:21:57
+[2m   Duration [22m 4.55s[2m (transform 3.17s, setup 0ms, import 3.89s, tests 377ms, environment 0ms)[22m
+
+2026-12-21T06:22:01,838613421+00:00
+exit=1
