@@ -208,6 +208,8 @@ export interface Talk {
   readAgain(): string[];
   /** The plain hook for the night: step to the tick, take in what happened on it, answer with the lines. */
   hook(tick: number, happenings?: readonly Happening[]): Said[];
+  /** A spend ended the player's betting turn without a move. Called immediately before that tick's hook. */
+  spentAllIn(tick: number): void;
   /** May this seat act now? A man does not move while he is saying a line, and the game's own calls are said first. */
   mayMove(seat: Seat, isTurn?: boolean): boolean;
   /** Is the table calm right now (kit/11-TALK.md, section 4, A calm table)? */
@@ -1341,6 +1343,14 @@ export const createTalk = (options: TalkOptions): Talk => {
     waitingFor = next;
     lastTurnNudge = 0;
   };
+  // A call already being said finishes whole. An unspoken lesson stays available for the next turn.
+  const endPlayerTurn = (reason: string) => {
+    playersTurn = false;
+    betOnPlayerFirst = false;
+    if (tryWindow === "turn") tryWindow = null;
+    changeWait();
+    dropWaiting(TURN_CALLS, "the turn it calls is over: " + reason);
+  };
 
   /** What the engine keeps for itself from a happening, before the trigger table is asked. */
   const before = (h: Happening) => {
@@ -1447,16 +1457,12 @@ export const createTalk = (options: TalkOptions): Talk => {
       case "move":
         if (h.who === "Donnie" && h.move === "fold") closeDonnieTell();
         if (h.who === "You") {
-          playersTurn = false;
-          betOnPlayerFirst = false;
-          if (tryWindow === "turn") tryWindow = null;
-          changeWait();
           // The lead's word of Dec 17, 2026, 3:14 and 3:25 PM MT: Sal's call of the player's turn (block A3, and
           // E2.m02 or E2.m03 said in its place on a first night) that has not begun when the player has moved is
           // not said: the turn it calls is over, and a call of the amount after a fold asks him for what he can no
           // longer do. It holds for a person and for the made-up player alike. A call that has begun is said
           // whole, and his next turn sets its own call off anew.
-          dropWaiting(TURN_CALLS, "the turn it calls is over: the player has moved");
+          endPlayerTurn("the player has moved");
           if (h.move === "fold") {
             playerFolded = true;
             n.foldsInARow = (n.foldsInARow ?? 0) + 1;
@@ -1842,10 +1848,11 @@ export const createTalk = (options: TalkOptions): Talk => {
     tryStart();
   };
 
-  const advance = (to: number) => {
+  const advance = (to: number, beforeLastTick?: () => void) => {
     while (now < to) {
       now++;
       if (silentNow.length) silentNow = [];
+      if (now === to) beforeLastTick?.();
       tickWork();
     }
   };
@@ -1870,6 +1877,16 @@ export const createTalk = (options: TalkOptions): Talk => {
   return {
     tell,
     step,
+    spentAllIn: (tick) => {
+      if (!playersTurn || waitingFor !== "turn") return;
+      const retire = () => {
+        if (playersTurn && waitingFor === "turn") endPlayerTurn("the player spent the last stack");
+      };
+      // Preserve earlier ticks and their output for hook(). At the debit tick, retire before a
+      // queued call can begin, with the drop note stamped on that tick rather than the previous one.
+      if (tick > now) advance(tick, retire);
+      else retire();
+    },
     hook: (tick, happenings = []) => {
       const said = step(tick);
       for (const h of happenings) said.push(...tell({ ...h, tick }));

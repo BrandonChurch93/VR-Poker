@@ -247,6 +247,13 @@ export const talkForANight = (options: NightTalkOptions): NightTalk => {
     tell: (e, v) => {
       view = v;
       const tick = Math.max(e.tick, talk.tick);
+      // The final debit is told just before player_all_in on the same tick. Even its empty hook
+      // advances speech, so retire the wait there too, before a call due exactly now can begin.
+      // This is independent of firstTonight: only the spoken B5 reply is once per night.
+      if ((e.kind === "player_all_in" && e.by === "spending") ||
+          (e.kind === "money_spent" && v.round && v.turn === "You" && v.seats.You.stacks === 0)) {
+        talk.spentAllIn(tick);
+      }
       return lines(talk.hook(tick, toHappenings(e, v, { stackValue }, unknownNames).map((h) => ({ ...h, tick }))));
     },
     step: (tick, v) => {
