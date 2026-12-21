@@ -1,0 +1,36 @@
+2026-12-21T07:48:05-07:00
+d7b03488a9eef97f77a331f92eeefd55e0572cc5
+B16491 after; 40s estimate/80s cap; 5 GiB + 512 MiB
+9bc5b5524ed6686382879a6d94c6d92797398ae528d605e2ba9f53c92cb4309f  tests/B16491/peanut-cut.test.ts
+320f8324b027c85235c523e24f764c0ded3d90e029f0df349a12f47b3262e303  src/shop/system.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8125902848 18001899520  32% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16491/peanut-cut.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/grip
+
+stdout | tests/B16491/peanut-cut.test.ts > Donnie peanut reply: same tick
+{"when":"same tick","start":1201,"change":1205,"end":1207,"owner":{"thing":"bought.1","man":"Sal","since":1201},"after":{"thing":"bought.2","man":"Vince","since":1201},"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0],"hooks":[{"id":"peanut.land","tick":1201,"source":"Donnie"},{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.buzz","tick":1201,"source":"thing:bought.1","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Sal","key":"clip.cut","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+stdout | tests/B16491/peanut-cut.test.ts > Donnie peanut reply: previous tick
+{"when":"previous tick","start":1201,"change":1205,"end":1207,"owner":{"thing":"bought.1","man":"Sal","since":1201},"after":{"thing":"bought.2","man":"Vince","since":1201},"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0],"hooks":[{"id":"peanut.land","tick":1200,"source":"Donnie"},{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.buzz","tick":1201,"source":"thing:bought.1","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Sal","key":"clip.cut","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+stdout | tests/B16491/peanut-cut.test.ts > Donnie peanut reply: none
+{"when":"none","start":1201,"change":1205,"end":1207,"owner":{"thing":"bought.1","man":"Sal","since":1201},"after":{"thing":"bought.2","man":"Vince","since":1201},"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0],"hooks":[{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.buzz","tick":1201,"source":"thing:bought.1","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Sal","key":"clip.cut","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+ ✓ |unit| tests/B16491/peanut-cut.test.ts (3 tests) 233ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  07:48:07
+   Duration  3.65s (transform 2.57s, setup 0ms, import 3.26s, tests 233ms, environment 0ms)
+
+
+real	0m5.909s
+user	0m6.331s
+sys	0m0.896s
+status=0
+2026-12-21T07:48:11-07:00

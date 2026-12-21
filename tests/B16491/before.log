@@ -1,0 +1,66 @@
+2026-12-21T07:47:47-07:00
+7ffccaf3506d03df5f585ab493321ac4d345b7cc
+B16491 before; 40s estimate/80s cap; 5 GiB + 512 MiB
+9bc5b5524ed6686382879a6d94c6d92797398ae528d605e2ba9f53c92cb4309f  tests/B16491/peanut-cut.test.ts
+46d58fdf7cc02595b244d928b07396e81e95e3bd7310e2f64349f9d259d2a844  src/shop/system.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8125796352 18002006016  32% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16491/peanut-cut.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/grip
+
+stdout | tests/B16491/peanut-cut.test.ts > Donnie peanut reply: same tick
+{"when":"same tick","start":1201,"change":1205,"end":1207,"owner":null,"after":null,"heard":[0,0.74,-0.39999999999999997],"expected":[-0.39999999999999997,0.74,0],"hooks":[{"id":"peanut.land","tick":1201,"source":"Donnie"},{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.buzz","tick":1201,"source":"thing:bought.1","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Sal","key":"clip.cut","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+stdout | tests/B16491/peanut-cut.test.ts > Donnie peanut reply: previous tick
+{"when":"previous tick","start":1201,"change":1205,"end":1207,"owner":{"thing":"bought.1","man":"Sal","since":1201},"after":{"thing":"bought.2","man":"Vince","since":1201},"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0],"hooks":[{"id":"peanut.land","tick":1200,"source":"Donnie"},{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.buzz","tick":1201,"source":"thing:bought.1","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Sal","key":"clip.cut","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+stdout | tests/B16491/peanut-cut.test.ts > Donnie peanut reply: none
+{"when":"none","start":1201,"change":1205,"end":1207,"owner":{"thing":"bought.1","man":"Sal","since":1201},"after":{"thing":"bought.2","man":"Vince","since":1201},"heard":[-0.39999999999999997,0.74,0],"expected":[-0.39999999999999997,0.74,0],"hooks":[{"id":"clip.on","tick":1201,"source":"thing:bought.1"},{"id":"clip.buzz","tick":1201,"source":"thing:bought.1","key":"clip.buzz","loop":true},{"id":"clip.cut","tick":1201,"source":"Sal","key":"clip.cut","loop":true},{"id":"clip.on","tick":1203,"source":"thing:bought.2"},{"id":"clip.off","tick":1205,"source":"thing:bought.1"},{"id":"clip.off","tick":1207,"source":"thing:bought.2"},{"id":"clip.cut","tick":1207,"source":"clippers","action":"stop","key":"clip.cut"},{"id":"clip.buzz","tick":1207,"source":"clippers","action":"stop","key":"clip.buzz"}]}
+
+ ❯ |unit| tests/B16491/peanut-cut.test.ts (3 tests | 1 failed) 242ms
+   × Donnie peanut reply: same tick 194ms
+   ✓ Donnie peanut reply: previous tick 27ms
+   ✓ Donnie peanut reply: none 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16491/peanut-cut.test.ts > Donnie peanut reply: same tick
+AssertionError: expected [ +0, 0.74, -0.39999999999999997 ] to deeply equal [ -0.39999999999999997, 0.74, +0 ]
+
+- Expected
++ Received
+
+  [
+-   -0.39999999999999997,
+-   0.74,
+    0,
++   0.74,
++   -0.39999999999999997,
+  ]
+
+ ❯ tests/B16491/peanut-cut.test.ts:105:17
+    103|   console.info(JSON.stringify({ when, start, change, end, owner, after…
+    104|     hooks: engine.sounds.filter(s => s.tick >= previous && (s.id.start…
+    105|   expect(heard).toEqual(expected);
+       |                 ^
+    106|   expect(owner).toEqual({ thing: ids.left, man: "Sal", since: start });
+    107|   expect(after).toEqual({ thing: ids.right, man: "Vince", since: start…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  07:47:49
+   Duration  3.79s (transform 2.67s, setup 0ms, import 3.38s, tests 242ms, environment 0ms)
+
+
+real	0m6.111s
+user	0m6.420s
+sys	0m1.158s
+status=1
+2026-12-21T07:47:53-07:00
