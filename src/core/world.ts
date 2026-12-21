@@ -100,6 +100,13 @@ export interface StereoView extends StereoSample {
   previous: StereoSample;
 }
 
+/** A submitted desktop eyes picture. Not an inferred simulation sample. */
+export interface DesktopSample {
+  head: Pose;
+  fovXDegrees: number;
+  fovYDegrees: number;
+}
+
 export interface Inputs {
   /** The tick these inputs are for. */
   tick: number;
@@ -115,6 +122,8 @@ export interface Inputs {
   desktopFovYDegrees?: number;
   /** Centred horizontal angle of those same desktop eyes at this tick's drawn aspect; never inferred from XR. */
   desktopFovXDegrees?: number;
+  /** Live mouse only. The current sample is head plus both fields above. null blocks an unsupported transition. */
+  desktopView?: { tick: number; previous: DesktopSample } | null;
   hands: Record<HandSide, HandInput>;
   /**
    * Presses that are not a pose: the watch's two buttons and the house card's rows, by name
