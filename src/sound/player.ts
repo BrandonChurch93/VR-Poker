@@ -1263,7 +1263,27 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     // silent, before a trusted press can restart them under the next line.
     if (log === events) for (const [key, v] of keyed) {
       const { row, source } = v;
-      if (row.kind !== "line" || row.loop || !source.buffer || v.startedAt > audio.currentTime || stopLater.has(key)) continue;
+      if (row.loop || !source.buffer || v.startedAt > audio.currentTime || stopLater.has(key)) continue;
+      // On a refused wake the wall radio can still have samples left when
+      // its gap has begun. A press opens the clock before the next draw.
+      // Only retire this play after its own entire fall; leave the stop,
+      // static and any later play for the ordinary reader, in order.
+      if (row.kind === "music" && key === "radio" && row.key === key && row.source === "radio" &&
+          ownsPause?.refusedWake?.() && config.music.radio.some(piece => piece.id === row.id)) {
+        for (let i = cursor; i < limit; i++) {
+          const next = log[i];
+          if (next.key !== key) continue;
+          if (next.action === "play") break;
+          if (next.action !== "stop") continue;
+          if (next.kind === "music" && next.id === row.id &&
+              (tick - next.tick - 1) / clock.tickHz >= Math.max(next.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds)) {
+            end(v, 0);
+            drop(v);
+          }
+          break;
+        }
+      }
+      if (row.kind !== "line") continue;
       const elapsed = row.offsetTicks + Math.max(0, tick - row.tick - 1);
       // A cut and its fade can finish before the uncut file would end.
       // Until then only a refused wake can retire an unheld voice early.
