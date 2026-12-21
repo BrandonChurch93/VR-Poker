@@ -48,6 +48,7 @@ export type ClippersZone = "mullet" | "mustache" | "hair" | "sides" | "bald" | "
 export const HAND_CUTS = Symbol("clippers cutting this tick");
 /** Only a physical strike has a lateral location. Not a script field. */
 export const SAL_PATCH = Symbol("Sal grown scalp patch");
+export const VINCE_PATCH = Symbol("Vince scalp patch");
 type Clippers = { readonly item: "clippers"; readonly [HAND_CUTS]?: Set<string> };
 
 export type ItemUseAction =
@@ -108,7 +109,7 @@ export type ItemUseAction =
   | (Clippers & { readonly kind: "let_go" })
   /** Running clippers that cut have left his hair (heard by the hands: src/shop/hears.ts): the cut's voice ends. */
   | (Clippers & { readonly kind: "left_hair" })
-  | (Clippers & { readonly kind: "cut"; readonly man: ManName; readonly zone: ClippersZone; readonly [SAL_PATCH]?: 2 | 4 })
+  | (Clippers & { readonly kind: "cut"; readonly man: ManName; readonly zone: ClippersZone; readonly [SAL_PATCH]?: 2 | 4; readonly [VINCE_PATCH]?: 2 | 4 })
   | { readonly item: "tonic"; readonly kind: "open" }
   | { readonly item: "tonic"; readonly kind: "shake_on_man"; readonly man: ManName };
 
@@ -697,7 +698,8 @@ export const applyItemUseAction = (
         if (!action[HAND_CUTS]) stopClippersCut(recovery, tick, sounds);
         return { events: [], sounds, notes };
       }
-      return resolveClippersCut(recovery, action.man, action.zone, tick, heldItem, action[HAND_CUTS], action[SAL_PATCH]);
+      return resolveClippersCut(recovery, action.man, action.zone, tick, heldItem, action[HAND_CUTS],
+        action.man === "Vince" ? action[VINCE_PATCH] : action[SAL_PATCH]);
 
     case "tonic":
       if (action.kind === "open") {
@@ -828,8 +830,10 @@ const resolveClippersCut = (
   }
 
   if (man === "Vince") {
-    if (zone === "hair" && !recovery.hair.vinceHairCut) {
+    const prior = recovery.hair.vinceHairCut ? recovery.hair.vinceHairMask ?? 1 : 0;
+    if (zone === "hair" && !(prior & patch)) {
       recovery.hair.vinceHairCut = true;
+      if ((prior | patch) !== 1) recovery.hair.vinceHairMask = prior | patch;
       cut();
       return { events: [{ event: "use.clippers.hair.vince", heldItem }], sounds, notes };
     }
@@ -900,6 +904,7 @@ const resolveTonicShake = (
   // Vince
   if (recovery.hair.vinceHairCut) {
     recovery.hair.vinceHairCut = false;
+    delete recovery.hair.vinceHairMask;
     sounds.push({ id: "tonic.grow", tick, source: "Vince" });
     return {
       events: [{ event: "use.tonic.grow.vince", heldItem }],

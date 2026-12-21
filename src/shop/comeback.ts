@@ -53,6 +53,8 @@ export interface HairState {
   donnieMustacheWhole: boolean;
   /** Vince's slicked hair. */
   vinceHairCut: boolean;
+  /** ShopHair bits; a legacy cut without a mask means centre only. */
+  vinceHairMask?: number;
 }
 
 export interface CameraPrint {

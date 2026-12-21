@@ -20,8 +20,8 @@ import { throwOf } from "../scenes/table/queries";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
 import { isManName, secondsToTicks } from "./catalog";
-import { grownPatchAt, hairAt, salsPartAt, toAnotherPart } from "./clipzone";
-import { SAL_PATCH, type ClippersZone, type HandOnManAction, type ItemUseAction } from "./items";
+import { grownPatchAt, hairAt, salsPartAt, toAnotherPart, vincePatchAt } from "./clipzone";
+import { SAL_PATCH, VINCE_PATCH, type ClippersZone, type HandOnManAction, type ItemUseAction } from "./items";
 import { orderUidOfThing, type LooseShopItem } from "./buying";
 import { lensOf, manInLens } from "./printpicture";
 import { HELD_AT_AXIS, insideASolid } from "../scenes/table/things";
@@ -1416,9 +1416,15 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
               // A patch describes this accepted contact, never a new trigger.
               // Crossing the crown in a single pass still hears one "newhair".
               const drawnThen = drawnHeadOf(world, man, here);
-              const patch = zone === "newhair" && man === "Sal" && drawnThen !== FAR && drawnThen !== null
-                ? grownPatchAt(inHeadsAxes(drawnThen, here), drawnThen.halfM) : 1;
-              out.push({ item: "clippers", kind: "cut", man, zone, ...(patch === 1 ? {} : { [SAL_PATCH]: patch }) });
+              const contact = { item: "clippers", kind: "cut", man, zone } as const;
+              if (drawnThen !== FAR && drawnThen !== null && man === "Vince" && zone === "hair") {
+                const patch = vincePatchAt(inHeadsAxes(drawnThen, here), drawnThen.halfM);
+                out.push(patch === 1 ? contact : { ...contact, [VINCE_PATCH]: patch });
+              } else {
+                const patch = zone === "newhair" && man === "Sal" && drawnThen !== FAR && drawnThen !== null
+                  ? grownPatchAt(inHeadsAxes(drawnThen, here), drawnThen.halfM) : 1;
+                out.push(patch === 1 ? contact : { ...contact, [SAL_PATCH]: patch });
+              }
               if (inHair) mem.cutting.add(id);
               if (!grip) mem.clipKept.set(id, grip = { side, at: new Map(), pass: new Set(), fast: !resting });
               remember(grip.at, part, wrist);

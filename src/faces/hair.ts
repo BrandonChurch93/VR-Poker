@@ -8,7 +8,7 @@
 // off again from the copy it kept, so the tonic and a new night give back the file's own points and colours.
 //
 // What is laid, on the film head and the rough head alike (STATED numbers, metres, the head's own space):
-//   Vince, vinceHairCut      a strip front to back through the middle of his hair (`_PART` 6), sunk and paler
+//   Vince, vinceHairCut      clipped strips through his hair (`_PART` 6), sunk and paler
 //   Donnie, donnieMulletCut  his hair under the lobes of his ears taken up to the nape
 //   Donnie, mustache cut     his left half of the mustache: its paint turned to skin, its rise taken down
 //   Sal, salSidesCut         the hair at the sides of his head: its paint turned to skin, its rise taken down
@@ -136,8 +136,8 @@ const tint = (m: KeptMesh, i: number, r: number, g: number, b: number): void => 
   m.color.setZ(i, m.color.getZ(i) * b);
 };
 
-/** Vince: the strip through the middle of his hair. The points sink toward the middle of his skull and pale. */
-const layVinceStrip = (k: Kept, head: Head): boolean => {
+/** Vince: the clipped points sink toward the middle of his skull and pale. */
+const layVinceStrip = (k: Kept, head: Head, mask: number): boolean => {
   const mesh = headMeshOf(head);
   const part = mesh?.geometry.getAttribute("_part");
   if (!mesh || !part) return false;
@@ -152,7 +152,11 @@ const layVinceStrip = (k: Kept, head: Head): boolean => {
     if (Math.round(part.getX(i)) !== HAIR.part.hair) continue;
     const x = m.position[i * 3]!, y = m.position[i * 3 + 1]!, z = m.position[i * 3 + 2]!;
     if (y < v.aboveY) continue;
-    const w = 1 - smooth(v.flatHalfWidth, v.halfWidth, Math.abs(x));
+    // B15458: use the saved scalp, never x after a previous cut. The side on
+    // this sign complements the old middle fade (half strength at 23.5 mm).
+    const taper = smooth(v.flatHalfWidth, v.halfWidth, Math.abs(x));
+    const side = (mask & (x < 0 ? 2 : 4)) !== 0;
+    const w = mask & 1 ? (side ? 1 : 1 - taper) : (side ? taper : 0);
     if (w <= 0) continue;
     const dx = v.toward[0] - x, dy = v.toward[1] - y, dz = v.toward[2] - z;
     const len = Math.hypot(dx, dy, dz) || 1;
@@ -351,7 +355,7 @@ const laySalGrown = (k: Kept, head: Head, mask: number): boolean => {
 
 const lay = (k: Kept, head: Head, change: HairChange, mask: number): boolean => {
   switch (change) {
-    case "vince.strip": return layVinceStrip(k, head);
+    case "vince.strip": return layVinceStrip(k, head, mask);
     case "donnie.mullet": return layDonnieMullet(k, head);
     case "donnie.mustache": return layPaintCut(k, head, "mustacheCut", HAIR.donnie.mustacheIn, HAIR.donnie.mustacheShade);
     case "sal.sides": return layPaintCut(k, head, "sides", HAIR.sal.sidesIn, HAIR.sal.sidesShade);
@@ -364,13 +368,14 @@ const lay = (k: Kept, head: Head, change: HairChange, mask: number): boolean => 
  * Puts the shop's hair on a head. Writes only when what this man's flags ask for is not what the head shows;
  * returns whether it wrote. With no flag of his changed since his file was loaded it keeps nothing and writes nothing.
  */
-export const applyHair = (head: Head, hair: Readonly<ShopHair & { salNewHairMask?: number }> | null | undefined): boolean => {
+export const applyHair = (head: Head, hair: Readonly<ShopHair & { vinceHairMask?: number }> | null | undefined): boolean => {
   const wanted = hairOf(head.man, hair);
   const key = wanted.join("+");
   // Keep hairShown's public key stable. A saved cut with no location is the old centre strip.
   let mask = 0;
-  if (wanted.includes("sal.grown.strip")) {
-    const bits = hair?.salNewHairMask ?? 1;
+  const vince = key === "vince.strip";
+  if (vince || wanted.includes("sal.grown.strip")) {
+    const bits = (vince ? hair?.vinceHairMask : hair?.salNewHairMask) ?? 1;
     mask = Number.isInteger(bits) && bits >= 1 && bits <= 7 ? bits : 1;
   }
   let k = kept.get(head);
@@ -390,7 +395,7 @@ export const applyHair = (head: Head, hair: Readonly<ShopHair & { salNewHairMask
   restore(k);
   k.unlaid = [];
   // "sal.grown.strip" is the grown shell with its strip: one lay, not two.
-  const steps = mask ? wanted.filter((c) => c !== "sal.grown") : wanted;
+  const steps = mask && !vince ? wanted.filter((c) => c !== "sal.grown") : wanted;
   for (const change of steps) if (!lay(k, head, change, mask)) k.unlaid.push(change);
   for (const [mesh, m] of k.meshes) {
     const g = mesh.geometry;

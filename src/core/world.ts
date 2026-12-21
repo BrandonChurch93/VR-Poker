@@ -1044,6 +1044,9 @@ export interface ShopHair {
   donnieMulletCut: boolean;
   donnieMustacheWhole: boolean;
   vinceHairCut: boolean;
+  /** Vince's rest-scalp X: 1 centre, 2 negative, 4 positive, combined.
+   * Omitted when whole or when only the legacy centre has been cut. */
+  vinceHairMask?: number;
 }
 /** A print the camera made: taken at `tick`, its picture is there from `developedAt`; `subject` is the man in the middle of the frame, or null. */
 export interface ShopPrint {

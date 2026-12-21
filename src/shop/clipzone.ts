@@ -58,6 +58,16 @@ export const grownPatchAt = (own: Readonly<Vec3>, half: Readonly<Vec3>): 1 | 2 |
   return Math.abs(x) < 0.023 ? 1 : x < 0 ? 2 : 4;
 };
 
+// After the hair and stroke gates only. Both Vince meshes have identity X
+// under the head root (tests/B15458). Project the contact direction back
+// onto his box ellipsoid, then add middleOwn.x from vince/built/head.json.
+// Split at the midpoint of the existing 17–30 mm fade in rest-mesh X.
+export const vincePatchAt = (own: Readonly<Vec3>, half: Readonly<Vec3>): 1 | 2 | 4 => {
+  const radius = Math.hypot(own[0] / half[0], own[1] / half[1], own[2] / half[2]) || 1;
+  const x = own[0] / radius - 0.00002;
+  return Math.abs(x) < 0.0235 ? 1 : x < 0 ? 2 : 4;
+};
+
 /**
  * The part of Sal's head, before the tonic, a place is at: his bald top or the grey at his sides. `own`: the place
  * in his head's own axes as drawn, metres from its middle; `halfM`: the half sizes of his head as drawn.
