@@ -178,7 +178,7 @@ it("keeps the open desktop note current on followed, unsignalled frames without 
     // Inspect its physical object, never cardsStillDealt or the note formatter.
     let deck = 0, path = 0, moving = 0, landed = 0, stale = 0, early = 0, replacement = -1;
     let origin: number[] | undefined;
-    const cards = () => content.match(/\b(?:10|[2-9JQKA])[cdhs]\b/g) ?? [];
+    const cards = (): string[] => content.match(/\b(?:10|[2-9JQKA])[cdhs]\b/g) ?? [];
     for (let n = 0; n < 1800 && !landed; n++) {
       tick();
       const fresh = hand().map(indexOf).filter(i => !old.includes(i));
