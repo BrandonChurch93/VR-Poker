@@ -1,0 +1,617 @@
+Mon Dec 21 11:34:48 UTC 2026
+e021abdcc50dc6de3d84a903b261fc0502514b12
+c1985023b34f4e961de945a7b70ab92b5bb64c11
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+dbe661b56653fa475193df92857bbf60b2b9d02d3a5ca68348e0d57885f440f2  audio/records/tape.load.md
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83  public/audio/opus/decode-test.ogg
+5a9643e90c00064215ccfbe1d62d4d8f1456c79be0bf467ada0a037388c830fc  public/audio/opus/sfx/clip.on.ogg
+c924026bb5d931561064f567cba485b85cecafe085ef8a4d8707bfb208d39e67  public/audio/opus/sfx/clip.off.ogg
+9354bb86471d3ca261d60a475613d67fa4b1d488ee211ed24dfa9c0eb6cc2381  public/audio/opus/sfx/clip.buzz.ogg
+21a7d065645128fa3408309804e61e265d0f07ab24095318436dde7d088e4441  public/audio/opus/sfx/ext.blast.ogg
+46885ae2637ab1ed52509558daf7966048c7e10784399511eff2e6b7432c1f82  kit/notes/third_reader/backed22.ts
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+084a07abefdca50b0a452b7b1a614a98299b379ba41019fbbfad50dd83445cbe  tools/mix.mjs
+924fafd9f583caea01051eae37d1752588c51b3ce38599a9c50c8092ca4cfd4e  tools/radiosampler.mjs
+7c959cb04062c9e393cfc782ec5eed5ef878471f659d7ffa9c41230f240f2617  tools/places.mjs
+4406bbb3bb95d2291d8ca9d15832ebd746e4748485e35fb9502e7d3bbeacbcf0  script/shop_events.json
+0b49859541fc19d8c3834b0d69867c9ea1fc2b8f8c257c8c7a9a59e913b4e8ab  tests/B16299/felt-guards.test.ts
+b8f04fe98e18ce08103b45932da4aca7cee2bc28a89cff17c3a8ee4b32d56cdf  tests/B16299/felt.test.ts
+d346c1542fb64c043befda5a12cb3a4a88abab6ec536bd9af889b259e8c81929  tests/B16281/split-guards.test.ts
+2439735e9645ea51f72c73581b75bf8df46416b6d364647c246e5b085ecd099e  tests/B16281/split.test.ts
+f19f695677d924dd1331307467317136858fe21a9d7e8c620267525dc29bd1a1  tests/B16267/row-guards.test.ts
+4da04094120f3ae43ffce8ee808371358dd4c2d5f861f5d19657afc2707b4766  tests/B16267/touch-fold.test.ts
+6bccc15c9c950aff97ab6556bfed907726fc8d364c49369f593692bac17fd9f2  tests/B16251/fold-guards.test.ts
+287218928d991529c5205ff149a8beea1bc7cfee03041115f7decbb8bbf4ddc6  tests/B16251/fold-price.test.ts
+692ce382e0f2929c0a7e2be2fefb2ceabb90c538393abafce75a75956bd57b07  tests/B16298/carry.test.ts
+c70a2674c12201816b09fafe40ab52c68e88d04d3168ad77cce4d50fe06b8a3b  tests/B16298/owner.test.ts
+e2095c1760c6cdb02aae696baff10afb05942719c1d270bbcb5e806d2c63c977  tests/B16270/flow.test.ts
+47f966b0bed1c806dba96c928e6bc724de14f6a72b82f221a4f145fdd9d7018f  tests/B16277/motor.test.ts
+1efbb8862e57f9a77603791d418bac1c10b78ae508fdf2cfa77c44133cd3021c  tests/clippers-dual/voices.test.ts
+9382007b9295c32b5c5c2bacfa89546a1330a7dfbe4a1f429e64b3d7e07c9ba6  tests/livesound.leastfade.test.ts
+1d0ab884ed3156367d3c0eb655f4527a9e7dd3aee7e2aff758b48cdde15abd3e  tests/livesound.places.test.ts
+7b1be25fbf68701941a77f50977085202582931e37bb842aedaf64e5a416e565  tests/shop.items.test.ts
+d9eba07660afe7cd9e111857ea196b6bd1b149fdc8e289ea2893de11039657e1  tests/shop.loops.test.ts
+ff16d6ac1bf9d6fc52478b6bdad43c472279d810ca719c504072ae223dab7212  tests/shop.buying.test.ts
+cd2c0c4e1a6ba90b5f97e11677abe13fdf3dfb524bd235fc49e0b20c622dd12c  tests/shop.xr-sal-payment.test.ts
+## agent/b16307-combined
+Mon Dec 21 11:34:48 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20567912448 5559889920  79% /
++ node_modules/.bin/vitest run --project unit tests/B16299/felt-guards.test.ts tests/B16299/felt.test.ts tests/B16281/split-guards.test.ts tests/B16281/split.test.ts tests/B16267/row-guards.test.ts tests/B16267/touch-fold.test.ts tests/B16251/fold-guards.test.ts tests/B16251/fold-price.test.ts tests/B16298/carry.test.ts tests/B16298/owner.test.ts tests/B16270/flow.test.ts tests/B16277/motor.test.ts tests/clippers-dual/voices.test.ts tests/livesound.leastfade.test.ts tests/livesound.places.test.ts tests/shop.items.test.ts tests/shop.loops.test.ts tests/shop.buying.test.ts tests/shop.xr-sal-payment.test.ts --no-file-parallelism --maxWorkers=1 --reporter=verbose --no-color
+
+ RUN  v4.1.12 /home/user/workspace/B16307
+
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > tape.hiss (the boombox plays, and is stopped): one play row with loop and a key while it runs, a stop row under that key at the end, none left open
+MEASURED 60 ticks after it began, in the sound's log: tape.hiss play on tick 0, loop true, key boombox.hiss
+MEASURED 60 ticks after it ended, in the sound's log: tape.hiss play on tick 0, loop true, key boombox.hiss; tape.hiss stop on tick 60, loop false, key boombox.hiss
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > tape.hiss (the boombox plays, and is stopped): one play row with loop and a key while it runs, a stop row under that key at the end, none left open 782ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > ext.blast (the extinguisher's pin is pulled, it is squeezed, and let go): one play row with loop and a key while it runs, a stop row under that key at the end, none left open
+MEASURED 60 ticks after it began, in the sound's log: ext.blast play on tick 0, loop true, key ext.blast
+MEASURED 60 ticks after it ended, in the sound's log: ext.blast play on tick 0, loop true, key ext.blast; ext.blast stop on tick 60, loop false, key ext.blast
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > ext.blast (the extinguisher's pin is pulled, it is squeezed, and let go): one play row with loop and a key while it runs, a stop row under that key at the end, none left open 181ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > flare.burn: one play row with loop and a key while the flare burns, and a stop row under that key when it burns out (config.shop.flareBurnSeconds)
+MEASURED (out) after 1200 ticks more (the burn's whole time), in the sound's log: flare.burn play on tick 0, loop true, key flare.burn; flare.burn stop on tick 1199, loop false, key flare.burn
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > flare.burn: one play row with loop and a key while the flare burns, and a stop row under that key when it burns out (config.shop.flareBurnSeconds) 1358ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > flare.burn: one play row with loop and a key while the flare burns, and a stop row under that key when the extinguisher puts it out
+MEASURED (blast) after the extinguisher's squeeze, in the sound's log: flare.burn play on tick 0, loop true, key flare.burn; flare.burn stop on tick 60, loop false, key flare.burn
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > flare.burn: one play row with loop and a key while the flare burns, and a stop row under that key when the extinguisher puts it out 134ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > flare.burn: one play row with loop and a key while the flare burns, and a stop row under that key when the night begins anew (the engine's onNewNight)
+MEASURED (night) after onNewNight, in the sound's log: flare.burn play on tick 0, loop true, key flare.burn; flare.burn stop on tick 60, loop false, key flare.burn
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > flare.burn: one play row with loop and a key while the flare burns, and a stop row under that key when the night begins anew (the engine's onNewNight) 128ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > spray.stream: one play row with loop and a key while the stream is asked for on every tick, and a stop row under that key on the first tick it is not
+MEASURED the stream asked for on each of 30 ticks, in the sound's log: spray.stream play on tick 0, loop true, key spray.stream
+MEASURED 60 ticks after the last asking, in the sound's log: spray.stream play on tick 0, loop true, key spray.stream; spray.stream stop on tick 30, loop false, key spray.stream
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > spray.stream: one play row with loop and a key while the stream is asked for on every tick, and a stop row under that key on the first tick it is not 108ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > clip.cut asked of clippers that were never switched on: a play row with loop and a key, and a stop row under that key on the engine's next step
+MEASURED 60 ticks after a cut of Vince's hair with no switch-on, in the sound's log: clip.cut play on tick 0, loop true, key clip.cut; clip.cut stop on tick 0, loop false, key clip.cut
+
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > tape.hiss still running when the night is over (the player leaves; the game's view says nightOver): a stop row under its key on that tick, and the shop's hook says its cause: night ended (B3553 (1))
+MEASURED the player's leave scripted on tick 90; the game's view said the night was over from tick 91; in the sound's log: tape.hiss play on tick 30, loop true, key boombox.hiss; tape.hiss stop on tick 90, loop false, key boombox.hiss; the causes on the shop's stop hooks: night ended
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > clip.cut asked of clippers that were never switched on: a play row with loop and a key, and a stop row under that key on the engine's next step 88ms
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > tape.hiss still running when the night is over (the player leaves; the game's view says nightOver): a stop row under its key on that tick, and the shop's hook says its cause: night ended (B3553 (1)) 309ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > ext.blast still running when the night is over (the player leaves; the game's view says nightOver): a stop row under its key on that tick, and the shop's hook says its cause: night ended (B3553 (1))
+MEASURED the player's leave scripted on tick 90; the game's view said the night was over from tick 91; in the sound's log: ext.blast play on tick 30, loop true, key ext.blast; ext.blast stop on tick 90, loop false, key ext.blast; the causes on the shop's stop hooks: night ended
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > ext.blast still running when the night is over (the player leaves; the game's view says nightOver): a stop row under its key on that tick, and the shop's hook says its cause: night ended (B3553 (1)) 264ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > flare.burn still running when the night is over (the player leaves; the game's view says nightOver): a stop row under its key on that tick, and the shop's hook says its cause: night ended (B3553 (1))
+MEASURED the player's leave scripted on tick 90; the game's view said the night was over from tick 91; in the sound's log: flare.burn play on tick 30, loop true, key flare.burn; flare.burn stop on tick 90, loop false, key flare.burn; the causes on the shop's stop hooks: night ended
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > flare.burn still running when the night is over (the player leaves; the game's view says nightOver): a stop row under its key on that tick, and the shop's hook says its cause: night ended (B3553 (1)) 281ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play played for its own length: tape.hiss, still running, gets a stop row under its key no more than its fade before the night's last tick, and the shop's hook says its cause: night ended (B3553 (1), B3774 (4))
+MEASURED the gag's night is 2100 ticks; in the sound's log: tape.hiss play on tick 917, loop true, key boombox.hiss; tape.hiss stop on tick 2096, loop false, key boombox.hiss; the causes on the shop's stop hooks: night ended; world.shop.boomboxPlaying at the end: true
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play played for its own length: tape.hiss, still running, gets a stop row under its key no more than its fade before the night's last tick, and the shop's hook says its cause: night ended (B3553 (1), B3774 (4)) 2816ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play played for its own length: tape.hiss's stop row and its fade end on the gag's last stepped tick, the stop row its own fadeTicks sooner than that tick (B3774 (4))
+MEASURED the gag's night is 2100 ticks, its last stepped tick 2099 (counted from night.startTick); in the sound's log: tape.hiss play on tick 917, key boombox.hiss, fadeTicks 0; tape.hiss stop on tick 2096, key boombox.hiss, fadeTicks 3; the stop row's fade ends on tick 2099, 0 ticks after the gag's last
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play played for its own length: tape.hiss's stop row and its fade end on the gag's last stepped tick, the stop row its own fadeTicks sooner than that tick (B3774 (4)) 2702ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play in a take named longer than the gag: tape.hiss, stopped at the gag's end (cause night ended; the hiss its fade before the last tick, the flare on it), is asked for again on the first tick past the gag under the same key, and is not stopped again while its source runs (B3586 (1), B3774 (4))
+MEASURED the gag's own length is 2100 ticks, the take 2400; its source ran at the gag's end: true, and 300 ticks after: true; in the sound's log from its last play row before the gag's end: tape.hiss play on tick 917, loop true, key boombox.hiss; tape.hiss stop on tick 2096, loop false, key boombox.hiss; tape.hiss play on tick 2100, loop true, key boombox.hiss
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play in a take named longer than the gag: tape.hiss, stopped at the gag's end (cause night ended; the hiss its fade before the last tick, the flare on it), is asked for again on the first tick past the gag under the same key, and is not stopped again while its source runs (B3586 (1), B3774 (4)) 2838ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.flare.strike in a take named longer than the gag: flare.burn, stopped at the gag's end (cause night ended; the hiss its fade before the last tick, the flare on it), is asked for again on the first tick past the gag under the same key, and is not stopped again while its source runs (B3586 (1), B3774 (4))
+MEASURED the gag's own length is 2940 ticks, the take 3240; its source ran at the gag's end: true, and 300 ticks after: true; in the sound's log from its last play row before the gag's end: flare.burn play on tick 2880, loop true, key flare.burn; flare.burn stop on tick 2939, loop false, key flare.burn; flare.burn play on tick 2940, loop true, key flare.burn
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.flare.strike in a take named longer than the gag: flare.burn, stopped at the gag's end (cause night ended; the hiss its fade before the last tick, the flare on it), is asked for again on the first tick past the gag under the same key, and is not stopped again while its source runs (B3586 (1), B3774 (4)) 3320ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > tape.hiss: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2))
+MEASURED (tape.hiss) the sound's stop fade is 0.05 s, 3 ticks; in the sound's log: tape.hiss stop on tick 60, key boombox.hiss, fadeTicks 3
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > tape.hiss: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2)) 124ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > tape.music: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2))
+MEASURED (tape.music) the sound's stop fade is 0.05 s, 3 ticks; in the sound's log: tape.donnie stop on tick 60, key boombox.tape, fadeTicks 3
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > tape.music: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2)) 124ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > ext.blast: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2))
+MEASURED (ext.blast) the sound's stop fade is 0.05 s, 3 ticks; in the sound's log: ext.blast stop on tick 60, key ext.blast, fadeTicks 3
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > ext.blast: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2)) 122ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > clip.buzz: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2))
+MEASURED (clip.buzz) the sound's stop fade is 0.05 s, 3 ticks; in the sound's log: clip.buzz stop on tick 0, key clip.buzz, fadeTicks 3
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > clip.buzz: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2)) 120ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > clip.cut: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2))
+MEASURED (clip.cut) the sound's stop fade is 0.05 s, 3 ticks; in the sound's log: clip.cut stop on tick 0, key clip.cut, fadeTicks 3
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > clip.cut: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2)) 127ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > flare.burn: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2))
+MEASURED (flare.burn) the sound's stop fade is 0.05 s, 3 ticks; in the sound's log: flare.burn stop on tick 60, key flare.burn, fadeTicks 3
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > flare.burn: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2)) 129ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > spray.stream: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2))
+MEASURED (spray.stream) the sound's stop fade is 0.05 s, 3 ticks; in the sound's log: spray.stream stop on tick 1, key spray.stream, fadeTicks 3
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > spray.stream: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2)) 118ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the stop rows written when the night is over and on a gag's last tick carry the sound's own stop fade (B3593 (2))
+MEASURED the sound's stop fade is 3 ticks; flare.burn stop on tick 90, fadeTicks 3; tape.hiss stop on tick 2096, fadeTicks 3
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the stop rows written when the night is over and on a gag's last tick carry the sound's own stop fade (B3593 (2)) 2683ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play in a night told its take's last tick, set.shop.takeEndsAt(night.startTick + ticks - 1), the take 300 ticks longer than the gag: tape.hiss gets one stop row, on that last stepped tick and under its key, cause night ended, and no row at the gag's length (B3633)
+MEASURED the gag's own length is 2100 ticks, the take 2400, its last stepped tick 2399 (counted from night.startTick); in the sound's log: tape.hiss play on tick 917, key boombox.hiss, fadeTicks 0; tape.hiss stop on tick 2399, key boombox.hiss, fadeTicks 3; the causes on the shop's stop hooks: night ended; world.shop.boomboxPlaying at the end: true
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play in a night told its take's last tick, set.shop.takeEndsAt(night.startTick + ticks - 1), the take 300 ticks longer than the gag: tape.hiss gets one stop row, on that last stepped tick and under its key, cause night ended, and no row at the gag's length (B3633) 2772ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play in a night told its take's last tick, set.shop.takeEndsAt(night.startTick + ticks - 1), the take as long as the gag: tape.hiss gets one stop row, on that last stepped tick and under its key, cause night ended, and no row at the gag's length (B3633)
+MEASURED the gag's own length is 2100 ticks, the take 2100, its last stepped tick 2099 (counted from night.startTick); in the sound's log: tape.hiss play on tick 917, key boombox.hiss, fadeTicks 0; tape.hiss stop on tick 2099, key boombox.hiss, fadeTicks 3; the causes on the shop's stop hooks: night ended; world.shop.boomboxPlaying at the end: true
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play in a night told its take's last tick, set.shop.takeEndsAt(night.startTick + ticks - 1), the take as long as the gag: tape.hiss gets one stop row, on that last stepped tick and under its key, cause night ended, and no row at the gag's length (B3633) 2502ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play in a night told its take's last tick, set.shop.takeEndsAt(night.startTick + ticks - 1), the take 660 ticks shorter than the gag: tape.hiss gets one stop row, on that last stepped tick and under its key, cause night ended, and no row at the gag's length (B3633)
+MEASURED the gag's own length is 2100 ticks, the take 1440, its last stepped tick 1439 (counted from night.startTick); in the sound's log: tape.hiss play on tick 917, key boombox.hiss, fadeTicks 0; tape.hiss stop on tick 1439, key boombox.hiss, fadeTicks 3; the causes on the shop's stop hooks: night ended; world.shop.boomboxPlaying at the end: true
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play in a night told its take's last tick, set.shop.takeEndsAt(night.startTick + ticks - 1), the take 660 ticks shorter than the gag: tape.hiss gets one stop row, on that last stepped tick and under its key, cause night ended, and no row at the gag's length (B3633) 1778ms
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > a night with no gag told its take's last tick (set.shop.takeEndsAt): tape.hiss, still running, gets its stop row on that tick, cause night ended, and a tick told that is already past changes nothing (B3633)
+MEASURED 40 ticks with a past tick told: tape.hiss play on tick 0; told tick 59 and stepped to 60: tape.hiss play on tick 0, key boombox.hiss; tape.hiss stop on tick 59, key boombox.hiss; causes: night ended
+
+stdout | tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play in a take made by makeWorldTake 300 ticks longer than the gag: no stop row and play row of tape.hiss stand one tick apart under one key at the gag's length, and its one stop row is on the take's last stepped tick, startTick + ticks - 1
+MEASURED the gag's own length is 2100 ticks, the take 2400, its last stepped tick 2399 (counted from the take's startTick 0); in the take's sound: tape.hiss play on tick 917, key boombox.hiss; tape.hiss stop on tick 2399, key boombox.hiss; shop.boomboxPlaying in the take's last state: true
+
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > a night with no gag told its take's last tick (set.shop.takeEndsAt): tape.hiss, still running, gets its stop row on that tick, cause night ended, and a tick told that is already past changes nothing (B3633) 66ms
+ ✓ |unit| tests/shop.loops.test.ts > the shop's loops in the sound's log (B3517 (5)) > the gag use.boombox.play in a take made by makeWorldTake 300 ticks longer than the gag: no stop row and play row of tape.hiss stand one tick apart under one key at the gag's length, and its one stop row is on the take's last stepped tick, startTick + ticks - 1 3966ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles darts without ever sticking in a man and separates player bullseye 5ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles rubber ball: Donnie/Vince catch with free hand (temper 0), Sal never catches, head bounce is specific 1ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles camera recharge, printsKept cap, and center-man targeting 10ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles boombox play/stop/eject/tape-end and wires music.tape 2ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles hairspray fire ordering, flare, firecrackers, bottle rocket, and extinguisher extinguishing all flames 1ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles clippers and hair tonic across Sal, Donnie, and Vince including new-night reset 13ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > can raise every single one of the 125 events declared in script/shop_events.json (1:1 parity) 41ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > wets a man on drink splash from bottle, glass, or beer and dries off after dryOffSeconds 2ms
+stdout | tests/B16299/felt.test.ts > an accepted physical one-card fold with four already down behind the line frees the short ten for the camera price
+turn {"step":2772,"data":{"tick":2772,"pending":{"actor":"You","what":"turn"},"bank":190,"due":20,"stage":"after_draw","pot":60,"past":[],"credit":0,"grips":[null,"fan.You"],"taps":[],"menu":["grid",null],"queue":[],"held":[],"cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.4",[-0.32746451452877373,0.755,0.2842526427000761],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.6",[-0.32762812941095854,0.761,0.2857531384483623],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.8",[-0.32775269394312057,0.767,0.28519939391138033],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.10",[-0.3289203580318928,0.773,0.2850106782349148],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.12",[-0.33396306378667373,0.779,0.2805915059485944],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+touch {"step":2823,"data":{"tick":2822,"p":"shop.card.pick","selected":null,"queue":[]}}
+touch {"step":2849,"data":{"tick":2848,"p":"shop.category:Fun and games","selected":null,"queue":[]}}
+touch {"step":2875,"data":{"tick":2874,"p":"shop.tile:boombox","selected":"boombox","queue":[]}}
+touch {"step":2901,"data":{"tick":2900,"p":"shop.buy","selected":"boombox","queue":[["bought.1","boombox"]]}}
+debit {"step":2986,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":2985,"hand":1},"uid":"","held":[{"uid":"bought.1","item":"boombox","stacks":5}],"due":"bought.1","cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.4",[-0.32746451452877373,0.755,0.2842526427000761],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.6",[-0.32762812941095854,0.761,0.2857531384483623],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.8",[-0.32775269394312057,0.767,0.28519939391138033],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.10",[-0.3289203580318928,0.773,0.2850106782349148],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.12",[-0.33396306378667373,0.779,0.2805915059485944],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":3534,"data":{"tick":3533,"p":"shop.buy","selected":"boombox","queue":[["bought.2","boombox"]]}}
+debit {"step":3535,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":3534,"hand":1},"uid":"","held":[{"uid":"bought.2","item":"boombox","stacks":5}],"due":"bought.2","cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":4382,"data":{"tick":4381,"p":"shop.buy","selected":"boombox","queue":[["bought.3","boombox"]]}}
+debit {"step":4383,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":4382,"hand":1},"uid":"","held":[{"uid":"bought.3","item":"boombox","stacks":5}],"due":"bought.3","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":5630,"data":{"tick":5629,"p":"shop.back","selected":null,"queue":[]}}
+touch {"step":5656,"data":{"tick":5655,"p":"shop.tile:camera","selected":"camera","queue":[]}}
+ready {"step":5704,"data":{"five":["card.10","card.14","card.22","card.3","card.6"],"ids":["stack.You.15","stack.You.16","stack.You.17","stack.You.18"],"bought":[{"uid":"bought.1","item":"boombox","tick":3516},{"uid":"bought.2","item":"boombox","tick":4364},{"uid":"bought.3","item":"boombox","tick":5612}],"tick":5704,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":[],"credit":0,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.3257111545404419,0.761,0.28411509059239176],true,null,false]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+refused {"step":5887,"data":{"e":{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":5886,"hand":1},"moves":[{"do":"push_stacks","stacks":1}],"seen":"stack.You.18","told":1,"since":5814,"tick":5887,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":1,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+pinch {"step":5984,"data":{"single":"card.22","slot":0,"kept":["card.10","card.14","card.3","card.6"],"tick":5984,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":1,"grips":["card.22","fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+four down {"step":6070,"data":{"laid":6070,"single":"card.22","kept":["card.10","card.14","card.3","card.6"],"behind":["card.10","card.14","card.3","card.6"],"tick":6070,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":1,"grips":["card.22",null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",false,false],["card.10",false,true],["card.3",false,true],["card.6",false,true],["card.14",false,true]]}}
+fold {"step":6196,"data":{"e":{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":6195,"hand":1},"moves":[{"do":"cards_past_line","cards":[0]}],"since":6123,"told":["card.22"],"crossed":[{"id":"card.22","place":0,"faceUp":false,"faceNormal":[-1.1775272241432403e-16,-0.9999999999999998,-3.3643635217284823e-17],"heldBy":null,"inFan":false,"onFelt":true,"pastLine":true,"atRest":true}],"shortcut":null,"batch":["move","turn_started"],"tick":6196,"pending":{"actor":"Vince","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",true,true],["card.10",false,true],["card.3",false,true],["card.6",false,true],["card.14",false,true]]}}
+felt {"step":6196,"data":{"single":"card.22","kept":["card.10","card.14","card.3","card.6"],"crossed":[{"id":"card.22","place":0,"faceUp":false,"faceNormal":[-1.1775272241432403e-16,-0.9999999999999998,-3.3643635217284823e-17],"heldBy":null,"inFan":false,"onFelt":true,"pastLine":true,"atRest":true}],"actual":[["card.3",2,"row",false,null,"table",false,true,[0,0.74015,0.418]],["card.6",3,"row",false,null,"table",false,true,[0.074,0.74015,0.418]],["card.10",1,"row",false,null,"table",false,true,[-0.074,0.74015,0.418]],["card.14",4,"row",false,null,"table",false,true,[0.148,0.74015,0.418]],["card.22",0,"loose",false,null,"table",false,true,[0.039999998426006086,0.75215,0.053989257526988424]]]}}
+fold applied {"step":6197,"data":{"kept":["card.10","card.14","card.3","card.6"],"single":"card.22","tick":6197,"pending":{"actor":"Vince","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":[],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],false,null,true]],"cards":[]}}
+touch {"step":6250,"data":{"tick":6249,"p":"shop.buy","selected":"camera","queue":[["bought.4","camera"]]}}
+order {"step":6250,"data":{"orderId":"order_4","uid":"bought.4","itemId":"camera","orderedAtTick":6249,"paidDollars":40,"paidStacks":4,"paid":false,"phase":"queued","phaseSinceTick":6249,"behindTicks":1,"clockTick":6250}}
+debit {"step":6274,"data":{"e":{"kind":"money_spent","to":"house","stacks":4,"dollars":40,"what":"camera","tick":6273,"hand":1},"uid":"bought.4","held":[{"uid":"bought.4","item":"camera","stacks":4}],"due":"bought.4","cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.26747581754557237,0.743,0.3456212658439502],true,null,false]]}}
+take {"step":6397,"data":{"tick":6396,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6273,"things":["stack.You.17","stack.You.16","stack.You.15"],"at":[-0.3247323961299711,0.755,0.28501861016309726],"left":1}}
+take {"step":6697,"data":{"tick":6696,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6273,"things":["stack.You.18"],"at":[-0.26747581754557237,0.743,0.3456212658439502],"left":0}}
+next {"step":8242,"data":{"uid":"bought.4","gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"delivered":7519,"tick":8242,"pending":{"actor":"You","what":"stake_keys"},"bank":0,"due":0,"stage":"keys_offer","pot":0,"past":[],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera","shop.buy"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[],"cards":[]}}
+outcome {"step":9862,"data":{"frames":9862,"uid":"bought.4","ids":["stack.You.15","stack.You.16","stack.You.17","stack.You.18"],"offer":"stack.You.18","short":5886,"laid":6070,"released":6113,"fold":6195,"debits":[{"kind":"money_spent","to":"house","stacks":4,"dollars":40,"what":"camera","tick":6273,"hand":1}],"everHeld":true,"takes":[{"tick":6396,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6273,"things":["stack.You.17","stack.You.16","stack.You.15"],"at":[-0.3247323961299711,0.755,0.28501861016309726],"left":1},{"tick":6696,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6273,"things":["stack.You.18"],"at":[-0.26747581754557237,0.743,0.3456212658439502],"left":0}],"serve":6931,"delivered":7519,"receipts":[{"uid":"bought.4","item":"camera","tick":7520}],"made":[["bought.4","camera","table"]],"next":8241,"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":9681,"hand":2}],"givenBack":[],"referee":[],"spent":190,"tick":9862,"pending":null,"bank":0,"due":0,"stage":"over","pot":0,"past":[],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera","shop.buy"],"menu":["grid",null],"queue":[],"held":[],"cash":[],"cards":[]}}
+
+ ✓ |unit| tests/B16299/felt.test.ts > an accepted physical one-card fold with four already down behind the line frees the short ten for the camera price 27931ms
+stdout | tests/B16281/split.test.ts > an accepted physical one-card fold with four held frees the short ten for the camera price
+turn {"step":2772,"data":{"tick":2772,"pending":{"actor":"You","what":"turn"},"bank":190,"due":20,"stage":"after_draw","pot":60,"past":[],"credit":0,"grips":[null,"fan.You"],"taps":[],"menu":["grid",null],"queue":[],"held":[],"cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.4",[-0.32746451452877373,0.755,0.2842526427000761],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.6",[-0.32762812941095854,0.761,0.2857531384483623],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.8",[-0.32775269394312057,0.767,0.28519939391138033],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.10",[-0.3289203580318928,0.773,0.2850106782349148],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.12",[-0.33396306378667373,0.779,0.2805915059485944],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+touch {"step":2823,"data":{"tick":2822,"p":"shop.card.pick","selected":null,"queue":[]}}
+touch {"step":2849,"data":{"tick":2848,"p":"shop.category:Fun and games","selected":null,"queue":[]}}
+touch {"step":2875,"data":{"tick":2874,"p":"shop.tile:boombox","selected":"boombox","queue":[]}}
+touch {"step":2901,"data":{"tick":2900,"p":"shop.buy","selected":"boombox","queue":[["bought.1","boombox"]]}}
+debit {"step":2986,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":2985,"hand":1},"uid":"","held":[{"uid":"bought.1","item":"boombox","stacks":5}],"due":"bought.1","cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.4",[-0.32746451452877373,0.755,0.2842526427000761],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.6",[-0.32762812941095854,0.761,0.2857531384483623],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.8",[-0.32775269394312057,0.767,0.28519939391138033],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.10",[-0.3289203580318928,0.773,0.2850106782349148],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.12",[-0.33396306378667373,0.779,0.2805915059485944],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":3534,"data":{"tick":3533,"p":"shop.buy","selected":"boombox","queue":[["bought.2","boombox"]]}}
+debit {"step":3535,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":3534,"hand":1},"uid":"","held":[{"uid":"bought.2","item":"boombox","stacks":5}],"due":"bought.2","cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":4382,"data":{"tick":4381,"p":"shop.buy","selected":"boombox","queue":[["bought.3","boombox"]]}}
+debit {"step":4383,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":4382,"hand":1},"uid":"","held":[{"uid":"bought.3","item":"boombox","stacks":5}],"due":"bought.3","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":5630,"data":{"tick":5629,"p":"shop.back","selected":null,"queue":[]}}
+touch {"step":5656,"data":{"tick":5655,"p":"shop.tile:camera","selected":"camera","queue":[]}}
+ready {"step":5704,"data":{"five":["card.10","card.14","card.22","card.3","card.6"],"ids":["stack.You.15","stack.You.16","stack.You.17","stack.You.18"],"bought":[{"uid":"bought.1","item":"boombox","tick":3516},{"uid":"bought.2","item":"boombox","tick":4364},{"uid":"bought.3","item":"boombox","tick":5612}],"tick":5704,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":[],"credit":0,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.3257111545404419,0.761,0.28411509059239176],true,null,false]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+refused {"step":5887,"data":{"e":{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":5886,"hand":1},"moves":[{"do":"push_stacks","stacks":1}],"seen":"stack.You.18","told":1,"since":5814,"tick":5887,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":1,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+pinch {"step":5984,"data":{"single":"card.22","slot":0,"kept":["card.10","card.14","card.3","card.6"],"tick":5984,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":1,"grips":["card.22","fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+fold {"step":6137,"data":{"e":{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":6136,"hand":1},"moves":[{"do":"cards_past_line","cards":[0]}],"since":6064,"told":["card.22"],"crossed":[{"id":"card.22","place":0,"faceUp":false,"faceNormal":[-1.1775272241432403e-16,-0.9999999999999998,-3.3643635217284823e-17],"heldBy":null,"inFan":false,"onFelt":true,"pastLine":true,"atRest":true}],"shortcut":null,"batch":["move","turn_started"],"tick":6137,"pending":{"actor":"Vince","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":0,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",true,true],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+split {"step":6137,"data":{"single":"card.22","kept":["card.10","card.14","card.3","card.6"],"crossed":[{"id":"card.22","place":0,"faceUp":false,"faceNormal":[-1.1775272241432403e-16,-0.9999999999999998,-3.3643635217284823e-17],"heldBy":null,"inFan":false,"onFelt":true,"pastLine":true,"atRest":true}],"actual":[["card.3",2,"fan",false,"right","hand",false,false,[0.190114198128098,1.0643839250436797,0.5724227963299451]],["card.6",3,"fan",false,"right","hand",false,false,[0.2137839049403488,1.066082944570064,0.5790742583779988]],["card.10",1,"fan",false,"right","hand",false,false,[0.16638774837404657,1.0577226344843518,0.5721650649614015]],["card.14",4,"fan",false,"right","hand",false,false,[0.2348296708762233,1.0626865279429587,0.5914404916595261]],["card.22",0,"loose",false,null,"table",false,true,[0.039999998426006086,0.75215,0.053989257526988424]]]}}
+fold applied {"step":6138,"data":{"kept":["card.10","card.14","card.3","card.6"],"single":"card.22","tick":6138,"pending":{"actor":"Vince","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":[],"credit":0,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],false,null,true]],"cards":[["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+touch {"step":6191,"data":{"tick":6190,"p":"shop.buy","selected":"camera","queue":[["bought.4","camera"]]}}
+order {"step":6191,"data":{"orderId":"order_4","uid":"bought.4","itemId":"camera","orderedAtTick":6190,"paidDollars":40,"paidStacks":4,"paid":false,"phase":"queued","phaseSinceTick":6190,"behindTicks":1,"clockTick":6191}}
+debit {"step":6215,"data":{"e":{"kind":"money_spent","to":"house","stacks":4,"dollars":40,"what":"camera","tick":6214,"hand":1},"uid":"bought.4","held":[{"uid":"bought.4","item":"camera","stacks":4}],"due":"bought.4","cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.26747581754557237,0.743,0.3456212658439502],true,null,false]]}}
+take {"step":6337,"data":{"tick":6336,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6214,"things":["stack.You.17","stack.You.16","stack.You.15"],"at":[-0.3247323961299711,0.755,0.28501861016309726],"left":1}}
+take {"step":6637,"data":{"tick":6636,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6214,"things":["stack.You.18"],"at":[-0.26747581754557237,0.743,0.3456212658439502],"left":0}}
+next {"step":8182,"data":{"uid":"bought.4","gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"delivered":7459,"tick":8182,"pending":{"actor":"You","what":"stake_keys"},"bank":0,"due":0,"stage":"keys_offer","pot":0,"past":[],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera","shop.buy"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[],"cards":[]}}
+outcome {"step":9802,"data":{"frames":9802,"uid":"bought.4","ids":["stack.You.15","stack.You.16","stack.You.17","stack.You.18"],"offer":"stack.You.18","short":5886,"released":6029,"fold":6136,"debits":[{"kind":"money_spent","to":"house","stacks":4,"dollars":40,"what":"camera","tick":6214,"hand":1}],"everHeld":true,"takes":[{"tick":6336,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6214,"things":["stack.You.17","stack.You.16","stack.You.15"],"at":[-0.3247323961299711,0.755,0.28501861016309726],"left":1},{"tick":6636,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6214,"things":["stack.You.18"],"at":[-0.26747581754557237,0.743,0.3456212658439502],"left":0}],"serve":6871,"delivered":7459,"receipts":[{"uid":"bought.4","item":"camera","tick":7460}],"made":[["bought.4","camera","table"]],"next":8181,"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":9621,"hand":2}],"givenBack":[],"referee":[],"spent":190,"tick":9802,"pending":null,"bank":0,"due":0,"stage":"over","pot":0,"past":[],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera","shop.buy"],"menu":["grid",null],"queue":[],"held":[],"cash":[],"cards":[]}}
+
+ ✓ |unit| tests/B16281/split.test.ts > an accepted physical one-card fold with four held frees the short ten for the camera price 30407ms
+stdout | tests/B16267/touch-fold.test.ts > an accepted physical five-card fold frees the short ten for the camera price
+turn {"step":2772,"data":{"tick":2772,"pending":{"actor":"You","what":"turn"},"bank":190,"due":20,"stage":"after_draw","pot":60,"past":[],"credit":0,"grips":[null,"fan.You"],"taps":[],"menu":["grid",null],"queue":[],"held":[],"cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.4",[-0.32746451452877373,0.755,0.2842526427000761],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.6",[-0.32762812941095854,0.761,0.2857531384483623],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.8",[-0.32775269394312057,0.767,0.28519939391138033],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.10",[-0.3289203580318928,0.773,0.2850106782349148],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.12",[-0.33396306378667373,0.779,0.2805915059485944],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+touch {"step":2823,"data":{"tick":2822,"p":"shop.card.pick","selected":null,"queue":[]}}
+touch {"step":2849,"data":{"tick":2848,"p":"shop.category:Fun and games","selected":null,"queue":[]}}
+touch {"step":2875,"data":{"tick":2874,"p":"shop.tile:boombox","selected":"boombox","queue":[]}}
+touch {"step":2901,"data":{"tick":2900,"p":"shop.buy","selected":"boombox","queue":[["bought.1","boombox"]]}}
+debit {"step":2986,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":2985,"hand":1},"uid":"","held":[{"uid":"bought.1","item":"boombox","stacks":5}],"due":"bought.1","cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.4",[-0.32746451452877373,0.755,0.2842526427000761],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.6",[-0.32762812941095854,0.761,0.2857531384483623],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.8",[-0.32775269394312057,0.767,0.28519939391138033],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.10",[-0.3289203580318928,0.773,0.2850106782349148],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.12",[-0.33396306378667373,0.779,0.2805915059485944],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":3534,"data":{"tick":3533,"p":"shop.buy","selected":"boombox","queue":[["bought.2","boombox"]]}}
+debit {"step":3535,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":3534,"hand":1},"uid":"","held":[{"uid":"bought.2","item":"boombox","stacks":5}],"due":"bought.2","cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":4382,"data":{"tick":4381,"p":"shop.buy","selected":"boombox","queue":[["bought.3","boombox"]]}}
+debit {"step":4383,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":4382,"hand":1},"uid":"","held":[{"uid":"bought.3","item":"boombox","stacks":5}],"due":"bought.3","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":5630,"data":{"tick":5629,"p":"shop.back","selected":null,"queue":[]}}
+touch {"step":5656,"data":{"tick":5655,"p":"shop.tile:camera","selected":"camera","queue":[]}}
+ready {"step":5704,"data":{"five":["card.10","card.14","card.22","card.3","card.6"],"ids":["stack.You.15","stack.You.16","stack.You.17","stack.You.18"],"bought":[{"uid":"bought.1","item":"boombox","tick":3516},{"uid":"bought.2","item":"boombox","tick":4364},{"uid":"bought.3","item":"boombox","tick":5612}],"tick":5704,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":[],"credit":0,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.3257111545404419,0.761,0.28411509059239176],true,null,false]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+refused {"step":5887,"data":{"e":{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":5886,"hand":1},"moves":[{"do":"push_stacks","stacks":1}],"seen":"stack.You.18","told":1,"since":5814,"tick":5887,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":1,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+fan {"step":6001,"data":{"mid":[-4.950957602743722e-8,0.8601019893781725,-0.007000012799493671],"normals":[-0.9887710658225972,-0.9887710658225979,-0.9887710658225979,-0.9887710658225977,-0.9887710658225977],"tick":6001,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":1,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",true,false],["card.10",true,false],["card.3",true,false],["card.6",true,false],["card.14",true,false]]}}
+fold {"step":6080,"data":{"e":{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":6079,"hand":1},"moves":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"since":6007,"told":["card.22","card.10","card.3","card.6","card.14"],"crossed":[{"id":"card.22","place":0,"faceUp":false,"faceNormal":[-1.2246467991473532e-16,-1,0],"heldBy":null,"inFan":true,"onFelt":true,"pastLine":true,"atRest":true},{"id":"card.10","place":1,"faceUp":false,"faceNormal":[-1.2246467991473532e-16,-1,0],"heldBy":null,"inFan":true,"onFelt":true,"pastLine":true,"atRest":true},{"id":"card.3","place":2,"faceUp":false,"faceNormal":[-1.2246467991473532e-16,-1,0],"heldBy":null,"inFan":true,"onFelt":true,"pastLine":true,"atRest":true},{"id":"card.6","place":3,"faceUp":false,"faceNormal":[-1.2246467991473532e-16,-1,0],"heldBy":null,"inFan":true,"onFelt":true,"pastLine":true,"atRest":true},{"id":"card.14","place":4,"faceUp":false,"faceNormal":[-1.2246467991473532e-16,-1,0],"heldBy":null,"inFan":true,"onFelt":true,"pastLine":true,"atRest":true}],"shortcut":null,"batch":["move","turn_started"],"tick":6080,"pending":{"actor":"Vince","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",true,true],["card.10",true,true],["card.3",true,true],["card.6",true,true],["card.14",true,true]]}}
+touch {"step":6133,"data":{"tick":6132,"p":"shop.buy","selected":"camera","queue":[["bought.4","camera"]]}}
+order {"step":6133,"data":{"orderId":"order_4","uid":"bought.4","itemId":"camera","orderedAtTick":6132,"paidDollars":40,"paidStacks":4,"paid":false,"phase":"queued","phaseSinceTick":6132,"behindTicks":1,"clockTick":6133}}
+debit {"step":6158,"data":{"e":{"kind":"money_spent","to":"house","stacks":4,"dollars":40,"what":"camera","tick":6157,"hand":1},"uid":"bought.4","held":[{"uid":"bought.4","item":"camera","stacks":4}],"due":"bought.4","cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.26747581754557237,0.743,0.3456212658439502],true,null,false]]}}
+take {"step":6281,"data":{"tick":6280,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6157,"things":["stack.You.17","stack.You.16","stack.You.15"],"at":[-0.3247323961299711,0.755,0.28501861016309726],"left":1}}
+take {"step":6581,"data":{"tick":6580,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6157,"things":["stack.You.18"],"at":[-0.26747581754557237,0.743,0.3456212658439502],"left":0}}
+next {"step":8126,"data":{"uid":"bought.4","gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"delivered":7403,"tick":8126,"pending":{"actor":"You","what":"stake_keys"},"bank":0,"due":0,"stage":"keys_offer","pot":0,"past":[],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera","shop.buy"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[],"cards":[]}}
+outcome {"step":9746,"data":{"frames":9746,"uid":"bought.4","ids":["stack.You.15","stack.You.16","stack.You.17","stack.You.18"],"offer":"stack.You.18","short":5886,"released":6001,"fold":6079,"debits":[{"kind":"money_spent","to":"house","stacks":4,"dollars":40,"what":"camera","tick":6157,"hand":1}],"everHeld":true,"takes":[{"tick":6280,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6157,"things":["stack.You.17","stack.You.16","stack.You.15"],"at":[-0.3247323961299711,0.755,0.28501861016309726],"left":1},{"tick":6580,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6157,"things":["stack.You.18"],"at":[-0.26747581754557237,0.743,0.3456212658439502],"left":0}],"serve":6815,"delivered":7403,"receipts":[{"uid":"bought.4","item":"camera","tick":7404}],"made":[["bought.4","camera","table"]],"next":8125,"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":9565,"hand":2}],"givenBack":[],"referee":[],"tick":9746,"pending":null,"bank":0,"due":0,"stage":"over","pot":0,"past":[],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera","shop.buy"],"menu":["grid",null],"queue":[],"held":[],"cash":[],"cards":[]}}
+
+ ✓ |unit| tests/B16267/touch-fold.test.ts > an accepted physical five-card fold frees the short ten for the camera price 28637ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a stop row's least fade is TUNING.stopFadeSeconds (B3593 (2)(b)) > a stop row with fadeTicks 0, as the shop writes its loops' stops, ends its voice over stopFadeSeconds and not in 0 s 130ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a stop row's least fade is TUNING.stopFadeSeconds (B3593 (2)(b)) > a stop row with a fade shorter than stopFadeSeconds (1 tick) is held to stopFadeSeconds 4ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a stop row's least fade is TUNING.stopFadeSeconds (B3593 (2)(b)) > a longer fade in a stop row stands as written: 3 ticks (0.05 s) and 18 ticks (0.3 s) 7ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a loop's play row has the same least rise (B3593 (2), the second row) > a loop's play row with fadeTicks 0 comes in over stopFadeSeconds from 0, and not at its full level at once 5ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a loop's play row has the same least rise (B3593 (2), the second row) > a longer rise in a loop's play row stands as written (30 ticks, as the beds' rows carry) 6ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a loop's play row has the same least rise (B3593 (2), the second row) > a play row that is no loop, with fadeTicks 0, starts at its full level at once, as before 4ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a clip's mix and the page: a loop comes in, and a stopped key goes out, over the one number (B3613 (3)) > the rise and the fall of a loop with fadeTicks 0 are the same seconds in a clip's mix as on the page 1247ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > every caller of the clip tool's mixer hands it the player's least fade (B3621 (2)) > the walk finds the callers there are: the mix of a take, the sampler, the places, the talk's review, the room's click 0ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > every caller of the clip tool's mixer hands it the player's least fade (B3621 (2)) > no caller of renderMix hands no least fade 0ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > every caller of the clip tool's mixer hands it the player's least fade (B3621 (2)) > the radio's sampler has no call of its own: it mixes through mixTake, which hands the number 1ms
+stdout | tests/B16251/fold-price.test.ts > X then hairspray, both at home
+before X {"crossed":false,"step":10120,"data":{"fold":10120,"prompt":22,"x":"shortcut:5:1:1:22:turn:x","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"past":[],"pot":12,"spent":150,"refusals":[]}}
+after X {"crossed":false,"step":10121,"data":{"input":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"events":[{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":10120,"hand":1},{"kind":"turn_started","seat":"Sal","round":"after_draw","toCallStacks":2,"toCallDollars":20,"mayCheck":false,"mayBet":false,"mayRaise":true,"raisesLeft":2,"playersFirstTurnFacingABet":false,"tick":10120,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"past":[],"credit":0,"pot":12,"pending":{"actor":"Sal","what":"turn"}}}
+Buy {"crossed":false,"step":10122,"data":{"buy":10121,"queue":[{"orderId":"order_4","uid":"bought.4","itemId":"hairspray","orderedAtTick":10121,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":10121,"behindTicks":1,"clockTick":10122}],"spent":150,"held":[],"events":[]}}
+transition 10122 {"uid":"bought.4","phase":"queued","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10293 {"uid":"bought.4","phase":"taking_payment","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+debit {"crossed":false,"step":10295,"data":{"tick":10294,"events":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10121}],"priceDue":"bought.4","pot":12}}
+transition 10294 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10295 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10296 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,["stack.You.3","stack.You.1"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10416 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10596 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10693 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10742 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10842 {"uid":"bought.4","phase":"sliding","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10921 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 10962 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"push_pot"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 11352 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 11499 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"start_hand"},"stage":"none","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+next prompt {"crossed":false,"step":11620,"data":{"tick":11619,"pending":{"actor":"You","what":"stake_keys"},"hand":2,"stakeAvailable":true,"bank":0,"cash":[],"gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"held":[],"delivered":10921}}
+transition 11619 {"uid":"bought.4","phase":"delivered","pending":{"actor":"You","what":"stake_keys"},"stage":"keys_offer","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 12819 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_night"},"stage":"over","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 13059 {"uid":"bought.4","phase":"delivered","pending":null,"stage":"over","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":13059}
+outcome {"crossed":false,"step":13240,"data":{"fold":10120,"buy":10121,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"takes":[{"tick":10416,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.3","stack.You.1"],"at":[-0.27051485931198826,0.749,0.34695548978831914],"left":0}],"next":11619,"serve":10693,"delivered":10921,"receipts":[{"uid":"bought.4","item":"hairspray","tick":10922}],"physical":[["bought.4","hairspray","table"]],"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":13059,"hand":2}],"bank":0,"total":800,"spent":170,"returned":0,"givenBack":[],"cash":[],"held":[],"past":[],"queue":[],"referee":[],"milestones":[{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":190,"Sal":130},"tick":11499,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":11619,"hand":2},{"kind":"keys_kept","tick":12819,"hand":2}]}}
+
+ ✓ |unit| tests/B16251/fold-price.test.ts > X then hairspray, both at home 30080ms
+stdout | tests/B16251/fold-price.test.ts > X then hairspray, settled short
+before X {"crossed":true,"step":10120,"data":{"fold":10120,"prompt":22,"x":"shortcut:5:1:1:22:turn:x","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.767,0.06618523289958117],null,true,"pile"]],"past":["stack.You.3"],"pot":12,"spent":150,"refusals":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9774,"hand":1}]}}
+after X {"crossed":true,"step":10121,"data":{"input":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"events":[{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":10120,"hand":1},{"kind":"turn_started","seat":"Sal","round":"after_draw","toCallStacks":2,"toCallDollars":20,"mayCheck":false,"mayBet":false,"mayRaise":true,"raisesLeft":2,"playersFirstTurnFacingABet":false,"tick":10120,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.767,0.06618523289958117],null,true,"pile"]],"past":["stack.You.3"],"credit":0,"pot":12,"pending":{"actor":"Sal","what":"turn"}}}
+Buy {"crossed":true,"step":10122,"data":{"buy":10121,"queue":[{"orderId":"order_4","uid":"bought.4","itemId":"hairspray","orderedAtTick":10121,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":10121,"behindTicks":1,"clockTick":10122}],"spent":150,"held":[],"events":[]}}
+transition 10122 {"uid":"bought.4","phase":"queued","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10293 {"uid":"bought.4","phase":"taking_payment","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+debit {"crossed":true,"step":10295,"data":{"tick":10294,"events":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.3293364503662102,0.743,0.284050283140596],null,true,"pile"]],"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10121}],"priceDue":"bought.4","pot":12}}
+transition 10294 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10295 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10296 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,["stack.You.3"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10416 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10596 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,["stack.You.1"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10716 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10896 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10993 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition 11042 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition 11142 {"uid":"bought.4","phase":"sliding","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition 11221 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 11262 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"push_pot"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 11652 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 11799 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"start_hand"},"stage":"none","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+next prompt {"crossed":true,"step":11920,"data":{"tick":11919,"pending":{"actor":"You","what":"stake_keys"},"hand":2,"stakeAvailable":true,"bank":0,"cash":[],"gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"held":[],"delivered":11221}}
+transition 11919 {"uid":"bought.4","phase":"delivered","pending":{"actor":"You","what":"stake_keys"},"stage":"keys_offer","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 13119 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_night"},"stage":"over","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 13359 {"uid":"bought.4","phase":"delivered","pending":null,"stage":"over","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":13359}
+outcome {"crossed":true,"step":13540,"data":{"fold":10120,"buy":10121,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"takes":[{"tick":10416,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.3"],"at":[-0.3293364503662102,0.743,0.284050283140596],"left":1},{"tick":10716,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":0}],"next":11919,"serve":10993,"delivered":11221,"receipts":[{"uid":"bought.4","item":"hairspray","tick":11222}],"physical":[["bought.4","hairspray","table"]],"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":13359,"hand":2}],"bank":0,"total":800,"spent":170,"returned":0,"givenBack":[],"cash":[],"held":[],"past":[],"queue":[],"referee":[],"milestones":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9774,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":190,"Sal":130},"tick":11799,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":11919,"hand":2},{"kind":"keys_kept","tick":13119,"hand":2}]}}
+
+ ✓ |unit| tests/B16251/fold-price.test.ts > X then hairspray, settled short 30009ms
+ ✓ |unit| tests/B16298/owner.test.ts > left owns until release, then the surviving pair switches off 30ms
+ ✓ |unit| tests/B16298/owner.test.ts > left switches off on the same tick the opposite trigger starts 8ms
+ ✓ |unit| tests/B16298/owner.test.ts > right owns until release, then the surviving pair switches off 15ms
+ ✓ |unit| tests/B16298/owner.test.ts > right switches off on the same tick the opposite trigger starts 7ms
+ ✓ |unit| tests/B16298/owner.test.ts > follows one UID across hands and forgets it on reset 7ms
+ ✓ |unit| tests/B16298/owner.test.ts > a script's anonymous play stays anonymous even when a hand then starts a pair 6ms
+ ✓ |unit| tests/B16298/owner.test.ts > round trips changed-only world slices with pre-roll false and no future sample 14ms
+ ✓ |unit| tests/B16298/owner.test.ts > round trips changed-only world slices with pre-roll true and no future sample 11ms
+ ✓ |unit| tests/B16298/owner.test.ts > refuses missing, old, ambiguous, invalid and unrelated records 7ms
+ ✓ |unit| tests/B16298/owner.test.ts > moves a live panner to the survivor but never moves a fading voice to a restart 133ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > tracking loss on left and then the other hand leaves neither a phantom buzz nor a click 35ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > drop left: the other paid pair keeps cutting, then buzzes on skin 18ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > toggle left: the other paid pair keeps cutting, then buzzes on skin 12ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > leaving hair on the left does not end the other cut 9ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > switch from left to the other cutting pair on the same tick without restarting either loop 9ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > a fresh switch-on over already cut hair on the left cannot inherit the other cut 10ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > tracking loss on right and then the other hand leaves neither a phantom buzz nor a click 7ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > drop right: the other paid pair keeps cutting, then buzzes on skin 7ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > toggle right: the other paid pair keeps cutting, then buzzes on skin 7ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > leaving hair on the right does not end the other cut 5ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > switch from right to the other cutting pair on the same tick without restarting either loop 4ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > a fresh switch-on over already cut hair on the right cannot inherit the other cut 5ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > both dropped together stop once without clicks 4ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > new night ends both shared voices once 6ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > a still-held survivor stops at night end, not again on the next tick or the next night 7ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > buys all 18 items, raises buy.<id> first time and buy.again on repeat 45ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > takes payment when Sal reaches for the money (not at Buy tap) and breaks rolls without touching the pot 1ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > emits exact spend stacks for the game's own running-out rule without touching pot money 0ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > queues Sal's serve until level-1 talk gap and never serves while dealing 2ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > never skips the player's turn in an active poker hand 4ms
+ ✓ |unit| tests/shop.buying.test.ts > shop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind > respects shop.maxLooseOfAKind: never evicts inView items, evicts oldest out-of-view item once out of view 10ms
+stdout | tests/B16298/carry.test.ts > carries the one motor back to the table and freezes its release, live and offline
+{"startTick":1704,"stop":51,"fade":3,"side":"right","travel":0.6689999999999999,"onset":[0.3486984,0.1120885,0.8608688],"receipt":"bought.2","last":[0.3486984,0.7810885,0.8608688],"live":[0.3486984,0.7810885,0.8608688],"offline":[0.3486984,0.7810885,0.8608688],"liveError":0,"offlineError":0,"pcm":"d3aad6d0de3c35af88f609bc6d042faec9af1e9aba5571bff0416a8a79f7909d","fixed":"390da3b75de1f3645178dbef513bd329bd564db75bf7f56633bd20c7bf14103f","road":"shipped"}
+
+ ✓ |unit| tests/B16298/carry.test.ts > carries the one motor back to the table and freezes its release, live and offline 5601ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0 384ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 1 10ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,1 9ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 2 7ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,2 10ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 1,2 7ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,1,2 8ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 3 14ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,3 8ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 1,3 7ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,1,3 6ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 2,3 9ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,2,3 6ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 1,2,3 7ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,1,2,3 6ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 4 5ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,4 5ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 1,4 5ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,1,4 6ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 2,4 5ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,2,4 11ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 1,2,4 15ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,1,2,4 8ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 3,4 5ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,3,4 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 1,3,4 5ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,1,3,4 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 2,3,4 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 0,2,3,4 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > returns the same ten for settled slots 1,2,3,4 7ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: absent 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: early 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: stale 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: deadline 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: wrong pending 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: prior grip 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: prior actor 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: prior move 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: already told 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: injected 6ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: gap 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: blocked 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: handover 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: pickup 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: lost 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: wrong deal 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: owner 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: rank 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: pose 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: face 6ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: leftover pose 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: wrong seat 5ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: duplicate 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: duplicate id 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: not told 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: extra told 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: wrong told 5ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: wrong seen 7ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: refused 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: wrong slot 6ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: extra slot 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: late 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: moving 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: velocity 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: crossing 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: gone 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: path 7ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: fan 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: held 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: grip 5ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: new loss 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: recovery 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: closed 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: extra 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: wrong turn 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: missing turn 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: wrong step 7ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: pot 4ms
+ ✓ |unit| tests/B16299/felt-guards.test.ts > no felt receipt: not accepted 5ms
+stdout | tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: right clippers, early
+XR-SAL {"side":"right","mode":"early","buys":[129,1542],"clicks":[1371],"cutAt":-1,"payment":0.8572596651013785,"slide":1.671986092605084,"skin":1.1419452571391182,"arm":0.5530000177551806,"headTravel":0.3499999803302565,"stride":0.019444928158777016,"uses":["use.clippers.skin.sal"]}
+
+stdout | tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: right clippers, late
+XR-SAL {"side":"right","mode":"late","buys":[129,1542],"clicks":[1912],"cutAt":-1,"payment":0.8572596651013785,"slide":1.671986092605084,"skin":1.1419452571391182,"arm":0.5530000177551806,"headTravel":0.3499999803302565,"stride":0.019444928158777016,"uses":[]}
+
+ × |unit| tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: right clippers, early 8219ms
+   → expected false to be true // Object.is equality
+ ✓ |unit| tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: right clippers, late 5651ms
+stdout | tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: right clippers, off
+XR-SAL {"side":"right","mode":"off","buys":[129,1542],"clicks":[],"cutAt":-1,"payment":0.8572596651013785,"slide":1.671986092605084,"skin":1.1419452571391182,"arm":0.5530000177551806,"headTravel":0.3499999803302565,"stride":0.019444928158777016,"uses":[]}
+
+ ✓ |unit| tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: right clippers, off 5000ms
+stdout | tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: right clippers, short
+XR-SAL {"side":"right","mode":"short","buys":[129,1542],"clicks":[1371],"cutAt":-1,"payment":1.143434433041664,"slide":1.959623936547323,"skin":1.5223057701926832,"arm":0.5529999057973247,"headTravel":0.27000004593260724,"stride":0.019444928158777016,"uses":[]}
+
+ ✓ |unit| tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: right clippers, short 5032ms
+stdout | tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: left clippers, early
+XR-SAL {"side":"left","mode":"early","buys":[129,1542],"clicks":[1371],"cutAt":-1,"payment":0.8600356645737387,"slide":1.5291614194426326,"skin":1.1459493035714101,"arm":0.5530000177551806,"headTravel":0.3499999803302565,"stride":0.018909962778651878,"uses":["use.clippers.skin.sal"]}
+
+stdout | tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: left clippers, late
+XR-SAL {"side":"left","mode":"late","buys":[129,1542],"clicks":[1892],"cutAt":-1,"payment":0.8600356645737387,"slide":1.5291614194426326,"skin":1.1459493035714101,"arm":0.5530000177551806,"headTravel":0.3499999803302565,"stride":0.018909962778651878,"uses":[]}
+
+ × |unit| tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: left clippers, early 5063ms
+   → expected false to be true // Object.is equality
+ ✓ |unit| tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: left clippers, late 4764ms
+stdout | tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: left clippers, off
+XR-SAL {"side":"left","mode":"off","buys":[129,1542],"clicks":[],"cutAt":-1,"payment":0.8600356645737387,"slide":1.5291614194426326,"skin":1.1459493035714101,"arm":0.5530000177551806,"headTravel":0.3499999803302565,"stride":0.018909962778651878,"uses":[]}
+
+ ✓ |unit| tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: left clippers, off 4755ms
+stdout | tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: left clippers, short
+XR-SAL {"side":"left","mode":"short","buys":[129,1542],"clicks":[1371],"cutAt":-1,"payment":1.1289176525317999,"slide":1.9825303445189748,"skin":1.503911199555001,"arm":0.5529999057973247,"headTravel":0.32281217222226916,"stride":0.018909962778651878,"uses":[]}
+
+ ✓ |unit| tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: left clippers, short 4848ms
+stdout | tests/B16277/motor.test.ts > starts the motor at the sole running second pair, not the first order on the felt
+{"start":1704,"side":"right","spare":[0.22,0.7565,0.16],"target":[0.3486984,0.1120885,0.8608688],"click":[0.3486984,0.1120885,0.8608688],"hook":"thing:bought.2","row":{"tick":1704,"action":"play","id":"clip.buzz","kind":"sound","at":[0.3486984,0.1120885,0.8608688],"source":"clippers","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.buzz","offsetTicks":0,"fadeTicks":0},"pan":[0.3486984,0.1120885,0.8608688]}
+
+ ✓ |unit| tests/B16277/motor.test.ts > starts the motor at the sole running second pair, not the first order on the felt 4670ms
+ ✓ |unit| tests/B16277/motor.test.ts > keeps the non-hand motor generic (scripted: false) 0ms
+ ✓ |unit| tests/B16277/motor.test.ts > keeps the non-hand motor generic (scripted: true) 0ms
+stdout | tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade
+pour.stream R-L shares 3,8,14,20,29,36 [
+  -0.7849573928117556,
+  0.858630734458157,
+  0.7733003311687346,
+  -0.8347036579915285,
+  0.8164089920180166,
+  0.8164089938678697
+] steady 8536187b8df3b6eecd033b11e536f37aee2abfe774cc016c97125cd49f8a9797 moving 0884fe4aa51498c24d72993ec3af53b19364f662118b65d42f76c41c22e9cdeb
+
+ ✓ |unit| tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade 666ms
+stdout | tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade
+ext.blast R-L shares 3,8,14,20,29,36 [
+  -0.6154229964649209,
+  0.7874863516803778,
+  0.6154229944152406,
+  -0.7583887982624777,
+  0.7368368642204496,
+  0.7368368665232364
+] steady 11b966991ba8fcd267f506ba8dd8fbe04f43e5fefa8fc523f55d324a07dc9540 moving fc9135b89e9f242f7a0cceb523f735500b0658bd59c1b02b234d9ca7f1005505
+
+ ✓ |unit| tests/B16270/flow.test.ts > pour: exact identity, no future position, bad slices hold, no other loop follows 3ms
+ ✓ |unit| tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade 503ms
+ ✓ |unit| tests/B16270/flow.test.ts > blast: exact identity, no future position, bad slices hold, no other loop follows 25ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > one loose card, face down, left fan intact 343ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > one loose card, face up, left fan intact 8ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > one loose card, face down, right fan intact 8ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > one loose card, face up, right fan intact 8ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: wrong slot 8ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: two slots 6ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: duplicate slot 6ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: different deal 5ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: missing card 6ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: another owner 9ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: not told 5ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: wrong told 7ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: extra told 5ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: wrong seen 5ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: refused 4ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: early 4ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: no clock 4ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: behind 10ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: awake 28ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: row 5ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: regripped 7ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: lost grip 7ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: two grips 4ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: lost fan tracking 7ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: lost free tracking 4ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: wrong side 4ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: missing grip 9ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: not in hand 4ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: not fan 4ms
+ ✓ |unit| tests/B16281/split-guards.test.ts > no split return: two across 4ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > only after the accepted X, the confirmed ten starts its normal path home 335ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no credit 8ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no push 7ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no refusal 6ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: later prompt 6ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: other fold 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: refused X 7ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no X 6ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: left 8ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: right 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: new ID 6ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: stale reader 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: wrong count 10ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: unsettled 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: replaced 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: awake 6ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: pot 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: claimed 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: second stack 21ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: deal 12ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: stake 7ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: pay 6ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > five matched slots at the full deadline return the ten 339ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: later prompt 8ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: different round 7ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: no move 7ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: ten reclaimed 12ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: short input 7ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: input repeated 6ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: duplicate slot 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: duplicate ID 6ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: reader order 6ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: reader missing 9ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: stale dwell key 7ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: uncommitted 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: no timer 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: refused 4ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: gripped card 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: gripped fan 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: held 4ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: awake 9ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: face up 4ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: loose 4ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: behind 4ms
+ ✓ |unit| tests/livesound.places.test.ts > the table of head shapes, asked for at load > makes one panner of the head's kind before Sit down, keeps it, and joins it to nothing 132ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: right clippers, early
+ FAIL  |unit| tests/shop.xr-sal-payment.test.ts > Sal, second order by controller: left clippers, early
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/shop.xr-sal-payment.test.ts:123:23
+    121|     expect(slide).toBeGreaterThan(1);
+    122|     expect(clicks.length).toBe(mode === "off" ? 0 : 1);
+    123|     expect(cutAt > 0).toBe(mode === "early");
+       |                       ^
+    124|     expect(uses).toEqual(mode === "early" ? ["use.clippers.sides.sal"]…
+    125|   }, 120000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 18 passed (19)
+      Tests  2 failed | 249 passed (251)
+   Start at  11:34:51
+   Duration  257.32s (transform 4.47s, setup 0ms, import 17.58s, tests 236.33s, environment 2ms)
+
+
+real	4m20.098s
+user	5m35.882s
+sys	0m9.156s
++ result=1
++ set +x
+Vitest exit 1
+Mon Dec 21 11:39:08 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20568027136 5559775232  79% /
+## agent/b16307-combined
