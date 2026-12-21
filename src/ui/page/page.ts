@@ -148,6 +148,10 @@ export const buildPage = (): PageHandle => {
     for (const [name, what] of pairs) list.append(el("dt", {}, name), el("dd", {}, what));
     return list;
   };
+  const headsetBrowser = ui.page.headsetBrowsers.some((name) => navigator.userAgent.includes(name));
+  const liveHeadset = mode === "live" && headsetBrowser && own.kind === "none";
+  // A top-page policy denial is fixed for this document; device support can change.
+  const topDenied = liveHeadset && !framePolicy.framed && framePolicy.allowed === false;
   const h = copy.howTo;
   const howTo = dialog("how-to", h.title, [
     el("p", {}, h.intro),
@@ -159,7 +163,7 @@ export const buildPage = (): PageHandle => {
     el("h3", {}, h.helpTitle),
     el("p", {}, h.help),
     el("h3", {}, h.headsetTitle),
-    ...(own.kind === "unavailable" ? [] : [el("p", {}, h.headset)]),
+    ...(own.kind === "unavailable" ? [] : [el("p", {}, topDenied ? copy.page.headsetTrackingDenied : h.headset)]),
     ...(own.kind === "none" ? [] : [el("p", { id: "how-own-page" }, own.kind === "link" ? h.headsetFramed : h.headsetNotHere)]),
     el("h3", {}, h.mouseTitle),
     el("p", {}, h.mouseIntro),
@@ -201,17 +205,14 @@ export const buildPage = (): PageHandle => {
     failedStart: copy.page.failedStart,
     noSound: copy.page.noSound,
   };
-  const headsetBrowser = ui.page.headsetBrowsers.some((name) => navigator.userAgent.includes(name));
   // Keep the farewell separate: a new support check retires only the previous hint.
   // A blocked frame already has its own directions. The press uses this same page policy.
   let lobbySentence = "";
   const refreshLobbyHint = () => {
     if (state !== "first" || pageShutDown()) return;
     let hint = "";
-    if (mode === "live" && headsetBrowser && own.kind === "none") {
-      if (!framePolicy.framed && framePolicy.allowed === false) hint = copy.page.headsetTrackingDenied;
-      else if (headset === false) hint = copy.page.headsetUnavailable;
-    }
+    if (topDenied) hint = copy.page.headsetTrackingDenied;
+    else if (liveHeadset && headset === false) hint = copy.page.headsetUnavailable;
     const words = [lobbySentence, hint].filter(Boolean).join(" ");
     if (say.textContent !== words) say.textContent = words;
   };
