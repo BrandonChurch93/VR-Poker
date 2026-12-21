@@ -1,0 +1,262 @@
+{
+  "product": "e021abdcc50dc6de3d84a903b261fc0502514b12",
+  "tree": "c1985023b34f4e961de945a7b70ab92b5bb64c11",
+  "takeHash": "e941aa3db14593a135a22e379e7d273d4bbd10a6149a41477026cff3a48c8e80",
+  "manifest": {
+    "path": "public/audio/manifest.json",
+    "blob": "c6816c8153126ecab13ea1157950b1a9bbeb37aa",
+    "sha256": "82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f"
+  },
+  "measured": {
+    "path": "src/scenes/men/lips.measured.json",
+    "blob": "302281e26fa35c3b719be49e40250e193542ecce",
+    "sha256": "87a62e58ab1ac7ebb209c4a7142a54f2413fe154871cf7a18d3d03abf4738ed8"
+  },
+  "cases": [
+    {
+      "id": "E1.19",
+      "man": "Vince",
+      "row": {
+        "tick": 2397,
+        "action": "play",
+        "id": "E1.19",
+        "kind": "line",
+        "at": [
+          -0.6556,
+          1.2607,
+          -0.0014
+        ],
+        "source": "Vince.mouth",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "line:Vince",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "talk": [
+        2397,
+        2510
+      ],
+      "opus": {
+        "path": "public/audio/opus/voice/E1.19.ogg",
+        "blob": "b079da4f099a7034fefa50f0351cdd2e1e450ca5",
+        "sha256": "b19322703bfcac9507c10903ff14019d245bad5612aefd7828efd51b5397ab72"
+      },
+      "seconds": 1.88,
+      "rig": {
+        "head": {
+          "path": "public/assets/men/vince-head.film.glb",
+          "blob": "4bcaaff2541e780a61e9c549424e8c0e0a355568",
+          "sha256": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843"
+        },
+        "rough": {
+          "path": "public/assets/men/vince-head.rough.glb",
+          "blob": "b8de1b3f95d5de4ba7b3567688b892013957f8fc",
+          "sha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+        },
+        "table": {
+          "path": "src/scenes/vince/built/head.json",
+          "blob": "6d79742a27e8d1508bdc4dbef05d5a4ae6e8f46a",
+          "sha256": "95b9b7adc1c90240e19f25dd374c018ca133f0def8c07e2f9bae73e5d42fd8a5"
+        },
+        "method": "roll-shape front lip in head root axes",
+        "measurementFilmSha": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
+        "measurementRoughSha": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+        "roughAnchorMm": [
+          -0.7,
+          -109.8,
+          175.1
+        ],
+        "anchorMm": [
+          -1,
+          -109.1,
+          175.6
+        ],
+        "measuredMm": [
+          -1.2160396025065014,
+          -109.80107977412501,
+          175.9355440735817
+        ],
+        "deltaMm": 0.8067067527014747
+      },
+      "summary": {
+        "first": 2398,
+        "through": 2510,
+        "n": 113,
+        "medianMm": 124.87317155365926,
+        "minMm": 39.93632730142874,
+        "maxMm": 154.79268473264895,
+        "maxAt": 2508,
+        "rigFromFirstMm": 151.586497358745,
+        "maxTurnDeg": 48.466638376675945,
+        "panFromRowMm": 0,
+        "reverseSeeks": 113
+      }
+    },
+    {
+      "id": "E1.20",
+      "man": "Donnie",
+      "row": {
+        "tick": 2522,
+        "action": "play",
+        "id": "E1.20",
+        "kind": "line",
+        "at": [
+          0.6654,
+          1.2062,
+          -0.0014
+        ],
+        "source": "Donnie.mouth",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "line:Donnie",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "talk": [
+        2522,
+        2660
+      ],
+      "opus": {
+        "path": "public/audio/opus/voice/E1.20.ogg",
+        "blob": "f711871b4e92bcb3d22a8e5823ace27c31d309e6",
+        "sha256": "7836d0429ccff0e06a237d2916a6075d66bc6e96e41058b000cc7a7250f521e0"
+      },
+      "seconds": 2.3,
+      "rig": {
+        "head": {
+          "path": "public/assets/men/donnie-head.film.glb",
+          "blob": "a6ffa9b7f2edcbbd351c8fe7b3d8fe54b761074a",
+          "sha256": "80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327"
+        },
+        "rough": {
+          "path": "public/assets/men/donnie-head.rough.glb",
+          "blob": "0a1c47861cb4d56e9bd6a4e7e2b7c7525614795f",
+          "sha256": "58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1"
+        },
+        "table": {
+          "path": "src/scenes/donnie/built/head.json",
+          "blob": "18a954aea1d0865fa73e1bc878e4d7c013b4ceed",
+          "sha256": "819a36eeebf5d6a68cfbda9ea739c62ba61805369f0f07c947468244614e822d"
+        },
+        "method": "roll-shape front lip in head root axes",
+        "measurementFilmSha": "80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327",
+        "measurementRoughSha": "58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1",
+        "roughAnchorMm": [
+          -0.7,
+          -90.7,
+          111.9
+        ],
+        "anchorMm": [
+          0,
+          -90.8,
+          111.8
+        ],
+        "measuredMm": [
+          0.0052005731031879035,
+          -90.76504741724875,
+          111.77854612469673
+        ],
+        "deltaMm": 0.041340026210832395
+      },
+      "summary": {
+        "first": 2523,
+        "through": 2660,
+        "n": 138,
+        "medianMm": 97.72001380503033,
+        "minMm": 72.44739227458594,
+        "maxMm": 140.58305654033927,
+        "maxAt": 2640,
+        "rigFromFirstMm": 98.54067857684805,
+        "maxTurnDeg": 49.34261051012995,
+        "panFromRowMm": 0,
+        "reverseSeeks": 138
+      }
+    },
+    {
+      "id": "E1.21",
+      "man": "Sal",
+      "row": {
+        "tick": 2672,
+        "action": "play",
+        "id": "E1.21",
+        "kind": "line",
+        "at": [
+          -0.0065,
+          1.1303,
+          -0.5329
+        ],
+        "source": "Sal.mouth",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "line:Sal",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "talk": [
+        2672,
+        2794
+      ],
+      "opus": {
+        "path": "public/audio/opus/voice/E1.21.ogg",
+        "blob": "22e2f14387f2a240cee952a36acf6889a6a260fb",
+        "sha256": "2194d93f0664e7004ad35a78cf3d30869783f60daca3f83ff428bcc311f349f5"
+      },
+      "seconds": 2.04,
+      "rig": {
+        "head": {
+          "path": "public/assets/men/sal-head.film.glb",
+          "blob": "b069756197ec8d64b9c097c6580904c717657c3b",
+          "sha256": "a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351"
+        },
+        "rough": {
+          "path": "public/assets/men/sal-head.rough.glb",
+          "blob": "f7e0655d1d6983b9ea745dc621edba57651bef6f",
+          "sha256": "b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54"
+        },
+        "table": {
+          "path": "src/scenes/sal/built/headsteps.json",
+          "blob": "066b4255f1ec581c67c4f9be191d3776226fb816",
+          "sha256": "f52c55ffca1c8751e8e63d6ced795e17cc77cdbecd941d5dec71a50fa84c59ae"
+        },
+        "body": {
+          "path": "public/assets/men/sal-body.film.glb",
+          "blob": "6677ab79ec050b6ec5f2879f6bb0320cc1967659",
+          "sha256": "e173dd0daae5b4510e950cfd788098faef8c12c88d55c11b00e3438412981162"
+        },
+        "method": "near cigar end in Sal head bone axes",
+        "anchorMm": [
+          16.400000000000002,
+          141.5,
+          222.8
+        ],
+        "measuredMm": [
+          16.40713277996871,
+          141.520944043314,
+          222.76882617797912
+        ],
+        "deltaMm": 0.038227433602196256
+      },
+      "summary": {
+        "first": 2673,
+        "through": 2795,
+        "n": 123,
+        "medianMm": 56.453802128485705,
+        "minMm": 25.450930870072618,
+        "maxMm": 112.28453746871119,
+        "maxAt": 2784,
+        "rigFromFirstMm": 128.48571205007642,
+        "maxTurnDeg": 21.22758405230472,
+        "panFromRowMm": 0,
+        "reverseSeeks": 123
+      }
+    }
+  ],
+  "csvSha256": "3716ee60920bd6243de9ca866b19d73eb814614fdb69de704dce1aba91c16758"
+}
