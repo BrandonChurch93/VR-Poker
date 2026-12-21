@@ -1,0 +1,39 @@
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10060136448 16067665920  39% /
+72d0fc15b981ba85653d37f4e0899ed3d921246f
++ node_modules/.bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --types node,vite/client --resolveJsonModule --isolatedModules src/core/facts.d.ts tests/B16693/motor.test.ts tests/B16693/shaving.test.ts
++ types=0
++ NO_COLOR=1
++ node --input-type=module -e 'import {startVitest} from "vitest/node";const v=await startVitest("test",process.argv.slice(1),{config:false,watch:false,run:true,maxWorkers:2,silent:false,reporters:["verbose"],testTimeout:120000});await v.close()' tests/B16693/motor.test.ts tests/B16693/shaving.test.ts
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16693/shaving.test.ts > shaving: the motor stays with the running pair, not the separate seat-bound cutting loop
+{"motor":[{"tick":1201,"action":"play","id":"clip.buzz","kind":"sound","at":[-0.535,1.36,-0.395],"source":"clippers","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.buzz","offsetTicks":0,"fadeTicks":0},{"tick":1230,"action":"stop","id":"clip.buzz","kind":"sound","at":[-0.535,1.36,-0.395],"source":"clippers","gain":1,"take":0,"rate":1,"loop":false,"key":"clip.buzz","offsetTicks":0,"fadeTicks":3}],"shares":[-0.5644539026630514,-0.5644539033590903,0.49343880940066503,0.49343881211409674],"pcm":"abda7205ee66e4688e839144f67721bcbc0013b84e538895e743b09e46479364"}
+
+ ✓ tests/B16693/shaving.test.ts > shaving: the motor stays with the running pair, not the separate seat-bound cutting loop 1537ms
+stdout | tests/B16693/motor.test.ts > one motor through opposing toggles and tracking loss, then switch off, restart and release
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"startTick":2252,"taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:clippers","shop.buy","shop.back","shop.tile:clippers","shop.buy","shop.back"],"costs":[30,30],"switchAt":11,"loss":33,"off":95,"restart":106,"sound":[{"tick":2252,"action":"play","id":"clip.buzz","kind":"sound","at":[-0.2543885,1.0627058,0.4711782],"source":"clippers","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.buzz","offsetTicks":0,"fadeTicks":0},{"tick":2347,"action":"stop","id":"clip.buzz","kind":"sound","at":[0.1756115,1.0427058,0.3611782],"source":"clippers","gain":1,"take":0,"rate":1,"loop":false,"key":"clip.buzz","offsetTicks":0,"fadeTicks":3},{"tick":2358,"action":"play","id":"clip.buzz","kind":"sound","at":[0.1756115,1.0427058,0.3611782],"source":"clippers","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.buzz","offsetTicks":0,"fadeTicks":0},{"tick":2413,"action":"stop","id":"clip.buzz","kind":"sound","at":[-0.2443885,1.0706620500000001,0.4211782],"source":"clippers","gain":1,"take":0,"rate":1,"loop":false,"key":"clip.buzz","offsetTicks":0,"fadeTicks":3}],"states":[[0,null],[1,{"thing":"bought.1","since":2252}],[12,{"thing":"bought.2","since":2252}],[34,{"thing":"bought.1","since":2252}],[96,null],[107,{"thing":"bought.1","since":2358}],[162,null]]}
+
+stdout | tests/B16693/motor.test.ts > one motor through opposing toggles and tracking loss, then switch off, restart and release
+{"ticks":[6,17,29,39,90,111,155],"shares":[-0.7183513357546051,0.9074967958959638,0.907496795448891,-0.7183513353212526,0.46775632999471184,0.46775633402922845,-0.6549321613167377],"stale":[-0.7183513367743796,-0.7183513369613664,-0.7183513361218109,-0.7183513377887334,-0.7183513331067864,0.46775633852384463,0.4677563301939868],"pcm":"cfa8bd5d335a8a6d2d40dea9debe486d94cc4253250b3d7e70509f9c5740e3b4","fixed":"f81df4e655c8d2743c057b5d08bedbba99d690df908282b317551bd8173ea0a3","plays":2}
+motor 0 95 max error 0
+motor 106 161 max error 0
+
+ ✓ tests/B16693/motor.test.ts > one motor through opposing toggles and tracking loss, then switch off, restart and release 6038ms
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  16:03:05
+   Duration  10.71s (transform 6.20s, setup 0ms, import 8.77s, tests 7.58s, environment 0ms)
+
++ tests=0
++ echo tsc=0 vitest=0
+tsc=0 vitest=0
++ exit 0
+
+real	0m14.529s
+user	0m24.461s
+sys	0m2.233s
+result=0
