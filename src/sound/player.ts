@@ -1081,9 +1081,43 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     }
   };
 
+  // Sal's slide is logged one tick before the table creates the order. Bind
+  // while reading that row, not when its buffer arrives: another serve may
+  // then be in progress. Copy the identity, not the shop's reused record.
+  const deliveries = new WeakMap<SoundEvent, { uid: string; item: string; since: number }>();
+  const followDelivery = (row: SoundEvent, world: Readonly<World>, panner: PannerLike) => {
+    const order = deliveries.get(row);
+    if (!order) return;
+    const { uid, item, since } = order;
+    const { serve, bought } = world.shop;
+    const active = serve?.phase === "sliding" && serve.uid === uid && serve.item === item && serve.since === since;
+    // The table reads the shop one tick behind. Allow the final pose on
+    // arrival, never a later movement of the same purchase.
+    const arriving = !serve && bought.some(b => b.uid === uid && b.item === item &&
+      (b.tick === world.tick || b.tick === world.tick - 1));
+    if (!world.game.over && !world.game.view?.nightOver && (active || arriving)) {
+      if (world.tick === since) return; // still at Sal; no speculative position
+      const t = world.things.list.find(t => t.id === uid);
+      if (t && t.data.bought === uid && t.data.item === item && t.data.pathT0 === since &&
+          t.heldBy === null && t.where !== "away" && t.p.every(Number.isFinite)) {
+        if (t.data.path === true) {
+          place(panner, t.p);
+          return;
+        }
+        if (arriving && t.where === "table") place(panner, t.p);
+      }
+    }
+    deliveries.delete(row);
+  };
+
   const handle = (row: SoundEvent, world: Readonly<World>, continued: boolean) => {
     if (reach.take(row, world)) return;
     if (row.action === "play") {
+      if (row.id === "shop.slide" && row.source === "Sal" && row.key === null && !row.loop && world.mode !== "capture") {
+        const s = world.shop.serve;
+        if (s?.phase === "sliding" && s.since === row.tick + 1)
+          deliveries.set(row, { uid: s.uid, item: s.item, since: s.since });
+      }
       if (cassette(row)) {
         interruptStatic();
         const now = audio.currentTime;
@@ -1422,7 +1456,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
         else if (v.moves && v.panner) {
           const at = placeOf(v.moves, world, config);
           if (at) place(v.panner, at);
-        }
+        } else if (v.panner) followDelivery(v.row, world, v.panner);
       }
       // In any stretch with a voice, the table's sounds stand at least mix.voiceOverRestMinDb under it.
       const voice = [...keyed.values()].some((v) => v.bus === "voice");
