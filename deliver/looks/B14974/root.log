@@ -1,0 +1,14 @@
+Sun Dec 20 17:03:51 MST 2026
+8dbc489c426a2e03a72cf280bca3b5bd2347cb0d
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/root       25793428 8821160  16694272  35% /
+Desktop 1280x720 Playwright CLI root estimate 2m cap 4m clean
+Navigating to http://127.0.0.1:17475/
+Waiting for selector #sit:enabled[aria-busy="false"]...
+Capturing screenshot into ../proof74/root-enabled.png
+
+real	0m31.771s
+user	0m1.824s
+sys	0m0.750s
+exit=0
+Sun Dec 20 17:04:23 MST 2026

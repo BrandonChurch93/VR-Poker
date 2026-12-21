@@ -1,0 +1,14 @@
+Sun Dec 20 17:03:41 MST 2026
+8dbc489c426a2e03a72cf280bca3b5bd2347cb0d
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/root       25793428 8821000  16694432  35% /
+phone 375x812 Playwright CLI /site/ estimate 2m cap 4m clean
+Navigating to http://127.0.0.1:17474/site/
+Waiting for selector body[data-page="phone"] #say...
+Capturing screenshot into ../proof74/phone.png
+
+real	0m3.612s
+user	0m1.084s
+sys	0m0.477s
+exit=0
+Sun Dec 20 17:03:45 MST 2026

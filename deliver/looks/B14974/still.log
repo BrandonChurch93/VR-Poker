@@ -1,0 +1,23 @@
+Sun Dec 20 17:00:38 MST 2026
+8dbc489c426a2e03a72cf280bca3b5bd2347cb0d
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/root       25793428 8808496  16706936  35% /
+room.v1 1280x720 film night.first estimate 4m cap 8m clean
+
+> vr-poker@0.0.0 still
+> node tools/still.mjs --preset night.first --view room.v1 --tier film --format 1280x720 --frame 0 --out ../proof74/room.v1.png
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+Still: ../proof74/room.v1.png
+View room.v1, frame 0 of take night.first (seed 1987, take 00a0007df652), tier film (16 samples), 1280x720.
+Loaded in 13.6 s, drawn in 161.27 s. One sample: 1,712,198 triangles in 289 draws. Built: the page gave no count for this scene (the game's scene gives none; only the Phase 0 test scene does).
+Face shapes: the page named none for this scene (the game's scene names none; only the Phase 0 test scene does).
+Men: Sal built (film), Vince built (film), Donnie built (film). Stand-ins: 23 of 1,838 rows of the register are stand-ins (sound 23); 0 flagged on this page; 23 in all.
+
+real	2m57.816s
+user	0m5.428s
+sys	0m1.774s
+exit=0
+Sun Dec 20 17:03:36 MST 2026
