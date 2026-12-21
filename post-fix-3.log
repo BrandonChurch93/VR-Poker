@@ -1,0 +1,14 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15491/overflow.test.ts > overflows a full glass beside Donnie without using up the same grip's direct pour
+B15491 overflow {"firstLoss":0.1590788116879147,"firstWet":0.039078811687914196,"full":0.24,"topLoss":0.030641575901766582,"topWet":0.030641575901766537,"afterTop":0.24,"before":{"shots":[],"contacts":[],"wet":null,"anger":0}}
+B15491 controller {"limits":{"arm":0.46054899177323094,"lean":0.4410260763265592,"speed":0.8750000000000036},"cues":["bottle.pickup","pour.own","pour.overfill","pour.overfill"],"samples":[{"phase":"top","tick":1032,"head":[0.9172805760325009,1.2678550155965809,-0.016482957309939105],"center":[0.621233,1.249866,0.2],"mouth":[0.4808501214614555,1.2535602405487822,0.2],"distance":0.367195646437305,"glass":[0.482,1.022,0.2],"ground":{"y":0.752,"name":"rail"},"wetL":0.0003011001986488095},{"phase":"direct","tick":1248,"head":[0.8741599884758933,1.2682271537603729,-0.0010612796686226868],"center":[0.5881538,1.2969231,0.2265384],"mouth":[0.6895321379125313,1.2990404768369883,0.12938414472817575],"distance":0.366639620557238,"spill":true}],"overflow":[1032,1033,1034,1035],"invalid":[],"direct":1248,"contacts":[1248],"shots":[["hands.drink.donnie",1248]],"turn":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,200]","locked":"[\"glass.You\",\"whiskey_bottle\",521,374]","tick":1279}
+
+ ✓ |unit| tests/B15491/overflow.test.ts > overflows a full glass beside Donnie without using up the same grip's direct pour 4224ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  04:29:23
+   Duration  8.30s (transform 3.09s, setup 0ms, import 3.86s, tests 4.27s, environment 0ms)
+
