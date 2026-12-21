@@ -1,0 +1,99 @@
+Mon Dec 21 09:09:24 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16628903936 9498898432  64% /
+MemAvailable:    7364304 kB
+8e6d018cb23157615b86b2ba769ab7b73f207c81
+15
+
+ RUN  v4.1.12 /home/user/workspace/grunt
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: direct
+{"mode":"direct","first":81,"most":1,"result":{"state":"loaded","opus":[0,0,1000],"mp3":[0,0],"decodes":1,"starts":1,"silent":false,"requests":1,"failed":1},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: none
+{"mode":"none","first":81,"most":0,"result":{"state":"waiting","opus":[0,0],"mp3":[0,0],"decodes":0,"starts":0,"silent":false,"requests":0,"failed":1},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: capture
+{"mode":"capture","first":81,"most":0,"result":{"state":"waiting","opus":[0,0],"mp3":[0,0],"decodes":0,"starts":0,"silent":false,"requests":0,"failed":1},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: stood
+{"mode":"stood","first":81,"most":0,"result":{"state":"waiting","opus":[0,0],"mp3":[0,0],"decodes":0,"starts":0,"silent":true,"requests":0,"failed":1},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: nightOver
+{"mode":"nightOver","first":81,"most":0,"result":{"state":"waiting","opus":[0,0],"mp3":[0,0],"decodes":0,"starts":0,"silent":true,"requests":0,"failed":1},"other":[]}
+
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: direct 873ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: none 25ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: capture 33ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: stood 28ms
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: reset
+{"mode":"reset","first":81,"most":0,"result":{"state":"waiting","opus":[0,0],"mp3":[0,0],"decodes":0,"starts":0,"silent":true,"requests":0,"failed":1},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: serial
+{"mode":"serial","first":81,"most":1,"result":{"state":"loaded","opus":[0,0,1100],"mp3":[0,0],"decodes":1,"starts":1,"silent":false,"requests":2,"failed":2},"other":[0,0,1000]}
+
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: nightOver 41ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: reset 23ms
+stderr | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: cap
+VR Poker sound: audio/opus/voice/F1.20.ogg failed to load (no pack gave it: a pack or the list of packs did not come, or the file is in no pack), asked 3 times: the game goes on without F1.20
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: cap
+{"mode":"cap","first":651,"most":0,"result":{"state":"failed","opus":[0,0,1000,5000],"mp3":[0,0,1000,5000],"decodes":0,"starts":0,"silent":false,"requests":4,"failed":3},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: live
+{"mode":"live","first":81,"most":0,"result":{"state":"waiting","opus":[0,0],"mp3":[0,0],"decodes":0,"starts":0,"silent":true,"requests":0,"failed":1},"other":[]}
+
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: serial 80ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: cap 22ms
+ × |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: live 29ms
+   → expected { state: 'waiting', …(7) } to deeply equal { state: 'loaded', …(7) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: live
+AssertionError: expected { state: 'waiting', …(7) } to deeply equal { state: 'loaded', …(7) }
+
+- Expected
++ Received
+
+  {
+-   "decodes": 1,
++   "decodes": 0,
+    "failed": 1,
+    "mp3": [
+      0,
+      0,
+    ],
+    "opus": [
+      0,
+      0,
+-     1000,
+    ],
+-   "requests": 1,
+-   "silent": false,
+-   "starts": 1,
+-   "state": "loaded",
++   "requests": 0,
++   "silent": true,
++   "starts": 0,
++   "state": "waiting",
+  }
+
+ ❯ check tests/B16031/idle-retry.test.ts:187:20
+    185|     expect(most).toBeLessThanOrEqual(1);
+    186|     if (mode === "serial") expect(times("opus",other)).toEqual([0,0,10…
+    187|     expect(result).toEqual({
+       |                    ^
+    188|       state:success ? "loaded":cap ? "failed":"waiting",
+    189|       opus:cap ? [0,0,1000,5000]:success ? [0,0,mode === "serial" ? 11…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  09:09:26
+   Duration  4.13s (transform 2.17s, setup 0ms, import 2.79s, tests 1.16s, environment 0ms)
+
+wall 6.336146029999327 pgid 13226 status 1
+group gone
