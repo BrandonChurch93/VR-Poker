@@ -456,6 +456,10 @@ const pushingThroughThrow = (world: Readonly<World>, caught: number, hz: number)
   });
 };
 
+/** Vince's scheduling decision at shop entry. No contact, inventory or catch is needed to read it. */
+export const vinceDartReserved = (world: Readonly<World>, caught: number, hz: number): boolean =>
+  pushingThroughThrow(world, caught, hz);
+
 /**
  * A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held.
  * `named` identifies a hand's launched rocket, flicked lighter or horn. A press names nothing.
@@ -1086,7 +1090,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
               (world.shop.salDartBounces ??= []).push({ id: thrown.thing, hit: safeTick });
               // As with a refused stick, no second request on the rebound.
               stickMemory.refused.add(thrown.thing);
-            } else if (thrown.man === "Vince" && pushingThroughThrow(world, safeTick + 1, engine.config.clock.tickHz)) {
+            } else if (thrown.man === "Vince" && vinceDartReserved(world, safeTick + 1, engine.config.clock.tickHz)) {
               (world.shop.vinceDartBounces ??= []).push({ id: thrown.thing, hit: safeTick });
               stickMemory.refused.add(thrown.thing);
             } else askCatch(stickMemory, thrown.thing, thrown.man);
