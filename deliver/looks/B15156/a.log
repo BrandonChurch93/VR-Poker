@@ -1,0 +1,54 @@
+Mon Dec 21 01:59:37 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 18644312064 7483490304  72% /
+77744960e84f712b58a7f8d3af8bb9789b1d02b8
+f68a03791206c5a835b3e041dae07288944e29f9
+nice -n 19 node_modules/.bin/vitest run --project unit tests/main.cameras.test.ts tests/shop.camera-handover.test.ts tests/purchase-speech/return.test.ts tests/shop.tracking-return.test.ts tests/table.bought-pot.test.ts tests/sal-recovery/purchase.test.ts --maxWorkers=1 --reporter=verbose --no-color
+
+ RUN  v4.1.12 .
+
+ ✓ |unit| tests/table.bought-pot.test.ts > rough: Sal's pot clears a standing bought drink together even between ticks 4114ms
+ ✓ |unit| tests/table.bought-pot.test.ts > film: Sal's pot clears a standing bought drink together even between ticks 4780ms
+stdout | tests/sal-recovery/purchase.test.ts > a purchase during Sal's lift keeps the cigar in his grip through the handoff
+Sal purchase {"hit":1622,"since":1736,"seat":1820,"home":1868,"takeStart":1872,"paid":1992,"charges":[[1802,"house",10]],"delivered":[2400],"rigs":[["rough",{"root":0.05623005477894389,"hand":0.04881864782241318,"grip":0.0005357891207303303,"touch":0.012000014252310972}],["film",{"root":0.05623005477894389,"hand":0.04881864782241318,"grip":0.0005357891207303303,"touch":0.012000014252310972}]]}
+
+ ✓ |unit| tests/sal-recovery/purchase.test.ts > a purchase during Sal's lift keeps the cigar in his grip through the handoff 18362ms
+ ✓ |unit| tests/shop.camera-handover.test.ts > camera: release, grip age 15 17995ms
+ ✓ |unit| tests/shop.camera-handover.test.ts > camera: release, grip age 16 10881ms
+ ✓ |unit| tests/shop.camera-handover.test.ts > camera: loss, grip age 15 11502ms
+ ✓ |unit| tests/shop.camera-handover.test.ts > camera: loss, grip age 16 10837ms
+ ✓ |unit| tests/shop.camera-handover.test.ts > camera: return, grip age 15 9649ms
+ ✓ |unit| tests/shop.camera-handover.test.ts > camera: return, grip age 16 8563ms
+ ✓ |unit| tests/shop.camera-handover.test.ts > camera: trigger, grip age 15 9308ms
+ ✓ |unit| tests/shop.camera-handover.test.ts > camera: trigger+grip, grip age 15 9934ms
+ ✓ |unit| tests/purchase-speech/return.test.ts > keeps the first paid item, not a pending order, repeat, use or substitute 2ms
+ ✓ |unit| tests/purchase-speech/return.test.ts > keeps four occupied slots, every card and every queued file: return 370ms
+ ✓ |unit| tests/purchase-speech/return.test.ts > keeps four occupied slots, every card and every queued file: first 9ms
+ ✓ |unit| tests/purchase-speech/return.test.ts > keeps four occupied slots, every card and every queued file: unknown 4ms
+ ✓ |unit| tests/purchase-speech/return.test.ts > keeps four occupied slots, every card and every queued file: intent 4ms
+ ✓ |unit| tests/purchase-speech/return.test.ts > keeps four occupied slots, every card and every queued file: cancel 4ms
+ ✓ |unit| tests/purchase-speech/return.test.ts > keeps four occupied slots, every card and every queued file: stand 5ms
+ ✓ |unit| tests/purchase-speech/return.test.ts > keeps four occupied slots, every card and every queued file: wanted 4ms
+ ✓ |unit| tests/purchase-speech/return.test.ts > never spends a packed reply's place even with a paid lead 2ms
+ ✓ |unit| tests/purchase-speech/return.test.ts > leaves an intro retry ahead and cannot spend a second intro slot 6ms
+ ✓ |unit| tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: back early on every clock phase 91ms
+ ✓ |unit| tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: moving at contact on every clock phase 69ms
+ ✓ |unit| tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: just seated on every clock phase 185ms
+ ✓ |unit| tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: held lean on every clock phase 56ms
+ ✓ |unit| tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: back early on every clock phase 74ms
+ ✓ |unit| tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: moving at contact on every clock phase 34ms
+ ✓ |unit| tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: just seated on every clock phase 33ms
+ ✓ |unit| tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: held lean on every clock phase 39ms
+ ✓ |unit| tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > uses the same bounded fallback for the hand and sound after a bad head sample 1ms
+ ✓ |unit| tests/main.cameras.test.ts > src/main.ts ?camera= sync with gameViews > src/main.ts derives cameras from gameViewNames() instead of a stale hardcoded list 2ms
+ ✓ |unit| tests/main.cameras.test.ts > src/main.ts ?camera= sync with gameViews > readAddress accepts eyes and every registered view in gameViews with no repair notes 3ms
+
+ Test Files  6 passed (6)
+      Tests  32 passed (32)
+   Start at  01:59:43
+   Duration  146.02s (transform 16.17s, setup 0ms, import 25.44s, tests 116.94s, environment 1ms)
+
+
+real	2m32.427s
+user	1m22.270s
+sys	0m3.413s

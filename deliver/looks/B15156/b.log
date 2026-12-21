@@ -1,0 +1,30 @@
+Mon Dec 21 02:02:12 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 18642341888 7485460480  72% /
+77744960e84f712b58a7f8d3af8bb9789b1d02b8
+f68a03791206c5a835b3e041dae07288944e29f9
+nice -n 19 node_modules/.bin/vitest run --project unit tests/hands.camera-lens.test.ts tests/lean-camera/pickup.test.ts --maxWorkers=1 --reporter=verbose --no-color
+
+ RUN  v4.1.12 .
+
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right mouse: take the developed paper, read the face upright and release it 21150ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right controller: take the developed paper, read the face upright and release it 12877ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right mouse: both grip and shutter survive turning away and back; each man is inside the lens 18087ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right controller: real squeeze, lens faces out of the grip, rotating the wrist reverses the lens without tracking a man 5670ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left mouse: take the developed paper, read the face upright and release it 13349ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left controller: take the developed paper, read the face upright and release it 12606ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left mouse: both grip and shutter survive turning away and back; each man is inside the lens 17770ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left controller: real squeeze, lens faces out of the grip, rotating the wrist reverses the lens without tracking a man 5026ms
+ × |unit| tests/lean-camera/pickup.test.ts > paid instant camera under a desktop lean > right hand takes the same camera and can snap a print: still 32256ms
+   → Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ✓ |unit| tests/lean-camera/pickup.test.ts > paid instant camera under a desktop lean > right hand takes the same camera and can snap a print: re-aim 21063ms
+ ✓ |unit| tests/lean-camera/pickup.test.ts > paid instant camera under a desktop lean > left hand takes the same camera and can snap a print: still 21613ms
+ ✓ |unit| tests/lean-camera/pickup.test.ts > paid instant camera under a desktop lean > left hand takes the same camera and can snap a print: re-aim 23590ms
+ ✓ |unit| tests/lean-camera/pickup.test.ts > paid instant camera under a desktop lean > does not resurrect the original aim: no lean 18600ms
+ ✓ |unit| tests/lean-camera/pickup.test.ts > paid instant camera under a desktop lean > does not resurrect the original aim: moved back 19257ms
+ ✓ |unit| tests/lean-camera/pickup.test.ts > paid instant camera under a desktop lean > does not resurrect the original aim: lost pointer 19870ms
+
+real	5m0.254s
+user	1m12.621s
+sys	0m2.286s
