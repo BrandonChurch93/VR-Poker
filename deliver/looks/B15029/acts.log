@@ -1,0 +1,336 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  9.7G   15G  40% /
+0400f69da12acf40f970f99134dcc52422129481
+clean
+
+> vr-poker@0.0.0 test
+> vitest run tests/shop.uses.test.ts tests/shop.hands-combinations.test.ts tests/shop.action-trace.test.ts tests/shop.section7-joined.test.ts tests/shop-use-owner/ --reporter=verbose --reporter=json --outputFile.json=../shop29scratch/acts.json
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ship26-host[39m
+
+[90mstdout[2m | tests/shop.action-trace.test.ts[2m > [22m[2man action trace: the hand on Sal's glass (kit/13-SHOP.md, section 6: "He holds on, pulls back or covers them. They cannot be taken.")[2m > [22m[2m(1) the glass is Sal's; the left hand closes on it: the table says grabbed on Sal, the shop sends hands.grab.glass.sal in that step, his temper goes 0 to 1, the glass stays; the hand is free and takes the player's own glass; a second closing on Sal's glass is heard again: temper.sal.2, he answers and says his line
+[22m[39mACTION TRACE, Sal's glass, the first closing
+OWNER glass.Sal: owner Sal, kind glass, where "table", at 0.219 0.782 -0.380, 1.371 m from the left shoulder's place over the seat
+tick 121 (+91): Sal starts line A1.01 (moment A1.m01)
+tick 124 (+94): Sal does "call the ante" [1]
+tick 129 (+99): the left hand closes, its wrist 0.094 m from glass.Sal (now where "table")
+tick 129 (+99): the table says "grabbed", id glass.Sal, on Sal
+tick 129 (+99): the shop sends hands.grab.glass.sal (man Sal, moment null)
+tick 129 (+99): Sal's temper 0 -> 1
+tick 148 (+118): Sal does "answer" ["hands.grab.glass.sal"]
+tick 256 (+226): Sal does "ante" []
+tick 308 (+278): Sal does "lean back" []
+tick 396 (+366): Sal does "idle" []
+END after 420 ticks: the hand held glass.Sal 0 ticks and something else 0; its wrist came 0.094 m from it at the nearest; glass.Sal is where "table", at 0.219 0.782 -0.380; the hand now holds null
+ACTION TRACE, the player's own glass after it
+OWNER glass.You: owner You, kind glass, where "table", at 0.238 0.782 0.328, 0.765 m from the left shoulder's place over the seat
+tick 505 (+55): glass.You is now where "hand", at 0.238 0.782 0.328
+tick 507 (+57): the left hand closes, its wrist 0.094 m from glass.You (now where "hand")
+tick 613 (+163): Sal starts line A1.10 (moment A1.m02)
+tick 616 (+166): Sal does "nudge" []
+tick 664 (+214): Sal does "idle" []
+tick 780 (+330): Sal does "lean back" []
+END after 360 ticks: the hand held glass.You 306 ticks and something else 0; its wrist came 0.094 m from it at the nearest; glass.You is where "hand", at -0.142 0.784 0.440; the hand now holds glass.You
+ACTION TRACE, Sal's glass, the second closing
+OWNER glass.Sal: owner Sal, kind glass, where "table", at 0.219 0.782 -0.380, 1.371 m from the left shoulder's place over the seat
+tick 868 (+58): Sal does "idle" []
+tick 913 (+103): the left hand closes, its wrist 0.094 m from glass.Sal (now where "table")
+tick 913 (+103): the table says "grabbed", id glass.Sal, on Sal
+tick 913 (+103): the shop sends hands.grab.glass.sal (man Sal, moment null)
+tick 913 (+103): the shop sends temper.sal.2 (man Sal, moment H2.m01)
+tick 913 (+103): Sal's temper 1 -> 2
+tick 916 (+106): Sal does "answer" ["hands.grab.glass.sal"]
+tick 958 (+148): Sal starts line H2.01 (moment H2.m01)
+tick 1040 (+230): Sal does "idle" []
+tick 1156 (+346): Sal does "nudge" []
+tick 1194 (+384): Sal starts line A1.11 (moment A1.m03)
+tick 1204 (+394): Sal does "idle" []
+END after 420 ticks: the hand held glass.Sal 0 ticks and something else 100; its wrist came 0.094 m from it at the nearest; glass.Sal is where "table", at 0.219 0.782 -0.380; the hand now holds null
+STATED (src/shop/hears.ts): a closing on the same glass within 30 ticks of the last is not said again.
+MEASURED Sal's glass: the first closing's step ends on tick 129: event and temper 1 in that step, no line of that moment and no act "answer" in 420 ticks (his acts: call the ante@124, answer@148, ante@256, lean back@308, idle@396); the second on tick 913: temper.sal.2, "answer" +3 ticks, H2.01 +45 ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.action-trace.test.ts[2m > [22man action trace: the hand on Sal's glass (kit/13-SHOP.md, section 6: "He holds on, pulls back or covers them. They cannot be taken.")[2m > [22m(1) the glass is Sal's; the left hand closes on it: the table says grabbed on Sal, the shop sends hands.grab.glass.sal in that step, his temper goes 0 to 1, the glass stays; the hand is free and takes the player's own glass; a second closing on Sal's glass is heard again: temper.sal.2, he answers and says his line[33m 8585[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back")[2m > [22m[2mDonnie: the led clippers cut (use.clippers.mullet.donnie), his mullet is cut (world.shop.hair); the led tonic shaken on him is heard as use.tonic.grow.<man>, once, and his hair is whole again
+[22m[39mMEASURED 1, Donnie, cut: clippers bought.1 worked at the top of Donnie's head from tick 1098: use.clippers.mullet.donnie on tick 1154 (held back 115 ticks); hair then {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":true,"donnieMustacheWhole":true,"vinceHairCut":false}; tonic bought.2 worked there from tick 2355: use.tonic.grow.donnie on tick 2441 (held back 101 ticks); hair at the end {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; by the hands: work clippers.switch_on on tick 1153, work clippers.cut on tick 1153, work clippers.switch_off on tick 1183, work tonic.open on tick 2410, work tonic.shake_on_man on tick 2440
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back")[2m > [22mDonnie: the led clippers cut (use.clippers.mullet.donnie), his mullet is cut (world.shop.hair); the led tonic shaken on him is heard as use.tonic.grow.<man>, once, and his hair is whole again[33m 14731[2mms[22m[39m
+[90mstdout[2m | tests/shop.action-trace.test.ts[2m > [22m[2man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m[2m(4) Vince's standing glass: each closing gets one stamped guard, never a second lean or a cancelled ante; the second brings his line, the hand stays empty
+[22m[39mACTION TRACE, Vince's glass where it stands, closing 1
+OWNER glass.Vince: owner Vince, kind glass, where "table", at -0.390 0.782 -0.112, 1.061 m from the left shoulder's place over the seat
+tick 109 (+79): the left hand closes, its wrist 0.094 m from glass.Vince (now where "table")
+tick 109 (+79): the table says "grabbed", id glass.Vince, on Vince
+tick 109 (+79): the shop sends hands.grab.glass.vince (man Vince, moment null)
+tick 109 (+79): Vince's temper 0 -> 1
+tick 121 (+91): Sal starts line A1.01 (moment A1.m01)
+tick 224 (+194): Vince does "ante" []
+tick 328 (+298): Vince does "idle" []
+END after 420 ticks: the hand held glass.Vince 0 ticks and something else 0; its wrist came 0.094 m from it at the nearest; glass.Vince is where "table", at -0.390 0.782 -0.112; the hand now holds null
+ACTION TRACE, Vince's glass where it stands, closing 2
+OWNER glass.Vince: owner Vince, kind glass, where "table", at -0.390 0.782 -0.112, 1.061 m from the left shoulder's place over the seat
+tick 528 (+78): the left hand closes, its wrist 0.094 m from glass.Vince (now where "table")
+tick 528 (+78): the table says "grabbed", id glass.Vince, on Vince
+tick 528 (+78): the shop sends hands.grab.glass.vince (man Vince, moment null)
+tick 528 (+78): the shop sends temper.vince.2 (man Vince, moment H2.m03)
+tick 528 (+78): Vince's temper 1 -> 2
+tick 532 (+82): Vince does "lean in" ["temper.vince.2"]
+tick 612 (+162): Vince does "idle" []
+tick 613 (+163): Sal starts line A1.10 (moment A1.m02)
+tick 745 (+295): Vince starts line H2.04 (moment H2.m03)
+END after 420 ticks: the hand held glass.Vince 0 ticks and something else 0; its wrist came 0.094 m from it at the nearest; glass.Vince is where "table", at -0.390 0.782 -0.112; the hand now holds null
+ACTION TRACE, Vince's glass where it stands, closing 3
+OWNER glass.Vince: owner Vince, kind glass, where "table", at -0.390 0.782 -0.112, 1.061 m from the left shoulder's place over the seat
+tick 953 (+83): the left hand closes, its wrist 0.094 m from glass.Vince (now where "table")
+tick 953 (+83): the table says "grabbed", id glass.Vince, on Vince
+tick 953 (+83): the shop sends hands.grab.glass.vince (man Vince, moment null)
+tick 953 (+83): Vince's temper 2 -> 3
+tick 1153 (+283): Sal starts line A1.11 (moment A1.m03)
+END after 420 ticks: the hand held glass.Vince 0 ticks and something else 0; its wrist came 0.094 m from it at the nearest; glass.Vince is where "table", at -0.390 0.782 -0.112; the hand now holds null
+MEASURED Vince's glass where it stands:
+closing 1 on tick 109: guard 328 to 452, ante 222; temper: none; next line: none
+closing 2 on tick 528: guard 532 to 656, ante 222; temper: temper.vince.2; next line: H2.04
+closing 3 on tick 953: guard 956 to 1080, ante 222; temper: none; next line: none
+after the three: glass.Vince stands 0.40 mm from where it stood on tick 30, the hand holds nothing
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.action-trace.test.ts[2m > [22man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m(4) Vince's standing glass: each closing gets one stamped guard, never a second lean or a cancelled ante; the second brings his line, the hand stays empty[33m 5847[2mms[22m[39m
+[90mstdout[2m | tests/shop.section7-joined.test.ts[2m > [22m[2mthe string of firecrackers lit beside the player's own cards and money in a hand that is being played (kit/13-SHOP.md, section 5: "Cards and money near it jump"; section 7)[2m > [22m[2mbought by the card's press, laid by the right hand between his row and his pile, lit: his real cards, stacks and roll jump, each is handed back by a man to its own place inside shop.returnSeconds of his taking it, the game's cards and pot are as they were, and the hand is played to its payout and the next deal
+[22m[39mMEASURED the string lit at (-0.132, 0.747, 0.372) on tick 1848, the hand at before_draw: 20 things lay within 0.25 m; 4 of the player's row cards, 12 of his stacks and 1 roll jumped more than 50 mm (the most 735.3 mm); other things that moved more than 50 mm: bought.1 (firecrackers, owner You, spot undefined) 68.5 mm, now 0.0 mm off, where away
+MEASURED the 17 jumped things of the player's all lay at their places again; the last 224 ticks (3.73 s) after the bang; shop.returnSeconds is 3 s, counted by the table from the man's taking each (its came_back row)
+MEASURED the hand played out: hand 1 ended on tick 5299 with Donnie $160, You $160, Vince $180, Sal $280; hand 2 lay dealt on tick 6491
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.section7-joined.test.ts[2m > [22mthe string of firecrackers lit beside the player's own cards and money in a hand that is being played (kit/13-SHOP.md, section 5: "Cards and money near it jump"; section 7)[2m > [22mbought by the card's press, laid by the right hand between his row and his pile, lit: his real cards, stacks and roll jump, each is handed back by a man to its own place inside shop.returnSeconds of his taking it, the game's cards and pot are as they were, and the hand is played to its payout and the next deal[33m 20343[2mms[22m[39m
+[90mstdout[2m | tests/shop.action-trace.test.ts[2m > [22m[2man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m[2m(4) Donnie's standing glass: each closing gets one stamped guard, never a second lean or a cancelled ante; the second brings his line, the hand stays empty
+[22m[39mACTION TRACE, Donnie's glass where it stands, closing 1
+OWNER glass.Donnie: owner Donnie, kind glass, where "table", at 0.398 0.782 -0.143, 1.230 m from the left shoulder's place over the seat
+tick 120 (+90): the left hand closes, its wrist 0.094 m from glass.Donnie (now where "table")
+tick 120 (+90): the table says "grabbed", id glass.Donnie, on Donnie
+tick 120 (+90): the shop sends hands.grab.glass.donnie (man Donnie, moment null)
+tick 120 (+90): Donnie's temper 0 -> 1
+tick 121 (+91): Sal starts line A1.01 (moment A1.m01)
+tick 196 (+166): Donnie does "ante" []
+tick 292 (+262): Donnie does "idle" []
+tick 416 (+386): Donnie does "fix his hair" []
+END after 420 ticks: the hand held glass.Donnie 0 ticks and something else 0; its wrist came 0.094 m from it at the nearest; glass.Donnie is where "table", at 0.398 0.782 -0.143; the hand now holds null
+ACTION TRACE, Donnie's glass where it stands, closing 2
+OWNER glass.Donnie: owner Donnie, kind glass, where "table", at 0.398 0.782 -0.143, 1.230 m from the left shoulder's place over the seat
+tick 500 (+50): Donnie does "idle" []
+tick 539 (+89): the left hand closes, its wrist 0.094 m from glass.Donnie (now where "table")
+tick 539 (+89): the table says "grabbed", id glass.Donnie, on Donnie
+tick 539 (+89): the shop sends hands.grab.glass.donnie (man Donnie, moment null)
+tick 539 (+89): the shop sends temper.donnie.2 (man Donnie, moment H2.m05)
+tick 539 (+89): Donnie's temper 1 -> 2
+tick 540 (+90): Donnie does "lean in" ["temper.donnie.2"]
+tick 551 (+101): Donnie starts line H2.06 (moment H2.m05)
+tick 632 (+182): Donnie does "idle" []
+tick 827 (+377): Sal starts line A1.10 (moment A1.m02)
+tick 828 (+378): Donnie does "fix his hair" []
+END after 420 ticks: the hand held glass.Donnie 0 ticks and something else 0; its wrist came 0.094 m from it at the nearest; glass.Donnie is where "table", at 0.398 0.782 -0.143; the hand now holds null
+ACTION TRACE, Donnie's glass where it stands, closing 3
+OWNER glass.Donnie: owner Donnie, kind glass, where "table", at 0.398 0.782 -0.143, 1.230 m from the left shoulder's place over the seat
+tick 912 (+42): Donnie does "idle" []
+tick 964 (+94): the left hand closes, its wrist 0.094 m from glass.Donnie (now where "table")
+tick 964 (+94): the table says "grabbed", id glass.Donnie, on Donnie
+tick 964 (+94): the shop sends hands.grab.glass.donnie (man Donnie, moment null)
+tick 964 (+94): Donnie's temper 2 -> 3
+tick 1153 (+283): Sal starts line A1.11 (moment A1.m03)
+tick 1165 (+295): the shop sends temper.donnie.3 (man Donnie, moment H2.m06)
+tick 1168 (+298): Donnie does "lean in" ["temper.donnie.3"]
+tick 1260 (+390): Donnie does "drum the rail" []
+END after 420 ticks: the hand held glass.Donnie 0 ticks and something else 0; its wrist came 0.094 m from it at the nearest; glass.Donnie is where "table", at 0.398 0.782 -0.143; the hand now holds null
+MEASURED Donnie's glass where it stands:
+closing 1 on tick 120: guard 292 to 416, ante 192; temper: none; next line: none
+closing 2 on tick 539: guard 540 to 664, ante 192; temper: temper.donnie.2; next line: H2.06
+closing 3 on tick 964: guard 968 to 1092, ante 192; temper: temper.donnie.3; next line: none
+after the three: glass.Donnie stands 0.40 mm from where it stood on tick 30, the hand holds nothing
+one return peanut.0: hand 1093, release and last temper 1165
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.action-trace.test.ts[2m > [22man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m(4) Donnie's standing glass: each closing gets one stamped guard, never a second lean or a cancelled ante; the second brings his line, the hand stays empty[33m 5666[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back")[2m > [22m[2mVince: the led clippers cut (use.clippers.hair.vince), his slicked hair is cut (world.shop.hair); the led tonic shaken on him is heard as use.tonic.grow.<man>, once, and his hair is whole again
+[22m[39mMEASURED 1, Vince, cut: clippers bought.1 worked at the top of Vince's head from tick 1098: use.clippers.hair.vince on tick 1154 (held back 102 ticks); hair then {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true}; tonic bought.2 worked there from tick 2463: use.tonic.grow.vince on tick 2549 (held back 110 ticks); hair at the end {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; by the hands: work clippers.switch_on on tick 1153, work clippers.cut on tick 1153, work clippers.switch_off on tick 1183, work tonic.open on tick 2518, work tonic.shake_on_man on tick 2548
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back")[2m > [22mVince: the led clippers cut (use.clippers.hair.vince), his slicked hair is cut (world.shop.hair); the led tonic shaken on him is heard as use.tonic.grow.<man>, once, and his hair is whole again[33m 9199[2mms[22m[39m
+[90mstdout[2m | tests/shop.action-trace.test.ts[2m > [22m[2man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m[2m(5) drawn evidence: through a sip the table draws his glass in his hand, up to half a metre from the place of glass.<man> in world.things, which stays on the table at its place
+[22m[39mMEASURED (drawn with no browser, rough tier, night.later seed 1987, no hand): Vince's glass is drawn off its place from tick 1656 to 1759 (104 ticks), at the farthest 0.508 m from it on tick 1696, at -0.592 1.233 0.010; glass.Vince of world.things stays where "table" at -0.390 0.782 -0.112
+MEASURED (drawn with no browser, rough tier, night.later seed 1987, no hand): Donnie's glass is drawn off its place from tick 2156 to 2251 (96 ticks), at the farthest 0.503 m from it on tick 2200, at 0.639 1.200 0.000; glass.Donnie of world.things stays where "table" at 0.398 0.782 -0.143
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.action-trace.test.ts[2m > [22man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m(5) drawn evidence: through a sip the table draws his glass in his hand, up to half a metre from the place of glass.<man> in world.things, which stays on the table at its place[33m 6133[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back")[2m > [22m[2mDonnie, the other arm: the clippers held at his head and never switched on cut nothing (no use.clippers.mullet.donnie), and the same tonic shaken on him is use.tonic.nothing.<man>: nothing grows on hair that was not cut
+[22m[39mMEASURED 1, Donnie, not cut: clippers bought.1 held, never switched on, at the top of Donnie's head from tick 1098: nothing heard (held back 117 ticks); hair then {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; tonic bought.2 worked there from tick 2463: use.tonic.nothing.donnie on tick 2549 (held back 100 ticks); hair at the end {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; by the hands: work tonic.open on tick 2518, work tonic.shake_on_man on tick 2548
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back")[2m > [22mDonnie, the other arm: the clippers held at his head and never switched on cut nothing (no use.clippers.mullet.donnie), and the same tonic shaken on him is use.tonic.nothing.<man>: nothing grows on hair that was not cut[33m 7080[2mms[22m[39m
+[90mstdout[2m | tests/shop.action-trace.test.ts[2m > [22m[2man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m[2m(6) while Vince drinks, a hand that closes on the empty felt where his glass stood is no hold of his glass
+[22m[39mMEASURED Vince drinking: the hand closes on tick 1697 (he does "sip"; the glass is drawn off its place from 1656 to 1759), its wrist 0.094 m from the place of glass.Vince; the table says: stack.Vince.12 on Vince@1697; the shop sends: hands.grab.money.vince@1697
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.action-trace.test.ts[2m > [22man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m(6) while Vince drinks, a hand that closes on the empty felt where his glass stood is no hold of his glass[33m 4621[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back")[2m > [22m[2mVince, the other arm: the clippers held at his head and never switched on cut nothing (no use.clippers.hair.vince), and the same tonic shaken on him is use.tonic.nothing.<man>: nothing grows on hair that was not cut
+[22m[39mMEASURED 1, Vince, not cut: clippers bought.1 held, never switched on, at the top of Vince's head from tick 1098: nothing heard (held back 102 ticks); hair then {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; tonic bought.2 worked there from tick 2463: use.tonic.nothing.vince on tick 2549 (held back 110 ticks); hair at the end {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; by the hands: work tonic.open on tick 2518, work tonic.shake_on_man on tick 2548
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back")[2m > [22mVince, the other arm: the clippers held at his head and never switched on cut nothing (no use.clippers.hair.vince), and the same tonic shaken on him is use.tonic.nothing.<man>: nothing grows on hair that was not cut[33m 5144[2mms[22m[39m
+[90mstdout[2m | tests/shop.action-trace.test.ts[2m > [22m[2man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m[2m(6) while Donnie drinks, a hand that closes on the empty felt where his glass stood is no hold of his glass
+[22m[39mMEASURED Donnie drinking: the hand closes on tick 2201 (he does "sip"; the glass is drawn off its place from 2156 to 2251), its wrist 0.094 m from the place of glass.Donnie; the table says: nothing; the shop sends: nothing
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.action-trace.test.ts[2m > [22man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m(6) while Donnie drinks, a hand that closes on the empty felt where his glass stood is no hold of his glass[33m 5624[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m2. the extinguisher's blast by a led hand puts out the burning flare and the lit lighter (kit/13-SHOP.md, section 5: "A white blast that puts out the flare, the lighter")[2m > [22m[2mthe flare struck in the left hand burns; the extinguisher in the right, its pin pulled, puts nothing out; squeezed, the flare is out on the blast's first tick, before its own end
+[22m[39mMEASURED 2, flare: flare bought.1 burning since 1911, to burn until 3111; after the pin: flare {"since":1911,"until":3111,"thing":"bought.1"}, blast null; squeeze led from tick 2209; the blast since tick 2222; the flare's end changed on tick 2222; flare now {"since":1911,"until":2222,"thing":"bought.1"}; by the hands: work flare.strike on tick 1911, work extinguisher.pull_pin on tick 2141, work extinguisher.squeeze on tick 2221, work extinguisher.release on tick 2231
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m2. the extinguisher's blast by a led hand puts out the burning flare and the lit lighter (kit/13-SHOP.md, section 5: "A white blast that puts out the flare, the lighter")[2m > [22mthe flare struck in the left hand burns; the extinguisher in the right, its pin pulled, puts nothing out; squeezed, the flare is out on the blast's first tick, before its own end[33m 3864[2mms[22m[39m
+[90mstdout[2m | tests/shop.section7-joined.test.ts[2m > [22m[2mordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7)[2m > [22m[2mthe ball is caught by Donnie (use.ball.catch.donnie, once); each thrown thing of shop.alwaysComeBack lies at its own place again inside shop.returnSeconds of leaving the hand or of a man's taking it; the game's cards and pot change only by the game's own draw and moves, and the hand is played to its payout and the next deal
+[22m[39mMEASURED thrown off the table in hand 1:
+  the car keys (keys, You undefined), the hand at before_draw: the left hand held it 127 ticks and let it go on tick 1942, 1154.2 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 1981 (39 ticks after the let-go); it lies at (-0.390, 0.744, 0.200), 0.0 mm from where it lay, where table, at rest
+  the ranking card (ranking_card, You undefined), the hand at before_draw: the right hand held it 126 ticks and let it go on tick 2385, 1492.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2436 (51 ticks after the let-go); it lies at (0.000, 0.740, 0.161), 0.0 mm from where it lay, where table, at rest
+  the house card (house_card, You undefined), the hand at before_draw: the left hand held it 122 ticks and let it go on tick 2836, 1413.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2885 (49 ticks after the let-go); it lies at (0.005, 0.740, 0.286), 0.0 mm from where it lay, where table, at rest
+  the top stack of his own pile (stack.You.10, You pile), the hand at draw: the right hand held it 145 ticks and let it go on tick 3310, 2167.2 mm at the furthest from its place; the table's rows: landed on floor, left_table on floor, came_back on Donnie, landed on felt; at rest within 5 mm of its place from tick 3426 (116 ticks after the let-go, 80 after Donnie took it); it lies at (-0.328, 0.773, 0.286), 1.6 mm from where it lay, where table, at rest
+  the top stack of the pot (stack.Donnie.12, null pot), the hand at draw: the left hand held it 163 ticks and let it go on tick 3876, 1710.9 mm at the furthest from its place; the table's rows: activity on pot, hit on wall, landed on floor, left_table on floor, came_back on Vince, landed on felt; at rest within 5 mm of its place from tick 4090 (214 ticks after the let-go, 180 after Vince took it); it lies at (-0.035, 0.761, -0.072), 142.5 mm from where it lay, where table, at rest
+MEASURED the hand played out: hand 1 ended on tick 5533 with Donnie $160, You $170, Vince $180, Sal $280; hand 2 lay dealt on tick 6891
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.section7-joined.test.ts[2m > [22mordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7)[2m > [22mthe ball is caught by Donnie (use.ball.catch.donnie, once); each thrown thing of shop.alwaysComeBack lies at its own place again inside shop.returnSeconds of leaving the hand or of a man's taking it; the game's cards and pot change only by the game's own draw and moves, and the hand is played to its payout and the next deal[33m 20409[2mms[22m[39m
+[90mstdout[2m | tests/shop.action-trace.test.ts[2m > [22m[2man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m[2m(7) while Vince drinks, a hand that closes on the glass where it is drawn in his hand is heard as hands.grab.glass.<man>, and as nothing else of a hand on him
+[22m[39mMEASURED Vince drinking: the hand goes to where his glass is drawn on tick 1696 (-0.592 1.233 0.010) and closes on tick 1697 (he does "sip"), its wrist 0.090 m from that place; the table says: glass.Vince on Vince@1697; the shop sends: hands.grab.glass.vince@1697
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.action-trace.test.ts[2m > [22man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m(7) while Vince drinks, a hand that closes on the glass where it is drawn in his hand is heard as hands.grab.glass.<man>, and as nothing else of a hand on him[33m 3471[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m2. the extinguisher's blast by a led hand puts out the burning flare and the lit lighter (kit/13-SHOP.md, section 5: "A white blast that puts out the flare, the lighter")[2m > [22m[2mthe room's lighter flicked in the left hand is lit; the extinguisher in the right, its pin pulled, leaves it lit; squeezed, the flame is out on the blast's first tick with the lighter still in the hand; let go of the handle, a new flick lights it again
+[22m[39mMEASURED 2, lighter: lit after the flick: true; after the pin: {"lit":true,"blast":null}; squeeze led from tick 1408, heard on 1420; the flame out on tick 1421; after the blast: {"lit":false,"holds":"lighter","blast":{"since":1421,"until":1431}}; after the new flick: lit true; by the hands: work lighter.flick on tick 1110, work extinguisher.pull_pin on tick 1340, work extinguisher.squeeze on tick 1420, work extinguisher.release on tick 1430, work lighter.flick on tick 1500
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m2. the extinguisher's blast by a led hand puts out the burning flare and the lit lighter (kit/13-SHOP.md, section 5: "A white blast that puts out the flare, the lighter")[2m > [22mthe room's lighter flicked in the left hand is lit; the extinguisher in the right, its pin pulled, leaves it lit; squeezed, the flame is out on the blast's first tick with the lighter still in the hand; let go of the handle, a new flick lights it again[33m 4339[2mms[22m[39m
+[90mstdout[2m | tests/shop.action-trace.test.ts[2m > [22m[2man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m[2m(7) while Donnie drinks, a hand that closes on the glass where it is drawn in his hand is heard as hands.grab.glass.<man>, and as nothing else of a hand on him
+[22m[39mMEASURED Donnie drinking: the hand goes to where his glass is drawn on tick 2200 (0.639 1.200 0.000) and closes on tick 2201 (he does "sip"), its wrist 0.094 m from that place; the table says: glass.Donnie on Donnie@2201; the shop sends: hands.grab.glass.donnie@2201
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.action-trace.test.ts[2m > [22man action trace: the hand on Vince's and Donnie's glasses (the lead's B8355: "the remaining in-game hand/grab responses to Vince's and Donnie's glasses, mapping the actual scene glass to the script")[2m > [22m(7) while Donnie drinks, a hand that closes on the glass where it is drawn in his hand is heard as hands.grab.glass.<man>, and as nothing else of a hand on him[33m 3635[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22m[2mthe lit lighter led to Sal: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand
+[22m[39mMEASURED 3, Sal, lit: the room's lighter in the left hand, flicked (lit true), led from tick 396 (136 ticks waited for him) to 300 mm before the middle of Sal's head as drawn; nearest it stood 290 mm (the shop's reach 400 mm); held back 0 ticks; heard: use.lighter.flame.sal on tick 431; lit at the end true; by the hands: work lighter.flame_at_man on tick 430
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22mthe lit lighter led to Sal: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand[33m 3666[2mms[22m[39m
+[90mstdout[2m | tests/shop.action-trace.test.ts[2m > [22m[2man action trace: the hand on Sal's cards (script/shop_events.json, hands.grab.cards.sal: "The player takes hold of Sal's cards")[2m > [22m[2m(2) the cards are Sal's; the right hand reaches while the deal still comes down and closes on them where they lie: the table says grabbed on Sal, the shop sends hands.grab.cards.sal once in that step, his temper goes 0 to 1; the hand holds nothing; Sal lifts his cards on his own tick all the same
+[22m[39mACTION TRACE, Sal's cards, the reach asked on tick 961 (51 ticks before the whole deal lies at rest on 1012; with no hand Sal lifts his cards on 1049)
+OWNER card.8: owner Sal, kind card, where "table", at -0.008 0.740 -0.255, 1.211 m from the right shoulder's place over the seat
+tick 1000 (+39): Sal does "lean back" []
+tick 1012 (+51): Sal does "look at his cards" []
+tick 1027 (+66): the right hand closes, its wrist 0.136 m from card.8 (now where "table")
+tick 1027 (+66): the table says "grabbed", id card.31, on Sal
+tick 1027 (+66): the shop sends hands.grab.cards.sal (man Sal, moment null)
+tick 1027 (+66): Sal's temper 0 -> 1
+tick 1049 (+88): card.8 is now where "man", at -0.005 0.770 -0.278
+tick 1092 (+131): Sal does "answer" ["hands.grab.cards.sal"]
+tick 1200 (+239): Sal does "idle" []
+tick 1284 (+323): Sal does "turn to the player" ["You",1,"before_draw"]
+tick 1296 (+335): Donnie starts line A6.08 (moment A6.m01)
+END after 420 ticks: the hand held card.8 0 ticks and something else 0; its wrist came 0.127 m from it at the nearest; card.8 is where "man", at 0.015 1.006 -0.466; the hand now holds null
+STATED (src/shop/hears.ts): a closing on his cards within 30 ticks of the last is not said again.
+MEASURED Sal's cards: the closing's step ends on tick 1027 (+66 after the ask): event and temper 1 in that step; a line of Sal's within 120 ticks: none; his acts after: answer@1092, idle@1200, turn to the player@1284; he lifts his cards on 1049
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.action-trace.test.ts[2m > [22man action trace: the hand on Sal's cards (script/shop_events.json, hands.grab.cards.sal: "The player takes hold of Sal's cards")[2m > [22m(2) the cards are Sal's; the right hand reaches while the deal still comes down and closes on them where they lie: the table says grabbed on Sal, the shop sends hands.grab.cards.sal once in that step, his temper goes 0 to 1; the hand holds nothing; Sal lifts his cards on his own tick all the same[33m 4070[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22m[2mthe lit lighter led to Donnie: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand
+[22m[39mMEASURED 3, Donnie, lit: the room's lighter in the left hand, flicked (lit true), led from tick 292 (32 ticks waited for him) to 300 mm before the middle of Donnie's head as drawn; nearest it stood 293 mm (the shop's reach 400 mm); held back 0 ticks; heard: use.lighter.flame.donnie on tick 320; lit at the end true; by the hands: work lighter.flame_at_man on tick 319
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22mthe lit lighter led to Donnie: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand[33m 2787[2mms[22m[39m
+[90mstdout[2m | tests/shop.action-trace.test.ts[2m > [22m[2man action trace: the hand on Sal's cards (script/shop_events.json, hands.grab.cards.sal: "The player takes hold of Sal's cards")[2m > [22m[2m(3) the same reach asked when the whole deal lies at rest comes too late: Sal has lifted his cards before the hand closes, the hand closes on bare felt, the table says nothing and the shop sends nothing; his temper stays 0
+[22m[39mACTION TRACE, Sal's cards, the reach asked on tick 1012, the whole deal at rest
+OWNER card.29: owner Sal, kind card, where "table", at -0.030 0.741 -0.255, 1.215 m from the right shoulder's place over the seat
+tick 1049 (+37): card.29 is now where "man", at -0.027 0.770 -0.278
+tick 1078 (+66): the right hand closes, its wrist 0.376 m from card.29 (now where "man")
+tick 1092 (+80): Sal does "idle" []
+tick 1100 (+88): Sal does "turn to a man" ["Donnie",1,"before_draw"]
+tick 1244 (+232): Sal does "idle" []
+tick 1284 (+272): Sal does "turn to the player" ["You",1,"before_draw"]
+tick 1296 (+284): Donnie starts line A6.08 (moment A6.m01)
+tick 1386 (+374): Sal starts line A3.02 (moment A3.m01)
+tick 1428 (+416): Sal does "idle" []
+END after 420 ticks: the hand held card.29 0 ticks and something else 0; its wrist came 0.353 m from it at the nearest; card.29 is where "man", at 0.000 1.007 -0.466; the hand now holds null
+MEASURED Sal's cards, asked at the deal's rest (tick 1012): Sal lifts on 1049 (+37); the hand closes on 1078 (+66), 29 ticks too late; its wrist came 0.353 m from the card at the nearest
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.action-trace.test.ts[2m > [22man action trace: the hand on Sal's cards (script/shop_events.json, hands.grab.cards.sal: "The player takes hold of Sal's cards")[2m > [22m(3) the same reach asked when the whole deal lies at rest comes too late: Sal has lifted his cards before the hand closes, the hand closes on bare felt, the table says nothing and the shop sends nothing; his temper stays 0[33m 2946[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22m[2mthe lit lighter led to Vince: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand
+[22m[39mMEASURED 3, Vince, lit: the room's lighter in the left hand, flicked (lit true), led from tick 328 (68 ticks waited for him) to 300 mm before the middle of Vince's head as drawn; nearest it stood 291 mm (the shop's reach 400 mm); held back 0 ticks; heard: use.lighter.flame.vince on tick 364; lit at the end true; by the hands: work lighter.flame_at_man on tick 363
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22mthe lit lighter led to Vince: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand[33m 2320[2mms[22m[39m
+[90mstdout[2m | tests/shop.section7-joined.test.ts[2m > [22m[2mordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7)[2m > [22m[2mtakes and returns all three things even with only half a second between returns and reaches
+[22m[39mMEASURED quick throw: keys (keys, You undefined), the hand at before_draw: the left hand held it 127 ticks and let it go on tick 1942, 1154.2 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 1981 (39 ticks after the let-go); it lies at (-0.390, 0.744, 0.200), 0.0 mm from where it lay, where table, at rest
+MEASURED quick throw: ranking_card (ranking_card, You undefined), the hand at before_draw: the right hand held it 126 ticks and let it go on tick 2192, 1492.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2243 (51 ticks after the let-go); it lies at (0.000, 0.740, 0.161), 0.0 mm from where it lay, where table, at rest
+MEASURED quick throw: house_card (house_card, You undefined), the hand at before_draw: the left hand held it 122 ticks and let it go on tick 2442, 1413.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2491 (49 ticks after the let-go); it lies at (0.005, 0.740, 0.286), 0.0 mm from where it lay, where table, at rest
+MEASURED the hand played out: hand 1 ended on tick 5345 with Donnie $160, You $170, Vince $180, Sal $280; hand 2 lay dealt on tick 6703
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.section7-joined.test.ts[2m > [22mordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7)[2m > [22mtakes and returns all three things even with only half a second between returns and reaches[33m 13683[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22m[2mthe other arm, Sal: the same lighter never flicked, led the same way, is heard on no man and is not lit
+[22m[39mMEASURED 3, Sal, not lit: the room's lighter in the left hand, not flicked (lit false), led from tick 396 (136 ticks waited for him) to 300 mm before the middle of Sal's head as drawn; nearest it stood 300 mm (the shop's reach 400 mm); held back 0 ticks; heard: nothing; lit at the end false; by the hands: nothing
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22mthe other arm, Sal: the same lighter never flicked, led the same way, is heard on no man and is not lit[33m 2048[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mwhere a thing does what it does (src/shop/things.ts, WORKING_END)[2m > [22meach working end is the same point of the thing whether read from its kind's box or from the model as drawn, standing or turned, within 2 mm[32m 266[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22m[2mthe other arm, Donnie: the same lighter never flicked, led the same way, is heard on no man and is not lit
+[22m[39mMEASURED 3, Donnie, not lit: the room's lighter in the left hand, not flicked (lit false), led from tick 292 (32 ticks waited for him) to 300 mm before the middle of Donnie's head as drawn; nearest it stood 298 mm (the shop's reach 400 mm); held back 0 ticks; heard: nothing; lit at the end false; by the hands: nothing
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22mthe other arm, Donnie: the same lighter never flicked, led the same way, is heard on no man and is not lit[33m 3139[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mwhere a thing does what it does (src/shop/things.ts, WORKING_END)[2m > [22mevery way a thing sends what it does is a unit vector along one of its own axes[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mwhat a used thing shows, played through the game by its gag[2m > [22mthe lighter: no flame before it is lit; from the tick world.shop.lighterLit is true a flame stands on the wick of the lighter, and it goes with the lighter[33m 5160[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22m[2mthe other arm, Vince: the same lighter never flicked, led the same way, is heard on no man and is not lit
+[22m[39mMEASURED 3, Vince, not lit: the room's lighter in the left hand, not flicked (lit false), led from tick 328 (68 ticks waited for him) to 300 mm before the middle of Vince's head as drawn; nearest it stood 300 mm (the shop's reach 400 mm); held back 0 ticks; heard: nothing; lit at the end false; by the hands: nothing
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter)[2m > [22mthe other arm, Vince: the same lighter never flicked, led the same way, is heard on no man and is not lit[33m 3808[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mwhat a used thing shows, played through the game by its gag[2m > [22mthe hairspray: a burst's mist leaves the nozzle on the tick after its sound row and is gone within burstSeconds, counted in ticks[33m 2891[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22m[2mthrough the lit flame at Sal: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet
+[22m[39mMEASURED 4, Sal, lit: the can bought.1 in the right hand, the room's lighter in the left flicked (lit true); led from tick 1328 (0 ticks waited for him), aimed at Sal; nearest the lighter the can stood 84 mm (the flame's reach 150 mm); the can ended 886 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.fire on tick 1384, use.hairspray.fire.sal on tick 1384; world.shop.marks.Sal {"frostUntil":null,"sootUntil":3693,"wetUntil":null}; by the hands: work hairspray.spray_through_flame on tick 1383, work hairspray.spray_through_flame on tick 1413
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22mthrough the lit flame at Sal: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet[33m 3340[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mwhat a used thing shows, played through the game by its gag[2m > [22mthe ball of fire: it starts at the lit lighter's flame on the tick after its row, burns fireSeconds, leaves smoke until fireSmokeSeconds, and nothing after[33m 3406[2mms[22m[39m
+[90mstdout[2m | tests/shop.section7-joined.test.ts[2m > [22m[2mordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7)[2m > [22m[2mreturns a house card shoved outside reach on the felt by an open hand, without charging for it
+[22m[39m{
+  outside: [33m235[39m,
+  returnedBy: [ [32m'Donnie'[39m ],
+  homeAgain: [33m296[39m,
+  ticks: [33m61[39m,
+  limit: [33m180[39m
+}
+MEASURED second return: ranking_card (ranking_card, You undefined), the hand at ante: the right hand held it 87 ticks and let it go on tick 384, 1482.3 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 435 (51 ticks after the let-go); it lies at (0.000, 0.740, 0.161), 0.0 mm from where it lay, where table, at rest
+MEASURED the hand played out: hand 1 ended on tick 4977 with Donnie $160, You $180, Vince $180, Sal $280; hand 2 lay dealt on tick 6335
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.section7-joined.test.ts[2m > [22mordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7)[2m > [22mreturns a house card shoved outside reach on the felt by an open hand, without charging for it[33m 13797[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.section7-joined.test.ts[2m > [22mwhich things on the far felt belong back at the player's seat[2m > [22mreturns only an unheld, settled house_card, never wagers, stakes, or dealt cards[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.section7-joined.test.ts[2m > [22mwhich things on the far felt belong back at the player's seat[2m > [22mreturns only an unheld, settled ranking_card, never wagers, stakes, or dealt cards[32m 80[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mwhat a used thing shows, played through the game by its gag[2m > [22mthe camera: the flash is at the camera's window from world.shop.flashTick, whole for flashSeconds, then falls and is gone[33m 2057[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22m[2mthrough the lit flame at Donnie: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet
+[22m[39mMEASURED 4, Donnie, lit: the can bought.1 in the right hand, the room's lighter in the left flicked (lit true); led from tick 1332 (4 ticks waited for him), aimed at Donnie; nearest the lighter the can stood 130 mm (the flame's reach 150 mm); the can ended 699 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.fire on tick 1388, use.hairspray.fire.donnie on tick 1388; world.shop.marks.Donnie {"frostUntil":null,"sootUntil":3697,"wetUntil":null}; by the hands: work hairspray.spray_through_flame on tick 1387, work hairspray.spray_through_flame on tick 1417
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22mthrough the lit flame at Donnie: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet[33m 4565[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22mcamera: order one in left, work left, release, replay and lose that copy[32m 80[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22mextinguisher: order one in left, work left, release, replay and lose that copy[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22mcamera: order one in left, work right, release, replay and lose that copy[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22mextinguisher: order one in left, work right, release, replay and lose that copy[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22mcamera: order one in right, work left, release, replay and lose that copy[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22mextinguisher: order one in right, work left, release, replay and lose that copy[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22mcamera: order one in right, work right, release, replay and lose that copy[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22mextinguisher: order one in right, work right, release, replay and lose that copy[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22mcamera: a stale grip does not work the spare[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22mextinguisher: a stale grip does not work the spare[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22msimultaneous squeezes make one first puff at each horn and a single shared start[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22moverlap: the second horn joins without restarting the loop; it stays alone after the first stops[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22ma recharging second camera cannot steal the first flash or print[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-use-owner/physical.test.ts[2m > [22mold anonymous recordings without print or horn metadata retain single-thing placement[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mwhat a used thing shows, played through the game by its gag[2m > [22mthe string of firecrackers: stringPops crackers go off where the string lies, each on its own tick after the row, unevenly, and their smoke clears[33m 2370[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mwhat a used thing shows, played through the game by its gag[2m > [22mone firecracker: one pop on the tick after its row, its light popSeconds long, its puff gone by popPuffSeconds[33m 1516[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22m[2mthrough the lit flame at Vince: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet
+[22m[39mMEASURED 4, Vince, lit: the can bought.1 in the right hand, the room's lighter in the left flicked (lit true); led from tick 1328 (0 ticks waited for him), aimed at Vince; nearest the lighter the can stood 137 mm (the flame's reach 150 mm); the can ended 1085 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.fire on tick 1384, use.hairspray.fire.vince on tick 1384; world.shop.marks.Vince {"frostUntil":null,"sootUntil":3693,"wetUntil":null}; by the hands: work hairspray.spray_through_flame on tick 1383, work hairspray.spray_through_flame on tick 1413
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22mthrough the lit flame at Vince: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet[33m 3828[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mwhat a used thing shows, played through the game by its gag[2m > [22mthe extinguisher: white puffs leave the horn while the handle is held; none leaves after; the cloud hangs and is clear BLAST_CLOUD_CLEAR_SECONDS after, with the world's own blast row[33m 1922[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mthe pieces come from the world and the tick alone[2m > [22mwith every use going at once there are never more pieces than the drawn shape holds, and each kind of piece is there[33m 420[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mthe pieces come from the world and the tick alone[2m > [22mthe same world and tick give the same pieces twice, and so does a copy of the world (a take played back by another night)[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mthe pieces come from the world and the tick alone[2m > [22ma stream of spray shows from its play row until its stop row; a row later than now shows nothing; a thing away shows nothing[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.uses.test.ts[2m > [22mdrawn in the room (src/shop/uses3d.ts)[2m > [22mthe shop's scene holds one shape for all of it, drawn only when a piece is there, with every piece of the world's tick, and gone at dispose[32m 62[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22m[2mthe other arm, Sal: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty
+[22m[39mMEASURED 4, Sal, not lit: the can bought.1 in the right hand, the room's lighter in the left not flicked (lit false); led from tick 1328 (0 ticks waited for him), aimed at Sal; nearest the lighter the can stood 85 mm (the flame's reach 150 mm); the can ended 876 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.spray.sal on tick 1384; world.shop.marks.Sal {"frostUntil":null,"sootUntil":null,"wetUntil":1893}; by the hands: work hairspray.spray on tick 1383, work hairspray.spray on tick 1413
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22mthe other arm, Sal: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty[33m 3206[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22m[2mthe other arm, Donnie: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty
+[22m[39mMEASURED 4, Donnie, not lit: the can bought.1 in the right hand, the room's lighter in the left not flicked (lit false); led from tick 1332 (4 ticks waited for him), aimed at Donnie; nearest the lighter the can stood 133 mm (the flame's reach 150 mm); the can ended 701 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.spray.donnie on tick 1388; world.shop.marks.Donnie {"frostUntil":null,"sootUntil":null,"wetUntil":1897}; by the hands: work hairspray.spray on tick 1387, work hairspray.spray on tick 1417
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22mthe other arm, Donnie: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty[33m 2334[2mms[22m[39m
+[90mstdout[2m | tests/shop.hands-combinations.test.ts[2m > [22m[2m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22m[2mthe other arm, Vince: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty
+[22m[39mMEASURED 4, Vince, not lit: the can bought.1 in the right hand, the room's lighter in the left not flicked (lit false); led from tick 1328 (0 ticks waited for him), aimed at Vince; nearest the lighter the can stood 135 mm (the flame's reach 150 mm); the can ended 1086 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.spray.vince on tick 1384; world.shop.marks.Vince {"frostUntil":null,"sootUntil":null,"wetUntil":1893}; by the hands: work hairspray.spray on tick 1383, work hairspray.spray on tick 1413
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.hands-combinations.test.ts[2m > [22m4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches")[2m > [22mthe other arm, Vince: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty[33m 2576[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m61 passed[39m[22m[90m (61)[39m
+[2m   Start at [22m 00:51:12
+[2m   Duration [22m 88.66s[2m (transform 16.45s, setup 0ms, import 24.38s, tests 221.31s, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/shop29scratch/acts.json
