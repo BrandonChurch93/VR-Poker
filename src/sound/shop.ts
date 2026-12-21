@@ -1,18 +1,18 @@
+import { valueAt } from "../core/random";
 import type { Ctx, World } from "../core/world";
 import type { ShopSoundHook } from "../shop/catalog";
+import { impactAt } from "../shop/impact-at";
 import { SOUND } from "./book";
 import { gainOfDb, trimDbOf } from "./levels";
 import { forceOfSpeed, gainOfForce, indexOf, pieceOfForce, rankedOf } from "./log";
 import { TUNING } from "./tuning";
-
-/** Only choose playback fields. The shop still places and writes the hook once, in cursor order. */
 export const shopPlayback = (ctx: Ctx) => (world: World, hook: ShopSoundHook, speed?: number) => {
-  const { id } = hook;
   if ((hook.action ?? "play") !== "play" || (hook.kind ?? "sound") !== "sound" ||
       hook.loop || hook.key !== undefined || "take" in hook || "gain" in hook) return;
-  const row = SOUND.get(id);
-  const hand = row?.group === "hands" && row.kind === "perf" && !!hook.source;
-  if (!row || row.loop || (!hand && row.group !== "shop") || (row.kind !== "one" && row.kind !== "perf")) return;
+  const id = hook.id, row = SOUND.get(id);
+  if (!row || row.loop || (row.kind !== "one" && row.kind !== "perf")) return;
+  const hand = row.group === "hands" && row.kind === "perf" && !!hook.source;
+  if (!hand && row.group !== "shop") return row.group === "drinks" && row.kind === "one" ? wetImpact(world, hook) : undefined;
   const ranked = rankedOf(id);
   if (!ranked.length || (id !== "menu.tap" && ranked.length === 1)) return;
   // Only measured shop noise supplies force. Hand contacts vary the piece alone:
@@ -29,3 +29,15 @@ export const shopPlayback = (ctx: Ctx) => (world: World, hook: ShopSoundHook, sp
   const gain = Math.min(1, nominal * gainOfDb(spreadDb + trimDbOf(id, ctx.config.mix)));
   return { take, gain: Math.round(gain * 1e6) / 1e6 };
 };
+
+// Only the thrown drink has both a table impact and two liquid takes.
+// Seed the first without advancing any stream; the log decides the next.
+function wetImpact(world: World, hook: ShopSoundHook) {
+  if (!hook.source || !hook.id.startsWith("liquid.") || !impactAt(hook)) return;
+  const pair = rankedOf(hook.id);
+  if (pair.length !== 2) return;
+  const last = indexOf(world).lastPiece.get(hook.id);
+  const take = last === undefined ? pair[Math.floor(valueAt(world.seed, hook.tick) * 2)]
+    : last === pair[0] ? pair[1] : pair[0];
+  return { take, gain: 1 };
+}
