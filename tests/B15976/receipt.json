@@ -1,0 +1,185 @@
+{
+  "before": {
+    "free": 15611154432,
+    "load": [
+      0.07080078125,
+      0.16845703125,
+      0.16796875
+    ],
+    "availableKiB": 7365868,
+    "elapsed": 0.00034641999991436023
+  },
+  "J": "0df5bb02224f0ceb82410a564d7eed6f2e5b9648",
+  "master": "184e7891960c6166fbb630d1ee9a14ef83331127aff2b76df5c930f222dfa2f4",
+  "pcm": "1f04624c2c7de4de7e46c8d0ebd2648b1913b8a8e37062064e96075c129bfa9b",
+  "portraits": {
+    "vince": "4d74f0d36777b0be8041aeae3fc8f81493baf632c8e1567346d7931cc507865c",
+    "donnie": "e455acf759703cfc4611a83f8d1e90d509c2b45175f3dc383b245052104b6e33",
+    "sal": "1a95584c3a06a314ff863a20b641f35688dcfbe5262de9a7530cf9acdbe8944c"
+  },
+  "credit": [
+    "\"Apero Hour\" by Kevin MacLeod (incompetech.com)   /   CC BY 4.0",
+    "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700070",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "Excerpted, level-adjusted, radio-filtered, spatialized and mixed in game."
+  ],
+  "cues": [
+    {
+      "id": "A6.29",
+      "speaker": "Sal",
+      "lines": [
+        "Call."
+      ],
+      "absolute": [
+        80.49333333333334,
+        80.89333333333333
+      ],
+      "frames": [
+        63,
+        75
+      ]
+    },
+    {
+      "id": "A6.79",
+      "speaker": "Donnie",
+      "lines": [
+        "Aw, come on — out."
+      ],
+      "absolute": [
+        84.87400000000001,
+        86.69900000000001
+      ],
+      "frames": [
+        194,
+        249
+      ]
+    },
+    {
+      "id": "A5.01",
+      "speaker": "Sal",
+      "lines": [
+        "Cards, how many?"
+      ],
+      "absolute": [
+        87.341,
+        88.476
+      ],
+      "frames": [
+        268,
+        302
+      ]
+    },
+    {
+      "id": "A5.26",
+      "speaker": "Sal",
+      "lines": [
+        "One for the new guy."
+      ],
+      "absolute": [
+        88.941,
+        89.768
+      ],
+      "frames": [
+        316,
+        341
+      ]
+    },
+    {
+      "id": "A5.09",
+      "speaker": "Vince",
+      "lines": [
+        "Three."
+      ],
+      "absolute": [
+        91.063,
+        91.346
+      ],
+      "frames": [
+        380,
+        388
+      ]
+    },
+    {
+      "id": "A5.22",
+      "speaker": "Sal",
+      "lines": [
+        "Dealer takes three."
+      ],
+      "absolute": [
+        92.97999999999999,
+        94.1
+      ],
+      "frames": [
+        437,
+        471
+      ]
+    },
+    {
+      "id": "E2.05",
+      "speaker": "Sal",
+      "lines": [
+        "After the draw it's two stacks a bet.",
+        "That's when it hurts."
+      ],
+      "absolute": [
+        95.43,
+        100.199
+      ],
+      "frames": [
+        511,
+        654
+      ]
+    },
+    {
+      "id": "B1.06",
+      "speaker": "Sal",
+      "lines": [
+        "Bet from the new guy.",
+        "Look at him go."
+      ],
+      "absolute": [
+        100.53,
+        102.94
+      ],
+      "frames": [
+        664,
+        736
+      ]
+    }
+  ],
+  "encoded": {
+    "free": 15581327360,
+    "load": [
+      0.22021484375,
+      0.1962890625,
+      0.17724609375
+    ],
+    "availableKiB": 7099888,
+    "elapsed": 9.008166933000211
+  },
+  "worstRGBmae": 1.000295138888889,
+  "checkedFrames": 816,
+  "decodedSamplesPerChannel": 1305600,
+  "lag": [
+    0,
+    0
+  ],
+  "correlation": [
+    0.9995134862188768,
+    0.9993251556261153
+  ],
+  "decodedMeter": "Integrated loudness:\n    I:         -19.3 LUFS\n    Threshold: -31.3 LUFS\n\n  Loudness range:\n    LRA:         7.4 LU\n    Threshold: -41.0 LUFS\n    LRA low:   -26.2 LUFS\n    LRA high:  -18.8 LUFS\n\n  True peak:\n    Peak:       -2.6 dBFS\n",
+  "bytes": 1719938,
+  "sha256": "b53de74fa8f86025047d821d074eb48b905c395f81fd212dd5c4af2aba55f949",
+  "contact": "69861d6c485754cef709fb7010cc28492cb30132e3be97faadf083cc6282cbbc",
+  "after": {
+    "free": 15581679616,
+    "load": [
+      1.0419921875,
+      0.3720703125,
+      0.23486328125
+    ],
+    "availableKiB": 7077212,
+    "elapsed": 22.544217982999726
+  }
+}
