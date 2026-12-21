@@ -1,0 +1,62 @@
+{
+  "AC0": {
+    "raw": "1dc9d81fe1d051fd1fe53a1ebac37c8f62625b747aa09b861ca332879b209078",
+    "nativePNG": "e039c19f12ce348928b48ff67eea2eb092a0b7dc9be8783a18d649d38e82f00d",
+    "recoveredPNG": "d94e7654bbbd51f1251f903e71e26bc3d253a89840143bc9dd8915cb55622971",
+    "file": "A-C0.png"
+  },
+  "AC1": {
+    "raw": "8b2c617d99e0995576fde21c189fa54bdaf0b07d13407eb89198526812a121c8",
+    "nativePNG": "00a59dcf8837fce9184e75678264bae3cf04f518a76ee73f7a276a3fdcf6436d",
+    "recoveredPNG": "963cf991ed65f4721f89a25d781f3bedb32f745c78df8fa90aa86d77c00babcb",
+    "file": "A-C1.png"
+  },
+  "AC2": {
+    "raw": "4492239d31b0e414febd1a2c73cf62914fdefd70f3aed731c471c487eb21c1c0",
+    "nativePNG": "284762165fc27196fdb825cd6ee9b43841f920ed3da8af2f0e8ab58399c53f06",
+    "recoveredPNG": "cb919861dc9df95b16a68ff0eb8e2bd5ffd2e60f8ead9f3625432a625424d4e6",
+    "file": "A-C2.png"
+  },
+  "AO1": {
+    "raw": "de90bc527e26aa424c9966a1fd65659101b2041593b5297630e1016f33a485c9",
+    "nativePNG": "f9ef36c138bbdec3298358893898e9bb22d5e4a49942addab9409f8ca3e05dc5",
+    "recoveredPNG": "04e0350d6223af2287395100eae5c858bb1dd5b2f6afe577cd388b47d9b4e25f",
+    "file": "A.png"
+  },
+  "AO2": {
+    "raw": "cc4ce3993df37573c31556ea29807afbd481ab308b38a2db9af815eb509faa16",
+    "nativePNG": "6a3f7209aa7c6ec04cd30eecf1686a8f7a524342c5d77dba848573e5139196ff",
+    "recoveredPNG": "58ff4a85f6c0dd69f9b27699d5142a1e95ce104d88065b748d20c650dbacdfd5",
+    "file": "A-O2.png"
+  },
+  "BC0": {
+    "raw": "587e482aa013f59d430f2aedccf2303af2f75734e53b8473b0e403f151372779",
+    "nativePNG": "0ae6db66a4652661a5eb0b000c00a2ae51f035d80c4036684bd632f09ff71b28",
+    "recoveredPNG": "7cb00010986612aeb11cd8548dd49447b800a3fc765ccdd52db1af35adf1030c",
+    "file": "B-C0.png"
+  },
+  "BC1": {
+    "raw": "7be8a76386f7689530ef5119bbfa705bc214d2106ac91ac4c55d450ff3fd456b",
+    "nativePNG": "5c3e6536086f2249f4a6f08306cf76b80d4e4266d1e54d90eca46f3615ae6b9f",
+    "recoveredPNG": "36c7213191724830ce26662af6ff850f9dc9f423031b4df40af60bddadc078b4",
+    "file": "B-C1.png"
+  },
+  "BC2": {
+    "raw": "bc6f43bb1a83cccc07bc6e604fa1a9b2fd0f848f5b765c2a4986d1c0f100a91e",
+    "nativePNG": "32f18cbfcfc60a3c9d164eea8c4fb7f1855e0e2a63272444b9815ab8192f42c1",
+    "recoveredPNG": "e9f0a5767aa5db0e54e925eefcb39315eec2773f560d8f9f06ea61c6e2a1e0c3",
+    "file": "B-C2.png"
+  },
+  "BO1": {
+    "raw": "8be68849093018c6b3d546f8bd45a71b31d93c5475d1c103f1e6470089357f6a",
+    "nativePNG": "382365601c6ac7895cfabfd8270e3b0d28846d5e1491a3575c14e3658536e299",
+    "recoveredPNG": "3189800d061e118385ec3d20549eed69a499d9525529635a5d5e69114671f62c",
+    "file": "B.png"
+  },
+  "BO2": {
+    "raw": "d1225c4d714c28e2a220ed23a0d293cfb23b449be16fd328f49f67cde7afbf3b",
+    "nativePNG": "b112b3c088fae5265d94a766f0dac6a60289c916ff6a9986ac55bce32cd3fde2",
+    "recoveredPNG": "253dba4d11f6658d1cc19993ac8f7342d3b57da192ac4710fa68d6ebc2b79a14",
+    "file": "B-O2.png"
+  }
+}
