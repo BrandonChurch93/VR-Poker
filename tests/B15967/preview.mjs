@@ -46,6 +46,8 @@ assert.equal(heads.length, ticks + 1);
 assert(ticks > 0 && Number.isSafeInteger(ticks));
 const ended = visit.game.find(item => item.rows.some(row => row.kind === "hand_ended"));
 assert(ended && ended.state.tick <= finalTick);
+const handEndedAt = ended.rows.find(r => r.kind === "hand_ended").tick;
+assert.equal(ended.state.tick, handEndedAt + 1);
 assert(visit.input.some(row => row.type === "keydown" && row.trusted));
 assert(!events.some(row => row.id === "shop.under"));
 for (const [i, e] of events.entries()) {
@@ -55,7 +57,15 @@ for (const [i, e] of events.entries()) {
   for (const field of ["id","kind","at","source","gain","take","rate","loop","key","offsetTicks","fadeTicks"])
     assert(Object.hasOwn(e, field), "incomplete event " + i + " " + field);
 }
-let count = 0;
+// src/sound/system.ts init() calls stepBeds BEFORE stepping. The first
+// observation is independently cross-checked against the pre-seat snapshot.
+assert.equal(visit.beforeSit.tick, 0);
+assert.equal(visit.beforeSit.count, 4);
+assert(visit.beforeSit.ms <= heads[0].ms);
+assert.deepEqual(events.slice(0,4).map(e => e.id),
+  ["bed.room_tone","bed.fan_motor","bed.neon","bed.street"]);
+assert(events.slice(0,4).every(e => e.tick === 0 && e.action === "play" && e.loop));
+let count = visit.beforeSit.count;
 for (const [i, h] of heads.entries()) {
   assert.equal(h.tick, startTick + i);
   assert(Number.isFinite(h.ms) && (i === 0 || heads[i-1].ms <= h.ms));
@@ -117,7 +127,7 @@ const report = {
   limits:"Game ticks only. Fixed -Z listener, no live scheduling or decode delays. The line interval measures the entire speech bus including overlaps, not an isolated actor. No device, hearing or perceptual claim.",
   J, evidence, files, free, observer: digest("tests/B15967/preview.mjs"), config: digest("config/showcase.json"),
   publicManifest:digest("public/audio/manifest.json"), packagedManifest:visit.audioManifest, packIndex:visit.manifest,
-  meta, startTick, finalTick, handEndedAt:ended.state.tick, phase:"Entire recorded interval, not just hand 1",
+  meta, startTick, finalTick, handEndedAt, handEndedObservedAt:ended.state.tick, phase:"Entire recorded interval, not just hand 1",
   script:digest("script/lines.json"), lineCues,
   textBasis:"Joined only by ID to the public script, not transcription. Preview times from the mixer's file spans, not visible caption or phoneme timing; started snapshots can precede later cuts.",
   first:heads[0], last:heads.at(-1), headCount:heads.length, eventCount:events.length,
