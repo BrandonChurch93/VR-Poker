@@ -1,0 +1,379 @@
+item	npc	stage	kind	fixture_route	fixture_event	fixture_reply	fixture_gesture	history_key	history_base	usd	history_use	history_dispatch	history_answer	history_hand_end	history_next_turn	history_actual_stage	history_release_stage	coverage	extra_receipt	extra_observation	limit
+lighter	Sal	ante	aim	joined	use.lighter.flame.sal	started	-	90	F	10	direct	1071	action@1076	5540	-	ante	-	paid	-	-	lean not proof of palm
+lighter	Sal	deal	aim	short	use.lighter.flame.sal	started	-	90	F	10	direct	1510	action@1892	5540	-	deal	-	paid	-	-	lean not proof of palm
+lighter	Sal	before_draw	aim	joined	use.lighter.flame.sal	started	-	90	F	10	direct	1516	action@1892	5540	-	before_draw	-	paid	-	-	lean not proof of palm
+lighter	Sal	draw	aim	joined	use.lighter.flame.sal	started	-	90	F	10	direct	2622	action@2624	5860	-	draw	-	paid	-	-	lean not proof of palm
+lighter	Sal	after_draw	aim	joined	use.lighter.flame.sal	started	-	90	F	10	direct	3359	action@3436	5980	-	after_draw	-	paid	-	-	lean not proof of palm
+lighter	Sal	showdown	aim	short	use.lighter.flame.sal	started	-	90	F	10	direct	4272	action@4320	5628	-	showdown	-	paid	-	-	lean not proof of palm
+lighter	Sal	pot	aim	short	use.lighter.flame.sal	started	-	90	F	10	direct	4802	action@4804	5800	-	pot	-	paid	-	-	lean not proof of palm
+lighter	Vince	ante	aim	joined	use.lighter.flame.vince	started	cue	90	F	10	direct	1076	action@1080	5456	-	ante	-	paid	-	-	lean not proof of palm
+lighter	Vince	deal	aim	short	use.lighter.flame.vince	started	-	90	F	10	direct	1424	action@1428+palm_FAIL	5456	-	deal	-	paid	B15222	Q palm@1816 full	3 spent; historical palm red retained
+lighter	Vince	before_draw	aim	joined	use.lighter.flame.vince	started	cue	90	F	10	direct	1430	action@1432+palm_FAIL	5456	-	before_draw	-	paid	B15222	Q palm@1816 full	3 spent; historical palm red retained
+lighter	Vince	draw	aim	joined	use.lighter.flame.vince	started	cue	90	F	10	direct	2536	action@2540	5668	-	draw	-	paid	-	-	lean not proof of palm
+lighter	Vince	after_draw	aim	joined	use.lighter.flame.vince	started	cue	90	F	10	direct	3273	action@3276	5724	-	after_draw	-	paid	-	-	lean not proof of palm
+lighter	Vince	showdown	aim	short	use.lighter.flame.vince	started	-	90	F	10	direct	4186	action@4188	5372	-	showdown	-	paid	-	-	lean not proof of palm
+lighter	Vince	pot	aim	short	use.lighter.flame.vince	started	-	90	F	10	direct	4716	action@4720	5406	-	pot	-	paid	-	-	lean not proof of palm
+lighter	Donnie	ante	aim	joined	use.lighter.flame.donnie	no_moment	cue	90	F	10	direct	1071	action@1076	5540	-	ante	-	paid	-	-	lean not proof of palm
+lighter	Donnie	deal	aim	short	use.lighter.flame.donnie	no_moment	-	90	F	10	direct	1510	action@1512+palm_FAIL	5540	-	deal	-	paid	B15222	Q palm@1900 full	3 spent; historical palm red retained
+lighter	Donnie	before_draw	aim	joined	use.lighter.flame.donnie	no_moment	cue	90	F	10	direct	1516	action@1520	5540	-	before_draw	-	paid	-	-	lean not proof of palm
+lighter	Donnie	draw	aim	joined	use.lighter.flame.donnie	no_moment	cue	90	F	10	direct	2622	action@2624	5664	-	draw	-	paid	-	-	lean not proof of palm
+lighter	Donnie	after_draw	aim	joined	use.lighter.flame.donnie	no_moment	cue	90	F	10	direct	3359	action@3364+palm_FAIL	5720	-	after_draw	-	paid	B15222	Q palm@3364 full	3 spent; historical palm red retained
+lighter	Donnie	showdown	aim	short	use.lighter.flame.donnie	no_moment	-	90	F	10	direct	4272	action@4276+palm_FAIL	5768	-	showdown	-	paid	B15222	Q palm@4276 full	3 spent; historical palm red retained
+lighter	Donnie	pot	aim	short	use.lighter.flame.donnie	no_moment	-	90	F	10	direct	4802	action@4804	5540	-	pot	-	paid	-	-	lean not proof of palm
+whiskey_bottle	Sal	ante	aim	joined	hands.drink.sal	started	-	86	F	20	spill_long	1455	action@1460	6180	7438	ante	-	paid	-	-	proximity not jet
+whiskey_bottle	Sal	deal	aim	short	hands.drink.sal	started	-	86	F	20	spill_long	1784	action@2168	5880	7137	deal	-	paid	-	-	proximity not jet
+whiskey_bottle	Sal	before_draw	aim	joined	hands.drink.sal	started	-	86	F	20	spill_long	1785	action@2168	5880	7138	before_draw	-	paid	-	-	proximity not jet
+whiskey_bottle	Sal	draw	aim	joined	hands.drink.sal	started	-	86	F	20	spill_long	2891	action@2896	6056	7312	draw	-	paid	-	-	proximity not jet
+whiskey_bottle	Sal	after_draw	aim	joined	hands.drink.sal	started	-	86	F	20	spill_long	3628	action@3708	6136	7394	after_draw	-	paid	-	-	proximity not jet
+whiskey_bottle	Sal	showdown	aim	short	hands.drink.sal	started	-	86	F	20	spill_long	4541	action@4596	6136	7394	showdown	-	paid	-	-	proximity not jet
+whiskey_bottle	Sal	pot	aim	short	hands.drink.sal	started	-	86	F	20	spill_long	5071	action@5076	6148	7406	pot	-	paid	-	-	proximity not jet
+whiskey_bottle	Vince	ante	aim	joined	hands.drink.vince	started	-	86	F	20	spill_long	1455	-	5904	7162	ante	-	paid	-	-	proximity not jet
+whiskey_bottle	Vince	deal	aim	short	hands.drink.vince	started	-	86	F	20	spill	1784	-	5816	7071	deal	-	paid	-	-	proximity not jet
+whiskey_bottle	Vince	before_draw	aim	joined	hands.drink.vince	started	-	86	F	20	spill	1785	-	5816	7071	before_draw	-	paid	-	-	proximity not jet
+whiskey_bottle	Vince	draw	aim	joined	hands.drink.vince	started	-	86	F	20	spill_long	2891	-	5816	7071	draw	-	paid	-	-	proximity not jet
+whiskey_bottle	Vince	after_draw	aim	joined	hands.drink.vince	started	-	86	F	20	spill_long	3628	-	5892	7149	after_draw	-	paid	-	-	proximity not jet
+whiskey_bottle	Vince	showdown	aim	short	hands.drink.vince	started	-	86	F	20	spill_long	4541	-	5892	7149	showdown	-	paid	-	-	proximity not jet
+whiskey_bottle	Vince	pot	aim	short	hands.drink.vince	started	-	86	F	20	spill_long	5071	-	5766	7086	pot	-	paid	-	-	proximity not jet
+whiskey_bottle	Donnie	ante	aim	joined	hands.drink.donnie	started	cue	86	F	20	spill	1455	action@1460	5964	7219	ante	-	paid	-	-	proximity not jet
+whiskey_bottle	Donnie	deal	aim	short	hands.drink.donnie	started	-	86	F	20	spill	1784	action@1788	5816	7071	deal	-	paid	-	-	proximity not jet
+whiskey_bottle	Donnie	before_draw	aim	joined	hands.drink.donnie	started	cue	86	F	20	spill	1785	action@1788	5816	7071	before_draw	-	paid	-	-	proximity not jet
+whiskey_bottle	Donnie	draw	aim	joined	hands.drink.donnie	started	cue	86	F	20	spill	2891	action@2896	6040	7295	draw	-	paid	-	-	proximity not jet
+whiskey_bottle	Donnie	after_draw	aim	joined	hands.drink.donnie	started	cue	86	F	20	spill	3628	action@3632	6096	7351	after_draw	-	paid	-	-	proximity not jet
+whiskey_bottle	Donnie	showdown	aim	short	hands.drink.donnie	started	-	86	F	20	spill	4541	action@4544	6140	7396	showdown	-	paid	-	-	proximity not jet
+whiskey_bottle	Donnie	pot	aim	short	hands.drink.donnie	started	-	86	F	20	spill	5071	action@5076	5656	7052	pot	-	paid	-	-	proximity not jet
+glass	Sal	ante	aim	joined	hands.drink.sal	started	-	87	F	10	spill_long	1464	line@1595	6200	7458	ante	-	paid	-	-	proximity not jet
+glass	Sal	deal	aim	short	hands.drink.sal	started	-	87	F	10	spill_long	1836	line@1956	5932	7189	deal	-	paid	-	-	proximity not jet
+glass	Sal	before_draw	aim	joined	hands.drink.sal	started	-	87	F	10	spill_long	1837	line@1957	5932	7190	before_draw	-	paid	-	-	proximity not jet
+glass	Sal	draw	aim	joined	hands.drink.sal	started	-	87	F	10	spill_long	2943	line@3063	6108	7364	draw	-	paid	-	-	proximity not jet
+glass	Sal	after_draw	aim	joined	hands.drink.sal	started	-	87	F	10	spill_long	3680	line@3930	6188	7446	after_draw	-	paid	-	-	proximity not jet
+glass	Sal	showdown	aim	short	hands.drink.sal	started	-	87	F	10	spill_long	4593	line@4732	6188	7446	showdown	-	paid	-	-	proximity not jet
+glass	Sal	pot	aim	short	hands.drink.sal	started	-	87	F	10	spill_long	5123	line@5568	6200	7458	pot	-	paid	-	-	proximity not jet
+glass	Vince	ante	aim	joined	hands.drink.vince	started	-	87	F	10	spill_long	1464	line@1595	5884	7141	ante	-	paid	-	-	proximity not jet
+glass	Vince	deal	aim	short	hands.drink.vince	started	-	87	F	10	spill_long	1836	line@1956	5868	7123	deal	-	paid	-	-	proximity not jet
+glass	Vince	before_draw	aim	joined	hands.drink.vince	started	-	87	F	10	spill_long	1837	line@1957	5868	7123	before_draw	-	paid	-	-	proximity not jet
+glass	Vince	draw	aim	joined	hands.drink.vince	started	-	87	F	10	spill_long	2943	line@3063	5868	7123	draw	-	paid	-	-	proximity not jet
+glass	Vince	after_draw	aim	joined	hands.drink.vince	started	-	87	F	10	spill_long	3680	line@3930	5944	7201	after_draw	-	paid	-	-	proximity not jet
+glass	Vince	showdown	aim	short	hands.drink.vince	started	-	87	F	10	spill_long	4593	line@4732	5944	7201	showdown	-	paid	-	-	proximity not jet
+glass	Vince	pot	aim	short	hands.drink.vince	started	-	87	F	10	spill_long	5123	line@5568	5818	7138	pot	-	paid	-	-	proximity not jet
+glass	Donnie	ante	aim	joined	hands.drink.donnie	started	cue	87	F	10	spill	1464	code+line@1595	6016	7271	ante	-	paid	-	-	proximity not jet
+glass	Donnie	deal	aim	short	hands.drink.donnie	started	-	87	F	10	spill	1836	code+line@1837	5868	7123	deal	-	paid	-	-	proximity not jet
+glass	Donnie	before_draw	aim	joined	hands.drink.donnie	started	cue	87	F	10	spill	1837	code+line@1838	5868	7123	before_draw	-	paid	-	-	proximity not jet
+glass	Donnie	draw	aim	joined	hands.drink.donnie	started	cue	87	F	10	spill	2943	code+line@3044	6092	7347	draw	-	paid	-	-	proximity not jet
+glass	Donnie	after_draw	aim	joined	hands.drink.donnie	started	cue	87	F	10	spill	3680	code+line@3790	6148	7403	after_draw	-	paid	-	-	proximity not jet
+glass	Donnie	showdown	aim	short	hands.drink.donnie	started	-	87	F	10	spill	4593	code+line@4732	6192	7448	showdown	-	paid	-	-	proximity not jet
+glass	Donnie	pot	aim	short	hands.drink.donnie	started	-	87	F	10	spill	5123	code+line@5568	5708	7104	pot	-	paid	-	-	proximity not jet
+beer	Sal	ante	aim	joined	hands.drink.sal	started	-	67	F	10	spill_long	1446	-	6172	7429	ante	-	paid	-	-	proximity not jet
+beer	Sal	deal	aim	short	hands.drink.sal	started	-	67	F	10	spill_long	1804	-	5900	7157	deal	-	paid	-	-	proximity not jet
+beer	Sal	before_draw	aim	joined	hands.drink.sal	started	-	67	F	10	spill_long	1805	-	5900	7158	before_draw	-	paid	-	-	proximity not jet
+beer	Sal	draw	aim	joined	hands.drink.sal	started	-	67	F	10	spill_long	2911	-	6076	7332	draw	-	paid	-	-	proximity not jet
+beer	Sal	after_draw	aim	joined	hands.drink.sal	started	-	67	F	10	spill_long	3648	-	6156	7414	after_draw	-	paid	-	-	proximity not jet
+beer	Sal	showdown	aim	short	hands.drink.sal	started	-	67	F	10	spill_long	4561	-	6156	7414	showdown	-	paid	-	-	proximity not jet
+beer	Sal	pot	aim	short	hands.drink.sal	started	-	67	F	10	spill_long	5091	-	6168	7426	pot	-	paid	-	-	proximity not jet
+beer	Vince	ante	aim	joined	hands.drink.vince	started	-	67	F	10	spill_long	1446	-	5896	7153	ante	-	paid	-	-	proximity not jet
+beer	Vince	deal	aim	short	hands.drink.vince	started	-	67	F	10	spill_long	1804	-	5836	7091	deal	-	paid	-	-	proximity not jet
+beer	Vince	before_draw	aim	joined	hands.drink.vince	started	-	67	F	10	spill_long	1805	-	5836	7091	before_draw	-	paid	-	-	proximity not jet
+beer	Vince	draw	aim	joined	hands.drink.vince	started	-	67	F	10	spill_long	2911	-	5836	7091	draw	-	paid	-	-	proximity not jet
+beer	Vince	after_draw	aim	joined	hands.drink.vince	started	-	67	F	10	spill_long	3648	-	5912	7169	after_draw	-	paid	-	-	proximity not jet
+beer	Vince	showdown	aim	short	hands.drink.vince	started	-	67	F	10	spill_long	4561	-	5912	7169	showdown	-	paid	-	-	proximity not jet
+beer	Vince	pot	aim	short	hands.drink.vince	started	-	67	F	10	spill_long	5091	-	5786	7106	pot	-	paid	-	-	proximity not jet
+beer	Donnie	ante	aim	joined	hands.drink.donnie	started	cue	67	F	10	spill	1446	code	5944	7202	ante	-	paid	-	-	proximity not jet
+beer	Donnie	deal	aim	short	hands.drink.donnie	started	-	67	F	10	spill	1804	code	5836	7091	deal	-	paid	-	-	proximity not jet
+beer	Donnie	before_draw	aim	joined	hands.drink.donnie	started	cue	67	F	10	spill	1805	code	5836	7091	before_draw	-	paid	-	-	proximity not jet
+beer	Donnie	draw	aim	joined	hands.drink.donnie	started	cue	67	F	10	spill	2911	code	6060	7315	draw	-	paid	-	-	proximity not jet
+beer	Donnie	after_draw	aim	joined	hands.drink.donnie	started	cue	67	F	10	spill	3648	code	6116	7371	after_draw	-	paid	-	-	proximity not jet
+beer	Donnie	showdown	aim	short	hands.drink.donnie	started	-	67	F	10	spill	4561	code	6160	7416	showdown	-	paid	-	-	proximity not jet
+beer	Donnie	pot	aim	short	hands.drink.donnie	started	-	67	F	10	spill	5091	code	5676	7072	pot	-	paid	-	-	proximity not jet
+dice	Sal	ante	aim	joined	hands.throw.sal	no_moment	-	62	F	10	air_hit	1170	action@1172	5708	-	ante	-	paid	-	-	start not immediate flinch
+dice	Sal	deal	aim	short	hands.throw.sal	no_moment	-	65	F	10	air_hit	1332	action@1716	5364	-	deal	-	paid	-	-	start not immediate flinch
+dice	Sal	before_draw	aim	joined	hands.throw.sal	no_moment	-	65	F	10	air_hit	1506	action@1716	5460	-	before_draw	-	paid	-	-	start not immediate flinch
+dice	Sal	draw	aim	joined	hands.throw.sal	no_moment	-	65	F	10	air_hit	2612	action@2616	5564	-	draw	-	paid	-	-	start not immediate flinch
+dice	Sal	after_draw	aim	joined	hands.throw.sal	no_moment	-	65	F	10	air_hit	3349	action@3352	5608	-	after_draw	-	paid	-	-	start not immediate flinch
+dice	Sal	showdown	aim	short	hands.throw.sal	no_moment	-	65	F	10	air_hit	4262	action@4316	5204	-	showdown	-	paid	-	-	start not immediate flinch
+dice	Sal	pot	aim	short	hands.throw.sal	no_moment	-	65	F	10	air_hit	4792	action@4796	5364	-	pot	-	paid	-	-	start not immediate flinch
+dice	Vince	ante	aim	joined	hands.throw.vince	no_moment	cue	62	F	10	air_hit	1170	action@1172	5700	-	ante	-	paid	-	-	start not immediate flinch
+dice	Vince	deal	aim	short	hands.throw.vince	no_moment	-	65	F	10	air_hit	1332	action@1336	5364	-	deal	-	paid	-	-	start not immediate flinch
+dice	Vince	before_draw	aim	joined	hands.throw.vince	no_moment	cue	65	F	10	air_hit	1506	action@1508	5364	-	before_draw	-	paid	-	-	start not immediate flinch
+dice	Vince	draw	aim	joined	hands.throw.vince	no_moment	cue	65	F	10	air_hit	2612	action@2616	5520	-	draw	-	paid	-	-	start not immediate flinch
+dice	Vince	after_draw	aim	joined	hands.throw.vince	no_moment	-	65	F	10	air_hit	3349	action@3352	5452	-	after_draw	-	paid	-	-	start not immediate flinch
+dice	Vince	showdown	aim	short	hands.throw.vince	no_moment	-	65	F	10	air_hit	4262	action@4264	5304	-	showdown	-	paid	-	-	start not immediate flinch
+dice	Vince	pot	aim	short	hands.throw.vince	no_moment	-	65	F	10	air_hit	4792	action@4796	5364	-	pot	-	paid	-	-	start not immediate flinch
+dice	Donnie	ante	aim	joined	hands.throw.donnie	no_moment	cue	62	F	10	air_hit	1165	action@1168	5616	-	ante	-	paid	-	-	start not immediate flinch
+dice	Donnie	deal	aim	short	hands.throw.donnie	no_moment	-	65	F	10	air_hit	1332	action@1336	5364	-	deal	-	paid	-	-	start not immediate flinch
+dice	Donnie	before_draw	aim	joined	hands.throw.donnie	no_moment	cue	65	F	10	air_hit	1501	action@1504	5364	-	before_draw	-	paid	-	-	start not immediate flinch
+dice	Donnie	draw	aim	joined	hands.throw.donnie	no_moment	cue	65	F	10	air_hit	2607	action@2612	5464	-	draw	-	paid	-	-	start not immediate flinch
+dice	Donnie	after_draw	aim	joined	hands.throw.donnie	no_moment	cue	65	F	10	air_hit	3344	action@3348	5516	-	after_draw	-	paid	-	-	start not immediate flinch
+dice	Donnie	showdown	aim	short	hands.throw.donnie	no_moment	-	65	F	10	air_hit	4257	action@4324	5204	-	showdown	-	paid	-	-	start not immediate flinch
+dice	Donnie	pot	aim	short	hands.throw.donnie	no_moment	-	65	F	10	air_hit	4787	action@4792	5364	-	pot	-	paid	-	-	start not immediate flinch
+peanuts	Sal	ante	aim	joined	hands.peanut.sal	started	-	66	F	10	air_hit	1520	-	6028	-	ante	-	paid	-	-	extraction reach not proven
+peanuts	Sal	deal	aim	short	hands.peanut.sal	started	-	66	F	10	air_hit	1654	-	5684	-	deal	-	paid	-	-	extraction reach not proven
+peanuts	Sal	before_draw	aim	joined	hands.peanut.sal	started	-	66	F	10	air_hit	1822	-	5684	-	before_draw	-	paid	-	-	extraction reach not proven
+peanuts	Sal	draw	aim	joined	hands.peanut.sal	started	-	66	F	10	air_hit	2928	-	5980	-	draw	-	paid	-	-	extraction reach not proven
+peanuts	Sal	after_draw	aim	joined	hands.peanut.sal	started	-	66	F	10	air_hit	3665	-	5876	-	after_draw	-	paid	-	-	extraction reach not proven
+peanuts	Sal	showdown	aim	short	hands.peanut.sal	started	-	66	F	10	air_hit	4578	-	5704	-	showdown	-	paid	-	-	extraction reach not proven
+peanuts	Sal	pot	aim	short	hands.peanut.sal	started	-	66	F	10	air_hit	5108	-	5704	-	pot	-	paid	-	-	extraction reach not proven
+peanuts	Vince	ante	aim	joined	hands.peanut.vince	started	-	66	F	10	air_hit	1520	-	5852	-	ante	-	paid	-	-	extraction reach not proven
+peanuts	Vince	deal	aim	short	hands.peanut.vince	started	-	66	F	10	air_hit	1654	-	5684	-	deal	-	paid	-	-	extraction reach not proven
+peanuts	Vince	before_draw	aim	joined	hands.peanut.vince	started	-	66	F	10	air_hit	1822	-	5684	-	before_draw	-	paid	-	-	extraction reach not proven
+peanuts	Vince	draw	aim	joined	hands.peanut.vince	started	-	66	F	10	air_hit	2928	-	5840	-	draw	-	paid	-	-	extraction reach not proven
+peanuts	Vince	after_draw	aim	joined	hands.peanut.vince	started	-	66	F	10	air_hit	3665	-	5684	-	after_draw	-	paid	-	-	extraction reach not proven
+peanuts	Vince	showdown	aim	short	hands.peanut.vince	started	-	66	F	10	air_hit	4578	-	5524	-	showdown	-	paid	-	-	extraction reach not proven
+peanuts	Vince	pot	aim	short	hands.peanut.vince	started	-	66	F	10	air_hit	5108	-	5524	-	pot	-	paid	-	-	extraction reach not proven
+peanuts	Donnie	ante	aim	joined	hands.peanut.donnie	started	-	66	F	10	air_hit	1520	-	5864	-	ante	-	paid	-	-	extraction reach not proven
+peanuts	Donnie	deal	aim	short	hands.peanut.donnie	started	-	66	F	10	air_hit	1654	-	5684	-	deal	-	paid	-	-	extraction reach not proven
+peanuts	Donnie	before_draw	aim	joined	hands.peanut.donnie	started	-	66	F	10	air_hit	1822	-	5684	-	before_draw	-	paid	-	-	extraction reach not proven
+peanuts	Donnie	draw	aim	joined	hands.peanut.donnie	started	-	66	F	10	air_hit	2928	-	5844	-	draw	-	paid	-	-	extraction reach not proven
+peanuts	Donnie	after_draw	aim	joined	hands.peanut.donnie	started	-	66	F	10	air_hit	3665	-	5880	-	after_draw	-	paid	-	-	extraction reach not proven
+peanuts	Donnie	showdown	aim	short	hands.peanut.donnie	started	-	66	F	10	air_hit	4578	-	5524	-	showdown	-	paid	-	-	extraction reach not proven
+peanuts	Donnie	pot	aim	short	hands.peanut.donnie	started	-	66	F	10	air_hit	5108	-	5524	-	pot	-	paid	-	-	extraction reach not proven
+darts	Sal	ante	aim	joined	use.darts.hit.sal	started	-	109	F	20	air_caught	1196	line@1254	5936	7191	ante	ante	paid	-	-	hit and line not catch motion
+darts	Sal	deal	aim	short	use.darts.hit.sal	started	-	109	F	20	air_caught_release_only	1668	line@1669	5680	6937	before_draw	deal	miss	B15257	Q hit@1651 before_draw; 3 spent	missing deal; no retry
+darts	Sal	before_draw	aim	joined	use.darts.hit.sal	started	-	109	F	20	air_caught	1672	line@1673	5680	6937	before_draw	before_draw	paid	-	-	hit and line not catch motion
+darts	Sal	draw	aim	joined	use.darts.hit.sal	started	-	109	F	20	air_caught	2778	line@2858	5760	7018	draw	draw	paid	-	-	hit and line not catch motion
+darts	Sal	after_draw	aim	joined	use.darts.hit.sal	started	-	109	F	20	air_caught	3515	line@3604	5876	7131	after_draw	after_draw	paid	-	-	hit and line not catch motion
+darts	Sal	showdown	aim	short	use.darts.hit.sal	started	-	109	F	20	air_caught	4429	line@4546	5864	7119	showdown	showdown	paid	-	-	hit and line not catch motion
+darts	Sal	pot	aim	short	use.darts.hit.sal	started	-	109	F	20	air_caught	4960	line@5382	5876	7131	pot	pot	paid	-	-	hit and line not catch motion
+darts	Vince	ante	aim	joined	use.darts.hit.vince	started	-	109	F	20	air_caught	1196	line@1254	5680	6937	ante	ante	paid	-	-	hit and line not catch motion
+darts	Vince	deal	aim	short	use.darts.hit.vince	started	-	109	F	20	air_caught_release_only	1668	line@1713	5680	6937	before_draw	deal	paid	B15257	Q hit@1650 catch@1651 line@1696 end@5680 next@6937	palm not caught visually; 3 spent
+darts	Vince	before_draw	aim	joined	use.darts.hit.vince	started	-	109	F	20	air_caught	1672	line@1717	5680	6937	before_draw	before_draw	paid	-	-	hit and line not catch motion
+darts	Vince	draw	aim	joined	use.darts.hit.vince	started	-	109	F	20	air_caught	2778	line@2858	5680	6937	draw	draw	paid	-	-	hit and line not catch motion
+darts	Vince	after_draw	aim	joined	use.darts.hit.vince	started	-	109	F	20	air_caught	3516	line@3604	5724	6982	after_draw	after_draw	paid	-	-	hit and line not catch motion
+darts	Vince	showdown	aim	short	use.darts.hit.vince	started	-	109	F	20	air_caught	4428	line@4546	5760	7015	showdown	showdown	paid	-	-	hit and line not catch motion
+darts	Vince	pot	aim	short	use.darts.hit.vince	started	-	109	F	20	air_caught	4959	line@5382	5632	6952	pot	pot	paid	-	-	hit and line not catch motion
+darts	Donnie	ante	aim	joined	use.darts.hit.donnie	started	-	109	F	20	air_bounce	1196	line@1254	5664	6919	ante	ante	paid	-	-	hit and line not catch motion
+darts	Donnie	deal	aim	short	use.darts.hit.donnie	started	-	109	F	20	air_bounce_release_only	1668	line@1669	5680	6937	before_draw	deal	paid	B15257	Q hit@1650 bounce@1650 line@1651 end@5680 next@6937	lean@1651; 3 spent
+darts	Donnie	before_draw	aim	joined	use.darts.hit.donnie	started	-	109	F	20	air_bounce	1672	line@1673	5680	6937	before_draw	before_draw	paid	-	-	hit and line not catch motion
+darts	Donnie	draw	aim	joined	use.darts.hit.donnie	started	-	109	F	20	air_bounce	2778	line@2858	5820	7076	draw	draw	paid	-	-	hit and line not catch motion
+darts	Donnie	after_draw	aim	joined	use.darts.hit.donnie	started	-	109	F	20	air_bounce	3515	line@3604	5876	7132	after_draw	after_draw	paid	-	-	hit and line not catch motion
+darts	Donnie	showdown	aim	short	use.darts.hit.donnie	started	-	109	F	20	air_bounce	4428	line@4546	5920	7177	showdown	showdown	paid	-	-	hit and line not catch motion
+darts	Donnie	pot	aim	short	use.darts.hit.donnie	started	-	109	F	20	air_bounce	4956	line@5382	5520	7102	pot	pot	paid	-	-	hit and line not catch motion
+ball	Sal	ante	aim	joined	use.ball.hit.sal	no_moment	-	70	F	10	air_hit	1202	action@1240	5600	-	ante	-	paid	-	-	hit not complete return
+ball	Sal	deal	aim	short	use.ball.hit.sal	no_moment	-	70	F	10	air_head_pad	1298	action@1680	5328	-	deal	-	paid	-	-	extra 30 mm classification; subtype red retained
+ball	Sal	before_draw	aim	joined	use.ball.hit.sal	no_moment	-	70	F	10	air_head_pad	1504	action@1680	5364	-	before_draw	-	paid	-	-	extra 30 mm classification; subtype red retained
+ball	Sal	draw	aim	joined	use.ball.hit.sal	no_moment	-	70	F	10	air_hit	2610	action@2692	5328	-	draw	-	paid	-	-	hit not complete return
+ball	Sal	after_draw	aim	joined	use.ball.hit.sal	no_moment	-	70	F	10	air_hit	3347	action@3352	5328	-	after_draw	-	paid	-	-	hit not complete return
+ball	Sal	showdown	aim	short	use.ball.hit.sal	no_moment	-	70	F	10	air_hit	4260	action@4316	5336	-	showdown	-	paid	-	-	hit not complete return
+ball	Sal	pot	aim	short	use.ball.hit.sal	no_moment	-	70	F	10	air_hit	4790	action@4792	5328	-	pot	-	paid	-	-	hit not complete return
+ball	Vince	ante	aim	joined	use.ball.hit.vince	no_moment	cue	70	F	10	air_catch	1202	action@1204	5600	-	ante	-	paid	-	-	hit not complete return
+ball	Vince	deal	aim	short	use.ball.hit.vince	no_moment	-	70	F	10	air_catch	1299	action@1304	5328	-	deal	-	paid	-	-	hit not complete return
+ball	Vince	before_draw	aim	joined	use.ball.hit.vince	no_moment	cue	70	F	10	air_catch	1504	action@1508	5328	-	before_draw	-	paid	-	-	hit not complete return
+ball	Vince	draw	aim	joined	use.ball.hit.vince	no_moment	cue	70	F	10	air_catch	2610	action@2612	5420	-	draw	-	paid	-	-	hit not complete return
+ball	Vince	after_draw	aim	joined	use.ball.hit.vince	no_moment	-	70	F	10	air_catch	3347	action@3352	5408	-	after_draw	-	paid	-	-	hit not complete return
+ball	Vince	showdown	aim	short	use.ball.hit.vince	no_moment	-	70	F	10	air_catch	4260	action@4264	5286	-	showdown	-	paid	-	-	hit not complete return
+ball	Vince	pot	aim	short	use.ball.hit.vince	no_moment	-	70	F	10	air_catch	4790	action@4792	5280	-	pot	-	paid	-	-	hit not complete return
+ball	Donnie	ante	aim	joined	use.ball.hit.donnie	no_moment	cue	70	F	10	air_catch	1195	action@1200	5676	-	ante	-	paid	-	-	hit not complete return
+ball	Donnie	deal	aim	short	use.ball.hit.donnie	no_moment	-	70	F	10	air_catch	1299	action@1304	5328	-	deal	-	paid	-	-	hit not complete return
+ball	Donnie	before_draw	aim	joined	use.ball.hit.donnie	no_moment	cue	70	F	10	air_catch	1497	action@1500	5328	-	before_draw	-	paid	-	-	hit not complete return
+ball	Donnie	draw	aim	joined	use.ball.hit.donnie	no_moment	cue	70	F	10	air_catch	2603	action@2708	5528	-	draw	-	paid	-	-	hit not complete return
+ball	Donnie	after_draw	aim	joined	use.ball.hit.donnie	no_moment	cue	70	F	10	air_catch	3340	action@3344	5584	-	after_draw	-	paid	-	-	hit not complete return
+ball	Donnie	showdown	aim	short	use.ball.hit.donnie	no_moment	-	70	F	10	air_hit	4252	action@4288	5328	-	showdown	-	paid	-	-	hit not complete return
+ball	Donnie	pot	aim	short	use.ball.hit.donnie	no_moment	-	70	F	10	air_catch	4783	action@4788	5168	-	pot	-	paid	-	-	hit not complete return
+quarters	Sal	ante	aim	joined	use.quarters.hit.sal	no_moment	-	82	F	10	air_hit	1502	action@1504	5836	-	ante	-	paid	-	-	single coin not collection
+quarters	Sal	deal	aim	short	use.quarters.hit.sal	no_moment	-	82	F	10	air_hit	1576	action@1960	5608	-	deal	-	paid	-	-	single coin not collection
+quarters	Sal	before_draw	aim	joined	use.quarters.hit.sal	no_moment	-	82	F	10	air_hit	1804	action@1960	5608	-	before_draw	-	paid	-	-	single coin not collection
+quarters	Sal	draw	aim	joined	use.quarters.hit.sal	no_moment	-	82	F	10	air_hit	2910	action@2992	5608	-	draw	-	paid	-	-	single coin not collection
+quarters	Sal	after_draw	aim	joined	use.quarters.hit.sal	no_moment	-	82	F	10	air_hit	3647	action@3652	5608	-	after_draw	-	paid	-	-	single coin not collection
+quarters	Sal	showdown	aim	short	use.quarters.hit.sal	no_moment	-	82	F	10	air_hit	4560	action@4616	5636	-	showdown	-	paid	-	-	single coin not collection
+quarters	Sal	pot	aim	short	use.quarters.hit.sal	no_moment	-	82	F	10	air_hit	5090	action@5092	5608	-	pot	-	paid	-	-	single coin not collection
+quarters	Vince	ante	aim	joined	use.quarters.hit.vince	no_moment	cue	82	F	10	air_hit	1502	action@1504	5836	-	ante	-	paid	-	-	single coin not collection
+quarters	Vince	deal	aim	short	use.quarters.hit.vince	no_moment	-	82	F	10	air_hit	1576	action@1580	5608	-	deal	-	paid	-	-	single coin not collection
+quarters	Vince	before_draw	aim	joined	use.quarters.hit.vince	no_moment	cue	82	F	10	air_hit	1804	action@1808	5608	-	before_draw	-	paid	-	-	single coin not collection
+quarters	Vince	draw	aim	joined	use.quarters.hit.vince	no_moment	cue	82	F	10	air_hit	2910	action@2912	5608	-	draw	-	paid	-	-	single coin not collection
+quarters	Vince	after_draw	aim	joined	use.quarters.hit.vince	no_moment	-	82	F	10	air_hit	3647	action@3652	5608	-	after_draw	-	paid	-	-	single coin not collection
+quarters	Vince	showdown	aim	short	use.quarters.hit.vince	no_moment	-	82	F	10	air_hit	4560	action@4564	5636	-	showdown	-	paid	-	-	single coin not collection
+quarters	Vince	pot	aim	short	use.quarters.hit.vince	no_moment	-	82	F	10	air_hit	5090	action@5092	5608	-	pot	-	paid	-	-	single coin not collection
+quarters	Donnie	ante	aim	joined	use.quarters.hit.donnie	started	-	82	F	10	air_hit	1502	action@1504	5836	-	ante	-	paid	-	-	single coin not collection
+quarters	Donnie	deal	aim	short	use.quarters.hit.donnie	started	-	82	F	10	air_hit	1576	action@1580	5608	-	deal	-	paid	-	-	single coin not collection
+quarters	Donnie	before_draw	aim	joined	use.quarters.hit.donnie	started	-	82	F	10	air_hit	1804	action@1808	5608	-	before_draw	-	paid	-	-	single coin not collection
+quarters	Donnie	draw	aim	joined	use.quarters.hit.donnie	started	-	82	F	10	air_hit	2910	action@2988	5732	-	draw	-	paid	-	-	single coin not collection
+quarters	Donnie	after_draw	aim	joined	use.quarters.hit.donnie	started	-	82	F	10	air_hit	3647	action@3652	5788	-	after_draw	-	paid	-	-	single coin not collection
+quarters	Donnie	showdown	aim	short	use.quarters.hit.donnie	started	-	82	F	10	air_hit	4560	action@4564	5728	-	showdown	-	paid	-	-	single coin not collection
+quarters	Donnie	pot	aim	short	use.quarters.hit.donnie	started	-	82	F	10	air_hit	5090	action@5092	5448	-	pot	-	paid	-	-	single coin not collection
+camera	Sal	ante	aim	joined	use.camera.shot.sal	started	-	54	F	40	direct	1422	-	6172	7430	ante	-	paid	-	-	flash not completed pose
+camera	Sal	deal	aim	short	use.camera.shot.sal	started	-	54	F	40	direct	1845	-	5876	7132	deal	-	paid	-	-	flash not completed pose
+camera	Sal	before_draw	aim	joined	use.camera.shot.sal	started	-	54	F	40	direct	1846	-	5876	7132	before_draw	-	paid	-	-	flash not completed pose
+camera	Sal	draw	aim	joined	use.camera.shot.sal	started	-	54	F	40	direct	2952	-	6060	7317	draw	-	paid	-	-	flash not completed pose
+camera	Sal	after_draw	aim	joined	use.camera.shot.sal	started	-	54	F	40	direct	3689	-	6172	7430	after_draw	-	paid	-	-	flash not completed pose
+camera	Sal	showdown	aim	short	use.camera.shot.sal	started	-	54	F	40	direct	4602	-	6160	7418	showdown	-	paid	-	-	flash not completed pose
+camera	Sal	pot	aim	short	use.camera.shot.sal	started	-	54	F	40	direct	5132	-	6172	7430	pot	-	paid	-	-	flash not completed pose
+camera	Vince	ante	aim	joined	use.camera.shot.vince	started	cue	54	F	40	direct	1422	-	5876	7132	ante	-	paid	-	-	flash not completed pose
+camera	Vince	deal	aim	short	use.camera.shot.vince	started	-	54	F	40	direct	1845	-	5876	7132	deal	-	paid	-	-	flash not completed pose
+camera	Vince	before_draw	aim	joined	use.camera.shot.vince	started	cue	54	F	40	direct	1846	-	5876	7132	before_draw	-	paid	-	-	flash not completed pose
+camera	Vince	draw	aim	joined	use.camera.shot.vince	started	cue	54	F	40	direct	2952	-	5876	7132	draw	-	paid	-	-	flash not completed pose
+camera	Vince	after_draw	aim	joined	use.camera.shot.vince	started	-	54	F	40	direct	3689	-	5936	7193	after_draw	-	paid	-	-	flash not completed pose
+camera	Vince	showdown	aim	short	use.camera.shot.vince	started	-	54	F	40	direct	4602	-	5968	7226	showdown	-	paid	-	-	flash not completed pose
+camera	Vince	pot	aim	short	use.camera.shot.vince	started	-	54	F	40	direct	5132	-	5843	7163	pot	-	paid	-	-	flash not completed pose
+camera	Donnie	ante	aim	joined	use.camera.shot.donnie	started	cue	54	F	40	direct	1422	-	5932	7190	ante	-	paid	-	-	flash not completed pose
+camera	Donnie	deal	aim	short	use.camera.shot.donnie	started	-	54	F	40	direct	1845	-	5876	7132	deal	-	paid	-	-	flash not completed pose
+camera	Donnie	before_draw	aim	joined	use.camera.shot.donnie	started	cue	54	F	40	direct	1846	-	5876	7132	before_draw	-	paid	-	-	flash not completed pose
+camera	Donnie	draw	aim	joined	use.camera.shot.donnie	started	cue	54	F	40	direct	2952	-	6008	7266	draw	-	paid	-	-	flash not completed pose
+camera	Donnie	after_draw	aim	joined	use.camera.shot.donnie	started	-	54	F	40	direct	3689	-	6064	7322	after_draw	-	paid	-	-	flash not completed pose
+camera	Donnie	showdown	aim	short	use.camera.shot.donnie	started	-	54	F	40	direct	4602	-	6112	7367	showdown	-	paid	-	-	flash not completed pose
+camera	Donnie	pot	aim	short	use.camera.shot.donnie	started	-	54	F	40	direct	5132	-	5716	7292	pot	-	paid	B15245	Q snap@5992 gesture@5996 line@6103 end@6116 next@7731	flash not completed pose
+boombox	Sal	ante	room	room	na	na	na	room88	F	50	room_play	1185	na	5664	-	ante	-	shared	-	-	shared play; not eject
+boombox	Sal	deal	room	room	na	na	na	room88	F	50	room_play	1506	na	5536	-	deal	-	shared	-	-	shared play; not eject
+boombox	Sal	before_draw	room	room	na	na	na	room88	F	50	room_play	1599	na	5592	-	before_draw	-	shared	-	-	shared play; not eject
+boombox	Sal	draw	room	room	na	na	na	room88	F	50	room_play	2705	na	5756	-	draw	-	shared	-	-	shared play; not eject
+boombox	Sal	after_draw	room	room	na	na	na	room88	F	50	room_play	3442	na	5804	-	after_draw	-	shared	-	-	shared play; not eject
+boombox	Sal	showdown	room	room	na	na	na	room88	F	50	room_play	4355	na	5859	-	showdown	-	shared	-	-	shared play; not eject
+boombox	Sal	pot	room	room	na	na	na	room88	F	50	room_play	4885	na	5376	-	pot	-	shared	-	-	shared play; not eject
+boombox	Vince	ante	room	room	na	na	na	room88	F	50	room_play	1185	na	5664	-	ante	-	shared	-	-	shared play; not eject
+boombox	Vince	deal	room	room	na	na	na	room88	F	50	room_play	1506	na	5536	-	deal	-	shared	-	-	shared play; not eject
+boombox	Vince	before_draw	room	room	na	na	na	room88	F	50	room_play	1599	na	5592	-	before_draw	-	shared	-	-	shared play; not eject
+boombox	Vince	draw	room	room	na	na	na	room88	F	50	room_play	2705	na	5756	-	draw	-	shared	-	-	shared play; not eject
+boombox	Vince	after_draw	room	room	na	na	na	room88	F	50	room_play	3442	na	5804	-	after_draw	-	shared	-	-	shared play; not eject
+boombox	Vince	showdown	room	room	na	na	na	room88	F	50	room_play	4355	na	5859	-	showdown	-	shared	-	-	shared play; not eject
+boombox	Vince	pot	room	room	na	na	na	room88	F	50	room_play	4885	na	5376	-	pot	-	shared	-	-	shared play; not eject
+boombox	Donnie	ante	room	room	na	na	na	room88	F	50	room_play	1185	na	5664	-	ante	-	shared	-	-	shared play; not eject
+boombox	Donnie	deal	room	room	na	na	na	room88	F	50	room_play	1506	na	5536	-	deal	-	shared	-	-	shared play; not eject
+boombox	Donnie	before_draw	room	room	na	na	na	room88	F	50	room_play	1599	na	5592	-	before_draw	-	shared	-	-	shared play; not eject
+boombox	Donnie	draw	room	room	na	na	na	room88	F	50	room_play	2705	na	5756	-	draw	-	shared	-	-	shared play; not eject
+boombox	Donnie	after_draw	room	room	na	na	na	room88	F	50	room_play	3442	na	5804	-	after_draw	-	shared	-	-	shared play; not eject
+boombox	Donnie	showdown	room	room	na	na	na	room88	F	50	room_play	4355	na	5859	-	showdown	-	shared	-	-	shared play; not eject
+boombox	Donnie	pot	room	room	na	na	na	room88	F	50	room_play	4885	na	5376	-	pot	-	shared	-	-	shared play; not eject
+hairspray	Sal	ante	aim	joined	use.hairspray.spray.sal	started	-	61	F	20	direct	1428	-	5900	7157	ante	-	paid	-	-	plain spray; not fire
+hairspray	Sal	deal	aim	short	use.hairspray.spray.sal	started	-	61	F	20	direct	1778	-	5808	7065	deal	-	paid	-	-	plain spray; not fire
+hairspray	Sal	before_draw	aim	joined	use.hairspray.spray.sal	started	-	61	F	20	direct	1779	-	5808	7065	before_draw	-	paid	-	-	plain spray; not fire
+hairspray	Sal	draw	aim	joined	use.hairspray.spray.sal	started	-	61	F	20	direct	2885	-	5844	7102	draw	-	paid	-	-	plain spray; not fire
+hairspray	Sal	after_draw	aim	joined	use.hairspray.spray.sal	started	-	61	F	20	direct	3622	-	5960	7215	after_draw	-	paid	-	-	plain spray; not fire
+hairspray	Sal	showdown	aim	short	use.hairspray.spray.sal	started	-	61	F	20	direct	4535	-	5948	7203	showdown	-	paid	-	-	plain spray; not fire
+hairspray	Sal	pot	aim	short	use.hairspray.spray.sal	started	-	61	F	20	direct	5065	-	5960	7215	pot	-	paid	-	-	plain spray; not fire
+hairspray	Vince	ante	aim	joined	use.hairspray.spray.vince	no_moment	cue	61	F	20	direct	1428	-	5808	7065	ante	-	paid	-	-	plain spray; not fire
+hairspray	Vince	deal	aim	short	use.hairspray.spray.vince	no_moment	-	61	F	20	direct	1778	-	5808	7065	deal	-	paid	-	-	plain spray; not fire
+hairspray	Vince	before_draw	aim	joined	use.hairspray.spray.vince	no_moment	cue	61	F	20	direct	1779	-	5808	7065	before_draw	-	paid	-	-	plain spray; not fire
+hairspray	Vince	draw	aim	joined	use.hairspray.spray.vince	no_moment	-	61	F	20	direct	2885	-	5808	7065	draw	-	paid	-	-	plain spray; not fire
+hairspray	Vince	after_draw	aim	joined	use.hairspray.spray.vince	no_moment	cue	61	F	20	direct	3622	-	5808	7065	after_draw	-	paid	-	-	plain spray; not fire
+hairspray	Vince	showdown	aim	short	use.hairspray.spray.vince	no_moment	-	61	F	20	direct	4535	-	5808	7065	showdown	-	paid	-	-	plain spray; not fire
+hairspray	Vince	pot	aim	short	use.hairspray.spray.vince	no_moment	-	61	F	20	direct	5065	-	5808	7065	pot	-	paid	-	-	plain spray; not fire
+hairspray	Donnie	ante	aim	joined	use.hairspray.spray.donnie	started	cue	61	F	20	direct	1428	-	5808	7065	ante	-	paid	-	-	plain spray; not fire
+hairspray	Donnie	deal	aim	short	use.hairspray.spray.donnie	started	-	61	F	20	direct	1778	-	5808	7065	deal	-	paid	-	-	plain spray; not fire
+hairspray	Donnie	before_draw	aim	joined	use.hairspray.spray.donnie	started	cue	61	F	20	direct	1779	-	5808	7065	before_draw	-	paid	-	-	plain spray; not fire
+hairspray	Donnie	draw	aim	joined	use.hairspray.spray.donnie	started	cue	61	F	20	direct	2885	-	5944	7199	draw	-	paid	-	-	plain spray; not fire
+hairspray	Donnie	after_draw	aim	joined	use.hairspray.spray.donnie	started	cue	61	F	20	direct	3622	-	6000	7255	after_draw	-	paid	-	-	plain spray; not fire
+hairspray	Donnie	showdown	aim	short	use.hairspray.spray.donnie	started	-	61	F	20	direct	4535	-	6044	7300	showdown	-	paid	-	-	plain spray; not fire
+hairspray	Donnie	pot	aim	short	use.hairspray.spray.donnie	started	-	61	F	20	direct	5065	-	5648	7225	pot	-	paid	-	-	plain spray; not fire
+flare	Sal	ante	room	room	na	na	na	room101	F	20	room_strike	1362	room_lines_3	6164	-	ante	-	shared	-	-	shared strike; not burnout
+flare	Sal	deal	room	room	na	na	na	room101	F	20	room_strike	1663	room_lines_3	6012	-	deal	-	shared	-	-	shared strike; not burnout
+flare	Sal	before_draw	room	room	na	na	na	room101	F	20	room_strike	1664	room_lines_3	6012	-	before_draw	-	shared	-	-	shared strike; not burnout
+flare	Sal	draw	room	room	na	na	na	room101	F	20	room_strike	2916	room_lines_3	6272	-	draw	-	shared	-	-	shared strike; not burnout
+flare	Sal	after_draw	room	room	na	na	na	room101	F	20	room_strike	3670	room_lines_3	6412	-	after_draw	-	shared	-	-	shared strike; not burnout
+flare	Sal	showdown	room	room	na	na	na	room101	F	20	room_strike	4481	room_lines_3	6260	-	showdown	-	shared	-	-	shared strike; not burnout
+flare	Sal	pot	room	room	na	na	na	room101	F	20	room_strike	5005	room_lines_3	5896	-	pot	-	shared	-	-	shared strike; not burnout
+flare	Vince	ante	room	room	na	na	na	room101	F	20	room_strike	1362	room_lines_3	6164	-	ante	-	shared	-	-	shared strike; not burnout
+flare	Vince	deal	room	room	na	na	na	room101	F	20	room_strike	1663	room_lines_3	6012	-	deal	-	shared	-	-	shared strike; not burnout
+flare	Vince	before_draw	room	room	na	na	na	room101	F	20	room_strike	1664	room_lines_3	6012	-	before_draw	-	shared	-	-	shared strike; not burnout
+flare	Vince	draw	room	room	na	na	na	room101	F	20	room_strike	2916	room_lines_3	6272	-	draw	-	shared	-	-	shared strike; not burnout
+flare	Vince	after_draw	room	room	na	na	na	room101	F	20	room_strike	3670	room_lines_3	6412	-	after_draw	-	shared	-	-	shared strike; not burnout
+flare	Vince	showdown	room	room	na	na	na	room101	F	20	room_strike	4481	room_lines_3	6260	-	showdown	-	shared	-	-	shared strike; not burnout
+flare	Vince	pot	room	room	na	na	na	room101	F	20	room_strike	5005	room_lines_3	5896	-	pot	-	shared	-	-	shared strike; not burnout
+flare	Donnie	ante	room	room	na	na	na	room101	F	20	room_strike	1362	room_lines_3	6164	-	ante	-	shared	-	-	shared strike; not burnout
+flare	Donnie	deal	room	room	na	na	na	room101	F	20	room_strike	1663	room_lines_3	6012	-	deal	-	shared	-	-	shared strike; not burnout
+flare	Donnie	before_draw	room	room	na	na	na	room101	F	20	room_strike	1664	room_lines_3	6012	-	before_draw	-	shared	-	-	shared strike; not burnout
+flare	Donnie	draw	room	room	na	na	na	room101	F	20	room_strike	2916	room_lines_3	6272	-	draw	-	shared	-	-	shared strike; not burnout
+flare	Donnie	after_draw	room	room	na	na	na	room101	F	20	room_strike	3670	room_lines_3	6412	-	after_draw	-	shared	-	-	shared strike; not burnout
+flare	Donnie	showdown	room	room	na	na	na	room101	F	20	room_strike	4481	room_lines_3	6260	-	showdown	-	shared	-	-	shared strike; not burnout
+flare	Donnie	pot	room	room	na	na	na	room101	F	20	room_strike	5005	room_lines_3	5896	-	pot	-	shared	-	-	shared strike; not burnout
+firecrackers	Sal	ante	aim	joined	use.firecrackers.single.sal	no_moment	-	110	J	20	pull_catch_air_hit	1288	action@1292	5684	-	ante	ante	paid	-	-	unlit single; not lit string
+firecrackers	Sal	deal	aim	short	use.firecrackers.single.sal	no_moment	-	110	J	20	pull_catch_air_hit	1517	action@1900	5548	-	deal	ante	paid	-	-	unlit single; not lit string
+firecrackers	Sal	before_draw	aim	joined	use.firecrackers.single.sal	no_moment	-	110	J	20	pull_catch_air_hit	1593	action@1900	5548	-	before_draw	before_draw	paid	-	-	unlit single; not lit string
+firecrackers	Sal	draw	aim	joined	use.firecrackers.single.sal	no_moment	-	110	J	20	pull_catch_air_hit	2699	action@2704	5548	-	draw	draw	paid	-	-	unlit single; not lit string
+firecrackers	Sal	after_draw	aim	joined	use.firecrackers.single.sal	no_moment	-	110	J	20	pull_catch_air_hit	3436	action@3444	5548	-	after_draw	after_draw	paid	-	-	unlit single; not lit string
+firecrackers	Sal	showdown	aim	short	use.firecrackers.single.sal	no_moment	-	110	J	20	pull_catch_air_hit	4349	action@4352	5548	-	showdown	showdown	paid	-	-	unlit single; not lit string
+firecrackers	Sal	pot	aim	short	use.firecrackers.single.sal	no_moment	-	110	J	20	pull_catch_air_hit	4879	action@4884	5548	-	pot	pot	paid	-	-	unlit single; not lit string
+firecrackers	Vince	ante	aim	joined	use.firecrackers.single.vince	no_moment	cue	110	J	20	pull_catch_air_hit	1288	action@1292	5684	-	ante	ante	paid	-	-	unlit single; not lit string
+firecrackers	Vince	deal	aim	short	use.firecrackers.single.vince	no_moment	-	110	J	20	pull_catch_air_hit	1517	action@1520	5548	-	deal	ante	paid	-	-	unlit single; not lit string
+firecrackers	Vince	before_draw	aim	joined	use.firecrackers.single.vince	no_moment	cue	110	J	20	pull_catch_air_hit	1593	action@1596	5548	-	before_draw	before_draw	paid	-	-	unlit single; not lit string
+firecrackers	Vince	draw	aim	joined	use.firecrackers.single.vince	no_moment	-	110	J	20	pull_catch_air_hit	2699	action@2704	5548	-	draw	draw	paid	-	-	unlit single; not lit string
+firecrackers	Vince	after_draw	aim	joined	use.firecrackers.single.vince	no_moment	-	110	J	20	pull_catch_air_hit	3436	action@3440	5548	-	after_draw	after_draw	paid	-	-	unlit single; not lit string
+firecrackers	Vince	showdown	aim	short	use.firecrackers.single.vince	no_moment	-	110	J	20	pull_catch_air_hit	4349	action@4352	5548	-	showdown	showdown	paid	-	-	unlit single; not lit string
+firecrackers	Vince	pot	aim	short	use.firecrackers.single.vince	no_moment	-	110	J	20	pull_catch_air_hit	4879	action@4884	5548	-	pot	pot	paid	-	-	unlit single; not lit string
+firecrackers	Donnie	ante	aim	joined	use.firecrackers.single.donnie	no_moment	cue	110	J	20	pull_catch_air_hit	1288	action@1292	5684	-	ante	ante	paid	-	-	unlit single; not lit string
+firecrackers	Donnie	deal	aim	short	use.firecrackers.single.donnie	no_moment	-	110	J	20	pull_catch_air_hit	1517	action@1520	5548	-	deal	ante	paid	-	-	unlit single; not lit string
+firecrackers	Donnie	before_draw	aim	joined	use.firecrackers.single.donnie	no_moment	cue	110	J	20	pull_catch_air_hit	1593	action@1596	5548	-	before_draw	before_draw	paid	-	-	unlit single; not lit string
+firecrackers	Donnie	draw	aim	joined	use.firecrackers.single.donnie	no_moment	cue	110	J	20	pull_catch_air_hit	2699	action@2704	5548	-	draw	draw	paid	-	-	unlit single; not lit string
+firecrackers	Donnie	after_draw	aim	joined	use.firecrackers.single.donnie	no_moment	cue	110	J	20	pull_catch_air_hit	3436	action@3440	5548	-	after_draw	after_draw	paid	-	-	unlit single; not lit string
+firecrackers	Donnie	showdown	aim	short	use.firecrackers.single.donnie	no_moment	-	110	J	20	pull_catch_air_hit	4349	action@4352	5548	-	showdown	showdown	paid	-	-	unlit single; not lit string
+firecrackers	Donnie	pot	aim	short	use.firecrackers.single.donnie	no_moment	-	110	J	20	pull_catch_air_hit	4879	action@4884	5548	-	pot	pot	paid	-	-	unlit single; not lit string
+bottle_rocket	Sal	ante	room	room	na	na	na	room107	F	30	room_launch	1253	room_lines_3	6248	7606	ante	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	deal	room	room	na	na	na	room107	F	30	room_launch	1553	room_lines_3	6136	7494	deal	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	before_draw	room	room	na	na	na	room107	F	30	room_launch	1555	room_lines_3	6140	7498	before_draw	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	draw	room	room	na	na	na	room107	F	30	room_launch	2807	room_lines_3	6480	7838	draw	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	after_draw	room	room	na	na	na	room107	F	30	room_launch	3561	room_lines_3	6508	7866	after_draw	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	showdown	room	room	na	na	na	room107	F	30	room_launch	4372	room_lines_3	5964	7770	showdown	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Sal	pot	room	room	na	na	na	room107	F	30	room_launch	4896	room_lines_3	5576	7251	pot	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	ante	room	room	na	na	na	room107	F	30	room_launch	1253	room_lines_3	6248	7606	ante	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	deal	room	room	na	na	na	room107	F	30	room_launch	1553	room_lines_3	6136	7494	deal	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	before_draw	room	room	na	na	na	room107	F	30	room_launch	1555	room_lines_3	6140	7498	before_draw	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	draw	room	room	na	na	na	room107	F	30	room_launch	2807	room_lines_3	6480	7838	draw	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	after_draw	room	room	na	na	na	room107	F	30	room_launch	3561	room_lines_3	6508	7866	after_draw	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	showdown	room	room	na	na	na	room107	F	30	room_launch	4372	room_lines_3	5964	7770	showdown	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Vince	pot	room	room	na	na	na	room107	F	30	room_launch	4896	room_lines_3	5576	7251	pot	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	ante	room	room	na	na	na	room107	F	30	room_launch	1253	room_lines_3	6248	7606	ante	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	deal	room	room	na	na	na	room107	F	30	room_launch	1553	room_lines_3	6136	7494	deal	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	before_draw	room	room	na	na	na	room107	F	30	room_launch	1555	room_lines_3	6140	7498	before_draw	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	draw	room	room	na	na	na	room107	F	30	room_launch	2807	room_lines_3	6480	7838	draw	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	after_draw	room	room	na	na	na	room107	F	30	room_launch	3561	room_lines_3	6508	7866	after_draw	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	showdown	room	room	na	na	na	room107	F	30	room_launch	4372	room_lines_3	5964	7770	showdown	-	shared	-	-	shared launch; not bottle or reset
+bottle_rocket	Donnie	pot	room	room	na	na	na	room107	F	30	room_launch	4896	room_lines_3	5576	7251	pot	-	shared	-	-	shared launch; not bottle or reset
+extinguisher	Sal	ante	aim	joined	use.extinguisher.blast.sal	started	-	64	F	40	direct	1489	-	5840	7098	ante	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Sal	deal	aim	stream	use.extinguisher.blast.sal	started	-	64	F	40	direct	1794	-	5824	7081	deal	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Sal	before_draw	aim	joined	use.extinguisher.blast.sal	started	-	64	F	40	direct	1795	-	5824	7081	before_draw	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Sal	draw	aim	joined	use.extinguisher.blast.sal	started	-	64	F	40	direct	2901	-	5896	7154	draw	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Sal	after_draw	aim	joined	use.extinguisher.blast.sal	started	-	64	F	40	direct	3638	-	5980	7236	after_draw	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Sal	showdown	aim	stream	use.extinguisher.blast.sal	started	-	64	F	40	direct	4551	-	5980	7236	showdown	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Sal	pot	aim	stream	use.extinguisher.blast.sal	started	-	64	F	40	direct	5081	-	5992	7248	pot	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Vince	ante	aim	joined	use.extinguisher.blast.vince	started	-	64	F	40	direct	1489	-	5824	7081	ante	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Vince	deal	aim	stream	use.extinguisher.blast.vince	started	-	64	F	40	direct	1794	-	5824	7081	deal	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Vince	before_draw	aim	joined	use.extinguisher.blast.vince	started	-	64	F	40	direct	1795	-	5824	7081	before_draw	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Vince	draw	aim	joined	use.extinguisher.blast.vince	started	-	64	F	40	direct	2901	-	5824	7081	draw	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Vince	after_draw	aim	joined	use.extinguisher.blast.vince	started	-	64	F	40	direct	3638	-	5904	7159	after_draw	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Vince	showdown	aim	stream	use.extinguisher.blast.vince	started	-	64	F	40	direct	4551	-	5904	7159	showdown	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Vince	pot	aim	stream	use.extinguisher.blast.vince	started	-	64	F	40	direct	5081	-	5776	7096	pot	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	ante	aim	joined	use.extinguisher.blast.donnie	started	cue	64	F	40	direct	1489	-	5892	7149	ante	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	deal	aim	stream	use.extinguisher.blast.donnie	started	-	64	F	40	direct	1794	-	5824	7081	deal	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	before_draw	aim	joined	use.extinguisher.blast.donnie	started	cue	64	F	40	direct	1795	-	5824	7081	before_draw	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	draw	aim	joined	use.extinguisher.blast.donnie	started	cue	64	F	40	direct	2901	-	5968	7225	draw	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	after_draw	aim	joined	use.extinguisher.blast.donnie	started	cue	64	F	40	direct	3638	-	6024	7281	after_draw	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	showdown	aim	stream	use.extinguisher.blast.donnie	started	-	64	F	40	direct	4551	-	6068	7326	showdown	-	paid	-	-	frost; not all extinguishing targets
+extinguisher	Donnie	pot	aim	stream	use.extinguisher.blast.donnie	started	-	64	F	40	direct	5081	-	5664	7251	pot	-	paid	-	-	frost; not all extinguishing targets
+clippers	Sal	ante	aim	joined	use.clippers.sides.sal	started	-	108	F	30	cut_long	1448	action@1556+line@1544	6004	7259	ante	-	paid	-	-	long grip; not bilateral contact
+clippers	Sal	deal	aim	short	use.clippers.sides.sal	started	-	108	F	30	cut_long	1785	gesture_FAIL+line@1831	5816	7072	deal	-	paid	B15120	gesture@2272 full	long grip; not bilateral contact
+clippers	Sal	before_draw	aim	joined	use.clippers.sides.sal	started	-	108	F	30	cut_long	1786	gesture_FAIL+line@1831	5816	7072	before_draw	-	paid	B15120	gesture@2272 full	long grip; not bilateral contact
+clippers	Sal	draw	aim	joined	use.clippers.sides.sal	started	-	108	F	30	cut_long	2892	action@3000+line@2993	5888	7146	draw	-	paid	-	-	long grip; not bilateral contact
+clippers	Sal	after_draw	aim	joined	use.clippers.sides.sal	started	-	108	F	30	cut_long	3629	action@3816+line@3739	6004	7259	after_draw	-	paid	-	-	long grip; not bilateral contact
+clippers	Sal	showdown	aim	short	use.clippers.sides.sal	started	-	108	F	30	cut_long	4542	action@4732+line@4681	5992	7247	showdown	-	paid	-	-	long grip; not bilateral contact
+clippers	Sal	pot	aim	short	use.clippers.sides.sal	started	-	108	F	30	cut_long	5072	action@5520+line@5517	6004	7259	pot	-	paid	-	-	long grip; not bilateral contact
+clippers	Vince	ante	aim	joined	use.clippers.hair.vince	started	cue	108	F	30	cut_long	1448	action@1452+line@1634	5816	7072	ante	-	paid	-	-	long grip; not bilateral contact
+clippers	Vince	deal	aim	short	use.clippers.hair.vince	started	-	108	F	30	cut_long	1785	action@2156+line@1905	5816	7072	deal	-	paid	-	-	long grip; not bilateral contact
+clippers	Vince	before_draw	aim	joined	use.clippers.hair.vince	started	cue	108	F	30	cut_long	1786	action@2156+line@1906	5816	7072	before_draw	-	paid	-	-	long grip; not bilateral contact
+clippers	Vince	draw	aim	joined	use.clippers.hair.vince	started	cue	108	F	30	cut_long	2892	action@2896+line@3012	5816	7072	draw	-	paid	-	-	long grip; not bilateral contact
+clippers	Vince	after_draw	aim	joined	use.clippers.hair.vince	started	cue	108	F	30	cut_long	3629	action@3632+line@3879	5892	7150	after_draw	-	paid	-	-	long grip; not bilateral contact
+clippers	Vince	showdown	aim	short	use.clippers.hair.vince	started	-	108	F	30	cut_long	4542	action@4544+line@4681	5892	7150	showdown	-	paid	-	-	long grip; not bilateral contact
+clippers	Vince	pot	aim	short	use.clippers.hair.vince	started	-	108	F	30	cut_long	5072	action@5076+line@5517	5767	7087	pot	-	paid	-	-	long grip; not bilateral contact
+clippers	Donnie	ante	aim	joined	use.clippers.mullet.donnie	started	cue	108	F	30	cut_long	1448	action@1452+line@1544	5972	7227	ante	-	paid	-	-	long grip; not bilateral contact
+clippers	Donnie	deal	aim	short	use.clippers.mullet.donnie	started	-	108	F	30	cut_long	1785	gesture_FAIL+line@1831	5968	7226	deal	-	paid	B15120	gesture@2292 full	long grip; not bilateral contact
+clippers	Donnie	before_draw	aim	joined	use.clippers.mullet.donnie	started	-	108	F	30	cut_long	1786	gesture_FAIL+line@1831	5968	7226	before_draw	-	paid	B15120	gesture@2292 full	long grip; not bilateral contact
+clippers	Donnie	draw	aim	joined	use.clippers.mullet.donnie	started	cue	108	F	30	cut_long	2892	action@2896+line@2993	6344	7600	draw	-	paid	-	-	long grip; not bilateral contact
+clippers	Donnie	after_draw	aim	joined	use.clippers.mullet.donnie	started	-	108	F	30	cut_long	3629	gesture_FAIL+line@3739	6260	7518	after_draw	-	paid	B15120+B15214	paid miss; synthetic gap only	HELD; paid stroke not proven
+clippers	Donnie	showdown	aim	short	use.clippers.mullet.donnie	started	-	108	F	30	cut_long	4542	gesture_FAIL+line@4681	6372	7692	showdown	-	paid	B15120	gesture@5036 full	long grip; not bilateral contact
+clippers	Donnie	pot	aim	short	use.clippers.mullet.donnie	started	-	108	F	30	cut_long	5072	action@5076+line@5517	5656	7429	pot	-	paid	-	-	long grip; not bilateral contact
+tonic	Sal	ante	aim	joined	use.tonic.grow.sal	started	-	81	F	30	direct	1461	action@1464+line@1631	6184	7439	ante	-	paid	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	deal	aim	short	use.tonic.grow.sal	started	-	81	F	30	direct	1872	action@2256+line@1884	5904	7380	deal	-	paid	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	before_draw	aim	joined	use.tonic.grow.sal	started	-	81	F	30	direct	1873	action@2256+line@1885	5904	7380	before_draw	-	paid	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	draw	aim	joined	use.tonic.grow.sal	started	-	81	F	30	direct	2979	action@2984+line@3080	6232	7711	draw	-	paid	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	after_draw	aim	joined	use.tonic.grow.sal	started	-	81	F	30	direct	3716	action@3796+line@3826	6256	7735	after_draw	-	paid	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	showdown	aim	short	use.tonic.grow.sal	started	-	81	F	30	direct	4629	action@4684+line@4768	6008	7827	showdown	-	paid	-	-	G5.13; G5.15 voice not toss
+tonic	Sal	pot	aim	short	use.tonic.grow.sal	started	-	81	F	30	direct	5159	action@5164+line@5604	6020	7470	pot	-	paid	-	-	G5.13; G5.15 voice not toss
+tonic	Vince	ante	aim	joined	use.tonic.nothing.vince	started	cue	81	F	30	direct	1461	action@1464+line@1631	5904	7159	ante	-	paid	B14868	separate mouse repair before ante paid; not pot	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	deal	aim	short	use.tonic.nothing.vince	started	-	81	F	30	direct	1872	line@1917	5904	7159	deal	-	paid	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	before_draw	aim	joined	use.tonic.nothing.vince	started	cue	81	F	30	direct	1873	line@1918	5904	7159	before_draw	-	paid	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	draw	aim	joined	use.tonic.nothing.vince	started	cue	81	F	30	direct	2979	action@2984+line@3080	5904	7159	draw	-	paid	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	after_draw	aim	joined	use.tonic.nothing.vince	started	cue	81	F	30	direct	3716	line@3826	5948	7204	after_draw	-	paid	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	showdown	aim	short	use.tonic.nothing.vince	started	-	81	F	30	direct	4629	action@4632+line@4768	5980	7237	showdown	-	paid	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Vince	pot	aim	short	use.tonic.nothing.vince	started	-	81	F	30	direct	5159	action@5164+line@5604	5854	7174	pot	-	paid	-	-	B15309 proposed; no G5.12 in B15081
+tonic	Donnie	ante	aim	joined	use.tonic.nothing.donnie	started	cue	81	F	30	direct	1461	action@1464+line@1631	5936	7194	ante	-	paid	B14868	separate mouse repair before ante paid; not pot	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	deal	aim	short	use.tonic.nothing.donnie	started	-	81	F	30	direct	1872	line@1884	5904	7159	deal	-	paid	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	before_draw	aim	joined	use.tonic.nothing.donnie	started	-	81	F	30	direct	1873	line@1885	5904	7159	before_draw	-	paid	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	draw	aim	joined	use.tonic.nothing.donnie	started	cue	81	F	30	direct	2979	line@3080	6012	7270	draw	-	paid	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	after_draw	aim	joined	use.tonic.nothing.donnie	started	-	81	F	30	direct	3716	line@3826	6068	7326	after_draw	-	paid	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	showdown	aim	short	use.tonic.nothing.donnie	started	-	81	F	30	direct	4629	line@4768	6116	7371	showdown	-	paid	-	-	uncut reply only; no G5.11/12 regrowth
+tonic	Donnie	pot	aim	short	use.tonic.nothing.donnie	started	-	81	F	30	direct	5159	line@5604	5744	7296	pot	-	paid	-	-	uncut reply only; no G5.11/12 regrowth
