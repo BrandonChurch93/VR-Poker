@@ -1,0 +1,33 @@
+PASS controls: strict cross, reversed length, tangent, coplanar, overlapping-box miss, degenerate rejection, closed/open/nonmanifold, material/hollow/outside, pierced with corners clear
+{"body":"968dadd0f8a57101db1a9c90291b3c24121e2c27530958b3ba929958c6cd67dd","props":"7aae4ee2e19fb736800d274b4f8a64b8e95cb0f587bc06f0d062954bb9e66a82","name":"vince.action.sip.1","step":19,"tick":76,"row":{"grab":12,"back":39,"steps":51},"grab":{"p":[-0.35454578992334623,0.8057585465060428,-0.07003216519875938],"q":[-0.45331050421518104,0.6186675644596581,0.5365742961090659,0.3519206366138945]},"now":{"p":[-0.532532432469925,1.1018369640609749,-0.009906850296333022],"q":[-0.5724698771065309,0.5084233809150979,0.63571154171922,0.09825820211313492]},"pose":{"p":[-0.554946279238763,1.0577334595154246,-0.04324992327200745],"q":[-0.03643529477053568,0.09913761489249619,0.29469206860552644,0.9497372201348155]}}
+{"node":"tablethingwhiskey-glass","positions":356,"wall":396,"topo":{"edges":594,"bad":0}}
+{"mesh":"vince_body","owned":722}
+{
+  "frame": "glass local mm",
+  "points": 722,
+  "inside": 0,
+  "unknown": 0,
+  "prior": {
+    "faces": 1,
+    "pairs": 396,
+    "cross": 0,
+    "unresolved": 0,
+    "witnesses": []
+  },
+  "core": {
+    "faces": 994,
+    "pairs": 393624,
+    "cross": 0,
+    "unresolved": 0,
+    "witnesses": []
+  },
+  "boundary": {
+    "faces": 40,
+    "pairs": 15840,
+    "cross": 0,
+    "unresolved": 0,
+    "witnesses": []
+  },
+  "result": "NO_INTERSECTION_IN_SAMPLE"
+}
+rc 0 seconds 1.4191432739999073
