@@ -1,0 +1,22 @@
+Mon Dec 21 07:04:32 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9771032576 16356769792  38% /
+MemAvailable:    7364352 kB
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take review.hand, seed 27, 9600 ticks, 628 sound rows, 84 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 317 started, 230 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -1.35 dB, right -1.35 dB of full scale, in tick 3728 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, line:Vince, radio.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 16 holds, 574 ms, deepest -2.19 dB.
+True peak -1.13 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 0.13 dB. Loudness of the whole render -21 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -1 dB (point 3): held, under by 0.13 dB. No sample over -1 dB (point 4): highest sample -1.349998 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/b15813/out/work/sound/takepeak.review.hand.s27.json. 20.5 s.
+
+real	0m25.169s
+user	0m12.317s
+sys	0m2.422s
+exit=0
+Mon Dec 21 07:04:57 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9771040768 16356761600  38% /
+MemAvailable:    7384236 kB

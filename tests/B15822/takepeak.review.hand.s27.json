@@ -1,0 +1,143 @@
+{
+ "what": "the live player's own graph over a take, rendered offline in the headless browser",
+ "take": "/home/user/workspace/b15813/out/work/takes/review.hand.s27.take.json",
+ "linesTimed": "the list read",
+ "linesTimedReadFromTheTake": false,
+ "ending": "ending: no standUp (sound left standing through the tail)",
+ "standUpAtTick": null,
+ "list": "/home/user/workspace/b15813/public/audio/manifest.json",
+ "room": true,
+ "guard": true,
+ "preset": "review.hand",
+ "seed": 27,
+ "ticks": 9600,
+ "seconds": 161,
+ "frames": 7728000,
+ "rows": 628,
+ "files": 84,
+ "notOnList": [],
+ "notFetched": [],
+ "stats": {
+  "running": true,
+  "started": 317,
+  "playing": 7,
+  "waitingForFile": 0,
+  "waitingForLine": 0,
+  "notLoaded": 0,
+  "late": 230,
+  "unknown": 0,
+  "noLevel": 0,
+  "skipped": [],
+  "lateRows": [
+   {
+    "id": "fan.tick",
+    "key": null,
+    "tick": 79,
+    "why": "came too late",
+    "intoSeconds": 128.01666666666668,
+    "fileSeconds": null
+   },
+   {
+    "id": "money.push",
+    "key": null,
+    "tick": 150,
+    "why": "came too late",
+    "intoSeconds": 126.83333333333333,
+    "fileSeconds": null
+   },
+   {
+    "id": "fan.tick",
+    "key": null,
+    "tick": 159,
+    "why": "came too late",
+    "intoSeconds": 126.68333333333334,
+    "fileSeconds": null
+   },
+   {
+    "id": "money.push",
+    "key": null,
+    "tick": 180,
+    "why": "came too late",
+    "intoSeconds": 126.33333333333333,
+    "fileSeconds": null
+   },
+   {
+    "id": "money.push",
+    "key": null,
+    "tick": 210,
+    "why": "came too late",
+    "intoSeconds": 125.83333333333333,
+    "fileSeconds": null
+   },
+   {
+    "id": "fan.tick",
+    "key": null,
+    "tick": 239,
+    "why": "came too late",
+    "intoSeconds": 125.35,
+    "fileSeconds": null
+   },
+   {
+    "id": "cloth.satin",
+    "key": null,
+    "tick": 252,
+    "why": "came too late",
+    "intoSeconds": 125.13333333333334,
+    "fileSeconds": null
+   },
+   {
+    "id": "fan.tick",
+    "key": null,
+    "tick": 319,
+    "why": "came too late",
+    "intoSeconds": 124.01666666666667,
+    "fileSeconds": null
+   }
+  ],
+  "heldUnheard": 0,
+  "unheardRows": [],
+  "heldByPeak": 1,
+  "guardHolds": 16,
+  "guardHeldSeconds": 0.5741458333333334,
+  "guardDeepestDb": -2.18917109421427,
+  "guardUnseenSeconds": 0,
+  "guardWatched": true,
+  "limiter": "on",
+  "limiterWhy": null
+ },
+ "samplePeakDb": [
+  -1.3499978679827476,
+  -1.349999077534153
+ ],
+ "peakTick": 3728,
+ "soundingAtPeak": [
+  "bed.fan_motor",
+  "bed.neon",
+  "bed.room_tone",
+  "bed.street",
+  "line:Vince",
+  "radio"
+ ],
+ "overFullScale": 0,
+ "truePeakDb": -1.13,
+ "truePeakDbFine": -1.125,
+ "lufsFine": -21.0092,
+ "truePeakMaxDb": -1,
+ "over": false,
+ "underBy": 0.13,
+ "pageTruePeakMaxDb": -1,
+ "pageSampleHairDb": 0.00001,
+ "topSampleDb": -1.3499978679827476,
+ "samplesOver": 0,
+ "verdict": {
+  "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+  "faults": [],
+  "overTakeDb": -0.12502122430268336,
+  "sampleOverDb": -0.34999786798274757,
+  "hair": false,
+  "exit": 0
+ },
+ "lufs": -21,
+ "lufsMeasure": "integrated, gated (BS.1770)",
+ "note": "MEASURED. Every file loaded before the render; the master open from the first sample; rows whose id the list does not hold are silent (notOnList). Nobody in the build can hear."
+}

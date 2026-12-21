@@ -1,0 +1,28 @@
+Mon Dec 21 07:02:42 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9539919872 16587882496  37% /
+MemAvailable:    7370912 kB
+7efaebf1373340255014d140fe6ee6024e8f548a
+bd0e3047e1373d19a6a1603e89b6f0ca9b558141
+5fde63c5d88b305b0090bfab155226d400aed28f
+add19964c73913a46ddf5016648b5342acaf0cfa
+9b3d275849ff1fefce3391349e7805eee86095b0
+100644 blob 32db6a0b515180eb46200ead3eaf40f857f2bd29    3350	audio/FORMAT.json
+100644 blob 7774e3a66d562fa32108892ca3b1ed3288d63e31   10858	pipeline/blender/donnie/body.json
+100644 blob c6f9ff9993e585bb621c619e1e321c854b794bb7   22086	pipeline/blender/sal/body.json
+100644 blob 7e7ba138056f32391b296e71f7a1a1c7bfbdccfa   57183	pipeline/blender/sal/sal.json
+100644 blob 40d0c1f2e93463f7cee49f068b786fbe5b8f161e    9113	pipeline/blender/vince/body.json
+100644 blob 743de1d9656cd1f633bac61201ce3d2aa567c49f    2448	pipeline/heads/vince/presets.json
+src/capture/studies/actors/pose.ts:2:import sal from "../../../../pipeline/blender/sal/body.json";
+src/capture/studies/actors/pose.ts:3:import vince from "../../../../pipeline/blender/vince/body.json";
+src/capture/studies/actors/pose.ts:4:import donnie from "../../../../pipeline/blender/donnie/body.json";
+src/capture/studies/actors/pose.ts:5:import salFace from "../../../../pipeline/blender/sal/sal.json";
+src/capture/studies/actors/pose.ts:6:import vinceFace from "../../../../pipeline/heads/vince/presets.json";
+src/faces/rest.ts:4:import sal from "../../pipeline/blender/sal/sal.json";
+src/faces/rest.ts:5:import vincePresets from "../../pipeline/heads/vince/presets.json";
+src/sound/index.ts:21:import format from "../../audio/FORMAT.json";
+missing: src/ui/page/./lobby-still.json
+Mon Dec 21 07:02:43 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9540038656 16587763712  37% /
+MemAvailable:    7386432 kB

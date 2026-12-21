@@ -1,0 +1,618 @@
+{
+ "what": "the guard's table over a night, the live player's own graph rendered offline with the guard off",
+ "name": "take review.hand seed 27",
+ "linesTimed": "not written in the take (npm run take: the list read, STATED)",
+ "linesTimedFromList": null,
+ "lines": null,
+ "ending": "ending: no standUp (sound left standing through the tail)",
+ "standUpAtTick": null,
+ "endedAt": null,
+ "room": true,
+ "ticks": 9600,
+ "seconds": 161,
+ "frames": 7728000,
+ "rows": 628,
+ "files": 84,
+ "notOnList": [],
+ "notFetched": [],
+ "started": 317,
+ "late": 230,
+ "notLoaded": 0,
+ "samplePeakDb": [
+  1.3891708471482236,
+  1.180709516750084
+ ],
+ "peakTick": 8721,
+ "thresholdDb": -1,
+ "changed": 627,
+ "holdCount": 16,
+ "deepestDb": -2.189,
+ "holds": [
+  {
+   "tick": 2028,
+   "seconds": 33.807,
+   "changed": 8,
+   "lastsMs": 10.54,
+   "topDb": 0.209,
+   "deepestDb": -1.01,
+   "voice": [
+    "A6.27"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.last_kiss_goodnight"
+   ],
+   "oneShot": [
+    "cloth.wool",
+    "money.push"
+   ]
+  },
+  {
+   "tick": 3124,
+   "seconds": 52.078,
+   "changed": 31,
+   "lastsMs": 92.08,
+   "topDb": 0.339,
+   "deepestDb": -1.139,
+   "voice": [
+    "A6.43"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": [
+    "fan.tick"
+   ]
+  },
+  {
+   "tick": 3138,
+   "seconds": 52.316,
+   "changed": 19,
+   "lastsMs": 26.9,
+   "topDb": 0.768,
+   "deepestDb": -1.568,
+   "voice": [
+    "A6.43"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": [
+    "fan.tick"
+   ]
+  },
+  {
+   "tick": 3726,
+   "seconds": 62.1,
+   "changed": 103,
+   "lastsMs": 109.67,
+   "topDb": 1.296,
+   "deepestDb": -2.096,
+   "voice": [
+    "A6.34"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": []
+  },
+  {
+   "tick": 3950,
+   "seconds": 65.836,
+   "changed": 10,
+   "lastsMs": 10.79,
+   "topDb": 1.137,
+   "deepestDb": -1.937,
+   "voice": [
+    "A5.16"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": [
+    "cards.slide"
+   ]
+  },
+  {
+   "tick": 3956,
+   "seconds": 65.946,
+   "changed": 11,
+   "lastsMs": 23,
+   "topDb": 0.025,
+   "deepestDb": -0.825,
+   "voice": [
+    "A5.16"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": [
+    "cards.deal",
+    "cards.slide"
+   ]
+  },
+  {
+   "tick": 4027,
+   "seconds": 67.126,
+   "changed": 325,
+   "lastsMs": 60.21,
+   "topDb": 1.181,
+   "deepestDb": -1.981,
+   "voice": [
+    "A5.16"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": [
+    "cigar.draw"
+   ]
+  },
+  {
+   "tick": 6653,
+   "seconds": 110.897,
+   "changed": 4,
+   "lastsMs": 0.08,
+   "topDb": -0.237,
+   "deepestDb": -0.567,
+   "voice": [
+    "A6.11"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": [
+    "cigar.draw"
+   ]
+  },
+  {
+   "tick": 6659,
+   "seconds": 110.993,
+   "changed": 9,
+   "lastsMs": 25.81,
+   "topDb": -0.128,
+   "deepestDb": -0.674,
+   "voice": [
+    "A6.11"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": [
+    "cigar.draw"
+   ]
+  },
+  {
+   "tick": 7373,
+   "seconds": 122.9,
+   "changed": 41,
+   "lastsMs": 64.13,
+   "topDb": 0.582,
+   "deepestDb": -1.382,
+   "voice": [
+    "A6.66"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": []
+  },
+  {
+   "tick": 8494,
+   "seconds": 141.574,
+   "changed": 4,
+   "lastsMs": 0.08,
+   "topDb": -0.685,
+   "deepestDb": -0.156,
+   "voice": [
+    "A9.16"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": [
+    "cloth.satin",
+    "fan.tick"
+   ]
+  },
+  {
+   "tick": 8508,
+   "seconds": 141.801,
+   "changed": 18,
+   "lastsMs": 9.27,
+   "topDb": 0.281,
+   "deepestDb": -1.081,
+   "voice": [
+    "A9.16"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": [
+    "cloth.satin",
+    "fan.tick"
+   ]
+  },
+  {
+   "tick": 8512,
+   "seconds": 141.879,
+   "changed": 3,
+   "lastsMs": 0.06,
+   "topDb": -0.633,
+   "deepestDb": -0.198,
+   "voice": [
+    "A9.16"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": [
+    "fan.tick"
+   ]
+  },
+  {
+   "tick": 8574,
+   "seconds": 142.91,
+   "changed": 4,
+   "lastsMs": 17.21,
+   "topDb": -0.884,
+   "deepestDb": -0.028,
+   "voice": [
+    "A9.16"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": []
+  },
+  {
+   "tick": 8718,
+   "seconds": 145.302,
+   "changed": 21,
+   "lastsMs": 89.81,
+   "topDb": 1.389,
+   "deepestDb": -2.189,
+   "voice": [
+    "A7.09"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": [
+    "fan.tick"
+   ]
+  },
+  {
+   "tick": 8825,
+   "seconds": 147.1,
+   "changed": 16,
+   "lastsMs": 34.5,
+   "topDb": -0.067,
+   "deepestDb": -0.734,
+   "voice": [
+    "A10.18"
+   ],
+   "bed": [
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.room_tone",
+    "bed.street"
+   ],
+   "radio": [
+    "radio.niles_blues"
+   ],
+   "oneShot": []
+  }
+ ],
+ "note": "MEASURED. A sample the guard changes: a frame whose sample on either side is over mix.truePeakMaxDb. The guard's finer steps between two samples are not seen. Nobody in the build can hear.",
+ "limiter": {
+  "what": "the same take in one more render with the limiter alone (guard \"limiter\"): what goes into the limiter and what leaves it, both kept from that one render; the gain is that of src/sound/limiter.ts run over what went in",
+  "limiterState": "on",
+  "thresholdDb": -1.35,
+  "takeMaxDb": -1,
+  "frames": 7728000,
+  "delay": 240,
+  "overBefore": 934,
+  "overAfter": 0,
+  "topBeforeDb": 1.3891708471482236,
+  "topAfterDb": -1.3500002870857264,
+  "turnedFrames": 213853,
+  "plainFrames": 7514147,
+  "differWherePlain": 0,
+  "differFromFunction": 0,
+  "deepestDb": -2.739170847148265,
+  "largestStep": 0.0012542860211506301,
+  "largestStepDb": 0.013517109697968805,
+  "stretches": [
+   {
+    "tick": 2028,
+    "seconds": 33.807,
+    "lastsMs": 299.33,
+    "deepestDb": -1.559,
+    "backMs": 283.6,
+    "voice": [
+     "A6.27"
+    ],
+    "oneShot": [
+     "cloth.wool",
+     "money.push"
+    ]
+   },
+   {
+    "tick": 3124,
+    "seconds": 52.078,
+    "lastsMs": 567.98,
+    "deepestDb": -2.118,
+    "backMs": 297.85,
+    "voice": [
+     "A6.43"
+    ],
+    "oneShot": [
+     "fan.tick"
+    ]
+   },
+   {
+    "tick": 3725,
+    "seconds": 62.1,
+    "lastsMs": 383.6,
+    "deepestDb": -2.646,
+    "backMs": 268.92,
+    "voice": [
+     "A6.34"
+    ],
+    "oneShot": []
+   },
+   {
+    "tick": 3949,
+    "seconds": 65.836,
+    "lastsMs": 401.58,
+    "deepestDb": -2.487,
+    "backMs": 263.46,
+    "voice": [
+     "A5.16"
+    ],
+    "oneShot": [
+     "cards.slide"
+    ]
+   },
+   {
+    "tick": 4027,
+    "seconds": 67.124,
+    "lastsMs": 379.4,
+    "deepestDb": -2.531,
+    "backMs": 312.81,
+    "voice": [
+     "A5.16"
+    ],
+    "oneShot": [
+     "cigar.draw"
+    ]
+   },
+   {
+    "tick": 6150,
+    "seconds": 102.519,
+    "lastsMs": 122.65,
+    "deepestDb": -0.158,
+    "backMs": 108,
+    "voice": [
+     "A5.07"
+    ],
+    "oneShot": []
+   },
+   {
+    "tick": 6653,
+    "seconds": 110.897,
+    "lastsMs": 394.25,
+    "deepestDb": -1.222,
+    "backMs": 156.54,
+    "voice": [
+     "A6.11"
+    ],
+    "oneShot": [
+     "cigar.draw"
+    ]
+   },
+   {
+    "tick": 7373,
+    "seconds": 122.9,
+    "lastsMs": 364.15,
+    "deepestDb": -1.932,
+    "backMs": 295.04,
+    "voice": [
+     "A6.66"
+    ],
+    "oneShot": []
+   },
+   {
+    "tick": 8493,
+    "seconds": 141.57,
+    "lastsMs": 225.79,
+    "deepestDb": -0.665,
+    "backMs": 217.44,
+    "voice": [
+     "A9.16"
+    ],
+    "oneShot": [
+     "cloth.satin",
+     "fan.tick"
+    ]
+   },
+   {
+    "tick": 8507,
+    "seconds": 141.801,
+    "lastsMs": 308.9,
+    "deepestDb": -1.631,
+    "backMs": 226.4,
+    "voice": [
+     "A9.16"
+    ],
+    "oneShot": [
+     "cloth.satin",
+     "fan.tick"
+    ]
+   },
+   {
+    "tick": 8574,
+    "seconds": 142.91,
+    "lastsMs": 210.15,
+    "deepestDb": -0.466,
+    "backMs": 187.83,
+    "voice": [
+     "A9.16"
+    ],
+    "oneShot": []
+   },
+   {
+    "tick": 8717,
+    "seconds": 145.302,
+    "lastsMs": 393.15,
+    "deepestDb": -2.739,
+    "backMs": 298.33,
+    "voice": [
+     "A7.09"
+    ],
+    "oneShot": []
+   },
+   {
+    "tick": 8825,
+    "seconds": 147.1,
+    "lastsMs": 305.19,
+    "deepestDb": -1.283,
+    "backMs": 265.63,
+    "voice": [
+     "A10.18"
+    ],
+    "oneShot": []
+   },
+   {
+    "tick": 8844,
+    "seconds": 147.407,
+    "lastsMs": 99.17,
+    "deepestDb": -0.126,
+    "backMs": 94.15,
+    "voice": [
+     "A10.18"
+    ],
+    "oneShot": []
+   }
+  ],
+  "stretchCount": 14,
+  "longestBackMs": 312.8125,
+  "noVoice": 0,
+  "twoRenders": {
+   "what": "the first render (guard off) against what went into the limiter in the second: the same take, the same graph up to the master, two renders in one browser",
+   "frames": 7728000,
+   "differ": 5428732,
+   "largest": 1.1920928955078125e-7,
+   "largestDb": -138.47379800543135,
+   "first": 256,
+   "lastFrame": 7727999
+  }
+ },
+ "page": {
+  "what": "the same take with the guard as the page has it (the limiter, then the fixed curve)",
+  "limiterState": "on",
+  "topDb": -1.3499984727584293,
+  "over": 0,
+  "guardHolds": 16,
+  "guardHeldSeconds": 0.5741458333333334,
+  "guardDeepestDb": -2.18917109421427,
+  "overHeld": {
+   "what": "the count of samples over the line does not repeat from run to run; held is: no sample over the line by more than hairDb (read off the highest sample)",
+   "hairDb": 0.00001,
+   "mostOverDb": 0,
+   "held": true,
+   "count": 0
+  },
+  "overAt": []
+ }
+}
