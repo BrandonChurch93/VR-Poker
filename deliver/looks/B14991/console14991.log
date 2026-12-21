@@ -1,0 +1,37 @@
+
+> vr-poker@0.0.0 test
+> vitest run --project browser tests/join.shaderconsole.test.ts --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/referee[39m
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+[90mstdout[2m | tests/join.shaderconsole.test.ts[2m > [22m[2mthe page's console over the seat's first frames holds no shader error (B1488 (3))[2m > [22m[2mthe plain page, rough: the first 20 frames from the seat of hand.ante and hand.before-draw write 0 shader faults
+[22m[39mMEASURED plain page, rough: 40 frames drawn from the seat in 43677 ms with the page's start, 0 console lines, 0 shader faults
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/join.shaderconsole.test.ts[2m > [22mthe page's console over the seat's first frames holds no shader error (B1488 (3))[2m > [22mthe plain page, rough: the first 20 frames from the seat of hand.ante and hand.before-draw write 0 shader faults[33m 43776[2mms[22m[39m
+[90mstdout[2m | tests/join.shaderconsole.test.ts[2m > [22m[2mthe page's console over the seat's first frames holds no shader error (B1488 (3))[2m > [22m[2mthe plain page, film: the first 3 frames from the seat of hand.ante and hand.before-draw write 0 shader faults
+[22m[39mMEASURED plain page, film: 6 frames drawn from the seat in 123298 ms with the page's start, 0 console lines, 0 shader faults
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/join.shaderconsole.test.ts[2m > [22mthe page's console over the seat's first frames holds no shader error (B1488 (3))[2m > [22mthe plain page, film: the first 3 frames from the seat of hand.ante and hand.before-draw write 0 shader faults[33m 123421[2mms[22m[39m
+[90mstdout[2m | tests/join.shaderconsole.test.ts[2m > [22m[2mthe whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3))[2m > [22m[2mthe plain page, rough: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt
+[22m[39mMEASURED held cards, rough: hand.whole frame 1470 (tick 5018) in 27880 ms with the page's start, 0 console lines, 0 shader faults; {"meshes":1,"tick":5018,"count":52,"inSight":true,"asked":1,"seats":{"you":5,"men":10,"none":37},"programs":[{"material":"prop.cards.mat","linked":true}],"changed":1625}
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/join.shaderconsole.test.ts[2m > [22mthe whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3))[2m > [22mthe plain page, rough: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt[33m 27938[2mms[22m[39m
+[90mstdout[2m | tests/join.shaderconsole.test.ts[2m > [22m[2mthe whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3))[2m > [22m[2mthe plain page, film: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt
+[22m[39mMEASURED held cards, film: hand.whole frame 1470 (tick 5018) in 81654 ms with the page's start, 0 console lines, 0 shader faults; {"meshes":1,"tick":5018,"count":52,"inSight":true,"asked":16,"seats":{"you":5,"men":10,"none":37},"programs":[{"material":"prop.cards.mat","linked":true}],"changed":1631}
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/join.shaderconsole.test.ts[2m > [22mthe whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3))[2m > [22mthe plain page, film: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt[33m 81767[2mms[22m[39m
+[90mstdout[2m | tests/join.shaderconsole.test.ts[2m > [22m[2mthe emulated headset's console over the seat's first frames holds no shader error (B1488 (3); the emulator is not a headset)[2m > [22m[2min the emulated headset (rough, the canvas at 640x360): "Sit down" on hand.ante and the first 20 frames of two eyes write 0 shader faults
+[22m[39mMEASURED shaderconsole emulated headset setup: readyMs=1757.6 ms, pumps=1 of 400, picture=game
+
+[90mstdout[2m | tests/join.shaderconsole.test.ts[2m > [22m[2mthe emulated headset's console over the seat's first frames holds no shader error (B1488 (3); the emulator is not a headset)[2m > [22m[2min the emulated headset (rough, the canvas at 640x360): "Sit down" on hand.ante and the first 20 frames of two eyes write 0 shader faults
+[22m[39mMEASURED emulated headset, rough: 20 frames of two eyes after "Sit down", 3 console lines, 0 shader faults
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/join.shaderconsole.test.ts[2m > [22mthe emulated headset's console over the seat's first frames holds no shader error (B1488 (3); the emulator is not a headset)[2m > [22min the emulated headset (rough, the canvas at 640x360): "Sit down" on hand.ante and the first 20 frames of two eyes write 0 shader faults[33m 80809[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 17:19:00
+[2m   Duration [22m 360.14s[2m (transform 99ms, setup 0ms, import 618ms, tests 359.36s, environment 0ms)[22m
+
