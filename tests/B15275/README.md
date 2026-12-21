@@ -1,0 +1,12 @@
+# B15275-A · Controller Leave with a missed viewer
+
+Dec 20, 2026, 19:51:37–19:51:48 MT. One Node unit invocation, exit 1 (two controls passed; one red). No browser, hardware, public embed, external session or render. This tests a possible input combination, not whether a device supplies it.
+
+- T: 8d86c9561fb9e45b6ba467c42ff5eeff66eced9d, tree d4d7937b9fb736a6b71bd481276985a673ba92fc. Only addition at execution: viewer.test.ts, 2f7817ecd0b221ba18318c03951e356874f30f36, SHA256 f3ce67171508c7b4511c318816c92c7faa0d5182fcea5a909b9ae050b93dee74. Clean before and after.
+- External copies: 16 Git hashes, 15 image checksums, 14 keys, committed picture tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Free bytes 17454166016, checked again against 5 GiB immediately before execution. No install. Overall 8/16 minutes; command 1/2 minutes.
+- Checked prior signatures: hands.watch-reconnect loses a hand or the session; hands.xr-switch has separate bad head and interrupted watch cases; engine.headset and engine.stereo retain old pose; engine.headset.b8649 injects Leave. No identical previous viewer-only commitment found in checked history. This is the first known start, not a retry of those files.
+- Command: `NO_COLOR=1 TZ=America/Boise timeout -k 2s 120s node_modules/.bin/vitest run --project unit tests/B15275/viewer.test.ts --reporter=verbose` with verified external reference copy. Combined stdout/stderr: A.txt, SHA256 32686ca9eb168884d7acf08146650625ca3c3d03ee526174e2c7d538771a4ef0.
+
+Synthetic visible session and renderer identities feed startHeadsetSession.frame. For each accepted seated frame, engine.follow sources the live tick through sessionInputs, headsetSource, desktopEyesInput (desktop disabled) and stereoAt. No stereo pair in any row. Real controller poses touch the watch, open Help at world tick 504 and approach Leave. No named commands, edits to the world, or lost controllers.
+
+At world tick 734 the last processed input tick is 733, 59 ticks after first contact at input 674. On input 734 (world 735), the valid viewer control exits once. An early withdrawal followed by a fresh full hold exits only at 807. With the viewer alone null on input 734 the head fallback survives, both grips remain tracked, yet watch.leave, leave move, player_left and nightOver all occur at 735. The cancellation assertion fails there. The subsequent 85 restored ticks without withdrawal and fresh deliberate hold in this fault row remain unexecuted until that assertion passes.

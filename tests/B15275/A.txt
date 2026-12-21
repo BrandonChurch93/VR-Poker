@@ -1,0 +1,76 @@
+
+ RUN  v4.1.12 /home/user/workspace/referee199/poker
+
+stdout | tests/B15275/viewer.test.ts > Leave deadline: no stereo
+{"scenario":"no stereo","tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false,"raw":{"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"stereo":null,"left":{"joints":null,"grip":{"p":[0.14156748380908077,1.0476823571011864,0.6731352638349231],"q":[0.35180778084826103,-0.7215692777091118,-0.26132396151956805,0.5359840015678564]},"trigger":0,"squeeze":0},"right":{"joints":null,"grip":{"p":[0.027545693868746356,1.018611768474779,0.7105569336266274],"q":[0.3097265287726246,0.21011026195305982,-0.771738678669279,0.5141425551753833]},"trigger":0,"squeeze":0}},"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"kinds":{"left":"controller","right":"controller"},"tracked":[true,true],"stereo":null}
+{"scenario":"no stereo","tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false,"raw":{"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"stereo":null,"left":{"joints":null,"grip":{"p":[0.14156748380908077,1.0476823571011864,0.6731352638349231],"q":[0.35180778084826103,-0.7215692777091118,-0.26132396151956805,0.5359840015678564]},"trigger":0,"squeeze":0},"right":{"joints":null,"grip":{"p":[0.11928192886151459,1.0701458811202522,0.7382877905923575],"q":[0.4999187098421068,-0.21746583573859146,-0.041417400977444424,0.8373019125337007]},"trigger":0,"squeeze":0}},"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"kinds":{"left":"controller","right":"controller"},"tracked":[true,true],"stereo":null}
+{"scenario":"no stereo","tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true,"raw":{"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"stereo":null,"left":{"joints":null,"grip":{"p":[0.14156748380908077,1.0476823571011864,0.6731352638349231],"q":[0.35180778084826103,-0.7215692777091118,-0.26132396151956805,0.5359840015678564]},"trigger":0,"squeeze":0},"right":{"joints":null,"grip":{"p":[0.11928192886151459,1.0701458811202522,0.7382877905923575],"q":[0.4999187098421068,-0.21746583573859146,-0.041417400977444424,0.8373019125337007]},"trigger":0,"squeeze":0}},"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"kinds":{"left":"controller","right":"controller"},"tracked":[true,true],"stereo":null}
+
+stdout | tests/B15275/viewer.test.ts > Leave deadline: withdraw early
+{"scenario":"withdraw early","tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false,"raw":{"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"stereo":null,"left":{"joints":null,"grip":{"p":[0.14156748380908077,1.0476823571011864,0.6731352638349231],"q":[0.35180778084826103,-0.7215692777091118,-0.26132396151956805,0.5359840015678564]},"trigger":0,"squeeze":0},"right":{"joints":null,"grip":{"p":[0.027545693868746356,1.018611768474779,0.7105569336266274],"q":[0.3097265287726246,0.21011026195305982,-0.771738678669279,0.5141425551753833]},"trigger":0,"squeeze":0}},"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"kinds":{"left":"controller","right":"controller"},"tracked":[true,true],"stereo":null}
+{"scenario":"withdraw early","tick":734,"touching":null,"since":717,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false,"raw":{"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"stereo":null,"left":{"joints":null,"grip":{"p":[0.14156748380908077,1.0476823571011864,0.6731352638349231],"q":[0.35180778084826103,-0.7215692777091118,-0.26132396151956805,0.5359840015678564]},"trigger":0,"squeeze":0},"right":{"joints":null,"grip":{"p":[0.10932545915961733,1.0970907220225286,0.7712863792598426],"q":[0.4999187098421068,-0.21746583573859146,-0.041417400977444424,0.8373019125337007]},"trigger":0,"squeeze":0}},"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"kinds":{"left":"controller","right":"controller"},"tracked":[true,true],"stereo":null}
+{"scenario":"withdraw early","tick":735,"touching":null,"since":717,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false,"raw":{"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"stereo":null,"left":{"joints":null,"grip":{"p":[0.14156748380908077,1.0476823571011864,0.6731352638349231],"q":[0.35180778084826103,-0.7215692777091118,-0.26132396151956805,0.5359840015678564]},"trigger":0,"squeeze":0},"right":{"joints":null,"grip":{"p":[0.11003663556689572,1.0951660905295089,0.768929337212165],"q":[0.4999187098421068,-0.21746583573859146,-0.041417400977444424,0.8373019125337007]},"trigger":0,"squeeze":0}},"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"kinds":{"left":"controller","right":"controller"},"tracked":[true,true],"stereo":null}
+{"scenario":"withdraw early","tick":807,"touching":"leave","since":746,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[807,"watch.leave"]],"moves":[807],"exits":[807],"nightOver":true,"raw":{"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"stereo":null,"left":{"joints":null,"grip":{"p":[0.14156748380908077,1.0476823571011864,0.6731352638349231],"q":[0.35180778084826103,-0.7215692777091118,-0.26132396151956805,0.5359840015678564]},"trigger":0,"squeeze":0},"right":{"joints":null,"grip":{"p":[0.11928192886151459,1.0701458811202522,0.7382877905923575],"q":[0.4999187098421068,-0.21746583573859146,-0.041417400977444424,0.8373019125337007]},"trigger":0,"squeeze":0}},"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"kinds":{"left":"controller","right":"controller"},"tracked":[true,true],"stereo":null}
+
+ ✓ |unit| tests/B15275/viewer.test.ts > Leave deadline: no stereo 2550ms
+stdout | tests/B15275/viewer.test.ts > Leave deadline: null viewer
+{"scenario":"null viewer","tick":504,"touching":"watch","since":503,"given":true,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false,"raw":{"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"stereo":null,"left":{"joints":null,"grip":{"p":[0.14156748380908077,1.0476823571011864,0.6731352638349231],"q":[0.35180778084826103,-0.7215692777091118,-0.26132396151956805,0.5359840015678564]},"trigger":0,"squeeze":0},"right":{"joints":null,"grip":{"p":[0.027545693868746356,1.018611768474779,0.7105569336266274],"q":[0.3097265287726246,0.21011026195305982,-0.771738678669279,0.5141425551753833]},"trigger":0,"squeeze":0}},"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"kinds":{"left":"controller","right":"controller"},"tracked":[true,true],"stereo":null}
+{"scenario":"null viewer","tick":734,"touching":"leave","since":674,"given":false,"waitForClear":false,"presses":[[504,"watch.help"]],"moves":[],"exits":[],"nightOver":false,"raw":{"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"stereo":null,"left":{"joints":null,"grip":{"p":[0.14156748380908077,1.0476823571011864,0.6731352638349231],"q":[0.35180778084826103,-0.7215692777091118,-0.26132396151956805,0.5359840015678564]},"trigger":0,"squeeze":0},"right":{"joints":null,"grip":{"p":[0.11928192886151459,1.0701458811202522,0.7382877905923575],"q":[0.4999187098421068,-0.21746583573859146,-0.041417400977444424,0.8373019125337007]},"trigger":0,"squeeze":0}},"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"kinds":{"left":"controller","right":"controller"},"tracked":[true,true],"stereo":null}
+{"scenario":"null viewer","tick":735,"touching":"leave","since":674,"given":true,"waitForClear":false,"presses":[[504,"watch.help"],[735,"watch.leave"]],"moves":[735],"exits":[735],"nightOver":true,"raw":{"head":null,"stereo":null,"left":{"joints":null,"grip":{"p":[0.14156748380908077,1.0476823571011864,0.6731352638349231],"q":[0.35180778084826103,-0.7215692777091118,-0.26132396151956805,0.5359840015678564]},"trigger":0,"squeeze":0},"right":{"joints":null,"grip":{"p":[0.11928192886151459,1.0701458811202522,0.7382877905923575],"q":[0.4999187098421068,-0.21746583573859146,-0.041417400977444424,0.8373019125337007]},"trigger":0,"squeeze":0}},"head":{"p":[0,1.2,0.8999999999999999],"q":[0,0.009999833334166664,0,0.9999500004166653]},"kinds":{"left":"controller","right":"controller"},"tracked":[true,true],"stereo":null}
+
+ ✓ |unit| tests/B15275/viewer.test.ts > Leave deadline: withdraw early 965ms
+ × |unit| tests/B15275/viewer.test.ts > Leave deadline: null viewer 783ms
+   → expected { tick: 735, touching: 'leave', …(7) } to match object { touching: null, …(4) }
+(4 matching properties omitted from actual)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15275/viewer.test.ts > Leave deadline: null viewer
+AssertionError: expected { tick: 735, touching: 'leave', …(7) } to match object { touching: null, …(4) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "exits": [],
+-   "moves": [],
+-   "nightOver": false,
++   "exits": [
++     735,
++   ],
++   "moves": [
++     735,
++   ],
++   "nightOver": true,
+    "presses": [
+      [
+        504,
+        "watch.help",
+      ],
++     [
++       735,
++       "watch.leave",
+      ],
+-   "touching": null,
++   ],
++   "touching": "leave",
+  }
+
+ ❯ cancelled tests/B15275/viewer.test.ts:153:45
+    151|     expect(night.engine.lastInputs!.head).toEqual(prior);
+    152|     expect(session.latest()!.head).toBeNull();
+    153|     const cancelled = () => expect(state()).toMatchObject({
+       |                                             ^
+    154|       touching: null, presses: [[504, "watch.help"]], moves: [], exits…
+    155|     });
+ ❯ tests/B15275/viewer.test.ts:156:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  19:51:39
+   Duration  8.44s (transform 3.14s, setup 0ms, import 3.93s, tests 4.34s, environment 0ms)
+
