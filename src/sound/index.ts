@@ -95,7 +95,9 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   // A desktop hide can span zero draws. End the speculative wait on the
   // seat signal itself, not on a later frame or native suspend completion.
   const visibility = soundVisibility(() => (sat && player && !pageShutDown() ? audio : null),
-    () => { gestures?.pause(); player?.pauseJackets(); loader?.readBlockedPrefix(false); });
+    () => { gestures?.pause(); player?.pauseJackets(); loader?.readBlockedPrefix(false); },
+    // sitDown supplies player.resume, which also opens the master on success.
+    { xrPlayerSitRetry: true });
   let list: Manifest | null = null;
   let listing: Promise<Manifest | null> | null = null;
   let extraLineReady: ((lineId: string) => boolean) | null = null;
@@ -324,7 +326,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       if (player) visibility.start(player.resume(), player.resume);
       return true;
     },
-    /** Live desktop only. False on refusal; a visible user gesture may retry. */
+    /** Live seat: desktop tab visibility, graphics holds on either display, and trusted gesture retries. */
     visibility: visibility.visibility,
     /** Starts fetching queued voice/sfx clips when `prepare({ deferLoad: true })` deferred them until after frame 0. */
     beginLoading(): void {
