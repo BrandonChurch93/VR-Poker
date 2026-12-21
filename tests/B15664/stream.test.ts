@@ -168,9 +168,9 @@ it("counts only the first uninterrupted neck stream through Donnie after sipping
     // Turn the wrist under the bottle on the way up, not above the spout.
     const radial:Vec3=[lip[0],0,lip[2]], back=scale(aim,-1);
     const yaw=Math.atan2(cross(radial,back)[1],dot(radial,back));
-    const turn=qAxis([0,1,0],Math.max(-1.22,Math.min(1.22,yaw)));
+    const wristTurn=qAxis([0,1,0],Math.max(-1.22,Math.min(1.22,yaw)));
     const tip=(a:number)=>{
-      const delta=qMul(qAxis(axis,1.593*a),turn);
+      const delta=qMul(qAxis(axis,1.593*a),wristTurn);
       const at=add(rimOf(glass),[0,.405-.09*a,0]);
       return {...parked,q:qMul(delta,parked.q),p:sub(at,rot(delta,lip))};
     };
