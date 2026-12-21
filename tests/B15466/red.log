@@ -1,0 +1,295 @@
+Mon Dec 21 04:12:44 UTC 2026
+b48750c11223b354da077bb4d60f137b47a91367 2900ba9dd7a6bd070008a51c06e60ff12b6d864a
+Clean
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9930461184 16197341184  39% /
+refs=15
+2f1a79a1405959fc869d604c35663627089e2ad1cab2841e399acf9da26ecc0c  tests/B15466/contact.test.ts
+Mon Dec 21 04:12:44 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace/b15400
+
+stdout | tests/B15466/contact.test.ts > paid horn in left: an already-burning wick cannot survive a simultaneous discharge
+take {"tick":1328,"side":"left","id":"bought.1","grab":{"p":[0.14488998798106,1.1519701673893294,0.1605339212943688],"q":[-0.00009807168772664465,-0.24281503744136,0.05516890223046893,0.9685025762490155],"pinch":0,"curl":[0.05,0.08,0.1,0.1,0.1]},"body":[0.14771669595352202,0,-0.31671399496265296],"holds":["bought.1",null],"peak":{"input":0.5419080392752871,"wrist":0.5419079971248993,"lean":0.34946813426781653},"p":[0.22,0.93,0.13]}
+take {"tick":1578,"side":"right","id":"lighter","grab":{"p":[0.4232454194306989,0.8356065667056607,0.3476588904591698],"q":[0.07399590980585109,-0.15694027666514954,0.011792640246493048,0.98476153891604],"pinch":0,"curl":[0.05,0.08,0.1,0.1,0.1]},"body":[0.037972762003570144,0,-0.09395004632510569],"holds":["bought.1","lighter"],"peak":{"input":0.5419080392752871,"wrist":0.5419079971248993,"lean":0.34946813426781653},"p":[0.408,0.7747,0.264]}
+ready {"horn":"left","tank":"bought.1","wick":"right","man":"Donnie","taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:extinguisher","shop.buy","shop.back"],"paid":[40],"peak":{"input":0.5419080392752871,"wrist":0.5419079971248993,"lean":0.34946813426781653},"ready":{"tick":1764,"holds":["bought.1","lighter"],"lit":true,"owner":"lighter","flame":"lighter","lid":true,"loop":true,"live":false,"blast":null,"d":0.3023438314699434},"flick":1752,"actions":[{"tick":1740,"by":"work","what":"extinguisher.pull_pin"},{"tick":1752,"by":"work","what":"lighter.flick"}],"cues":[[1167,"ext.down","play","extinguisher"],[1740,"ext.pin","play","thing:bought.1"],[1752,"lighter.open","play",null],[1752,"lighter.strike","play","thing:lighter"],[1752,"lighter.flame","play","thing:lighter"]]}
+pair {"horn":"left","input":1764,"pair":["extinguisher.squeeze","lighter.flame_at_man"],"firstBlast":{"tick":1765,"holds":["bought.1","lighter"],"lit":true,"owner":"lighter","flame":"lighter","lid":true,"loop":true,"live":true,"blast":{"since":1765,"until":null},"d":0.3023519834659485},"next":{"tick":1766,"holds":["bought.1","lighter"],"lit":true,"owner":"lighter","flame":"lighter","lid":true,"loop":true,"live":true,"blast":{"since":1765,"until":null},"d":0.3023618376975912},"held":{"tick":1778,"holds":["bought.1","lighter"],"lit":true,"owner":"lighter","flame":"lighter","lid":true,"loop":true,"live":true,"blast":{"since":1765,"until":null},"d":0.3132517979981851},"contact":[{"event":"use.lighter.flame.donnie","man":"Donnie","moment":null,"raisedTick":1764,"dispatchedTick":1764,"givenTick":1765}],"peak":{"input":0.5419080392752871,"wrist":0.5419079971248993,"lean":0.34946813426781653},"cues":[[1167,"ext.down","play","extinguisher"],[1740,"ext.pin","play","thing:bought.1"],[1752,"lighter.open","play",null],[1752,"lighter.strike","play","thing:lighter"],[1752,"lighter.flame","play","thing:lighter"],[1764,"ext.start","play","thing:bought.1"],[1764,"ext.blast","play","thing:bought.1"],[1764,"lighter.open","play",null]]}
+recovery {"horn":"left","miss":{"tick":1862,"holds":["bought.1","lighter"],"lit":true,"owner":"lighter","flame":"lighter","lid":true,"loop":true,"live":true,"blast":{"since":1765,"until":null},"d":0.8550849268135247},"released":{"tick":1874,"holds":["bought.1","lighter"],"lit":true,"owner":"lighter","flame":"lighter","lid":true,"loop":true,"live":false,"blast":{"since":1765,"until":1863},"d":0.8379906415615331},"relit":{"tick":1886,"holds":["bought.1","lighter"],"lit":true,"owner":"lighter","flame":"lighter","lid":true,"loop":true,"live":false,"blast":{"since":1765,"until":1863},"d":0.8212293952898829},"work":["extinguisher.pull_pin","lighter.flick","extinguisher.squeeze","lighter.flame_at_man","extinguisher.release"],"sounds":[[1167,"ext.down","play","extinguisher"],[1740,"ext.pin","play","thing:bought.1"],[1752,"lighter.open","play",null],[1752,"lighter.strike","play","thing:lighter"],[1752,"lighter.flame","play","thing:lighter"],[1764,"ext.start","play","thing:bought.1"],[1764,"ext.blast","play","thing:bought.1"],[1764,"lighter.open","play",null],[1862,"ext.blast","stop","thing:bought.1"],[1862,"ext.end","play","thing:bought.1"]],"peak":{"input":0.5419080392752871,"wrist":0.5419079971248993,"lean":0.34946813426781653}}
+after release: A {"horn":"left","at":1976,"turn":2952,"pending":{"actor":"You","what":"turn"},"paid":[40],"antes":[1],"dollars":150,"pot":4,"holds":[null,null]}
+
+stdout | tests/B15466/contact.test.ts > paid horn in right: an already-burning wick cannot survive a simultaneous discharge
+take {"tick":1328,"side":"right","id":"bought.1","grab":{"p":[0.19041524666906215,1.1619865614673963,0.21638068542765532],"q":[0.019395148852403923,-0.009727655230631146,0.04339577832316244,0.9988223101975815],"pinch":0,"curl":[0.05,0.08,0.1,0.1,0.1]},"body":[-0.003126039316069961,0,-0.22296044361204667],"holds":[null,"bought.1"],"peak":{"input":0.5419080392752871,"wrist":0.5419079971248993,"lean":0.22298235700944205},"p":[0.22,0.93,0.13]}
+take {"tick":1578,"side":"left","id":"lighter","grab":{"p":[0.316946206315044,0.854291675237665,0.3137296321833597],"q":[0.06954428109919224,-0.3712173220468999,0.02789361931294306,0.9255178219679777],"pinch":0,"curl":[0.05,0.08,0.1,0.1,0.1]},"body":[0.18511462916187738,0,-0.20993910082171055],"holds":["lighter","bought.1"],"peak":{"input":0.5419080392752871,"wrist":0.5419079971248993,"lean":0.2798961449959033},"p":[0.408,0.7747001,0.264]}
+ready {"horn":"right","tank":"bought.1","wick":"left","man":"Vince","taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:extinguisher","shop.buy","shop.back"],"paid":[40],"peak":{"input":0.5419080392752871,"wrist":0.5419079971248993,"lean":0.2798961449959033},"ready":{"tick":1764,"holds":["lighter","bought.1"],"lit":true,"owner":"lighter","flame":"lighter","lid":true,"loop":true,"live":false,"blast":null,"d":0.31797560371756567},"flick":1752,"actions":[{"tick":1740,"by":"work","what":"extinguisher.pull_pin"},{"tick":1752,"by":"work","what":"lighter.flick"}],"cues":[[1167,"ext.down","play","extinguisher"],[1740,"ext.pin","play","thing:bought.1"],[1752,"lighter.open","play",null],[1752,"lighter.strike","play","thing:lighter"],[1752,"lighter.flame","play","thing:lighter"]]}
+pair {"horn":"right","input":1764,"pair":["lighter.flame_at_man","extinguisher.squeeze"],"firstBlast":{"tick":1765,"holds":["lighter","bought.1"],"lit":false,"owner":null,"flame":null,"lid":false,"loop":false,"live":true,"blast":{"since":1765,"until":null},"d":0.3179677936458109},"next":{"tick":1766,"holds":["lighter","bought.1"],"lit":false,"owner":null,"flame":null,"lid":false,"loop":false,"live":true,"blast":{"since":1765,"until":null},"d":0.3179570053602312},"held":{"tick":1778,"holds":["lighter","bought.1"],"lit":false,"owner":null,"flame":null,"lid":false,"loop":false,"live":true,"blast":{"since":1765,"until":null},"d":0.3116147931338349},"contact":[{"event":"use.lighter.flame.vince","man":"Vince","moment":"C9.m03","raisedTick":1764,"dispatchedTick":1764,"givenTick":1765}],"peak":{"input":0.5419080392752871,"wrist":0.5419079971248993,"lean":0.2798961449959033},"cues":[[1167,"ext.down","play","extinguisher"],[1740,"ext.pin","play","thing:bought.1"],[1752,"lighter.open","play",null],[1752,"lighter.strike","play","thing:lighter"],[1752,"lighter.flame","play","thing:lighter"],[1764,"ext.start","play","thing:bought.1"],[1764,"ext.blast","play","thing:bought.1"],[1764,"lighter.flame","stop",null]]}
+recovery {"horn":"right","miss":{"tick":1862,"holds":["lighter","bought.1"],"lit":false,"owner":null,"flame":null,"lid":false,"loop":false,"live":true,"blast":{"since":1765,"until":null},"d":0.9230011666826962},"released":{"tick":1874,"holds":["lighter","bought.1"],"lit":false,"owner":null,"flame":null,"lid":false,"loop":false,"live":false,"blast":{"since":1765,"until":1863},"d":0.9096137399225859},"relit":{"tick":1886,"holds":["lighter","bought.1"],"lit":true,"owner":"lighter","flame":"lighter","lid":true,"loop":true,"live":false,"blast":{"since":1765,"until":1863},"d":0.8830067140977008},"work":["extinguisher.pull_pin","lighter.flick","lighter.flame_at_man","extinguisher.squeeze","lighter.flick","extinguisher.release","lighter.flick"],"sounds":[[1167,"ext.down","play","extinguisher"],[1740,"ext.pin","play","thing:bought.1"],[1752,"lighter.open","play",null],[1752,"lighter.strike","play","thing:lighter"],[1752,"lighter.flame","play","thing:lighter"],[1764,"ext.start","play","thing:bought.1"],[1764,"ext.blast","play","thing:bought.1"],[1764,"lighter.flame","stop",null],[1850,"lighter.miss","play",null],[1862,"ext.blast","stop","thing:bought.1"],[1862,"ext.end","play","thing:bought.1"],[1874,"lighter.open","play",null],[1874,"lighter.strike","play","thing:lighter"],[1874,"lighter.flame","play","thing:lighter"]],"peak":{"input":0.5419080392752871,"wrist":0.5419079971248993,"lean":0.2798961449959033}}
+after release: A {"horn":"right","at":1976,"turn":2964,"pending":{"actor":"You","what":"turn"},"paid":[40],"antes":[1],"dollars":150,"pot":4,"holds":[null,null]}
+
+ × |unit| tests/B15466/contact.test.ts > paid horn in left: an already-burning wick cannot survive a simultaneous discharge 8059ms
+   → expected { tick: 1765, …(9) } to match object { lit: false, owner: null, …(3) }
+(7 matching properties omitted from actual)
+   → expected { tick: 1766, …(9) } to match object { lit: false, owner: null, …(3) }
+(7 matching properties omitted from actual)
+   → expected { tick: 1778, …(9) } to match object { lit: false, owner: null, …(3) }
+(7 matching properties omitted from actual)
+   → expected { tick: 1862, …(9) } to match object { live: true, lit: false, …(2) }
+(8 matching properties omitted from actual)
+   → expected { tick: 1874, …(9) } to match object { Object (live, lit, ...) }
+(9 matching properties omitted from actual)
+   → expected [ 'lighter.flick', …(1) ] to deeply equal [ 'lighter.flick', …(3) ]
+   → expected [ +0, 1, 2, 1, +0 ] to deeply equal [ 1, 2, 2, 2, +0 ]
+   → expected +0 to be 1 // Object.is equality
+   → expected [ [ 1764, 'lighter.open', …(2) ] ] to deeply equal []
+ ✓ |unit| tests/B15466/contact.test.ts > paid horn in right: an already-burning wick cannot survive a simultaneous discharge 7843ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15466/contact.test.ts > paid horn in left: an already-burning wick cannot survive a simultaneous discharge
+AssertionError: expected { tick: 1765, …(9) } to match object { lit: false, owner: null, …(3) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "flame": null,
+-   "lid": false,
+-   "lit": false,
+-   "loop": false,
+-   "owner": null,
++   "flame": "lighter",
++   "lid": true,
++   "lit": true,
++   "loop": true,
++   "owner": "lighter",
+  }
+
+ ❯ tests/B15466/contact.test.ts:177:22
+    175|     expect(row.blast).toEqual({ since: input + 1, until: null });
+    176|     expect(row.live).toBe(true);
+    177|     expect.soft(row).toMatchObject({ lit:false, owner:null, flame:null…
+       |                      ^
+    178|   }
+    179|   // Move clear of all heads before trying a real flick in the continu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |unit| tests/B15466/contact.test.ts > paid horn in left: an already-burning wick cannot survive a simultaneous discharge
+AssertionError: expected { tick: 1766, …(9) } to match object { lit: false, owner: null, …(3) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "flame": null,
+-   "lid": false,
+-   "lit": false,
+-   "loop": false,
+-   "owner": null,
++   "flame": "lighter",
++   "lid": true,
++   "lit": true,
++   "loop": true,
++   "owner": "lighter",
+  }
+
+ ❯ tests/B15466/contact.test.ts:177:22
+    175|     expect(row.blast).toEqual({ since: input + 1, until: null });
+    176|     expect(row.live).toBe(true);
+    177|     expect.soft(row).toMatchObject({ lit:false, owner:null, flame:null…
+       |                      ^
+    178|   }
+    179|   // Move clear of all heads before trying a real flick in the continu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |unit| tests/B15466/contact.test.ts > paid horn in left: an already-burning wick cannot survive a simultaneous discharge
+AssertionError: expected { tick: 1778, …(9) } to match object { lit: false, owner: null, …(3) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "flame": null,
+-   "lid": false,
+-   "lit": false,
+-   "loop": false,
+-   "owner": null,
++   "flame": "lighter",
++   "lid": true,
++   "lit": true,
++   "loop": true,
++   "owner": "lighter",
+  }
+
+ ❯ tests/B15466/contact.test.ts:177:22
+    175|     expect(row.blast).toEqual({ since: input + 1, until: null });
+    176|     expect(row.live).toBe(true);
+    177|     expect.soft(row).toMatchObject({ lit:false, owner:null, flame:null…
+       |                      ^
+    178|   }
+    179|   // Move clear of all heads before trying a real flick in the continu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |unit| tests/B15466/contact.test.ts > paid horn in left: an already-burning wick cannot survive a simultaneous discharge
+AssertionError: expected { tick: 1862, …(9) } to match object { live: true, lit: false, …(2) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "lit": false,
++   "lit": true,
+    "live": true,
+-   "loop": false,
+-   "owner": null,
++   "loop": true,
++   "owner": "lighter",
+  }
+
+ ❯ tests/B15466/contact.test.ts:189:21
+    187|   const sounds = cues();
+    188|   console.log("recovery", JSON.stringify({ horn, miss, released, relit…
+    189|   expect.soft(miss).toMatchObject({ live:true, lit:false, owner:null, …
+       |                     ^
+    190|   expect.soft(released).toMatchObject({ live:false, lit:false, owner:n…
+    191|   expect.soft(relit).toMatchObject({ live:false, lit:true, owner:light…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |unit| tests/B15466/contact.test.ts > paid horn in left: an already-burning wick cannot survive a simultaneous discharge
+AssertionError: expected { tick: 1874, …(9) } to match object { Object (live, lit, ...) }
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "lit": false,
++   "lit": true,
+    "live": false,
+-   "owner": null,
++   "owner": "lighter",
+  }
+
+ ❯ tests/B15466/contact.test.ts:190:25
+    188|   console.log("recovery", JSON.stringify({ horn, miss, released, relit…
+    189|   expect.soft(miss).toMatchObject({ live:true, lit:false, owner:null, …
+    190|   expect.soft(released).toMatchObject({ live:false, lit:false, owner:n…
+       |                         ^
+    191|   expect.soft(relit).toMatchObject({ live:false, lit:true, owner:light…
+    192|   expect(work.filter(a => a.startsWith("extinguisher.") && a !== "exti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |unit| tests/B15466/contact.test.ts > paid horn in left: an already-burning wick cannot survive a simultaneous discharge
+AssertionError: expected [ 'lighter.flick', …(1) ] to deeply equal [ 'lighter.flick', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "lighter.flick",
+    "lighter.flame_at_man",
+-   "lighter.flick",
+-   "lighter.flick",
+  ]
+
+ ❯ tests/B15466/contact.test.ts:195:6
+    193|     .toEqual(["extinguisher.pull_pin","extinguisher.squeeze","extingui…
+    194|   expect.soft(work.filter(a => a.startsWith("lighter.")))
+    195|     .toEqual(["lighter.flick","lighter.flame_at_man","lighter.flick","…
+       |      ^
+    196|   const count = (id: string, action = "play") => sounds.filter(e => e[…
+    197|   expect(["ext.pin","ext.start","ext.blast","ext.end"].map(id => count…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |unit| tests/B15466/contact.test.ts > paid horn in left: an already-burning wick cannot survive a simultaneous discharge
+AssertionError: expected [ +0, 1, 2, 1, +0 ] to deeply equal [ 1, 2, 2, 2, +0 ]
+
+- Expected
++ Received
+
+  [
++   0,
+    1,
+-   2,
+-   2,
+    2,
++   1,
+    0,
+  ]
+
+ ❯ tests/B15466/contact.test.ts:200:6
+    198|   expect(count("ext.blast","stop")).toBe(1);
+    199|   expect.soft(["lighter.miss","lighter.strike","lighter.open","lighter…
+    200|     .toEqual([1,2,2,2,0]);
+       |      ^
+    201|   expect.soft(count("lighter.flame","stop")).toBe(1);
+    202|   expect.soft(sounds.filter(([t,id]) => t === input && id === "lighter…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |unit| tests/B15466/contact.test.ts > paid horn in left: an already-burning wick cannot survive a simultaneous discharge
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/B15466/contact.test.ts:201:46
+    199|   expect.soft(["lighter.miss","lighter.strike","lighter.open","lighter…
+    200|     .toEqual([1,2,2,2,0]);
+    201|   expect.soft(count("lighter.flame","stop")).toBe(1);
+       |                                              ^
+    202|   expect.soft(sounds.filter(([t,id]) => t === input && id === "lighter…
+    203|   expect(peak.input).toBeLessThanOrEqual(arm);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |unit| tests/B15466/contact.test.ts > paid horn in left: an already-burning wick cannot survive a simultaneous discharge
+AssertionError: expected [ [ 1764, 'lighter.open', …(2) ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     1764,
++     "lighter.open",
++     "play",
++     null,
++   ],
++ ]
+
+ ❯ tests/B15466/contact.test.ts:202:80
+    200|     .toEqual([1,2,2,2,0]);
+    201|   expect.soft(count("lighter.flame","stop")).toBe(1);
+    202|   expect.soft(sounds.filter(([t,id]) => t === input && id === "lighter…
+       |                                                                                ^
+    203|   expect(peak.input).toBeLessThanOrEqual(arm);
+    204|   expect(peak.wrist).toBeLessThanOrEqual(arm);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  04:12:46
+   Duration  19.72s (transform 2.86s, setup 0ms, import 3.58s, tests 15.95s, environment 0ms)
+
+
+real	0m21.839s
+user	0m30.199s
+sys	0m1.432s
+exit=1
+Mon Dec 21 04:13:06 UTC 2026
+## agent/horn-b15466
