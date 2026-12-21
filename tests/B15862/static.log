@@ -1,0 +1,39 @@
+{
+  "textFiles": 65,
+  "binaryIdentical": 63,
+  "glbs": 12,
+  "htmlAndRelativeTargets": 29,
+  "preloads": 26,
+  "byteCount": 7464386,
+  "packedPaths": 24,
+  "hits": {
+    "home": false,
+    "hidden": false,
+    "auth": false,
+    "token": false,
+    "email": false,
+    "source": false,
+    "local": false,
+    "privateLogs": false,
+    "telemetry": false,
+    "explicitExternal": false,
+    "oldCredit": false
+  },
+  "domains": {
+    "www.w3.org": 1,
+    "jcgt.org": 1,
+    "creativecommons.org": 7,
+    "incompetech.com": 5
+  },
+  "creditPattern": "\"<Title>\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "titles": [
+    "Last Kiss Goodnight",
+    "In Your Arms",
+    "Apero Hour",
+    "Nile's Blues",
+    "Two Finger Johnny"
+  ],
+  "testMentions": 12,
+  "logProperties": 19,
+  "cssWrappers": 1
+}

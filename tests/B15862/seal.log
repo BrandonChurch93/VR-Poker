@@ -1,0 +1,16 @@
+[
+  {
+    "file": "B15862-from-BM.tar.gz",
+    "count": 31,
+    "size": 2266620,
+    "archiveBytes": 781177,
+    "sha256": "803838efefad962e90405b25c07e553b6f84138a2e974e371fddc4d75a3bd710"
+  },
+  {
+    "file": "B15862-full.tar.gz",
+    "count": 128,
+    "size": 143879924,
+    "archiveBytes": 119915367,
+    "sha256": "2e0df825b8e44ed5d387713cccf2bacb2bbed27afe74daf031a371e1a12a65f5"
+  }
+]

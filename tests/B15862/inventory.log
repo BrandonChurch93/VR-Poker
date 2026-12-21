@@ -1,0 +1,124 @@
+{
+  commit: 'd8a7906215f926f64056f2ef6f153a3d72aac60a',
+  tree: 'c7c78312b3a204ea0b13d5545c86d8afcb2a7a15',
+  index: '623a73bef9a6942a34fd5d1dbcb9e9723ce553050f5b938d3176c82b08423346',
+  siteHash: '9359004a8f446e0d10f258a5b0a92dd61ee48d61fd93c2e7cfcd6068c503f1d7',
+  manifest: '3b0b5532f1991297f3d98b0933150103227f47daae4162bc659520cd8032068a',
+  files: 128,
+  bytes: 143879924
+} c29e78797d3125c2b7fc1153caeedd1ec47b76c920a0142402ee8724a5f6c14c assets/index-Bsojwj3K.js [
+  1031443,
+  '410eea83d55090b35df0f978c05565ef924014f48416395be211a02923217e0c'
+] 97 [
+  'audio/mp3/music/',
+  'audio/mp3/sfx/',
+  'audio/mp3/voice/',
+  'audio/opus/music/',
+  'audio/opus/sfx/',
+  'audio/opus/voice/'
+] status path BM_bytes BN_bytes
+BM-only assets/back-BLc0o-_a.js 45923 -
+BN-only assets/back-BMdWhmK1.js - 45923
+BM-only assets/ballback-BxGWFIsx.js 14619 -
+BN-only assets/ballback-KWkNtYli.js - 14619
+BM-only assets/built-BzDdas3T.js 4378 -
+BM-only assets/built-CGuVG5gb.js 2542 -
+BN-only assets/built-CQkPcQSV.js - 4378
+BN-only assets/built-Dhbfd8iF.js - 2542
+BM-only assets/draw-Bpt6Et2g.js 64780 -
+BN-only assets/draw-CwoWHPHB.js - 3988
+BM-only assets/draw-DG9KmkuH.js 3988 -
+BN-only assets/draw-Js-zLMQ6.js - 64780
+BN-only assets/draw3d-C3HSt6ZB.js - 107735
+BM-only assets/draw3d-CnQP--H3.js 107735 -
+BN-only assets/flare3d-CNoOBfWa.js - 12877
+BM-only assets/flare3d-G2pIPA8a.js 12877 -
+BN-only assets/glasshold-CB52xEsE.js - 441651
+BM-only assets/glasshold-Cz_Aywf3.js 441651 -
+BN-only assets/hair-CeIBXD4u.js - 12237
+BM-only assets/hair-DMHdp23a.js 12237 -
+BM-only assets/handsteps-A5tuaGtV.js 9313 -
+BN-only assets/handsteps-B3DuAHbn.js - 9313
+BM-only assets/head-C6fbLcFN.js 6721 -
+BN-only assets/head-DDQ0u-2N.js - 6721
+BM-only assets/index-49jUQ3JL.js 1031393 -
+BN-only assets/index-Bsojwj3K.js - 1031443
+BN-only assets/laughover-BZ-nZLlS.js - 2610
+BM-only assets/laughover-C0GD5E7M.js 2610 -
+BN-only assets/load-1ZOoYThz.js - 1106
+BN-only assets/load-BtGrK3q-.js - 2377
+BM-only assets/load-C6qRvRYJ.js 1106 -
+BN-only assets/load-CboK8uhL.js - 2619
+BM-only assets/load-DGMtKosH.js 2619 -
+BM-only assets/load-DwRecteV.js 2377 -
+BM-only assets/log-BVjI9QbP.js 5653 -
+BN-only assets/log-C0EOweq6.js - 5653
+BN-only assets/man-BFXTglZK.js - 19182
+BM-only assets/man-BmWpuxg2.js 15456 -
+BN-only assets/man-CzrSLPtr.js - 15456
+BM-only assets/man-D37CyvZ_.js 19182 -
+BN-only assets/man-DHGCxv1j.js - 71475
+BM-only assets/man-D_zHkQdO.js 71475 -
+BM-only assets/poses-BWY8-sUs.js 117848 -
+BN-only assets/poses-BZk5xvR_.js - 117848
+BN-only assets/return-hand-ByFhv3Ep.js - 1486
+BM-only assets/return-hand-IxdTsakG.js 1486 -
+BN-only assets/shapes-BCNlX9PR.js - 205663
+BM-only assets/shapes-xTgtudre.js 205663 -
+BN-only assets/tableguard-BLWpShoV.js - 10155
+BM-only assets/tableguard-Bihod3t9.js 10155 -
+BM-only assets/viewer-0qt7dTM-.js 8952 -
+BN-only assets/viewer-BZSpqJe-.js - 8952
+BN-only assets/words3d-B5Ti3RjH.js - 26600
+BM-only assets/words3d-JNtB_sXl.js 26600 -
+modified index.html 9715 9715
+modified lobby-still.json 246 246
+modified packs/manifest.json 2035 2035
+modified sw.js 5235 5235
+
+{
+  audioTree: 'f836bde3864a0230baf0af5b24b7d79bc5e03f7d',
+  BMidentical: [
+    'packs/audio-0.4b152eda.bin',
+    'packs/audio-1.a97f341f.bin',
+    'packs/audio-2.58815cdf.bin',
+    'packs/audio-3.0e723ac1.bin',
+    'packs/audio-4.9d7c64c0.bin',
+    'packs/audio-5.b5a218a3.bin',
+    'packs/audio-6.97409e0f.bin',
+    'packs/audio-7.804cc400.bin',
+    'packs/audio-8.33e4924c.bin',
+    'packs/audio-9.86bea1c7.bin',
+    'packs/audio-10.93f17205.bin',
+    'packs/audio-11.0c8c2b44.bin',
+    'packs/audio-12.59ccbcad.bin',
+    'packs/audio-13.c2b78d41.bin',
+    'packs/audio-14.4f867c7e.bin',
+    'packs/audio-15.44c8d29f.bin',
+    'packs/audio-16.f45a11ff.bin',
+    'packs/audio-17.8c3dcbc2.bin',
+    'packs/audio-18.700acfad.bin',
+    'packs/audio-19.f4ecf920.bin',
+    'packs/audio-20.517b34f1.bin',
+    'packs/audio-index.9d6773ca.json',
+    'packs/faces.caf5b18c.json',
+    'packs/faces-later.decf76b4.json',
+    'audio/manifest.json',
+    'audio/opus/decode-test.ogg',
+    'audio/mp3/decode-test.mp3'
+  ],
+  packManifestOnlyCommitChanged: true,
+  audioMembers: 3162,
+  sidecars: { cue: 24, line: 1196, sound: 50 },
+  distinctCueIds: 12,
+  transform: {
+    removedProductionFields: [ 'listenFirst', 'record' ],
+    retainedKeys: [ 'items', 'notShipped', 'note', 'sets', 'version' ],
+    items: 772,
+    sourceSHA256: '60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a',
+    emittedSHA256: '2741c7de44c7778bd7511287ccfcb4993fe2c24199e5fd1dddd22fd9fdd025fc',
+    identicalBM: true
+  },
+  bytesWithSourceManifest: 97211682,
+  memberInventory: '992eedb46a50be404237f9198de73e89a8cfe78c3583b9a03697b6c266bc385c'
+}
