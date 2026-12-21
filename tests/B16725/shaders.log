@@ -1,0 +1,102 @@
+Mon Dec 21 16:25:05 UTC 2026
+/home/user/workspace
+a486b65f552e69bb93aa6890684c866f63e383f2
+150c9ecb9be3b24f7d23bf4b87a3f1781204f353
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15037624320 11090178048  58% /
++ node_modules/.bin/vitest run tests/room.shaders.test.ts --maxWorkers=1 --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn 30432ms
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn 178405ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:25:07
+   Duration  214.91s (transform 3.32s, setup 0ms, import 5.90s, tests 208.84s, environment 0ms)
+
++ v=0
++ set +x
+shader status=0
+Mon Dec 21 16:28:42 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15037624320 11090178048  58% /
+Mon Dec 21 16:28:42 UTC 2026
+/tmp/B16725-p1
+b8ecc6f6388e625d3ad3ade0142d61bcc226735c
+901ac528894c82c2e82e0b16a91da046b9fff611
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15037632512 11090169856  58% /
++ node_modules/.bin/vitest run tests/room.shaders.test.ts --maxWorkers=1 --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /tmp/B16725-p1
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn 30245ms
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn 177916ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:28:45
+   Duration  214.79s (transform 3.60s, setup 0ms, import 6.46s, tests 208.16s, environment 0ms)
+
++ v=0
++ set +x
+shader status=0
+Mon Dec 21 16:32:20 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15044808704 11082993664  58% /
+Mon Dec 21 16:32:20 UTC 2026
+/tmp/B16725-p2
+468eea64528936b9dd249aeb5d0234ae143b4606
+cd6a9a39df8df15ec613a608c498828b34dc4abe
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15044816896 11082985472  58% /
++ node_modules/.bin/vitest run tests/room.shaders.test.ts --maxWorkers=1 --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /tmp/B16725-p2
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn 29480ms
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn 174548ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:32:22
+   Duration  210.04s (transform 3.18s, setup 0ms, import 5.85s, tests 204.03s, environment 0ms)
+
++ v=0
++ set +x
+shader status=0
+Mon Dec 21 16:35:52 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15051984896 11075817472  58% /

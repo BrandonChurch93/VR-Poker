@@ -1,0 +1,253 @@
+Mon Dec 21 16:24:08 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15037595648 11090206720  58% /
+a486b65f552e69bb93aa6890684c866f63e383f2
+150c9ecb9be3b24f7d23bf4b87a3f1781204f353
++ node_modules/.bin/tsc --noEmit
++ t=0
++ echo 'tsc status=0'
+tsc status=0
++ date -u
+Mon Dec 21 16:24:17 UTC 2026
++ df -B1 .
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15037599744 11090202624  58% /
++ node_modules/.bin/vitest run tests/B16706/mesh.test.ts tests/B16717/flip.test.ts tests/B16719/terminal.test.ts --maxWorkers=1 --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Sal/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":309.79641166293845,"firstGap":0,"active":2.220446049250313e-13,"tail":0,"fence":0,"bypass":0,"xr":1.1102230246251565e-13}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Sal/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":340.8223537789832,"firstGap":6.938893903907228e-15,"active":5.551792708129603e-14,"tail":5.551792708129603e-14,"fence":0,"bypass":0,"xr":6.938893903907228e-15}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Sal/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":254.11182514774828,"firstGap":0,"active":2.288783399261119e-13,"tail":0,"fence":0,"bypass":0,"xr":2.220446049250313e-13}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Vince/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":231.79269444185763,"firstGap":0,"active":2.486410087150353e-13,"tail":0,"fence":0,"bypass":0,"xr":2.482534153247273e-13}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Vince/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":232.04488849521172,"firstGap":0,"active":2.482534153247273e-13,"tail":0,"fence":0,"bypass":0,"xr":0}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Vince/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":162.93208170964303,"firstGap":0,"active":2.220446049250313e-13,"tail":0,"fence":0,"bypass":0,"xr":1.1188630228279524e-13}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Donnie/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":224.75320769949477,"firstGap":0,"active":2.482534153247273e-13,"tail":2.482534153247273e-13,"fence":0,"bypass":0,"xr":1.1102230246251565e-13}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Donnie/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":224.75320769949477,"firstGap":0,"active":2.482534153247273e-13,"tail":2.482534153247273e-13,"fence":0,"bypass":0,"xr":0}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Donnie/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":116.4954326069937,"firstGap":0,"active":2.2377260456559047e-13,"tail":2.220446049250313e-13,"fence":0,"bypass":0,"xr":0}
+
+ ✓  unit  tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances 5082ms
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Sal/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":309.79641166293845,"firstGap":0,"active":2.220446049250313e-13,"tail":0,"fence":0,"bypass":0,"xr":1.1102230246251565e-13}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Sal/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":340.8223537789832,"firstGap":6.938893903907228e-15,"active":5.551792708129603e-14,"tail":5.551792708129603e-14,"fence":0,"bypass":0,"xr":6.938893903907228e-15}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Sal/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":254.11182514774828,"firstGap":0,"active":2.288783399261119e-13,"tail":0,"fence":0,"bypass":0,"xr":2.220446049250313e-13}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Vince/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":231.79269444185763,"firstGap":0,"active":2.486410087150353e-13,"tail":0,"fence":0,"bypass":0,"xr":2.482534153247273e-13}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Vince/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":232.04488849521172,"firstGap":0,"active":2.482534153247273e-13,"tail":0,"fence":0,"bypass":0,"xr":0}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Vince/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":162.93208170964303,"firstGap":0,"active":2.220446049250313e-13,"tail":0,"fence":0,"bypass":0,"xr":1.1188630228279524e-13}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Donnie/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":224.75320769949477,"firstGap":0,"active":2.482534153247273e-13,"tail":2.482534153247273e-13,"fence":0,"bypass":0,"xr":1.1102230246251565e-13}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Donnie/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":224.75320769949477,"firstGap":0,"active":2.482534153247273e-13,"tail":2.482534153247273e-13,"fence":0,"bypass":0,"xr":0}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Donnie/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":116.4954326069937,"firstGap":0,"active":2.2377260456559047e-13,"tail":2.220446049250313e-13,"fence":0,"bypass":0,"xr":0}
+
+ ✓  unit  tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances 5946ms
+stdout | tests/B16717/flip.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16717/flip.test.ts > live / right hand: one accepted flip at the five held cards
+show live right 4508 4436 4508 true [ { do: 'show' } ] [
+  [
+    'card.9',
+    0,
+    'right',
+    'fan',
+    [ 0.33555241161160804, 1.1949836334897608, 0.5999997480286043 ]
+  ],
+  [
+    'card.0',
+    1,
+    'right',
+    'fan',
+    [ 0.3115814652541653, 1.2006772587366812, 0.5993997500437088 ]
+  ],
+  [
+    'card.31',
+    2,
+    'right',
+    'fan',
+    [ 0.2870589553832281, 1.1982960512758285, 0.5987997534072053 ]
+  ],
+  [
+    'card.15',
+    3,
+    'right',
+    'fan',
+    [ 0.2646312363177888, 1.1880969798452494, 0.5981997577561213 ]
+  ],
+  [
+    'card.30',
+    4,
+    'right',
+    'fan',
+    [ 0.24671860237151347, 1.1711806804198313, 0.5975997626211419 ]
+  ]
+] []
+RESULT {"mode":"live","side":"right","at":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"seat":[0,0.74,0.39999999999999997],"row":{"tick":4508,"action":"play","id":"cards.flip","kind":"sound","at":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"source":"seat:You","gain":0.328014,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"onset":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"connected":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"seatMm":571.1284742182216,"errorMm":0}
+guards live right [
+  'shortcut', 'scripted',
+  'autoplay', 'stale',
+  'missing',  'duplicate',
+  'replaced', 'invalid',
+  'path',     'partial',
+  'split',    'lost',
+  'noCommit', 'staleGrip',
+  'refused'
+]
+
+ ✓  unit  tests/B16717/flip.test.ts > live / right hand: one accepted flip at the five held cards 9232ms
+stdout | tests/B16717/flip.test.ts > live / left hand: one accepted flip at the five held cards
+show live left 4584 4512 4584 true [ { do: 'show' } ] [
+  [
+    'card.9',
+    0,
+    'left',
+    'fan',
+    [ -0.2540162409455893, 1.1842494119284714, 0.5999998897225722 ]
+  ],
+  [
+    'card.0',
+    1,
+    'left',
+    'fan',
+    [ -0.2756967792842893, 1.1959531671798547, 0.5993998850013212 ]
+  ],
+  [
+    'card.31',
+    2,
+    'left',
+    'fan',
+    [ -0.30000000690135836, 1.1999999878933778, 0.5987998809920196 ]
+  ],
+  [
+    'card.15',
+    3,
+    'left',
+    'fan',
+    [ -0.324303233373813, 1.1959531601361595, 0.5981998781273327 ]
+  ],
+  [
+    'card.30',
+    4,
+    'left',
+    'fan',
+    [ -0.34598376840219125, 1.18424939858289, 0.5975998767164038 ]
+  ]
+] []
+RESULT {"mode":"live","side":"left","at":[-0.3000000057814482,1.1920810251441507,0.5987998821119299],"seat":[0,0.74,0.39999999999999997],"row":{"tick":4584,"action":"play","id":"cards.flip","kind":"sound","at":[-0.3000000057814482,1.1920810251441507,0.5987998821119299],"source":"seat:You","gain":0.328014,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"onset":[-0.3000000057814482,1.1920810251441507,0.5987998821119299],"connected":[-0.3000000057814482,1.1920810251441507,0.5987998821119299],"seatMm":577.8396402912944,"errorMm":0}
+guards live left [
+  'shortcut', 'scripted',
+  'autoplay', 'stale',
+  'missing',  'duplicate',
+  'replaced', 'invalid',
+  'path',     'partial',
+  'split',    'lost',
+  'noCommit', 'staleGrip',
+  'refused'
+]
+
+ ✓  unit  tests/B16717/flip.test.ts > live / left hand: one accepted flip at the five held cards 8652ms
+stdout | tests/B16717/flip.test.ts > capture / right hand: one accepted flip at the five held cards
+show capture right 4508 4436 4508 true [ { do: 'show' } ] [
+  [
+    'card.9',
+    0,
+    'right',
+    'fan',
+    [ 0.33555241161160804, 1.1949836334897608, 0.5999997480286043 ]
+  ],
+  [
+    'card.0',
+    1,
+    'right',
+    'fan',
+    [ 0.3115814652541653, 1.2006772587366812, 0.5993997500437088 ]
+  ],
+  [
+    'card.31',
+    2,
+    'right',
+    'fan',
+    [ 0.2870589553832281, 1.1982960512758285, 0.5987997534072053 ]
+  ],
+  [
+    'card.15',
+    3,
+    'right',
+    'fan',
+    [ 0.2646312363177888, 1.1880969798452494, 0.5981997577561213 ]
+  ],
+  [
+    'card.30',
+    4,
+    'right',
+    'fan',
+    [ 0.24671860237151347, 1.1711806804198313, 0.5975997626211419 ]
+  ]
+] []
+RESULT {"mode":"capture","side":"right","at":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"seat":[0,0.74,0.39999999999999997],"row":{"tick":4508,"action":"play","id":"cards.flip","kind":"sound","at":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"source":"seat:You","gain":0.328014,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"seatMm":571.1284742182216,"errorMm":0}
+guards capture right [
+  'shortcut', 'scripted',
+  'autoplay', 'stale',
+  'missing',  'duplicate',
+  'replaced', 'invalid',
+  'path',     'partial',
+  'split',    'lost',
+  'noCommit', 'staleGrip',
+  'refused'
+]
+
+ ✓  unit  tests/B16717/flip.test.ts > capture / right hand: one accepted flip at the five held cards 6679ms
+stdout | tests/B16719/terminal.test.ts > rough: posed index stays on the middle through the last image and first flight origin
+INDEX_MM rough 1128 1152 [164.6566206392194,164.6566206392194,164.6566206392194,128.22507262855112,128.23826533150358,128.23826533150358,128.23826533150358,92.87501805734257,92.88625719775544,92.88625719775544,92.88625719775544,58.24566915312584,58.25236937083899,58.25236937083899,58.25236937083899,23.974327099459874,23.97637059391847,23.97637059391847,23.97637059391847,0.00002896839387182159,0.000028967538715457388,0.000028967538715457388,0.000028967538715457388,0.000028967538715457388,0.000028966605176911916]
+
+ ✓  unit  tests/B16719/terminal.test.ts > leaves every earlier share alone, holds the last step once, and never borrows a tick from the return 10ms
+ ✓  unit  tests/B16719/terminal.test.ts > a released dart or another current throw wins over a stale hold; old unrelated board entries do not 1ms
+ ✓  unit  tests/B16719/terminal.test.ts > does not seize a busy right hand, reuse an invalid row, or apply Vince's pose to another man 2ms
+ ✓  unit  tests/B16719/terminal.test.ts > rough: posed index stays on the middle through the last image and first flight origin 214ms
+stdout | tests/B16719/terminal.test.ts > film: posed index stays on the middle through the last image and first flight origin
+INDEX_MM film 1128 1152 [164.6566206392194,164.6566206392194,164.6566206392194,128.22507262855112,128.23826533150358,128.23826533150358,128.23826533150358,92.87501805734257,92.88625719775544,92.88625719775544,92.88625719775544,58.24566915312584,58.25236937083899,58.25236937083899,58.25236937083899,23.974327099459874,23.97637059391847,23.97637059391847,23.97637059391847,0.00002896839387182159,0.000028967538715457388,0.000028967538715457388,0.000028967538715457388,0.000028967538715457388,0.000028966605176911916]
+
+ ✓  unit  tests/B16719/terminal.test.ts > film: posed index stays on the middle through the last image and first flight origin 203ms
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  16:24:19
+   Duration  42.66s (transform 4.06s, setup 0ms, import 6.01s, tests 36.06s, environment 0ms)
+
++ v=0
++ echo 'vitest status=0'
+vitest status=0
++ date -u
+Mon Dec 21 16:25:02 UTC 2026
++ exit 0
