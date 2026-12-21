@@ -302,7 +302,7 @@ const pullChain = (world: World, tick: number, ctx: Ctx, rows: RoomRows): boolea
   l.pulls += 1;
   l.changedAt = tick;
   if (!l.on) l.darkSince = tick;
-  addSound(world, { id: SOUND.lampChain, at: lampPlaces(world.room).handle, take: pickTake(ctx, "room.lamp", SOUND.lampChain) });
+  addSound(world, { id: SOUND.lampChain, at: lampPlaces(world.room).handle, take: chainTake(world, ctx) });
   // The neon's hum comes up as the lamp goes out, and back down as it comes on, over the same ticks as the light.
   if (rows === "all") {
     addSound(world, {
@@ -747,4 +747,18 @@ export const stepRoom = (world: World, inputs: Inputs, tick: number, ctx: Ctx, r
     left: isFiniteVec3(world.hands.left.wrist.p) ? ([...world.hands.left.wrist.p] as Vec3) : world.room.handsWas.left,
     right: isFiniteVec3(world.hands.right.wrist.p) ? ([...world.hands.right.wrist.p] as Vec3) : world.room.handsWas.right,
   };
+};
+
+// The release kick shares this stream. Keep the single draw; only move a repeat
+// to the next piece. The log survives a restore without a second history here.
+const chainTake = (world: World, ctx: Ctx): number => {
+  const id = SOUND.lampChain;
+  const take = pickTake(ctx, "room.lamp", id);
+  const log = world.sound.events;
+  for (let i = log.length - 1; i >= 0; --i) {
+    const row = log[i];
+    if (row.id === id && row.kind === "sound" && row.action === "play")
+      return row.take === take ? (take + 1) % takesOf(id) : take;
+  }
+  return take;
 };
