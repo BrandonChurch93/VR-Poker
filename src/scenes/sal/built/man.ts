@@ -10,6 +10,7 @@
 // (the face on its own step), so frames may be drawn in any order and twice.
 import { markPainter } from "../../men/marks";
 import { isSalCigarExtinguished } from "../../room/effects";
+import { USES_LOOK } from "../../../shop/uses";
 import { cigarRootOf, cigarTipOf } from "./measure";
 import { carryCigar } from "./cigarcarry";
 import { deckCut } from "../../table/packet";
@@ -2881,7 +2882,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     face = sanitizeFace(face);
     // Follow the room's smoke cutoff, without changing Sal's puff or tell.
     const cigarOut = isSalCigarExtinguished(world as Readonly<World>, safeTick, c);
-    const emberPuff = Math.max(0, Math.min(1, Math.max(builtPuffAt(now), Math.min(1, (face.shapes.mouthPucker ?? 0) * 2))));
+    // G4.08: a brief hot tip at contact, not another puff at the line.
+    const hit = (world as Readonly<World>).shop?.salEmberAt;
+    const age = hit === undefined ? -1 : (safeTick - hit) / (USES_LOOK.fireSeconds * c.clock.tickHz);
+    const heat = !cigarOut && age >= 0 && age < 1 ? 1 - age * age * (3 - 2 * age) : 0;
+    const emberPuff = Math.min(1, Math.max(heat, builtPuffAt(now), (face.shapes.mouthPucker ?? 0) * 2));
     for (const e of embers) {
       e.mat.emissive.copy(e.baseColor).lerp(EMBER_HOT, emberPuff);
       e.mat.emissiveIntensity = cigarOut ? 0 : e.baseIntensity + 8.0 * emberPuff;

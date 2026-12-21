@@ -156,6 +156,12 @@ export interface ShopActionOutcome {
 
 type PlateRow = World["shop"]["full"][number];
 const MEN_MARKED = ["Sal", "Vince", "Donnie"] as const;
+
+// Shop-side eligibility only. Like the room's cigar cutoff, even an
+// untargeted squeeze puts it out; the lingering cloud does not.
+const salDoused = (marks: ShopManMarks, blast: ShopBlast | null, tick: number): boolean =>
+  (marks.frostUntil ?? -1) > tick || (marks.wetUntil ?? -1) > tick ||
+  (blast !== null && blast.since <= tick && (blast.until === null || tick < blast.until));
 const NO_LINES: readonly SpokenLine[] = [];
 const blankOrder = (): ShopOrder => ({ uid: "", item: "", tick: 0 });
 const blankHeld = (): ShopHeld => ({ uid: "", item: "", stacks: 0 });
@@ -1927,6 +1933,12 @@ export class ShopEngine {
     this.flareStruckThing = null;
     if (this.flareShown && this.tick >= this.flareShown.until + secondsToTicks(FLARE_SMOKE_CLEAR_SECONDS, this.config)) this.flareShown = null;
     shop.flare = this.flareShown ? keptRecord(this.flareShown, shop.flare) : null;
+    // Only the targeted fire changes Sal's mechanical soot base. His
+    // delayed line may extend the drawn mark, but cannot reheat the cigar.
+    const soot = this.recovery.men.Sal.sootyUntilTick;
+    const fresh = soot !== null && soot !== this.marksHeld.Sal.soot.base;
+    const emberAt = fresh ? soot - secondsToTicks(this.config.shop.sootFadeSeconds, this.config) : shop.salEmberAt;
+    const outBefore = emberAt !== undefined && salDoused(shop.marks.Sal, shop.blast, emberAt);
     const mark = this.nowMark;
     for (let i = 0; i < MEN_MARKED.length; i++) {
       const man = MEN_MARKED[i];
@@ -1966,6 +1978,12 @@ export class ShopEngine {
     }
     if (this.blastShown && this.blastShown.until !== null && this.tick >= this.blastShown.until + secondsToTicks(BLAST_CLOUD_CLEAR_SECONDS, this.config)) this.blastShown = null;
     shop.blast = this.blastShown ? keptRecord(this.blastShown, shop.blast) : null;
+    if (emberAt !== undefined) {
+      if (soot === null || outBefore || salDoused(shop.marks.Sal, shop.blast, this.tick) ||
+          this.tick >= emberAt + secondsToTicks(USES_LOOK.fireSeconds, this.config))
+        delete shop.salEmberAt;
+      else shop.salEmberAt = emberAt;
+    }
     shop.flashTick = this.recovery.room.lastCameraFlashTick;
     shop.bangTick = this.recovery.room.startledAtTick;
     // The launched rocket (src/shop/rocket.ts, the lead's B3662 (2)): said on the tick of the launch, kept for
