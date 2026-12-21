@@ -17,10 +17,10 @@ import { paceSeconds } from "../../game/gaps";
 import { DEALER_HANDS_WAIT_MOST_TICKS, dealerHandsBusy, dealerHandsWaitForTest } from "../../game/dealerhands";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, groundAt, headsOf, repairTableThings, sanitizeSpin, stepFreeThings, wakeUnsupported } from "./things";
-import { qTurn, yawOf } from "./kinds";
+import { qTurn, qUnit, yawOf } from "./kinds";
 import { hyp3 } from "./hyp";
 import { wholeFreeNear } from "./putplace";
-import { DEAL_GAP_SECONDS, beginShowTurn, cancelUnstartedDeals, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, startHomeWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { DEAL_GAP_SECONDS, beginShowTurn, cancelUnstartedDeals, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, fanCardPose, fanStepOf, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, startHomeWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
@@ -225,28 +225,52 @@ const feltReceipt = (world: World, inputs: Inputs, tick: number, clock: Clock, s
       r.refusedCards !== "" || r.drawRelease || r.toldCards.length !== (committed ? slots.length : 0) ||
       inputs.tick !== tick + Number(committed) || inputs.presses.length || hands.presses.length ||
       inputs.xrHandoverAt !== undefined || inputs.xrWatchBlocked || inputs.xrViewerGap) return;
+  // B16309. A single tracked fan can remain when loose cards lie
+  // on both sides of the line. Never count held cards as laid down.
+  let fan: HandSide | undefined;
   for (const side of HAND_SIDES) {
-    const raw = inputs.hands[side], h = hands[side], m = hands.more[side];
+    const raw = inputs.hands[side], h = hands[side], m = hands.more[side], was = things.handWas[side];
     if (!raw.tracked || raw.holds !== undefined || raw.pendingPickup !== undefined || raw.sentTo || raw.intoFan ||
         raw.keyboardKnockStep !== undefined || raw.quarterFist || raw.liftStack || raw.keyContact ||
-        !h.tracked || h.holds !== null || h.grip !== null || things.handWas[side].holds !== null ||
-        m.recoveryStep || m.recovering || m.awaitingOpen || m.sentTo || m.thing || (m.slide && inputs.tick <= m.slide.until)) return;
+        !h.tracked || h.holds !== was.holds || m.recoveryStep || m.recovering || m.awaitingOpen ||
+        m.sentTo || (m.slide && inputs.tick <= m.slide.until)) return;
+    if (h.holds === FAN_ID) {
+      if (fan || !was.byGrip || h.grip !== "pinch" || !m.thing || !m.thingInHand ||
+          !(raw.pinch >= handsTuning.releasePinch && raw.pinch <= 1)) return;
+      fan = side;
+    } else if (h.holds !== null || h.grip !== null || m.thing) return;
   }
   const mine = handOf(things, "You"), dealt = v.seats.You.cards;
   if (mine.length !== 5 || dealt.length !== 5 || new Set(mine.map(t => t.id)).size !== 5) return;
+  const held = fan ? mine.filter(t => spotOf(t) === "fan") : [];
+  if (fan && (!held.length || held.length + slots.length >= mine.length ||
+      mine.some(t => spotOf(t) !== "fan" && spotOf(t) !== "loose"))) return;
   for (const [i, t] of mine.entries()) {
     if (t.owner !== "You" || t.data.slot !== i || !dealt[i] || t.id !== cardId(indexOf(dealt[i])) ||
         t.data.index !== indexOf(dealt[i]) || t.data.rank !== dealt[i].rank || t.data.suit !== dealt[i].suit ||
-        t.data.faceUp !== (qTurn(t.q, [0, 1, 0])[1] >= 0) ||
+        t.data.path || "homeN" in t.data || "goN" in t.data || t.v.some(n => n !== 0) || t.w.some(n => n !== 0)) return;
+    if (fan && spotOf(t) === "fan") {
+      if (t.heldBy !== fan || t.where !== "hand" || t.asleep || t.data.faceUp !== false) return;
+      continue;
+    }
+    if (t.data.faceUp !== (qTurn(t.q, [0, 1, 0])[1] >= 0) ||
         (spotOf(t) !== "row" && spotOf(t) !== "loose") || t.where !== "table" || !t.asleep || t.heldBy !== null ||
-        t.data.path || "homeN" in t.data || "goN" in t.data || t.v.some(n => n !== 0) || t.w.some(n => n !== 0) ||
         groundAt(t.p[0], t.p[2]).name !== "felt") return;
   }
   const past = pastTheLine(things, "You");
   if (!past.settled || past.cards.length !== slots.length ||
       past.cards.some((c, i) => c.place !== slots[i] || (committed && c.id !== r.toldCards[i])) ||
       past.cards.map(c => c.id).sort().join(",") !== r.seenCards) return;
-  return [tick, ...mine.map(t => [t.id, spotOf(t), ...t.p, ...t.q].join(",")), r.seenCards].join(":");
+  // The table has not carried this tick's grip yet. Predict that carry
+  // only on the due tick; compare to the actual cards before the next one.
+  const grip = fan && !committed ? heldPoseOf(things, FAN_ID, hands.more[fan].thing!) : null;
+  const poses = mine.map(t => {
+    const pose = grip && spotOf(t) === "fan"
+      ? fanCardPose({ p: grip.p, q: qUnit(grip.q) }, held.indexOf(t), held.length, fanStepOf("You")) : t;
+    return [t.id, spotOf(t), ...pose.p, ...pose.q].join(",");
+  });
+  const key = [tick, ...poses, r.seenCards].join(":");
+  return fan ? key + ":" + fan : key;
 };
 
 const readFoldOffer = (world: World, inputs: Inputs, tick: number, clock: Clock) => {
