@@ -1,0 +1,21 @@
+
+ RUN  v4.1.12 /home/user/workspace/lighter15222
+
+stdout | tests/B15285/lock.test.ts > a committed deal returns the paid dart to play, not an empty catch after unlocking
+dealer fixture {"initial":{"since":1220,"actionUntil":1508,"unlock":1508,"hit":1222,"id":"bought.1","stage":"before_draw"},"saved":[[{"id":"bought.1","hit":1222}],[{"id":"bought.1","hit":1222,"ordinal":0}]],"money":[20],"free":296,"uses":[{"event":"use.darts.hit.sal","man":"Sal","moment":"G3.m03","raisedTick":1223,"dispatchedTick":1223,"givenTick":1224}],"game":[[1223,1224]],"lines":[["G3.01",992],["G3.04",1224]],"sounds":[{"id":"darts.bounce","tick":1223,"source":"Sal"}],"tempers":[[1223,1]],"asks":[],"held":[0,null,null],"away":[0,null,null],"answers":[0,null,null],"motion":[0,null,null],"end":["table",true,[0.12,0.746,-0.21259184373285306]]}
+seam {"action":"deal","busy":1,"end":1,"id":"bought.1","other":"bought.1.2","asked":["bought.1.2"],"receipt":[{"id":"bought.1","hit":1222}]}
+seam {"action":"deal","busy":0,"end":0,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+seam {"action":"deal","busy":-1,"end":-1,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+seam {"action":"deal","busy":1,"end":-1,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+seam {"action":"deal","busy":-1,"end":1,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+seam {"action":"idle","busy":100,"end":100,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+seam {"action":"take the money","busy":100,"end":100,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+
+ ✓ tests/B15285/lock.test.ts (1 test) 3640ms
+   ✓ a committed deal returns the paid dart to play, not an empty catch after unlocking  3639ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  02:56:57
+   Duration  7.98s (transform 3.37s, setup 0ms, import 4.17s, tests 3.64s, environment 0ms)
+
