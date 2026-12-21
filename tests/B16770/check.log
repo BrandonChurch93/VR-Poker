@@ -1,0 +1,18 @@
+mp4 999663 928f0b65951d3997117d18a694885cd95514b0a4505319ab3fc8d662fa2ba410 faststart True
+{'codec_name': 'h264', 'width': 1280, 'height': 720, 'avg_frame_rate': '30/1', 'channels': None, 'sample_rate': None, 'duration': '6.933333', 'nb_read_frames': '208', 'bit_rate': '1040385'}
+{'codec_name': 'aac', 'width': None, 'height': None, 'avg_frame_rate': '0/0', 'channels': 2, 'sample_rate': '48000', 'duration': '6.933000', 'nb_read_frames': '325', 'bit_rate': '102253'}
+decoded stereo frames 332800 nonfinite 0
+prior 48000 90400
+prior L {'original45': 11909, 'mux45': 11909, 'originalDB': -8.952802079414766, 'muxDB': -8.946669919811532, 'correlation': 0.9999694711231321, 'lag': 0}
+prior R {'original45': 11919, 'mux45': 11919, 'originalDB': -14.2317546212177, 'muxDB': -14.236260816070807, 'correlation': 0.9999132814775096, 'lag': 0}
+free 188800 90400
+free L {'original45': 11664, 'mux45': 11664, 'originalDB': -3.5132378745480897, 'muxDB': -3.5235591963461284, 'correlation': 0.9999310098470694, 'lag': 0}
+free R {'original45': 11904, 'mux45': 11904, 'originalDB': -12.292689774843746, 'muxDB': -12.296481855515733, 'correlation': 0.9999249358502437, 'lag': 0}
+quiet 0 48000 max 0.0
+quiet 138400 188800 max 0.0
+quiet 279200 332800 max 5.341176034789896e-08
+frames 208 nearest source runs [('prior3224', 44), ('prior3236', 60), ('free3224', 28), ('free3236', 76)]
+RGB MAE vs 4 originals [[ 2.29731481  3.01712191 10.97662809 12.70261574]
+ [ 3.03650463  2.28638889 10.91425926 12.32705247]
+ [11.04047068 10.965       2.30169753  9.04054012]
+ [12.79372685 12.40958333  9.08743827  2.27464506]]
