@@ -4,7 +4,9 @@ import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, symlinkSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { expect, it, vi } from "vitest";
+// @ts-expect-error Node build tool
 import { packDistAssets } from "../../tools/pack-assets.mjs";
+import * as reader from "../../src/core/packs";
 import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
 import { isPackedAudioReady, prefetchDeferredPacks, resetPackCaches } from "../../src/core/packs";
@@ -78,7 +80,7 @@ async function open(mode: Mode) {
   const audio = new FakeAudio(), calls: string[] = [], decoded: [number, string][] = [];
   const ids = new Map<unknown, string>(), pending = new Map<number, (() => void)[]>();
   const transfers = new Map<string, { c: ReadableStreamDefaultController<Uint8Array>; sent: number }>();
-  let now = 0, closing = false, active = 0, peak = 0;
+  let now = 0, closing = false, active = 0, peak = 0, count = 0, groupActive = 0, groupPeak = 0;
   vi.stubGlobal("document", { querySelector: () => ({}) });
   vi.stubGlobal("fetch", async (url: string) => {
     const path = url.replace(/^\.\//, "");
@@ -104,16 +106,21 @@ async function open(mode: Mode) {
     decode: async bytes => {
       const p = clip.get(digest(new Uint8Array(bytes)));
       if (!p) throw Error("unexpected decoder input");
+      count++;
+      peak = Math.max(peak, ++active);
       if (p.pack === group && !closing) {
         decoded.push([now, p.id]);
-        if (mode === "slow") {
-          peak = Math.max(peak, ++active);
+        groupPeak = Math.max(groupPeak, ++groupActive);
+        // Delay resident background work two ticks. Once the pack has been
+        // fully served, demand decodes use the same device in both arms.
+        if (mode === "slow" && isPackedAudioReady(voice(p.id))) {
           await new Promise<void>(go => pending.set(now + 2, [...pending.get(now + 2) ?? [], go]));
-          active--;
         }
+        groupActive--;
       }
       const b = audio.createBuffer(1, Math.round(p.seconds * audio.sampleRate), audio.sampleRate);
       ids.set(b, p.id);
+      active--;
       return b;
     } }, { shipped: true, decodedLinesMb: mode === "tiny" ? 1 : undefined });
   expect((await page.prepare({ deferLoad: true })).state).toBe("ready");
@@ -125,7 +132,8 @@ async function open(mode: Mode) {
   if (mode === "normal") { await warm; await loader.idle(); }
   else await settle(3000);
   const before = [...calls];
-  return { page, audio, loader, ids, decoded, calls, before, finish, peak: () => peak,
+  return { page, audio, loader, ids, decoded, calls, before, finish,
+    metrics: () => ({ peak, count, groupPeak }),
     async advance(tick: number) {
       now = tick;
       if (tick % (hz * 5) === 0) for (const [path, t] of transfers)
@@ -154,6 +162,7 @@ async function play(mode: "normal" | "slow") {
   const site = await open(mode);
   const { page, loader, audio, ids, decoded } = site;
   try {
+    const slices = vi.spyOn(reader, "fetchPackedAudio");
     const ready = (rows: string[]) => rows.filter(id => loader.isLineLoaded(id)).length;
     const checks: Record<string, number[]> = {};
     let tick = 0;
@@ -168,7 +177,7 @@ async function play(mode: "normal" | "slow") {
     streams.clear();
     const table = startNight({ mode: "live", preset: "night.first", seed, byHands: true, autoplay: false, captions: true });
     const w = table.engine.world, keys = pokerKeys();
-    let ante = -1, firstAll = -1, cursor = 0, draw = 0;
+    let ante = -1, firstAll = -1, cursor = 0, draw = 0, maxPcm = loader.stats().decodedLineMegabytes;
     const lines: string[] = [], starts: string[] = [], captions = new Set<string>();
     const states = { game: hash(), hands: hash(), talk: hash(), captions: hash(), inputs: hash() };
     table.setSource({ name: "scripted", at(at) {
@@ -199,6 +208,7 @@ async function play(mode: "normal" | "slow") {
       audio.advance(span / hz);
       page.system.draw!(w, frame(w.tick));
       await settle(60);
+      maxPcm = Math.max(maxPcm, loader.stats().decodedLineMegabytes);
       if (firstAll < 0 && ready(d1) === d1.length && ready(a6) === a6.length) firstAll = w.tick;
       for (; cursor < audio.starts.length; cursor++) {
         const s = audio.starts[cursor], id = ids.get(s.buffer);
@@ -212,37 +222,55 @@ async function play(mode: "normal" | "slow") {
       events: digest(JSON.stringify(table.set.game.night()!.events)), sound: digest(JSON.stringify(w.sound.events)),
       rng: digest(JSON.stringify(rng)), seats: digest(JSON.stringify(w.game.view!.seats)), pot: w.game.view!.potDollars };
     const stats = loader.stats(), rows = decoded.map(([,id]) => id);
-    console.log(JSON.stringify({ mode, checks, firstAll, selected: Object.fromEntries(Object.entries(rng)
+    const reads = slices.mock.calls.map(([path]) => path).filter(path => path.includes("/voice/"));
+    const groupReads = reads.filter(path => index.entries[path]?.[0] === group);
+    console.log(JSON.stringify({ mode, checks, firstAll, maxPcm, ...site.metrics(),
+      reads: reads.length, groupReads: groupReads.length, unique: new Set(reads).size,
+      selected: Object.fromEntries(Object.entries(rng)
       .filter(([name]) => /^(deal|pace|player|talk|man\.)/.test(name))), streams: streams.size,
-      before: site.before, calls: site.calls, decoded: rows.length, peak: site.peak(), order: digest(rows.join(",")),
+      before: site.before, calls: site.calls, decoded: rows.length, order: digest(rows.join(",")),
       span: [decoded[0], decoded.at(-1)], pcm: stats.decodedLineMegabytes, ...result }));
     expect.soft(ante).toBeGreaterThan(0);
     expect.soft([...streams.keys()]).toEqual(expect.arrayContaining(["deal", "pace", "man.Sal", "man.Donnie", "man.Vince", "talk"]));
-    expect.soft(stats.decodedLineMegabytes).toBeLessThanOrEqual(96);
+    expect.soft(maxPcm).toBeLessThanOrEqual(96);
+    expect.soft(reads.length).toBeLessThanOrEqual(384);
+    expect.soft(new Set(reads).size).toBe(reads.length);
     expect.soft(new Set(site.calls).size).toEqual(site.calls.length);
     expect.soft(firstAll).toBeGreaterThanOrEqual(0);
     expect.soft(firstAll).toBeLessThan(ante);
     expect.soft(checks.D1?.slice(1)).toEqual([60,35]);
+    expect.soft(checks.A6?.slice(1)).toEqual([60,35]);
     expect.soft(lines.some(l => l.startsWith("D1."))).toBe(true);
-    if (mode === "normal") expect.soft(decoded.every(([at]) => at === 0)).toBe(true);
-    else {
-      expect.soft(rows).toEqual(prefix);
-      expect.soft(site.peak()).toBe(1);
+    if (mode === "normal") {
+      // Stock fetches the entire group before play. B6.01 is already
+      // fetched but outside the PCM cache; the player decodes it on demand.
+      expect.soft(reads).toEqual([]);
+      expect.soft(decoded.filter(([at]) => at !== 0)).toEqual([[5252, "B6.01"]]);
+      expect.soft(result.states.game).toBe("6b9ada81e47c825c35e06c16da20d02d367c2f3c0d3b875efb079dad2016dd78");
+      expect.soft(result.rng).toBe("8612434c339673d8c44b9e958635042031cd3f8e56f279986cd9d1ad5873a322");
+    } else {
+      expect.soft(rows.slice(0, prefix.length)).toEqual(prefix);
+      expect.soft(groupReads.slice(0, prefix.length)).toEqual(prefix.map(voice));
+      expect.soft(groupReads).toHaveLength(362);
+      expect.soft(isPackedAudioReady(voice("D1.01"))).toBe(false);
+      expect.soft(site.metrics().groupPeak).toBe(1);
+      expect.soft(decoded.at(-1)).toEqual([5252, "B6.01"]);
       expect.soft(site.calls.filter(url => !site.before.includes(url)).every(url =>
         Object.entries(index.entries).some(([key, v]) => key.includes("/music/") && index.packs[(v as number[])[0]] === url))).toBe(true);
     }
-    return result;
+    return { result, rows };
   } finally { await site.close(); }
 }
 
 it("real packed first night: complete option pools and same play with slow effects", async () => {
   console.log((await readTheList()).said);
-  for (const man of ["Donnie", "Sal", "Vince"] as const) manSeed(seed, man);
+  console.log("common face seeds", (["Donnie", "Sal", "Vince"] as const).map(m => [m, manSeed(seed, m)]));
   console.log({ seed, files: built.packedOggCount, first, bytes: packs[group].length, effects, prefix: prefix.length });
   expect(prefix).toHaveLength(150);
   expect(index.entries[voice("A6.08")][0]).toBe(group);
   const normal = await play("normal"), slow = await play("slow");
-  expect(slow).toEqual(normal);
+  expect.soft(slow.rows).toEqual(normal.rows);
+  expect(slow.result).toEqual(normal.result);
 }, 140000);
 
 it.each(["partial", "tiny", "priority"] as const)("boundaries: %s", async mode => {
@@ -290,5 +318,39 @@ it.each(["partial", "tiny", "priority"] as const)("boundaries: %s", async mode =
     for (let i = 0; i < 12; i++) await draw();
     expect(decoded).toHaveLength(count);
     expect(new Set(site.calls).size).toEqual(site.calls.length);
+  } finally { await site.close(); }
+}, 30000);
+
+it.each(["resume", "reset"])("blocked slot stops on %s", async action => {
+  const site = await open("priority");
+  const w = emptyWorld(config, seed, "live");
+  w.game.view = new Game({ seed, nightNumber: 1 }).view();
+  const draw = async () => {
+    w.tick += 4;
+    await site.advance(w.tick);
+    site.audio.advance(4 / hz);
+    site.page.system.draw!(w, frame(w.tick));
+    await settle();
+  };
+  try {
+    for (let i = 0; i < 10; i++) await draw();
+    expect(site.decoded).toHaveLength(0);
+    if (action === "reset") {
+      for (let i = 0; i < 20; i++) await draw();
+      const n = site.decoded.length;
+      expect(n).toBeGreaterThan(0);
+      resetPackCaches();
+      for (let i = 0; i < 30; i++) await draw();
+      expect(site.decoded).toHaveLength(n);
+    } else {
+      // A slow but ordinary completion inside the grace interval.
+      const checks = vi.spyOn(reader, "fetchPackedAudio");
+      site.finish(effects);
+      await site.loader.idle();
+      expect(site.loader.isLineLoaded("D1.01")).toBe(true);
+      checks.mockClear();
+      for (let i = 0; i < 30; i++) await draw();
+      expect(checks.mock.calls.filter(([path]) => path.includes("/voice/"))).toHaveLength(0);
+    }
   } finally { await site.close(); }
 }, 30000);
