@@ -5,6 +5,7 @@ import { pokerKeys } from "../../src/hands/shortcuts";
 import { guardClockTicks } from "../../src/shop/buying";
 import { plateFromWorld } from "../../src/shop/plate";
 import type { ShopItemId } from "../../src/shop/catalog";
+import { MOMENT } from "../../src/talk/data";
 
 export type Target = "hairspray" | "lighter" | "boombox";
 export const gap = (target: Target, prime: boolean) => {
@@ -58,6 +59,8 @@ export const gap = (target: Target, prime: boolean) => {
     until("prior reply",1500,()=>lines.length>0);
   }
   const beforeAnte = cash();
+  if (!prompt("ante") || shop.buying.queue.length) throw Error("unexpected reservation "+trace());
+  const antePress=w.tick;
   step(keys.press(w,"a"));
   until("turn with lesson",6000,()=>prompt("turn") && !!lesson());
   const end = lesson()!.endTick, pot = w.game.view!.potDollars, start = cash();
@@ -68,19 +71,29 @@ export const gap = (target: Target, prime: boolean) => {
     throw Error("not queued during turn "+trace());
   const reserved = [cash(),w.shop.card.dollars,w.game.view!.potDollars,w.game.view!.toCallStacks];
   const words: string[] = [], ages: number[] = [];
+  const occupied = new Set<string>();
   let apart=0,coming=0;
   const sample = () => {
     const plate = plateFromWorld(w.shop,target);
     if (JSON.stringify(plate)!==JSON.stringify(shop.plate(target))) apart++;
     words.push(plate.word);
     ages.push(guardClockTicks(wanted,shop.tick));
+    if (shop.buying.queue.includes(wanted)) {
+      if (wanted.phase!=="queued" || wanted.paid) throw Error("early charge or reach "+trace());
+      for (const s of w.talk.speaking) if (s.momentId && MOMENT.get(s.momentId)?.level===1) occupied.add(s.momentId);
+    }
   };
   sample();
   step(keys.press(w,"b"));
-  until("player wager",30,()=>bets.length>0);
+  if (!bets.length) throw Error("bet not accepted on the next step "+trace());
   const wager = [cash(),w.game.view!.potDollars,wanted.phase,wanted.betLeftShort];
   sample();
-  while (shop.buying.queue.includes(wanted) && w.tick < end+60) { step(); sample(); }
+  // E2.m02 is followed by the B1.m02 bet call. Not a grace period:
+  // the order must disappear on the FIRST tick that can age it.
+  while (shop.buying.queue.includes(wanted) && w.tick < pressed+1200) {
+    if (ages.at(-1)!==0) throw Error("missed first gap "+trace());
+    step(); sample();
+  }
   if (shop.buying.queue.includes(wanted)) throw Error("gap not reached "+trace());
   const left = w.tick, atExit = [cash(),w.shop.card.dollars,w.game.view!.potDollars,wanted.paid];
   const age = ages.pop();
@@ -88,12 +101,16 @@ export const gap = (target: Target, prime: boolean) => {
   const tail = [words.at(-1)];
   const pendingReply = () => w.talk.coming.some(s=>s.lineId==="G1.02" || s.momentId==="G1.m02");
   if (pendingReply()) coming++;
-  while (w.tick < left+180) {
+  while (w.tick < left+1200) {
     step(); sample(); tail.push(words.at(-1));
     if (pendingReply()) coming++;
   }
   const receipt = shop.buying.purchaseHistory.map(h=>[h.itemId,h.priceDollars]);
-  return {target,prime,tap,beforeAnte,pressed,end,start,pot,reserved,wager,left,atExit,age,
+  const dispatch = night.set.shop.dispatchedEvents().filter(e=>e.event==="buy.short")
+    .map(e=>[e.raisedTick,e.dispatchedTick,e.givenTick]);
+  return {target,prime,tap,beforeAnte,antePress,pressed,end,start,pot,reserved,wager,left,atExit,age,
+    dispatch,
+    occupied:[...occupied],behind:wanted.behindTicks,orderTick:wanted.orderedAtTick,price:wanted.paidDollars,
     elapsed:left-pressed,queued:before.length,priorWords:[...new Set(before)],preAges:[...new Set(ages.slice(0,before.length))],
     tail:tail.map((word,i)=>word!==tail[i-1]?[i,word]:null).filter(Boolean),apart,coming,
     events,lines,debits,receipt,bets,antes,shorts:shop.raisedEvents.filter(e=>e.event==="buy.short").map(e=>e.tick),

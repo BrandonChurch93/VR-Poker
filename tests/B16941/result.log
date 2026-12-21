@@ -1,0 +1,26 @@
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+stdout | tests/B16941/first-gap.test.ts > B16941 live hairspray inside G1.02 lockout, first gap after the wager
+GAP {"target":"hairspray","prime":true,"tap":6320,"beforeAnte":30,"antePress":6333,"pressed":7908,"end":8208,"start":20,"pot":40,"reserved":[20,0,40,0],"wager":[10,50,"queued",true],"left":8394,"atExit":[10,10,50,false],"age":1,"dispatch":[[6320,6320,6321],[8394,8393,8394]],"occupied":["E2.m02","B1.m02","A6.m06"],"behind":485,"orderTick":7908,"price":20,"elapsed":486,"queued":485,"priorWords":["ORDERED"],"preAges":[0],"tail":[[0,"NO MONEY"],[180,"BUY"]],"apart":0,"coming":0,"events":[{"event":6321,"seen":6322},{"event":8394,"seen":8395}],"lines":[{"id":"G1.02","raised":6320,"began":6332,"seen":6333}],"debits":[["camera",40],["camera",40],["boombox",50],["extinguisher",40]],"receipt":[["camera",40],["camera",40],["boombox",50],["extinguisher",40]],"bets":[[7910,10]],"antes":[[6334,10]],"shorts":[6320,8394],"dropped":[["hairspray",8394,true,true]],"full":0,"refunds":0,"finish":9594}
+
+stdout | tests/B16941/first-gap.test.ts > B16941 live hairspray outside G1.02 lockout, first gap after the wager
+GAP {"target":"hairspray","prime":false,"tap":null,"beforeAnte":30,"antePress":6320,"pressed":7743,"end":8043,"start":20,"pot":40,"reserved":[20,0,40,0],"wager":[10,50,"queued",true],"left":8229,"atExit":[10,10,50,false],"age":1,"dispatch":[[8229,8228,8229]],"occupied":["E2.m02","B1.m02","A6.m06"],"behind":485,"orderTick":7743,"price":20,"elapsed":486,"queued":485,"priorWords":["ORDERED"],"preAges":[0],"tail":[[0,"NO MONEY"],[180,"BUY"]],"apart":0,"coming":0,"events":[{"event":8229,"seen":8230}],"lines":[{"id":"G1.02","raised":8228,"began":8260,"seen":8261}],"debits":[["camera",40],["camera",40],["boombox",50],["extinguisher",40]],"receipt":[["camera",40],["camera",40],["boombox",50],["extinguisher",40]],"bets":[[7745,10]],"antes":[[6321,10]],"shorts":[8229],"dropped":[["hairspray",8229,true,true]],"full":0,"refunds":0,"finish":9429}
+
+stdout | tests/B16941/first-gap.test.ts > B16941 live lighter inside G1.02 lockout, first gap after the wager
+GAP {"target":"lighter","prime":true,"tap":6856,"beforeAnte":20,"antePress":6869,"pressed":8443,"end":8743,"start":10,"pot":40,"reserved":[10,0,40,0],"wager":[0,50,"queued",true],"left":8880,"atExit":[0,0,50,false],"age":1,"dispatch":[[6856,6856,6857],[8880,8879,8880]],"occupied":["E2.m02","B1.m02"],"behind":436,"orderTick":8443,"price":10,"elapsed":437,"queued":436,"priorWords":["ORDERED"],"preAges":[0],"tail":[[0,"NO MONEY"],[180,"BUY"]],"apart":0,"coming":0,"events":[{"event":6857,"seen":6858},{"event":8880,"seen":8881}],"lines":[{"id":"G1.02","raised":6856,"began":6868,"seen":6869}],"debits":[["camera",40],["camera",40],["boombox",50],["extinguisher",40],["ball",10]],"receipt":[["camera",40],["camera",40],["boombox",50],["extinguisher",40],["ball",10]],"bets":[[8445,10]],"antes":[[6870,10]],"shorts":[6856,8880],"dropped":[["lighter",8880,true,true]],"full":0,"refunds":0,"finish":10080}
+
+stdout | tests/B16941/first-gap.test.ts > B16941 live boombox outside G1.02 lockout, first gap after the wager
+GAP {"target":"boombox","prime":false,"tap":null,"beforeAnte":60,"antePress":5976,"pressed":7598,"end":7898,"start":50,"pot":40,"reserved":[50,0,40,0],"wager":[40,50,"queued",true],"left":8084,"atExit":[40,40,50,false],"age":1,"dispatch":[[8084,8083,8084]],"occupied":["E2.m02","B1.m02","A6.m06"],"behind":485,"orderTick":7598,"price":50,"elapsed":486,"queued":485,"priorWords":["ORDERED"],"preAges":[0],"tail":[[0,"NO MONEY"],[180,"BUY"]],"apart":0,"coming":0,"events":[{"event":8084,"seen":8085}],"lines":[{"id":"G1.02","raised":8083,"began":8115,"seen":8116}],"debits":[["camera",40],["camera",40],["tonic",30],["clippers",30]],"receipt":[["camera",40],["camera",40],["tonic",30],["clippers",30]],"bets":[[7600,10]],"antes":[[5977,10]],"shorts":[8084],"dropped":[["boombox",8084,true,true]],"full":0,"refunds":0,"finish":9284}
+
+ ✓ |unit| tests/B16941/first-gap.test.ts (4 tests) 24599ms
+   ✓ B16941 live hairspray inside G1.02 lockout, first gap after the wager  8580ms
+   ✓ B16941 live hairspray outside G1.02 lockout, first gap after the wager  5904ms
+   ✓ B16941 live lighter inside G1.02 lockout, first gap after the wager  5128ms
+   ✓ B16941 live boombox outside G1.02 lockout, first gap after the wager  4913ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:15:51
+   Duration  31.92s (transform 5.97s, setup 0ms, import 7.03s, tests 24.60s, environment 0ms)
+
