@@ -1631,6 +1631,21 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c?: Showcase
     }
     if (pour.men.has(man)) return;
     pour.men.add(man);
+    // Only the paid bottle still pouring in this hand can be Vince's to
+    // take. The shop checks the exact loose order, then rechecks the hold
+    // when he is free. Case beer and an anonymous splash name no order.
+    if (man === "Vince" && thing.kind === "beer_bottle" && thing.owner === "You" &&
+        world.hands[side].holds === thing.id && thing.data?.pourTick === world.tick &&
+        isOpen(thing) && !thing.data.path && !thing.data.from && wholePurchase(thing) &&
+        /^bought\.[1-9]\d*$/.test(thing.id) && (Number(thing.data.fill) > 0 || Number(thing.data.neck) > 0)) {
+      const orders = world.shop.bought.filter(b => b.uid === thing.id);
+      const receipt = orders[0];
+      if (orders.length === 1 && receipt?.item === "beer" && Number.isSafeInteger(receipt.tick) &&
+          receipt.tick >= 0 && receipt.tick <= world.tick) {
+        out.push({ man, order: thing.id, act: { use: { item: "beer", kind: "pour_on_man", man } } });
+        return;
+      }
+    }
     const whiskey = thing.kind === "whiskey_bottle";
     const order = whiskey && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
       boughtUidOf(thing) === thing.id ? thing.id : null;
