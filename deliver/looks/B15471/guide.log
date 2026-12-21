@@ -1,0 +1,14 @@
+http://127.0.0.1:40649/
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.evaluate: Error: Keyboard scroll did not settle
+    at frame (eval at evaluate (:370:30), <anonymous>:8:52)
+    at scroll (/home/user/workspace/AG/out/work/B15471/guide.mjs:106:18)
+    at async file:///home/user/workspace/AG/out/work/B15471/guide.mjs:120:14 {
+  log: []
+}
+
+Node.js v20.20.2
+missing []

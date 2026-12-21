@@ -1,0 +1,9 @@
+# B15471 · AG guide visit stopped at Home
+
+FAIL / incomplete. One visit, job 57450, exit 1 on Dec 20, 2026 at 21:23:36 MT; started 21:23:19, estimate 60 s, cap 120 s. No retry. Free 5,572,952 → 5,572,860 KiB. [Screenshot](failure.jpg) is the only JPEG generated, 821×600, 79,628 bytes. [Event log](guide.jsonl) and [console transcript](guide.log).
+
+Tab reached Sit down and How to play, then Enter opened the guide and focused Close. Each logged button was enabled, fit the viewport and displayed a focus ring. After Home the script reported “Keyboard scroll did not settle” at guide.mjs:106 and 120. It requires six stable animation frames within the 5-second check. The log does not distinguish a changing scroll position from too few frames. No missing paths or logged request, console or page errors. No result for lower rows, Escape or focus return; no seating or gameplay.
+
+Clean source before and after b76266d0e0f7c9e1aca1bae0874e3f1ea79e6ae9, tree 1f34f68f88d228af6add8cd7377660cedb902945. [Stock player and pin](https://github.com/BrandonChurch93/VR-Poker/blob/ab07f0b2be6c6ffd6024e2ad8318a0c759655a3d/deliver/looks/B15476/player.json) matched preflight siteHash ba1737b5848ab33ed0b3d703f67f1fb68fcb15162a605b6bc4417ff437ba23dc. [External reference check 15/15](refs.log). Locked playwright-core 1.65.2, Chromium revision 1255 / 159.0.8154.6. Stock serveDirs served only out/work/play/site at 127.0.0.1:40649.
+
+[Exact guide source](https://github.com/BrandonChurch93/VR-Poker/blob/e6e2abcd28bba439ea09327a2fab7c80a09aeb01/deliver/looks/B15471/guide.mjs) blob a26429775e98d393e3436bd8b9548ae3fe06b928, SHA-256 ac1239950cabb694ba35f85c839d03cbf0b2efc0234e1f7bc3c92538b9db0f23. Staged byte-for-byte at ignored out/work/B15471/guide.mjs outside the site; command node out/work/B15471/guide.mjs http://127.0.0.1:40649/ out/work/B15471/results. [Evidence checksums](SHA256SUMS).

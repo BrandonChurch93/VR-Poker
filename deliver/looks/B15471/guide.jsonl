@@ -1,0 +1,10 @@
+{"address":"http://127.0.0.1:40649/","browser":"159.0.8154.6","viewport":{"width":821,"height":600}}
+{"focus":{"id":"","close":false,"text":"","ring":false,"enabled":false,"bounds":{"x":0,"y":0,"width":821,"height":600,"top":0,"right":821,"bottom":600,"left":0},"fits":true}}
+{"key":"Tab"}
+{"focus":{"id":"sit","close":false,"text":"Sit down","ring":true,"enabled":true,"bounds":{"x":300.5,"y":486,"width":220,"height":61,"top":486,"right":520.5,"bottom":547,"left":300.5},"fits":true}}
+{"key":"Tab"}
+{"focus":{"id":"how-open","close":false,"text":"How to play","ring":true,"enabled":true,"bounds":{"x":317.578125,"y":553,"width":99.59375,"height":31,"top":553,"right":417.171875,"bottom":584,"left":317.578125},"fits":true}}
+{"key":"Enter"}
+{"focus":{"id":"","close":true,"text":"Close","ring":true,"enabled":true,"bounds":{"x":633.953125,"y":39,"width":69.546875,"height":35,"top":39,"right":703.5,"bottom":74,"left":633.953125},"fits":true}}
+{"key":"Home"}
+{"failed":"locator.evaluate: Error: Keyboard scroll did not settle\n    at frame (eval at evaluate (:370:30), <anonymous>:8:52)\n    at scroll (/home/user/workspace/AG/out/work/B15471/guide.mjs:106:18)\n    at async file:///home/user/workspace/AG/out/work/B15471/guide.mjs:120:14"}
