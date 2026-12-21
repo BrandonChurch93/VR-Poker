@@ -47,7 +47,7 @@ async function run(){
     const targets=new Map(),files=[];
     for(const id of ids){
       check(loader.pieces(id).length>0,id);
-      for(const {index} of loader.pieces(id)){
+      for(const index of loader.pieces(id).keys()){
         const state=loader.fileState(id,index),buffer=loader.buffer(id,index);
         files.push([id,index,state]);
         check(state===(absent?"missing":"loaded")&&!!buffer!==absent,JSON.stringify(files));
@@ -122,9 +122,18 @@ async function run(){
       const row={format,absent,files,omitted,limiter,notLoaded,misses,paths,skipped:skipped.filter(x=>ids.includes(x.id)),events,hits};
       reports.push(row);
       document.body.textContent=JSON.stringify(reports);
-      check(events.length===12&&ids.every(id=>events.filter(e=>e[0]===id).length===6),"event count");
+      // B16997 scoped its counts to .13 and .44; this probe also observes a
+      // standalone cigar.draw outside either .13 action. Require it separately.
+      const expected=[
+        [7249,7258,7267,7276,7285,7293],
+        [9720],
+        [10506,10529,10557,10880,10901,10929],
+      ];
+      check(JSON.stringify(events.map(e=>e[2]))===JSON.stringify(expected.flat())&&
+        events.every(([id],i)=>id===ids[i<6?1:0]),"physical event schedule");
       check(JSON.stringify(hits.map(h=>[h.id,h.index,h.tick]))===JSON.stringify(absent?[]:events),"start parity");
       check(hits.every(h=>!h.offset&&h.dry!==null),"dry path");
+      check(limiter==="on"&&paths.every(([dry,room])=>dry&&room),"graph");
       check(!absent||omitted.length>=files.length&&misses.every(n=>n>=1),"absent files");
     }finally{
       AudioNode.prototype.connect=connect;
