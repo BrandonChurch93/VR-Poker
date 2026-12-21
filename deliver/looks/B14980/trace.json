@@ -1,0 +1,2503 @@
+{
+  "decode": [
+    {
+      "id": 0,
+      "length": 37096,
+      "requested": {
+        "ms": 8913.200000000186,
+        "tick": 0
+      },
+      "sha256": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c",
+      "done": {
+        "ms": 8936.799999999814,
+        "tick": 0
+      },
+      "duration": 3.99
+    },
+    {
+      "id": 1,
+      "length": 29616,
+      "requested": {
+        "ms": 17794.299999999814,
+        "tick": 0
+      },
+      "sha256": "f9e49b578947f43a3b0d823aa5fa97dd68e864a230866be8c1457ca9729e0acd",
+      "done": {
+        "ms": 17804.599999999627,
+        "tick": 0
+      },
+      "duration": 2
+    },
+    {
+      "id": 2,
+      "length": 26535,
+      "requested": {
+        "ms": 17798.5,
+        "tick": 0
+      },
+      "sha256": "139c4ddb7b9dc7380eddc1e22df6e0ed714c725692c801aa995b2471b4c37184",
+      "done": {
+        "ms": 17810.799999999814,
+        "tick": 0
+      },
+      "duration": 2
+    },
+    {
+      "id": 3,
+      "length": 21410,
+      "requested": {
+        "ms": 110522.5,
+        "tick": 1150
+      },
+      "sha256": "aa8d924c9ea2971b7c2053ef16140a18950c94fb110aff8fea74282cd84b6df9",
+      "done": {
+        "ms": 110542.5,
+        "tick": 1150
+      },
+      "duration": 2.5
+    },
+    {
+      "id": 4,
+      "length": 10870,
+      "requested": {
+        "ms": 120217.70000000019,
+        "tick": 1288
+      },
+      "sha256": "c13b0702c752ff5a79aaf393056c32bd61d5afdebeccfc8e53128e9b74dcf58b",
+      "done": {
+        "ms": 120231,
+        "tick": 1288
+      },
+      "duration": 1.12
+    },
+    {
+      "id": 5,
+      "length": 36239,
+      "requested": {
+        "ms": 163289.5,
+        "tick": 1554
+      },
+      "sha256": "52e54d973578a9f8fda25cae272b1c4dce445ebb0b6fd7d7d123070a784cf12b",
+      "done": {
+        "ms": 163306.09999999963,
+        "tick": 1554
+      },
+      "duration": 4.11
+    },
+    {
+      "id": 6,
+      "length": 46999,
+      "requested": {
+        "ms": 184699.90000000037,
+        "tick": 1745
+      },
+      "sha256": "547d523fce36b2ea9335b63328662844ee14dc7b56f5572dab574f6c99117571",
+      "done": {
+        "ms": 184719.90000000037,
+        "tick": 1745
+      },
+      "duration": 5.59
+    },
+    {
+      "id": 7,
+      "length": 11097,
+      "requested": {
+        "ms": 184700.5,
+        "tick": 1745
+      },
+      "sha256": "7183c3ee834284c7683b6b8bc5ec6df1a37e899207dae94229eb775e42096a34",
+      "done": {
+        "ms": 184718.59999999963,
+        "tick": 1745
+      },
+      "duration": 1.14
+    }
+  ],
+  "starts": [
+    {
+      "id": 3,
+      "ms": 120217.5,
+      "tick": 1288,
+      "duration": 2.5,
+      "offset": 0,
+      "args": [
+        93.936,
+        0
+      ],
+      "state": "running",
+      "currentTime": 93.936,
+      "ended": {
+        "ms": 122732,
+        "tick": 1320,
+        "currentTime": 96.43733333333333
+      }
+    },
+    {
+      "id": 4,
+      "ms": 137964.2999999998,
+      "tick": 1429,
+      "duration": 1.12,
+      "offset": 0,
+      "args": [
+        111.67466666666667,
+        0
+      ],
+      "state": "running",
+      "currentTime": 111.67466666666667,
+      "ended": {
+        "ms": 139086.2999999998,
+        "tick": 1450,
+        "currentTime": 112.79466666666667
+      }
+    },
+    {
+      "id": 1,
+      "ms": 159657.2999999998,
+      "tick": 1532,
+      "duration": 2,
+      "offset": 0,
+      "args": [
+        133.35733333333334,
+        0
+      ],
+      "state": "running",
+      "currentTime": 133.35733333333334,
+      "ended": {
+        "ms": 161653,
+        "tick": 1554,
+        "currentTime": 135.36266666666666
+      }
+    },
+    {
+      "id": 5,
+      "ms": 184699.40000000037,
+      "tick": 1745,
+      "duration": 4.11,
+      "offset": 0,
+      "args": [
+        158.4,
+        0
+      ],
+      "state": "running",
+      "currentTime": 158.4,
+      "ended": {
+        "ms": 188809.7000000002,
+        "tick": 1800,
+        "currentTime": 162.52
+      }
+    },
+    {
+      "id": 6,
+      "ms": 207884,
+      "tick": 2037,
+      "duration": 5.59,
+      "offset": 0,
+      "args": [
+        181.58933333333334,
+        0
+      ],
+      "state": "running",
+      "currentTime": 181.58933333333334,
+      "ended": {
+        "ms": 213481,
+        "tick": 2157,
+        "currentTime": 187.18133333333333
+      }
+    },
+    {
+      "id": 7,
+      "ms": 250344.2999999998,
+      "tick": 2417,
+      "duration": 1.14,
+      "offset": 0,
+      "args": [
+        223.976,
+        0
+      ],
+      "state": "running",
+      "currentTime": 223.976,
+      "ended": {
+        "ms": 251479.59999999963,
+        "tick": 2450,
+        "currentTime": 225.12
+      }
+    }
+  ],
+  "clicks": [
+    {
+      "ms": 25696.700000000186,
+      "tick": 0,
+      "id": "sit",
+      "trusted": true,
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "ms": 662.5999999996275,
+      "tick": null,
+      "path": "/packs/manifest.json",
+      "cache": "default"
+    },
+    {
+      "ms": 680.2000000001863,
+      "tick": null,
+      "path": "/packs/audio-index.9d6773ca.json",
+      "cache": "default"
+    },
+    {
+      "ms": 721,
+      "tick": null,
+      "path": "/packs/audio-0.4b152eda.bin",
+      "cache": "default"
+    },
+    {
+      "ms": 1479.9000000003725,
+      "tick": 0,
+      "path": "/packs/faces.caf5b18c.json",
+      "cache": "default"
+    },
+    {
+      "ms": 1480.5,
+      "tick": 0,
+      "path": "/packs/audio-1.a97f341f.bin",
+      "cache": "default"
+    },
+    {
+      "ms": 1506.0999999996275,
+      "tick": 0,
+      "path": "/packs/audio-4.9d7c64c0.bin",
+      "cache": "default"
+    },
+    {
+      "ms": 1506.5,
+      "tick": 0,
+      "path": "/packs/audio-2.58815cdf.bin",
+      "cache": "default"
+    },
+    {
+      "ms": 1506.5999999996275,
+      "tick": 0,
+      "path": "/packs/audio-3.0e723ac1.bin",
+      "cache": "default"
+    },
+    {
+      "ms": 1589.7000000001863,
+      "tick": 0,
+      "path": "/packs/audio-5.b5a218a3.bin",
+      "cache": "default"
+    },
+    {
+      "ms": 8571.099999999627,
+      "tick": 0,
+      "path": "/packs/faces-later.decf76b4.json",
+      "cache": "default"
+    },
+    {
+      "ms": 8936.900000000373,
+      "tick": 0,
+      "path": "/packs/audio-6.97409e0f.bin",
+      "cache": "default"
+    },
+    {
+      "ms": 295680,
+      "tick": 3085,
+      "path": "/packs/audio-7.804cc400.bin",
+      "cache": "default"
+    }
+  ],
+  "changes": [
+    [
+      0,
+      null,
+      null,
+      false,
+      200,
+      "Sal",
+      "start_hand",
+      false,
+      0,
+      []
+    ],
+    [
+      12,
+      null,
+      null,
+      false,
+      200,
+      "Sal",
+      "start_hand",
+      false,
+      0,
+      [
+        "E3.04"
+      ]
+    ],
+    [
+      120,
+      null,
+      null,
+      false,
+      200,
+      "Donnie",
+      "ante",
+      false,
+      0,
+      [
+        "E3.04"
+      ]
+    ],
+    [
+      130,
+      null,
+      null,
+      false,
+      200,
+      "Donnie",
+      "ante",
+      false,
+      0,
+      [
+        "A1.01"
+      ]
+    ],
+    [
+      189,
+      null,
+      null,
+      false,
+      200,
+      "Vince",
+      "ante",
+      false,
+      0,
+      []
+    ],
+    [
+      219,
+      null,
+      null,
+      false,
+      200,
+      "Sal",
+      "ante",
+      false,
+      0,
+      []
+    ],
+    [
+      249,
+      null,
+      null,
+      false,
+      200,
+      "You",
+      "ante",
+      false,
+      0,
+      []
+    ],
+    [
+      297,
+      null,
+      null,
+      false,
+      200,
+      "You",
+      "ante",
+      true,
+      0,
+      []
+    ],
+    [
+      309,
+      null,
+      null,
+      false,
+      200,
+      "You",
+      "ante",
+      true,
+      0,
+      [
+        "G1.01"
+      ]
+    ],
+    [
+      606,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      0,
+      [
+        "G1.01"
+      ]
+    ],
+    [
+      685,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      0,
+      [
+        "A1.10"
+      ]
+    ],
+    [
+      825,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      0,
+      []
+    ],
+    [
+      1135,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      []
+    ],
+    [
+      1149,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "A1.11"
+      ]
+    ],
+    [
+      1192,
+      "lighter",
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "A1.11"
+      ]
+    ],
+    [
+      1287,
+      "lighter",
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "G4.01"
+      ]
+    ],
+    [
+      1335,
+      "lighter",
+      "bought.1",
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "G4.01"
+      ]
+    ],
+    [
+      1428,
+      "lighter",
+      "bought.1",
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "G4.01",
+        "G4.02"
+      ]
+    ],
+    [
+      1437,
+      "lighter",
+      "bought.1",
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "G4.02"
+      ]
+    ],
+    [
+      1447,
+      "lighter",
+      "bought.1",
+      true,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "G4.02"
+      ]
+    ],
+    [
+      1495,
+      "lighter",
+      "bought.1",
+      true,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      []
+    ],
+    [
+      1518,
+      "lighter",
+      "bought.1",
+      true,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "C9.01"
+      ]
+    ],
+    [
+      1744,
+      "lighter",
+      "bought.1",
+      true,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "G4.05"
+      ]
+    ],
+    [
+      1748,
+      null,
+      "bought.1",
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "G4.05"
+      ]
+    ],
+    [
+      1893,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "G4.05"
+      ]
+    ],
+    [
+      1991,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      []
+    ],
+    [
+      2036,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "G4.06"
+      ]
+    ],
+    [
+      2371,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      []
+    ],
+    [
+      2416,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      [
+        "G4.07"
+      ]
+    ],
+    [
+      2484,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      []
+    ],
+    [
+      2517,
+      "stack.You.13",
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      []
+    ],
+    [
+      2587,
+      null,
+      null,
+      false,
+      180,
+      "You",
+      "ante",
+      true,
+      1,
+      []
+    ],
+    [
+      2664,
+      null,
+      null,
+      false,
+      170,
+      "Sal",
+      "shuffle",
+      true,
+      1,
+      []
+    ],
+    [
+      2724,
+      null,
+      null,
+      false,
+      170,
+      "Sal",
+      "deal",
+      true,
+      1,
+      [
+        "A2.01"
+      ]
+    ],
+    [
+      2866,
+      null,
+      null,
+      false,
+      170,
+      "Sal",
+      "deal",
+      true,
+      1,
+      []
+    ],
+    [
+      2964,
+      null,
+      null,
+      false,
+      170,
+      "Sal",
+      "finish_deal",
+      true,
+      1,
+      []
+    ],
+    [
+      2965,
+      null,
+      null,
+      false,
+      170,
+      "Sal",
+      "open_round",
+      true,
+      1,
+      []
+    ],
+    [
+      3354,
+      null,
+      null,
+      false,
+      170,
+      "Donnie",
+      "turn",
+      true,
+      1,
+      []
+    ],
+    [
+      3538,
+      null,
+      null,
+      false,
+      170,
+      "You",
+      "turn",
+      true,
+      1,
+      []
+    ]
+  ],
+  "talk": [
+    [
+      12,
+      [
+        {
+          "lineId": "E3.04",
+          "speaker": "Donnie",
+          "what": "line",
+          "startTick": 12,
+          "setOffTick": 0,
+          "endTick": 130,
+          "cutTick": null,
+          "momentId": "E3.m01"
+        }
+      ]
+    ],
+    [
+      130,
+      [
+        {
+          "lineId": "A1.01",
+          "speaker": "Sal",
+          "what": "line",
+          "startTick": 130,
+          "setOffTick": 120,
+          "endTick": 189,
+          "cutTick": null,
+          "momentId": "A1.m01"
+        }
+      ]
+    ],
+    [
+      309,
+      [
+        {
+          "lineId": "G1.01",
+          "speaker": "Sal",
+          "what": "line",
+          "startTick": 309,
+          "setOffTick": 297,
+          "endTick": 685,
+          "cutTick": null,
+          "momentId": "G1.m01"
+        }
+      ]
+    ],
+    [
+      685,
+      [
+        {
+          "lineId": "A1.10",
+          "speaker": "Sal",
+          "what": "line",
+          "startTick": 685,
+          "setOffTick": 609,
+          "endTick": 825,
+          "cutTick": null,
+          "momentId": "A1.m02"
+        }
+      ]
+    ],
+    [
+      1149,
+      [
+        {
+          "lineId": "A1.11",
+          "speaker": "Sal",
+          "what": "line",
+          "startTick": 1149,
+          "setOffTick": 1149,
+          "endTick": 1287,
+          "cutTick": null,
+          "momentId": "A1.m03"
+        }
+      ]
+    ],
+    [
+      1287,
+      [
+        {
+          "lineId": "G4.01",
+          "speaker": "Donnie",
+          "what": "line",
+          "startTick": 1287,
+          "setOffTick": 1135,
+          "endTick": 1437,
+          "cutTick": null,
+          "momentId": "G4.m01"
+        }
+      ]
+    ],
+    [
+      1428,
+      [
+        {
+          "lineId": "G4.02",
+          "speaker": "Sal",
+          "what": "line",
+          "startTick": 1428,
+          "setOffTick": 1135,
+          "endTick": 1495,
+          "cutTick": null,
+          "momentId": "G4.m01"
+        }
+      ]
+    ],
+    [
+      1518,
+      [
+        {
+          "lineId": "C9.01",
+          "speaker": "Donnie",
+          "what": "line",
+          "startTick": 1518,
+          "setOffTick": 1447,
+          "endTick": 1744,
+          "cutTick": null,
+          "momentId": "C9.m01"
+        }
+      ]
+    ],
+    [
+      1744,
+      [
+        {
+          "lineId": "G4.05",
+          "speaker": "Donnie",
+          "what": "line",
+          "startTick": 1744,
+          "setOffTick": 1531,
+          "endTick": 1991,
+          "cutTick": null,
+          "momentId": "G4.m04"
+        }
+      ]
+    ],
+    [
+      2036,
+      [
+        {
+          "lineId": "G4.06",
+          "speaker": "Sal",
+          "what": "line",
+          "startTick": 2036,
+          "setOffTick": 1531,
+          "endTick": 2371,
+          "cutTick": null,
+          "momentId": "G4.m04"
+        }
+      ]
+    ],
+    [
+      2416,
+      [
+        {
+          "lineId": "G4.07",
+          "speaker": "Vince",
+          "what": "line",
+          "startTick": 2416,
+          "setOffTick": 1531,
+          "endTick": 2484,
+          "cutTick": null,
+          "momentId": "G4.m04"
+        }
+      ]
+    ],
+    [
+      2724,
+      [
+        {
+          "lineId": "A2.01",
+          "speaker": "Sal",
+          "what": "line",
+          "startTick": 2724,
+          "setOffTick": 2724,
+          "endTick": 2866,
+          "cutTick": null,
+          "momentId": "A2.m01"
+        }
+      ]
+    ]
+  ],
+  "game": [
+    [
+      0,
+      [
+        {
+          "kind": "night_started",
+          "seed": 1987,
+          "nightNumber": 4,
+          "lastNightBust": false,
+          "startDollars": 200,
+          "tick": 0,
+          "hand": 0
+        }
+      ]
+    ],
+    [
+      12,
+      [
+        {
+          "kind": "line_said",
+          "tick": 12,
+          "hand": 0,
+          "line": {
+            "speaker": "Donnie",
+            "lineId": "E3.04",
+            "words": "Pal! Saved your seat.",
+            "why": "E3.m01 (Welcome back: You sit down again), set off by night.start",
+            "momentId": "E3.m01",
+            "startTick": 12
+          }
+        }
+      ]
+    ],
+    [
+      120,
+      [
+        {
+          "kind": "hand_started",
+          "phase": "early",
+          "keysHand": false,
+          "carriedStacks": 0,
+          "tick": 120,
+          "hand": 1
+        },
+        {
+          "kind": "ante_called",
+          "stacks": 1,
+          "dollars": 10,
+          "tick": 120,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      130,
+      [
+        {
+          "kind": "line_said",
+          "tick": 130,
+          "hand": 1,
+          "line": {
+            "speaker": "Sal",
+            "lineId": "A1.01",
+            "words": "Ante up.",
+            "why": "A1.m01 (Ante: New hand), set off by hand.start",
+            "momentId": "A1.m01",
+            "startTick": 130
+          }
+        }
+      ]
+    ],
+    [
+      189,
+      [
+        {
+          "kind": "ante_paid",
+          "seat": "Donnie",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 189,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      219,
+      [
+        {
+          "kind": "ante_paid",
+          "seat": "Vince",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 219,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      249,
+      [
+        {
+          "kind": "ante_paid",
+          "seat": "Sal",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 249,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      298,
+      [
+        {
+          "kind": "thing_done",
+          "name": "buy.card",
+          "man": null,
+          "happenedTick": 297,
+          "tick": 298,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      309,
+      [
+        {
+          "kind": "line_said",
+          "tick": 309,
+          "hand": 1,
+          "line": {
+            "speaker": "Sal",
+            "lineId": "G1.01",
+            "words": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+            "why": "G1.m01 (The house card: You pick up the house card for the first time), set off by buy.card",
+            "momentId": "G1.m01",
+            "startTick": 309
+          }
+        }
+      ]
+    ],
+    [
+      606,
+      [
+        {
+          "kind": "money_spent",
+          "to": "house",
+          "stacks": 2,
+          "dollars": 20,
+          "what": "hairspray",
+          "tick": 606,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      609,
+      [
+        {
+          "kind": "nudge_due",
+          "tick": 609,
+          "hand": 1,
+          "about": "ante",
+          "which": 1,
+          "seconds": 6
+        }
+      ]
+    ],
+    [
+      685,
+      [
+        {
+          "kind": "line_said",
+          "tick": 685,
+          "hand": 1,
+          "line": {
+            "speaker": "Sal",
+            "lineId": "A1.10",
+            "words": "One stack past the line, new guy.",
+            "why": "A1.m02 (Ante: You have not paid after 6 seconds), set off by talk.ante_nudge",
+            "momentId": "A1.m02",
+            "startTick": 685
+          }
+        }
+      ]
+    ],
+    [
+      1136,
+      [
+        {
+          "kind": "thing_done",
+          "name": "buy.hairspray",
+          "man": null,
+          "happenedTick": 1135,
+          "tick": 1136,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      1149,
+      [
+        {
+          "kind": "nudge_due",
+          "tick": 1149,
+          "hand": 1,
+          "about": "ante",
+          "which": 2,
+          "seconds": 15
+        },
+        {
+          "kind": "line_said",
+          "tick": 1149,
+          "hand": 1,
+          "line": {
+            "speaker": "Sal",
+            "lineId": "A1.11",
+            "words": "We're all waiting on your ten, new guy.",
+            "why": "A1.m03 (Ante: Still not paid after 15 seconds), set off by talk.ante_nudge",
+            "momentId": "A1.m03",
+            "startTick": 1149
+          }
+        }
+      ]
+    ],
+    [
+      1287,
+      [
+        {
+          "kind": "line_said",
+          "tick": 1287,
+          "hand": 1,
+          "line": {
+            "speaker": "Donnie",
+            "lineId": "G4.01",
+            "words": "Is that my hairspray?",
+            "why": "G4.m01 (Bad ideas: You buy a can of hairspray), set off by buy.hairspray",
+            "momentId": "G4.m01",
+            "startTick": 1287
+          }
+        }
+      ]
+    ],
+    [
+      1428,
+      [
+        {
+          "kind": "line_said",
+          "tick": 1428,
+          "hand": 1,
+          "line": {
+            "speaker": "Sal",
+            "lineId": "G4.02",
+            "words": "Not anymore.",
+            "why": "G4.m01 (Bad ideas: You buy a can of hairspray), set off by buy.hairspray",
+            "momentId": "G4.m01",
+            "startTick": 1428
+          }
+        }
+      ]
+    ],
+    [
+      1448,
+      [
+        {
+          "kind": "thing_done",
+          "name": "lighter.flick",
+          "man": null,
+          "happenedTick": 1447,
+          "tick": 1448,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      1518,
+      [
+        {
+          "kind": "line_said",
+          "tick": 1518,
+          "hand": 1,
+          "line": {
+            "speaker": "Donnie",
+            "lineId": "C9.01",
+            "words": "Careful with that near my hair. There's a lot of hairspray in here.",
+            "why": "C9.m01 (The lighter: You flick it), set off by lighter.flick",
+            "momentId": "C9.m01",
+            "startTick": 1518
+          }
+        }
+      ]
+    ],
+    [
+      1532,
+      [
+        {
+          "kind": "thing_done",
+          "name": "use.hairspray.fire",
+          "man": null,
+          "happenedTick": 1531,
+          "tick": 1532,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      1744,
+      [
+        {
+          "kind": "line_said",
+          "tick": 1744,
+          "hand": 1,
+          "line": {
+            "speaker": "Donnie",
+            "lineId": "G4.05",
+            "words": "Whoa, whoa! That's super dangerous! What are you doing, man?",
+            "why": "G4.m04 (Bad ideas: You spray it through the lighter's flame), set off by use.hairspray.fire",
+            "momentId": "G4.m04",
+            "startTick": 1744
+          }
+        }
+      ]
+    ],
+    [
+      2036,
+      [
+        {
+          "kind": "line_said",
+          "tick": 2036,
+          "hand": 1,
+          "line": {
+            "speaker": "Sal",
+            "lineId": "G4.06",
+            "words": "He made a flamethrower. At my table. Out of the kid's hairspray.",
+            "why": "G4.m04 (Bad ideas: You spray it through the lighter's flame), set off by use.hairspray.fire",
+            "momentId": "G4.m04",
+            "startTick": 2036
+          }
+        }
+      ]
+    ],
+    [
+      2416,
+      [
+        {
+          "kind": "line_said",
+          "tick": 2416,
+          "hand": 1,
+          "line": {
+            "speaker": "Vince",
+            "lineId": "G4.07",
+            "words": "It's a good one.",
+            "why": "G4.m04 (Bad ideas: You spray it through the lighter's flame), set off by use.hairspray.fire",
+            "momentId": "G4.m04",
+            "startTick": 2416
+          }
+        }
+      ]
+    ],
+    [
+      2664,
+      [
+        {
+          "kind": "ante_paid",
+          "seat": "You",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 2664,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      2724,
+      [
+        {
+          "kind": "shuffle_started",
+          "tick": 2724,
+          "hand": 1
+        },
+        {
+          "kind": "line_said",
+          "tick": 2724,
+          "hand": 1,
+          "line": {
+            "speaker": "Sal",
+            "lineId": "A2.01",
+            "words": "Five-card draw, nothing wild.",
+            "why": "A2.m01 (Shuffle and deal: Dealing), set off by shuffle.start",
+            "momentId": "A2.m01",
+            "startTick": 2724
+          }
+        }
+      ]
+    ],
+    [
+      2964,
+      [
+        {
+          "kind": "deal_started",
+          "tick": 2964,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      2965,
+      [
+        {
+          "kind": "deal_done",
+          "seatsDealt": [
+            "Donnie",
+            "You",
+            "Vince",
+            "Sal"
+          ],
+          "tick": 2965,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      3354,
+      [
+        {
+          "kind": "betting_round_started",
+          "round": "before_draw",
+          "betStacks": 1,
+          "betDollars": 10,
+          "tick": 3354,
+          "hand": 1
+        },
+        {
+          "kind": "turn_started",
+          "seat": "Donnie",
+          "round": "before_draw",
+          "toCallStacks": 0,
+          "toCallDollars": 0,
+          "mayCheck": true,
+          "mayBet": true,
+          "mayRaise": false,
+          "raisesLeft": 2,
+          "playersFirstTurnFacingABet": false,
+          "tick": 3354,
+          "hand": 1
+        }
+      ]
+    ],
+    [
+      3538,
+      [
+        {
+          "kind": "move",
+          "seat": "Donnie",
+          "round": "before_draw",
+          "move": "check",
+          "stacks": 0,
+          "dollars": 0,
+          "lastRaiseAllowed": false,
+          "allIn": false,
+          "raisedWhose": null,
+          "foldedWhenCheckWasFree": false,
+          "stacksSlidBack": 0,
+          "why": {
+            "code": "weak_checks",
+            "words": "he holds less than a pair and no bluff came up, so he checks"
+          },
+          "tick": 3538,
+          "hand": 1
+        },
+        {
+          "kind": "turn_started",
+          "seat": "You",
+          "round": "before_draw",
+          "toCallStacks": 0,
+          "toCallDollars": 0,
+          "mayCheck": true,
+          "mayBet": true,
+          "mayRaise": false,
+          "raisesLeft": 2,
+          "playersFirstTurnFacingABet": false,
+          "tick": 3538,
+          "hand": 1
+        }
+      ]
+    ]
+  ],
+  "things": [
+    [
+      220,
+      [
+        {
+          "what": "landed",
+          "id": "stack.Donnie.14",
+          "at": [
+            -0.03519,
+            0.743,
+            -0.07208
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      250,
+      [
+        {
+          "what": "landed",
+          "id": "stack.Vince.14",
+          "at": [
+            0.03457,
+            0.743,
+            0.05918
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      280,
+      [
+        {
+          "what": "landed",
+          "id": "stack.Sal.14",
+          "at": [
+            0.06821,
+            0.743,
+            -0.04774
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      728,
+      [
+        {
+          "what": "activity",
+          "cue": "money.price",
+          "id": "stack.You.14",
+          "at": [
+            -0.3302847503129393,
+            0.785,
+            0.28601299159331245
+          ],
+          "speed": 0,
+          "on": "Sal"
+        }
+      ]
+    ],
+    [
+      1136,
+      [
+        {
+          "what": "landed",
+          "id": "bought.1",
+          "at": [
+            0.22,
+            0.8275,
+            0.13
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      1447,
+      [
+        {
+          "what": "activity",
+          "cue": "lighter.open",
+          "id": "lighter",
+          "at": [
+            -0.1139462,
+            0.9854084,
+            0.5402704
+          ],
+          "speed": 0,
+          "on": "You"
+        }
+      ]
+    ],
+    [
+      2968,
+      [
+        {
+          "what": "dealt",
+          "id": "card.26",
+          "at": [
+            0.255,
+            0.74015,
+            -0.139
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Donnie",
+          "slot": 0,
+          "leaveTick": 2996,
+          "restTick": 3026,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.22",
+          "at": [
+            -0.148,
+            0.74015,
+            0.418
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "You",
+          "slot": 0,
+          "leaveTick": 3009,
+          "restTick": 3047,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.42",
+          "at": [
+            -0.26,
+            0.74015,
+            -0.066
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Vince",
+          "slot": 0,
+          "leaveTick": 3022,
+          "restTick": 3052,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.31",
+          "at": [
+            0.013999999999999999,
+            0.74015,
+            -0.255
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Sal",
+          "slot": 0,
+          "leaveTick": 3034,
+          "restTick": 3064,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.15",
+          "at": [
+            0.255,
+            0.74015,
+            -0.11699999999999999
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Donnie",
+          "slot": 1,
+          "leaveTick": 3047,
+          "restTick": 3077,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.10",
+          "at": [
+            -0.074,
+            0.74015,
+            0.418
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "You",
+          "slot": 1,
+          "leaveTick": 3060,
+          "restTick": 3098,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.7",
+          "at": [
+            -0.26,
+            0.74015,
+            -0.088
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Vince",
+          "slot": 1,
+          "leaveTick": 3072,
+          "restTick": 3102,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.8",
+          "at": [
+            -0.008,
+            0.74015,
+            -0.255
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Sal",
+          "slot": 1,
+          "leaveTick": 3085,
+          "restTick": 3115,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.30",
+          "at": [
+            0.255,
+            0.74015,
+            -0.095
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Donnie",
+          "slot": 2,
+          "leaveTick": 3098,
+          "restTick": 3128,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.3",
+          "at": [
+            0,
+            0.74015,
+            0.418
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "You",
+          "slot": 2,
+          "leaveTick": 3110,
+          "restTick": 3149,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.1",
+          "at": [
+            -0.26,
+            0.74015,
+            -0.11
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Vince",
+          "slot": 2,
+          "leaveTick": 3123,
+          "restTick": 3153,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.29",
+          "at": [
+            -0.03,
+            0.74015,
+            -0.255
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Sal",
+          "slot": 2,
+          "leaveTick": 3136,
+          "restTick": 3166,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.48",
+          "at": [
+            0.255,
+            0.74015,
+            -0.07300000000000001
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Donnie",
+          "slot": 3,
+          "leaveTick": 3148,
+          "restTick": 3178,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.6",
+          "at": [
+            0.074,
+            0.74015,
+            0.418
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "You",
+          "slot": 3,
+          "leaveTick": 3161,
+          "restTick": 3199,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.32",
+          "at": [
+            -0.26,
+            0.74015,
+            -0.132
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Vince",
+          "slot": 3,
+          "leaveTick": 3174,
+          "restTick": 3204,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.19",
+          "at": [
+            -0.052,
+            0.74015,
+            -0.255
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Sal",
+          "slot": 3,
+          "leaveTick": 3186,
+          "restTick": 3216,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.23",
+          "at": [
+            0.255,
+            0.74015,
+            -0.051000000000000004
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Donnie",
+          "slot": 4,
+          "leaveTick": 3199,
+          "restTick": 3229,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.14",
+          "at": [
+            0.148,
+            0.74015,
+            0.418
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "You",
+          "slot": 4,
+          "leaveTick": 3212,
+          "restTick": 3250,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.50",
+          "at": [
+            -0.26,
+            0.74015,
+            -0.154
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Vince",
+          "slot": 4,
+          "leaveTick": 3224,
+          "restTick": 3254,
+          "draw": false
+        },
+        {
+          "what": "dealt",
+          "id": "card.44",
+          "at": [
+            -0.074,
+            0.74015,
+            -0.255
+          ],
+          "speed": 0,
+          "on": "felt",
+          "seat": "Sal",
+          "slot": 4,
+          "leaveTick": 3237,
+          "restTick": 3267,
+          "draw": false
+        }
+      ]
+    ],
+    [
+      3026,
+      [
+        {
+          "what": "landed",
+          "id": "card.26",
+          "at": [
+            0.255,
+            0.74015,
+            -0.139
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3047,
+      [
+        {
+          "what": "landed",
+          "id": "card.22",
+          "at": [
+            -0.148,
+            0.74015,
+            0.418
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3052,
+      [
+        {
+          "what": "landed",
+          "id": "card.42",
+          "at": [
+            -0.26,
+            0.74015,
+            -0.066
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3064,
+      [
+        {
+          "what": "landed",
+          "id": "card.31",
+          "at": [
+            0.013999999999999999,
+            0.74015,
+            -0.255
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3077,
+      [
+        {
+          "what": "landed",
+          "id": "card.15",
+          "at": [
+            0.255,
+            0.7404499999999999,
+            -0.11699999999999999
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3098,
+      [
+        {
+          "what": "landed",
+          "id": "card.10",
+          "at": [
+            -0.074,
+            0.74015,
+            0.418
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3102,
+      [
+        {
+          "what": "landed",
+          "id": "card.7",
+          "at": [
+            -0.26,
+            0.7404499999999999,
+            -0.088
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3115,
+      [
+        {
+          "what": "landed",
+          "id": "card.8",
+          "at": [
+            -0.008,
+            0.7404499999999999,
+            -0.255
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3128,
+      [
+        {
+          "what": "landed",
+          "id": "card.30",
+          "at": [
+            0.255,
+            0.7407499999999999,
+            -0.095
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3149,
+      [
+        {
+          "what": "landed",
+          "id": "card.3",
+          "at": [
+            0,
+            0.74015,
+            0.418
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3153,
+      [
+        {
+          "what": "landed",
+          "id": "card.1",
+          "at": [
+            -0.26,
+            0.7407499999999999,
+            -0.11
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3166,
+      [
+        {
+          "what": "landed",
+          "id": "card.29",
+          "at": [
+            -0.03,
+            0.7407499999999999,
+            -0.255
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3178,
+      [
+        {
+          "what": "landed",
+          "id": "card.48",
+          "at": [
+            0.255,
+            0.7410499999999999,
+            -0.07300000000000001
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3199,
+      [
+        {
+          "what": "landed",
+          "id": "card.6",
+          "at": [
+            0.074,
+            0.74015,
+            0.418
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3204,
+      [
+        {
+          "what": "landed",
+          "id": "card.32",
+          "at": [
+            -0.26,
+            0.7410499999999999,
+            -0.132
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3216,
+      [
+        {
+          "what": "landed",
+          "id": "card.19",
+          "at": [
+            -0.052,
+            0.7410499999999999,
+            -0.255
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3229,
+      [
+        {
+          "what": "landed",
+          "id": "card.23",
+          "at": [
+            0.255,
+            0.7413499999999998,
+            -0.051000000000000004
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3250,
+      [
+        {
+          "what": "landed",
+          "id": "card.14",
+          "at": [
+            0.148,
+            0.74015,
+            0.418
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3254,
+      [
+        {
+          "what": "landed",
+          "id": "card.50",
+          "at": [
+            -0.26,
+            0.7413499999999998,
+            -0.154
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ],
+    [
+      3267,
+      [
+        {
+          "what": "landed",
+          "id": "card.44",
+          "at": [
+            -0.074,
+            0.7413499999999998,
+            -0.255
+          ],
+          "speed": 0,
+          "on": "felt"
+        }
+      ]
+    ]
+  ],
+  "shop": [
+    [
+      605,
+      [
+        {
+          "stacks": 2,
+          "to": "house",
+          "what": "hairspray"
+        }
+      ]
+    ]
+  ],
+  "cuts": [],
+  "sourceCalls": 58,
+  "apiReady": 3119.5999999996275,
+  "prev": "[null,null,false,170,\"You\",\"turn\",true,1,[]]",
+  "events": [
+    {
+      "tick": 12,
+      "action": "play",
+      "id": "E3.04",
+      "kind": "line",
+      "at": [
+        0.6654,
+        1.2062,
+        -0.0014
+      ],
+      "source": "Donnie.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Donnie",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 130,
+      "action": "play",
+      "id": "A1.01",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 309,
+      "action": "play",
+      "id": "G1.01",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 685,
+      "action": "play",
+      "id": "A1.10",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 1149,
+      "action": "play",
+      "id": "A1.11",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 1287,
+      "action": "play",
+      "id": "G4.01",
+      "kind": "line",
+      "at": [
+        0.6654,
+        1.2062,
+        -0.0014
+      ],
+      "source": "Donnie.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Donnie",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 1428,
+      "action": "play",
+      "id": "G4.02",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 1518,
+      "action": "play",
+      "id": "C9.01",
+      "kind": "line",
+      "at": [
+        0.6654,
+        1.2062,
+        -0.0014
+      ],
+      "source": "Donnie.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Donnie",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 1531,
+      "action": "play",
+      "id": "fire.ball",
+      "kind": "sound",
+      "at": [
+        0.0406442,
+        1.0236625,
+        0.5597453
+      ],
+      "source": "thing:bought.1",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": null,
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 1744,
+      "action": "play",
+      "id": "G4.05",
+      "kind": "line",
+      "at": [
+        0.6654,
+        1.2062,
+        -0.0014
+      ],
+      "source": "Donnie.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Donnie",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 2036,
+      "action": "play",
+      "id": "G4.06",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 2416,
+      "action": "play",
+      "id": "G4.07",
+      "kind": "line",
+      "at": [
+        -0.6556,
+        1.2607,
+        -0.0014
+      ],
+      "source": "Vince.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Vince",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    },
+    {
+      "tick": 2724,
+      "action": "play",
+      "id": "A2.01",
+      "kind": "line",
+      "at": [
+        -0.0065,
+        1.1303,
+        -0.5329
+      ],
+      "source": "Sal.mouth",
+      "gain": 1,
+      "take": 0,
+      "rate": 1,
+      "loop": false,
+      "key": "line:Sal",
+      "offsetTicks": 0,
+      "fadeTicks": 0
+    }
+  ]
+}

@@ -1,0 +1,2415 @@
+{
+  "head": "8dbc489c426a2e03a72cf280bca3b5bd2347cb0d",
+  "tree": "776ddf6af681ece7465be73595f6b19f37aa83d8",
+  "before": "",
+  "stamp": {
+    "lobbyStill": true,
+    "made": "Dec 20, 2026, 4:55 PM MT",
+    "commit": "8dbc489c426a2e03a72cf280bca3b5bd2347cb0d",
+    "changes": "",
+    "index": "80655604f76425f410e8b8a3ee645ac4ead592361bb3a651305cf2d78489b8ee",
+    "embedded": true
+  },
+  "sha": "5d0c5c363f8f5ff3c840afc866aa20a8ec38498cc5617f4108a81af786f54f5e",
+  "manifest": {
+    "v": 1,
+    "commit": "8dbc489",
+    "faces": "packs/faces.caf5b18c.json",
+    "facesLater": "packs/faces-later.decf76b4.json",
+    "audioIndex": "packs/audio-index.9d6773ca.json",
+    "audioPacks": [
+      "packs/audio-0.4b152eda.bin",
+      "packs/audio-1.a97f341f.bin",
+      "packs/audio-2.58815cdf.bin",
+      "packs/audio-3.0e723ac1.bin",
+      "packs/audio-4.9d7c64c0.bin",
+      "packs/audio-5.b5a218a3.bin",
+      "packs/audio-6.97409e0f.bin",
+      "packs/audio-7.804cc400.bin",
+      "packs/audio-8.33e4924c.bin",
+      "packs/audio-9.86bea1c7.bin",
+      "packs/audio-10.93f17205.bin",
+      "packs/audio-11.0c8c2b44.bin",
+      "packs/audio-12.59ccbcad.bin",
+      "packs/audio-13.c2b78d41.bin",
+      "packs/audio-14.4f867c7e.bin",
+      "packs/audio-15.44c8d29f.bin",
+      "packs/audio-16.f45a11ff.bin",
+      "packs/audio-17.8c3dcbc2.bin",
+      "packs/audio-18.700acfad.bin",
+      "packs/audio-19.f4ecf920.bin",
+      "packs/audio-20.517b34f1.bin"
+    ],
+    "sizes": {
+      "packs/faces.caf5b18c.json": 2042117,
+      "packs/faces-later.decf76b4.json": 1272956,
+      "packs/audio-index.9d6773ca.json": 152870,
+      "packs/audio-0.4b152eda.bin": 1606636,
+      "packs/audio-1.a97f341f.bin": 1096754,
+      "packs/audio-2.58815cdf.bin": 7290503,
+      "packs/audio-3.0e723ac1.bin": 6344470,
+      "packs/audio-4.9d7c64c0.bin": 709139,
+      "packs/audio-5.b5a218a3.bin": 4900840,
+      "packs/audio-6.97409e0f.bin": 7596035,
+      "packs/audio-7.804cc400.bin": 5856416,
+      "packs/audio-8.33e4924c.bin": 4518417,
+      "packs/audio-9.86bea1c7.bin": 2800692,
+      "packs/audio-10.93f17205.bin": 972592,
+      "packs/audio-11.0c8c2b44.bin": 6646600,
+      "packs/audio-12.59ccbcad.bin": 8276780,
+      "packs/audio-13.c2b78d41.bin": 1411144,
+      "packs/audio-14.4f867c7e.bin": 649956,
+      "packs/audio-15.44c8d29f.bin": 4481408,
+      "packs/audio-16.f45a11ff.bin": 6794516,
+      "packs/audio-17.8c3dcbc2.bin": 4051604,
+      "packs/audio-18.700acfad.bin": 8154472,
+      "packs/audio-19.f4ecf920.bin": 4610900,
+      "packs/audio-20.517b34f1.bin": 4719602
+    },
+    "totalBytes": 18533350,
+    "compact": true
+  },
+  "members": [
+    {
+      "file": "audio/opus/voice/E1.01.ogg",
+      "pack": "packs/audio-1.a97f341f.bin",
+      "offset": 280767,
+      "length": 37096,
+      "sha256": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c"
+    },
+    {
+      "file": "audio/opus/sfx/fire.ball.1.ogg",
+      "pack": "packs/audio-3.0e723ac1.bin",
+      "offset": 2794301,
+      "length": 29616,
+      "sha256": "f9e49b578947f43a3b0d823aa5fa97dd68e864a230866be8c1457ca9729e0acd"
+    },
+    {
+      "file": "audio/opus/sfx/fire.ball.2.ogg",
+      "pack": "packs/audio-3.0e723ac1.bin",
+      "offset": 2823917,
+      "length": 26535,
+      "sha256": "139c4ddb7b9dc7380eddc1e22df6e0ed714c725692c801aa995b2471b4c37184"
+    },
+    {
+      "file": "audio/opus/voice/G4.01.ogg",
+      "pack": "packs/audio-4.9d7c64c0.bin",
+      "offset": 543283,
+      "length": 21410,
+      "sha256": "aa8d924c9ea2971b7c2053ef16140a18950c94fb110aff8fea74282cd84b6df9"
+    },
+    {
+      "file": "audio/opus/voice/G4.02.ogg",
+      "pack": "packs/audio-5.b5a218a3.bin",
+      "offset": 3164817,
+      "length": 10870,
+      "sha256": "c13b0702c752ff5a79aaf393056c32bd61d5afdebeccfc8e53128e9b74dcf58b"
+    },
+    {
+      "file": "audio/opus/voice/G4.05.ogg",
+      "pack": "packs/audio-5.b5a218a3.bin",
+      "offset": 3235840,
+      "length": 36239,
+      "sha256": "52e54d973578a9f8fda25cae272b1c4dce445ebb0b6fd7d7d123070a784cf12b"
+    },
+    {
+      "file": "audio/opus/voice/G4.06.ogg",
+      "pack": "packs/audio-5.b5a218a3.bin",
+      "offset": 3272079,
+      "length": 46999,
+      "sha256": "547d523fce36b2ea9335b63328662844ee14dc7b56f5572dab574f6c99117571"
+    },
+    {
+      "file": "audio/opus/voice/G4.07.ogg",
+      "pack": "packs/audio-5.b5a218a3.bin",
+      "offset": 3319078,
+      "length": 11097,
+      "sha256": "7183c3ee834284c7683b6b8bc5ec6df1a37e899207dae94229eb775e42096a34"
+    },
+    {
+      "file": "audio/mp3/voice/E1.01.mp3",
+      "pack": "packs/audio-10.93f17205.bin",
+      "offset": 260056,
+      "length": 32468,
+      "sha256": "3aa26e94aaa669e1785dbeb5fc16089bfba1e05339c34057bbf3574c79aa9a77"
+    },
+    {
+      "file": "audio/mp3/sfx/fire.ball.1.mp3",
+      "pack": "packs/audio-12.59ccbcad.bin",
+      "offset": 4262360,
+      "length": 49556,
+      "sha256": "903f9726f72e45a62b0f21e9ebca718f315843b415e0650a18387ab687c08af0"
+    },
+    {
+      "file": "audio/mp3/sfx/fire.ball.2.mp3",
+      "pack": "packs/audio-12.59ccbcad.bin",
+      "offset": 4311916,
+      "length": 49556,
+      "sha256": "d8a89504ba7ad937614605c7c2f9808fe23a53147048e4c7123cd6c96ca75ae7"
+    },
+    {
+      "file": "audio/mp3/voice/G4.01.mp3",
+      "pack": "packs/audio-14.4f867c7e.bin",
+      "offset": 495680,
+      "length": 20564,
+      "sha256": "2175f2094dff65677ebd55cb695c25e5a9ca3be547e9bbe2ff7bafd30dd67609"
+    },
+    {
+      "file": "audio/mp3/voice/G4.02.mp3",
+      "pack": "packs/audio-15.44c8d29f.bin",
+      "offset": 2874068,
+      "length": 9428,
+      "sha256": "957e4f2622d10ef51dff2309d1b7f82876a94c3e1ba37ed1dce1eb986c809013"
+    },
+    {
+      "file": "audio/mp3/voice/G4.05.mp3",
+      "pack": "packs/audio-15.44c8d29f.bin",
+      "offset": 2935952,
+      "length": 33428,
+      "sha256": "d7990f485664848393ab873730c9d2a967b7bc049172777c59c3e058a0bcb738"
+    },
+    {
+      "file": "audio/mp3/voice/G4.06.mp3",
+      "pack": "packs/audio-15.44c8d29f.bin",
+      "offset": 2969380,
+      "length": 45140,
+      "sha256": "46e38591e890b814aadf7686ba4c21b9487bc2eb1b2b5a644ff6b66ab7fc59f1"
+    },
+    {
+      "file": "audio/mp3/voice/G4.07.mp3",
+      "pack": "packs/audio-15.44c8d29f.bin",
+      "offset": 3014520,
+      "length": 9620,
+      "sha256": "9c623accd6d7492ecde2e033b9194e5b1de343c493a6061cda671b8f2ce0bb5c"
+    }
+  ],
+  "browser": {
+    "path": "/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+    "version": "Google Chrome for Testing 159.0.8154.6"
+  },
+  "node": "v20.20.2",
+  "observer": "d195cd54e21ed25f5ac9ca1b0cc227dde0e2738fe49b687a4cb228e00c7e550c",
+  "started": "2026-12-20T23:55:24.683Z",
+  "errors": [],
+  "failed": [],
+  "outside": [],
+  "responses": [
+    [
+      "?mode=live&tier=rough&preset=night.later&seed=1987&handsReach=1&captions=1&w=1280&h=720",
+      200,
+      "9798"
+    ],
+    [
+      "assets/config-BikMwt2R.js",
+      200,
+      "441"
+    ],
+    [
+      "assets/prefetch-CcwWxJao.js",
+      200,
+      "16398"
+    ],
+    [
+      "assets/copy-BtdOsieZ.js",
+      200,
+      "9505"
+    ],
+    [
+      "assets/layout-B1SshVvw.js",
+      200,
+      "36715"
+    ],
+    [
+      "assets/world-DhD1oumt.js",
+      200,
+      "4703"
+    ],
+    [
+      "assets/things-ijgMcFWB.js",
+      200,
+      "59830"
+    ],
+    [
+      "assets/cards-CNfn89tI.js",
+      200,
+      "73567"
+    ],
+    [
+      "assets/pose-Cf-6_1m1.js",
+      200,
+      "32058"
+    ],
+    [
+      "assets/drawing-DrJd3Kge.js",
+      200,
+      "669523"
+    ],
+    [
+      "assets/rolldown-runtime-P3Pd_6ND.js",
+      200,
+      "220"
+    ],
+    [
+      "lobby-still.png",
+      200,
+      "1643010"
+    ],
+    [
+      "assets/performances-wJT_jpz8.js",
+      200,
+      "3048512"
+    ],
+    [
+      "assets/built-C27jgqFr.js",
+      200,
+      "4370"
+    ],
+    [
+      "assets/things-DGvmIQUE.js",
+      200,
+      "23367"
+    ],
+    [
+      "assets/stockcutter-uaaOuzE3.js",
+      200,
+      "2397"
+    ],
+    [
+      "assets/skeleton-B1JEsCo-.js",
+      200,
+      "9006"
+    ],
+    [
+      "assets/sleeve-Dc0hnrOB.js",
+      200,
+      "9252"
+    ],
+    [
+      "assets/sendonce-Dcysw2_Y.js",
+      200,
+      "1092"
+    ],
+    [
+      "assets/watch-seat-Dq8Ub1oo.js",
+      200,
+      "1089"
+    ],
+    [
+      "assets/room-D_znPwlH.js",
+      200,
+      "14219"
+    ],
+    [
+      "assets/ballback-Dh4_c7_l.js",
+      200,
+      "12242"
+    ],
+    [
+      "assets/reach-CD528mEh.js",
+      200,
+      "91640"
+    ],
+    [
+      "assets/baked-sJIqFY2D.js",
+      200,
+      "4857"
+    ],
+    [
+      "assets/parts-CUhQ6PPW.js",
+      200,
+      "188"
+    ],
+    [
+      "assets/peanut-5QXU_MJN.js",
+      200,
+      "77144"
+    ],
+    [
+      "assets/lights-DE_5wpFo.js",
+      200,
+      "52814"
+    ],
+    [
+      "assets/return-hand-nD6B6YL5.js",
+      200,
+      "1486"
+    ],
+    [
+      "assets/glasshold-CJH3Zq2_.js",
+      200,
+      "337035"
+    ],
+    [
+      "assets/index-CtTD5OoK.js",
+      200,
+      "1152004"
+    ],
+    [
+      "lobby-still.json",
+      200,
+      "246"
+    ],
+    [
+      "baked/manifest.json",
+      200,
+      "2892"
+    ],
+    [
+      "models/hands/left-hand.rough.glb",
+      200,
+      "1826140"
+    ],
+    [
+      "models/hands/right-hand.rough.glb",
+      200,
+      "1783424"
+    ],
+    [
+      "models/table/table.rough.glb",
+      200,
+      "1508532"
+    ],
+    [
+      "models/table/table_props.rough.glb",
+      200,
+      "2355900"
+    ],
+    [
+      "assets/men/sal-head.rough.glb",
+      200,
+      "3397200"
+    ],
+    [
+      "assets/men/sal-body.rough.glb",
+      200,
+      "4391100"
+    ],
+    [
+      "assets/men/vince-head.rough.glb",
+      200,
+      "3539896"
+    ],
+    [
+      "assets/men/vince-body.rough.glb",
+      200,
+      "1445796"
+    ],
+    [
+      "assets/men/donnie-head.rough.glb",
+      200,
+      "3406476"
+    ],
+    [
+      "assets/men/donnie-body.rough.glb",
+      200,
+      "1644264"
+    ],
+    [
+      "models/room/room.rough.glb",
+      200,
+      "1064560"
+    ],
+    [
+      "audio/manifest.json",
+      200,
+      "410740"
+    ],
+    [
+      "baked/layer.clay.512.webp",
+      200,
+      "557580"
+    ],
+    [
+      "baked/layer.plaster.512.webp",
+      200,
+      "291012"
+    ],
+    [
+      "baked/layer.wood.512.webp",
+      200,
+      "69816"
+    ],
+    [
+      "baked/layer.steel.512.webp",
+      200,
+      "113312"
+    ],
+    [
+      "baked/layer.floor.512.webp",
+      200,
+      "148602"
+    ],
+    [
+      "baked/layer.wool.512.webp",
+      200,
+      "418916"
+    ],
+    [
+      "baked/layer.leather.512.webp",
+      200,
+      "318406"
+    ],
+    [
+      "baked/layer.satin.512.webp",
+      200,
+      "687258"
+    ],
+    [
+      "baked/layer.knit.512.webp",
+      200,
+      "446050"
+    ],
+    [
+      "baked/layer.denim.512.webp",
+      200,
+      "466266"
+    ],
+    [
+      "baked/layer.backdrop.512.webp",
+      200,
+      "381750"
+    ],
+    [
+      "baked/layer.plain.512.webp",
+      200,
+      "474766"
+    ],
+    [
+      "baked/layer.smoke.512.webp",
+      200,
+      "253570"
+    ],
+    [
+      "baked/layer.enamel.512.webp",
+      200,
+      "482448"
+    ],
+    [
+      "baked/dartboard.256.webp",
+      200,
+      "65234"
+    ],
+    [
+      "baked/backing.card_685x948_c46_f2ead8.webp",
+      200,
+      "322174"
+    ],
+    [
+      "baked/backing.card_797x1104_c70_f2ead8.webp",
+      200,
+      "410786"
+    ],
+    [
+      "baked/backing.card_797x1104_c70_b6aa92.webp",
+      200,
+      "394462"
+    ],
+    [
+      "baked/backing.card_1007x1272_c70_f2eada.webp",
+      200,
+      "594996"
+    ],
+    [
+      "baked/backing.soft_1551x401_c70_default.webp",
+      200,
+      "103192"
+    ],
+    [
+      "packs/manifest.json",
+      200,
+      "2035"
+    ],
+    [
+      "packs/audio-index.9d6773ca.json",
+      200,
+      "152870"
+    ],
+    [
+      "packs/audio-0.4b152eda.bin",
+      200,
+      "1606636"
+    ],
+    [
+      "packs/faces.caf5b18c.json",
+      200,
+      "2042117"
+    ],
+    [
+      "packs/audio-1.a97f341f.bin",
+      200,
+      "1096754"
+    ],
+    [
+      "assets/built-BmWSB4dq.js",
+      200,
+      "2571"
+    ],
+    [
+      "packs/audio-4.9d7c64c0.bin",
+      200,
+      "709139"
+    ],
+    [
+      "packs/audio-2.58815cdf.bin",
+      200,
+      "7290503"
+    ],
+    [
+      "packs/audio-3.0e723ac1.bin",
+      200,
+      "6344470"
+    ],
+    [
+      "packs/audio-5.b5a218a3.bin",
+      200,
+      "4900840"
+    ],
+    [
+      "assets/brokendraw-bUOPsg2s.js",
+      200,
+      "4863"
+    ],
+    [
+      "assets/draw-Dhu6qsK_.js",
+      200,
+      "64813"
+    ],
+    [
+      "assets/words3d-bsqkq2vR.js",
+      200,
+      "26601"
+    ],
+    [
+      "assets/load-BGJhQuG9.js",
+      200,
+      "1106"
+    ],
+    [
+      "assets/head-B7CKXQLl.js",
+      200,
+      "6721"
+    ],
+    [
+      "assets/hair-D5-urEZk.js",
+      200,
+      "11790"
+    ],
+    [
+      "assets/measure-D0WpSEpG.js",
+      200,
+      "1121"
+    ],
+    [
+      "assets/back-Cv1rj94k.js",
+      200,
+      "45926"
+    ],
+    [
+      "assets/man-MSt8b4zq.js",
+      200,
+      "71178"
+    ],
+    [
+      "assets/laughover-D3nIkry_.js",
+      200,
+      "2610"
+    ],
+    [
+      "assets/handsteps-DluTVc-W.js",
+      200,
+      "9310"
+    ],
+    [
+      "assets/load-DnmyPFsR.js",
+      200,
+      "2377"
+    ],
+    [
+      "assets/tableguard-DxDLwPVv.js",
+      200,
+      "10108"
+    ],
+    [
+      "assets/man-B8HOgSaE.js",
+      200,
+      "16519"
+    ],
+    [
+      "assets/load-D7uzHk1k.js",
+      200,
+      "2619"
+    ],
+    [
+      "assets/man-C17JQhUI.js",
+      200,
+      "15428"
+    ],
+    [
+      "assets/flare3d-BTpn1Sli.js",
+      200,
+      "12877"
+    ],
+    [
+      "assets/shapes-DPdNEWdM.js",
+      200,
+      "211178"
+    ],
+    [
+      "models/room/room.rough.light.json",
+      200,
+      "1618"
+    ],
+    [
+      "models/room/room.rough.light.png",
+      200,
+      "1884085"
+    ],
+    [
+      "assets/draw3d-VsqNhEkl.js",
+      200,
+      "107743"
+    ],
+    [
+      "assets/Lekton-Bold-C1Wa-41i.ttf",
+      200,
+      "113684"
+    ],
+    [
+      "assets/PermanentMarker-Regular-DnjE0ONq.ttf",
+      200,
+      "74632"
+    ],
+    [
+      "assets/ui/portrait-sal.png",
+      200,
+      "388219"
+    ],
+    [
+      "assets/ui/portrait-vince.png",
+      200,
+      "382941"
+    ],
+    [
+      "assets/ui/portrait-donnie.png",
+      200,
+      "393428"
+    ],
+    [
+      "packs/faces-later.decf76b4.json",
+      200,
+      "1272956"
+    ],
+    [
+      "packs/audio-6.97409e0f.bin",
+      200,
+      "7596035"
+    ],
+    [
+      "packs/audio-7.804cc400.bin",
+      200,
+      "5856416"
+    ]
+  ],
+  "shots": [
+    {
+      "filename": "650.jpg",
+      "sha256": "5c427d8042c84ff39a9d0ff76e870d9e30a8cfb9b85b6480e9a68c652f526a08",
+      "tick": 650,
+      "ms": 79989.29999999981,
+      "stats": {
+        "calls": 79,
+        "triangles": 170796,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 79,
+        "textures": 129,
+        "programs": 76,
+        "perSample": {
+          "calls": 77,
+          "triangles": 170792
+        }
+      },
+      "speaking": [
+        {
+          "lineId": "G1.01",
+          "speaker": "Sal",
+          "what": "line",
+          "startTick": 309,
+          "setOffTick": 297,
+          "endTick": 685,
+          "cutTick": null,
+          "momentId": "G1.m01"
+        }
+      ]
+    },
+    {
+      "filename": "1320.jpg",
+      "sha256": "aa32b64501349594b073296ed37b89f7be1462fcca38f808f7062226fa9ec6a7",
+      "tick": 1320,
+      "ms": 130747.70000000019,
+      "stats": {
+        "calls": 79,
+        "triangles": 171616,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 82,
+        "textures": 133,
+        "programs": 82,
+        "perSample": {
+          "calls": 77,
+          "triangles": 171612
+        }
+      },
+      "speaking": [
+        {
+          "lineId": "G4.01",
+          "speaker": "Donnie",
+          "what": "line",
+          "startTick": 1287,
+          "setOffTick": 1135,
+          "endTick": 1437,
+          "cutTick": null,
+          "momentId": "G4.m01"
+        }
+      ]
+    },
+    {
+      "filename": "1450.jpg",
+      "sha256": "6693a4b49cbb470b8e28d24ccdc3b2d7ad54959ab2b23e2c48928f1b62c22eeb",
+      "tick": 1450,
+      "ms": 148878.09999999963,
+      "stats": {
+        "calls": 85,
+        "triangles": 179368,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 80,
+        "textures": 132,
+        "programs": 82,
+        "perSample": {
+          "calls": 83,
+          "triangles": 179364
+        }
+      },
+      "speaking": [
+        {
+          "lineId": "G4.02",
+          "speaker": "Sal",
+          "what": "line",
+          "startTick": 1428,
+          "setOffTick": 1135,
+          "endTick": 1495,
+          "cutTick": null,
+          "momentId": "G4.m01"
+        }
+      ]
+    },
+    {
+      "filename": "1554.jpg",
+      "sha256": "d5144e0d48c878c3e7909d4880aa11967a6d9d045275cdc486ee11d7dfd34c3c",
+      "tick": 1554,
+      "ms": 170521.90000000037,
+      "stats": {
+        "calls": 85,
+        "triangles": 179386,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 80,
+        "textures": 132,
+        "programs": 82,
+        "perSample": {
+          "calls": 83,
+          "triangles": 179382
+        }
+      },
+      "speaking": [
+        {
+          "lineId": "C9.01",
+          "speaker": "Donnie",
+          "what": "line",
+          "startTick": 1518,
+          "setOffTick": 1447,
+          "endTick": 1744,
+          "cutTick": null,
+          "momentId": "C9.m01"
+        }
+      ]
+    },
+    {
+      "filename": "1800.jpg",
+      "sha256": "18e8cb1da8069ac628d2cb59a5efbb1f43f31408f5f0c544d67f20318a70631d",
+      "tick": 1800,
+      "ms": 194370.09999999963,
+      "stats": {
+        "calls": 77,
+        "triangles": 169980,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 81,
+        "textures": 135,
+        "programs": 82,
+        "perSample": {
+          "calls": 75,
+          "triangles": 169976
+        }
+      },
+      "speaking": [
+        {
+          "lineId": "G4.05",
+          "speaker": "Donnie",
+          "what": "line",
+          "startTick": 1744,
+          "setOffTick": 1531,
+          "endTick": 1991,
+          "cutTick": null,
+          "momentId": "G4.m04"
+        }
+      ]
+    },
+    {
+      "filename": "2180.jpg",
+      "sha256": "3eaa433de558d36b58f50817d906e17478b6540c408c0ae53eae96d41792fc2d",
+      "tick": 2180,
+      "ms": 224224.40000000037,
+      "stats": {
+        "calls": 85,
+        "triangles": 175264,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 83,
+        "textures": 136,
+        "programs": 82,
+        "perSample": {
+          "calls": 83,
+          "triangles": 175260
+        }
+      },
+      "speaking": [
+        {
+          "lineId": "G4.06",
+          "speaker": "Sal",
+          "what": "line",
+          "startTick": 2036,
+          "setOffTick": 1531,
+          "endTick": 2371,
+          "cutTick": null,
+          "momentId": "G4.m04"
+        }
+      ]
+    },
+    {
+      "filename": "2350.jpg",
+      "sha256": "fb68883f700da373f8d159bae6aab00fb34ebaa0bffcf4dd350022572dc216f6",
+      "tick": 2350,
+      "ms": 243913,
+      "stats": {
+        "calls": 87,
+        "triangles": 175056,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 84,
+        "textures": 136,
+        "programs": 82,
+        "perSample": {
+          "calls": 85,
+          "triangles": 175052
+        }
+      },
+      "speaking": [
+        {
+          "lineId": "G4.06",
+          "speaker": "Sal",
+          "what": "line",
+          "startTick": 2036,
+          "setOffTick": 1531,
+          "endTick": 2371,
+          "cutTick": null,
+          "momentId": "G4.m04"
+        }
+      ]
+    },
+    {
+      "filename": "2450.jpg",
+      "sha256": "05ecee07d727f419f85c107b8eeb7f99c302c82b770d8885845384a2b7879e6e",
+      "tick": 2450,
+      "ms": 260134.59999999963,
+      "stats": {
+        "calls": 85,
+        "triangles": 175264,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 84,
+        "textures": 136,
+        "programs": 82,
+        "perSample": {
+          "calls": 83,
+          "triangles": 175260
+        }
+      },
+      "speaking": [
+        {
+          "lineId": "G4.07",
+          "speaker": "Vince",
+          "what": "line",
+          "startTick": 2416,
+          "setOffTick": 1531,
+          "endTick": 2484,
+          "cutTick": null,
+          "momentId": "G4.m04"
+        }
+      ]
+    },
+    {
+      "filename": "3539.jpg",
+      "sha256": "e12794f17e098ba295334927bc64a7f591f5bb3bae57b560b3df6f26b7e1da13",
+      "tick": 3539,
+      "ms": 331672.9000000004,
+      "stats": {
+        "calls": 88,
+        "triangles": 175758,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 85,
+        "textures": 139,
+        "programs": 82,
+        "perSample": {
+          "calls": 86,
+          "triangles": 175754
+        }
+      },
+      "speaking": []
+    }
+  ],
+  "batches": [
+    {
+      "tick": 13,
+      "ms": 32609.799999999814,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 73,
+      "ms": 35958.90000000037,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 131,
+      "ms": 39364.200000000186,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 191,
+      "ms": 42652.5,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 251,
+      "ms": 46145.799999999814,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 310,
+      "ms": 49448,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 370,
+      "ms": 52939.90000000037,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 430,
+      "ms": 56294.299999999814,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 490,
+      "ms": 59736.200000000186,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 550,
+      "ms": 63271.200000000186,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 610,
+      "ms": 66680.40000000037,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 650,
+      "ms": 70117.90000000037,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 686,
+      "ms": 83297.20000000019,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 746,
+      "ms": 86681.59999999963,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 806,
+      "ms": 90078.70000000019,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 866,
+      "ms": 94129.40000000037,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 926,
+      "ms": 97344.40000000037,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 986,
+      "ms": 100544.70000000019,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 1046,
+      "ms": 103760.90000000037,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 1106,
+      "ms": 107138.90000000037,
+      "starts": 0,
+      "decoded": 3
+    },
+    {
+      "tick": 1150,
+      "ms": 110541.70000000019,
+      "starts": 0,
+      "decoded": 4
+    },
+    {
+      "tick": 1210,
+      "ms": 113771.29999999981,
+      "starts": 0,
+      "decoded": 4
+    },
+    {
+      "tick": 1270,
+      "ms": 117198.29999999981,
+      "starts": 0,
+      "decoded": 4
+    },
+    {
+      "tick": 1288,
+      "ms": 120226.70000000019,
+      "starts": 1,
+      "decoded": 5
+    },
+    {
+      "tick": 1320,
+      "ms": 123816.70000000019,
+      "starts": 1,
+      "decoded": 5
+    },
+    {
+      "tick": 1380,
+      "ms": 134351.90000000037,
+      "starts": 1,
+      "decoded": 5
+    },
+    {
+      "tick": 1429,
+      "ms": 137970.2999999998,
+      "starts": 2,
+      "decoded": 5
+    },
+    {
+      "tick": 1450,
+      "ms": 141569.2999999998,
+      "starts": 2,
+      "decoded": 5
+    },
+    {
+      "tick": 1510,
+      "ms": 152569.2999999998,
+      "starts": 2,
+      "decoded": 5
+    },
+    {
+      "tick": 1519,
+      "ms": 156132.7000000002,
+      "starts": 2,
+      "decoded": 5
+    },
+    {
+      "tick": 1532,
+      "ms": 159698.5,
+      "starts": 3,
+      "decoded": 5
+    },
+    {
+      "tick": 1554,
+      "ms": 163295.09999999963,
+      "starts": 3,
+      "decoded": 6
+    },
+    {
+      "tick": 1614,
+      "ms": 174190.2000000002,
+      "starts": 3,
+      "decoded": 6
+    },
+    {
+      "tick": 1674,
+      "ms": 177844.40000000037,
+      "starts": 3,
+      "decoded": 6
+    },
+    {
+      "tick": 1734,
+      "ms": 181554.90000000037,
+      "starts": 3,
+      "decoded": 6
+    },
+    {
+      "tick": 1745,
+      "ms": 184717.90000000037,
+      "starts": 4,
+      "decoded": 8
+    },
+    {
+      "tick": 1800,
+      "ms": 187802.90000000037,
+      "starts": 4,
+      "decoded": 8
+    },
+    {
+      "tick": 1860,
+      "ms": 197655.7000000002,
+      "starts": 4,
+      "decoded": 8
+    },
+    {
+      "tick": 1920,
+      "ms": 201225.40000000037,
+      "starts": 4,
+      "decoded": 8
+    },
+    {
+      "tick": 1980,
+      "ms": 204639.09999999963,
+      "starts": 4,
+      "decoded": 8
+    },
+    {
+      "tick": 2037,
+      "ms": 207888.2000000002,
+      "starts": 5,
+      "decoded": 8
+    },
+    {
+      "tick": 2097,
+      "ms": 211181.2000000002,
+      "starts": 5,
+      "decoded": 8
+    },
+    {
+      "tick": 2157,
+      "ms": 214483.59999999963,
+      "starts": 5,
+      "decoded": 8
+    },
+    {
+      "tick": 2180,
+      "ms": 217727.5,
+      "starts": 5,
+      "decoded": 8
+    },
+    {
+      "tick": 2240,
+      "ms": 227409,
+      "starts": 5,
+      "decoded": 8
+    },
+    {
+      "tick": 2300,
+      "ms": 230678.7000000002,
+      "starts": 5,
+      "decoded": 8
+    },
+    {
+      "tick": 2350,
+      "ms": 234220.2999999998,
+      "starts": 5,
+      "decoded": 8
+    },
+    {
+      "tick": 2410,
+      "ms": 247078.90000000037,
+      "starts": 5,
+      "decoded": 8
+    },
+    {
+      "tick": 2417,
+      "ms": 250351.90000000037,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 2450,
+      "ms": 253637.90000000037,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 2510,
+      "ms": 263426.5999999996,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 2570,
+      "ms": 266466.4000000004,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 2630,
+      "ms": 269650.9000000004,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 2690,
+      "ms": 272881.2000000002,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 2725,
+      "ms": 276194.5999999996,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 2785,
+      "ms": 279459.7999999998,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 2845,
+      "ms": 282750.5,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 2905,
+      "ms": 286003.5,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 2965,
+      "ms": 289269.7999999998,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 3025,
+      "ms": 292495.5999999996,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 3085,
+      "ms": 295680.9000000004,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 3145,
+      "ms": 299200.2000000002,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 3205,
+      "ms": 302477.0999999996,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 3265,
+      "ms": 305718.0999999996,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 3325,
+      "ms": 308999.4000000004,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 3385,
+      "ms": 312318.9000000004,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 3445,
+      "ms": 315555.2999999998,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 3505,
+      "ms": 318783.5,
+      "starts": 6,
+      "decoded": 8
+    },
+    {
+      "tick": 3539,
+      "ms": 322023.7000000002,
+      "starts": 6,
+      "decoded": 8
+    }
+  ],
+  "query": "?mode=live&tier=rough&preset=night.later&seed=1987&handsReach=1&captions=1&w=1280&h=720",
+  "pre": {
+    "info": {
+      "name": "VR Poker",
+      "page": "game-stand-ins",
+      "mode": "live",
+      "modes": [
+        "live",
+        "autopilot",
+        "capture",
+        "probe"
+      ],
+      "stub": null,
+      "game": {
+        "startTick": 0,
+        "tick": 0,
+        "autoplay": false,
+        "over": false,
+        "standInSystems": []
+      },
+      "tier": "rough",
+      "assets": "rough",
+      "sceneTier": "rough",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "rough"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "rough"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "rough"
+        }
+      },
+      "standInStatus": {
+        "registerKnown": true,
+        "registerRows": 1838,
+        "registerStandIns": 23,
+        "byUnit": {
+          "sound": 23
+        },
+        "flagged": [],
+        "flaggedNotInRegister": [],
+        "fellBack": [],
+        "units": [
+          "sound"
+        ],
+        "total": 23,
+        "continuing": true
+      },
+      "samples": 4,
+      "seed": 1987,
+      "preset": "night.later",
+      "presets": [
+        "night.first",
+        "night.later",
+        "night.later-after-bust",
+        "hand.ante",
+        "hand.deal",
+        "hand.before-draw",
+        "hand.draw",
+        "hand.after-draw",
+        "hand.showdown",
+        "hand.pot",
+        "hand.whole",
+        "review.hand",
+        "keys.offer",
+        "keys.hand",
+        "gag.buy.card",
+        "gag.buy.short",
+        "gag.buy.again",
+        "shop.lighter",
+        "shop.whiskey_bottle",
+        "shop.glass",
+        "shop.beer",
+        "shop.dice",
+        "shop.peanuts",
+        "shop.darts",
+        "shop.ball",
+        "shop.quarters",
+        "shop.camera",
+        "shop.boombox",
+        "shop.hairspray",
+        "shop.flare",
+        "shop.firecrackers",
+        "shop.bottle_rocket",
+        "shop.extinguisher",
+        "shop.clippers",
+        "shop.tonic",
+        "gag.use.lighter.flame.sal",
+        "gag.use.lighter.flame.vince",
+        "gag.use.lighter.flame.donnie",
+        "gag.use.darts.bull",
+        "gag.use.darts.hit.sal",
+        "gag.use.darts.hit.vince",
+        "gag.use.darts.hit.donnie",
+        "gag.use.ball.catch.donnie",
+        "gag.use.ball.catch.vince",
+        "gag.use.ball.head.sal",
+        "gag.use.ball.hit.sal",
+        "gag.use.ball.hit.vince",
+        "gag.use.ball.hit.donnie",
+        "gag.use.quarters.hit.sal",
+        "gag.use.quarters.hit.vince",
+        "gag.use.quarters.hit.donnie",
+        "gag.use.camera.shot.sal",
+        "gag.use.camera.shot.vince",
+        "gag.use.camera.shot.donnie",
+        "gag.use.boombox.play",
+        "gag.use.boombox.stop",
+        "gag.use.hairspray.spray.sal",
+        "gag.use.hairspray.spray.vince",
+        "gag.use.hairspray.spray.donnie",
+        "gag.use.hairspray.fire",
+        "gag.use.hairspray.fire.sal",
+        "gag.use.hairspray.fire.vince",
+        "gag.use.hairspray.fire.donnie",
+        "gag.use.flare.strike",
+        "gag.use.firecrackers.string",
+        "gag.use.firecrackers.single.sal",
+        "gag.use.firecrackers.single.vince",
+        "gag.use.firecrackers.single.donnie",
+        "gag.use.bottle_rocket.launch",
+        "gag.use.bottle_rocket.spent",
+        "gag.use.extinguisher.blast.sal",
+        "gag.use.extinguisher.blast.vince",
+        "gag.use.extinguisher.blast.donnie",
+        "gag.use.clippers.mullet.donnie",
+        "gag.use.clippers.mustache.donnie",
+        "gag.use.clippers.hair.vince",
+        "gag.use.clippers.sides.sal",
+        "gag.use.clippers.bald.sal",
+        "gag.use.clippers.newhair.sal",
+        "gag.use.clippers.skin.sal",
+        "gag.use.clippers.skin.vince",
+        "gag.use.clippers.skin.donnie",
+        "gag.use.tonic.grow.sal",
+        "gag.use.tonic.grow.donnie",
+        "gag.use.tonic.grow.vince",
+        "gag.use.tonic.nothing.sal",
+        "gag.use.tonic.nothing.donnie",
+        "gag.use.tonic.nothing.vince",
+        "gag.use.tonic.shuffle",
+        "gag.hands.slap.sal",
+        "gag.hands.slap.vince",
+        "gag.hands.slap.donnie",
+        "gag.hands.fist.sal",
+        "gag.hands.fist.vince",
+        "gag.hands.fist.donnie",
+        "gag.hands.pat.sal",
+        "gag.hands.pat.vince",
+        "gag.hands.pat.donnie",
+        "gag.hands.drink.sal",
+        "gag.hands.drink.vince",
+        "gag.hands.drink.donnie",
+        "gag.hands.hair.donnie",
+        "gag.hands.hair.vince",
+        "gag.hands.hair.sal",
+        "gag.hands.head.sal",
+        "gag.hands.jacket.vince",
+        "gag.hands.peanut.sal",
+        "gag.hands.peanut.vince",
+        "gag.hands.peanut.donnie",
+        "gag.hands.cards.sal",
+        "gag.hands.cards.vince",
+        "gag.hands.cards.donnie",
+        "gag.hands.cash.sal",
+        "gag.hands.cash.vince",
+        "gag.hands.cash.donnie",
+        "gag.hands.throw.sal",
+        "gag.hands.throw.vince",
+        "gag.hands.throw.donnie",
+        "gag.hands.cutter.sal",
+        "gag.hands.cutter.vince",
+        "gag.hands.cutter.donnie",
+        "gag.hands.grab.cigar.sal",
+        "gag.hands.grab.toothpick.vince",
+        "gag.hands.grab.chain.donnie",
+        "gag.hands.grab.glass.sal",
+        "gag.hands.grab.glass.vince",
+        "gag.hands.grab.glass.donnie",
+        "gag.hands.grab.cards.sal",
+        "gag.hands.grab.cards.vince",
+        "gag.hands.grab.cards.donnie",
+        "gag.hands.grab.money.sal",
+        "gag.hands.grab.money.vince",
+        "gag.hands.grab.money.donnie",
+        "gag.temper.sal.2",
+        "gag.temper.vince.2",
+        "gag.temper.donnie.2",
+        "gag.temper.sal.3",
+        "gag.temper.vince.3",
+        "gag.temper.donnie.3",
+        "shop.card.in-hand",
+        "shop.card.held",
+        "shop.card.where-it-lies",
+        "show.things",
+        "phase0.throw",
+        "phase0.still"
+      ],
+      "take": null,
+      "format": {
+        "width": 1280,
+        "height": 720
+      },
+      "tickHz": 60,
+      "captureFps": 30,
+      "puppetStepHz": 15,
+      "faceStepHz": 15,
+      "captions": true,
+      "plates": 0,
+      "plateBoxes": [],
+      "mouths": [
+        {
+          "man": "Sal",
+          "jawOpen": 0
+        },
+        {
+          "man": "Vince",
+          "jawOpen": 0
+        },
+        {
+          "man": "Donnie",
+          "jawOpen": 0
+        }
+      ],
+      "diagnostic": "none",
+      "diagnostics": [
+        "none",
+        "standins",
+        "normals",
+        "linear"
+      ],
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "hashes": {
+        "commit": "8dbc489",
+        "config": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+        "look": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+      },
+      "standIns": [],
+      "standInUnits": [],
+      "views": [
+        "room.v1",
+        "room.v2",
+        "room.v3",
+        "table.top",
+        "table.player",
+        "shop.things",
+        "sal.seat",
+        "donnie.seat",
+        "vince.seat",
+        "hands.seat",
+        "sal.close",
+        "vince.close",
+        "donnie.close",
+        "table.side",
+        "table.crate"
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "drawn": {
+      "built": [
+        "sal",
+        "vince",
+        "donnie"
+      ],
+      "fellBack": [],
+      "flagged": 0,
+      "standIns": 23,
+      "registerKnown": true,
+      "continuing": true
+    },
+    "seated": false,
+    "width": 1280,
+    "height": 720,
+    "ms": 15984,
+    "page": "first"
+  },
+  "accepted": 3539,
+  "seat": {
+    "ms": 25709.799999999814,
+    "tick": 0,
+    "page": "seated",
+    "clicks": [
+      {
+        "ms": 25696.700000000186,
+        "tick": 0,
+        "id": "sit",
+        "trusted": true,
+        "enabled": true
+      }
+    ],
+    "decoded": [
+      {
+        "id": 0,
+        "length": 37096,
+        "requested": {
+          "ms": 8913.200000000186,
+          "tick": 0
+        },
+        "sha256": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c",
+        "done": {
+          "ms": 8936.799999999814,
+          "tick": 0
+        },
+        "duration": 3.99
+      },
+      {
+        "id": 1,
+        "length": 29616,
+        "requested": {
+          "ms": 17794.299999999814,
+          "tick": 0
+        },
+        "sha256": "f9e49b578947f43a3b0d823aa5fa97dd68e864a230866be8c1457ca9729e0acd",
+        "done": {
+          "ms": 17804.599999999627,
+          "tick": 0
+        },
+        "duration": 2
+      },
+      {
+        "id": 2,
+        "length": 26535,
+        "requested": {
+          "ms": 17798.5,
+          "tick": 0
+        },
+        "sha256": "139c4ddb7b9dc7380eddc1e22df6e0ed714c725692c801aa995b2471b4c37184",
+        "done": {
+          "ms": 17810.799999999814,
+          "tick": 0
+        },
+        "duration": 2
+      }
+    ]
+  },
+  "end": {
+    "info": {
+      "name": "VR Poker",
+      "page": "game-stand-ins",
+      "mode": "live",
+      "modes": [
+        "live",
+        "autopilot",
+        "capture",
+        "probe"
+      ],
+      "stub": null,
+      "game": {
+        "startTick": 0,
+        "tick": 3539,
+        "autoplay": false,
+        "over": false,
+        "standInSystems": []
+      },
+      "tier": "rough",
+      "assets": "rough",
+      "sceneTier": "rough",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "rough"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "rough"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "rough"
+        }
+      },
+      "standInStatus": {
+        "registerKnown": true,
+        "registerRows": 1838,
+        "registerStandIns": 23,
+        "byUnit": {
+          "sound": 23
+        },
+        "flagged": [],
+        "flaggedNotInRegister": [],
+        "fellBack": [],
+        "units": [
+          "sound"
+        ],
+        "total": 23,
+        "continuing": true
+      },
+      "samples": 4,
+      "seed": 1987,
+      "preset": "night.later",
+      "presets": [
+        "night.first",
+        "night.later",
+        "night.later-after-bust",
+        "hand.ante",
+        "hand.deal",
+        "hand.before-draw",
+        "hand.draw",
+        "hand.after-draw",
+        "hand.showdown",
+        "hand.pot",
+        "hand.whole",
+        "review.hand",
+        "keys.offer",
+        "keys.hand",
+        "gag.buy.card",
+        "gag.buy.short",
+        "gag.buy.again",
+        "shop.lighter",
+        "shop.whiskey_bottle",
+        "shop.glass",
+        "shop.beer",
+        "shop.dice",
+        "shop.peanuts",
+        "shop.darts",
+        "shop.ball",
+        "shop.quarters",
+        "shop.camera",
+        "shop.boombox",
+        "shop.hairspray",
+        "shop.flare",
+        "shop.firecrackers",
+        "shop.bottle_rocket",
+        "shop.extinguisher",
+        "shop.clippers",
+        "shop.tonic",
+        "gag.use.lighter.flame.sal",
+        "gag.use.lighter.flame.vince",
+        "gag.use.lighter.flame.donnie",
+        "gag.use.darts.bull",
+        "gag.use.darts.hit.sal",
+        "gag.use.darts.hit.vince",
+        "gag.use.darts.hit.donnie",
+        "gag.use.ball.catch.donnie",
+        "gag.use.ball.catch.vince",
+        "gag.use.ball.head.sal",
+        "gag.use.ball.hit.sal",
+        "gag.use.ball.hit.vince",
+        "gag.use.ball.hit.donnie",
+        "gag.use.quarters.hit.sal",
+        "gag.use.quarters.hit.vince",
+        "gag.use.quarters.hit.donnie",
+        "gag.use.camera.shot.sal",
+        "gag.use.camera.shot.vince",
+        "gag.use.camera.shot.donnie",
+        "gag.use.boombox.play",
+        "gag.use.boombox.stop",
+        "gag.use.hairspray.spray.sal",
+        "gag.use.hairspray.spray.vince",
+        "gag.use.hairspray.spray.donnie",
+        "gag.use.hairspray.fire",
+        "gag.use.hairspray.fire.sal",
+        "gag.use.hairspray.fire.vince",
+        "gag.use.hairspray.fire.donnie",
+        "gag.use.flare.strike",
+        "gag.use.firecrackers.string",
+        "gag.use.firecrackers.single.sal",
+        "gag.use.firecrackers.single.vince",
+        "gag.use.firecrackers.single.donnie",
+        "gag.use.bottle_rocket.launch",
+        "gag.use.bottle_rocket.spent",
+        "gag.use.extinguisher.blast.sal",
+        "gag.use.extinguisher.blast.vince",
+        "gag.use.extinguisher.blast.donnie",
+        "gag.use.clippers.mullet.donnie",
+        "gag.use.clippers.mustache.donnie",
+        "gag.use.clippers.hair.vince",
+        "gag.use.clippers.sides.sal",
+        "gag.use.clippers.bald.sal",
+        "gag.use.clippers.newhair.sal",
+        "gag.use.clippers.skin.sal",
+        "gag.use.clippers.skin.vince",
+        "gag.use.clippers.skin.donnie",
+        "gag.use.tonic.grow.sal",
+        "gag.use.tonic.grow.donnie",
+        "gag.use.tonic.grow.vince",
+        "gag.use.tonic.nothing.sal",
+        "gag.use.tonic.nothing.donnie",
+        "gag.use.tonic.nothing.vince",
+        "gag.use.tonic.shuffle",
+        "gag.hands.slap.sal",
+        "gag.hands.slap.vince",
+        "gag.hands.slap.donnie",
+        "gag.hands.fist.sal",
+        "gag.hands.fist.vince",
+        "gag.hands.fist.donnie",
+        "gag.hands.pat.sal",
+        "gag.hands.pat.vince",
+        "gag.hands.pat.donnie",
+        "gag.hands.drink.sal",
+        "gag.hands.drink.vince",
+        "gag.hands.drink.donnie",
+        "gag.hands.hair.donnie",
+        "gag.hands.hair.vince",
+        "gag.hands.hair.sal",
+        "gag.hands.head.sal",
+        "gag.hands.jacket.vince",
+        "gag.hands.peanut.sal",
+        "gag.hands.peanut.vince",
+        "gag.hands.peanut.donnie",
+        "gag.hands.cards.sal",
+        "gag.hands.cards.vince",
+        "gag.hands.cards.donnie",
+        "gag.hands.cash.sal",
+        "gag.hands.cash.vince",
+        "gag.hands.cash.donnie",
+        "gag.hands.throw.sal",
+        "gag.hands.throw.vince",
+        "gag.hands.throw.donnie",
+        "gag.hands.cutter.sal",
+        "gag.hands.cutter.vince",
+        "gag.hands.cutter.donnie",
+        "gag.hands.grab.cigar.sal",
+        "gag.hands.grab.toothpick.vince",
+        "gag.hands.grab.chain.donnie",
+        "gag.hands.grab.glass.sal",
+        "gag.hands.grab.glass.vince",
+        "gag.hands.grab.glass.donnie",
+        "gag.hands.grab.cards.sal",
+        "gag.hands.grab.cards.vince",
+        "gag.hands.grab.cards.donnie",
+        "gag.hands.grab.money.sal",
+        "gag.hands.grab.money.vince",
+        "gag.hands.grab.money.donnie",
+        "gag.temper.sal.2",
+        "gag.temper.vince.2",
+        "gag.temper.donnie.2",
+        "gag.temper.sal.3",
+        "gag.temper.vince.3",
+        "gag.temper.donnie.3",
+        "shop.card.in-hand",
+        "shop.card.held",
+        "shop.card.where-it-lies",
+        "show.things",
+        "phase0.throw",
+        "phase0.still"
+      ],
+      "take": null,
+      "format": {
+        "width": 1280,
+        "height": 720
+      },
+      "tickHz": 60,
+      "captureFps": 30,
+      "puppetStepHz": 15,
+      "faceStepHz": 15,
+      "captions": true,
+      "plates": 0,
+      "plateBoxes": [],
+      "mouths": [
+        {
+          "man": "Sal",
+          "jawOpen": 0
+        },
+        {
+          "man": "Vince",
+          "jawOpen": 0
+        },
+        {
+          "man": "Donnie",
+          "jawOpen": 0
+        }
+      ],
+      "diagnostic": "none",
+      "diagnostics": [
+        "none",
+        "standins",
+        "normals",
+        "linear"
+      ],
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "hashes": {
+        "commit": "8dbc489",
+        "config": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+        "look": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+      },
+      "standIns": [],
+      "standInUnits": [],
+      "views": [
+        "room.v1",
+        "room.v2",
+        "room.v3",
+        "table.top",
+        "table.player",
+        "shop.things",
+        "sal.seat",
+        "donnie.seat",
+        "vince.seat",
+        "hands.seat",
+        "sal.close",
+        "vince.close",
+        "donnie.close",
+        "table.side",
+        "table.crate"
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "drawn": {
+      "built": [
+        "sal",
+        "vince",
+        "donnie"
+      ],
+      "fellBack": [],
+      "flagged": 0,
+      "standIns": 23,
+      "registerKnown": true,
+      "continuing": true
+    },
+    "seated": true,
+    "pending": {
+      "actor": "You",
+      "what": "turn"
+    },
+    "view": {
+      "tick": 3538,
+      "seed": 1987,
+      "nightNumber": 4,
+      "nightOver": false,
+      "nightEndReason": null,
+      "handNumber": 1,
+      "phase": "early",
+      "stage": "before_draw",
+      "round": "before_draw",
+      "keysHand": false,
+      "potStacks": 4,
+      "potDollars": 40,
+      "turn": "You",
+      "turnStartedTick": 3538,
+      "toCallStacks": 0,
+      "toCallDollars": 0,
+      "betStacks": 1,
+      "raisesMadeThisRound": 0,
+      "raisesLeftThisRound": 2,
+      "lastBetOrRaiseBy": null,
+      "betOnPlayerFirstTime": false,
+      "lastMove": {
+        "tick": 3538,
+        "seat": "Donnie",
+        "move": "check",
+        "stacks": 0,
+        "why": {
+          "code": "weak_checks",
+          "words": "he holds less than a pair and no bluff came up, so he checks"
+        }
+      },
+      "showdown": null,
+      "seats": {
+        "Donnie": {
+          "name": "Donnie",
+          "isMan": true,
+          "dollars": 190,
+          "stacks": 19,
+          "inHand": true,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 1,
+          "cards": [
+            {
+              "rank": 8,
+              "suit": "h"
+            },
+            {
+              "rank": 5,
+              "suit": "s"
+            },
+            {
+              "rank": 9,
+              "suit": "h"
+            },
+            {
+              "rank": 14,
+              "suit": "c"
+            },
+            {
+              "rank": 7,
+              "suit": "s"
+            }
+          ],
+          "handKind": "high_card",
+          "handName": "ace high",
+          "strength": "weak",
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "You": {
+          "name": "You",
+          "isMan": false,
+          "dollars": 170,
+          "stacks": 17,
+          "inHand": true,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 1,
+          "cards": [
+            {
+              "rank": 7,
+              "suit": "h"
+            },
+            {
+              "rank": 4,
+              "suit": "h"
+            },
+            {
+              "rank": 2,
+              "suit": "s"
+            },
+            {
+              "rank": 3,
+              "suit": "h"
+            },
+            {
+              "rank": 5,
+              "suit": "h"
+            }
+          ],
+          "handKind": "high_card",
+          "handName": "seven high",
+          "strength": "weak",
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "Vince": {
+          "name": "Vince",
+          "isMan": true,
+          "dollars": 190,
+          "stacks": 19,
+          "inHand": true,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 1,
+          "cards": [
+            {
+              "rank": 12,
+              "suit": "h"
+            },
+            {
+              "rank": 3,
+              "suit": "s"
+            },
+            {
+              "rank": 2,
+              "suit": "d"
+            },
+            {
+              "rank": 10,
+              "suit": "c"
+            },
+            {
+              "rank": 14,
+              "suit": "h"
+            }
+          ],
+          "handKind": "high_card",
+          "handName": "ace high",
+          "strength": "weak",
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        },
+        "Sal": {
+          "name": "Sal",
+          "isMan": true,
+          "dollars": 190,
+          "stacks": 19,
+          "inHand": true,
+          "folded": false,
+          "putInThisRoundStacks": 0,
+          "putInThisHandStacks": 1,
+          "cards": [
+            {
+              "rank": 9,
+              "suit": "s"
+            },
+            {
+              "rank": 4,
+              "suit": "c"
+            },
+            {
+              "rank": 9,
+              "suit": "d"
+            },
+            {
+              "rank": 6,
+              "suit": "s"
+            },
+            {
+              "rank": 13,
+              "suit": "c"
+            }
+          ],
+          "handKind": "pair",
+          "handName": "pair of nines",
+          "strength": "pair",
+          "bluffing": false,
+          "swapped": null,
+          "tellsShowing": [],
+          "plainTellHandsLeft": 0,
+          "topUpsTonight": 0
+        }
+      },
+      "order": [
+        "Donnie",
+        "You",
+        "Vince",
+        "Sal"
+      ],
+      "stillIn": [
+        "Donnie",
+        "You",
+        "Vince",
+        "Sal"
+      ],
+      "player": {
+        "rolls": 1,
+        "looseStacks": 12,
+        "allIn": false,
+        "stacksPastTheLine": 0,
+        "hasKeys": true,
+        "showedAfterWin": false,
+        "cardsSeenBy": [],
+        "winsInARow": 0,
+        "lossesInARow": 0,
+        "foldsInARow": 0,
+        "potsWonTonight": 0
+      },
+      "totalDollars": 800
+    },
+    "bought": [
+      {
+        "uid": "bought.1",
+        "item": "hairspray",
+        "tick": 1136
+      }
+    ]
+  },
+  "console": [
+    "info: [vr-poker] VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: Pal! Saved your seat.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $0 | you $200 | Donnie: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $10 | you $200 | Vince: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante | Sal: House card. Anything on it, I got it under the table.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $200 | You: ante | Sal: No refunds, no receipts, no questions.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Sal: No refunds, no receipts, no questions.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Sal: One stack past the line, new guy.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Sal: We're all waiting on your ten, new guy.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Donnie: Is that my hairspray?\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Sal: Not anymore.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Donnie: Careful with that near my hair.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Donnie: There's a lot of hairspray in here.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Donnie: Whoa, whoa! That's super dangerous!\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Donnie: What are you doing, man?\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Sal: He made a flamethrower. At my table.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Sal: Out of the kid's hairspray.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante | Vince: It's a good one.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $30 | you $180 | You: ante\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $40 | you $170 | Sal: shuffle\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $40 | you $170 | Sal: deal\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $40 | you $170 | Sal: deal | Sal: Five-card draw, nothing wild.\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, ante | pot $40 | you $170 | Sal: deal\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, deal | pot $40 | you $170 | Sal: finish deal\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, deal | pot $40 | you $170 | Sal: open round\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, before draw | pot $40 | you $170 | 7h 4h 2s 3h 5h | Sal: open round\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, before draw | pot $40 | you $170 | 7h 4h 2s 3h 5h | Donnie: turn\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    "info: [vr-poker] VR Poker, still being built.\nHand 1, before draw | pot $40 | you $170 | 7h 4h 2s 3h 5h | You: turn\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+  ],
+  "asked": {
+    "index.html": 9798,
+    "assets/performances-wJT_jpz8.js": 3048512,
+    "assets/config-BikMwt2R.js": 441,
+    "assets/copy-BtdOsieZ.js": 9505,
+    "assets/drawing-DrJd3Kge.js": 669523,
+    "assets/prefetch-CcwWxJao.js": 16398,
+    "assets/world-DhD1oumt.js": 4703,
+    "assets/layout-B1SshVvw.js": 36715,
+    "assets/things-ijgMcFWB.js": 59830,
+    "assets/cards-CNfn89tI.js": 73567,
+    "assets/pose-Cf-6_1m1.js": 32058,
+    "assets/rolldown-runtime-P3Pd_6ND.js": 220,
+    "assets/reach-CD528mEh.js": 91640,
+    "assets/things-DGvmIQUE.js": 23367,
+    "assets/built-C27jgqFr.js": 4370,
+    "assets/stockcutter-uaaOuzE3.js": 2397,
+    "assets/skeleton-B1JEsCo-.js": 9006,
+    "assets/sleeve-Dc0hnrOB.js": 9252,
+    "assets/glasshold-CJH3Zq2_.js": 337035,
+    "assets/sendonce-Dcysw2_Y.js": 1092,
+    "assets/watch-seat-Dq8Ub1oo.js": 1089,
+    "assets/room-D_znPwlH.js": 14219,
+    "assets/ballback-Dh4_c7_l.js": 12242,
+    "assets/peanut-5QXU_MJN.js": 77144,
+    "assets/baked-sJIqFY2D.js": 4857,
+    "assets/parts-CUhQ6PPW.js": 188,
+    "assets/lights-DE_5wpFo.js": 52814,
+    "assets/return-hand-nD6B6YL5.js": 1486,
+    "assets/index-CtTD5OoK.js": 1152004,
+    "lobby-still.png": 1643010,
+    "lobby-still.json": 246,
+    "baked/manifest.json": 2892,
+    "models/hands/left-hand.rough.glb": 1826140,
+    "models/hands/right-hand.rough.glb": 1783424,
+    "models/table/table.rough.glb": 1508532,
+    "models/table/table_props.rough.glb": 2355900,
+    "assets/men/sal-head.rough.glb": 3397200,
+    "assets/men/sal-body.rough.glb": 4391100,
+    "assets/men/vince-head.rough.glb": 3539896,
+    "assets/men/vince-body.rough.glb": 1445796,
+    "assets/men/donnie-head.rough.glb": 3406476,
+    "assets/men/donnie-body.rough.glb": 1644264,
+    "models/room/room.rough.glb": 1064560,
+    "audio/manifest.json": 410740,
+    "baked/layer.clay.512.webp": 557580,
+    "baked/layer.plaster.512.webp": 291012,
+    "baked/layer.wood.512.webp": 69816,
+    "baked/layer.steel.512.webp": 113312,
+    "baked/layer.floor.512.webp": 148602,
+    "baked/layer.wool.512.webp": 418916,
+    "baked/layer.leather.512.webp": 318406,
+    "baked/layer.satin.512.webp": 687258,
+    "baked/layer.knit.512.webp": 446050,
+    "baked/layer.denim.512.webp": 466266,
+    "baked/layer.backdrop.512.webp": 381750,
+    "baked/layer.plain.512.webp": 474766,
+    "baked/layer.smoke.512.webp": 253570,
+    "baked/layer.enamel.512.webp": 482448,
+    "baked/dartboard.256.webp": 65234,
+    "baked/backing.card_685x948_c46_f2ead8.webp": 322174,
+    "baked/backing.card_797x1104_c70_f2ead8.webp": 410786,
+    "baked/backing.card_797x1104_c70_b6aa92.webp": 394462,
+    "baked/backing.card_1007x1272_c70_f2eada.webp": 594996,
+    "baked/backing.soft_1551x401_c70_default.webp": 103192,
+    "packs/manifest.json": 2035,
+    "packs/audio-index.9d6773ca.json": 152870,
+    "packs/audio-0.4b152eda.bin": 1606636,
+    "packs/faces.caf5b18c.json": 2042117,
+    "packs/audio-1.a97f341f.bin": 1096754,
+    "assets/built-BmWSB4dq.js": 2571,
+    "packs/audio-4.9d7c64c0.bin": 709139,
+    "packs/audio-2.58815cdf.bin": 7290503,
+    "packs/audio-3.0e723ac1.bin": 6344470,
+    "packs/audio-5.b5a218a3.bin": 4900840,
+    "assets/draw-Dhu6qsK_.js": 64813,
+    "assets/brokendraw-bUOPsg2s.js": 4863,
+    "assets/words3d-bsqkq2vR.js": 26601,
+    "assets/load-BGJhQuG9.js": 1106,
+    "assets/head-B7CKXQLl.js": 6721,
+    "assets/man-MSt8b4zq.js": 71178,
+    "assets/hair-D5-urEZk.js": 11790,
+    "assets/measure-D0WpSEpG.js": 1121,
+    "assets/back-Cv1rj94k.js": 45926,
+    "assets/laughover-D3nIkry_.js": 2610,
+    "assets/handsteps-DluTVc-W.js": 9310,
+    "assets/load-DnmyPFsR.js": 2377,
+    "assets/man-B8HOgSaE.js": 16519,
+    "assets/tableguard-DxDLwPVv.js": 10108,
+    "assets/load-D7uzHk1k.js": 2619,
+    "assets/man-C17JQhUI.js": 15428,
+    "assets/shapes-DPdNEWdM.js": 211178,
+    "assets/flare3d-BTpn1Sli.js": 12877,
+    "models/room/room.rough.light.json": 1618,
+    "models/room/room.rough.light.png": 1884085,
+    "assets/draw3d-VsqNhEkl.js": 107743,
+    "assets/Lekton-Bold-C1Wa-41i.ttf": 113684,
+    "assets/PermanentMarker-Regular-DnjE0ONq.ttf": 74632,
+    "assets/ui/portrait-sal.png": 388219,
+    "assets/ui/portrait-vince.png": 382941,
+    "assets/ui/portrait-donnie.png": 393428,
+    "packs/faces-later.decf76b4.json": 1272956,
+    "packs/audio-6.97409e0f.bin": 7596035,
+    "packs/audio-7.804cc400.bin": 5856416
+  },
+  "missing": [],
+  "after": "",
+  "finished": "2026-12-21T00:00:56.930Z"
+}
