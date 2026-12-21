@@ -224,7 +224,7 @@ varying float vSeed;
 varying float vGain;
 void main() {
   if (vGain <= 0.001) discard;
-  float across = 1.0 - abs(vAcross.x * 2.0 - 1.0);
+  float across = max(0.0, 1.0 - abs(vAcross.x * 2.0 - 1.0));
   // Soft curling wisp filaments rising with the plume; cohesive at the ember tip, wispy as it widens.
   vec2 sp = vec2(vAcross.x * 1.15 + sin(vAcross.y * 7.0 - uWave.y * 3.5) * 0.14, vAcross.y * 1.25 - uWave.y * 0.9);
   float wA = texture2D(uShapes, sp + uShift.xy + vec2(vSeed * 0.13, vSeed * 0.21)).b;
