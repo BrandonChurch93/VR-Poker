@@ -1,0 +1,25 @@
+B16016 #1 isolated estimate 15s group cap 30s
+Mon Dec 21 09:01:50 UTC 2026
+46a0b4ff60d88336e74d3678ed1c60237e0a521e
+42dd7a2b4e2e46f6c2491e4994bd68a4a1108308
+ab4c69f74fe5b736e0bf181d3c4554b24e030a5f
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  34% /
+PGID=16068
+
+ RUN  v4.1.12 /home/user/workspace/shopK
+
+stdout | tests/B16016/fallback.test.ts > B16016: floor contact is a copy; absent and invalid places fall back, never follow the dart
+B16016 {"original":[0.2,1,0.4],"moved":[-0.9,0.25,0.95],"rows":[["play","floor",[0.8,0.006,0.45]],["play","floor",[0,0.02,0.3]],["play","floor",[0,0.02,0.3]],["play","Sal",[0,0.74,-0.39999999999999997]]]}
+
+ ✓  unit  tests/B16016/fallback.test.ts > B16016: floor contact is a copy; absent and invalid places fall back, never follow the dart 8ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:01:52
+   Duration  2.71s (transform 2.02s, setup 0ms, import 2.54s, tests 9ms, environment 0ms)
+
+
+real	0m4.912s
+user	0m5.159s
+sys	0m0.828s
