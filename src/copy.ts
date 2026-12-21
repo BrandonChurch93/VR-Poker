@@ -72,6 +72,8 @@ export const copy = {
       ["Fold", "On your betting turn, leaving even one card face down past the line folds your whole hand. Cards thrown at a man come back."],
       ["Draw", "Slide the cards you do not want, face down, toward Sal. To keep all five, knock."],
       ["Show", "On your turn, lay your cards face up or turn the fan to the men. Too early? Turn them back toward you and show again."],
+      ["Last hand", `When Sal offers, drag your car keys past the line and release to play. Wait ${config.game.keysHoldSeconds} seconds to keep them and end the night.`],
+      ["Shop", "With one free hand, quickly click the house card on the felt, then a category, an item and Buy. Keep the pointer still until each tap lands."],
     ],
     helpTitle: "Help at the table",
     help: "On desktop, with both hands empty, press W to raise your watch. Press H or click the watch face to open Help. Press H or click again to close it. In a headset, touch the watch on your left wrist. Help shows the moves and the name of your hand. The worn card on your side of the table lists the hands from best to worst.",
