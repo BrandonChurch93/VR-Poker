@@ -1,0 +1,14 @@
+unit pgid 29042
+
+ RUN  v4.1.12 /home/user/workspace/pair
+
+ ✓ |unit| tests/livesound.fadestart.test.ts (4 tests) 127ms
+ ✓ |unit| tests/page.player-audio.test.ts (6 tests) 512ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  08:57:27
+   Duration  1.50s (transform 369ms, setup 0ms, import 504ms, tests 639ms, environment 0ms)
+
+unit seconds 3.775434469999709 exit 0
+group gone
