@@ -134,3 +134,54 @@ DRAWN {"seed":26,"a":17568,"b":17635,"n":68,"breaks":1,"carried":4,"above":0.015
 {"seed":187,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":9440,"b":9503,"standing":0,"seated":0,"carry":0,"fan":0},{"a":13716,"b":13779,"standing":0,"seated":0,"carry":0,"fan":0},{"a":22868,"b":22935,"standing":0,"seated":0,"carry":4,"fan":31},{"a":26112,"b":26179,"standing":0,"seated":0,"carry":4,"fan":0},{"a":29988,"b":30000,"standing":0,"seated":0,"carry":4,"fan":0}],"seconds":1808.91}
 {"seed":188,"tick":25208,"over":false,"lastRollEnd":25108,"events":[[24705,{"kind":"roll_broken","rollsLeft":0,"looseStacks":5,"tick":24704,"hand":4},"idle",24312,24328]],"spans":[{"a":18496,"b":18563,"standing":0,"seated":0,"carry":4,"fan":31},{"a":19348,"b":19415,"standing":0,"seated":0,"carry":4,"fan":31}],"seconds":1821.157}
 {"seed":189,"tick":26688,"over":false,"lastRollEnd":26588,"events":[[26187,{"kind":"roll_broken","rollsLeft":0,"looseStacks":5,"tick":26186,"hand":5},"idle",26080,26096]],"spans":[{"a":17776,"b":17843,"standing":0,"seated":0,"carry":4,"fan":31},{"a":18496,"b":18559,"standing":0,"seated":0,"carry":0,"fan":0}],"seconds":1834.559}
+{"seed":190,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":308,"b":375,"standing":0,"seated":0,"carry":4,"fan":0},{"a":20976,"b":21039,"standing":0,"seated":0,"carry":0,"fan":0}],"seconds":1849.948}
+{"seed":191,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":256,"b":319,"standing":0,"seated":0,"carry":0,"fan":0},{"a":5712,"b":5775,"standing":0,"seated":0,"carry":0,"fan":27},{"a":6340,"b":6407,"standing":0,"seated":0,"carry":4,"fan":68},{"a":15788,"b":15855,"standing":0,"seated":0,"carry":4,"fan":0}],"seconds":1865.246}
+{"seed":192,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":6020,"b":6087,"standing":0,"seated":0,"carry":4,"fan":39},{"a":13716,"b":13779,"standing":0,"seated":0,"carry":0,"fan":0}],"seconds":1879.62}
+{"seed":193,"tick":17104,"over":false,"lastRollEnd":17004,"events":[[16602,{"kind":"roll_broken","rollsLeft":0,"looseStacks":8,"tick":16601,"hand":2},"puff his cigar",16564,16748]],"spans":[{"a":2760,"b":2827,"standing":0,"seated":0,"carry":4,"fan":0},{"a":8024,"b":8091,"standing":0,"seated":0,"carry":4,"fan":0},{"a":9628,"b":9695,"standing":0,"seated":0,"carry":4,"fan":0}],"seconds":1887.933}
+{"seed":194,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":10624,"b":10691,"standing":0,"seated":0,"carry":4,"fan":0},{"a":17152,"b":17219,"standing":0,"seated":0,"carry":4,"fan":35},{"a":22844,"b":22911,"standing":0,"seated":0,"carry":4,"fan":31},{"a":24008,"b":24075,"standing":0,"seated":0,"carry":4,"fan":0}],"seconds":1903.612}
+{"seed":195,"tick":26220,"over":false,"lastRollEnd":26120,"events":[[25720,{"kind":"roll_broken","rollsLeft":0,"looseStacks":6,"tick":25719,"hand":4},"break a roll",25720,26120]],"spans":[{"a":22168,"b":22235,"standing":0,"seated":0,"carry":4,"fan":0}],"seconds":1916.719}
+{"seed":196,"tick":22208,"over":false,"lastRollEnd":22108,"events":[[21705,{"kind":"roll_broken","rollsLeft":0,"looseStacks":5,"tick":21704,"hand":4},"idle",21684,21700]],"spans":[{"a":15928,"b":15991,"standing":0,"seated":0,"carry":0,"fan":0}],"seconds":1927.608}
+{"seed":197,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":5056,"b":5123,"standing":0,"seated":0,"carry":4,"fan":31},{"a":16740,"b":16803,"standing":0,"seated":0,"carry":0,"fan":27},{"a":22064,"b":22131,"standing":0,"seated":0,"carry":4,"fan":31}],"seconds":1942.413}
+{"seed":198,"tick":17208,"over":false,"lastRollEnd":17108,"events":[[16706,{"kind":"roll_broken","rollsLeft":0,"looseStacks":5,"tick":16705,"hand":2},"idle",16464,16480]],"spans":[{"a":296,"b":363,"standing":0,"seated":0,"carry":4,"fan":0},{"a":1476,"b":1543,"standing":0,"seated":0,"carry":4,"fan":0}],"seconds":1953.832}
+{"seed":199,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":21212,"b":21279,"standing":0,"seated":0,"carry":4,"fan":0},{"a":24680,"b":24747,"standing":0,"seated":0,"carry":4,"fan":31},{"a":26868,"b":26931,"standing":0,"seated":0,"carry":0,"fan":0},{"a":29564,"b":29631,"standing":0,"seated":0,"carry":4,"fan":0}],"seconds":1969.005}
+{"seed":200,"tick":19852,"over":false,"lastRollEnd":19752,"events":[[19352,{"kind":"roll_broken","rollsLeft":0,"looseStacks":5,"tick":19351,"hand":3},"break a roll",19352,19752]],"spans":[],"seconds":1978.358}
+{"seed":201,"tick":24128,"over":false,"lastRollEnd":24028,"events":[[23625,{"kind":"roll_broken","rollsLeft":0,"looseStacks":8,"tick":23624,"hand":4},"puff his cigar",23496,23712]],"spans":[{"a":1436,"b":1503,"standing":0,"seated":0,"carry":4,"fan":0},{"a":2004,"b":2071,"standing":0,"seated":0,"carry":4,"fan":0},{"a":18132,"b":18199,"standing":0,"seated":0,"carry":4,"fan":59}],"seconds":1990.565}
+{"seed":202,"tick":26084,"over":false,"lastRollEnd":25984,"events":[[25582,{"kind":"roll_broken","rollsLeft":0,"looseStacks":5,"tick":25581,"hand":4},"puff his cigar",25436,25652]],"spans":[{"a":14900,"b":14967,"standing":0,"seated":0,"carry":4,"fan":31},{"a":19276,"b":19339,"standing":0,"seated":0,"carry":0,"fan":27},{"a":21476,"b":21539,"standing":0,"seated":0,"carry":0,"fan":27}],"seconds":2003.298}
+{"seed":203,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":2060,"b":2127,"standing":0,"seated":0,"carry":4,"fan":0},{"a":6528,"b":6591,"standing":0,"seated":0,"carry":0,"fan":27}],"seconds":2018.466}
+{"seed":204,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":4428,"b":4495,"standing":0,"seated":0,"carry":4,"fan":0},{"a":16500,"b":16567,"standing":0,"seated":0,"carry":4,"fan":39}],"seconds":2032.959}
+{"seed":205,"tick":26512,"over":false,"lastRollEnd":26412,"events":[[26010,{"kind":"roll_broken","rollsLeft":0,"looseStacks":6,"tick":26009,"hand":4},"idle",25764,25780]],"spans":[{"a":16548,"b":16615,"standing":0,"seated":0,"carry":4,"fan":0}],"seconds":2047}
+{"seed":206,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":1448,"b":1515,"standing":0,"seated":0,"carry":4,"fan":0},{"a":3832,"b":3899,"standing":0,"seated":0,"carry":4,"fan":0},{"a":12904,"b":12967,"standing":0,"seated":0,"carry":0,"fan":27},{"a":13592,"b":13659,"standing":0,"seated":0,"carry":4,"fan":68},{"a":20216,"b":20283,"standing":0,"seated":0,"carry":4,"fan":0},{"a":20900,"b":20967,"standing":0,"seated":0,"carry":4,"fan":0}],"seconds":2061.935}
+{"seed":207,"tick":29556,"over":false,"lastRollEnd":29456,"events":[[29055,{"kind":"roll_broken","rollsLeft":0,"looseStacks":5,"tick":29054,"hand":5},"idle",28940,28956]],"spans":[{"a":1464,"b":1531,"standing":0,"seated":0,"carry":4,"fan":0},{"a":4008,"b":4071,"standing":0,"seated":0,"carry":0,"fan":0},{"a":7404,"b":7467,"standing":0,"seated":0,"carry":0,"fan":27},{"a":18664,"b":18731,"standing":0,"seated":0,"carry":4,"fan":31},{"a":23308,"b":23375,"standing":0,"seated":0,"carry":4,"fan":31}],"seconds":2077.113}
+{"seed":208,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":6464,"b":6531,"standing":0,"seated":0,"carry":4,"fan":31},{"a":26536,"b":26603,"standing":0,"seated":0,"carry":4,"fan":31}],"seconds":2092.143}
+{"seed":209,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":9828,"b":9895,"standing":0,"seated":0,"carry":4,"fan":31},{"a":29668,"b":29735,"standing":0,"seated":0,"carry":4,"fan":31}],"seconds":2107.171}
+{"seed":210,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":2740,"b":2807,"standing":0,"seated":0,"carry":4,"fan":0},{"a":4144,"b":4207,"standing":0,"seated":0,"carry":0,"fan":0},{"a":8296,"b":8363,"standing":0,"seated":0,"carry":4,"fan":31},{"a":14324,"b":14391,"standing":0,"seated":0,"carry":4,"fan":31},{"a":16904,"b":16967,"standing":0,"seated":0,"carry":0,"fan":0},{"a":19364,"b":19431,"standing":0,"seated":0,"carry":4,"fan":31},{"a":22100,"b":22167,"standing":0,"seated":0,"carry":4,"fan":63}],"seconds":2122.336}
+{"seed":211,"tick":26680,"over":false,"lastRollEnd":26580,"events":[[26180,{"kind":"roll_broken","rollsLeft":0,"looseStacks":7,"tick":26179,"hand":4},"break a roll",26180,26580]],"spans":[{"a":268,"b":335,"standing":0,"seated":0,"carry":4,"fan":0},{"a":18048,"b":18115,"standing":0,"seated":0,"carry":4,"fan":0}],"seconds":2135.282}
+{"seed":212,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":2056,"b":2123,"standing":0,"seated":0,"carry":4,"fan":0},{"a":2688,"b":2755,"standing":0,"seated":0,"carry":4,"fan":0},{"a":18252,"b":18319,"standing":0,"seated":0,"carry":4,"fan":39}],"seconds":2150.99}
+{"seed":213,"tick":23636,"over":false,"lastRollEnd":23536,"events":[[23134,{"kind":"roll_broken","rollsLeft":0,"looseStacks":5,"tick":23133,"hand":3},"idle",23104,23120]],"spans":[{"a":3572,"b":3639,"standing":0,"seated":0,"carry":4,"fan":0},{"a":4296,"b":4363,"standing":0,"seated":0,"carry":4,"fan":0},{"a":11544,"b":11611,"standing":0,"seated":0,"carry":4,"fan":0},{"a":17292,"b":17359,"standing":0,"seated":0,"carry":4,"fan":59}],"seconds":2169.521}
+{"seed":214,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":17944,"b":18011,"standing":0,"seated":0,"carry":4,"fan":31}],"seconds":2184.323}
+{"seed":215,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[],"seconds":2199.313}
+{"seed":216,"tick":24208,"over":false,"lastRollEnd":24108,"events":[[23705,{"kind":"roll_broken","rollsLeft":0,"looseStacks":5,"tick":23704,"hand":4},"idle",23308,23324]],"spans":[{"a":2712,"b":2779,"standing":0,"seated":0,"carry":4,"fan":0},{"a":13356,"b":13419,"standing":0,"seated":0,"carry":0,"fan":27}],"seconds":2211.374}
+{"seed":217,"tick":30000,"over":false,"lastRollEnd":0,"events":[],"spans":[{"a":11088,"b":11155,"standing":0,"seated":0,"carry":4,"fan":0},{"a":16468,"b":16531,"standing":0,"seated":0,"carry":0,"fan":27},{"a":27844,"b":27911,"standing":0,"seated":0,"carry":4,"fan":0}],"seconds":2226.871}
+ ❯ |unit| tests/B16996/scan.test.ts (1 test | 1 failed) 2226952ms
+   × reports real break ownership and complete glass-clear intervals 2226950ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16996/scan.test.ts > reports real break ownership and complete glass-clear intervals
+AssertionError: expected undefined to be defined
+ ❯ tests/B16996/scan.test.ts:116:20
+    114|     if (seed !== 5 && (positive || Date.now()-started > 2220000)) brea…
+    115|   }
+    116|   expect(positive).toBeDefined();
+       |                    ^
+    117| }, 2370000);
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  19:48:09
+   Duration  2233.23s (transform 4.95s, setup 0ms, import 6.06s, tests 2226.95s, environment 0ms)
+

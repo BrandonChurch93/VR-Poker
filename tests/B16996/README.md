@@ -20,3 +20,15 @@ kit/02-SUBJECT.md:78 and src/game/game.ts:1250–1269 require change when the pl
 1. Setup 120/240 s estimate/cap. Verified the detached 15 hashes. A local Git size query induced an automatic repack that was stopped; the unindexed temporary pack was left alone. Isolated the exact selected blobs with local objects in RAM, no additional Git fetch or maintenance.
 2. Diagnostic estimate/cap 900/1800 s. Import failed before tests (trace.log); supplied the missing tracked sound/sounds.json and companion dependency files.
 3. Bounded diagnostic including real built draw, 1200/2400 s. scan.test.ts.txt is the source as run, kept outside test discovery. It uses readTheList and the production night.first capture autoplay. Controls run to 30000 or game over. Other seeds run until 100 ticks after the detected break ends, game over or 30000. No media rendered. Logs use [world tick, action/since/standing/clear/carry, until, variant, pose, step, previous action, since] or the game event and action. The diagnostic is not the full stock file.
+
+## Outcome: unresolved positive
+
+discovery.log is the complete third start (2233.23 s, exit 1). The time guard stopped the scan after 159 seeds: 5, 26, 61 through 217. Of those, 58 had a break action. Across 411 named intervals only seeds 26, 63, 75, 170 and 178 had any standing overlap. Each had 68 standing ticks and four carrying ticks. The diagnostic fails its final assertion: no complete standing interval with at least 40 ticks, no seated ticks and zero carry was found. This does not establish impossibility in other nights. The independently drawn 26 check passed before this assertion; no other seed was drawn in this diagnostic.
+
+No migration is justified. Do not drop seed 5, select only the non-carry tail of a carried interval, substitute the existing synthetic seated fixture, or force the game to cut a sip. The stock test is unchanged. No game delta to merge.
+
+Command (RAM checkout, detached reference copy supplied externally, diagnostic named scan.test.ts at launch):
+
+```sh
+B16996_SCAN=1 timeout 2400 node node_modules/vitest/vitest.mjs run --project unit tests/B16996/scan.test.ts --maxWorkers=1 --no-color --disableConsoleIntercept
+```
