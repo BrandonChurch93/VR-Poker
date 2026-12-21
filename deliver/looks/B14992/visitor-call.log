@@ -1,0 +1,12 @@
+Sun Dec 20 17:16:07 MST 2026
+3e91f0f805d937ffd288424d32cac14f68062696
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/root       25793428 9776084  15739348  39% /
+node tools/visitor.mjs --address http://127.0.0.1:17474/site/ --seed 1987 --moves swap --again --storage-refused --out ../guest92 estimate 14m cap 28m clean
+visitor: http://127.0.0.1:17474/site/?seed=1987
+  first view after 9.2 s, seated after 17.2 s (measures of this machine); seed 1987
+  tick   3928  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   4826  before_draw: check: Space knocks on the felt
+  tick   6397  draw: swap: a press takes the row of five, F turns the faces to the visitor, Tab gives the mouse to the other hand, the button let go; a press on each of the cards in places 2 and 4 (card.10, card.6) and the button let go past the line. The game: cards_swapped, 2. As kit/02 says. Lines: A5.13 (A5.m03), E2.04 (E2.m04), A5.27 (A5.m05), A5.09 (A5.m02)
+  tick   7130  after_draw: the fan laid down again (20 ticks after the button's up): Tab, the pointer over the fan, the button down at 995, 501 on canvas#view (the picture's box 0, 0, 1280, 720), carried to (0.08, 0.40) at 712, 688, the button up. The page got pointerdown on canvas#view, pointerup on canvas#view; the right wrist moved 0.000 m after the down
+  tick   7704  after_draw: call: 2 stacks carried past the line (stack.You.12, stack.You.13)
