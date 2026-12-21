@@ -27,3 +27,5 @@ Started at 7:25:12 PM MT using the stock tools/hostcheck.mjs serve helper on the
 The [opening log](opening.log) reports first view at 9 seconds and seating at 21.8 seconds. The [first view](first.jpg) and [seat](seated.jpg) are full-frame encodes of first.png and seated.png, using ImageMagick `convert INPUT -resize "1280x720>" -quality 89 OUTPUT`. At world tick 12 in [state.before.json](state.before.json), night 1, each seat has $200 with nothing in the pot. The opening alone does not establish a hand result.
 
 The [mouse-hand trace](mouse.log) reports the ante at 3930 (one stack, stack.You.14, across the line), a check by knocking with Space at 5008, then standing pat at 5943 by holding the fan and using Space with the free hand. Ticks are observations, not shutter times. [Ante](ante.jpg) is pictures/p00008.png and [draw](draw.jpg) is pictures/p00014.png, encoded as above. No cards were traded in this draw.
+
+At 7021 the visitor checked with Space after the draw. The first call at 8367 carried four stacks (.12, .13, .10 and .11) past the line. The full-frame prompts are [“Forty to you.”](forty.jpg) from p00019 and [“Twenty to you.”](twenty.jpg) from p00028.
