@@ -1547,6 +1547,12 @@ function farGuide(t: Thing, things: ThingsSlice, view?: GuideView): "ordinary" |
     if (g.id === t.id || (g.p[1] + halfOf(g) >= TABLE.feltY && g.p[1] - halfOf(g) <= y + halfOf(t) &&
         gapBetween(outline, footprintOf(g)) < REST_CLEAR_M)) return "wait";
   }
+  // An overhanging stack can clear the nominal slab yet raise layAt's
+  // landing. Preview with the guide in its own slot; never move it to an
+  // unchecked height or a rail-adjusted position.
+  const target = { ...t, data: { ...t.data } };
+  layAt({ ...things, list: things.list.map(g => g === t ? target : g) }, target, x, z, home.q);
+  if (target.where !== "table" || target.p[0] !== x || target.p[1] !== y || target.p[2] !== z) return "wait";
   // No man's came_back cue: nobody touched it. Reuse the original thing.
   layAt(things, t, x, z, home.q);
   return "home";
