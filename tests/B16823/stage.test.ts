@@ -1,13 +1,16 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { createHash } from "node:crypto";
-import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fetchPackedAudio, resetPackCaches } from "../../src/core/packs";
 import { actFileOf, forgetActFiles } from "../../src/faces/acts";
 import { loadPerformance } from "../../src/faces/store";
 import { readManifest } from "../../src/sound/manifest";
 import { allowedGestures, matches } from "../../src/sound/gesture-approval";
+import { verifyGesture } from "../B16829/inventory";
+// @ts-expect-error Node shipping tool
+import { writeManifest } from "../../pipeline/sound/lib/ship.mjs";
 // @ts-expect-error Node build tool
 import { packDistAssets } from "../../tools/pack-assets.mjs";
 // @ts-expect-error Node build tool
@@ -15,22 +18,50 @@ import { embeddedMembers } from "../../tools/lib/embedded-packs.mjs";
 // @ts-expect-error Node mix tool
 import { levelLufs, MEASURES } from "../../tools/lib/mixer.mjs";
 
-const listed = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")).items;
-const id = ["F1.43", "F1.42", "F1.37", "F1.41", "F1.36"].find(key => !listed[key])!;
+const id = "F1.43";
 const sha = (p: string) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const json = (p: string) => JSON.parse(readFileSync(p, "utf8"));
-const run = (cut: string, out: string, digest: string) => spawnSync(process.execPath,
-  ["pipeline/sound/gesture-ship.mjs", "--cut", cut, "--out", out, "--id", id, "--sha256", digest],
-  { encoding: "utf8", timeout: 45000 });
+// Keep the CLI's real refusal of already-shipped rows. Give its ROOT an
+// isolated, pre-gesture manifest and index, even if all real rows shipped.
+function workspace() {
+  mkdirSync("out/work", { recursive: true });
+  const root = mkdtempSync("out/work/B16823-root-");
+  const local = (file: string) => {
+    const dest = join(root, file);
+    mkdirSync(dirname(dest), { recursive: true });
+    return dest;
+  };
+  for (const file of ["pipeline/sound/gesture-ship.mjs", "pipeline/faces/faces.mjs"])
+    copyFileSync(file, local(file));
+  for (const file of ["pipeline/sound/lib", "pipeline/sound/facefields.mjs", "pipeline/faces/lib",
+    "pipeline/blender", "tools/lib", "config/showcase.json", "script/lines.json", "audio/FORMAT.json",
+    ...["phoneme_to_viseme", "moods", "style", "wordless", "row_moods", "own_words"].map(n => "pipeline/faces/" + n + ".json")])
+    symlinkSync(resolve(file), local(file));
+  const index = json("public/faces/index.json");
+  const acts = new Set(Object.keys(index.rows).filter(key => index.rows[key].silent));
+  expect(acts.size).toBe(22);
+  index.rows = Object.fromEntries(Object.entries(index.rows).filter(([key]) => !/^F1\.\d\d\.[0-9a-f]{64}$/.test(key)));
+  writeFileSync(local("public/faces/index.json"), JSON.stringify(index));
+  const { note, record } = json("public/audio/manifest.json");
+  const voice = record.voice.filter((r: {id: string}) => !acts.has(r.id));
+  expect(voice).toHaveLength(635);
+  writeManifest(local("public/audio/manifest.json"), { note, ...record, voice });
+  const folder = join(root, "out/work");
+  mkdirSync(folder, { recursive: true });
+  return { root, cut: join(folder, "mock.wav"), meta: join(folder, "mock.json"), out: join(folder, "stage") };
+}
+const run = (root: string, cut: string, out: string, digest: string) => {
+  return spawnSync(process.execPath,
+    ["pipeline/sound/gesture-ship.mjs", "--cut", resolve(cut), "--out", resolve(out), "--id", id, "--sha256", digest],
+    { cwd: root, encoding: "utf8", timeout: 45000 });
+};
 
 afterEach(() => { resetPackCaches(); forgetActFiles(); vi.unstubAllGlobals(); });
 
 it.each([false, true])("offline mock only: both encoded byte ranges and pulse loading, short=%s", async short => {
   // Test fixture ONLY. Decode a shipped Donnie sample to exercise codecs;
   // it is not the requested gesture and must never become an asset.
-  mkdirSync("out/work", { recursive: true });
-  const folder = mkdtempSync("out/work/B16823-mock-"), cut = join(folder, "mock.wav");
-  const meta = join(folder, "mock.json"), out = folder + "-stage";
+  const { root, cut, meta, out } = workspace();
   execFileSync("ffmpeg", ["-v", "error", "-i", "public/audio/opus/voice/F1.45.ogg",
     ...(short ? ["-t", "0.36"] : []),
     "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", cut]);
@@ -38,14 +69,15 @@ it.each([false, true])("offline mock only: both encoded byte ranges and pulse lo
   const mock = { id, kind: "sound", speaker: "Donnie", model: source.model, piece: "rest9",
     voice_id: source.voice_id, text_sent: "[mock] Test.", seconds: short ? .36 : source.seconds, characters: [], words: null };
   const digest = sha(cut), alias = id + "." + digest;
-  console.log("Disposable fixture, not a new take:", folder, digest);
+  console.log("Disposable fixture, not a new take:", root, digest);
   writeFileSync(meta, JSON.stringify(mock));
   const inputs = [cut, meta, "public/faces/" + id + ".json", "public/faces/index.json", "public/audio/manifest.json"];
   const before = inputs.map(sha);
-  const cmd = run(cut, out, digest);
+  const cmd = run(root, cut, out, digest);
   expect(cmd.status, cmd.stderr || String(cmd.error)).toBe(0);
   expect(inputs.map(sha)).toEqual(before);
   const receipt = json(join(out, "receipt.json"));
+  verifyGesture(out, receipt.proposal);
   for (const [f, h] of Object.entries(receipt.output)) expect(sha(join(out, f))).toBe(h);
   const dist = join(out, "public"), at = (s: string) => join(dist, s);
   const { manifest, problems } = readManifest(json(at("audio/manifest.json")));
@@ -63,7 +95,7 @@ it.each([false, true])("offline mock only: both encoded byte ranges and pulse lo
   // Complete the staged delta with the unchanged face files; only the new
   // audio and its sidecars are in this disposable compact bundle.
   cpSync("public/faces", at("faces"), { recursive: true, force: false,
-    filter: file => !file.endsWith("index.json") });
+    filter: file => !file.endsWith("index.json") && !/\.[0-9a-f]{64}\.json$/.test(file) });
   for (const [codec, ext] of [["opus", "ogg"], ["mp3", "mp3"]]) {
     const probe = "audio/" + codec + "/decode-test." + ext;
     copyFileSync("public/" + probe, at(probe));
@@ -122,9 +154,7 @@ it.each([false, true])("offline mock only: both encoded byte ranges and pulse lo
 }, 60000);
 
 it("rejects stale identity, speaker, voice, words and model before staging", () => {
-  mkdirSync("out/work", { recursive: true });
-  const folder = mkdtempSync("out/work/B16823-negative-"), cut = join(folder, "mock.wav");
-  const meta = join(folder, "mock.json"), out = folder + "-stage";
+  const { root, cut, meta, out } = workspace();
   writeFileSync(cut, "not audio");
   const digest = sha(cut), source = json("public/audio/opus/voice/F1.45.json");
   const fixture = { id, speaker: "Donnie", kind: "sound", piece: "rest9", words: null,
@@ -133,7 +163,7 @@ it("rejects stale identity, speaker, voice, words and model before staging", () 
     "wrong voice": { voice_id: "incorrect" }, "spoken characters": { characters: [{ c: "a" }] },
     "cut digest mismatch": {} })) {
     writeFileSync(meta, JSON.stringify({ ...fixture, ...bad }));
-    const r = run(cut, out, error === "cut digest mismatch" ? "0".repeat(64) : digest);
+    const r = run(root, cut, out, error === "cut digest mismatch" ? "0".repeat(64) : digest);
     expect(r.status).toBe(1);
     expect(r.stderr).toContain(error);
     expect(existsSync(out)).toBe(false);

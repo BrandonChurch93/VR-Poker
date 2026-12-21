@@ -3,6 +3,7 @@
 // head whatever the table's plays say; the bursts of a cut, counted as the kit's laugh marks count runs; and the
 // same numbers of Vince's old cut and of versions A, B and C, the last three measured again from their files.
 import { describe, expect, it } from "vitest";
+import { voiceStem } from "./B16829/inventory";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -404,7 +405,7 @@ describe("the two fields the faces read beside a row with no word: bursts and le
       expect(record.level30, id).toEqual(again.level30);
       expect(record.faceFieldsBy.rule, id).toBe(FACE_FIELDS.rule);
       for (const set of ["opus", "mp3"]) {
-        const beside = join(root, "public/audio", set, "voice", `${id}.json`);
+        const beside = join(root, "public/audio", set, "voice", `${voiceStem(id)}.json`);
         if (existsSync(beside)) expect(readFileSync(beside, "utf8"), `${id} ${set}`).toBe(readFileSync(join(root, "audio/voice/cuts", `${id}.json`), "utf8"));
       }
     }
@@ -526,8 +527,10 @@ describe("the record beside each shipped voice file (the lead's mail B915 (2), D
   it("every voice row of the list has its sound file and its record in both sets", () => {
     expect(voiceIds.length).toBeGreaterThan(380);
     for (const id of voiceIds) for (const [set, ext] of sets) {
-      expect(existsSync(join(root, `public/audio/${set}/voice/${id}.${ext}`)), `${set} ${id}`).toBe(true);
-      expect(existsSync(join(root, `public/audio/${set}/voice/${id}.json`)), `${set} ${id}.json`).toBe(true);
+      const stem = voiceStem(id);
+      expect(m.items[id].pieces.map(p => p.file)).toContain("voice/" + stem);
+      expect(existsSync(join(root, `public/audio/${set}/voice/${stem}.${ext}`)), `${set} ${id}`).toBe(true);
+      expect(existsSync(join(root, `public/audio/${set}/voice/${stem}.json`)), `${set} ${id}.json`).toBe(true);
     }
   });
 
@@ -540,7 +543,7 @@ describe("the record beside each shipped voice file (the lead's mail B915 (2), D
     const ids = (wordlessIds() as string[]).filter((id) => !out.includes(id));
     expect(ids.length).toBeGreaterThanOrEqual(15);
     for (const id of ids) for (const [set] of sets) {
-      const r = JSON.parse(readFileSync(join(root, `public/audio/${set}/voice/${id}.json`), "utf8")) as { bursts: number[][]; level30: number[]; seconds: number };
+      const r = JSON.parse(readFileSync(join(root, `public/audio/${set}/voice/${voiceStem(id)}.json`), "utf8")) as { bursts: number[][]; level30: number[]; seconds: number };
       expect(Array.isArray(r.bursts) && r.bursts.length > 0, `${set} ${id} bursts`).toBe(true);
       expect(r.level30.length, `${set} ${id} level30`).toBe(Math.floor(r.seconds * FACE_FIELDS.perSecond + 0.5));
     }

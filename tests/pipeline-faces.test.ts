@@ -3,6 +3,7 @@
 // the page and the files cannot drift apart unseen. The player's builder tests against the same files.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
+import { stems } from "./B16829/inventory";
 // @ts-expect-error a plain module with no types
 import { loadAll, makeRow, makeRowMoods, runChecks, HEADS, OUT } from "../pipeline/faces/faces.mjs";
 // @ts-expect-error a plain module with no types
@@ -37,7 +38,8 @@ describe("every row has a performance file in the format of FORMAT.md (kit/14, s
   it("there is one file for every row of the script, and the index lists them with their true sizes", () => {
     expect(files.length).toBe(rows.length);
     const index = JSON.parse(fs.readFileSync(`${OUT}/index.json`, "utf8"));
-    expect(Object.keys(index.rows).length).toBe(rows.length);
+    expect(Object.keys(index.rows).length).toBe(rows.length + stems.size);
+    expect(Object.keys(index.rows).sort()).toEqual([...rows.map(r => r.id), ...stems.values()].sort());
     expect(index.hz).toBe(config.faces.bakeHz);
     expect(index.stepHz).toBe(config.faces.stepHz);
     for (const f of files) expect([f.id, index.rows[f.id].bytes, index.rows[f.id].silent, index.rows[f.id].checked]).toEqual([f.id, fs.statSync(`${OUT}/${f.id}.json`).size, f.silent, f.timing.checked]);

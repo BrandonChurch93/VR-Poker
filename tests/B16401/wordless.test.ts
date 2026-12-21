@@ -13,6 +13,7 @@ import { type Manifest, readManifest } from "../../src/sound/manifest";
 import { createPlayer } from "../../src/sound/player";
 import { FakeAudio, FakePanner } from "../../src/sound/testing/fake-audio";
 import { liveGestures, type Acceptance } from "../../src/sound/wordless";
+import { stems } from "../B16829/inventory";
 
 const files = ALL_ACTS.map(({ id }) => readPerformance(
   JSON.parse(readFileSync("public/faces/" + id + ".json", "utf8")), msg => { throw Error(msg); })!);
@@ -76,11 +77,15 @@ function snapshot(a: Acceptance) {
   return w;
 }
 
-it("no production reader or new play from the shipping list, even with test approvals", () => {
+it("only approved production cuts have a reader; missing or mismatched approvals never play", () => {
   const ready = vi.fn(() => true);
   expect(gestureOwners.size).toBe(20);
-  expect(cuts.filter(a => shipped.items[a.id])).toEqual([]);
-  expect(liveGestures(shipped, config, ready)).toBeUndefined();
+  expect(cuts.filter(a => shipped.items[a.id]).map(a => a.id).sort()).toEqual([...stems.keys()].sort());
+  const baseline = { ...shipped, items: Object.fromEntries(Object.entries(shipped.items).filter(([id]) => !stems.has(id))) };
+  expect(cuts.filter(a => baseline.items[a.id])).toEqual([]);
+  expect(liveGestures(baseline, config, ready)).toBeUndefined();
+  expect(Boolean(liveGestures(shipped, config, ready))).toBe(stems.size > 0);
+  expect(liveGestures(shipped, config, ready, [])).toBeUndefined();
   expect(liveGestures(shipped, config, ready, cuts)).toBeUndefined();
   for (const a of cuts) expect(liveGestures(listFor(a), config, ready)).toBeUndefined();
   expect(ready).not.toHaveBeenCalled();

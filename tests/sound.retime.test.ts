@@ -3,6 +3,7 @@
 // (pipeline/sound/lib/retime.mjs) and is tested here on made-up numbers; the ship step is tested on a kept cut of
 // the repo with the aligner's kept answer (audio/records/aligned.json), so the test needs no tool and makes no call.
 import { afterAll, describe, expect, it } from "vitest";
+import { voiceStem } from "./B16829/inventory";
 import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -276,7 +277,7 @@ describe("what the repo ships now", () => {
   it("the timing file beside each shipped voice file holds the same word times, letters too, and not the letters as they came", () => {
     for (const set of Object.values(manifest.sets as Record<string, { dir: string }>)) {
       for (const [id, item] of lines) {
-        const file = join(root, "public/audio", set.dir, "voice", `${id}.json`);
+        const file = join(root, "public/audio", set.dir, "voice", `${voiceStem(id)}.json`);
         expect(existsSync(file), file).toBe(true);
         const j = JSON.parse(readFileSync(file, "utf8"));
         expect(j.timing.passed, id).toBe(item.timing!.passed);
