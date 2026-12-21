@@ -1,0 +1,240 @@
+{
+  "source": "3aac0ae8f17139aab6d6deba5c8840052cbc8451",
+  "masterSHA256": "9baf894ee670bf7f201a804976269855b69c7e49400f9265c318bb0e04f80fb5",
+  "sourcePCMFrames": [
+    2388800,
+    2796800
+  ],
+  "sourceSeconds": [
+    49.766666666666666,
+    58.266666666666666
+  ],
+  "excerptPCMSHA256": "3ece4ec450aeeb49160ae69a57a0f25a177a481e5bf13686f4b5def5f6213f8a",
+  "inputs": {
+    "public/assets/ui/portraits.json": "1b7cd7c6e207c1d85593315939a525cff3319db0e3ff124ac42c7401552fb9e9",
+    "public/assets/men/sal-head.film.glb": "a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351",
+    "public/assets/men/sal-body.film.glb": "e173dd0daae5b4510e950cfd788098faef8c12c88d55c11b00e3438412981162",
+    "public/assets/ui/portrait-sal.png": "1a95584c3a06a314ff863a20b641f35688dcfbe5262de9a7530cf9acdbe8944c",
+    "src/shop/type/Lekton-Bold.ttf": "9aab5a281f3428d882e67d9a945930822380f5b28ad00f5fbf79e21dadee375f",
+    "src/shop/type/PermanentMarker-Regular.ttf": "28f82c8a7943cb8e9d599f8554da1d4fc75dbcf69b9885ad6c0611d20c6946c5",
+    "config/showcase.json": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+    "script/lines.json": "230a7aa2e00a2904247b059b8fdaa6000e90666a0aee94193ab1637c4dcd71c3",
+    "public/audio/opus/voice/G4.21.json": "71b03a939225e98f90c1413ee24e514ff6970e00eb7f274300df2a5692418681",
+    "public/audio/opus/voice/G4.22.json": "15c3931e808c2f44be8f68dc12c57e9f4aa765a5742349a20b34aea754b2c367"
+  },
+  "cues": [
+    {
+      "id": "G4.21",
+      "tick": 2986,
+      "speaker": "Sal",
+      "lines": [
+        "The extinguisher I sell at cost.",
+        "I call it insurance."
+      ],
+      "wordTimes": [
+        {
+          "w": "The",
+          "start": 0.06,
+          "end": 0.141
+        },
+        {
+          "w": "extinguisher",
+          "start": 0.221,
+          "end": 0.845
+        },
+        {
+          "w": "I",
+          "start": 0.985,
+          "end": 1.005
+        },
+        {
+          "w": "sell",
+          "start": 1.106,
+          "end": 1.307
+        },
+        {
+          "w": "at",
+          "start": 1.387,
+          "end": 1.448
+        },
+        {
+          "w": "cost.",
+          "start": 1.548,
+          "end": 1.91
+        },
+        {
+          "w": "I",
+          "start": 2.473,
+          "end": 2.493
+        },
+        {
+          "w": "call",
+          "start": 2.594,
+          "end": 2.775
+        },
+        {
+          "w": "it",
+          "start": 2.855,
+          "end": 2.916
+        },
+        {
+          "w": "insurance.",
+          "start": 2.976,
+          "end": 3.519
+        }
+      ],
+      "localSeconds": [
+        0.06,
+        3.519
+      ],
+      "frames": [
+        2,
+        106
+      ],
+      "cardSeconds": [
+        0.06666666666666667,
+        3.533333333333333
+      ],
+      "fileSeconds": 3.74
+    },
+    {
+      "id": "G4.22",
+      "tick": 3303,
+      "speaker": "Sal",
+      "lines": [
+        "That was lit."
+      ],
+      "wordTimes": [
+        {
+          "w": "That",
+          "start": 1.31,
+          "end": 1.55
+        },
+        {
+          "w": "was",
+          "start": 1.63,
+          "end": 1.87
+        },
+        {
+          "w": "lit.",
+          "start": 2.11,
+          "end": 2.51
+        }
+      ],
+      "localSeconds": [
+        6.593333333333332,
+        7.793333333333331
+      ],
+      "frames": [
+        198,
+        234
+      ],
+      "cardSeconds": [
+        6.6,
+        7.8
+      ],
+      "fileSeconds": 2.79
+    }
+  ],
+  "fps": 30,
+  "frames": 255,
+  "credits": [
+    "\"Nile's Blues\" by Kevin MacLeod (incompetech.com)   /   CC BY 4.0",
+    "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100610",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "Excerpted, level-adjusted, radio-filtered, spatialized and mixed in game."
+  ],
+  "music": [
+    {
+      "tick": 2924,
+      "id": "radio.niles_blues",
+      "kind": "music",
+      "class": "radio",
+      "take": 0,
+      "key": "radio",
+      "turnedUnderAVoice": false,
+      "seconds": 118.2667,
+      "fileGainDb": -10.48,
+      "gain": 1,
+      "distanceM": 2.019,
+      "placedDb": 1.55,
+      "bandHz": [
+        300,
+        3400
+      ]
+    }
+  ],
+  "sourceEdges": [
+    [
+      -592,
+      -429
+    ],
+    [
+      50,
+      58
+    ]
+  ],
+  "encode": {
+    "freeBefore": 16511324160,
+    "freeAfter": 16500924416,
+    "elapsedSeconds": 1.0383058600000368,
+    "group": 22293
+  },
+  "bytes": 465915,
+  "sha256": "e22b9f892cb463e85f7459c96206c61907cab9efa1d33dc13f5f49daae1d28b7",
+  "tracks": [
+    {
+      "codec_name": "h264",
+      "start_time": "0.000000",
+      "duration": "8.500000",
+      "duration_ts": 130560,
+      "time_base": "1/15360",
+      "nb_frames": "255",
+      "sample_rate": null,
+      "channels": null,
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1"
+    },
+    {
+      "codec_name": "aac",
+      "start_time": "0.000000",
+      "duration": "8.500000",
+      "duration_ts": 408000,
+      "time_base": "1/48000",
+      "nb_frames": "400",
+      "sample_rate": "48000",
+      "channels": 2,
+      "width": null,
+      "height": null,
+      "pix_fmt": null,
+      "avg_frame_rate": "0/0"
+    }
+  ],
+  "worstRGBmae": 1.0037789351851851,
+  "checkedFrames": 255,
+  "incorrectCardFrames": [],
+  "decodedFrames": 408576,
+  "decoderTailBeyondTrack": 576,
+  "lag": [
+    0,
+    0
+  ],
+  "correlation": [
+    0.9988970670247811,
+    0.9990454693224916
+  ],
+  "sideRms": [
+    0.025045469403266907,
+    0.02468920685350895
+  ],
+  "inputMeter": "Integrated loudness:\n    I:         -16.8 LUFS\n    Threshold: -27.4 LUFS\n\n  Loudness range:\n    LRA:         4.1 LU\n    Threshold: -36.8 LUFS\n    LRA low:   -19.2 LUFS\n    LRA high:  -15.1 LUFS\n\n  True peak:\n    Peak:       -3.1 dBFS\n[out#0/null @ 0x562249650d00] video:0KiB audio:1594KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:08.50 bitrate=N/A speed= 254x elapsed=0:00:00.03",
+  "decodedMeter": "Integrated loudness:\n    I:         -16.8 LUFS\n    Threshold: -27.4 LUFS\n\n  Loudness range:\n    LRA:         4.1 LU\n    Threshold: -36.9 LUFS\n    LRA low:   -19.2 LUFS\n    LRA high:  -15.2 LUFS\n\n  True peak:\n    Peak:       -3.3 dBFS\n[out#0/null @ 0x5628727ff580] video:0KiB audio:1594KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:08.50 bitrate=N/A speed= 224x elapsed=0:00:00.03",
+  "verify": {
+    "freeBefore": 16500916224,
+    "freeAfter": 16500109312,
+    "elapsedSeconds": 2.3012862349996794,
+    "group": 22380
+  }
+}
