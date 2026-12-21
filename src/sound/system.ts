@@ -509,6 +509,12 @@ const stepGame = (world: World, ctx: Ctx) => {
     if (e.kind === "shuffle_started") continue;
     // The pot's sound waits for the hand that moves it (stepRake, above).
     if (e.kind === "pot_pushed") continue;
+    // The accepted desktop show after a win lays the cards face up just like
+    // a showdown (layPlayerShow). A wrist turned while still holding them need not.
+    if (e.kind === "player_showed_after_win" && e.tick !== undefined && world.hands?.more?.reader?.shortcutShowTick === e.tick) {
+      sounding(world, ctx, { id: "cards.flip", source: "seat:You", force: TUNING.plainForce });
+      continue;
+    }
     const s = soundOfHappening(e);
     // The player's knock that the game takes as his move already sounded where his knuckles landed (HAND_KNOCK,
     // src/sound/things.ts): one knock, one sound. A move with no hand in it (a key, a script) sounds here as before.
