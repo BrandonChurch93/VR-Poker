@@ -1,0 +1,59 @@
+B16657 3/3 npm run gate -- --phase 6 once 300s hard 600s 5 + 2 GiB then evidence audit 30s hard 60s 5 + 2 GiB
+Mon Dec 21 15:46:35 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13511999488 12615802880  52% /
+
+> vr-poker@0.0.0 gate
+> node tools/gate.mjs --phase 6
+
+PASS  the approved pictures: 15 of 15 copied files match the committed manifest and git sees no change
+PASS  eighteen things in `shop.items`: 18 things
+PASS  all eighteen things buyable: 2 of 2 passed: Shop Pass 15: 18-item purchase-to-felt-to-persist round-trip buys all 18 items, decrements bankroll accurately, draws a model for each thing that is the shop's to draw where the table put it, and sur…
+PASS  all eighteen things usable: every event of script/shop_events.json can be raised: 1 of 1 passed: shop.items — all 18 items and 125 script/shop_events.json parity can raise every single one of the 125 events declared in script/shop_events.json (1:1 parity)
+PASS  every answer of the men built as an act: one gag for each event: 1 of 1 passed: the shop's gags there is one gag for each of the 125 events of script/shop_events.json, and it has the event's name
+PASS  the parts check, unit shop: built with no stand-in left: `node tools/parts.mjs --unit shop --standins <the seat's standins view>` exit 0. Parts, shop: PASS, 38 of 38 parts pass. Record: out/work/gate/phase6.parts.shop.json standins view: 0 of 921600 pixels flagged
+PASS  the come-back test of kit/13-SHOP.md, section 7: 1 of 1 passed: shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet kit/13-SHOP.md section 7 gauntlet: fires items at every man mid-hand, recovers all protected objects, and finishes the po…
+PASS  the come-back test: every kind of `shop.alwaysComeBack` comes back inside `shop.returnSeconds`: 1 of 1 passed: shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet automatically returns all 5 shop.alwaysComeBack kinds within shop.returnSeconds
+PASS  the every-tick hand check, core grip "house card": held 151 ticks in its core grip; deepest 1.77 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim
+PASS  the every-tick hand check, core grip "cigar": held 144 ticks in its core grip; deepest 0.61 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim
+PASS  the every-tick hand check, core grip "cigar cutter": held 144 ticks in its core grip; deepest 3.89 mm, thumb 0 mm from its seat, in over 6 ticks, put down 0 mm from the aim
+PASS  the working sheet of the card and its eighteen things (export.files.shopSheet): 1 kept: out/shop/VR Poker - The Buy Menu And Its Things 01 - 2400x1792.jpg
+PASS  the unit's judged views captured (export.files.unitStill, the buy menu shown alone): 1 kept: out/shop/VR Poker - The Buy Menu Beside Its Picture 01 - 2720x1530.png
+NOT MEASURED  the unit's judged views judged: a judged view is scored by eye; no tool measures a score
+Phase 6 gate: FAIL, 1 of 14 lines not passed: 0 FAIL, 1 NOT MEASURED.
+Gate exit=1
+Mon Dec 21 15:48:50 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13525721088 12602081280  52% /
+checked=15
+56da294706bf96b7ef3cbc2cc2ed7ec0c5b0c184fc194e661229c2bd77f39bf4  phase6.hands.json
+bc6cf2ab2da85d27312f547cd8bcf05ecf66d04cc4fb9fbc83ddf17b715ba2e9  phase6.parts.shop.json
+7e3f50b4956a243a31d1ff79c3dc36a59fb904e38f9f531821e151c626d91adb  phase6.shop.vitest.json
+2d4e99510ae460197d112bb1a33a11a21233e195389bd6e92fb876ba335d46f7  phase6.standins.seat.bce6a38ce.png
+1522e45d8ac6f555d2cf7294641e52c7efd1dd867df28306026240137801ea04  phase6.standins.seat.bce6a38ce.png.record.json
+/home/user/B16657/tests/shop.buying.test.ts 6 []
+/home/user/B16657/tests/shop.comeback.test.ts 4 []
+/home/user/B16657/tests/shop.disposal.test.ts 7 []
+/home/user/B16657/tests/shop.flow3d.test.ts 3 []
+/home/user/B16657/tests/shop.gags.test.ts 135 []
+/home/user/B16657/tests/shop.items.test.ts 8 []
+163 163 0 0 0
+card fan true true 259 161 []
+single card true true 213 151 []
+banded stack true true 213 151 []
+roll true true 207 144 []
+whiskey glass true true 241 160 []
+whiskey bottle true true 261 168 []
+beer bottle true true 250 162 []
+bottle opener true true 206 144 []
+lighter true true 206 144 []
+peanut true true 206 144 []
+dice true true 206 144 []
+car keys true true 206 144 []
+lamp chain true true 374 29 []
+ranking card true true 213 151 []
+house card true true 213 151 []
+cigar true true 206 144 []
+cigar cutter true true 206 144 []
+17 3886 2436
+Mon Dec 21 15:48:50 UTC 2026

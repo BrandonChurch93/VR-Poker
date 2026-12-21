@@ -1,0 +1,359 @@
+{
+  "made": "Dec 21, 2026, 8:48 AM MT",
+  "agent": "lead",
+  "commit": "bce6a38ce",
+  "code": {
+    "tools/parts.mjs": "7b77a7895b72d7ed7a8f7574d61bd910c7b21d340b7354d7542c74ed292eede5",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "parts",
+  "unit": "shop",
+  "pass": true,
+  "register": {
+    "file": "parts/PARTS.json",
+    "found": true,
+    "sha256": "c91c9e66a460b7e9daeded6fe4cdf2f51292d4e550bf772f9888d5fb726a1523",
+    "rows": 1838
+  },
+  "src": "src",
+  "flags": 0,
+  "strays": [],
+  "unread": [],
+  "byUnit": {
+    "shop": {
+      "parts": 38,
+      "pass": 38,
+      "standIn": 0
+    }
+  },
+  "standinsView": {
+    "measured": true,
+    "pass": true,
+    "pictures": [
+      {
+        "file": "out/work/gate/phase6.standins.seat.bce6a38ce.png",
+        "sha256": "2d4e99510ae460197d112bb1a33a11a21233e195389bd6e92fb876ba335d46f7",
+        "flagged": 0,
+        "pixels": 921600,
+        "part": 0
+      }
+    ]
+  },
+  "failed": 0,
+  "parts": [
+    {
+      "id": "shop.house-card",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.buying",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.lighter",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.lighter",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.whiskey-bottle",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.whiskey-bottle",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.glass",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.glass",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.beer",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.beer",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.dice",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.dice",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.peanuts",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.peanuts",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.darts",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.darts",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.ball",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.ball",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.quarters",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.quarters",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.camera",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.camera",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.boombox",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.boombox",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.hairspray",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.hairspray",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.flare",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.flare",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.firecrackers",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.firecrackers",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.bottle-rocket",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.bottle-rocket",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.extinguisher",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.extinguisher",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.clippers",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.clippers",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.item.tonic",
+      "unit": "shop",
+      "group": "model",
+      "state": "built",
+      "pass": true,
+      "why": []
+    },
+    {
+      "id": "shop.behaviour.tonic",
+      "unit": "shop",
+      "group": "behaviour",
+      "state": "built",
+      "pass": true,
+      "why": []
+    }
+  ]
+}

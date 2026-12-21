@@ -1,0 +1,35 @@
+B16657 1/3 setup 120s cutoff 240s 5 GiB + 2 GiB
+Mon Dec 21 15:46:11 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12593643520 13534158848  49% /
+Preparing worktree (detached HEAD bce6a38ce)
+HEAD is now at bce6a38ce Keep purchased darts visible during a catch and return on a full table
+bce6a38ce4e8fdbc14f8894ad66dc21020ae9c76
+ea97d8b0adc45c7e26137505df60467a9af4d00d
+parent fc110fb83072a5558cde5481986a4b334735e54f
+parent e27a293fcc0c04f83f1c93a389ab872c98a82fac
+040000 tree 610f1c1c50c24ab6bd045a2c91a2388fb961e3d6	config
+040000 tree 36126f62b77ddde4c0d78d257e7be4cc1716c721	public
+040000 tree 392a6a1fded9d7e8b7176278505237823fb9b70a	script
+040000 tree a6d8c91c03b579b80fe2a5cec7fc12c6b69be006	sound
+040000 tree 2e499787dfb15c534c02edd88c6725d670299a50	src
+040000 tree ba0582e4dc1fcbe6004b330787a95ed7bfe2f61c	tools
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+c91c9e66a460b7e9daeded6fe4cdf2f51292d4e550bf772f9888d5fb726a1523  parts/PARTS.json
+735f7d83d8ec71748ef22a2aabcac48d726b723a24b42ac693c5a27c72098087  tools/gate.mjs
+c2b60050dc0c2a44542101c174b1eea1c058559153c838b2e135ed8b2faa48ed  tools/lib/gate3.mjs
+b88888fd9e512406b370765655e062a53982b1e3c56aef666f71d09bc39037d4  tools/lib/gate-hands.ts
+8c956a08882873d8f0d6755d9c7d7e4184d362dd40cd5fdfa61c791791a083d0  tools/lib/grip-routes.ts
+34d8f4daa0ccadf75c2fa3aa85c0ea51439a7b050ba3a6411aeae6c544dbf3be  tools/lib/facts.mjs
+618decf0df2fcf2610e71d597ad383caf99064f89672ec96892b2702a9f2e95a  tools/lib/reference-setup.mjs
+7b77a7895b72d7ed7a8f7574d61bd910c7b21d340b7354d7542c74ed292eede5  tools/parts.mjs
+18b0d5fded126dd5065768f279f34d3ce627ac1bd715e7b8ec1b5017930a394a  tools/still.mjs
+7b1be25fbf68701941a77f50977085202582931e37bb842aedaf64e5a416e565  tests/shop.items.test.ts
+e22b9df0faf2df7bbc45a437e8cd6e48701e5b8257d58fcfe2292289481c6c98  tests/shop.comeback.test.ts
+804755394d43b5286f124983ba72d2c5ce25914fe21167591747867805a75537  tests/shop.gags.test.ts
+77f267b25493307fe3e8340d808500f440460d2bc29f9e93e861731face382b8  tests/shop.disposal.test.ts
+513272bdab19eeac8bafea941c6714fbff00e5bc9b693429b61cd95e315a3d2c  tests/shop.flow3d.test.ts
+ff16d6ac1bf9d6fc52478b6bdad43c472279d810ca719c504072ae223dab7212  tests/shop.buying.test.ts
+fatal: path 'out/shop/VR' does not exist in 'HEAD'
