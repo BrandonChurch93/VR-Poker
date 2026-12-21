@@ -203,7 +203,9 @@ export const createStage = (o: StageOptions) => {
   // B1246 / B1259 (1)/(2): deterministic solid sort by name and path (never id) across capture,
   // live flat-screen play, and both headset cameras (all share this one renderer).
   renderer.setOpaqueSort(opaqueSortByName);
-  const sampler = new Sampler(renderer);
+  // Live desktop and its probe use only the resolved color. XR draws directly;
+  // capture and autopilot keep the original resolution of both attachments.
+  const sampler = new Sampler(renderer, !liveLike);
 
   let { tier, seed, width, height, captions, diagnostic } = o;
   let preset = o.preset;

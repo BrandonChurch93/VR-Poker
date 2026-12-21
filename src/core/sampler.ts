@@ -120,7 +120,7 @@ export class Sampler {
   width = 0;
   height = 0;
 
-  constructor(readonly renderer: THREE.WebGLRenderer) {
+  constructor(readonly renderer: THREE.WebGLRenderer, private readonly resolveMsaaDepth = true) {
     const gl = renderer.getContext();
     this.floatTargets = !!gl.getExtension("EXT_color_buffer_float");
     this.sumMaterial = new THREE.ShaderMaterial({
@@ -213,7 +213,11 @@ export class Sampler {
     }
     if (!this.msaaSample || this.msaaCount !== msaa) {
       this.msaaSample?.dispose();
-      this.msaaSample = new THREE.WebGLRenderTarget(w, h, { ...baseOpts, samples: msaa });
+      // Keep multisampled depth for visibility. The grade samples only color,
+      // and the next scene pass clears depth before drawing again.
+      this.msaaSample = new THREE.WebGLRenderTarget(w, h, {
+        ...baseOpts, samples: msaa, resolveDepthBuffer: this.resolveMsaaDepth,
+      });
       this.msaaCount = msaa;
     } else if (this.msaaSample.width !== w || this.msaaSample.height !== h) {
       this.msaaSample.setSize(w, h);
