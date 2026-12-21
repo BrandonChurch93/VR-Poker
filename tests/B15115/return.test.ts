@@ -281,9 +281,9 @@ it("restores the physically hit floor die in the same live hand break",()=>{
   const money=()=>worthOf(potOf(w.things))===w.game.view!.potStacks&&
     seats.every(s=>worthOf(moneyOf(w.things,s))===w.game.view!.seats[s].stacks);
   const paidOut=money(),atEnd=sample(die);
-  // Stay facing the player field through payout, then tilt upward over
-  // 50 controller frames and return. Only the headset pose changes.
-  const tilt=qAxis([1,0,0],Math.PI/3);
+  // The upward look left both floor poses protected by sight. Instead
+  // look left over 50 frames and back; only the headset pose changes.
+  const tilt=qAxis([0,1,0],Math.PI/2);
   step(10);
   const beforeLook=sample(die);
   for(let i=1;i<=50;i++){look=qSlerp(init.head.q,tilt,i/50);step();}
