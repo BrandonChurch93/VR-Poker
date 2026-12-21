@@ -1,0 +1,454 @@
+B16303 #2 240/480
+2026-12-21T11:31:11,233990575+00:00
+  PID  PGID
+15850 15848
+0881f232f385379e7b8990ef32a987f95b320f8b
+09b7e9f190a6531c65364437f10fc3cd253a5f4e
+456ebff3524fdad59d88a3081109f85f19966f28
+100644 a5c00d1464b5a17898c3c41ac82ade95f89f869a 0	tests/B16247/slide.test.ts
+100644 1d6322d58531a089ca76e94c2a3c7452e084ec6e 0	tests/B16253/tape.test.ts
+100644 a70b547c68c4f61112416487a8db4058a6447322 0	tests/B16254/slide.test.ts
+100644 546f6ebb62ce881bd4966215de43ab54319673cc 0	tests/B16270/flow.test.ts
+100644 d892b3a75427b11af6193b382c039d152b2009c5 0	tests/B16277/motor.test.ts
+100644 9f423689305a79e23b26a2ea9214d50cb616f510 0	tests/B16298/carry.test.ts
+100644 5257a480bb8a04d4fc48d071e1f39e0428f1f4df 0	tests/B16298/owner.test.ts
+100644 b361c970bea468afa83c09080fff58bc4af585da 0	tests/both-extinguishers/cues.test.ts
+100644 1f66cfcc12e2a2e9972fa55af4a8507e15f96200 0	tests/both-extinguishers/owner.test.ts
+100644 a9b0a74e8eaf2abb86c7f19e6d1d4b976176acaa 0	tests/both-extinguishers/swap.test.ts
+100644 e8d35c23bd5b816ad6fc34f79eaa9bf805f0640b 0	tests/clippers-dual/voices.test.ts
+100644 402dbb19a68d7fe0b6e596cddb9e9ffabd9bce96 0	tests/deck-controls/pair.test.ts
+100644 c3783cdcf249219ff45008cb9d0b8c3d7281f4a0 0	tests/livesound.leastfade.test.ts
+100644 b63fd777a8b817da9745c25d7d5dc74ee76bc4e2 0	tests/livesound.places.test.ts
+100644 ffa25c14bf29cc3cdb4b3c0eceba80e9ad35563e 0	tests/livesound.player.test.ts
+100644 728506b0f6a7373baa89ab95967966f135ac8507 0	tests/shop.tapeend.test.ts
+100644 1591be6ab62d6b451b5121eb7ae575b5557a9be7 0	tests/sound.tapekeys.test.ts
+100644 aa8d90710747c713f0e655836a163cb3d48282d4 0	tests/tape-memory/decks.test.ts
+100644 1da50a60440420562d9dcfb4c0d647d40599e025 0	tests/tools.mix.test.ts
+BEFORE typecheck
+2026-12-21T11:31:11,478198292+00:00
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11113824256 15013978112  43% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+2026-12-21T11:31:20,835955848+00:00
+typecheck-exit 0
+./node_modules/.bin/vitest run --project unit --maxWorkers=1 --no-file-parallelism --retry=0 --reporter=verbose tests/B16298/carry.test.ts tests/B16298/owner.test.ts tests/B16277/motor.test.ts tests/clippers-dual/voices.test.ts tests/livesound.player.test.ts tests/livesound.places.test.ts tests/livesound.leastfade.test.ts tests/B16247/slide.test.ts tests/B16254/slide.test.ts tests/B16253/tape.test.ts tests/deck-controls/pair.test.ts tests/tape-memory/decks.test.ts tests/shop.tapeend.test.ts tests/sound.tapekeys.test.ts tests/B16270/flow.test.ts tests/both-extinguishers/owner.test.ts tests/both-extinguishers/swap.test.ts tests/both-extinguishers/cues.test.ts tests/tools.mix.test.ts
+BEFORE vitest
+2026-12-21T11:31:20,841515985+00:00
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11113828352 15013974016  43% /
+
+ RUN  v4.1.12 /home/user/workspace/out/work/B16303
+
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > plays nothing, and does not wake the audio, before the press 145ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > wakes the audio in the press and plays from then on 29ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > opens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2) 13ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > is silent again when the player stands up, and plays again at the next press 18ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > holds a browser's audio that runs without a press until the press 3ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > starts no source for a capture's world, though the log is written all the same 26ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > makes no audio context at all where the page never asks for the sound, as a capture does not 9ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > reads a line's length for a capture from the list alone, the same as live play has it 4ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > leaves the log untouched: the night played live gives the log of the night captured 61ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > places a voice at the man's mouth and the beds at their things; the room tone is everywhere 19ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > moves the listener with the player's head 18ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > follows a sound carried in a hand 14ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > sets no level on a bus: the four stand at 1, and the row's own gain carries the level of its class 10ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is 7ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > holds a line under mix.truePeakMaxDb by its listed peak, and counts it (decision B50) 21ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > turns the table's sounds down by mix.voiceOverRestMinDb while a voice sounds, and back after 22ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a line to mix.voiceLufs from its measured loudness, and plays a sound at the level in its row 21ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > plays the piece the row names 28ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > loops a bed between the list's loop points 14ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > stops a line that is cut off, and lets go of what has ended 34ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > holds a line that is fetched and not decoded, decodes it, and starts it at its own first sample 19ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > makes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file 10ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > skips a sound whose file is not loaded, counts it, and goes on 12ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the radio as one small speaker: one channel, a narrow band, from its place 17ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57) 437ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it 25ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > feeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36) 182ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > takes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4) 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > names each row it counts late, with why: past its file's end, or read too long after its tick (the manager's call 191, M101) 6ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > gives a sample under mix.truePeakMaxDb back as it is, and never passes its ceiling 94ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > starts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > is one fixed table between the master and the output, made from the config and the tuning alone 28ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where the browser cannot run it, the graph is master -> curve as before, and the stats line says so 3ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads before "Sit down", the graph is master -> limiter -> curve -> output, with nothing round it 6ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program does not load, the graph is master -> curve as before, and the stats line says why 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program fails on the sound's thread, it is taken out at once and the curve stands alone 8ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads only after "Sit down", it is not put in under a sound: the curve alone until the next "Sit down" 19ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts nothing under the threshold, and nothing at it 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts one hold for samples close together, how long it lasted, and how deep the highest sample was taken 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts a stretch handed over twice once, and says how much it never saw 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > reads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line 5ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > M37: the stats take a reading of their own when they are asked for: what came since the last drawn frame is counted, or told as not seen 3ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > keeps no count on a player made without the guard, and says so 1ms
+stdout | tests/sound.tapekeys.test.ts > the tape player's keys under a fingertip, in the night's sound log > play, stop, play, eject, play: one tape.buttons a press at the boombox; the tape and its hiss begin and stop by their keys; the radio is down while the tape plays and back after; tape.load never on the first play, stop or eject
+MEASURED the tape player's keys by a fingertip (night.later, seed 1987; the boombox at 0.35 0.15 0.86): press 1 (play): tape.buttons on 1020; tape on [1020] off []; hiss on [1020] off []; radio on [] off [1020]; tape.load [] | press 2 (stop): tape.buttons on 1352; tape on [] off [1352]; hiss on [] off [1352]; radio on [radio.niles_blues 1353] off []; tape.load [] | press 3 (play): tape.buttons on 1684; tape on [1684] off []; hiss on [1684] off []; radio on [] off [1684]; tape.load [] | press 4 (eject): tape.buttons on 2016; tape on [] off [2016]; hiss on [] off [2016]; radio on [radio.last_kiss_goodnight 2017] off []; tape.load [] | press 5 (play): tape.buttons on 2348; tape on [2348] off []; hiss on [2348] off []; radio on [] off [2348]; tape.load [2348]. tape.load asked on the play after eject: 1 (the shop's reseat in this tree: true); it ships no file, so the row is written and nothing is started for it.
+
+ ✓ |unit| tests/sound.tapekeys.test.ts > the tape player's keys under a fingertip, in the night's sound log > play, stop, play, eject, play: one tape.buttons a press at the boombox; the tape and its hiss begin and stop by their keys; the radio is down while the tape plays and back after; tape.load never on the first play, stop or eject 5325ms
+ × |unit| tests/sound.tapekeys.test.ts > the tape player's keys under a fingertip, in the night's sound log > SILENT, WITH ITS REASON: the page's list ships no tape.load (both takes failed "one sound, no hole"), so the live player starts nothing for the night's own row and counts it; the key's sound beside it plays 37ms
+   → ENOENT: no such file or directory, open 'audio/records/tape.load.md'
+ ✓ |unit| tests/livesound.leastfade.test.ts > a stop row's least fade is TUNING.stopFadeSeconds (B3593 (2)(b)) > a stop row with fadeTicks 0, as the shop writes its loops' stops, ends its voice over stopFadeSeconds and not in 0 s 125ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a stop row's least fade is TUNING.stopFadeSeconds (B3593 (2)(b)) > a stop row with a fade shorter than stopFadeSeconds (1 tick) is held to stopFadeSeconds 4ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a stop row's least fade is TUNING.stopFadeSeconds (B3593 (2)(b)) > a longer fade in a stop row stands as written: 3 ticks (0.05 s) and 18 ticks (0.3 s) 6ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a loop's play row has the same least rise (B3593 (2), the second row) > a loop's play row with fadeTicks 0 comes in over stopFadeSeconds from 0, and not at its full level at once 7ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a loop's play row has the same least rise (B3593 (2), the second row) > a longer rise in a loop's play row stands as written (30 ticks, as the beds' rows carry) 7ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a loop's play row has the same least rise (B3593 (2), the second row) > a play row that is no loop, with fadeTicks 0, starts at its full level at once, as before 4ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > a clip's mix and the page: a loop comes in, and a stopped key goes out, over the one number (B3613 (3)) > the rise and the fall of a loop with fadeTicks 0 are the same seconds in a clip's mix as on the page 948ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > every caller of the clip tool's mixer hands it the player's least fade (B3621 (2)) > the walk finds the callers there are: the mix of a take, the sampler, the places, the talk's review, the room's click 0ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > every caller of the clip tool's mixer hands it the player's least fade (B3621 (2)) > no caller of renderMix hands no least fade 0ms
+ ✓ |unit| tests/livesound.leastfade.test.ts > every caller of the clip tool's mixer hands it the player's least fade (B3621 (2)) > the radio's sampler has no call of its own: it mixes through mixTake, which hands the number 1ms
+stdout | tests/B16254/slide.test.ts > paid shop.flare: places the shipped 1.18 s piece at the drawn order, then leaves the landing silent
+recorded 739 {
+  tick: 747,
+  action: 'play',
+  id: 'shop.slide',
+  kind: 'sound',
+  at: [ 0, 0.74, -0.39999999999999997 ],
+  source: 'Sal',
+  gain: 1,
+  take: 1,
+  rate: 1,
+  loop: false,
+  key: null,
+  offsetTicks: 0,
+  fadeTicks: 0
+}
+file {
+  file: 'public/audio/opus/sfx/shop.slide.2.ogg',
+  sha256: 'aae18fc12a34d03a270d77c29db76800fc13949129c311c0a6b7c47a9ab4f4ba',
+  by: "the list's shipped file",
+  road: 'shipped',
+  why: "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole",
+  cut: null,
+  gainDb: 0,
+  sourceSeconds: 1.18,
+  seconds: 1.18
+} 80 model middles [ 0.19101825004738598, 0.859, -0.5248183287089299 ] [ 0.22434126941649526, 0.8839135722898864, -0.13791535532779933 ] [ 0.25, 0.759, 0.16000000000000003 ] wrong positions incl tail 0
+audible 69 outside bounds 0 [
+  {
+    n: 12,
+    actual: 0.21301948688161104,
+    fixed: 0,
+    expected: 0.2118565086992199
+  },
+  {
+    n: 49,
+    actual: 0.3275439667965399,
+    fixed: 0,
+    expected: 0.32580003178657396
+  },
+  {
+    n: 73,
+    actual: 0.44405018026058485,
+    fixed: 0,
+    expected: 0.4425917812565851
+  }
+] stereo 18f8e89345e555d8f2bcbfb9e7a7949eb890d5b5c743b3998fa62d0ecc84ee25 fixed e4aa536c56fbdef9e5a872088d91d2f9fcb30a93847a356718ebb82190351319
+
+ ✓ |unit| tests/B16254/slide.test.ts > paid shop.flare: places the shipped 1.18 s piece at the drawn order, then leaves the landing silent 3720ms
+stdout | tests/B16254/slide.test.ts > stationary delivery and Vince's actual down cue stay byte-identical to no trajectory
+static Sal f5b8d5589a3307bfb5704b364fd2a4cd066486ed43ecb0740acb79786ca24975 f5b8d5589a3307bfb5704b364fd2a4cd066486ed43ecb0740acb79786ca24975
+static null 6e40b15759e0b2b484b69c9c93b1ea20dd25cdacbb29a119b52c14f1b1960efa 6e40b15759e0b2b484b69c9c93b1ea20dd25cdacbb29a119b52c14f1b1960efa
+
+ ✓ |unit| tests/B16254/slide.test.ts > freezes on interruption even if the same UID and path return, and never invents the start of a pre-roll 1ms
+ ✓ |unit| tests/B16254/slide.test.ts > stationary delivery and Vince's actual down cue stay byte-identical to no trajectory 699ms
+ ✓ |unit| tests/B16298/owner.test.ts > left owns until release, then the surviving pair switches off 33ms
+ ✓ |unit| tests/B16298/owner.test.ts > left switches off on the same tick the opposite trigger starts 8ms
+ ✓ |unit| tests/B16298/owner.test.ts > right owns until release, then the surviving pair switches off 8ms
+ ✓ |unit| tests/B16298/owner.test.ts > right switches off on the same tick the opposite trigger starts 8ms
+ ✓ |unit| tests/B16298/owner.test.ts > follows one UID across hands and forgets it on reset 7ms
+ ✓ |unit| tests/B16298/owner.test.ts > a script's anonymous play stays anonymous even when a hand then starts a pair 5ms
+ ✓ |unit| tests/B16298/owner.test.ts > round trips changed-only world slices with pre-roll false and no future sample 17ms
+ ✓ |unit| tests/B16298/owner.test.ts > round trips changed-only world slices with pre-roll true and no future sample 11ms
+ ✓ |unit| tests/B16298/owner.test.ts > refuses missing, old, ambiguous, invalid and unrelated records 6ms
+ ✓ |unit| tests/B16298/owner.test.ts > moves a live panner to the survivor but never moves a fading voice to a restart 130ms
+stdout | tests/deck-controls/pair.test.ts
+T2 2245 {"playing":true,"controls":[[0,""],[0,"play"]],"tape":[["play","boombox.tape"]],"hiss":[["play","boombox.hiss"]],"clicks":1}
+stop1 2487 {"playing":true,"controls":[[0,""],[0,"play"]],"down":[[0,"stop"],[0,"play"]],"tape":[],"hiss":[],"clicks":1}
+eject1 2729 {"playing":true,"controls":[[1,""],[0,"play"]],"down":[[0.25925925925925924,"eject"],[0,"play"]],"tape":[],"hiss":[],"clicks":1}
+play1 2971 {"playing":true,"controls":[[0,"play"],[0,""]],"down":[[0.6479999999999999,"play"],[0,""]],"tape":[["stop","boombox.tape"],["play","boombox.tape"]],"hiss":[["stop","boombox.hiss"],["play","boombox.hiss"]],"clicks":1}
+T2 takeover 3051 {"playing":true,"controls":[[0,""],[0,"play"]],"tape":[["stop","boombox.tape"],["play","boombox.tape"]],"hiss":[["stop","boombox.hiss"],["play","boombox.hiss"]],"clicks":1}
+T2 stop 3131 {"playing":false,"controls":[[0,""],[0,""]],"tape":[["stop","boombox.tape"]],"hiss":[["stop","boombox.hiss"]],"clicks":1}
+play1 again 3373 {"playing":true,"controls":[[0,"play"],[0,""]],"down":[[0,"play"],[0,""]],"tape":[["play","boombox.tape"]],"hiss":[["play","boombox.hiss"]],"clicks":1}
+after removal 5062 {"playing":false,"controls":[[null,null],[0,""]],"tape":[["stop","boombox.tape"]],"hiss":[["stop","boombox.hiss"]],"clicks":0}
+gone 5032 away hand bought.2
+
+ ✓ |unit| tests/deck-controls/pair.test.ts > T starts exactly one keyed tape on held bought.2 2ms
+ ✓ |unit| tests/deck-controls/pair.test.ts > inactive Stop and Eject click only their own keys without interrupting the sibling 1ms
+ ✓ |unit| tests/deck-controls/pair.test.ts > physical Play seats #1 and moves playback; T on #2 takes it back before stopping it 1ms
+ ✓ |unit| tests/deck-controls/pair.test.ts > control: a fresh physical Play starts one tape before the floor retires its exact order 0ms
+ ✓ |unit| tests/deck-controls/pair.test.ts > the floor retiring the playing unit leaves no ghost tape or latched sibling 0ms
+stdout | tests/tools.mix.test.ts > the list's loudness of beds and loops against the mixer's own measure (M31) > stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was
+M31, MEASURED on the shipped files of the first set: 22 pieces of beds and loops on the list; 15 numbers compared, 8 pieces with no loudness on the list (pour.stream, lighter.flame, tape.hiss, spray.stream, flare.burn, ext.blast, clip.buzz, clip.cut); the widest 0.04 dB apart (bed.room_tone, foldLufs against the fold: the list -40.4, the mixer -40.36); read over both channels: bed.room_tone (the list -37.2, the mixer -37.23).
+
+ ✓ |unit| tests/tools.mix.test.ts > the list's loudness of beds and loops against the mixer's own measure (M31) > stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was 1460ms
+ ✓ |unit| tests/tools.mix.test.ts > the mixer's band is the game's, row by row and source by source (B173) > gives the game's answer for every row of sound/sounds.json and every item of the list, from every source 191ms
+ ✓ |unit| tests/tools.mix.test.ts > the mixer's band is the game's, row by row and source by source (B173) > the tape's band is for the tape's rows on the radio's bus; a hand on the machine gets none 1ms
+stdout | tests/B16298/carry.test.ts > carries the one motor back to the table and freezes its release, live and offline
+{"startTick":1704,"stop":51,"fade":3,"side":"right","travel":0.6689999999999999,"onset":[0.3486984,0.1120885,0.8608688],"receipt":"bought.2","last":[0.3486984,0.7810885,0.8608688],"live":[0.3486984,0.7810885,0.8608688],"offline":[0.3486984,0.7810885,0.8608688],"liveError":0,"offlineError":0,"pcm":"d3aad6d0de3c35af88f609bc6d042faec9af1e9aba5571bff0416a8a79f7909d","fixed":"390da3b75de1f3645178dbef513bd329bd564db75bf7f56633bd20c7bf14103f","road":"shipped"}
+
+ ✓ |unit| tests/B16298/carry.test.ts > carries the one motor back to the table and freezes its release, live and offline 5142ms
+stdout | tests/shop.tapeend.test.ts > the tape runs out by the engine's own count > (1) play: the boombox plays for the tape's own length and no longer; on that tick the tape and its hiss get their stop rows, the radio is let up, no event is raised
+MEASURED the tape: 192.1 s is 11526 ticks at 60 a second; the use given after the step of tick 100, the tape out on the step of tick 11627
+
+ ✓ |unit| tests/shop.tapeend.test.ts > the tape runs out by the engine's own count > (1) play: the boombox plays for the tape's own length and no longer; on that tick the tape and its hiss get their stop rows, the radio is let up, no event is raised 49ms
+ ✓ |unit| tests/shop.tapeend.test.ts > the tape runs out by the engine's own count > (2) stopped or ejected before its end, the tape does not run out later; played again, it runs its whole length anew 40ms
+ ✓ |unit| tests/shop.tapeend.test.ts > the tape runs out by the engine's own count > (3) a boombox found playing with no end written (a state read back from memory) plays one whole tape from the tick it is found and then runs out 14ms
+stdout | tests/shop.tapeend.test.ts > the tape runs out in the real night > (4) the boombox bought and played by the card's and the use's own press: the tape's stop row is of the tick its own length after its play row, world.shop.boomboxPlaying (which the play key is drawn down by, src/shop/boomkeys3d.ts) is false from that step and the radio is given a piece again
+MEASURED the real night: the tape's play row is of tick 900, its stop row of tick 12426 (11526 ticks; the tape is 11526); world.shop.boomboxPlaying true from the step of tick 900, false from the step of tick 12426; stop rows on that tick: tape.donnie:boombox.tape, tape.hiss:boombox.hiss; the radio has a piece again on tick 12427; the game was at stage "ante", the night on
+
+ ✓ |unit| tests/shop.tapeend.test.ts > the tape runs out in the real night > (4) the boombox bought and played by the card's and the use's own press: the tape's stop row is of the tick its own length after its play row, world.shop.boomboxPlaying (which the play key is drawn down by, src/shop/boomkeys3d.ts) is false from that step and the radio is given a piece again 14954ms
+stdout | tests/B16277/motor.test.ts > starts the motor at the sole running second pair, not the first order on the felt
+{"start":1704,"side":"right","spare":[0.22,0.7565,0.16],"target":[0.3486984,0.1120885,0.8608688],"click":[0.3486984,0.1120885,0.8608688],"hook":"thing:bought.2","row":{"tick":1704,"action":"play","id":"clip.buzz","kind":"sound","at":[0.3486984,0.1120885,0.8608688],"source":"clippers","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.buzz","offsetTicks":0,"fadeTicks":0},"pan":[0.3486984,0.1120885,0.8608688]}
+
+ ✓ |unit| tests/B16277/motor.test.ts > starts the motor at the sole running second pair, not the first order on the felt 4637ms
+ ✓ |unit| tests/B16277/motor.test.ts > keeps the non-hand motor generic (scripted: false) 0ms
+ ✓ |unit| tests/B16277/motor.test.ts > keeps the non-hand motor generic (scripted: true) 0ms
+stdout | tests/B16247/slide.test.ts > one live paid flare slide follows its first off-axis pose and the whole delivery, not Sal
+{"uid":"bought.1","since":748,"row":{"tick":747,"action":"play","id":"shop.slide","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"first":{"tick":749,"point":[0.19101825004738598,0.859,-0.5248183287089299],"heard":[0.19101825004738598,0.859,-0.5248183287089299]},"middle":{"tick":788,"point":[0.22434126941649526,0.8839135722898864,-0.13791535532779936],"heard":[0.22434126941649526,0.8839135722898864,-0.13791535532779936]},"last":{"tick":828,"point":[0.25,0.759,0.16],"heard":[0.25,0.759,0.16]},"wrong":0}
+
+ ✓ |unit| tests/B16247/slide.test.ts > one live paid flare slide follows its first off-axis pose and the whole delivery, not Sal 2011ms
+ ✓ |unit| tests/B16247/slide.test.ts > does not follow an unrelated or ended order: bowl 11ms
+ ✓ |unit| tests/B16247/slide.test.ts > does not follow an unrelated or ended order: stale 9ms
+ ✓ |unit| tests/B16247/slide.test.ts > does not follow an unrelated or ended order: cancel 4ms
+ ✓ |unit| tests/B16247/slide.test.ts > does not follow an unrelated or ended order: replace 3ms
+ ✓ |unit| tests/B16247/slide.test.ts > does not follow an unrelated or ended order: missing 3ms
+ ✓ |unit| tests/B16247/slide.test.ts > does not follow an unrelated or ended order: taken 3ms
+ ✓ |unit| tests/B16247/slide.test.ts > does not follow an unrelated or ended order: away 3ms
+ ✓ |unit| tests/B16247/slide.test.ts > does not follow an unrelated or ended order: over 3ms
+ ✓ |unit| tests/B16247/slide.test.ts > does not follow an unrelated or ended order: delivered 3ms
+stdout | tests/B16253/tape.test.ts > tape.donnie: follows the purchased deck through carry, release and stop, respecting its own distance law
+tape.donnie R-L shares 3,8,13,22,30,35 [
+  -0.6461136465188311,
+  0.6461136421352226,
+  -0.6461136445737953,
+  0.646113644477616,
+  0.646113642796144,
+  0.6461136423974868
+] distance ratio 1 fixed SHA256 39b5842d519127d70711f0cf68e5f88e55a0b5d0a42b9030461086c212a8fe36
+
+ ✓ |unit| tests/B16253/tape.test.ts > tape.donnie: follows the purchased deck through carry, release and stop, respecting its own distance law 1723ms
+stdout | tests/B16253/tape.test.ts > tape.hiss: follows the purchased deck through carry, release and stop, respecting its own distance law
+tape.hiss R-L shares 3,8,13,22,30,35 [
+  -0.646113643832033,
+  0.6461136463807409,
+  -0.646113644776164,
+  0.6461136415707052,
+  0.6461136471546592,
+  0.646113646109136
+] distance ratio 0.5000000001561231 fixed SHA256 3cec5ccc28ab6976868c82bad36f7181ec45afee0c69dc2b0cf09d9551d708fb
+
+ ✓ |unit| tests/B16253/tape.test.ts > tape.hiss: follows the purchased deck through carry, release and stop, respecting its own distance law 263ms
+stdout | tests/B16253/tape.test.ts > keeps both attacks behind the radio static and uses the position at the deferred start
+deferred sample starts [ 7200, 7200 ] shares 0.6461136470717511 -0.64611364429588
+
+ ✓ |unit| tests/B16253/tape.test.ts > keeps both attacks behind the radio static and uses the position at the deferred start 940ms
+ ✓ |unit| tests/B16253/tape.test.ts > seeks the current deck in pre-roll, rebinds on replacement only and keeps the clip interior 378ms
+stdout | tests/B16253/tape.test.ts > keeps stationary stereo exactly, ignoring ambiguous, broken, absent and mismatched purchases
+stationary pair SHA256 63af23a44f5ab26d583c5fbc61bf59405f29f5bc5fe0ea150902c59c3c0fd526
+
+ ✓ |unit| tests/B16253/tape.test.ts > keeps stationary stereo exactly, ignoring ambiguous, broken, absent and mismatched purchases 1662ms
+ ✓ |unit| tests/B16253/tape.test.ts > never borrows a trajectory for a button, generic source, wrong key or one-shot 359ms
+stdout | tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade
+pour.stream R-L shares 3,8,14,20,29,36 [
+  -0.7849573928117556,
+  0.858630734458157,
+  0.7733003311687346,
+  -0.8347036579915285,
+  0.8164089920180166,
+  0.8164089938678697
+] steady 8536187b8df3b6eecd033b11e536f37aee2abfe774cc016c97125cd49f8a9797 moving 0884fe4aa51498c24d72993ec3af53b19364f662118b65d42f76c41c22e9cdeb
+
+ ✓ |unit| tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade 601ms
+stdout | tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade
+ext.blast R-L shares 3,8,14,20,29,36 [
+  -0.6154229964649209,
+  0.7874863516803778,
+  0.6154229944152406,
+  -0.7583887982624777,
+  0.7368368642204496,
+  0.7368368665232364
+] steady 11b966991ba8fcd267f506ba8dd8fbe04f43e5fefa8fc523f55d324a07dc9540 moving fc9135b89e9f242f7a0cceb523f735500b0658bd59c1b02b234d9ca7f1005505
+
+ ✓ |unit| tests/B16270/flow.test.ts > pour: exact identity, no future position, bad slices hold, no other loop follows 3ms
+ ✓ |unit| tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade 492ms
+ ✓ |unit| tests/B16270/flow.test.ts > blast: exact identity, no future position, bad slices hold, no other loop follows 17ms
+stdout | tests/both-extinguishers/owner.test.ts > left: a new squeeze extinguishes a flare struck on the transfer tick, even after empty aim
+{"first":"left","transfer":1806,"flareUntil":null,"burn":false}
+{"first":"left","pinA":1801,"pinB":1803,"start":1805,"transfer":1806,"release":1807,"got":[[1801,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1803,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1805,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1805,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1806,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1807,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1807,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: a partial press and overlap keep the old owner; only its release transfers the loop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1209,"release":1211,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1211,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1211,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: stale spare cannot take the loop or swallow the last stop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: broken spare cannot take the loop or swallow the last stop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: untracked spare cannot take the loop or swallow the last stop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: stale owner yields to the other working horn, not to a closed return
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: broken owner yields to the other working horn, not to a closed return
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: untracked owner yields to the other working horn, not to a closed return
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: a new squeeze extinguishes a flare struck on the transfer tick, even after empty aim 41ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: a partial press and overlap keep the old owner; only its release transfers the loop 14ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: stale spare cannot take the loop or swallow the last stop 12ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: broken spare cannot take the loop or swallow the last stop 6ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: untracked spare cannot take the loop or swallow the last stop 7ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: stale owner yields to the other working horn, not to a closed return 7ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: broken owner yields to the other working horn, not to a closed return 6ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: untracked owner yields to the other working horn, not to a closed return 5ms
+stdout | tests/both-extinguishers/owner.test.ts > right: a new squeeze extinguishes a flare struck on the transfer tick, even after empty aim
+{"first":"right","transfer":1806,"flareUntil":null,"burn":false}
+{"first":"right","pinA":1801,"pinB":1803,"start":1805,"transfer":1806,"release":1807,"got":[[1801,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1803,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1805,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1805,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1806,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1807,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1807,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: a partial press and overlap keep the old owner; only its release transfers the loop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1209,"release":1211,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1211,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1211,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: stale spare cannot take the loop or swallow the last stop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: broken spare cannot take the loop or swallow the last stop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: untracked spare cannot take the loop or swallow the last stop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: stale owner yields to the other working horn, not to a closed return
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: broken owner yields to the other working horn, not to a closed return
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: untracked owner yields to the other working horn, not to a closed return
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > simultaneous first squeeze: left owns the tie even with right listed first
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1207,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: a new squeeze extinguishes a flare struck on the transfer tick, even after empty aim 7ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: a partial press and overlap keep the old owner; only its release transfers the loop 6ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: stale spare cannot take the loop or swallow the last stop 5ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: broken spare cannot take the loop or swallow the last stop 4ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: untracked spare cannot take the loop or swallow the last stop 4ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: stale owner yields to the other working horn, not to a closed return 6ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: broken owner yields to the other working horn, not to a closed return 5ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: untracked owner yields to the other working horn, not to a closed return 5ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > simultaneous first squeeze: left owns the tie even with right listed first 4ms
+stdout | tests/both-extinguishers/swap.test.ts > left to right: same-tick switch of primed horns, one keyed loop, final stop and thaw
+{"first":"left","second":"right","start":1203,"swap":1213,"release":1394,"rows":[[1203,"ext.start","play",-0.27],[1203,"ext.blast","play",-0.27],[1394,"ext.blast","stop",0.27],[1394,"ext.end","play",0.27]]}
+
+ ✓ |unit| tests/both-extinguishers/swap.test.ts > left to right: same-tick switch of primed horns, one keyed loop, final stop and thaw 103ms
+stdout | tests/both-extinguishers/swap.test.ts > right to left: same-tick switch of primed horns, one keyed loop, final stop and thaw
+{"first":"right","second":"left","start":1203,"swap":1213,"release":1394,"rows":[[1203,"ext.start","play",0.27],[1203,"ext.blast","play",0.27],[1394,"ext.blast","stop",-0.27],[1394,"ext.end","play",-0.27]]}
+
+ ✓ |unit| tests/both-extinguishers/swap.test.ts > right to left: same-tick switch of primed horns, one keyed loop, final stop and thaw 51ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > tracking loss on left and then the other hand leaves neither a phantom buzz nor a click 35ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > drop left: the other paid pair keeps cutting, then buzzes on skin 14ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > toggle left: the other paid pair keeps cutting, then buzzes on skin 9ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > leaving hair on the left does not end the other cut 9ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > switch from left to the other cutting pair on the same tick without restarting either loop 8ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > a fresh switch-on over already cut hair on the left cannot inherit the other cut 12ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > tracking loss on right and then the other hand leaves neither a phantom buzz nor a click 5ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > drop right: the other paid pair keeps cutting, then buzzes on skin 6ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > toggle right: the other paid pair keeps cutting, then buzzes on skin 6ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > leaving hair on the right does not end the other cut 6ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > switch from right to the other cutting pair on the same tick without restarting either loop 4ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > a fresh switch-on over already cut hair on the right cannot inherit the other cut 5ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > both dropped together stop once without clicks 5ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > new night ends both shared voices once 5ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > a still-held survivor stops at night end, not again on the next tick or the next night 7ms
+ ✓ |unit| tests/tape-memory/decks.test.ts > remaps an open idle door and the playing deck by receipt tick, silently, through playback expiry 62ms
+ ✓ |unit| tests/tape-memory/decks.test.ts > refuses missing, mismatched and away physical orders even with a spare 7ms
+ ✓ |unit| tests/tape-memory/decks.test.ts > restores a legacy single deck quietly and drops orphan hinge state on a subsequent restore 12ms
+stdout | tests/both-extinguishers/cues.test.ts > left first: no loop edge on a same-tick switch, stop and tail only on final release
+{"first":"left","reverse":false,"a":[-0.27,0.98,0.24],"b":[0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[-0.27,0.98,0.24]],[1203,"ext.pin","play",[0.27,0.98,0.24]],[1205,"ext.start","play",[-0.27,0.98,0.24]],[1205,"ext.blast","play",[-0.27,0.98,0.24]],[1225,"ext.blast","stop",[0.27,0.98,0.24]],[1225,"ext.end","play",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > left first, reversed list=false: both pins and the initial and final edges use their own tank
+{"first":"left","reverse":false,"a":[-0.27,0.98,0.24],"b":[0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[-0.27,0.98,0.24]],[1203,"ext.pin","play",[0.27,0.98,0.24]],[1205,"ext.start","play",[-0.27,0.98,0.24]],[1205,"ext.blast","play",[-0.27,0.98,0.24]],[1225,"ext.blast","stop",[0.27,0.98,0.24]],[1225,"ext.end","play",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > left first, reversed list=true: both pins and the initial and final edges use their own tank
+{"first":"left","reverse":true,"a":[-0.27,0.98,0.24],"b":[0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[-0.27,0.98,0.24]],[1203,"ext.pin","play",[0.27,0.98,0.24]],[1205,"ext.start","play",[-0.27,0.98,0.24]],[1205,"ext.blast","play",[-0.27,0.98,0.24]],[1225,"ext.blast","stop",[0.27,0.98,0.24]],[1225,"ext.end","play",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > right first: no loop edge on a same-tick switch, stop and tail only on final release
+{"first":"right","reverse":false,"a":[0.27,0.98,0.24],"b":[-0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[0.27,0.98,0.24]],[1203,"ext.pin","play",[-0.27,0.98,0.24]],[1205,"ext.start","play",[0.27,0.98,0.24]],[1205,"ext.blast","play",[0.27,0.98,0.24]],[1225,"ext.blast","stop",[-0.27,0.98,0.24]],[1225,"ext.end","play",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > right first, reversed list=false: both pins and the initial and final edges use their own tank
+{"first":"right","reverse":false,"a":[0.27,0.98,0.24],"b":[-0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[0.27,0.98,0.24]],[1203,"ext.pin","play",[-0.27,0.98,0.24]],[1205,"ext.start","play",[0.27,0.98,0.24]],[1205,"ext.blast","play",[0.27,0.98,0.24]],[1225,"ext.blast","stop",[-0.27,0.98,0.24]],[1225,"ext.end","play",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > right first, reversed list=true: both pins and the initial and final edges use their own tank
+{"first":"right","reverse":true,"a":[0.27,0.98,0.24],"b":[-0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[0.27,0.98,0.24]],[1203,"ext.pin","play",[-0.27,0.98,0.24]],[1205,"ext.start","play",[0.27,0.98,0.24]],[1205,"ext.blast","play",[0.27,0.98,0.24]],[1225,"ext.blast","stop",[-0.27,0.98,0.24]],[1225,"ext.end","play",[-0.27,0.98,0.24]]]}
+
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > left first: no loop edge on a same-tick switch, stop and tail only on final release 42ms
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > left first, reversed list=false: both pins and the initial and final edges use their own tank 16ms
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > left first, reversed list=true: both pins and the initial and final edges use their own tank 12ms
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > right first: no loop edge on a same-tick switch, stop and tail only on final release 12ms
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > right first, reversed list=false: both pins and the initial and final edges use their own tank 10ms
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > right first, reversed list=true: both pins and the initial and final edges use their own tank 8ms
+ ✓ |unit| tests/livesound.places.test.ts > the table of head shapes, asked for at load > makes one panner of the head's kind before Sit down, keeps it, and joins it to nothing 132ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.tapekeys.test.ts > the tape player's keys under a fingertip, in the night's sound log > SILENT, WITH ITS REASON: the page's list ships no tape.load (both takes failed "one sound, no hole"), so the live player starts nothing for the night's own row and counts it; the key's sound beside it plays
+Error: ENOENT: no such file or directory, open 'audio/records/tape.load.md'
+ ❯ tests/sound.tapekeys.test.ts:200:20
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -2, code: 'ENOENT', syscall: 'open', path: 'audio/records/tape.load.md' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 18 passed (19)
+      Tests  1 failed | 148 passed (149)
+   Start at  11:31:23
+   Duration  102.99s (transform 3.96s, setup 0ms, import 16.05s, tests 83.78s, environment 2ms)
+
+2026-12-21T11:33:06,458557185+00:00
+vitest-exit 1
+clean
