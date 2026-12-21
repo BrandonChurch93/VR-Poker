@@ -1,0 +1,27 @@
+Mon Dec 21 18:04:28 UTC 2026
+70247f9fea5a3a9c44cd3e6bac63b51cce2fc661ca61d2b2414863a23e141eaa  tests/B16837/candidate.tar.gz
+372K	tests/B16837/candidate.tar.gz
+audio/
+audio/voice/
+audio/voice/cuts/
+audio/voice/cuts/F1.43.json
+audio/voice/cuts/F1.43.wav
+public/
+public/audio/
+public/audio/manifest.json
+public/audio/mp3/
+public/audio/mp3/voice/
+public/audio/mp3/voice/F1.43.a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74.json
+public/audio/mp3/voice/F1.43.a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74.mp3
+public/audio/opus/
+public/audio/opus/voice/
+public/audio/opus/voice/F1.43.a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74.json
+public/audio/opus/voice/F1.43.a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74.ogg
+public/faces/
+public/faces/F1.43.a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74.json
+public/faces/index.json
+receipt.json
+pulse-record.json
+a73228d5d1e6109c0f36112b593794d7e7b04a1a79eca411111fc53e6f804ed1  out/work/B16837-review/receipt.json
+3da3185b42f672132827d41c4c9d9cada66e782d67911545cd85d84b34e33f0c  out/work/B16837-review/pulse-record.json
+Mon Dec 21 18:04:28 UTC 2026

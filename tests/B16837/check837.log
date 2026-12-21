@@ -1,0 +1,27 @@
+Mon Dec 21 18:04:21 UTC 2026
+libsndfile-1.2.2 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+opus libsndfile frames 30240 seconds 0.63 peak dBFS -7.75212 float32 SHA256 37ec3652ff9b25092692dee6cfae682fa6c816e1e26cdff27fd6efad98f29c29
+opus FFmpeg native frames 30240 seconds 0.63 peak dBFS -7.75212 float32 SHA256 88a2e33060e2fc824e018810d2cf63be2278a62a835043dd05ca67d92b5ab632
+max absolute difference 1.0337680578231812e-07
+mp3 libsndfile frames 30240 seconds 0.63 peak dBFS -9.32873 float32 SHA256 5f7632755aa8e93a3efc80289b231a7ad114508932ec9548aade42c95722f411
+mp3 FFmpeg native frames 30240 seconds 0.63 peak dBFS -9.32874 float32 SHA256 180c22a1e0b4ae4580f5475fc9bb2c928c02189d251b878170c094f7649b4280
+max absolute difference 9.275972843170166e-07
+One additional voice. Candidate metadata gate passed. Production register result: [] Shared runtime gain {
+  class: 'voice',
+  gainDb: 4.800000000000001,
+  targetLufs: -19,
+  heldByPeakDb: 0,
+  missing: null
+} jaw max byte 38
+opus levels -23.8 -7.8 codec-only calculation { gainDb: 4.8, by: 'loudness', heldDb: 0 } shared adjusted sample peak dBFS -2.999999999999999 [
+  'PASS: the shipped file decodes: 30240 samples at 48000 Hz',
+  "PASS: the shipped file's length: 0.630 s on disk against 0.630 s of its source (off by 0.000 s; allowed 0.03 s)",
+  'PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.8 dB against -7.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)'
+]
+mp3 levels -23.3 -9.3 codec-only calculation { gainDb: 4.3, by: 'loudness', heldDb: 0 } shared adjusted sample peak dBFS -4.5 [
+  'PASS: the shipped file decodes: 30240 samples at 48000 Hz',
+  "PASS: the shipped file's length: 0.630 s on disk against 0.630 s of its source (off by 0.000 s; allowed 0.03 s)",
+  'PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.3 dB against -7.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)'
+]
+Mon Dec 21 18:04:22 UTC 2026
+DECODE=0 VERIFY=0
