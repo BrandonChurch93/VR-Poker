@@ -1,0 +1,571 @@
+B16290 #3 420/840
+2026-12-21T11:22:55,433115420+00:00
+  PID  PGID
+13836 13834
+a5cafe3f5b4ae578cb8ac774efe3182dc63be3f2
+8ff94b7304a1f567dd63456a6a474b8ec25b9c32
+BEFORE sparse
+2026-12-21T11:22:55,450440049+00:00
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10709385216 15418417152  41% /
+100644 blob 0e921c5404c8fd21f358e156e7cce8c532d90499	kit/notes/third_reader/backed22.ts
+100644 blob 7653394fbc18c1a8245324b3612d168334ab8c6d	public/faces/G5.15.json
+7653394fbc18c1a8245324b3612d168334ab8c6d
+0e921c5404c8fd21f358e156e7cce8c532d90499
+BEFORE typecheck
+2026-12-21T11:22:56,490440346+00:00
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10709471232 15418331136  41% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+2026-12-21T11:23:06,365054099+00:00
+typecheck-exit 0
+./node_modules/.bin/vitest run --project unit --maxWorkers=1 --no-file-parallelism --retry=0 --reporter=verbose tests/B16267/row-guards.test.ts tests/B16267/touch-fold.test.ts tests/B16251/fold-guards.test.ts tests/B16251/fold-price.test.ts tests/B15549/crossed-price.test.ts tests/hands.moves.test.ts tests/table.refusedhome.test.ts tests/B16277/motor.test.ts tests/clippers-dual/voices.test.ts tests/B16270/flow.test.ts tests/both-extinguishers/owner.test.ts tests/both-extinguishers/swap.test.ts tests/both-extinguishers/cues.test.ts tests/sound.pour.test.ts tests/sound.pour-space-b16107.test.ts tests/sound.pourmiss.test.ts tests/tools.mix.test.ts tests/tools.mixsilent.test.ts tests/livesound.player.test.ts tests/livesound.played.test.ts tests/livesound.playedshop.test.ts
+BEFORE vitest
+2026-12-21T11:23:06,641395929+00:00
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10709467136 15418335232  41% /
+
+ RUN  v4.1.12 /home/user/workspace/out/work/B16290
+
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > plays nothing, and does not wake the audio, before the press 149ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > wakes the audio in the press and plays from then on 28ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > opens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2) 10ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > is silent again when the player stands up, and plays again at the next press 17ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > holds a browser's audio that runs without a press until the press 4ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > starts no source for a capture's world, though the log is written all the same 21ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > makes no audio context at all where the page never asks for the sound, as a capture does not 15ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > reads a line's length for a capture from the list alone, the same as live play has it 3ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > leaves the log untouched: the night played live gives the log of the night captured 51ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > places a voice at the man's mouth and the beds at their things; the room tone is everywhere 23ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > moves the listener with the player's head 20ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > follows a sound carried in a hand 16ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > sets no level on a bus: the four stand at 1, and the row's own gain carries the level of its class 10ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is 7ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > holds a line under mix.truePeakMaxDb by its listed peak, and counts it (decision B50) 18ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > turns the table's sounds down by mix.voiceOverRestMinDb while a voice sounds, and back after 21ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a line to mix.voiceLufs from its measured loudness, and plays a sound at the level in its row 20ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > plays the piece the row names 27ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > loops a bed between the list's loop points 13ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > stops a line that is cut off, and lets go of what has ended 32ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > holds a line that is fetched and not decoded, decodes it, and starts it at its own first sample 16ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > makes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file 8ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > skips a sound whose file is not loaded, counts it, and goes on 11ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the radio as one small speaker: one channel, a narrow band, from its place 18ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57) 397ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it 68ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > feeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36) 190ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > takes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4) 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > names each row it counts late, with why: past its file's end, or read too long after its tick (the manager's call 191, M101) 6ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > gives a sample under mix.truePeakMaxDb back as it is, and never passes its ceiling 91ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > starts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > is one fixed table between the master and the output, made from the config and the tuning alone 31ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where the browser cannot run it, the graph is master -> curve as before, and the stats line says so 3ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads before "Sit down", the graph is master -> limiter -> curve -> output, with nothing round it 6ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program does not load, the graph is master -> curve as before, and the stats line says why 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program fails on the sound's thread, it is taken out at once and the curve stands alone 7ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads only after "Sit down", it is not put in under a sound: the curve alone until the next "Sit down" 20ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts nothing under the threshold, and nothing at it 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts one hold for samples close together, how long it lasted, and how deep the highest sample was taken 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts a stretch handed over twice once, and says how much it never saw 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > reads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line 5ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > M37: the stats take a reading of their own when they are asked for: what came since the last drawn frame is counted, or told as not seen 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > keeps no count on a player made without the guard, and says so 1ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the game's own is 89 rows of the list, and every one of them is in the table once 7ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 3ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) 1251ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) 1358ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 1257ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 4ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 5ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's 1344ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 1ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault 1296ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > a road that is no longer in the code is a failure of the tool, not a silence 1ms
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > the whiskey_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick
+MEASURED, whiskey_bottle: 27 "spill" rows on ticks 492 to 518 (0.45 s); drink left the mouth on 251 ticks, to 742; the stream 265 ticks (4.42 s), gain 1.000; pour.end on tick 757, gain 0.377
+
+ ✓ |unit| tests/sound.pour.test.ts > the four are on the list, have left the plan and wait with what a loose thing plays > each has its pieces, no entry of the plan, a place on the loader's list of loose things and none ahead of the lines 4ms
+ ✓ |unit| tests/sound.pour.test.ts > the bottle poured from the player's hand > the whiskey_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick 1842ms
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > the beer_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick
+MEASURED, beer_bottle: 27 "spill" rows on ticks 492 to 518 (0.45 s); drink left the mouth on 221 ticks, to 712; the stream 235 ticks (3.92 s), gain 1.000; pour.end on tick 727, gain 0.377
+
+ ✓ |unit| tests/sound.pour.test.ts > the bottle poured from the player's hand > the beer_bottle tipped over 4 s: one looped stream from the first tick it loses drink, stopped POUR.holdSeconds after the last tick drink leaves its mouth, and the pour's end on that tick 1201ms
+stdout | tests/sound.pour.test.ts > the bottle poured from the player's hand > drink that stops running for less than POUR.holdSeconds is one pour; for longer it is two, each with its stop row and its end
+MEASURED, still 384 steps: drink ran [[409,951]], a gap of 8 ticks inside it; still 424 steps: [[409,797],[845,991]]
+
+ ✓ |unit| tests/sound.pour.test.ts > the bottle poured from the player's hand > drink that stops running for less than POUR.holdSeconds is one pour; for longer it is two, each with its stop row and its end 1859ms
+ ✓ |unit| tests/sound.pour.test.ts > the bottle poured from the player's hand > only a bottle in a hand of the player pours: a glass in his hand, and a bottle no hand holds, do not 439ms
+stdout | tests/sound.pour.test.ts > the ranking card picked up and put down > sounds once on the tick a hand takes it, not while it is carried, and once on the tick it is at rest on the table again
+MEASURED, the ranking card: taken on tick 300, let go from 0.12 m on tick 390, at rest on the table on tick 395 (0 "landed" rows of the table's); card.ranking on ticks 300 and 395
+
+ ✓ |unit| tests/sound.pour.test.ts > the ranking card picked up and put down > sounds once on the tick a hand takes it, not while it is carried, and once on the tick it is at rest on the table again 493ms
+stdout | tests/sound.pour.test.ts > the dice shaken in the hand > back and forth at 1.2 m/s, a turn every 3 ticks: dice.shake on the third turn, then not again inside DICE_SHAKE.restSeconds
+MEASURED, the die shaken for 240 ticks from tick 300: dice.shake on ticks 310, 382, 454, 526
+
+ ✓ |unit| tests/sound.pour.test.ts > the dice shaken in the hand > back and forth at 1.2 m/s, a turn every 3 ticks: dice.shake on the third turn, then not again inside DICE_SHAKE.restSeconds 438ms
+ ✓ |unit| tests/sound.pour.test.ts > the dice shaken in the hand > a die held still, carried slowly back and forth, or carried fast one way is not shaken 961ms
+stdout | tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the keys, staked while he has money: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved
+MEASURED the keys, staked while he has money (stake_keys, not_out_of_money):
+  just inside his line, before him: from (-0.050, 0.060), 20 ticks from the refusal to its rest, way 432 mm, longest step 47.7 mm, LIFTED over what stands, 40 mm over the felt at the most
+  inside his line, right of the pot's middle: from (0.100, -0.020), 25 ticks from the refusal to its rest, way 615 mm, longest step 48.7 mm, LIFTED over what stands, 40 mm over the felt at the most
+  over the far half of the felt: from (-0.120, -0.220), 25 ticks from the refusal to its rest, way 615 mm, longest step 49.5 mm, LIFTED over what stands, 64 mm over the felt at the most
+
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > is built on the config's number 2ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the keys, staked while he has money: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved 532ms
+stdout | tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the keys, staked when no stake is asked: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved
+MEASURED the keys, staked when no stake is asked (stake_keys, not_now):
+  just inside his line, before him: from (-0.050, 0.060), 20 ticks from the refusal to its rest, way 432 mm, longest step 47.7 mm, LIFTED over what stands, 40 mm over the felt at the most
+  inside his line, right of the pot's middle: from (0.100, -0.020), 25 ticks from the refusal to its rest, way 615 mm, longest step 48.7 mm, LIFTED over what stands, 40 mm over the felt at the most
+  over the far half of the felt: from (-0.120, -0.220), 25 ticks from the refusal to its rest, way 615 mm, longest step 49.5 mm, LIFTED over what stands, 64 mm over the felt at the most
+
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the keys, staked when no stake is asked: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved 128ms
+stdout | tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the roll, pushed out of his turn: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved
+MEASURED the roll, pushed out of his turn (push_stacks, out_of_turn):
+  just inside his line, before him: from (-0.050, 0.072), 16 ticks from the refusal to its rest, way 299 mm, longest step 44.9 mm, slid on the felt
+  inside his line, right of the pot's middle: from (0.100, -0.020), 20 ticks from the refusal to its rest, way 436 mm, longest step 46.4 mm, slid on the felt
+  over the far half of the felt: from (-0.120, -0.220), 25 ticks from the refusal to its rest, way 598 mm, longest step 47.5 mm, slid on the felt
+
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the roll, pushed out of his turn: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved 133ms
+stdout | tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the roll, pushed when no bet is asked: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved
+MEASURED the roll, pushed when no bet is asked (push_stacks, not_now):
+  just inside his line, before him: from (-0.050, 0.072), 16 ticks from the refusal to its rest, way 299 mm, longest step 44.9 mm, slid on the felt
+  inside his line, right of the pot's middle: from (0.100, -0.020), 20 ticks from the refusal to its rest, way 436 mm, longest step 46.4 mm, slid on the felt
+  over the far half of the felt: from (-0.120, -0.220), 25 ticks from the refusal to its rest, way 598 mm, longest step 47.5 mm, slid on the felt
+
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the roll, pushed when no bet is asked: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved 115ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the roll refused as too few stays past the line: the game counts it there and it is still his turn 45ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > a refusal of the one is not the other's: the keys stay when stacks are refused, the roll when the stake is 120ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > goes home however it came past the line: a roll and the keys laid there, never in a hand 48ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > leaves the game's keys and pot money alone, and sends only the player's refused stacks home 79ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > leaves a short bet to top up and does not treat a refused knock or stake as a refused bet 66ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > does not take a held, moving, reserved, returning, near-side, pot or other seat's stack 34ms
+stdout | tests/B16267/touch-fold.test.ts > an accepted physical five-card fold frees the short ten for the camera price
+turn {"step":2772,"data":{"tick":2772,"pending":{"actor":"You","what":"turn"},"bank":190,"due":20,"stage":"after_draw","pot":60,"past":[],"credit":0,"grips":[null,"fan.You"],"taps":[],"menu":["grid",null],"queue":[],"held":[],"cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.4",[-0.32746451452877373,0.755,0.2842526427000761],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.6",[-0.32762812941095854,0.761,0.2857531384483623],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.8",[-0.32775269394312057,0.767,0.28519939391138033],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.10",[-0.3289203580318928,0.773,0.2850106782349148],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.12",[-0.33396306378667373,0.779,0.2805915059485944],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+touch {"step":2823,"data":{"tick":2822,"p":"shop.card.pick","selected":null,"queue":[]}}
+touch {"step":2849,"data":{"tick":2848,"p":"shop.category:Fun and games","selected":null,"queue":[]}}
+touch {"step":2875,"data":{"tick":2874,"p":"shop.tile:boombox","selected":"boombox","queue":[]}}
+touch {"step":2901,"data":{"tick":2900,"p":"shop.buy","selected":"boombox","queue":[["bought.1","boombox"]]}}
+debit {"step":2986,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":2985,"hand":1},"uid":"","held":[{"uid":"bought.1","item":"boombox","stacks":5}],"due":"bought.1","cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.4",[-0.32746451452877373,0.755,0.2842526427000761],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.6",[-0.32762812941095854,0.761,0.2857531384483623],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.8",[-0.32775269394312057,0.767,0.28519939391138033],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.10",[-0.3289203580318928,0.773,0.2850106782349148],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.12",[-0.33396306378667373,0.779,0.2805915059485944],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":3534,"data":{"tick":3533,"p":"shop.buy","selected":"boombox","queue":[["bought.2","boombox"]]}}
+debit {"step":3535,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":3534,"hand":1},"uid":"","held":[{"uid":"bought.2","item":"boombox","stacks":5}],"due":"bought.2","cash":[["stack.You.0",[-0.3301593000729897,0.743,0.28531046780252733],true,null,false],["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.2",[-0.32658618533491046,0.749,0.2830764951169071],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["stack.You.9",[-0.26908489990814194,0.767,0.34410270415927946],true,null,false],["stack.You.11",[-0.27024763531610374,0.773,0.3455637749228626],true,null,false],["stack.You.13",[-0.2701057992400602,0.779,0.34565834179660304],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":4382,"data":{"tick":4381,"p":"shop.buy","selected":"boombox","queue":[["bought.3","boombox"]]}}
+debit {"step":4383,"data":{"e":{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":4382,"hand":1},"uid":"","held":[{"uid":"bought.3","item":"boombox","stacks":5}],"due":"bought.3","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],true,null,false],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],true,null,false],["stack.You.5",[-0.2721596486444543,0.755,0.34608228665954205],true,null,false],["stack.You.7",[-0.2702152066207251,0.761,0.3447870411204948],true,null,false],["roll.You.0",[-0.165,0.767,0.292],true,null,null]]}}
+touch {"step":5630,"data":{"tick":5629,"p":"shop.back","selected":null,"queue":[]}}
+touch {"step":5656,"data":{"tick":5655,"p":"shop.tile:camera","selected":"camera","queue":[]}}
+ready {"step":5704,"data":{"five":["card.10","card.14","card.22","card.3","card.6"],"ids":["stack.You.15","stack.You.16","stack.You.17","stack.You.18"],"bought":[{"uid":"bought.1","item":"boombox","tick":3516},{"uid":"bought.2","item":"boombox","tick":4364},{"uid":"bought.3","item":"boombox","tick":5612}],"tick":5704,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":[],"credit":0,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.3257111545404419,0.761,0.28411509059239176],true,null,false]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+refused {"step":5887,"data":{"e":{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":5886,"hand":1},"moves":[{"do":"push_stacks","stacks":1}],"seen":"stack.You.18","told":1,"since":5814,"tick":5887,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":1,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",false,false],["card.10",false,false],["card.3",false,false],["card.6",false,false],["card.14",false,false]]}}
+fan {"step":6001,"data":{"mid":[-4.950957602743722e-8,0.8601019893781725,-0.007000012799493671],"normals":[-0.9887710658225972,-0.9887710658225979,-0.9887710658225979,-0.9887710658225977,-0.9887710658225977],"tick":6001,"pending":{"actor":"You","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":1,"grips":[null,"fan.You"],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",true,false],["card.10",true,false],["card.3",true,false],["card.6",true,false],["card.14",true,false]]}}
+fold {"step":6080,"data":{"e":{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":6079,"hand":1},"moves":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"since":6007,"told":["card.22","card.10","card.3","card.6","card.14"],"crossed":[{"id":"card.22","place":0,"faceUp":false,"faceNormal":[-1.2246467991473532e-16,-1,0],"heldBy":null,"inFan":true,"onFelt":true,"pastLine":true,"atRest":true},{"id":"card.10","place":1,"faceUp":false,"faceNormal":[-1.2246467991473532e-16,-1,0],"heldBy":null,"inFan":true,"onFelt":true,"pastLine":true,"atRest":true},{"id":"card.3","place":2,"faceUp":false,"faceNormal":[-1.2246467991473532e-16,-1,0],"heldBy":null,"inFan":true,"onFelt":true,"pastLine":true,"atRest":true},{"id":"card.6","place":3,"faceUp":false,"faceNormal":[-1.2246467991473532e-16,-1,0],"heldBy":null,"inFan":true,"onFelt":true,"pastLine":true,"atRest":true},{"id":"card.14","place":4,"faceUp":false,"faceNormal":[-1.2246467991473532e-16,-1,0],"heldBy":null,"inFan":true,"onFelt":true,"pastLine":true,"atRest":true}],"shortcut":null,"batch":["move","turn_started"],"tick":6080,"pending":{"actor":"Vince","what":"turn"},"bank":40,"due":20,"stage":"after_draw","pot":60,"past":["stack.You.18"],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.07499999999999998,0.755,0.07479052734375],true,null,false]],"cards":[["card.22",true,true],["card.10",true,true],["card.3",true,true],["card.6",true,true],["card.14",true,true]]}}
+touch {"step":6133,"data":{"tick":6132,"p":"shop.buy","selected":"camera","queue":[["bought.4","camera"]]}}
+order {"step":6133,"data":{"orderId":"order_4","uid":"bought.4","itemId":"camera","orderedAtTick":6132,"paidDollars":40,"paidStacks":4,"paid":false,"phase":"queued","phaseSinceTick":6132,"behindTicks":1,"clockTick":6133}}
+debit {"step":6158,"data":{"e":{"kind":"money_spent","to":"house","stacks":4,"dollars":40,"what":"camera","tick":6157,"hand":1},"uid":"bought.4","held":[{"uid":"bought.4","item":"camera","stacks":4}],"due":"bought.4","cash":[["stack.You.15",[-0.3283539666281082,0.743,0.2839890378537588],true,null,false],["stack.You.16",[-0.3262804847926833,0.749,0.2846811596598476],true,null,false],["stack.You.17",[-0.3247323961299711,0.755,0.28501861016309726],true,null,false],["stack.You.18",[-0.26747581754557237,0.743,0.3456212658439502],true,null,false]]}}
+take {"step":6281,"data":{"tick":6280,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6157,"things":["stack.You.17","stack.You.16","stack.You.15"],"at":[-0.3247323961299711,0.755,0.28501861016309726],"left":1}}
+take {"step":6581,"data":{"tick":6580,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6157,"things":["stack.You.18"],"at":[-0.26747581754557237,0.743,0.3456212658439502],"left":0}}
+next {"step":8126,"data":{"uid":"bought.4","gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"delivered":7403,"tick":8126,"pending":{"actor":"You","what":"stake_keys"},"bank":0,"due":0,"stage":"keys_offer","pot":0,"past":[],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera","shop.buy"],"menu":["detail","camera"],"queue":[],"held":[],"cash":[],"cards":[]}}
+outcome {"step":9746,"data":{"frames":9746,"uid":"bought.4","ids":["stack.You.15","stack.You.16","stack.You.17","stack.You.18"],"offer":"stack.You.18","short":5886,"released":6001,"fold":6079,"debits":[{"kind":"money_spent","to":"house","stacks":4,"dollars":40,"what":"camera","tick":6157,"hand":1}],"everHeld":true,"takes":[{"tick":6280,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6157,"things":["stack.You.17","stack.You.16","stack.You.15"],"at":[-0.3247323961299711,0.755,0.28501861016309726],"left":1},{"tick":6580,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"camera","spent":6157,"things":["stack.You.18"],"at":[-0.26747581754557237,0.743,0.3456212658439502],"left":0}],"serve":6815,"delivered":7403,"receipts":[{"uid":"bought.4","item":"camera","tick":7404}],"made":[["bought.4","camera","table"]],"next":8125,"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":9565,"hand":2}],"givenBack":[],"referee":[],"tick":9746,"pending":null,"bank":0,"due":0,"stage":"over","pot":0,"past":[],"credit":0,"grips":[null,null],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:boombox","shop.buy","shop.buy","shop.buy","shop.back","shop.tile:camera","shop.buy"],"menu":["grid",null],"queue":[],"held":[],"cash":[],"cards":[]}}
+
+ ✓ |unit| tests/B16267/touch-fold.test.ts > an accepted physical five-card fold frees the short ten for the camera price 27912ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > ante: one stack past the line is push_stacks 1, once, after the commit wait 230ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > bet, call, raise: stacks pushed one after another are counted together at the commit 107ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > a roll counts as game.rollValue / game.stackValue stacks 62ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > a fumble is not a bet: let go past the line and taken back inside game.commitSeconds 68ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > a fumble then the real thing: dropped, taken again, put down: one bet, counted from the last let-go 61ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > check: a knock on the felt commits on the tick the hand has come up again (ruling B376), not on the strike 22ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > look: the row of five comes up as one fan, faces to the player, and that is no move 55ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > fold: the cards laid face down past the line are cards_past_line with all five 46ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > fold: the cards tossed past the line count the same 44ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > draw: single cards pinched out of the fan and slid face down past the line are cards_past_line with their places 124ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > draw, keeping all five: a knock with the free hand while the other holds the fan 50ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > show down: the fan turned to face the men is show (and the men saw his cards) 68ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > in a betting round the same turn of the fan is only show_cards_to, never show 63ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > show down: the cards laid face up on the felt are show 39ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > the keys put past the line are stake_keys 67ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > takes too long: hands at rest make no move, however long 266ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > the watch: raising it shows it; a fingertip opens the help; the two items want a press held for a second 1086ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > ante: one stack past the line is push_stacks 1, once, after the commit wait 86ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > bet, call, raise: stacks pushed one after another are counted together at the commit 117ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > a roll counts as game.rollValue / game.stackValue stacks 48ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > a fumble is not a bet: let go past the line and taken back inside game.commitSeconds 65ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > a fumble then the real thing: dropped, taken again, put down: one bet, counted from the last let-go 63ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > check: a knock on the felt commits on the tick the hand has come up again (ruling B376), not on the strike 22ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > look: the row of five comes up as one fan, faces to the player, and that is no move 55ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > fold: the cards laid face down past the line are cards_past_line with all five 45ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > fold: the cards tossed past the line count the same 42ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > draw: single cards pinched out of the fan and slid face down past the line are cards_past_line with their places 123ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > draw, keeping all five: a knock with the free hand while the other holds the fan 48ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > show down: the fan turned to face the men is show (and the men saw his cards) 66ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > in a betting round the same turn of the fan is only show_cards_to, never show 66ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > show down: the cards laid face up on the felt are show 41ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > the keys put past the line are stake_keys 58ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > takes too long: hands at rest make no move, however long 290ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > the watch: raising it shows it; a fingertip opens the help; the two items want a press held for a second 122ms
+ ✓ |unit| tests/hands.moves.test.ts > determinism of the scripted hands > the same seed and script give the same poses at every tick 152ms
+ ✓ |unit| tests/hands.moves.test.ts > determinism of the scripted hands > another seed gives another reach: no two reaches alike 151ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > a hook with the id as a string plays it, a hook in a comment does not, and a name is followed to its const just above 2ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > a hook that says stop is no play and stands apart; a line that only names the id plays nothing 0ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the verdict is the two proofs together: the file real, and a line that plays it 0ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the radio's piece counts by the config's list and the radio's writer; the tape by the hook of music.tape.id; a piece in neither is not played 0ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > a hook the tool reads no id from is told, and a sound of the game's own that a hook plays is named apart 1ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the table of the game's own (played.mjs) counts a hook of the shop as a play, names the road's end in its words, and stops when a hook plays a row and the road's end is gone 2ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the road's end, the page's systems and the radio's writer must be found, or the tool fails and writes nothing 2ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > a hook whose id is handed to its method (the shop's heardNoise, Dec 15, 2026) > counts the ids of the function whose rows a caller hands to the method, at their own lines, and says the road 1ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > a hook whose id is handed to its method (the shop's heardNoise, Dec 15, 2026) > counts nothing when no caller hands the method a row's id, when the function is gone, or when the hook stands outside the method 1ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > src/sound/PLAYED-SHOP-MUSIC.md > holds every row of the shop and every piece of music once, and no other row 5ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > src/sound/PLAYED-SHOP-MUSIC.md > is what the tool writes now 2097ms
+stdout | tests/B16251/fold-price.test.ts > X then hairspray, both at home
+before X {"crossed":false,"step":10120,"data":{"fold":10120,"prompt":22,"x":"shortcut:5:1:1:22:turn:x","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"past":[],"pot":12,"spent":150,"refusals":[]}}
+after X {"crossed":false,"step":10121,"data":{"input":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"events":[{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":10120,"hand":1},{"kind":"turn_started","seat":"Sal","round":"after_draw","toCallStacks":2,"toCallDollars":20,"mayCheck":false,"mayBet":false,"mayRaise":true,"raisesLeft":2,"playersFirstTurnFacingABet":false,"tick":10120,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"past":[],"credit":0,"pot":12,"pending":{"actor":"Sal","what":"turn"}}}
+Buy {"crossed":false,"step":10122,"data":{"buy":10121,"queue":[{"orderId":"order_4","uid":"bought.4","itemId":"hairspray","orderedAtTick":10121,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":10121,"behindTicks":1,"clockTick":10122}],"spent":150,"held":[],"events":[]}}
+transition 10122 {"uid":"bought.4","phase":"queued","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10293 {"uid":"bought.4","phase":"taking_payment","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+debit {"crossed":false,"step":10295,"data":{"tick":10294,"events":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10121}],"priceDue":"bought.4","pot":12}}
+transition 10294 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10295 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10296 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,["stack.You.3","stack.You.1"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10416 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10596 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10693 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10742 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10842 {"uid":"bought.4","phase":"sliding","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10921 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 10962 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"push_pot"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 11352 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 11499 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"start_hand"},"stage":"none","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+next prompt {"crossed":false,"step":11620,"data":{"tick":11619,"pending":{"actor":"You","what":"stake_keys"},"hand":2,"stakeAvailable":true,"bank":0,"cash":[],"gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"held":[],"delivered":10921}}
+transition 11619 {"uid":"bought.4","phase":"delivered","pending":{"actor":"You","what":"stake_keys"},"stage":"keys_offer","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 12819 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_night"},"stage":"over","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 13059 {"uid":"bought.4","phase":"delivered","pending":null,"stage":"over","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":13059}
+outcome {"crossed":false,"step":13240,"data":{"fold":10120,"buy":10121,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"takes":[{"tick":10416,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.3","stack.You.1"],"at":[-0.27051485931198826,0.749,0.34695548978831914],"left":0}],"next":11619,"serve":10693,"delivered":10921,"receipts":[{"uid":"bought.4","item":"hairspray","tick":10922}],"physical":[["bought.4","hairspray","table"]],"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":13059,"hand":2}],"bank":0,"total":800,"spent":170,"returned":0,"givenBack":[],"cash":[],"held":[],"past":[],"queue":[],"referee":[],"milestones":[{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":190,"Sal":130},"tick":11499,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":11619,"hand":2},{"kind":"keys_kept","tick":12819,"hand":2}]}}
+
+ ✓ |unit| tests/B16251/fold-price.test.ts > X then hairspray, both at home 28676ms
+stdout | tests/B16251/fold-price.test.ts > X then hairspray, settled short
+before X {"crossed":true,"step":10120,"data":{"fold":10120,"prompt":22,"x":"shortcut:5:1:1:22:turn:x","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.767,0.06618523289958117],null,true,"pile"]],"past":["stack.You.3"],"pot":12,"spent":150,"refusals":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9774,"hand":1}]}}
+after X {"crossed":true,"step":10121,"data":{"input":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"events":[{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":10120,"hand":1},{"kind":"turn_started","seat":"Sal","round":"after_draw","toCallStacks":2,"toCallDollars":20,"mayCheck":false,"mayBet":false,"mayRaise":true,"raisesLeft":2,"playersFirstTurnFacingABet":false,"tick":10120,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.767,0.06618523289958117],null,true,"pile"]],"past":["stack.You.3"],"credit":0,"pot":12,"pending":{"actor":"Sal","what":"turn"}}}
+Buy {"crossed":true,"step":10122,"data":{"buy":10121,"queue":[{"orderId":"order_4","uid":"bought.4","itemId":"hairspray","orderedAtTick":10121,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":10121,"behindTicks":1,"clockTick":10122}],"spent":150,"held":[],"events":[]}}
+transition 10122 {"uid":"bought.4","phase":"queued","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10293 {"uid":"bought.4","phase":"taking_payment","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+debit {"crossed":true,"step":10295,"data":{"tick":10294,"events":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.3293364503662102,0.743,0.284050283140596],null,true,"pile"]],"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10121}],"priceDue":"bought.4","pot":12}}
+transition 10294 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10295 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10296 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,["stack.You.3"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10416 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10596 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,["stack.You.1"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10716 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10896 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10993 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition 11042 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition 11142 {"uid":"bought.4","phase":"sliding","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition 11221 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 11262 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"push_pot"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 11652 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 11799 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"start_hand"},"stage":"none","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+next prompt {"crossed":true,"step":11920,"data":{"tick":11919,"pending":{"actor":"You","what":"stake_keys"},"hand":2,"stakeAvailable":true,"bank":0,"cash":[],"gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"held":[],"delivered":11221}}
+transition 11919 {"uid":"bought.4","phase":"delivered","pending":{"actor":"You","what":"stake_keys"},"stage":"keys_offer","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 13119 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_night"},"stage":"over","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 13359 {"uid":"bought.4","phase":"delivered","pending":null,"stage":"over","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":13359}
+outcome {"crossed":true,"step":13540,"data":{"fold":10120,"buy":10121,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"takes":[{"tick":10416,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.3"],"at":[-0.3293364503662102,0.743,0.284050283140596],"left":1},{"tick":10716,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":0}],"next":11919,"serve":10993,"delivered":11221,"receipts":[{"uid":"bought.4","item":"hairspray","tick":11222}],"physical":[["bought.4","hairspray","table"]],"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":13359,"hand":2}],"bank":0,"total":800,"spent":170,"returned":0,"givenBack":[],"cash":[],"held":[],"past":[],"queue":[],"referee":[],"milestones":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9774,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":190,"Sal":130},"tick":11799,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":11919,"hand":2},{"kind":"keys_kept","tick":13119,"hand":2}]}}
+
+ ✓ |unit| tests/B16251/fold-price.test.ts > X then hairspray, settled short 28571ms
+ ✓ |unit| tests/tools.mixsilent.test.ts > a line the talk started silent, in the list of playing sounds (voicesOf) > is no playing sound: it is listed apart, ends nothing on its key, and the mark is read on a line alone 3ms
+ ✓ |unit| tests/tools.mixsilent.test.ts > a line the talk started silent, in the mix (renderMix, mixerDuckOf) > lays nothing of it down: the mix is the mix without the row, sample for sample; its file is not asked for; no turn under a voice; skipped with its own reason 610ms
+ ✓ |unit| tests/tools.mixsilent.test.ts > a line the talk started silent, in the mix (renderMix, mixerDuckOf) > the same row without the mark is played whole and turns the plain sound down: a take whose lines were all ready is fully voiced 407ms
+stdout | tests/tools.mixsilent.test.ts > the night of B8628 made again: E2.05 not ready at its start, live, seed 1987, the list read > the talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one
+MEASURED: E2.05 talk 6592-6828 (236 ticks, silent; its file 315 ticks), row silent:true; next line A6.27 at 6840; before B8637 the mix laid E2.05 to tick 6907, 67 ticks over A6.27; now it lays none of it. The page's 109.87 s to 113.80 s are measures.
+
+ ✓ |unit| tests/tools.mixsilent.test.ts > the night of B8628 made again: E2.05 not ready at its start, live, seed 1987, the list read > the talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one 8223ms
+stdout | tests/B15549/crossed-price.test.ts > Sal collects both last tens for hairspray when one is a settled short offer
+B15549 Buy {"buy":10026,"offer":"stack.You.3","other":"stack.You.1","pot":12,"refusals":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9706,"hand":1}],"refunds":[{"seat":"Donnie","stacks":2,"dollars":20}]}
+B15549 change 10027 {"uid":"bought.4","orderId":"order_4","phase":"queued","paid":false,"pending":{"actor":"You","what":"turn"},"stage":"after_draw","cash":20,"pot":12,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"]}
+B15549 change 10047 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":false,"pending":{"actor":"You","what":"turn"},"stage":"after_draw","cash":20,"pot":12,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"]}
+B15549 debit {"tick":10048,"settled":["stack.You.3"],"toldStacks":1,"seenStacks":"stack.You.3","unsettledStacks":0,"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10026}],"priceDue":"bought.4","grips":[null,null],"events":["money_spent","line_said","player_all_in","stacks_returned","betting_round_ended"],"pending":{"actor":"Sal","what":"call_for_cards"}}
+B15549 change 10048 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"]}
+B15549 change 10049 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,2,"stack.You.1",null],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.1","stack.You.3"],"past":[]}
+B15549 change 10120 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,2,"stack.You.1",["stack.You.1"]],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.1","stack.You.3"],"past":[]}
+B15549 change 10240 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,1,null,null],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.3"],"past":[]}
+B15549 change 10241 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,1,"stack.You.3",null],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.3"],"past":[]}
+B15549 change 10420 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,1,"stack.You.3",["stack.You.3"]],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.3"],"past":[]}
+B15549 change 10540 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":[],"past":[]}
+B15549 change 10720 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":[],"past":[]}
+B15549 change 10805 {"uid":"bought.4","orderId":"order_4","phase":"reaching_under","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":[],"past":[],"serve":"reaching_under"}
+B15549 change 10840 {"uid":"bought.4","orderId":"order_4","phase":"reaching_under","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"You","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":[],"past":[],"serve":"reaching_under"}
+B15549 change 11006 {"uid":"bought.4","orderId":"order_4","phase":"sliding","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"You","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":[],"past":[],"serve":"sliding"}
+B15549 change 11085 {"uid":"bought.4","orderId":"order_4","phase":"delivered","paid":true,"pending":{"actor":"You","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":[],"past":[]}
+B15549 end {"tick":15427,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10048,"hand":1}],"allIn":[{"kind":"player_all_in","by":"spending","amountStacks":0,"firstTonight":true,"tick":10048,"hand":1}],"returned":[{"kind":"stacks_returned","seat":"Donnie","stacks":2,"dollars":20,"tick":10048,"hand":1}],"takes":[{"tick":10240,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10048,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":1},{"tick":10540,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10048,"things":["stack.You.3"],"at":[-0.3293364503662102,0.743,0.284050283140596],"left":0}],"firstServe":10805,"delivered":[{"uid":"bought.4","item":"hairspray","tick":11086}],"can":[["hairspray","table",[0.22,0.8275,0.13]]],"pending":{"actor":"You","what":"show"},"since":10840,"gate":{"level1TalkActive":false,"salDealing":false,"dealImminent":false,"salTakesMoney":false,"tableWaitsOnSal":false,"anteOwedDollars":0,"nightOver":false,"deferSpendToGame":true,"gameMoneySpent":[],"gameSpendRefused":false,"salServes":null,"gameStepDueInTicks":null,"handTakes":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false}},"held":[],"queue":[],"cash":[["stack.You.3","You","away",[0,0.743,-0.499],true,null,"gone"],["stack.You.1","You","away",[0,0.743,-0.499],true,null,"gone"]]}
+
+ ✓ |unit| tests/B15549/crossed-price.test.ts > Sal collects both last tens for hairspray when one is a settled short offer 33400ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > tracking loss on left and then the other hand leaves neither a phantom buzz nor a click 33ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > drop left: the other paid pair keeps cutting, then buzzes on skin 15ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > toggle left: the other paid pair keeps cutting, then buzzes on skin 9ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > leaving hair on the left does not end the other cut 9ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > switch from left to the other cutting pair on the same tick without restarting either loop 9ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > a fresh switch-on over already cut hair on the left cannot inherit the other cut 11ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > tracking loss on right and then the other hand leaves neither a phantom buzz nor a click 6ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > drop right: the other paid pair keeps cutting, then buzzes on skin 5ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > toggle right: the other paid pair keeps cutting, then buzzes on skin 6ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > leaving hair on the right does not end the other cut 6ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > switch from right to the other cutting pair on the same tick without restarting either loop 4ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > a fresh switch-on over already cut hair on the right cannot inherit the other cut 5ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > both dropped together stop once without clicks 4ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > new night ends both shared voices once 6ms
+ ✓ |unit| tests/clippers-dual/voices.test.ts > a still-held survivor stops at night end, not again on the next tick or the next night 8ms
+stdout | tests/tools.mix.test.ts > the list's loudness of beds and loops against the mixer's own measure (M31) > stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was
+M31, MEASURED on the shipped files of the first set: 22 pieces of beds and loops on the list; 15 numbers compared, 8 pieces with no loudness on the list (pour.stream, lighter.flame, tape.hiss, spray.stream, flare.burn, ext.blast, clip.buzz, clip.cut); the widest 0.04 dB apart (bed.room_tone, foldLufs against the fold: the list -40.4, the mixer -40.36); read over both channels: bed.room_tone (the list -37.2, the mixer -37.23).
+
+ ✓ |unit| tests/tools.mix.test.ts > the list's loudness of beds and loops against the mixer's own measure (M31) > stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was 1498ms
+ ✓ |unit| tests/tools.mix.test.ts > the mixer's band is the game's, row by row and source by source (B173) > gives the game's answer for every row of sound/sounds.json and every item of the list, from every source 190ms
+ ✓ |unit| tests/tools.mix.test.ts > the mixer's band is the game's, row by row and source by source (B173) > the tape's band is for the tape's rows on the radio's bus; a hand on the machine gets none 1ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > moves the original live player panner to the other bottle and tracks it without another row 135ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > hands off left to right inside the hold without a restart 4ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > hands off right to left inside the hold without a restart 2ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > keeps the pouring owner across overlap, then switches once when only the other runs 1ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > does not re-place the same bottle after a pause or take ownership from a sip 2ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > a short splash ends its own stream without pour.end 2ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > keeps the second vessel's glug at its glass and ends once 4ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > the first bottle's late short cue cannot consume the second bottle's end 1ms
+stdout | tests/B16277/motor.test.ts > starts the motor at the sole running second pair, not the first order on the felt
+{"start":1704,"side":"right","spare":[0.22,0.7565,0.16],"target":[0.3486984,0.1120885,0.8608688],"click":[0.3486984,0.1120885,0.8608688],"hook":"thing:bought.2","row":{"tick":1704,"action":"play","id":"clip.buzz","kind":"sound","at":[0.3486984,0.1120885,0.8608688],"source":"clippers","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.buzz","offsetTicks":0,"fadeTicks":0},"pan":[0.3486984,0.1120885,0.8608688]}
+
+ ✓ |unit| tests/B16277/motor.test.ts > starts the motor at the sole running second pair, not the first order on the felt 4436ms
+ ✓ |unit| tests/B16277/motor.test.ts > keeps the non-hand motor generic (scripted: false) 0ms
+ ✓ |unit| tests/B16277/motor.test.ts > keeps the non-hand motor generic (scripted: true) 0ms
+stdout | tests/both-extinguishers/owner.test.ts > left: a new squeeze extinguishes a flare struck on the transfer tick, even after empty aim
+{"first":"left","transfer":1806,"flareUntil":null,"burn":false}
+{"first":"left","pinA":1801,"pinB":1803,"start":1805,"transfer":1806,"release":1807,"got":[[1801,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1803,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1805,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1805,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1806,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1807,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1807,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: a partial press and overlap keep the old owner; only its release transfers the loop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1209,"release":1211,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1211,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1211,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: stale spare cannot take the loop or swallow the last stop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: broken spare cannot take the loop or swallow the last stop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: untracked spare cannot take the loop or swallow the last stop
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: a new squeeze extinguishes a flare struck on the transfer tick, even after empty aim 49ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: a partial press and overlap keep the old owner; only its release transfers the loop 19ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: stale spare cannot take the loop or swallow the last stop 12ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: broken spare cannot take the loop or swallow the last stop 9ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: untracked spare cannot take the loop or swallow the last stop 12ms
+stdout | tests/both-extinguishers/owner.test.ts > left: stale owner yields to the other working horn, not to a closed return
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: broken owner yields to the other working horn, not to a closed return
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > left: untracked owner yields to the other working horn, not to a closed return
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: a new squeeze extinguishes a flare struck on the transfer tick, even after empty aim
+{"first":"right","transfer":1806,"flareUntil":null,"burn":false}
+{"first":"right","pinA":1801,"pinB":1803,"start":1805,"transfer":1806,"release":1807,"got":[[1801,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1803,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1805,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1805,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1806,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1807,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1807,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: a partial press and overlap keep the old owner; only its release transfers the loop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1209,"release":1211,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1209,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1211,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1211,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: stale spare cannot take the loop or swallow the last stop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: broken spare cannot take the loop or swallow the last stop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: untracked spare cannot take the loop or swallow the last stop
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"release":1206,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.blast","stop","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1206,"ext.end","play",null,"thing:bought.2",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: stale owner yields to the other working horn, not to a closed return
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: broken owner yields to the other working horn, not to a closed return
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > right: untracked owner yields to the other working horn, not to a closed return
+{"first":"right","pinA":1201,"pinB":1203,"start":1205,"transfer":1207,"release":1209,"got":[[1201,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.2",[0.27,0.98,0.24]],[1207,"ext.blast","set","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1209,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/owner.test.ts > simultaneous first squeeze: left owns the tie even with right listed first
+{"first":"left","pinA":1201,"pinB":1203,"start":1205,"release":1207,"got":[[1201,"ext.pin","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1203,"ext.pin","play",null,"thing:bought.2",[0.27,0.98,0.24]],[1205,"ext.start","play",null,"thing:bought.1",[-0.27,0.98,0.24]],[1205,"ext.blast","play","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.blast","stop","ext.blast","thing:bought.1",[-0.27,0.98,0.24]],[1207,"ext.end","play",null,"thing:bought.1",[-0.27,0.98,0.24]]]}
+
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: stale owner yields to the other working horn, not to a closed return 8ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: broken owner yields to the other working horn, not to a closed return 6ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > left: untracked owner yields to the other working horn, not to a closed return 5ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: a new squeeze extinguishes a flare struck on the transfer tick, even after empty aim 9ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: a partial press and overlap keep the old owner; only its release transfers the loop 10ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: stale spare cannot take the loop or swallow the last stop 7ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: broken spare cannot take the loop or swallow the last stop 4ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: untracked spare cannot take the loop or swallow the last stop 5ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: stale owner yields to the other working horn, not to a closed return 6ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: broken owner yields to the other working horn, not to a closed return 6ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > right: untracked owner yields to the other working horn, not to a closed return 7ms
+ ✓ |unit| tests/both-extinguishers/owner.test.ts > simultaneous first squeeze: left owns the tie even with right listed first 8ms
+stdout | tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade
+pour.stream R-L shares 3,8,14,20,29,36 [
+  -0.7849573928117556,
+  0.858630734458157,
+  0.7733003311687346,
+  -0.8347036579915285,
+  0.8164089920180166,
+  0.8164089938678697
+] steady 8536187b8df3b6eecd033b11e536f37aee2abfe774cc016c97125cd49f8a9797 moving 0884fe4aa51498c24d72993ec3af53b19364f662118b65d42f76c41c22e9cdeb
+
+ ✓ |unit| tests/B16270/flow.test.ts > pour: moves on either side of the handoff, including the pour hold, and freezes the fade 613ms
+stdout | tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade
+ext.blast R-L shares 3,8,14,20,29,36 [
+  -0.6154229964649209,
+  0.7874863516803778,
+  0.6154229944152406,
+  -0.7583887982624777,
+  0.7368368642204496,
+  0.7368368665232364
+] steady 11b966991ba8fcd267f506ba8dd8fbe04f43e5fefa8fc523f55d324a07dc9540 moving fc9135b89e9f242f7a0cceb523f735500b0658bd59c1b02b234d9ca7f1005505
+
+ ✓ |unit| tests/B16270/flow.test.ts > pour: exact identity, no future position, bad slices hold, no other loop follows 3ms
+ ✓ |unit| tests/B16270/flow.test.ts > blast: moves on either side of the handoff, including the pour hold, and freezes the fade 562ms
+ ✓ |unit| tests/B16270/flow.test.ts > blast: exact identity, no future position, bad slices hold, no other loop follows 20ms
+stdout | tests/both-extinguishers/swap.test.ts > left to right: same-tick switch of primed horns, one keyed loop, final stop and thaw
+{"first":"left","second":"right","start":1203,"swap":1213,"release":1394,"rows":[[1203,"ext.start","play",-0.27],[1203,"ext.blast","play",-0.27],[1394,"ext.blast","stop",0.27],[1394,"ext.end","play",0.27]]}
+
+ ✓ |unit| tests/both-extinguishers/swap.test.ts > left to right: same-tick switch of primed horns, one keyed loop, final stop and thaw 113ms
+stdout | tests/both-extinguishers/swap.test.ts > right to left: same-tick switch of primed horns, one keyed loop, final stop and thaw
+{"first":"right","second":"left","start":1203,"swap":1213,"release":1394,"rows":[[1203,"ext.start","play",0.27],[1203,"ext.blast","play",0.27],[1394,"ext.blast","stop",-0.27],[1394,"ext.end","play",-0.27]]}
+
+ ✓ |unit| tests/both-extinguishers/swap.test.ts > right to left: same-tick switch of primed horns, one keyed loop, final stop and thaw 52ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > only after the accepted X, the confirmed ten starts its normal path home 316ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no credit 7ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no push 10ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no refusal 10ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: later prompt 17ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: other fold 16ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: refused X 22ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no X 9ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: left 18ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: right 8ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: new ID 6ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: stale reader 9ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: wrong count 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: unsettled 6ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: replaced 7ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: awake 8ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: pot 8ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: claimed 8ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: second stack 20ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: deal 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: stake 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: pay 6ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > five matched slots at the full deadline return the ten 300ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: later prompt 8ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: different round 6ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: no move 7ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: ten reclaimed 13ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: short input 7ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: input repeated 6ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: duplicate slot 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: duplicate ID 6ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: reader order 6ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: reader missing 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: stale dwell key 7ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: uncommitted 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: no timer 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: refused 4ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: gripped card 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: gripped fan 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: held 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: awake 5ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: face up 8ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: loose 4ms
+ ✓ |unit| tests/B16267/row-guards.test.ts > no physical return: behind 4ms
+stdout | tests/sound.pourmiss.test.ts > a pour that misses every glass > the whiskey tipped over no glass: the drink lands wet, no glass gains, and the sound is the stream and its end alone
+MEASURED night.later seed 1987: drink left the bottle on 251 ticks (492 to 742), landed wet on 251 ticks (492 to 742) on felt; sound rows: 492 play pour.stream; 757 stop pour.stream; 757 play pour.end
+
+ ✓ |unit| tests/sound.pourmiss.test.ts > a pour that misses every glass > the whiskey tipped over no glass: the drink lands wet, no glass gains, and the sound is the stream and its end alone 1878ms
+stdout | tests/both-extinguishers/cues.test.ts > left first: no loop edge on a same-tick switch, stop and tail only on final release
+{"first":"left","reverse":false,"a":[-0.27,0.98,0.24],"b":[0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[-0.27,0.98,0.24]],[1203,"ext.pin","play",[0.27,0.98,0.24]],[1205,"ext.start","play",[-0.27,0.98,0.24]],[1205,"ext.blast","play",[-0.27,0.98,0.24]],[1225,"ext.blast","stop",[0.27,0.98,0.24]],[1225,"ext.end","play",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > left first, reversed list=false: both pins and the initial and final edges use their own tank
+{"first":"left","reverse":false,"a":[-0.27,0.98,0.24],"b":[0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[-0.27,0.98,0.24]],[1203,"ext.pin","play",[0.27,0.98,0.24]],[1205,"ext.start","play",[-0.27,0.98,0.24]],[1205,"ext.blast","play",[-0.27,0.98,0.24]],[1225,"ext.blast","stop",[0.27,0.98,0.24]],[1225,"ext.end","play",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > left first, reversed list=true: both pins and the initial and final edges use their own tank
+{"first":"left","reverse":true,"a":[-0.27,0.98,0.24],"b":[0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[-0.27,0.98,0.24]],[1203,"ext.pin","play",[0.27,0.98,0.24]],[1205,"ext.start","play",[-0.27,0.98,0.24]],[1205,"ext.blast","play",[-0.27,0.98,0.24]],[1225,"ext.blast","stop",[0.27,0.98,0.24]],[1225,"ext.end","play",[0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > right first: no loop edge on a same-tick switch, stop and tail only on final release
+{"first":"right","reverse":false,"a":[0.27,0.98,0.24],"b":[-0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[0.27,0.98,0.24]],[1203,"ext.pin","play",[-0.27,0.98,0.24]],[1205,"ext.start","play",[0.27,0.98,0.24]],[1205,"ext.blast","play",[0.27,0.98,0.24]],[1225,"ext.blast","stop",[-0.27,0.98,0.24]],[1225,"ext.end","play",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > right first, reversed list=false: both pins and the initial and final edges use their own tank
+{"first":"right","reverse":false,"a":[0.27,0.98,0.24],"b":[-0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[0.27,0.98,0.24]],[1203,"ext.pin","play",[-0.27,0.98,0.24]],[1205,"ext.start","play",[0.27,0.98,0.24]],[1205,"ext.blast","play",[0.27,0.98,0.24]],[1225,"ext.blast","stop",[-0.27,0.98,0.24]],[1225,"ext.end","play",[-0.27,0.98,0.24]]]}
+
+stdout | tests/both-extinguishers/cues.test.ts > right first, reversed list=true: both pins and the initial and final edges use their own tank
+{"first":"right","reverse":true,"a":[0.27,0.98,0.24],"b":[-0.27,0.98,0.24],"swap":1215,"cues":[[1201,"ext.pin","play",[0.27,0.98,0.24]],[1203,"ext.pin","play",[-0.27,0.98,0.24]],[1205,"ext.start","play",[0.27,0.98,0.24]],[1205,"ext.blast","play",[0.27,0.98,0.24]],[1225,"ext.blast","stop",[-0.27,0.98,0.24]],[1225,"ext.end","play",[-0.27,0.98,0.24]]]}
+
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > left first: no loop edge on a same-tick switch, stop and tail only on final release 42ms
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > left first, reversed list=false: both pins and the initial and final edges use their own tank 17ms
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > left first, reversed list=true: both pins and the initial and final edges use their own tank 12ms
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > right first: no loop edge on a same-tick switch, stop and tail only on final release 14ms
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > right first, reversed list=false: both pins and the initial and final edges use their own tank 10ms
+ ✓ |unit| tests/both-extinguishers/cues.test.ts > right first, reversed list=true: both pins and the initial and final edges use their own tank 9ms
+
+ Test Files  21 passed (21)
+      Tests  238 passed (238)
+   Start at  11:23:09
+   Duration  180.59s (transform 4.02s, setup 0ms, import 15.64s, tests 161.49s, environment 2ms)
+
+2026-12-21T11:26:09,869299995+00:00
+vitest-exit 0
+clean

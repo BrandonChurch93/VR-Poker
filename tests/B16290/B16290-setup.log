@@ -1,0 +1,91 @@
+B16290 #1 120/240
+2026-12-21T11:22:09,974843682+00:00
+  PID  PGID
+13198 13196
+setup free 15822290944
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+init free 15822286848
+Initialized empty Git repository in /home/user/workspace/out/work/B16290/.git/
+fetch free 15822188544
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16287 -> FETCH_HEAD
+ * [new branch]      lead/join-b16287 -> origin/lead/join-b16287
+sparse free 15821398016
+checkout free 15821389824
+HEAD is now at a5cafe3 Return refused cash on a five-card fold and place the motor and flow sounds (B16287)
+a5cafe3f5b4ae578cb8ac774efe3182dc63be3f2
+8ff94b7304a1f567dd63456a6a474b8ec25b9c32
+bb8d190d1fb9e75cdea02b4c8dfb7ad86001c1fd
+M	README.md
+M	src/scenes/table/index.ts
+M	src/shop/items.ts
+A	tests/B16267/row-guards.test.ts
+A	tests/B16267/touch-fold.test.ts
+A	tests/B16270/flow.test.ts
+A	tests/B16277/motor.test.ts
+M	tools/mix.mjs
+deps free 15422529536
+v20.20.2
+10.8.2
+   3608 H
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+e2095c1760c6cdb02aae696baff10afb05942719c1d270bbcb5e806d2c63c977  tests/B16270/flow.test.ts
+100644 74959f52922167f5706ce9f9cdbadae3cae6c850 0	tests/B15549/crossed-price.test.ts
+100644 d2f3b1d422e4e06c23c1f5d2b5ac7c3c7971e21f 0	tests/B16251/fold-guards.test.ts
+100644 be24fbbf599f8cb05433e8808484bfd132402123 0	tests/B16251/fold-price.test.ts
+100644 fa3a9fbb610685201582b888efcfc13b6de13cf9 0	tests/B16267/row-guards.test.ts
+100644 d3aa9974bf70260f799f1e921455e97b66194669 0	tests/B16267/touch-fold.test.ts
+100644 546f6ebb62ce881bd4966215de43ab54319673cc 0	tests/B16270/flow.test.ts
+100644 d892b3a75427b11af6193b382c039d152b2009c5 0	tests/B16277/motor.test.ts
+100644 b361c970bea468afa83c09080fff58bc4af585da 0	tests/both-extinguishers/cues.test.ts
+100644 1f66cfcc12e2a2e9972fa55af4a8507e15f96200 0	tests/both-extinguishers/owner.test.ts
+100644 a9b0a74e8eaf2abb86c7f19e6d1d4b976176acaa 0	tests/both-extinguishers/swap.test.ts
+100644 e8d35c23bd5b816ad6fc34f79eaa9bf805f0640b 0	tests/clippers-dual/voices.test.ts
+100644 05af794cbe1575ebe54a58bf2c5f30d2e5317e76 0	tests/hands.moves.test.ts
+100644 77b49e9673c2ab603dd75477db122fae582d7ba4 0	tests/livesound.played.test.ts
+100644 874f31c75bb5bb3a96586f45c3463f4cb384b154 0	tests/livesound.playedshop.test.ts
+100644 ffa25c14bf29cc3cdb4b3c0eceba80e9ad35563e 0	tests/livesound.player.test.ts
+100644 6a04018ac8a0b59e38d70b55d40cdf590267e136 0	tests/sound.pour-space-b16107.test.ts
+100644 ec9ea13aae67c3c0f1f67cefa4d0ce9dc41f286b 0	tests/sound.pour.test.ts
+100644 beafe2fab8aae693d3d59e3401991e5bd01aaa64 0	tests/sound.pourmiss.test.ts
+100644 84fa910950b8a43fb408fb6e8e46cb1251a65b0c 0	tests/table.refusedhome.test.ts
+100644 1da50a60440420562d9dcfb4c0d647d40599e025 0	tests/tools.mix.test.ts
+100644 f013153174f865fc33d44a5c4c8cb3e81ed242c6 0	tests/tools.mixsilent.test.ts
+f19f695677d924dd1331307467317136858fe21a9d7e8c620267525dc29bd1a1  tests/B16267/row-guards.test.ts
+4da04094120f3ae43ffce8ee808371358dd4c2d5f861f5d19657afc2707b4766  tests/B16267/touch-fold.test.ts
+6bccc15c9c950aff97ab6556bfed907726fc8d364c49369f593692bac17fd9f2  tests/B16251/fold-guards.test.ts
+287218928d991529c5205ff149a8beea1bc7cfee03041115f7decbb8bbf4ddc6  tests/B16251/fold-price.test.ts
+d4e0cca8185fea72ae570c2b074e28abbae96c6acdee892b121faeb6ab5bbca5  tests/B15549/crossed-price.test.ts
+855a0d6663d35baf8352f6bb9eb944776fa3538ea61bf2f8e449242b17c4083d  tests/hands.moves.test.ts
+de502e5f37f57ed93b6f6679ec8aff2f3a3ae4ac32ee21b489d5e204ab102d0f  tests/table.refusedhome.test.ts
+47f966b0bed1c806dba96c928e6bc724de14f6a72b82f221a4f145fdd9d7018f  tests/B16277/motor.test.ts
+1efbb8862e57f9a77603791d418bac1c10b78ae508fdf2cfa77c44133cd3021c  tests/clippers-dual/voices.test.ts
+e2095c1760c6cdb02aae696baff10afb05942719c1d270bbcb5e806d2c63c977  tests/B16270/flow.test.ts
+93d804100997b7d6e4d37c77f3007eaffed35236b5654f52c20b419ec304a7f4  tests/both-extinguishers/owner.test.ts
+6d2a70d4203260ccde420580ae8c2e8d9583e28aefac3710d6a26a87e3239511  tests/both-extinguishers/swap.test.ts
+57df1e34da78fa2b0671437989e3a752316ed38ef95777dd94e5888e58c89650  tests/both-extinguishers/cues.test.ts
+661e0b20dfa101a88c3b63e53abd0045ae1bf3785439a8076c3d31b5d3cf0011  tests/sound.pour.test.ts
+4f589ce504b2f9edcc4c7cc14fcd419538bd9ba1efbe72e495b3ecf16887b481  tests/sound.pour-space-b16107.test.ts
+9e278073261714f98d1cb60f851dc0e1e643a75d6a592ebed31c55f60d598f4f  tests/sound.pourmiss.test.ts
+fbb264ae3db3ce068e5e310fc0a68325cd1fbef1e564e3ba18dda5a70f4050d5  tests/tools.mix.test.ts
+e508f0cc84cd35639b899701668d1b4deecd2f09ba58fc50f4393fbfb02c2e9b  tests/tools.mixsilent.test.ts
+8acef131c558fd5bece3c368070a51b33a0fedf10716975a0eb33cf468c8ade1  tests/livesound.player.test.ts
+00f768c2811fee08818b8877301a05528c5451d996746bd0dfe88c06fcde688e  tests/livesound.played.test.ts
+881376d46597d77792931e3e7b6f10b51d2df6a69ae8bc01a3acbb443e25a82c  tests/livesound.playedshop.test.ts
+done free 15418429440
+2026-12-21T11:22:21,372313390+00:00
