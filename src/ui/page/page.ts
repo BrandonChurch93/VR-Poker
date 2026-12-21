@@ -135,7 +135,10 @@ export const buildPage = (): PageHandle => {
     close.addEventListener("click", () => box.close());
     // A press on the dim around the card closes it, as Escape does.
     box.addEventListener("click", (e) => {
-      if (e.target === box) box.close();
+      if (e.target !== box) return;
+      // The backdrop and the card's own padding both target the dialog.
+      const { left, right, top, bottom } = box.getBoundingClientRect();
+      if (e.clientX < left || e.clientX >= right || e.clientY < top || e.clientY >= bottom) box.close();
     });
     document.body.append(box);
     return box;
