@@ -1,0 +1,98 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8201359360 17926443008  32% /
+ad68dc1a49ed0d6f7c9081bcf50c2502390a42c3
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace[39m
+
+[90mstdout[2m | tests/B16667/show.test.ts[2m > [22m[2man opponent turning a resting row sounds at the live middle card, not the stand-in seat
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+show [33m8702[39m Donnie [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m8818[39m You [33mtrue[39m [33m1[39m [ [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m ]
+show [33m8991[39m Sal [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m15741[39m Donnie [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m15879[39m You [33mtrue[39m [33m1[39m [ [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m ]
+show [33m15999[39m Sal [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m21050[39m Donnie [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m21274[39m Vince [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m21394[39m Sal [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m25913[39m Donnie [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m26033[39m Vince [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m26153[39m Sal [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m32390[39m Donnie [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m32492[39m You [33mtrue[39m [33m1[39m [ [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m ]
+show [33m32673[39m Vince [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m38095[39m Donnie [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m38172[39m You [33mtrue[39m [33m1[39m [ [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m ]
+show [33m38292[39m Sal [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m43644[39m Donnie [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m43800[39m You [33mtrue[39m [33m1[39m [ [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m ]
+show [33m43920[39m Vince [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m44040[39m Sal [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m48480[39m Donnie [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m48619[39m You [33mtrue[39m [33m1[39m [ [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m ]
+show [33m48739[39m Vince [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m48859[39m Sal [33mfalse[39m [33m1[39m [ [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m, [32m'fan'[39m ]
+show [33m52713[39m Donnie [33mtrue[39m [33m1[39m [ [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m, [32m'row'[39m ]
+{"tick":52713,"h":{"kind":"hand_shown","seat":"Donnie","handKind":"high_card","name":"king high","cards":[{"rank":7,"suit":"h"},{"rank":9,"suit":"s"},{"rank":13,"suit":"d"},{"rank":12,"suit":"h"},{"rank":10,"suit":"h"}],"tick":52713,"hand":9},"stage":"showdown","cards":[{"id":"card.22","kind":"card","p":[0.255,0.7404499999999999,-0.139],"q":[-0.7071067811865474,-4.3297802811774646e-17,0.7071067811865476,4.3297802811774664e-17],"v":[0,0,0],"w":[0,0,0],"asleep":true,"heldBy":null,"where":"table","owner":"Donnie","data":{"rest":0,"on":"felt","index":22,"rank":7,"suit":"h","faceUp":false,"spot":"row","seat":"Donnie","slot":0,"path":false,"pathT0":51968,"pathFly":13,"pathSlide":17,"fromX":-0.027,"fromY":0.7494499999999996,"fromZ":-0.367,"landX":0.20056589811409736,"landZ":-0.18301055046094256,"toX":0.255,"toZ":-0.139,"arc":0.06351683812043334,"fromYaw":0,"toYaw":-1.5707963267948963,"toFaceUp":false,"turns":-1,"pathThen":"","mvSeat":"Sal","mvKind":"deal","mvFirst":51938,"mvNth":0,"mvOf":3,"mvFx":-0.027,"mvFy":0.7494499999999996,"mvFz":-0.367,"mvFace":false,"mvAction":"deal the draw","mvVariant":6,"mvSince":51940,"mvUntil":52020,"mvArgs":"[\"Donnie\",3]","mvKnown":51940,"mvCut":52020}},{"id":"card.31","kind":"card","p":[0.255,0.7407499999999999,-0.11699999999999999],"q":[-0.7071067811865474,-4.3297802811774646e-17,0.7071067811865476,4.3297802811774664e-17],"v":[0,0,0],"w":[0,0,0],"asleep":true,"heldBy":null,"where":"table","owner":"Donnie","data":{"rest":0,"on":"felt","index":31,"rank":9,"suit":"s","faceUp":false,"spot":"row","seat":"Donnie","slot":1,"path":false,"pathT0":51974,"pathFly":13,"pathSlide":17,"fromX":-0.027,"fromY":0.7491499999999996,"fromZ":-0.367,"landX":0.20261990541658437,"landZ":-0.16343625406331172,"toX":0.255,"toZ":-0.11699999999999999,"arc":0.06522328603717337,"fromYaw":0,"toYaw":-1.5707963267948963,"toFaceUp":false,"turns":1,"pathThen":"","lastHitTick":43928,"lastHitOn":"glass.Vince","edge":"","headX":0.9573290969324099,"headZ":0.28900000028819456,"mvSeat":"Sal","mvKind":"deal","mvFirst":51938,"mvNth":1,"mvOf":3,"mvFx":-0.027,"mvFy":0.7491499999999996,"mvFz":-0.367,"mvFace":false,"mvAction":"deal the draw","mvVariant":6,"mvSince":51940,"mvUntil":52020,"mvArgs":"[\"Donnie\",3]","mvKnown":51940,"mvCut":52020}},{"id":"card.45","kind":"card","p":[0.255,0.74015,-0.095],"q":[-0.7071067811865474,-4.329780281177465e-17,0.7071067811865477,4.3297802811774677e-17],"v":[0,0,0],"w":[0,0,0],"asleep":true,"heldBy":null,"where":"table","owner":"Donnie","data":{"rest":6,"on":"felt","index":45,"rank":13,"suit":"d","faceUp":false,"spot":"row","seat":"Donnie","slot":2,"path":false,"pathT0":51402,"pathFly":13,"pathSlide":17,"fromX":0.1467,"fromY":0.9494,"fromZ":-0.3077,"landX":0.22323837595331592,"landZ":-0.1573794776983352,"toX":0.255,"toZ":-0.095,"arc":0.04864211221261448,"fromYaw":0,"toYaw":-1.5707963267948963,"toFaceUp":false,"turns":1,"pathThen":"","lastHitTick":36790,"lastHitOn":"glass.Vince","edge":"","waitX":-0.027,"waitY":0.7530499999999992,"waitZ":-0.367}},{"id":"card.42","kind":"card","p":[0.255,0.7410499999999999,-0.07300000000000001],"q":[-0.7071067811865474,-4.3297802811774646e-17,0.7071067811865476,4.3297802811774664e-17],"v":[0,0,0],"w":[0,0,0],"asleep":true,"heldBy":null,"where":"table","owner":"Donnie","data":{"rest":0,"on":"felt","index":42,"rank":12,"suit":"h","faceUp":false,"spot":"row","seat":"Donnie","slot":3,"path":false,"pathT0":51980,"pathFly":13,"pathSlide":17,"fromX":-0.027,"fromY":0.7488499999999997,"fromZ":-0.367,"landX":0.2065442371389444,"landZ":-0.12351771021684521,"toX":0.255,"toZ":-0.07300000000000001,"arc":0.06888582616669171,"fromYaw":0,"toYaw":-1.5707963267948963,"toFaceUp":false,"turns":1,"pathThen":"","lastHitTick":26041,"lastHitOn":"glass.Vince","edge":"","headX":0.9114949384613605,"headZ":0.4113112898515195,"mvSeat":"Sal","mvKind":"deal","mvFirst":51938,"mvNth":2,"mvOf":3,"mvFx":-0.027,"mvFy":0.7488499999999997,"mvFz":-0.367,"mvFace":false,"mvAction":"deal the draw","mvVariant":6,"mvSince":51940,"mvUntil":52020,"mvArgs":"[\"Donnie\",3]","mvKnown":51940,"mvCut":52020}},{"id":"card.34","kind":"card","p":[0.255,0.7404499999999999,-0.051000000000000004],"q":[-0.7071067811865474,-4.329780281177465e-17,0.7071067811865477,4.3297802811774677e-17],"v":[0,0,0],"w":[0,0,0],"asleep":true,"heldBy":null,"where":"table","owner":"Donnie","data":{"rest":6,"on":"felt","index":34,"rank":10,"suit":"h","faceUp":false,"spot":"row","seat":"Donnie","slot":4,"path":false,"pathT0":51503,"pathFly":13,"pathSlide":17,"fromX":0.1478,"fromY":0.9116,"fromZ":-0.3056,"landX":0.2278360099959307,"landZ":-0.11551447625966457,"toX":0.255,"toZ":-0.051000000000000004,"arc":0.05314976922996599,"fromYaw":0,"toYaw":-1.5707963267948963,"toFaceUp":false,"turns":1,"pathThen":"","waitX":-0.027,"waitY":0.7506499999999995,"waitZ":-0.367}}],"at":[0.255,0.74015,-0.095],"plays":[{"tick":52713,"action":"play","id":"cards.flip","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"seat:Donnie","gain":0.330688,"take":3,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"earlier":26}
+next [33m52715[39m [
+  [ [32m'card.22'[39m, [33m1[39m, [ [33m0.255[39m, [33m0.7539258087169824[39m, [33m-0.139[39m ] ],
+  [ [32m'card.31'[39m, [33m1[39m, [ [33m0.255[39m, [33m0.7539258087169824[39m, [33m-0.11699999999999999[39m ] ],
+  [ [32m'card.45'[39m, [33m1[39m, [ [33m0.255[39m, [33m0.7539258087169824[39m, [33m-0.095[39m ] ],
+  [ [32m'card.42'[39m, [33m1[39m, [ [33m0.255[39m, [33m0.7539258087169824[39m, [33m-0.07300000000000001[39m ] ],
+  [
+    [32m'card.34'[39m,
+    [33m1[39m,
+    [ [33m0.255[39m, [33m0.7539258087169824[39m, [33m-0.051000000000000004[39m ]
+  ]
+]
+
+ [31m×[39m tests/B16667/show.test.ts[2m > [22man opponent turning a resting row sounds at the live middle card, not the stand-in seat[33m 31652[2mms[22m[39m
+[31m   → expected [ { tick: 52713, …(12) } ] to match object [ { tick: 52713, …(3) } ]
+(9 matching properties omitted from actual)[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/B16667/show.test.ts[2m > [22man opponent turning a resting row sounds at the live middle card, not the stand-in seat
+[31m[1mAssertionError[22m: expected [ { tick: 52713, …(12) } ] to match object [ { tick: 52713, …(3) } ]
+(9 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[2m      "action": "play",[22m
+[2m      "at": [[22m
+[32m-       0.255,[39m
+[32m-       0.74015,[39m
+[32m-       -0.095,[39m
+[31m+       0.39999999999999997,[39m
+[31m+       0.74,[39m
+[31m+       0,[39m
+[2m      ],[22m
+[2m      "loop": false,[22m
+[2m      "tick": 52713,[22m
+[2m    },[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16667/show.test.ts:[2m72:21[22m[39m
+    [90m 70|[39m       }
+    [90m 71|[39m       expect(w.sound.events.slice(first).filter(r => r.id === "cards.f…
+    [90m 72|[39m       expect(plays).toMatchObject([{ tick, action: "play", loop: false…
+    [90m   |[39m                     [31m^[39m
+    [90m 73|[39m       found [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 74|[39m       [35mbreak[39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 15:53:27
+[2m   Duration [22m 36.17s[2m (transform 3.50s, setup 0ms, import 4.32s, tests 31.65s, environment 0ms)[22m
+
+
+real	0m36.749s
+user	0m47.715s
+sys	0m1.459s
+result=1
