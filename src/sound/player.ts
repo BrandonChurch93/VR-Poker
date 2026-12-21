@@ -1043,15 +1043,19 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     }
   };
 
-  const handle = (row: SoundEvent, world: Readonly<World>) => {
+  const handle = (row: SoundEvent, world: Readonly<World>, continued: boolean) => {
     if (reach.take(row, world)) return;
     if (row.action === "play") {
       if (cassette(row)) {
         interruptStatic();
         const now = audio.currentTime;
         const until = radioStart(row, now);
-        if (until > now && world.tick === row.tick + 1)
-          cassetteGate.set(row, { until, ticks: (until - now) * clock.tickHz });
+        // B15852: in a catch-up draw, the ticks before first sight were
+        // not decoder wait. Only newly appended rows can use that credit;
+        // a replay gets none. The actual audio deadline never moves.
+        const age = world.tick - row.tick - 1;
+        if (until > now && (age === 0 || (continued && age > 0 && age < clock.maxCatchUpTicks)))
+          cassetteGate.set(row, { until, ticks: age + (until - now) * clock.tickHz });
       }
       return play(row, world.tick);
     }
@@ -1288,13 +1292,14 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
         return;
       }
       watchGuard();
-      if (world.sound.events !== events || cursor > world.sound.events.length) {
+      const continued = world.sound.events === events && cursor <= world.sound.events.length;
+      if (!continued) {
         silence();
         events = world.sound.events;
         cursor = 0;
       }
       hear(world);
-      for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world);
+      for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world, continued);
       const under = reach.ready(world);
       if (under) play(under, world.tick);
       askRows(world);
