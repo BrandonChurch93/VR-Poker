@@ -1,0 +1,722 @@
+B16674 #3 candidate estimate 500/1000 s +2 GiB reserve 5 GiB
+2026-12-21T08:57:58,581758260-07:00
+7bf8476e1962bc974e06a40e182510330d70ed0d
+## agent/guide-B16674
+ M src/scenes/table/guide-lift.ts
+33e198212e7cccec4aea525d45dd9b4aaf2982606c05854250b166701a8890b3  tests/B16674/clock.test.ts
+1b133370a3777e19bb376ad574af85fe93b755631f0a308a1cd06c39424b9992  src/scenes/table/guide-lift.ts
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14791630848 11336171520  57% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16674/clock.test.ts tests/B16145/guide-lift.test.ts tests/B15339/bridge.test.ts tests/table.audio-and-events.test.ts tests/table.hand-arrives.test.ts tests/table.freeplace.test.ts tests/table.letgo.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/joined74
+
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > THE BAR, the roll: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched
+the roll: 120 let-goes; at rest 93 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 27 past the player's line (his bet or stake, left there); 8 were held inside a standing thing when let go; 65 fell by the table's physics from the hand; 93 went a computed way at some tick (6 of them over a standing thing, not on the felt); longest step 49.9 mm (bar 60); longest to rest 92 ticks
+
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > the roll let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+the roll: 24 let-goes; at rest 24 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (0 of them over a standing thing, not on the felt); longest step 49.9 mm (bar 60); longest to rest 74 ticks
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > a stack asked for a place at the player's glass (0.2, 0.3) is laid at the nearest free place beside it and no standing thing moves
+a stack asked for a place at the player's glass:
+  seed 1987: answer (0.1859, 0.2636), 39.00 mm from the asked place (by rays 39.00), 5.10 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place glass.You moved 6.00 mm
+  seed 2: answer (0.1859, 0.2636), 39.00 mm from the asked place (by rays 39.00), 5.10 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place glass.You moved 6.00 mm
+  seed 5: answer (0.1859, 0.2636), 39.00 mm from the asked place (by rays 39.00), 5.10 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place glass.You moved 6.00 mm
+  seed 9: answer (0.1859, 0.2636), 39.00 mm from the asked place (by rays 39.00), 5.10 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place glass.You moved 6.00 mm
+
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > THE BAR, the keys: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched
+the keys: 120 let-goes; at rest 91 at its home, 2 elsewhere on the felt 10 mm clear of every kept place, 27 past the player's line (his bet or stake, left there); 6 were held inside a standing thing when let go; 67 fell by the table's physics from the hand; 91 went a computed way at some tick (35 of them over a standing thing, not on the felt); longest step 53.1 mm (bar 60); longest to rest 108 ticks
+
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > the keys let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+the keys: 24 let-goes; at rest 24 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (0 of them over a standing thing, not on the felt); longest step 49.9 mm (bar 60); longest to rest 76 ticks
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > a stack asked for a place at the bottle (0.3, 0.2) is laid at the nearest free place beside it and no standing thing moves
+a stack asked for a place at the bottle:
+  seed 1987: answer (0.2147, 0.2346), 92.00 mm from the asked place (by rays 91.50), 5.08 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place whiskey_bottle moved 6.00 mm
+  seed 2: answer (0.2147, 0.2346), 92.00 mm from the asked place (by rays 91.50), 5.08 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place whiskey_bottle moved 6.00 mm
+  seed 5: answer (0.2147, 0.2346), 92.00 mm from the asked place (by rays 91.50), 5.08 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place whiskey_bottle moved 6.00 mm
+  seed 9: answer (0.2147, 0.2346), 92.00 mm from the asked place (by rays 91.50), 5.08 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place whiskey_bottle moved 6.00 mm
+
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > THE BAR, the house card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched
+MEASURED guide back the house card let go beside the bottle [0.27, 0.215], 0.42 m over the felt, 2.6 m/s left, up and forward, on its side { ticks: 91, fromHand: 15, returned: 1, atHome: true }
+the house card: 120 let-goes; at rest 120 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 7 were held inside a standing thing when let go; 17 fell by the table's physics from the hand; 120 went a computed way at some tick (6 of them over a standing thing, not on the felt); longest step 53.9 mm (bar 60); longest to rest 91 ticks
+
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > the house card let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+the house card: 24 let-goes; at rest 24 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (0 of them over a standing thing, not on the felt); longest step 50.0 mm (bar 60); longest to rest 77 ticks
+
+stdout | tests/table.hand-arrives.test.ts > the house card and the hands' two one-tick steps > step 2 of the hands' test: 0.96 m onto the far rail card, not a 17.84 m/s launch; it settles on the felt before coming back
+Far rail contact and return {
+  mostFlat: 0.31453418442888004,
+  most: 0.4337751438574826,
+  back: 1,
+  arrival: 47,
+  longest: 54.39369657905532
+}
+
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > THE BAR, the ranking card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched
+MEASURED guide back the ranking card let go over the ashtray [-0.15, 0.188], 0.28 m over the felt, 1.1 m/s forward and down, tipped 20 degrees { ticks: 76, fromHand: 16, returned: 1, atHome: true }
+the ranking card: 120 let-goes; at rest 120 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 6 were held inside a standing thing when let go; 12 fell by the table's physics from the hand; 120 went a computed way at some tick (4 of them over a standing thing, not on the felt); longest step 53.9 mm (bar 60); longest to rest 88 ticks
+
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > the ranking card let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+the ranking card: 24 let-goes; at rest 24 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (0 of them over a standing thing, not on the felt); longest step 49.9 mm (bar 60); longest to rest 73 ticks
+
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > THE BAR, the player's glass: 90 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched; never over 15 degrees from upright
+the player's glass: 90 let-goes; at rest 9 at its home, 81 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 6 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 90 went a computed way at some tick (0 of them over a standing thing, not on the felt); longest step 57.7 mm (bar 60); longest to rest 30 ticks; greatest lean after the let-go 0.00 degrees (bar 15); greatest turn on the let-go tick 90.0 degrees
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > a free place asked for is the answer itself; what lies flat and the fixed places do not bar it (a stack into the pot, a stack onto his other stacks, beside the roll that stands there); the house card does
+a stack asked onto his other stack's place: 14.75 mm from what stands there; the answer is 0.00 mm beside it and 14.75 mm clear
+a stack asked onto the house card's middle: answer 175.00 mm from it (by rays 174.50), 0.00 mm clear; laid there it lies 0.00 mm from the answer and the thing that moved the most moved 0.000 mm
+
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > the player's glass let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+the player's glass: 24 let-goes; at rest 0 at its home, 24 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (12 of them over a standing thing, not on the felt); longest step 50.0 mm (bar 60); longest to rest 53 ticks; greatest lean after the let-go 0.00 degrees (bar 15); greatest turn on the let-go tick 90.0 degrees
+
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the house card, with glass.You standing at [0.115,0.25] on its home, let go with no speed over [0.055,0.29], 0.029 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; glass.You not moved
+MEASURED the house card, glass.You on its home at [0.115, 0.250], let go over [0.055,0.29]: at rest at [0.055, 0.043], 0.248 m from its home, 0.247 m from where the hand let it go, after 66 ticks; longest step 9.7 mm
+
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the house card, with glass.You standing at [0.115,0.25] on its home, let go with no speed over [0.1,-0.05], 0.12 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; glass.You not moved
+MEASURED the house card, glass.You on its home at [0.115, 0.250], let go over [0.1,-0.05]: at rest at [0.005, 0.286], 0.000 m from its home, 0.349 m from where the hand let it go, after 63 ticks; longest step 51.4 mm
+
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the ranking card, with ashtray standing at [-0.13,0.154] on its home, let go with no speed over [0.077,0.058], 0.03 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; ashtray not moved
+MEASURED the ranking card, ashtray on its home at [-0.130, 0.154], let go over [0.077,0.058]: at rest at [0.190, 0.220], 0.199 m from its home, 0.198 m from where the hand let it go, after 28 ticks; longest step 48.0 mm
+
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the house card, with glass.You standing at [0.115,0.25] on its home, let go with no speed over [0,0], 0.05 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; glass.You not moved
+MEASURED the house card, glass.You on its home at [0.115, 0.250], let go over [0,0]: at rest at [0.000, 0.000], 0.286 m from its home, 0.000 m from where the hand let it go, after 17 ticks; longest step 14.0 mm
+
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the roll, with ashtray standing at [-0.172,0.292] on its home, let go with no speed over [0.1,0], 0.12 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; ashtray not moved
+MEASURED the roll, ashtray on its home at [-0.172, 0.292], let go over [0.1,0]: at rest at [0.100, 0.000], 0.394 m from its home, 0.000 m from where the hand let it go, after 15 ticks; longest step 21.1 mm
+
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the keys, with glass.Vince standing at [-0.39,0.2] on its home, let go with no speed over [0.1,0], 0.12 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; glass.Vince not moved
+MEASURED the keys, glass.Vince on its home at [-0.390, 0.200], let go over [0.1,0]: at rest at [0.100, 0.000], 0.529 m from its home, 0.000 m from where the hand let it go, after 17 ticks; longest step 23.3 mm
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the keys let go from a still hand at six places round Vince's head: one fall is played ahead in that tick, not the same fall six times
+MEASURED falls played ahead, the keys let go with no speed and no spin:
+  (-0.41, 1.55, 0.26): 1 in the let-go tick, at rest true on the table
+  (-0.39, 1.55, -0.10): 1 in the let-go tick, at rest true on the table
+  (-0.51, 1.00, 0.00): 1 in the let-go tick, at rest true on the table
+  (-0.48, 1.40, 0.05): 1 in the let-go tick, at rest true on the table
+  (-0.26, 1.55, 0.00): 1 in the let-go tick, at rest true on the table
+  (-0.54, 1.15, 0.04): 1 in the let-go tick, at rest true on the table
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a tick played ahead does not walk the whole list: the keys let go from a still hand at those six places, the pile's rule reads fewer things in a tick played ahead than the list holds
+MEASURED the things read by the pile's rule in the ticks played ahead, the keys let go with no speed and no spin:
+  (-0.41, 1.55, 0.26): 36 ticks played ahead, 66 walks (1.83 a tick) of 160 things in all: 4.4 a tick, 2.4 a walk; the list is 137 long
+  (-0.39, 1.55, -0.10): 38 ticks played ahead, 84 walks (2.21 a tick) of 1051 things in all: 27.7 a tick, 12.5 a walk; the list is 137 long
+  (-0.51, 1.00, 0.00): 23 ticks played ahead, 60 walks (2.61 a tick) of 153 things in all: 6.7 a tick, 2.5 a walk; the list is 137 long
+  (-0.48, 1.40, 0.05): 34 ticks played ahead, 71 walks (2.09 a tick) of 154 things in all: 4.5 a tick, 2.2 a walk; the list is 137 long
+  (-0.26, 1.55, 0.00): 37 ticks played ahead, 81 walks (2.19 a tick) of 804 things in all: 21.7 a tick, 9.9 a walk; the list is 137 long
+  (-0.54, 1.15, 0.04): 28 ticks played ahead, 37 walks (1.32 a tick) of 147 things in all: 5.3 a tick, 4.0 a walk; the list is 137 long
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a tick played ahead does not walk the whole list for an edge to come down on: the keys let go from a still hand at those six places, a falling piece's walk reads fewer things in a tick played ahead than the list holds
+MEASURED the things read for an edge to come down on in the ticks played ahead, the keys let go with no speed and no spin:
+  (-0.41, 1.55, 0.26): 36 ticks played ahead, 18 walks (0.50 a tick) of 155 things in all: 4.3 a tick; the list is 137 long
+  (-0.39, 1.55, -0.10): 38 ticks played ahead, 37 walks (0.97 a tick) of 241 things in all: 6.3 a tick; the list is 137 long
+  (-0.51, 1.00, 0.00): 23 ticks played ahead, 15 walks (0.65 a tick) of 168 things in all: 7.3 a tick; the list is 137 long
+  (-0.48, 1.40, 0.05): 34 ticks played ahead, 20 walks (0.59 a tick) of 155 things in all: 4.6 a tick; the list is 137 long
+  (-0.26, 1.55, 0.00): 37 ticks played ahead, 36 walks (0.97 a tick) of 237 things in all: 6.4 a tick; the list is 137 long
+  (-0.54, 1.15, 0.04): 28 ticks played ahead, 8 walks (0.29 a tick) of 155 things in all: 5.5 a tick; the list is 137 long
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the pile's rule, asked again at the place it was last asked at, does not look through the things again: the keys let go from a still hand at those six places
+MEASURED the pile's rule asked again at one place in the ticks played ahead, the keys let go with no speed and no spin:
+  (-0.41, 1.55, 0.26): 36 ticks played ahead, 66 walks, 64 of them asked at the place last asked at, 0 of those looked through the things again; 4.4 things a tick
+  (-0.39, 1.55, -0.10): 38 ticks played ahead, 84 walks, 51 of them asked at the place last asked at, 0 of those looked through the things again; 27.7 things a tick
+  (-0.51, 1.00, 0.00): 23 ticks played ahead, 60 walks, 58 of them asked at the place last asked at, 0 of those looked through the things again; 6.7 things a tick
+  (-0.48, 1.40, 0.05): 34 ticks played ahead, 71 walks, 69 of them asked at the place last asked at, 0 of those looked through the things again; 4.5 things a tick
+  (-0.26, 1.55, 0.00): 37 ticks played ahead, 81 walks, 51 of them asked at the place last asked at, 0 of those looked through the things again; 21.7 things a tick
+  (-0.54, 1.15, 0.04): 28 ticks played ahead, 37 walks, 35 of them asked at the place last asked at, 0 of those looked through the things again; 5.3 things a tick
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the fall's own rule works out how tall the thing is once a fall while it does not turn, and asks a standing thing's outline on fewer than one tick in ten: the keys let go from a still hand and from a hand 5 mm a tick down, at those six places
+MEASURED the fall's own rule in the ticks played ahead, the keys:
+  (-0.41, 1.55, 0.26), the hand still: 1 fall(s), 36 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.39, 1.55, -0.10), the hand still: 1 fall(s), 38 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.51, 1.00, 0.00), the hand still: 1 fall(s), 23 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.48, 1.40, 0.05), the hand still: 1 fall(s), 34 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.26, 1.55, 0.00), the hand still: 1 fall(s), 37 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.54, 1.15, 0.04), the hand still: 1 fall(s), 28 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick down: 6 fall(s), 215 ticks played ahead; how tall worked out 6 times, outlines asked 0 times
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick down: 1 fall(s), 50 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick down: 6 fall(s), 135 ticks played ahead; how tall worked out 6 times, outlines asked 0 times
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick down: 6 fall(s), 199 ticks played ahead; how tall worked out 6 times, outlines asked 0 times
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick down: 6 fall(s), 217 ticks played ahead; how tall worked out 6 times, outlines asked 0 times
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick down: 6 fall(s), 163 ticks played ahead; how tall worked out 6 times, outlines asked 0 times
+  in all: 37 falls, 1175 ticks, how tall 37 times, outlines 0 times
+
+stdout | tests/table.hand-arrives.test.ts > where the house card rests > let go anywhere over the rail, it slides onto the felt at SIM.railSlipSpeed and rests lying flat, the whole of it on the felt
+MEASURED the house card let go over the rail by the player's hand, 180 let-goes: 10 slid onto the felt at the slip speed, 170 went a computed way (B1295, 3)
+MEASURED the house card let go over the rail, 360 let-goes: the longest slide of a run that met nothing 0.190 m; 170 runs came to lie over a thing and slipped off it: the longest 0.404 m, at rest within 57 ticks of coming to lie over it (105 ticks from the let-go at the most, the fall and the rail's slide in them), the least gap to a thing at rest 3.00 mm
+
+ ❯  unit  tests/table.hand-arrives.test.ts (17 tests | 1 failed) 12726ms
+     ✓ states its numbers: the ease is slower than a tip, the push cap is far under a throw 2ms
+     ✓ eases each kind of thing out over several ticks, whatever the length of the hand's one-tick step, and tips nothing  6551ms
+     ✓ nothing a hand meets leaves faster than HAND.pushMostSpeed: a hand that chases the thing, and a hand that sweeps on  558ms
+     ✓ a hand already at a thing still pushes it at the hand's own speed, under the cap 13ms
+     ✓ step 1 of the hands' test: a hand at rest above the table is on the card 0.085 m away a tick later, which gave 5.07 m/s; now it is eased and stays near its place 11ms
+     ✓ step 2 of the hands' test: 0.96 m onto the far rail card, not a 17.84 m/s launch; it settles on the felt before coming back 86ms
+     ✓ lies at the start on the felt on the player's side, where the layout puts it (kit/13-SHOP.md, line 29) 3ms
+     ✓ let go anywhere over the rail, it slides onto the felt at SIM.railSlipSpeed and rests lying flat, the whole of it on the felt  4938ms
+     ✓ thrown at the rail it still ends lying on the felt, and a playing card, narrower than the rail, may lie on the rail as before 65ms
+     ✓ layAt asked for the rail, or for the felt's edge, lays the whole of it on the felt, asleep; every sleeper of that kind is off the rail 32ms
+     × thrown to the floor it comes back to its own spot on the felt, and at no tick of the way does it sleep on the rail 383ms
+     ✓ states its numbers 0ms
+     ✓ a steady sweep of four ticks or more leaves with the hand's own speed 24ms
+     ✓ one fast tick after a still hand is a quarter of a throw, not a whole one (it was the whole: 15 m/s) 4ms
+     ✓ a hand that jumps as it lets go gives no speed: 0.31 m, 0.96 m and 2.5 m in the tick (they gave 18 m/s) 22ms
+     ✓ a jump forgets what came before it, and the ticks after it count from standing still 10ms
+     ✓ the hands unit's own word of the real hand's speed (world.hands.more) is read the same way 18ms
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the fall's own rule works out the thing's reach once a fall while it does not turn: the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the middle and 20 mm a tick toward the middle; read twice on one seed, the 24 ends are the same both times
+MEASURED the reach in the fall's own rule in the ticks played ahead, the keys:
+  (-0.41, 1.55, 0.26), the hand still: 1 fall(s), 36 ticks played ahead; the reach worked out 1 times
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick down: 6 fall(s), 215 ticks played ahead; the reach worked out 6 times
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick toward the middle: 1 fall(s), 37 ticks played ahead; the reach worked out 1 times
+  (-0.41, 1.55, 0.26), the hand 20 mm a tick toward the middle: 1 fall(s), 66 ticks played ahead; the reach worked out 1 times
+  (-0.39, 1.55, -0.10), the hand still: 1 fall(s), 38 ticks played ahead; the reach worked out 1 times
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick down: 1 fall(s), 50 ticks played ahead; the reach worked out 1 times
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick toward the middle: 6 fall(s), 193 ticks played ahead; the reach worked out 6 times
+  (-0.39, 1.55, -0.10), the hand 20 mm a tick toward the middle: 1 fall(s), 42 ticks played ahead; the reach worked out 1 times
+  (-0.51, 1.00, 0.00), the hand still: 1 fall(s), 23 ticks played ahead; the reach worked out 1 times
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick down: 6 fall(s), 135 ticks played ahead; the reach worked out 6 times
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick toward the middle: 1 fall(s), 25 ticks played ahead; the reach worked out 1 times
+  (-0.51, 1.00, 0.00), the hand 20 mm a tick toward the middle: 6 fall(s), 116 ticks played ahead; the reach worked out 6 times
+  (-0.48, 1.40, 0.05), the hand still: 1 fall(s), 34 ticks played ahead; the reach worked out 1 times
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick down: 6 fall(s), 199 ticks played ahead; the reach worked out 6 times
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick toward the middle: 1 fall(s), 38 ticks played ahead; the reach worked out 1 times
+  (-0.48, 1.40, 0.05), the hand 20 mm a tick toward the middle: 1 fall(s), 39 ticks played ahead; the reach worked out 1 times
+  (-0.26, 1.55, 0.00), the hand still: 1 fall(s), 37 ticks played ahead; the reach worked out 1 times
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick down: 6 fall(s), 217 ticks played ahead; the reach worked out 6 times
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick toward the middle: 1 fall(s), 38 ticks played ahead; the reach worked out 1 times
+  (-0.26, 1.55, 0.00), the hand 20 mm a tick toward the middle: 1 fall(s), 42 ticks played ahead; the reach worked out 1 times
+  (-0.54, 1.15, 0.04), the hand still: 1 fall(s), 28 ticks played ahead; the reach worked out 1 times
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick down: 6 fall(s), 163 ticks played ahead; the reach worked out 6 times
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick toward the middle: 1 fall(s), 30 ticks played ahead; the reach worked out 1 times
+  (-0.54, 1.15, 0.04), the hand 20 mm a tick toward the middle: 3 fall(s), 70 ticks played ahead; the reach worked out 3 times
+  in all: 61 falls, 1911 ticks, the reach 61 times; the 24 ends' hash, read twice: -2081330042 and -2081330042
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the player's glass asked for a place at the bottle stands beside it; a die asked for a place in the ashtray lies beside it
+glass.You asked for the whiskey_bottle's middle: answer 95.00 mm from it (by rays 95.00), 10.00 mm clear
+dice.0 asked for the ashtray's middle: answer 83.00 mm from it (by rays 82.50), 5.05 mm clear
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a tick played ahead on which the thing can meet nothing is not stepped by the engine: of the ticks played ahead for the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the middle and 20 mm a tick toward the middle, fewer than half are the engine's, in all and at the let-go with the most ticks
+MEASURED the ticks played ahead that the engine stepped, the keys:
+  (-0.41, 1.55, 0.26), the hand still: 1 fall(s), 36 ticks played ahead, the engine's 14
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick down: 6 fall(s), 215 ticks played ahead, the engine's 86
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick toward the middle: 1 fall(s), 37 ticks played ahead, the engine's 15
+  (-0.41, 1.55, 0.26), the hand 20 mm a tick toward the middle: 1 fall(s), 66 ticks played ahead, the engine's 44
+  (-0.39, 1.55, -0.10), the hand still: 1 fall(s), 38 ticks played ahead, the engine's 16
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick down: 1 fall(s), 50 ticks played ahead, the engine's 29
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick toward the middle: 6 fall(s), 193 ticks played ahead, the engine's 61
+  (-0.39, 1.55, -0.10), the hand 20 mm a tick toward the middle: 1 fall(s), 42 ticks played ahead, the engine's 18
+  (-0.51, 1.00, 0.00), the hand still: 1 fall(s), 23 ticks played ahead, the engine's 14
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick down: 6 fall(s), 135 ticks played ahead, the engine's 82
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick toward the middle: 1 fall(s), 25 ticks played ahead, the engine's 16
+  (-0.51, 1.00, 0.00), the hand 20 mm a tick toward the middle: 6 fall(s), 116 ticks played ahead, the engine's 52
+  (-0.48, 1.40, 0.05), the hand still: 1 fall(s), 34 ticks played ahead, the engine's 15
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick down: 6 fall(s), 199 ticks played ahead, the engine's 87
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick toward the middle: 1 fall(s), 38 ticks played ahead, the engine's 19
+  (-0.48, 1.40, 0.05), the hand 20 mm a tick toward the middle: 1 fall(s), 39 ticks played ahead, the engine's 20
+  (-0.26, 1.55, 0.00), the hand still: 1 fall(s), 37 ticks played ahead, the engine's 15
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick down: 6 fall(s), 217 ticks played ahead, the engine's 88
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick toward the middle: 1 fall(s), 38 ticks played ahead, the engine's 15
+  (-0.26, 1.55, 0.00), the hand 20 mm a tick toward the middle: 1 fall(s), 42 ticks played ahead, the engine's 18
+  (-0.54, 1.15, 0.04), the hand still: 1 fall(s), 28 ticks played ahead, the engine's 9
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick down: 6 fall(s), 163 ticks played ahead, the engine's 52
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick toward the middle: 1 fall(s), 30 ticks played ahead, the engine's 16
+  (-0.54, 1.15, 0.04), the hand 20 mm a tick toward the middle: 3 fall(s), 70 ticks played ahead, the engine's 28
+  in all: 1911 ticks played ahead, the engine's 829; the most at (-0.26, 1.55, 0.00), the hand 5 mm a tick down: 217, the engine's 88
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan asked for its own row's middle: the row's middle when the row is free; with the player's glass standing in the row, another place, and laid there the glass moves 0 mm
+the fan asked for its own row's middle with the glass standing there: answer (-0.0000, 0.0590), 359.00 mm from the row's middle; laid there the row's middle lies 0.00 mm from the answer, the cards' least gap to a standing thing or a card of words 5.00 mm, the thing that moved the most moved 0.000 mm
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a ashtray asked for the row's middle is answered outside the row with 5 mm about it
+ashtray (ashtray) asked for the row's middle: the answer lies 255.0 mm from it, 70.08 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a beer_case asked for the row's middle is answered outside the row with 5 mm about it
+beer_case (beer_case) asked for the row's middle: the answer lies 415.0 mm from it, 270.02 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a bottle_opener asked for the row's middle is answered outside the row with 5 mm about it
+bottle_opener (bottle_opener) asked for the row's middle: the answer lies 184.0 mm from it, 24.62 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a cap asked for the row's middle is answered outside the row with 5 mm about it
+cap (caps.0) asked for the row's middle: the answer lies 63.0 mm from it, 5.05 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a card asked for the row's middle is answered outside the row with 5 mm about it
+card (card.0) asked for the row's middle: the answer lies 167.0 mm from it, 6.72 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a cigar_box asked for the row's middle is answered outside the row with 5 mm about it
+cigar_box (cigar_box) asked for the row's middle: the answer lies 386.0 mm from it, 270.01 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a cigar_cutter asked for the row's middle is answered outside the row with 5 mm about it
+cigar_cutter (cigar_cutter) asked for the row's middle: the answer lies 149.0 mm from it, 5.14 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a die asked for the row's middle is answered outside the row with 5 mm about it
+die (dice.0) asked for the row's middle: the answer lies 59.0 mm from it, 5.04 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a glass asked for the row's middle is answered outside the row with 5 mm about it
+glass (glass.You) asked for the row's middle: the answer lies 178.0 mm from it, 11.36 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a house_card asked for the row's middle is answered outside the row with 5 mm about it
+house_card (house_card) asked for the row's middle: the answer lies 118.0 mm from it, 10.99 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a keys asked for the row's middle is answered outside the row with 5 mm about it
+keys (keys) asked for the row's middle: the answer lies 208.0 mm from it, 46.94 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a lighter asked for the row's middle is answered outside the row with 5 mm about it
+lighter (lighter) asked for the row's middle: the answer lies 66.0 mm from it, 5.03 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a matchbook asked for the row's middle is answered outside the row with 5 mm about it
+matchbook (matchbook) asked for the row's middle: the answer lies 151.0 mm from it, 5.04 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a peanut_bowl asked for the row's middle is answered outside the row with 5 mm about it
+peanut_bowl (peanut_bowl) asked for the row's middle: the answer lies 245.0 mm from it, 65.94 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a ranking_card asked for the row's middle is answered outside the row with 5 mm about it
+ranking_card (ranking_card) asked for the row's middle: the answer lies 257.0 mm from it, 160.00 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a roll asked for the row's middle is answered outside the row with 5 mm about it
+roll (roll.Donnie.0) asked for the row's middle: the answer lies 169.0 mm from it, 10.22 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a stack asked for the row's middle is answered outside the row with 5 mm about it
+stack (stack.Donnie.0) asked for the row's middle: the answer lies 181.0 mm from it, 5.63 mm outside the row
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the fan's row is kept free (B1603, 4): a whiskey_bottle asked for the row's middle is answered outside the row with 5 mm about it
+whiskey_bottle (whiskey_bottle) asked for the row's middle: the answer lies 194.0 mm from it, 29.08 mm outside the row
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the keys' 24 let-goes end the same with the in-air sums off and on: where the keys are, asleep or not, on what, and by which rule, number for number
+MEASURED the keys' 24 let-goes with the in-air sums off and on: 1911 and 1911 ticks played ahead, the engine's 1911 and 829; the 24 ends' hash -2137146057 and -2137146057
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the house card can still bar the row where the flat of the hand has shoved it: within 5 mm of the row the fan is answered another place (B1606, 2)
+the house card at its place is 25.00 mm from the row; moved 21 mm toward the player (4.00 mm from the row) the fan asked for its row's middle is answered another place
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > a place not wholly on the felt is answered the nearest free place wholly on the felt (B1606, 3)
+stack 470 out: answer 29.0 mm off, farthest corner 515.8; stack 520 out: answer 77.0 mm off, farthest corner 515.9; stack 560 out: answer 117.0 mm off, farthest corner 515.9; stack 630 out: answer 187.0 mm off, farthest corner 516.0; stack 900 out: answer 457.0 mm off, farthest corner 516.0; die 470 out: answer 7.0 mm off, farthest corner 482.4; die 520 out: answer 15.0 mm off, farthest corner 515.8; die 560 out: answer 55.0 mm off, farthest corner 516.0; die 630 out: answer 125.0 mm off, farthest corner 515.9; die 900 out: answer 395.0 mm off, farthest corner 516.0; the stack laid at its answer for 520 out lies 0.00 mm from it, farthest corner 509.5 mm out (felt 517)
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the house card and the ranking card, laid 5.000 mm apart as the layout had them, asked over their own places are answered their own places (a tie is not under the bar)
+the house card at its place and the ranking card laid at (0.000, 0.166) lie 5.000000 mm apart
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > roll.You.0 asked over its own place is answered its own place, 0 mm off, while ashtray stands at its own home; with ashtray 1 mm off its home toward it, the 5 mm count
+roll.You.0 at its place, 4.30 mm from ashtray at its home: answered 0.00 mm off its place; with ashtray 1 mm off its home (3.31 mm apart): answered 7.00 mm off
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > ashtray asked over its own place is answered its own place, 0 mm off, while roll.You.0 stands at its own home; with roll.You.0 1 mm off its home toward it, the 5 mm count
+ashtray at its place, 4.30 mm from roll.You.0 at its home: answered 0.00 mm off its place; with roll.You.0 1 mm off its home (3.31 mm apart): answered 2.00 mm off
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > house_card asked over its own place is answered its own place, 0 mm off, while ranking_card stands at its own home; with ranking_card 1 mm off its home toward it, the 5 mm count
+house_card at its place, 5.00 mm from ranking_card at its home: answered 0.00 mm off its place; with ranking_card 1 mm off its home (4.00 mm apart): answered 7.00 mm off
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > ranking_card asked over its own place is answered its own place, 0 mm off, while house_card stands at its own home; with house_card 1 mm off its home toward it, the 5 mm count
+ranking_card at its place, 5.00 mm from house_card at its home: answered 0.00 mm off its place; with house_card 1 mm off its home (4.00 mm apart): answered 190.00 mm off
+
+stdout | tests/table.freeplace.test.ts > where the hand lays a thing down (B1545, 3) > the ranking card held near its own place is answered its own place, where release lays it turned as it lay; no other thing moves
+the ranking card held 90 degrees from its turn, 36.1 mm from its place: the answer lies 0.00 mm from its place; let go, it lies 0.00 mm from the answer, turned 0.00 degrees from its turn; the thing that moved the most () moved 0.000 mm
+
+stdout | tests/table.freeplace.test.ts > the call says where release lays the five let-go things (B1658, 1) > the player's glass over the middle of his row: laid at the answer it lies there to 1 mm and no other thing moves
+the player's glass over the middle of his row:
+  seed 1987: answer (0.1501, 0.3224), 178.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 2: answer (0.1501, 0.3224), 178.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 5: answer (0.1501, 0.3224), 178.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 9: answer (0.1501, 0.3224), 178.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+
+stdout | tests/table.freeplace.test.ts > the call says where release lays the five let-go things (B1658, 1) > the keys at (0.44, 0): laid at the answer it lies there to 1 mm and no other thing moves
+the keys at (0.44, 0):
+  seed 1987: answer (0.2414, 0.0368), 202.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 2: answer (0.2414, 0.0368), 202.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 5: answer (0.2414, 0.0368), 202.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 9: answer (0.2414, 0.0368), 202.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a tick the in-air sums take is the engine's tick to the last bit, and a tick they do not take is left untouched: the keys, the roll and the house card at 6,000 places over the table with speeds to 3.3 m/s and spins to 12 rad/s
+MEASURED the in-air sums against the engine's tick: keys: taken 1448 of 2,000; roll: taken 1471 of 2,000; house_card: taken 1456 of 2,000; in all taken 4375, left to the engine 1625; of those taken, differing from the engine's tick in any number 0; of those left, changed 0
+
+stdout | tests/table.freeplace.test.ts > the call says where release lays the five let-go things (B1658, 1) > the player's roll at (0.44, 0): laid at the answer it lies there to 1 mm and no other thing moves
+the player's roll at (0.44, 0):
+  seed 1987: answer (0.2537, 0.0249), 188.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 2: answer (0.2537, 0.0249), 188.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 5: answer (0.2537, 0.0249), 188.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 9: answer (0.2537, 0.0249), 188.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+
+stdout | tests/table.freeplace.test.ts > the call says where release lays the five let-go things (B1658, 1) > the player's glass asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves
+the player's glass, 16 asked places: the answer lies 285.00 mm from the asked place at the most; laid at the answer it lies 0.00 mm from it at the most (asked (0.401, 0.124)); another thing moved 0.000 mm at the most
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a falling piece of a fall played ahead walks the standing things near it for an edge, not all of them: the keys let go from a still hand, from a hand 5 mm a tick down and from a hand 20 mm a tick toward the middle, at those six places, fewer things read in a tick played ahead than stand on the table
+MEASURED the things read for an edge to come down on in the ticks played ahead, the keys:
+  (-0.41, 1.55, 0.26), the hand still: 36 ticks played ahead, 18 walks (0.50 a tick) of 155 things in all: 4.3 a tick; 18 things stand
+  (-0.39, 1.55, -0.10), the hand still: 38 ticks played ahead, 37 walks (0.97 a tick) of 241 things in all: 6.3 a tick; 18 things stand
+  (-0.51, 1.00, 0.00), the hand still: 23 ticks played ahead, 15 walks (0.65 a tick) of 168 things in all: 7.3 a tick; 18 things stand
+  (-0.48, 1.40, 0.05), the hand still: 34 ticks played ahead, 20 walks (0.59 a tick) of 155 things in all: 4.6 a tick; 18 things stand
+  (-0.26, 1.55, 0.00), the hand still: 37 ticks played ahead, 36 walks (0.97 a tick) of 237 things in all: 6.4 a tick; 18 things stand
+  (-0.54, 1.15, 0.04), the hand still: 28 ticks played ahead, 8 walks (0.29 a tick) of 155 things in all: 5.5 a tick; 18 things stand
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick down: 215 ticks played ahead, 109 walks (0.51 a tick) of 930 things in all: 4.3 a tick; 18 things stand
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick down: 50 ticks played ahead, 45 walks (0.90 a tick) of 257 things in all: 5.1 a tick; 18 things stand
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick down: 135 ticks played ahead, 88 walks (0.65 a tick) of 1006 things in all: 7.5 a tick; 18 things stand
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick down: 199 ticks played ahead, 112 walks (0.56 a tick) of 930 things in all: 4.7 a tick; 18 things stand
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick down: 217 ticks played ahead, 211 walks (0.97 a tick) of 1415 things in all: 6.5 a tick; 18 things stand
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick down: 163 ticks played ahead, 41 walks (0.25 a tick) of 930 things in all: 5.7 a tick; 18 things stand
+  (-0.41, 1.55, 0.26), the hand 20 mm a tick toward the middle: 66 ticks played ahead, 21 walks (0.32 a tick) of 209 things in all: 3.2 a tick; 18 things stand
+  (-0.39, 1.55, -0.10), the hand 20 mm a tick toward the middle: 42 ticks played ahead, 13 walks (0.31 a tick) of 173 things in all: 4.1 a tick; 18 things stand
+  (-0.51, 1.00, 0.00), the hand 20 mm a tick toward the middle: 116 ticks played ahead, 60 walks (0.52 a tick) of 970 things in all: 8.4 a tick; 18 things stand
+  (-0.48, 1.40, 0.05), the hand 20 mm a tick toward the middle: 39 ticks played ahead, 21 walks (0.54 a tick) of 203 things in all: 5.2 a tick; 18 things stand
+  (-0.26, 1.55, 0.00), the hand 20 mm a tick toward the middle: 42 ticks played ahead, 13 walks (0.31 a tick) of 173 things in all: 4.1 a tick; 18 things stand
+  (-0.54, 1.15, 0.04), the hand 20 mm a tick toward the middle: 70 ticks played ahead, 50 walks (0.71 a tick) of 531 things in all: 7.6 a tick; 18 things stand
+  in all 1550 ticks; things read in a tick, the least 3.2, the most 8.4; the fewest things that stand 18
+
+stdout | tests/table.freeplace.test.ts > the call says where release lays the five let-go things (B1658, 1) > the player's roll asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves
+the player's roll, 16 asked places: the answer lies 141.00 mm from the asked place at the most; laid at the answer it lies 0.00 mm from it at the most (asked (0.401, 0.124)); another thing moved 0.000 mm at the most
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the pile's rule works out a lying thing's turn only where the place is no farther from its middle than its corner: the keys let go from a hand 5 mm and 20 mm a tick toward the middle at those six places, the turn worked out for fewer than half the outlines asked in that tick
+MEASURED the lying things' outlines asked in the tick the keys are let go:
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick toward the middle: 37 ticks played ahead; outlines asked 408 (11.0 a tick), the turn worked out 22
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick toward the middle: 193 ticks played ahead; outlines asked 976 (5.1 a tick), the turn worked out 49
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick toward the middle: 25 ticks played ahead; outlines asked 256 (10.2 a tick), the turn worked out 166
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick toward the middle: 38 ticks played ahead; outlines asked 543 (14.3 a tick), the turn worked out 305
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick toward the middle: 38 ticks played ahead; outlines asked 42 (1.1 a tick), the turn worked out 0
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick toward the middle: 30 ticks played ahead; outlines asked 294 (9.8 a tick), the turn worked out 228
+  (-0.41, 1.55, 0.26), the hand 20 mm a tick toward the middle: 66 ticks played ahead; outlines asked 219 (3.3 a tick), the turn worked out 45
+  (-0.39, 1.55, -0.10), the hand 20 mm a tick toward the middle: 42 ticks played ahead; outlines asked 18 (0.4 a tick), the turn worked out 0
+  (-0.51, 1.00, 0.00), the hand 20 mm a tick toward the middle: 116 ticks played ahead; outlines asked 637 (5.5 a tick), the turn worked out 29
+  (-0.48, 1.40, 0.05), the hand 20 mm a tick toward the middle: 39 ticks played ahead; outlines asked 68 (1.7 a tick), the turn worked out 48
+  (-0.26, 1.55, 0.00), the hand 20 mm a tick toward the middle: 42 ticks played ahead; outlines asked 42 (1.0 a tick), the turn worked out 0
+  (-0.54, 1.15, 0.04), the hand 20 mm a tick toward the middle: 70 ticks played ahead; outlines asked 912 (13.0 a tick), the turn worked out 324
+  in all: outlines asked 4415, the turn worked out 1216 (28 in 100)
+
+stdout | tests/table.freeplace.test.ts > the call says where release lays the five let-go things (B1658, 1) > the keys asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves
+the keys, 16 asked places: the answer lies 305.00 mm from the asked place at the most; laid at the answer it lies 0.00 mm from it at the most (asked (0.401, 0.124)); another thing moved 0.000 mm at the most
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a lying box's outline holds a place or not as the turn worked out says, at every place asked: seven kinds of box at 41 turns, over a grid of 5 mm about each and at its four corners, a hair inside and a hair outside each
+MEASURED a lying box's outline against the turn worked out: 942795 places asked (10332 of them at a corner or a hair from one), 125032 held; 0 differ
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the pile's rule gives the same number from the things near as from the whole list, to the last bit: five things on a night with every seat's cards lying, walked over the felt in steps of 7 mm and in leaps, at six heights a place
+MEASURED the pile's rule, the things near against the whole list:
+  keys: 1632 asked, 151 with something under, 0 differ
+  glass: 1632 asked, 151 with something under, 0 differ
+  card: 1632 asked, 110 with something under, 0 differ
+  house_card: 1632 asked, 78 with something under, 0 differ
+  ranking_card: 1632 asked, 92 with something under, 0 differ
+  things read: 1117920 from the whole list, 106934 from the things near
+
+stdout | tests/table.freeplace.test.ts > the call says where release lays the five let-go things (B1658, 1) > the house card asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves
+the house card, 16 asked places: the answer lies 565.00 mm from the asked place at the most; laid at the answer it lies 0.00 mm from it at the most (asked (0.250, 0.000)); another thing moved 0.000 mm at the most
+the house card: 8 returns, 8 kept in place; latest arrival 54 ticks after rest, greatest step 55.200 mm
+
+stdout | tests/table.freeplace.test.ts > the call says where release lays the five let-go things (B1658, 1) > the ranking card asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves
+the ranking card, 16 asked places: the answer lies 576.00 mm from the asked place at the most; laid at the answer it lies 0.00 mm from it at the most (asked (0.196, 0.371)); another thing moved 0.000 mm at the most
+the ranking card: 8 returns, 8 kept in place; latest arrival 50 ticks after rest, greatest step 52.987 mm
+
+stdout | tests/table.freeplace.test.ts > the call says where release lays the five let-go things (B1658, 1) > a place asked within 1 mm of home is home: each of the five asked 0.66 mm from its own place is answered its own place, 0 mm off
+asked within 1 mm of home:
+  seed 1987, the player's glass: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 1987, the player's roll: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 1987, the keys: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 1987, the house card: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 1987, the ranking card: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 5, the player's glass: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 5, the player's roll: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 5, the keys: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 5, the house card: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 5, the ranking card: asked 0.66 mm from its place, answered 0.00 mm from its place
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the keys beside Donnie's piles, seed 2: asked for (0.44, 0) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it
+the keys beside Donnie's piles, seed 2, asked (0.44, 0), MEASURED:
+  with no margin: answer (0.2414, 0.0368), 202.00 mm from the asked place; let go at it and at 8 points 10 mm about it, it lies 0.0, 661.8, 657.3, 0.0, 0.0, 0.0, 647.1, 654.7, 660.8 mm from where it was let go (5 of 9 do not stay)
+  with 10 mm: answer (0.2312, 0.0471), 214.00 mm from the asked place; it lies 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000 mm from where it was let go (0 of 9 do not stay)
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a fall stepped alone comes out the same, tick for tick and to the last bit, read from the things near as from the whole list: the keys, a die, the player's glass, a card and the house card dropped over every standing thing's rim and over the felt between, on a night with every seat's cards lying
+MEASURED falls stepped alone, the things near against the whole list (19 things stand):
+  keys: 5487 ticks, 807 of them stopped on a standing thing's edge, 0 falls differ
+  die: 6621 ticks, 243 of them stopped on a standing thing's edge, 0 falls differ
+  glass: 5439 ticks, 716 of them stopped on a standing thing's edge, 0 falls differ
+  card: 4942 ticks, 699 of them stopped on a standing thing's edge, 0 falls differ
+  house_card: 9404 ticks, 1194 of them stopped on a standing thing's edge, 0 falls differ
+  620 falls, 54 end with something flat under them; things read: 27015989 from the whole list, 1227992 from the things near
+
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > THE TRIAL (LET_GO_TRIAL.spread, off in the night): the keys let go from a hand going 5 mm a tick down at those six places: no tick plays more than one fall ahead; while a fall is owed the keys do not move, for no more than five ticks; they end where they end with the trial off
+MEASURED the six falls spread over the ticks that follow (a trial, off in the night), the keys:
+  (-0.41, 1.55, 0.26): off 6 in the let-go tick; on 1 in it and at most 1 in a tick after, a fall owed over 5 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+  (-0.39, 1.55, -0.10): off 1 in the let-go tick; on 1 in it and at most 0 in a tick after, a fall owed over 0 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+  (-0.51, 1.00, 0.00): off 6 in the let-go tick; on 1 in it and at most 1 in a tick after, a fall owed over 5 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+  (-0.48, 1.40, 0.05): off 6 in the let-go tick; on 1 in it and at most 1 in a tick after, a fall owed over 5 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+  (-0.26, 1.55, 0.00): off 6 in the let-go tick; on 1 in it and at most 1 in a tick after, a fall owed over 5 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+  (-0.54, 1.15, 0.04): off 6 in the let-go tick; on 1 in it and at most 1 in a tick after, a fall owed over 5 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the keys beside Donnie's piles, seed 2: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)
+the keys beside Donnie's piles, seed 2, asked (0.44, 0) with 10 mm, MEASURED: the call answers (0.2312, 0.0471), 214.00 mm from the asked place; the nearest by the 5 mm grid is (0.2300, 0.0500), 215.87 mm from the asked place (29 places let go at); the answer is -1.87 mm farther from the asked place than it (place to place 3.16 mm, which holds no bar)
+
+stdout | tests/table.letgo.test.ts > the search for a free place on the felt (B3172, 3) > a search works out the distance of no more cells than the square that holds the circle from the asked place to the place it gives, a cell wider on each side
+MEASURED the search for a free place, 828 searches (787 gave a place): 852 cells a search that gave a place, the most 7280; over the square: 0
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the keys beside Donnie's piles, seed 2: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)
+the keys beside Donnie's piles, seed 2: freePlaceNear with 10 mm, answer 214.00 mm from the asked place: 214 rings gone out over, 109 places read. 100 calls, MEASURED in Node beside whatever else the machine runs: first 8.44 ms, worst 15.35 ms, median 0.82 ms, least 0.75 ms. Headset: UNKNOWN. (The stroke's bar of B1732 (3) is 2.0 ms; no ms is held here, where other files run beside this one.)
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the keys beside Donnie's piles, seed 1987: asked for (0.44, 0) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it
+the keys beside Donnie's piles, seed 1987, asked (0.44, 0), MEASURED:
+  with no margin: answer (0.2414, 0.0368), 202.00 mm from the asked place; let go at it and at 8 points 10 mm about it, it lies 0.0, 661.8, 657.3, 0.0, 0.0, 0.0, 647.1, 654.7, 660.8 mm from where it was let go (5 of 9 do not stay)
+  with 10 mm: answer (0.2312, 0.0471), 214.00 mm from the asked place; it lies 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000 mm from where it was let go (0 of 9 do not stay)
+
+stdout | tests/table.letgo.test.ts > the search for a free place on the felt (B3172, 3) > a cell that lies well in a thing is found taken with no gap between two outlines worked out: over those searches, by kind, the gaps worked out are fewer than half the cells asked
+MEASURED the search's walk, the gaps between two outlines worked out:
+  glass: 207 searches, 69253 cells asked (334.6 a search), 16763 gaps worked out (81.0 a search, 24 to 100 cells)
+  keys: 207 searches, 74536 cells asked (360.1 a search), 17704 gaps worked out (85.5 a search, 24 to 100 cells)
+  roll: 207 searches, 43842 cells asked (211.8 a search), 11281 gaps worked out (54.5 a search, 26 to 100 cells)
+  house_card: 207 searches, 241377 cells asked (1166.1 a search), 117321 gaps worked out (566.8 a search, 49 to 100 cells)
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the keys beside Donnie's piles, seed 1987: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)
+the keys beside Donnie's piles, seed 1987, asked (0.44, 0) with 10 mm, MEASURED: the call answers (0.2312, 0.0471), 214.00 mm from the asked place; the nearest by the 5 mm grid is (0.2300, 0.0500), 215.87 mm from the asked place (29 places let go at); the answer is -1.87 mm farther from the asked place than it (place to place 3.16 mm, which holds no bar)
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the keys beside Donnie's piles, seed 1987: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)
+the keys beside Donnie's piles, seed 1987: freePlaceNear with 10 mm, answer 214.00 mm from the asked place: 214 rings gone out over, 109 places read. 100 calls, MEASURED in Node beside whatever else the machine runs: first 0.80 ms, worst 5.31 ms, median 0.76 ms, least 0.73 ms. Headset: UNKNOWN. (The stroke's bar of B1732 (3) is 2.0 ms; no ms is held here, where other files run beside this one.)
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the player's roll at the bottle, seed 2: asked for (0.3, 0.2) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it
+the player's roll at the bottle, seed 2, asked (0.3, 0.2), MEASURED:
+  with no margin: answer (0.2415, 0.2206), 62.00 mm from the asked place; let go at it and at 8 points 10 mm about it, it lies 0.0, 422.6, 418.6, 0.0, 0.0, 0.0, 0.0, 414.6, 421.0 mm from where it was let go (4 of 9 do not stay)
+  with 10 mm: answer (0.2318, 0.2231), 72.00 mm from the asked place; it lies 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000 mm from where it was let go (0 of 9 do not stay)
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the player's roll at the bottle, seed 2: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)
+the player's roll at the bottle, seed 2, asked (0.3, 0.2) with 10 mm, MEASURED: the call answers (0.2318, 0.2231), 72.00 mm from the asked place; the nearest by the 5 mm grid is (0.2300, 0.1850), 71.59 mm from the asked place (11 places let go at); the answer is 0.41 mm farther from the asked place than it (place to place 38.10 mm, which holds no bar)
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the player's roll at the bottle, seed 2: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)
+the player's roll at the bottle, seed 2: freePlaceNear with 10 mm, answer 72.00 mm from the asked place: 72 rings gone out over, 14 places read. 100 calls, MEASURED in Node beside whatever else the machine runs: first 0.33 ms, worst 3.35 ms, median 0.26 ms, least 0.24 ms. Headset: UNKNOWN. (The stroke's bar of B1732 (3) is 2.0 ms; no ms is held here, where other files run beside this one.)
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the player's roll at the bottle, seed 1987: asked for (0.3, 0.2) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it
+the player's roll at the bottle, seed 1987, asked (0.3, 0.2), MEASURED:
+  with no margin: answer (0.2415, 0.2206), 62.00 mm from the asked place; let go at it and at 8 points 10 mm about it, it lies 0.0, 422.6, 418.6, 0.0, 0.0, 0.0, 0.0, 414.6, 421.0 mm from where it was let go (4 of 9 do not stay)
+  with 10 mm: answer (0.2318, 0.2231), 72.00 mm from the asked place; it lies 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000 mm from where it was let go (0 of 9 do not stay)
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the player's roll at the bottle, seed 1987: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)
+the player's roll at the bottle, seed 1987, asked (0.3, 0.2) with 10 mm, MEASURED: the call answers (0.2318, 0.2231), 72.00 mm from the asked place; the nearest by the 5 mm grid is (0.2300, 0.1850), 71.59 mm from the asked place (11 places let go at); the answer is 0.41 mm farther from the asked place than it (place to place 38.10 mm, which holds no bar)
+
+stdout | tests/table.freeplace.test.ts > a place with room about it for a thing that will be sent (B1711, 2) > the player's roll at the bottle, seed 1987: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)
+the player's roll at the bottle, seed 1987: freePlaceNear with 10 mm, answer 72.00 mm from the asked place: 72 rings gone out over, 14 places read. 100 calls, MEASURED in Node beside whatever else the machine runs: first 0.33 ms, worst 0.41 ms, median 0.27 ms, least 0.26 ms. Headset: UNKNOWN. (The stroke's bar of B1732 (3) is 2.0 ms; no ms is held here, where other files run beside this one.)
+
+stdout | tests/table.letgo.test.ts > the search for a free place on the felt (B3172, 3) > every one of those searches gives the place the whole grid laid out and put in order gives, to the last bit, or none where it gives none
+MEASURED the search in rings against the whole grid in order: 864 searches, 53 with no place by either, 0 differ
+
+stdout | tests/table.letgo.test.ts > the search for a free place on the felt (B3172, 3) > a search asks its caller's rule (`may`) of no cell that is not free: the rule can be dear (a man's head read down a whole leg), the gap to the things is not
+MEASURED the cells a search asks its caller's rule of: 276 searches, 700 cells asked, 0 of them not free
+
+ ✓  unit  tests/table.letgo.test.ts (37 tests) 27106ms
+     ✓ the five things are on the table at the start of a night, each with a home  609ms
+     ✓ THE BAR, the roll: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  2265ms
+     ✓ the roll let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick  324ms
+     ✓ THE BAR, the keys: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  1743ms
+     ✓ the keys let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick  335ms
+     ✓ THE BAR, the house card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  1456ms
+     ✓ the house card let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick  395ms
+     ✓ THE BAR, the ranking card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  1619ms
+     ✓ the ranking card let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick  321ms
+     ✓ THE BAR, the player's glass: 90 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched; never over 15 degrees from upright  695ms
+     ✓ the fall's own rule works out how tall the thing is once a fall while it does not turn, and asks a standing thing's outline on fewer than one tick in ten: the keys let go from a still hand and from a hand 5 mm a tick down, at those six places  428ms
+     ✓ the fall's own rule works out the thing's reach once a fall while it does not turn: the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the middle and 20 mm a tick toward the middle; read twice on one seed, the 24 ends are the same both times  1914ms
+     ✓ a tick played ahead on which the thing can meet nothing is not stepped by the engine: of the ticks played ahead for the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the middle and 20 mm a tick toward the middle, fewer than half are the engine's, in all and at the let-go with the most ticks  1019ms
+     ✓ the keys' 24 let-goes end the same with the in-air sums off and on: where the keys are, asleep or not, on what, and by which rule, number for number  2002ms
+     ✓ a tick the in-air sums take is the engine's tick to the last bit, and a tick they do not take is left untouched: the keys, the roll and the house card at 6,000 places over the table with speeds to 3.3 m/s and spins to 12 rad/s  631ms
+     ✓ a falling piece of a fall played ahead walks the standing things near it for an edge, not all of them: the keys let go from a still hand, from a hand 5 mm a tick down and from a hand 20 mm a tick toward the middle, at those six places, fewer things read in a tick played ahead than stand on the table  689ms
+     ✓ the pile's rule works out a lying thing's turn only where the place is no farther from its middle than its corner: the keys let go from a hand 5 mm and 20 mm a tick toward the middle at those six places, the turn worked out for fewer than half the outlines asked in that tick  474ms
+     ✓ a lying box's outline holds a place or not as the turn worked out says, at every place asked: seven kinds of box at 41 turns, over a grid of 5 mm about each and at its four corners, a hair inside and a hair outside each  375ms
+     ✓ a fall stepped alone comes out the same, tick for tick and to the last bit, read from the things near as from the whole list: the keys, a die, the player's glass, a card and the house card dropped over every standing thing's rim and over the felt between, on a night with every seat's cards lying  2765ms
+     ✓ THE TRIAL (LET_GO_TRIAL.spread, off in the night): the keys let go from a hand going 5 mm a tick down at those six places: no tick plays more than one fall ahead; while a fall is owed the keys do not move, for no more than five ticks; they end where they end with the trial off  637ms
+     ✓ a search works out the distance of no more cells than the square that holds the circle from the asked place to the place it gives, a cell wider on each side  509ms
+     ✓ a cell that lies well in a thing is found taken with no gap between two outlines worked out: over those searches, by kind, the gaps worked out are fewer than half the cells asked  421ms
+     ✓ every one of those searches gives the place the whole grid laid out and put in order gives, to the last bit, or none where it gives none  3610ms
+stdout | tests/table.freeplace.test.ts > the call's answers are the ones every point read gave (B1747, 5) > 64 calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m
+the call's answers against the pinned ones, 64 calls, MEASURED: the most any differs is 3.72e-13 mm; 11283 rings gone out over in all, 6328 places read
+
+stdout | tests/B16145/guide-lift.test.ts > house_card goes around either side of Sal and leaves his hand once
+{
+  kind: 'house_card',
+  seat: 'Sal',
+  side: -1,
+  leave: 57,
+  end: 98,
+  gap: 0.006451126371609037,
+  step: 0.05443072127522976
+}
+{
+  kind: 'house_card',
+  seat: 'Sal',
+  side: 1,
+  leave: 57,
+  end: 98,
+  gap: 0.006451126371609037,
+  step: 0.05443072127522976
+}
+
+stdout | tests/B16145/guide-lift.test.ts > house_card goes around either side of Vince and leaves his hand once
+{
+  kind: 'house_card',
+  seat: 'Vince',
+  side: -1,
+  leave: 57,
+  end: 91,
+  gap: 0.006451126371609092,
+  step: 0.05443072127522992
+}
+{
+  kind: 'house_card',
+  seat: 'Vince',
+  side: 1,
+  leave: 57,
+  end: 91,
+  gap: 0.006451126371609092,
+  step: 0.05443072127522992
+}
+
+stdout | tests/B16145/guide-lift.test.ts > house_card goes around either side of Donnie and leaves his hand once
+{
+  kind: 'house_card',
+  seat: 'Donnie',
+  side: -1,
+  leave: 57,
+  end: 90,
+  gap: 0.006451126371608981,
+  step: 0.054430721275229785
+}
+{
+  kind: 'house_card',
+  seat: 'Donnie',
+  side: 1,
+  leave: 57,
+  end: 90,
+  gap: 0.006451126371608981,
+  step: 0.054430721275229785
+}
+
+stdout | tests/B16145/guide-lift.test.ts > ranking_card goes around either side of Sal and leaves his hand once
+{
+  kind: 'ranking_card',
+  seat: 'Sal',
+  side: -1,
+  leave: 57,
+  end: 93,
+  gap: 0.006525326862360403,
+  step: 0.05415455964631568
+}
+{
+  kind: 'ranking_card',
+  seat: 'Sal',
+  side: 1,
+  leave: 57,
+  end: 93,
+  gap: 0.006525326862360348,
+  step: 0.05415455964631568
+}
+
+stdout | tests/B16145/guide-lift.test.ts > ranking_card goes around either side of Vince and leaves his hand once
+{
+  kind: 'ranking_card',
+  seat: 'Vince',
+  side: -1,
+  leave: 57,
+  end: 89,
+  gap: 0.006525326862360348,
+  step: 0.05415455964631568
+}
+{
+  kind: 'ranking_card',
+  seat: 'Vince',
+  side: 1,
+  leave: 57,
+  end: 89,
+  gap: 0.006525326862360348,
+  step: 0.05415455964631568
+}
+
+stdout | tests/B16145/guide-lift.test.ts > ranking_card goes around either side of Donnie and leaves his hand once
+{
+  kind: 'ranking_card',
+  seat: 'Donnie',
+  side: -1,
+  leave: 57,
+  end: 89,
+  gap: 0.006525326862360348,
+  step: 0.05415455964631573
+}
+{
+  kind: 'ranking_card',
+  seat: 'Donnie',
+  side: 1,
+  leave: 57,
+  end: 89,
+  gap: 0.006525326862360348,
+  step: 0.05415455964631573
+}
+
+ ✓  unit  tests/B16145/guide-lift.test.ts (14 tests) 107ms
+stdout | tests/B16674/clock.test.ts > house_card schedules and samples the same return after an independent longer request
+{ kind: 'house_card', leave: 57, end: 98 }
+
+stdout | tests/B16674/clock.test.ts > ranking_card schedules and samples the same return after an independent longer request
+{ kind: 'ranking_card', leave: 57, end: 93 }
+
+ ✓  unit  tests/B16674/clock.test.ts (8 tests) 66ms
+stdout | tests/B15339/bridge.test.ts > waits without touching any item if the overhang would lift the unseen guide
+bridge {"back":[],"where":"floor","p":[0.22,0.0004,1.8714555],"low":[0,0.743,0.071],"high":[0,0.749,0.101]}
+
+stdout | tests/B15339/bridge.test.ts > clearing just the overhang permits one exact felt landing beside the same support
+clear {"back":["ranking_card"],"where":"table","p":[0,0.7404,0.161],"low":[0,0.743,0.071],"high":[0.3,0.743,0.14]}
+
+ ✓  unit  tests/B15339/bridge.test.ts (2 tests) 13ms
+stdout | tests/table.freeplace.test.ts > the stack asked by a man's money is answered the nearest place it may lie (B2100, 2) > seed 2, after the deal, a stack asked (0.44, 0): the answer is no farther than the nearest free place by rays, to 1 mm, and than the nearest of a 5 mm grid
+MEASURED seed 2, after the deal, a stack asked (0.44, 0) by Donnie's money: answered (0.2254, 0.0135), 215.0 mm from the asked place, 5.06 mm clear; the nearest free place by rays 215.0 mm; the nearest free place of a 5 mm grid (0.225, 0), 215.0 mm
+
+stdout | tests/table.freeplace.test.ts > a place is on the felt by groundAt exactly when it is no farther from the middle than the felt's radius > for 200,000 drawn places, the edge itself and the numbers next to it
+MEASURED 200242 places read by groundAt and by hyp2 against the felt's radius: 0 on which the two part; 117401 on the felt, 24 at the radius to the last bit.
+
+stdout | tests/table.freeplace.test.ts > whether a corner of an outline lies past a bound from the middle: cornerBeyond answers what the walk with hyp2 answered > for 200,000 drawn outlines, and the odd numbers in every place of an outline
+MEASURED 203873 outlines read by the walk with hyp2 and by cornerBeyond: 0 on which the two part; 159380 with a corner past the bound.
+
+stdout | tests/table.freeplace.test.ts > how far a laid thing's outline reaches and how far it lies out over the felt's edge: the numbers the ring search read before, to the last bit > 200,000 drawn outlines of 0 to 12 corners (some with a corner that is no number, some endless, some of 0 and -0), a drawn middle and a drawn edge, some edges under 0: both numbers the same, and the things of night.first at their places
+MEASURED 200274 outlines read both ways (200,000 drawn, 18472 of them with an odd corner; 137 things of seed 2 after the deal, twice each): 0 with a number off by any bit; 128507 lay out over the edge.
+
+ ✓  unit  tests/table.freeplace.test.ts (62 tests) 29710ms
+     ✓ a stack asked for a place at the player's glass (0.2, 0.3) is laid at the nearest free place beside it and no standing thing moves  2728ms
+     ✓ a stack asked for a place at the bottle (0.3, 0.2) is laid at the nearest free place beside it and no standing thing moves  2041ms
+     ✓ a free place asked for is the answer itself; what lies flat and the fixed places do not bar it (a stack into the pot, a stack onto his other stacks, beside the roll that stands there); the house card does  4375ms
+     ✓ the player's glass asked for a place at the bottle stands beside it; a die asked for a place in the ashtray lies beside it  3994ms
+     ✓ the fan asked for its own row's middle: the row's middle when the row is free; with the player's glass standing in the row, another place, and laid there the glass moves 0 mm  1233ms
+     ✓ the house card can still bar the row where the flat of the hand has shoved it: within 5 mm of the row the fan is answered another place (B1606, 2)  1411ms
+     ✓ the player's glass asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves  448ms
+     ✓ the player's roll asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves  449ms
+     ✓ the keys asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves  496ms
+     ✓ the house card asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves  923ms
+     ✓ the ranking card asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves  653ms
+     ✓ the keys beside Donnie's piles, seed 2: asked for (0.44, 0) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it  303ms
+     ✓ the keys beside Donnie's piles, seed 2: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)  2180ms
+     ✓ the keys beside Donnie's piles, seed 1987: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)  1897ms
+     ✓ the player's roll at the bottle, seed 2: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)  648ms
+     ✓ the player's roll at the bottle, seed 1987: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)  516ms
+     ✓ 64 calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m  1187ms
+     ✓ seed 2, after the deal, a stack asked (0.44, 0): the answer is no farther than the nearest free place by rays, to 1 mm, and than the nearest of a 5 mm grid  2111ms
+ ✓  unit  tests/table.audio-and-events.test.ts (5 tests) 31855ms
+     ✓ normal multi-hand gameplay (night.first, seed 2): all table happenings and sound events are finite, in-room, bounded, flood-free, and drop zero transitions  14495ms
+     ✓ 1,000-tick rapid physics, knock, drop, rail-scrape, tip/spill & stray-return churn: finite in-room coordinates, valid bounds, zero impact/bounce floods, world-owned cooldown state, and zero dropped transitions  863ms
+     ✓ bit-exact determinism of sound events and table happenings across two independent runs (normal gameplay and 1,000-tick churn)  16333ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/table.hand-arrives.test.ts > laid by rule, the house card is laid on the felt (ruling B356) > thrown to the floor it comes back to its own spot on the felt, and at no tick of the way does it sleep on the rail
+AssertionError: expected -1 to be greater than 0
+ ❯ tests/table.hand-arrives.test.ts:474:18
+    472|     }
+    473|     expect(left).toBe(true);
+    474|     expect(back).toBeGreaterThan(0);
+       |                  ^
+    475|     expect(far(t.p, [home.at[0], 0, home.at[1]])).toBeLessThan(1e-6);
+    476|     expect(Math.hypot(t.p[0], t.p[2]) + reachToRail(t)).toBeLessThanOr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 144 passed (145)
+   Start at  08:58:01
+   Duration  50.68s (transform 8.11s, setup 0ms, import 13.64s, tests 101.58s, environment 1ms)
+
+vitest=1
+2026-12-21T08:58:52,042692727-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14791708672 11336093696  57% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tsc=0
+2026-12-21T08:59:01,831965316-07:00
+exit=1
