@@ -982,11 +982,11 @@ export class ShopEngine {
    * no temper, nothing spent.
    */
   heardNoise(id: HeardNoise["id"], source: HeardNoise["source"], thing?: string, speed?: number): void {
-    const hook = { id, tick: this.ensureValidTick(), source };
+    this.sounds.push({ id, tick: this.ensureValidTick(), source });
+    const hook = this.sounds[this.sounds.length - 1]!;
     if (speed !== undefined) this.noiseSpeed.set(hook, speed);
     if (thing && (id === "spray.shake" || id === "drop.can_floor" || id === "ext.down" ||
         id === "ball.floor" || id === "ball.table" || id === "ball.wall")) this.noiseThing.set(hook, thing);
-    this.sounds.push(hook);
   }
 
   /**
