@@ -10,7 +10,7 @@ import { TUNING } from "../../src/sound/tuning";
 const clock = clockNumbers(config), hz = clock.tickHz;
 const start = 100, ticks = 90, boundary = start + ticks;
 const first = "D2.01", next = "D2.02", key = "line:Donnie";
-type Mode = "interrupted" | "suspended" | "running" | "held" | "replacement" | "early";
+type Mode = "interrupted" | "suspended" | "running" | "held" | "replacement" | "early" | "cut";
 
 async function visit(mode: Mode) {
   const audio = new FakeAudio();
@@ -28,7 +28,8 @@ async function visit(mode: Mode) {
   const line = (tick: number, lineId: string) => ({ tick, lineId, speaker: "Donnie" as const, ticks });
   const replacement = mode === "replacement";
   const world = stepNight(16812, "live", mode === "early" ? boundary - 1 : boundary, {
-    quietTable: true, lines: [line(start, first), ...(replacement ? [line(boundary, next)] : [])],
+    quietTable: true, lines: [{ ...line(start, first), ...(mode === "cut" ? { cut: boundary - 1 } : {}) },
+      ...(replacement ? [line(boundary, next)] : [])],
     afterTick(w, tick) {
       if (tick < start) return;
       if (tick <= start + 15) audio.currentTime = 1 + (tick - start) / hz;
@@ -36,7 +37,7 @@ async function visit(mode: Mode) {
       if (tick === start + 15) audio.state = mode === "running" ? "running" :
         mode === "suspended" ? "suspended" : "interrupted";
       // Draw the completed step. Keep the very same log across all frames.
-      player.sync({ ...w, tick: tick + 1 });
+      if (mode !== "cut" || tick !== boundary - 1) player.sync({ ...w, tick: tick + 1 });
       if (tick === boundary - 1) {
         expect(audio.starts).toHaveLength(1);
         const old = audio.starts[0];
@@ -51,6 +52,7 @@ async function visit(mode: Mode) {
   const rows = world.sound.events.filter(r => r.kind === "line");
   expect(rows.map(r => [r.action, r.tick, r.key, r.id])).toEqual([
     ["play", start, key, first], ...(replacement ? [["play", boundary, key, next]] : []),
+    ...(mode === "cut" ? [["stop", boundary - 1, key, first]] : []),
   ]);
   const old = audio.starts[0], at = audio.currentTime;
   const back = () => {
@@ -58,8 +60,14 @@ async function visit(mode: Mode) {
     audio.advance(.01);
     player.sync({ ...world, tick: world.tick + 1 });
   };
-  return { audio, player, old, at, back, gains, files };
+  return { audio, player, old, at, back, gains, files, rows };
 }
+
+it("keeps the explicit fade when a cut and natural boundary share a draw", async () => {
+  const { old, audio, at, rows } = await visit("cut");
+  expect(old.stopped).toBe(at + Math.max(rows[1].fadeTicks / hz, TUNING.stopFadeSeconds));
+  expect(old.reaches(audio.destination)).toBe(true);
+});
 
 it("retires natural speech at the decoded boundary before external recovery, releasing both duck paths", async () => {
   const { audio, player, old, at, back, gains } = await visit("interrupted");

@@ -1670,6 +1670,25 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         silence();
         events = world.sound.events;
         cursor = 0;
+      } else if (audio.state === "interrupted") {
+        // The game can finish a line without a stop row while the device
+        // clock stands still. Retire it before a new turn inherits its key.
+        // Leave held words, unbegun sources and explicit cuts to their owners.
+        for (const [key, v] of keyed) {
+          const { row, source } = v;
+          if (!key.startsWith("line:") || row.kind !== "line" || row.loop || !source.buffer ||
+              v.behindTicks !== 0 || v.startedAt >= audio.currentTime || stopLater.has(key)) continue;
+          const elapsed = row.offsetTicks + Math.max(0, world.tick - row.tick - 1);
+          if (!(elapsed / clock.tickHz * row.rate >= source.buffer.duration)) continue;
+          let cut = false;
+          for (let i = cursor; i < world.sound.events.length; i++) {
+            const next = world.sound.events[i];
+            if (next.key !== key) continue;
+            if (next.action === "play") break;
+            if (next.action === "stop" && next.id === row.id) { cut = true; break; }
+          }
+          if (!cut) { end(v, 0); drop(v); }
+        }
       }
       hear(xrListenerHead ?? world.hands.head);
       for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world, continued, fans);
