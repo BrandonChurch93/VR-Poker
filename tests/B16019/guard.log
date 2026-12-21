@@ -1,0 +1,35 @@
+2026-12-21T02:03:29-07:00
+3179ec48918fe621db431981d08963f45164fb12
+b77881f3bf6f14286ebb38533b6c5f55719c441f
+free=5869867008
+PR_SET_CHILD_SUBREAPER ./node_modules/.bin/vitest run --project unit tests/B16019/guard.test.ts --maxWorkers=1 --retry=0 --reporter=verbose --reporter=json --outputFile=../out/B16019/guard.json --no-color
+
+ RUN  v4.1.12 /home/user/workspace/b15956
+
+ ✓ |unit| tests/B16019/guard.test.ts > no drop 310ms
+ ✓ |unit| tests/B16019/guard.test.ts > own side 13ms
+ ✓ |unit| tests/B16019/guard.test.ts > physical timing 6ms
+ ✓ |unit| tests/B16019/guard.test.ts > age limit 4ms
+ ✓ |unit| tests/B16019/guard.test.ts > expired 4ms
+ ✓ |unit| tests/B16019/guard.test.ts > past then home 3ms
+ ✓ |unit| tests/B16019/guard.test.ts > home then past 3ms
+ ✓ |unit| tests/B16019/guard.test.ts > same tick home last 4ms
+ ✓ |unit| tests/B16019/guard.test.ts > same tick past last 4ms
+ ✓ |unit| tests/B16019/guard.test.ts > seat only 4ms
+ ✓ |unit| tests/B16019/guard.test.ts > missing position 3ms
+ ✓ |unit| tests/B16019/guard.test.ts > future 4ms
+ ✓ |unit| tests/B16019/guard.test.ts > stop 5ms
+ ✓ |unit| tests/B16019/guard.test.ts > non-placement rows do not hide past 3ms
+ ✓ |unit| tests/B16019/guard.test.ts > far half 3ms
+ ✓ |unit| tests/B16019/guard.test.ts > invalid newest cannot confirm 2ms
+ ✓ |unit| tests/B16019/guard.test.ts > infinite x 3ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  02:03:31
+   Duration  3.52s (transform 2.32s, setup 0ms, import 2.94s, tests 415ms, environment 0ms)
+
+JSON report written to /home/user/workspace/out/B16019/guard.json
+all children reaped, seconds 5.676594465000562
+rc=0
+2026-12-21T02:03:35-07:00
