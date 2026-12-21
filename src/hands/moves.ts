@@ -178,24 +178,33 @@ export const movesSystem = (port: TablePort): System => {
       // too. Remember an actual tracked release, never a missing idle side.
       const { pending, stepNumber } = world.game;
       const drawing = stage === "draw" && pending?.actor === "You" && pending.what === "draw";
+      // Reclaiming one card must not erase the rest of this choice. A card
+      // on its way back to the row is no longer offered, even over the line.
+      const prior = r.drawRelease;
+      if (prior) {
+        prior.ids = prior.ids.filter(id => cards.some(c => c.id === id && !c.inFan && c.pastLine && c.heldBy === null));
+        if (!drawing || stepNumber !== prior.step || !prior.ids.length) delete r.drawRelease;
+      }
       if (drawing) for (const side of HAND_SIDES) {
         const m = more[side], input = inputs.hands[side];
         if (m.letGoAt !== tick || !m.lastHeld || !isBodied(input) || !input.tracked || !isOpen(input) ||
             !world.hands[side].tracked || world.hands[side].holds !== null || m.recoveryStep || m.sentTo) continue;
         const other = side === "left" ? "right" : "left";
         if (world.hands[other].tracked && cards.some(c => c.heldBy === other && c.inFan) &&
-            cards.some(c => c.id === m.lastHeld && c.pastLine && c.heldBy === null))
-          r.drawRelease = { step: stepNumber, id: m.lastHeld, side, interrupted: false };
+            cards.some(c => c.id === m.lastHeld && !c.inFan && c.pastLine && c.heldBy === null)) {
+          const ids = r.drawRelease?.ids ?? [];
+          if (!ids.includes(m.lastHeld)) ids.push(m.lastHeld);
+          r.drawRelease = { step: stepNumber, ids, side, interrupted: false };
+        }
       }
       const release = r.drawRelease;
       if (release) {
-        const { side, id } = release;
+        const { side } = release;
         const hand = world.hands[side];
-        if (!drawing || stepNumber !== release.step || !cards.some(c => c.id === id && c.pastLine && c.heldBy === null))
-          delete r.drawRelease;
-        else if (!hand.tracked) release.interrupted = true;
-        else if (release.interrupted && !atFan && hand.holds === null && isOpen(inputs.hands[side]) &&
-                 !more[side].recoveryStep && world.hands[side === "left" ? "right" : "left"].tracked) {
+        const peer = side === "left" ? "right" : "left";
+        if (!hand.tracked || !world.hands[peer].tracked) release.interrupted = true;
+        else if (release.interrupted && !atFan && hand.holds === null && isBodied(inputs.hands[side]) &&
+                 isBodied(inputs.hands[peer]) && isOpen(inputs.hands[side]) && !more[side].recoveryStep) {
           release.interrupted = false;
           r.cardsSince = tick; // the full ordinary count starts at confirmation
         }
