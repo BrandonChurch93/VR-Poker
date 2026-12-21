@@ -1,0 +1,19 @@
+Mon Dec 21 12:25:41 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 7422267392 18705534976  29% /
+Cloning into 'B16355'...
+Switched to a new branch 'agent/b16355-watch-withdraw'
+100644 blob b54a7253f7f33873c6d8089f523f7166ca6cbb44	AGENTS.md
+100644 blob 32db6a0b515180eb46200ead3eaf40f857f2bd29	audio/FORMAT.json
+100644 blob 46ff3584e8339fc06f1a886e81772d9391ba62d1	kit/04-LOOK.md
+100644 blob 7ac3f17f5350059ac50eb3bfcb70b46b212ec244	kit/shared/HOUSE-RULES.md
+100644 blob bb1f04817fe1741b7206fa7566ef2bf8b540ec45	kit/shared/PERPLEXITY-FACTS.md
+100644 blob 27d8e86a5b39efc133075c38bf457cccf59948dd	kit/shared/closing-blocks.md
+100644 blob 1cc953f996a53eb8649a22b6be21b5cb13f7985b	kit/shared/openers.md
+100644 blob c1e93d1a80ea254113302e848b386c1da16d1c8d	kit/shared/quality-bar.md
+100644 blob 92cce80d6cf99357963d9703131d0ab2ff9b97e7	kit/shared/status.md
+100644 blob 2711c8ef8df9cac46f3d4573daa3ab9b33e768d0	references/approved/MANIFEST.sha256
+.
+..
+.git
+cat: AGENTS.md: No such file or directory

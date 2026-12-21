@@ -1,0 +1,70 @@
+Mon Dec 21 12:28:19 UTC 2026
+b6a8d28277681f9646b3fec26788ba730a659297
+cefeb53ce7bd08e1b4f58018e0712d8527d7c085368ea82eeaed91acd690d8df  tests/B16355/watch-withdraw.test.ts
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16388841472 9738960896  63% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16355 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B16355[39m
+
+[90mstdout[2m | tests/B16355/watch-withdraw.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/B16355/watch-withdraw.test.ts[2m > [22m[2mW at closing contact +21 lowers once, only after the entire right-hand return
+[22m[39m{
+  opening: [33m4881[39m,
+  close: [33m4957[39m,
+  requested: [33m4978[39m,
+  remaining: [33m21[39m,
+  phases: [33m2[39m,
+  touching: [1mnull[22m
+}
+{
+  free: [33m4999[39m,
+  firstFreeUp: [33mtrue[39m,
+  settledUp: [33mtrue[39m,
+  pushes: [ [32m'watch.help'[39m, [32m'watch.help'[39m ],
+  sounds: [ [33m4881[39m, [33m4957[39m ],
+  pending: { actor: [32m'You'[39m, what: [32m'turn'[39m }
+}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16355/watch-withdraw.test.ts[2m > [22mW at closing contact +21 lowers once, only after the entire right-hand return[33m 10901[2mms[22m[39m
+[31m   → expected [ true, true ] to deeply equal [ false, false ][39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16355/watch-withdraw.test.ts[2m > [22mno automatic lower, no interrupted approach or opening tap, no stale request after newer input[33m 15861[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16355/watch-withdraw.test.ts[2m > [22mW at closing contact +21 lowers once, only after the entire right-hand return
+[31m[1mAssertionError[22m: expected [ true, true ] to deeply equal [ false, false ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   false,[39m
+[32m-   false,[39m
+[31m+   true,[39m
+[31m+   true,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16355/watch-withdraw.test.ts:[2m95:39[22m[39m
+    [90m 93|[39m   [34mexpect[39m(w[33m.[39mgame[33m.[39mpending)[33m.[39m[34mtoEqual[39m({ actor[33m:[39m [32m"You"[39m[33m,[39m what[33m:[39m [32m"turn"[39m })[33m;[39m
+    [90m 94|[39m   [34mexpect[39m(w[33m.[39mui[33m.[39mhelpOpen)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m 95|[39m   [34mexpect[39m([firstFreeUp[33m,[39m w[33m.[39mui[33m.[39mwatchUp])[33m.[39m[34mtoEqual[39m([[35mfalse[39m[33m,[39m [35mfalse[39m])[33m;[39m
+    [90m   |[39m                                       [31m^[39m
+    [90m 96|[39m   [34mtap[39m([32m"KeyW"[39m)[33m;[39m [34mstep[39m([34m90[39m)[33m;[39m
+    [90m 97|[39m   [34mexpect[39m(w[33m.[39mui[33m.[39mwatchUp)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 12:28:21
+[2m   Duration [22m 30.98s[2m (transform 3.18s, setup 0ms, import 4.00s, tests 26.81s, environment 0ms)[22m
+
+Mon Dec 21 12:28:52 UTC 2026
+exit 1
