@@ -1,0 +1,49 @@
+{
+  "label": "01-greeting",
+  "before": {
+    "instant": "2026-12-21T12:44:15.540Z",
+    "visibility": "visible",
+    "mode": "live",
+    "seed": 4205437847,
+    "seated": true,
+    "screen": "seated",
+    "autoplay": false,
+    "tick": 12,
+    "up": false,
+    "help": false,
+    "watch": -1,
+    "over": false,
+    "ended": null,
+    "lines": [
+      "E1.01"
+    ],
+    "sit": false,
+    "body": "seated",
+    "active": "start_hand"
+  },
+  "after": {
+    "instant": "2026-12-21T12:44:23.064Z",
+    "visibility": "visible",
+    "mode": "live",
+    "seed": 4205437847,
+    "seated": true,
+    "screen": "seated",
+    "autoplay": false,
+    "tick": 25,
+    "up": false,
+    "help": false,
+    "watch": -1,
+    "over": false,
+    "ended": null,
+    "lines": [
+      "E1.01"
+    ],
+    "sit": false,
+    "body": "seated",
+    "active": "start_hand"
+  },
+  "sha256": "977182017b6ec67fcd51eb9fb387684a1658313f65447da02e0dbda9c9ed5dbe",
+  "bytes": 882953,
+  "width": 1120,
+  "height": 630
+}
