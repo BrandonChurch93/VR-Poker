@@ -71,7 +71,7 @@ export function source(p,b,call,content){
 function fold(chans){
   return chans.length===1?chans[0]:chans[0].map((v,i)=>(v+chans[1][i])/2);
 }
-function stereoWav(chans,float){
+export function stereoWav(chans,float){
   const width=float?4:2,bytes=Buffer.alloc(chans[0].length*2*width);
   const header=wavHeader(bytes.length,rate,2);
   if(float){
@@ -93,7 +93,7 @@ function readings(chans,file){
 export function checkCeiling(r){
   assert([r.mixer,r.ffmpeg].every(x=>Number.isFinite(x)&&x<=limit),"readback ceiling");
 }
-function assemble(parts,tmp,calibration){
+export function assemble(parts,tmp,calibration){
   // joinParts works in mono. Use the higher-peak side of each event as the
   // timing and gain reference only. Never play or encode that reference.
   const refs=parts.map(({chans})=>({rate,samples:peak(chans[0])>=peak(chans[1])?chans[0]:chans[1]}));
