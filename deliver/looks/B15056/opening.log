@@ -1,0 +1,9 @@
+Mon Dec 21 01:08:52 UTC 2026
+10402 {
+  sha256: '17b0d8177af724c901f424be0108ca04bf9b91e348788b55a2d3664695860a46',
+  files: 124,
+  bytes: 143821130
+}
+10413 node tools/visitor.mjs --address http://127.0.0.1:35915/ --seed 2 --every 108 --again --storage-refused --out out/work/B15056guest
+visitor: http://127.0.0.1:35915/?seed=2
+  first view after 8.8 s, seated after 16 s (measures of this machine); seed 2
