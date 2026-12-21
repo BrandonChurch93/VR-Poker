@@ -1450,14 +1450,16 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       // A kept row whose file the loader has taken up again is held once more, as a row whose
       // file is on its way is; a piece of music the night has passed the end of is let go and not asked for.
       for (const [key, row] of [...givenUp]) {
-        // A background completion after pageshow can take a bed straight
-        // from failed to loaded between draws. Keep the ordinary loop seek
-        // below, but never ask for that buffer again. Stops and replacements
-        // have already withdrawn their keys while reading this draw's rows.
-        const recovered = row.loop && row.kind === "sound" && key === row.id && BED_IDS.has(row.id) &&
+        // A background completion after pageshow can go straight from failed
+        // to loaded between draws. A buzz needs more than an unclaimed key:
+        // the shop must still own this exact run at a valid purchased grip.
+        // Keep the ordinary loop seek and moving panner, without a new ask.
+        const recovered = row.loop && row.kind === "sound" && key === row.id &&
+          (BED_IDS.has(row.id) || motorPlay(row)) &&
           !radioNoise(row) && loader.fileState(row.id, pieceIndexOf(row)) === "loaded" &&
           world.mode === "live" && !world.game?.over && !world.game?.view?.nightOver &&
-          audio.state === "running" && canResumeBed?.();
+          audio.state === "running" && canResumeBed?.() &&
+          (row.id !== "clip.buzz" || motorPlace(row.tick, world.tick, world.shop, world.things) !== null);
         if (!recovered && !canCome(row)) continue;
         givenUp.delete(key);
         if (waiting.has(key) || keyed.has(key)) continue;
