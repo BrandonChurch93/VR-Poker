@@ -1,0 +1,46 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15682/transfer.test.ts > real third pour: exact live bottle, volume through return (immediate)
+B15682 {"mode":"immediate","life":[{"tick":1910,"where":"hand","id":"bought.1","held":"left","fill":0,"neck":0.10227664296101417,"pour":1910,"wet":1910,"amount":0.10227664296101417,"action":"idle","busy":null,"kept":[["bought.1",1910,false]]},{"tick":1911,"where":"away","id":"bought.1","held":null,"fill":0,"neck":0.10227664296101417,"pour":1910,"wet":1910,"amount":0.10227664296101417,"action":"idle","busy":null,"kept":[["bought.1",1910,true]]},{"tick":1958,"where":"away","id":"bought.1","held":null,"fill":0,"neck":0.10227664296101417,"pour":1910,"wet":1910,"amount":0.10227664296101417,"action":"idle","busy":null,"kept":[["bought.1",1910,true]]}],"lookAt":-1,"due":-1,"firstFree":-1,"anteAt":-1,"antePaid":0,"hidden":594,"withheld":0.10227664296101417,"releasedVolume":-1,"returnedOut":-1,"taken":[[1910,"bought.1"]],"away":1911,"dodge":-1,"controls":[["stock",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["empty",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["caseOrigin",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["noReceipt",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["mismatch",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["broken",[]],["released",[]]],"back":[],"ends":[],"h2":[1970],"answers":[[1958,{"event":"hands.drink.vince","tick":1909}]],"loose":[{"uid":"bought.1","itemId":"beer","spawnedAtTick":920,"inView":true,"onTable":false,"confiscatedByVince":true,"broken":false,"flags":{}}],"where":"away","tick":2505,"debits":[10],"locked":1031,"pending":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,190]","arm":0.4876495202452675,"maxLean":0.44729967583265695,"speed":0.7654707199727399,"stock":0.355,"remaining":0.10227664296101417,"episodes":[{"flow":[1185,1339,155],"hits":[1270,1296,27],"lost":0.12562574639773097,"quiet":120,"wet":1750,"temper":1},{"flow":[1541,1654,114],"hits":[1589,1623,35],"lost":0.09174493908167183,"quiet":120,"wet":2069,"temper":2},{"flow":[1866,1910,45],"hits":[1909,1910,2],"lost":0.03535267155958301,"quiet":0,"wet":2389,"temper":3}],"errors":[],"samples":[{"tick":1270,"lip":[-0.7166776530054323,1.5368848883568713,0.11174633634483244],"head":[-0.8312706811644196,1.3256530342198105,0.02002801922314099],"entry":0.1494453318200796,"loss":0.0008333333333333526,"neck":0.285180008023317,"tilt":1.5949999741263743,"fresh":false},{"tick":1589,"lip":[-0.7135464530054323,1.5362162883568713,0.11749133634483244],"head":[-0.8312706811644196,1.329813261667886,0.02002801922314099],"entry":0.1699192344476905,"loss":0.0008333333333333248,"neck":0.1903442345887865,"tilt":1.5949999741263743,"fresh":false},{"tick":1909,"lip":[-0.7135464530054323,1.5404746883568714,0.11749133634483244],"head":[-0.8312706811644196,1.333392323262193,0.02002801922314099],"entry":0.17059857285338392,"loss":0.0007809400200989719,"neck":0.10305508508915118,"tilt":1.5949999741263743,"fresh":false}],"peak":3,"contacts":[1270,1589,1909],"shots":[["hands.drink.vince",1270],["hands.drink.vince",1589],["hands.drink.vince",1909]]}
+
+stdout | tests/B15682/transfer.test.ts > real third pour: exact live bottle, volume through return (cards)
+B15682 {"mode":"cards","life":[{"tick":2495,"where":"hand","id":"bought.1","held":"left","fill":0,"neck":0.10049471704179798,"pour":2495,"wet":2495,"amount":0.10049471704179798,"action":"idle","busy":null,"kept":[["bought.1",2495,false]]},{"tick":2496,"where":"away","id":"bought.1","held":null,"fill":0,"neck":0.10049471704179798,"pour":2495,"wet":2495,"amount":0.10049471704179798,"action":"idle","busy":null,"kept":[["bought.1",2495,true]]},{"tick":2543,"where":"away","id":"bought.1","held":null,"fill":0,"neck":0.10049471704179798,"pour":2495,"wet":2495,"amount":0.10049471704179798,"action":"idle","busy":null,"kept":[["bought.1",2495,true]]}],"lookAt":2424,"due":2496,"firstFree":2495,"anteAt":1825,"antePaid":1,"hidden":584,"withheld":0.10049471704179798,"releasedVolume":-1,"returnedOut":-1,"taken":[[2495,"bought.1"]],"away":2496,"dodge":-1,"controls":[["stock",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["empty",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["caseOrigin",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["noReceipt",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["mismatch",[{"man":"Vince","order":null,"act":{"hand":{"kind":"drink_splash","man":"Vince","soundId":"liquid.poured"}}}]],["broken",[]],["released",[]]],"back":[],"ends":[],"h2":[2555],"answers":[[2543,{"event":"hands.drink.vince","tick":2487}]],"loose":[{"uid":"bought.1","itemId":"beer","spawnedAtTick":920,"inView":true,"onTable":false,"confiscatedByVince":true,"broken":false,"flags":{}}],"where":"away","tick":3080,"debits":[10],"locked":1031,"pending":"[{\"actor\":\"Sal\",\"what\":\"open_round\"},9,40,180]","arm":0.4876495202452675,"maxLean":0.44729967583265695,"speed":0.7654707199727399,"stock":0.355,"remaining":0.10049471704179798,"episodes":[{"flow":[1185,1339,155],"hits":[1270,1296,27],"lost":0.12562574639773097,"quiet":120,"wet":1750,"temper":1},{"flow":[1541,1654,114],"hits":[1589,1623,35],"lost":0.09174493908167183,"quiet":120,"wet":2069,"temper":2},{"flow":[2449,2495,47],"hits":[2487,2495,9],"lost":0.0371345974787992,"quiet":0,"wet":2967,"temper":3}],"errors":[],"samples":[{"tick":1270,"lip":[-0.7166776530054323,1.5368848883568713,0.11174633634483244],"head":[-0.8312706811644196,1.3256530342198105,0.02002801922314099],"entry":0.1494453318200796,"loss":0.0008333333333333526,"neck":0.285180008023317,"tilt":1.5949999741263743,"fresh":false},{"tick":1589,"lip":[-0.7135464530054323,1.5362162883568713,0.11749133634483244],"head":[-0.8312706811644196,1.329813261667886,0.02002801922314099],"entry":0.1699192344476905,"loss":0.0008333333333333248,"neck":0.1903442345887865,"tilt":1.5949999741263743,"fresh":false},{"tick":2487,"lip":[-0.6402891530054323,1.5201773883568714,0.07627763634483245],"head":[-0.7601361768142171,1.3052470109695138,-0.0060243438634909295],"entry":0.14684500558597324,"loss":0.0007926651009944607,"neck":0.10674618895901565,"tilt":1.5949999741263743,"fresh":false}],"peak":3,"contacts":[1270,1589,2487],"shots":[["hands.drink.vince",1270],["hands.drink.vince",1589],["hands.drink.vince",2487]]}
+
+ × |unit| tests/B15682/transfer.test.ts > real third pour: exact live bottle, volume through return (immediate) 7640ms
+   → expected [ 0.66, -0, 0.75 ] to deeply equal []
+ × |unit| tests/B15682/transfer.test.ts > real third pour: exact live bottle, volume through return (cards) 7276ms
+   → expected [ 0.66, -0, 0.75 ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15682/transfer.test.ts > real third pour: exact live bottle, volume through return (immediate)
+ FAIL  |unit| tests/B15682/transfer.test.ts > real third pour: exact live bottle, volume through return (cards)
+AssertionError: expected [ 0.66, -0, 0.75 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   0.66,
++   -0,
++   0.75,
++ ]
+
+ ❯ tests/B15682/transfer.test.ts:343:18
+    341|     expect(replies()).toEqual([[when+KEPT.catchTicks,{event:"hands.dri…
+    342|     expect(h2).toHaveLength(1);
+    343|     expect(back).toEqual([]);
+       |                  ^
+    344|     // No more shop actions. Ordinary poker shortcuts only, after the …
+    345|     poker=true;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  06:00:53
+   Duration  19.12s (transform 3.21s, setup 0ms, import 3.98s, tests 14.96s, environment 0ms)
+
