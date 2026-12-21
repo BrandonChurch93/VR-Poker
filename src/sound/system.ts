@@ -30,6 +30,7 @@ import { addSound, type Ctx, type Inputs, type SoundEvent, type System, type Vec
 import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { hasGiver } from "../scenes/table/handsteps";
+import { handOf } from "../scenes/table/cards";
 import { beatOfFileMark, performanceAt, TELL_ACTION, TELL_PERFORMANCE, VARIANT_PERFORMANCES } from "../scenes/sal/built/played";
 import puffSteps from "../scenes/sal/built/puff.json";
 import salSteps from "../scenes/sal/built/seconds.json";
@@ -495,7 +496,57 @@ export const stepKnock = (world: World, ctx: Ctx): SoundEvent[] => {
   return out;
 };
 
+// One flutter per accepted player gesture. The table takes the fold NEXT tick,
+// clearing each discarded card's seat. Remember the actual cards, not a slot or
+// a guessed flight time. A new sound log starts with no pending fold.
+type FoldSound = NonNullable<ReturnType<typeof soundOfHappening>>;
+const folds = new WeakMap<object, { next: number; cards: ReturnType<typeof handOf>; sound: FoldSound }>();
+
+function waitForFold(world: World, inputs: Inputs, sound: FoldSound) {
+  const r = world.hands?.more?.reader;
+  if (!r || !world.things?.list) return false;
+  const whole = r.shortcutFoldTick === world.tick;
+  const cards = handOf(world.things, "You").filter(c => whole || c.heldBy === null);
+  if (!cards.length) return false;
+  // A by-name fold (including a scripted move press) has no physical offer.
+  if (!whole) {
+    if (inputs?.presses?.some(p => p.startsWith("move:"))) return false;
+    const offered = world.hands.moves.find(m => m.do === "cards_past_line");
+    if (!offered?.cards.length || !offered.cards.every(slot =>
+      cards.some(c => c.data.slot === slot && r.toldCards.includes(c.id)))) return false;
+  }
+  folds.set(world.sound.events, { next: world.tick + 1, cards, sound });
+  return true;
+}
+
+function stepFold(world: World, ctx: Ctx) {
+  const log = world.sound.events, wait = folds.get(log);
+  if (!wait) return;
+  const { cards, sound } = wait;
+  if (world.tick !== wait.next || world.game.over || world.game.view?.nightOver ||
+      world.game.happenings.some(e => e.kind === "player_left" || e.kind === "night_ended" ||
+        e.kind === "hand_ended" || e.kind === "keys_hand_tied" || e.kind === "deal_started")) {
+    folds.delete(log);
+    return;
+  }
+  wait.next++;
+  for (const h of world.things.happened) {
+    if (h.what !== "landed" || h.on !== "felt" || h.speed !== 0) continue;
+    if (!cards.some(c => c.id === h.id && c.data.spot === "discards" && !c.data.path && world.things.list.includes(c))) continue;
+    folds.delete(log);
+    sounding(world, ctx, { ...sound, at: [...h.at] });
+    return;
+  }
+  // A gather or cancellation retires the path. Never follow the same card into a later hand.
+  for (let i = cards.length - 1; i >= 0; i--) {
+    const c = cards[i];
+    if (c.data.spot !== "discards" || !c.data.path || !world.things.list.includes(c)) cards.splice(i, 1);
+  }
+  if (!cards.length) folds.delete(log);
+}
+
 const stepGame = (world: World, ctx: Ctx, inputs: Inputs) => {
+  stepFold(world, ctx);
   for (const e of world.game.happenings) {
     // A man's check waits for the hand that is drawn (stepKnock, above). One wait a seat: a second check of his
     // before the first hand came down takes its place (the first never landed).
@@ -517,6 +568,8 @@ const stepGame = (world: World, ctx: Ctx, inputs: Inputs) => {
       continue;
     }
     const s = placePayment(world, inputs, e, soundOfHappening(e));
+    if (s && e.kind === "move" && e.move === "fold" && e.seat === "You" && e.tick === world.tick &&
+        waitForFold(world, inputs, s)) continue;
     // The player's knock that the game takes as his move already sounded where his knuckles landed (HAND_KNOCK,
     // src/sound/things.ts): one knock, one sound. A move with no hand in it (a key, a script) sounds here as before.
     if (s && s.id === HAND_KNOCK.id && s.source === "seat:You" && handKnockHeard(world, ctx.clock.tickHz)) continue;
