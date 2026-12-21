@@ -1,0 +1,32 @@
+2026-12-21T06:22:36,624139844+00:00
+8033ffb77129cea58923c46891f30b8a0ec42382
+4d54a8d724cd740811c11d421f59d237bd1bdf2f
+440fa9c93b6ff6052da853f8e9ceb45ae38222c7
+9c2506ca892131679327ad0a90895970199933ee
+3834959744e711d583483571ea83e6ac2db21f19
+f729555e1269768686e3d5d13fbf2a6c3fb948c385ebfd6b3275a40988b4ed59  tests/B15750/live-before.test.ts
+3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c  public/audio/opus/voice/E1.01.ogg
+9cb9e01171e6a2638bf67d0d4dffc5188980932555a486c50970295e65def5d2  public/audio/opus/voice/E1.02.ogg
+c47a6c606a6b3698599795c2c3638d64b1a7a3b14b9fe5e499b82926ff46cf07  public/audio/opus/sfx/bed.room_tone.ogg
+edf3dea7e207ed470ddbe8181a159a25d987330621e7fd6b91b582186c76c3e1  public/audio/opus/sfx/street.siren_pass.ogg
+refs=15
+free=5792808960
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15750/live-before.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15661[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mretires an already-live Donnie before trusted wake once his natural game end passed[32m 281[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mnormal suspension leaves existing sources and ownership alone[32m 75[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mexternal suspension leaves existing sources and ownership alone[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22ma written speech cut before natural expiry retains the stop row's fade[32m 31[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 06:22:40
+[2m   Duration [22m 4.58s[2m (transform 3.24s, setup 0ms, import 3.95s, tests 428ms, environment 0ms)[22m
+
+2026-12-21T06:22:45,130367534+00:00
+exit=0
