@@ -8,7 +8,7 @@ To run it again: `npx vitest run tests/sound.unbuilt.test.ts` (6 rows; it prints
 
 - The register (`parts/PARTS.json`) has 23 rows of the unit `sound` in the state `stand-in`: `sound.tape.load` and 22 `sound.voice.F1.NN`. None has a file in `public/audio/manifest.json`. MEASURED.
 - No take of another row, no word and no other man's voice is played for any of them. Nothing was cut, pitched or renamed to fill one. MEASURED: a played night has no row of the 23 in the sound's log.
-- The 22 are the script's wordless rows (F1, `kind: sound`). Each has its own face file made with no recording (`public/faces/F1.NN.json`, `silent: true`, 1.2 s). The game plays that file above the mouth, with no sound, no line and no caption (`src/faces/acts.ts`, `witness.ts`, `body-act.ts`, the faces' files). So each is acted and none is heard.
+- The 22 are the script's wordless rows (F1, `kind: sound`). Each has its own face file made with no recording (`public/faces/F1.NN.json`, `silent: true`, 1.2 s). The game plays that file above the mouth, with no voice, line or caption of its own (`src/faces/acts.ts`, `witness.ts`, `body-act.ts`). Separate sounds of the physical actions are counted below.
 
 ## F1.42 correction · Dec 21, 2026 (B15827)
 
@@ -16,7 +16,13 @@ The two Dec 16 notes below excluding the shop's ball are historical, not a rule 
 
 The [B9414 physical throw test](https://github.com/BrandonChurch93/VR-Poker/blob/7efaebf1373340255014d140fe6ee6024e8f548a/tests/shop.ballplayed.test.ts#L68-L125) checks one answer: a bounce gets `hit.body` and no extra line; a catch gets `catch.palm` and one G3.m07 line, not a second hit sound. **F1.42 still has no voice recording.** The gasp is a face-only reaction, not either impact sound or the catch line. This correction is a static review, not a new measurement.
 
-## The rows
+## What the other records show · Dec 21, 2026 (B15945)
+
+This is a reading of existing records, not a new run. In the Dec 16 table below, “a built world only” means only in that sample. The separate B9155 histories in [parts/PARTS.json](../../parts/PARTS.json#L864-L871) record all three quiet-table reactions in played `night.first` worlds where the player waited: F1.39 and F1.40 on seed 2, F1.46 on seed 1987. With each face file present versus that file alone withheld, the face differed above the mouth on 67 of 72, 116 of 144 and 70 of 72 ticks respectively. These are face comparisons, not audio or headset observations. See [the waiting-player schedules](../../kit/notes/third_reader/backed22.ts#L44-L57) and [the packed-face checks](../../tests/faces.backed22.test.ts).
+
+Vince's F1.28 is one [idle accent after settling](../faces/body-act.ts#L27-L39), not a click while he holds the toothpick still. The [existing check](../../tests/faces.body-act.test.ts#L121-L131) excludes the stopped-toothpick tell and a tell that ended inside that window. No click recording is supplied.
+
+## The rows · original Dec 16 sample
 
 | Row | The script | Spent | What the game does, at no cost | Seen in a played night |
 | --- | --- | --- | --- | --- |
@@ -48,9 +54,9 @@ The [B9414 physical throw test](https://github.com/BrandonChurch93/VR-Poker/blob
 
 ## What is not covered, said plainly
 
-- Nothing is HEARD for 20 of the 22: the whole row for F1.44, the tobacco alone for F1.12 and F1.13.
+- **All 22 lack a voice take.** Of those 22, one physical action is fully sounded (F1.44: six `table.fingertap` knocks), two are partly sounded (F1.12 and F1.13: `cigar.draw` for the tobacco, not the breath), and the other 19 have no recording of the named performance. A glass set down, cards shuffled or a ball striking a man is not a recording of a swallow, a hum or a gasp. See [the knocks](system.ts#L588-L593) and [the cigar draws](system.ts#L669-L674).
 - F1.39, F1.40 and F1.46 need a quiet table. A whole autopilot night offered one such moment in 113,506 ticks, and Donnie was fixing his hair. They are a stalling player's to see.
-- F1.42: the shop's ball that hits Donnie (`use.ball.hit.donnie`) writes no hit the men read (`startledAt` stays null all night): no gasp is acted there. The faces' and the shop's to judge.
+- F1.42 in the Dec 16 sample only: the shop event `use.ball.hit.donnie` had no corresponding hit the men read (`startledAt` stayed null). For a physical throw, see the B15827 correction above.
 - tape.load has no honest source at no cost. The two takes kept (`audio/sfx/source/tape.load.take1.wav`, `.take1.remake.wav`) failed "one sound, no hole" (holes of 1.19 s and 1.75 s), the tool that described the first named a turn signal, a fast forward and a zipper, and the rule forbids cutting inside a take. No other take in the list is a door, a latch or a cassette: `tape.buttons` is the keys and already sounds on that tick, `lighter.close` is brass, `drop.plastic_floor` is a fall. Using any of them would be another thing under this row's name.
 
 ## The ledger
