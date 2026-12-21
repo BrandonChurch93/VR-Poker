@@ -1,0 +1,52 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8210399232 17917403136  32% /
+b96002ce8a4c68de198988a499ba32a401c0e5ed
+++ NO_COLOR=1
+++ timeout -k 2s 178s node --input-type=module -e 'import {startVitest} from "vitest/node";const v=await startVitest("test",["tests/B16630/vince.test.ts"],{config:false,watch:false,run:true,maxWorkers:2,silent:false,reporters:["verbose"],testTimeout:120000});await v.close()'
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16630/vince.test.ts > Vince's return sounds once where it stands, not where he caught it
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"id":"bought.1","retired":[-0.6615370031776489,0.860240675,0.11451650344008206],"landed":{"id":"bought.1","p":[-0.46963379919145304,1.730583272563528,-1.913240514705097],"q":[-0.9556854205904031,0.21072057684825296,0,0.20557775989557803],"on":"dartboard","tick":1163,"by":"Vince","from":[-0.6615370031776489,0.860240675,0.11451650344008206],"fromTick":1151},"board":[{"tick":1163,"action":"play","id":"darts.board","kind":"sound","at":[-0.6615370031776489,0.860240675,0.11451650344008206],"source":"dart","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ × tests/B16630/vince.test.ts > Vince's return sounds once where it stands, not where he caught it 2927ms
+   → expected [ -0.6615370031776489, …(2) ] to deeply equal [ -0.46963379919145304, …(2) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16630/vince.test.ts > Vince's return sounds once where it stands, not where he caught it
+AssertionError: expected [ -0.6615370031776489, …(2) ] to deeply equal [ -0.46963379919145304, …(2) ]
+
+- Expected
++ Received
+
+  [
+-   -0.46963379919145304,
+-   1.730583272563528,
+-   -1.913240514705097,
++   -0.6615370031776489,
++   0.860240675,
++   0.11451650344008206,
+  ]
+
+ ❯ tests/B16630/vince.test.ts:52:24
+     50|   expect(board).toHaveLength(1);
+     51|   expect(board[0]).toMatchObject({ tick: landed.tick, action: "play", …
+     52|   expect(board[0]!.at).toEqual(landed.p);
+       |                        ^
+     53|   expect(board[0]!.at).not.toBe(landed.p);
+     54| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:36:40
+   Duration  7.34s (transform 3.40s, setup 0ms, import 4.24s, tests 2.93s, environment 0ms)
+
+
+real	0m7.924s
+user	0m11.399s
+sys	0m1.124s
