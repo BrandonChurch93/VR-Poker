@@ -1,0 +1,733 @@
+{
+  "pin": "941db2eecb50848333d17fab2bb0849961b076eb",
+  "aim": 594,
+  "caught": 647,
+  "release": 735,
+  "focus": [
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    732,
+    733,
+    734,
+    735,
+    736,
+    737,
+    738
+  ],
+  "missingSteps": [],
+  "noMatch": [],
+  "stills": 16,
+  "badScreens": [],
+  "checks": {
+    "trusted": true,
+    "hit": true,
+    "payment": true,
+    "balances": true,
+    "held": true,
+    "rest": true,
+    "cue": true,
+    "native": true,
+    "placed": true,
+    "postMix": true,
+    "play": true,
+    "noPageErrors": true
+  },
+  "missing": [
+    "/lobby-still.json",
+    "/lobby-still.png",
+    "/lobby-still.json",
+    "/lobby-still.png"
+  ],
+  "errors": [],
+  "sealSame": true,
+  "hit": [
+    [
+      645,
+      {
+        "what": "hit",
+        "id": "stack.You.14",
+        "at": [
+          -0.023855736962392623,
+          0.902354156910781,
+          -0.6086339603421
+        ],
+        "speed": 1.724783932775248,
+        "on": "Sal"
+      }
+    ]
+  ],
+  "spent": [
+    {
+      "kind": "money_spent",
+      "to": "Sal",
+      "stacks": 1,
+      "dollars": 10,
+      "what": "hands.cash:stack.You.14",
+      "tick": 646,
+      "hand": 1
+    }
+  ],
+  "ante": [
+    {
+      "kind": "ante_paid",
+      "seat": "You",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "tick": 1218,
+      "hand": 1
+    }
+  ],
+  "anteID": "stack.You.12",
+  "pending": {
+    "actor": "You",
+    "what": "turn"
+  },
+  "presses": [
+    {
+      "type": "pointerdown",
+      "tick": 0,
+      "shift": false,
+      "id": "sit",
+      "x": 640,
+      "y": 636.5,
+      "trusted": true
+    },
+    {
+      "type": "pointerup",
+      "tick": 0,
+      "shift": false,
+      "id": "sit",
+      "x": 640,
+      "y": 636.5,
+      "trusted": true
+    },
+    {
+      "type": "click",
+      "tick": 0,
+      "shift": false,
+      "id": "sit",
+      "x": 640,
+      "y": 636,
+      "trusted": true
+    },
+    {
+      "type": "pointerdown",
+      "tick": 458,
+      "shift": false,
+      "id": "view",
+      "x": 389.268310546875,
+      "y": 588.4043579101562,
+      "trusted": true
+    },
+    {
+      "type": "keydown",
+      "tick": 594,
+      "code": "ShiftLeft",
+      "shift": true,
+      "id": "view",
+      "trusted": true
+    },
+    {
+      "type": "keydown",
+      "tick": 594,
+      "code": "KeyT",
+      "shift": true,
+      "id": "view",
+      "trusted": true
+    },
+    {
+      "type": "keyup",
+      "tick": 594,
+      "code": "KeyT",
+      "shift": true,
+      "id": "view",
+      "trusted": true
+    },
+    {
+      "type": "keyup",
+      "tick": 594,
+      "code": "ShiftLeft",
+      "shift": false,
+      "id": "view",
+      "trusted": true
+    },
+    {
+      "type": "pointerup",
+      "tick": 594,
+      "shift": false,
+      "id": "view",
+      "x": 653.4713745117188,
+      "y": 264.27691650390625,
+      "trusted": true
+    },
+    {
+      "type": "click",
+      "tick": 594,
+      "shift": false,
+      "id": "view",
+      "x": 653,
+      "y": 264,
+      "trusted": true
+    },
+    {
+      "type": "pointerdown",
+      "tick": 942,
+      "shift": false,
+      "id": "view",
+      "x": 390.8747863769531,
+      "y": 591.4868774414062,
+      "trusted": true
+    },
+    {
+      "type": "pointerup",
+      "tick": 1114,
+      "shift": false,
+      "id": "view",
+      "x": 616.5804443359375,
+      "y": 541.9671020507812,
+      "trusted": true
+    },
+    {
+      "type": "click",
+      "tick": 1114,
+      "shift": false,
+      "id": "view",
+      "x": 616,
+      "y": 541,
+      "trusted": true
+    }
+  ],
+  "start": [
+    {
+      "tick": 648,
+      "m": {
+        "tick": 0,
+        "duration": 0.18,
+        "length": 4169,
+        "sha256": "d5ea10adfa6a3ccb5133c33d6d08d5a19491841481f16d024bbea91affd7f158",
+        "path": "audio/opus/sfx/catch.palm.1.ogg",
+        "id": "catch.palm",
+        "take": 0
+      },
+      "args": [
+        281.296,
+        0
+      ],
+      "now": 281.296,
+      "offset": 0,
+      "state": "running",
+      "panner": {
+        "model": "HRTF",
+        "coords": [
+          {
+            "value": 0,
+            "when": 281.296
+          },
+          {
+            "value": 0.94,
+            "when": 281.296
+          },
+          {
+            "value": -0.499,
+            "when": 281.296
+          }
+        ]
+      },
+      "loop": false,
+      "utc": "2026-12-21T13:52:07.955Z"
+    }
+  ],
+  "delta": [
+    {
+      "tick": 634,
+      "cashToInstanceMm": 0.00003856613943648391,
+      "indexToTopMm": 360.8046934806894,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": null,
+      "cashMoveMm": null,
+      "wristMoveMm": null
+    },
+    {
+      "tick": 635,
+      "cashToInstanceMm": 0.00003972800431823752,
+      "indexToTopMm": 337.49151120724764,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 36.04889071384408,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 636,
+      "cashToInstanceMm": 0.00001742067195393045,
+      "indexToTopMm": 314.3648151672933,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 36.57790626128193,
+      "wristMoveMm": 0.7752586884572921
+    },
+    {
+      "tick": 637,
+      "cashToInstanceMm": 0.00003213566526357103,
+      "indexToTopMm": 293.04705701820694,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 37.22388411544097,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 638,
+      "cashToInstanceMm": 0.000026453937714853038,
+      "indexToTopMm": 273.5764905074481,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 37.970559089534454,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 639,
+      "cashToInstanceMm": 0.00003354676476549021,
+      "indexToTopMm": 256.77178213827284,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 38.80267149385035,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 640,
+      "cashToInstanceMm": 0.000006861093093757699,
+      "indexToTopMm": 243.17292850636474,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 39.70619744119969,
+      "wristMoveMm": 0.7594386787643792
+    },
+    {
+      "tick": 641,
+      "cashToInstanceMm": 0.00002164911188367339,
+      "indexToTopMm": 234.92336726545633,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 40.66846289543299,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 642,
+      "cashToInstanceMm": 0.000026996532802598848,
+      "indexToTopMm": 232.56952845484108,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 41.67816768914823,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 643,
+      "cashToInstanceMm": 0.000006488577870873327,
+      "indexToTopMm": 236.85794708826145,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 42.725345725661974,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 644,
+      "cashToInstanceMm": 0.00003179383384885036,
+      "indexToTopMm": 247.914615431684,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 43.801284139509626,
+      "wristMoveMm": 0.7341529025948201
+    },
+    {
+      "tick": 645,
+      "cashToInstanceMm": 0.000021766360610226106,
+      "indexToTopMm": 265.7206686147702,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 44.898419393478505,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 646,
+      "cashToInstanceMm": 0.0000075416553284323695,
+      "indexToTopMm": 281.7772315653102,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 40.431914439873054,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 647,
+      "cashToInstanceMm": 0.000012083719403143725,
+      "indexToTopMm": 283.9305418262022,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 38.23676010088642,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 648,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 234.30242888527275,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 133.73135181820942,
+      "wristMoveMm": 3.4050929102545764
+    },
+    {
+      "tick": 649,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 234.30242888527275,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 650,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 234.30242888527275,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 651,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 212.00279865240046,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 8.790363239576118
+    },
+    {
+      "tick": 652,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 211.58733674838533,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 3.0123691291465295
+    },
+    {
+      "tick": 653,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 211.58733674838533,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 654,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 211.58733674838533,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 655,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 179.83789865455506,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 13.40168721334937
+    },
+    {
+      "tick": 656,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 171.9445819605791,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 6.542251369714814
+    },
+    {
+      "tick": 660,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 127.1377233850884,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 4,
+      "cashMoveMm": 0,
+      "wristMoveMm": 28.34275053286543
+    },
+    {
+      "tick": 664,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 88.84448583475188,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 4,
+      "cashMoveMm": 0,
+      "wristMoveMm": 25.722262430903545
+    },
+    {
+      "tick": 668,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 51.58546512521792,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 4,
+      "cashMoveMm": 0,
+      "wristMoveMm": 22.125709961219677
+    },
+    {
+      "tick": 672,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 26.309901962583645,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 4,
+      "cashMoveMm": 0,
+      "wristMoveMm": 35.997740881906985
+    },
+    {
+      "tick": 676,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 9.947404470517181,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 4,
+      "cashMoveMm": 0,
+      "wristMoveMm": 12.741787021622754
+    },
+    {
+      "tick": 680,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 0.00008362957397328857,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 4,
+      "cashMoveMm": 0,
+      "wristMoveMm": 8.739800070449387
+    },
+    {
+      "tick": 684,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 0.0000744126470174249,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 4,
+      "cashMoveMm": 0,
+      "wristMoveMm": 4.438825246559274
+    },
+    {
+      "tick": 688,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 0.00007252324707937531,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 4,
+      "cashMoveMm": 0,
+      "wristMoveMm": 4.156048630577739
+    },
+    {
+      "tick": 691,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 0.00007252324707937531,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 3,
+      "cashMoveMm": 0,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 703,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 0.00011371873147754653,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 12,
+      "cashMoveMm": 0,
+      "wristMoveMm": 18.131237664291504
+    },
+    {
+      "tick": 715,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 0.000083085103948,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 12,
+      "cashMoveMm": 0,
+      "wristMoveMm": 6.428893351079684
+    },
+    {
+      "tick": 727,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 0.0000900674312019969,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 12,
+      "cashMoveMm": 0,
+      "wristMoveMm": 10.791289125622512
+    },
+    {
+      "tick": 731,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 0.00014867788668370587,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 4,
+      "cashMoveMm": 0,
+      "wristMoveMm": 8.497996018626417
+    },
+    {
+      "tick": 732,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 0.00006611071512215826,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 5.25834805033224
+    },
+    {
+      "tick": 733,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 0.00006611071512215826,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 734,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 0.00006611071512215826,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 735,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 2.48495370352444,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 0.4825930924064989
+    },
+    {
+      "tick": 736,
+      "cashToInstanceMm": 0.000013093500336157515,
+      "indexToTopMm": 1.7018789318760474,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 0,
+      "wristMoveMm": 4.8693887251158765
+    },
+    {
+      "tick": 737,
+      "cashToInstanceMm": 0.00001162521723902748,
+      "indexToTopMm": 22.165640540310815,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 22.41220207353359,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 738,
+      "cashToInstanceMm": 0.000006334503526303961,
+      "indexToTopMm": 43.99288864635546,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 21.84407231552957,
+      "wristMoveMm": 0
+    },
+    {
+      "tick": 739,
+      "cashToInstanceMm": 0.0000206179106240395,
+      "indexToTopMm": 65.56286969217564,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 1,
+      "cashMoveMm": 21.664642405553554,
+      "wristMoveMm": 2.951955494139719
+    },
+    {
+      "tick": 743,
+      "cashToInstanceMm": 0.000020538123210358032,
+      "indexToTopMm": 152.7427016505829,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 4,
+      "cashMoveMm": 91.71147701826592,
+      "wristMoveMm": 2.903422792770305
+    },
+    {
+      "tick": 755,
+      "cashToInstanceMm": 0.000026771087571290576,
+      "indexToTopMm": 342.9570246211738,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 12,
+      "cashMoveMm": 216.60387982639696,
+      "wristMoveMm": 34.52126566378291
+    },
+    {
+      "tick": 766,
+      "cashToInstanceMm": 0.000027362642909648495,
+      "indexToTopMm": 273.53840502330064,
+      "drawnInstance": 29,
+      "visible": true,
+      "tickSpan": 11,
+      "cashMoveMm": 29.307958477508656,
+      "wristMoveMm": 42.05808538043018
+    }
+  ]
+}
