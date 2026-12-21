@@ -16,7 +16,7 @@ import { MOMENT, SHOP_EVENT, SHOP_EVENTS } from "../talk/data";
 import { ridesRest } from "../scenes/sal/puppet/rides";
 import { priceRoomOf } from "../scenes/table/owed";
 import { syncLighterLids } from "../scenes/table/bought";
-import type { PlayerWallet, ServeGate } from "./buying";
+import { orderUidOfThing, type PlayerWallet, type ServeGate } from "./buying";
 import {
   itemsInCategory,
   SHOP_CATEGORIES,
@@ -50,7 +50,7 @@ import { heldLaunch, stepHeldImpact } from "./impacts/held";
 import { stepPropFrost } from "./propfrost";
 import { stepBlastSources } from "./blast";
 import { cigarStep, newCigarMemory } from "./cigar";
-import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
+import { askCatch, CATCH, newStickMemory, salDartAwayTick, STICK, sticksStep } from "./stuck";
 import { coinsStep, newCoinMemory, writeCoins } from "./coins";
 import { gestureFree, handFree } from "../scenes/men/gesture";
 import { serveAfterOf } from "./serveafter";
@@ -842,6 +842,15 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       const moves = world.hands.moves;
       const leave = moves.findIndex(move => move.do === "leave");
       let at = leave < 0 ? moves.length : leave;
+      // A scripted thing can precede the shop's batch. Count only identical
+      // stamped requests, not ordinary unmarked ones or another man's hits.
+      for (const b of world.shop.salDartBounces ?? []) {
+        if (b.ordinal === undefined || b.hit + 2 !== tick) continue;
+        for (let i = 0; i < at; i++) {
+          const m = moves[i];
+          if (m.do === "thing" && m.name === "use.darts.hit.sal" && m.man === "Sal" && m.happenedTick === tick - 1) b.ordinal++;
+        }
+      }
       for (; givenCursor < dispatched.length; givenCursor++) {
         const e = dispatched[givenCursor];
         // The tick of the use travels with it (the lead's ruling B429, point 2 (a)): the game says it on
@@ -897,6 +906,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       workMemory = newWorkMemory();
       noiseMemory = newNoiseMemory();
       stickMemory = newStickMemory();
+      delete world.shop.salDartBounces;
       coinMemory = newCoinMemory();
       writeCoins(world.shop, coinMemory);
       ballMemory = newBallMemory();
@@ -923,6 +933,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // Reject corrupt ticks (NaN / +/-Infinity / negative / > MAX_SAFE_TICK) so engine state recovers on the next valid tick.
       const safeTick = isValidTick(tick) ? Math.floor(tick) : engine.tick;
       engine.tick = safeTick;
+      // Men have read the previous reply. Only unresolved contacts of the
+      // preceding step are due below; a new contact has its own id and tick.
+      let dealerHits = world.shop.salDartBounces;
+      if (dealerHits) delete world.shop.salDartBounces;
       if (world.shop.peanutReplies) delete world.shop.peanutReplies;
       if (world.shop.peanutHit) delete world.shop.peanutHit;
       let returnId: string | null = null;
@@ -935,6 +949,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       let vinceGivesBack = false;
       for (const h of world.game.happenings) {
         if (h.kind === "night_started" && safeTick > 0) {
+          dealerHits = undefined;
           answers.clear();
           delete world.shop.salBareFeltAt;
           delete world.shop.heldImpact;
@@ -1035,7 +1050,19 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           }
           // A dart at a man who catches (Sal, Vince; src/shop/stuck.ts, CATCH): the dart is asked of the table on
           // this tick and the use is given on the next, caught or not, when the table has answered.
-          else if (thrown.act.use.item === "darts" && thrown.act.use.kind === "throw_at_man" && CATCH.men.includes(thrown.man) && usableNow(engine, "darts") && dartHandFree(world, thrown.man, engine.tick + 1, engine.config, engine.buying.queue)) askCatch(stickMemory, thrown.thing, thrown.man);
+          else if (thrown.act.use.item === "darts" && thrown.act.use.kind === "throw_at_man" && CATCH.men.includes(thrown.man) && usableNow(engine, "darts") && dartHandFree(world, thrown.man, engine.tick + 1, engine.config, engine.buying.queue)) {
+            // An empty palm isn't a spare arm in a two-handed deal. Only
+            // reject when BOTH the performance and its game commitment
+            // continue past the entire show. Not the game's stage or speech.
+            const s = world.men.Sal;
+            const away = salDartAwayTick(safeTick + 1, engine.config.clock.tickHz);
+            if (thrown.man === "Sal" && engine.config.game.dealer === "Sal" && s.action === "deal" &&
+                s.actionSince <= safeTick + 1 && s.actionUntil > away && s.busyUntil !== null && s.busyUntil > away) {
+              (world.shop.salDartBounces ??= []).push({ id: thrown.thing, hit: safeTick });
+              // As with a refused stick, no second request on the rebound.
+              stickMemory.refused.add(thrown.thing);
+            } else askCatch(stickMemory, thrown.thing, thrown.man);
+          }
           // The ball within reach of a free hand of Donnie's or Vince's (src/shop/ballback.ts): asked of the table on
           // this tick; the use is given on the next, caught or not, when the table has answered.
           else if (thrown.act.use.item === "ball" && thrown.act.use.kind === "throw_at_man" && usableNow(engine, "ball") && (ballHand = ballCatchHand(world, thrown.man, ballHitAt(world, thrown.thing, thrown.man))) !== null) askBallCatch(ballMemory, thrown.thing, thrown.man, ballHand);
@@ -1168,6 +1195,19 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       if (!gate.nightOver) {
         for (const c of darts.caught) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName, caught: true });
         for (const c of darts.missed) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName });
+        // Same clock and use as a missed catch, without ever naming this id
+        // to the table for removal. A debounced hit has no body event to skip.
+        if (dealerHits) for (const b of dealerHits) {
+          if (b.ordinal !== undefined || b.hit + 1 !== safeTick) continue;
+          const start = engine.raisedEvents.length;
+          giveUse(engine, { item: "darts", kind: "throw_at_man", man: "Sal" }, b.id, orderUidOfThing(b.id) ?? undefined);
+          for (let i = start; i < engine.raisedEvents.length; i++) {
+            if (engine.raisedEvents[i].event !== "use.darts.hit.sal") continue;
+            let ordinal = 0;
+            for (let j = eventCursor; j < i; j++) if (engine.raisedEvents[j].event === "use.darts.hit.sal") ordinal++;
+            (world.shop.salDartBounces ??= []).push({ ...b, ordinal });
+          }
+        }
       }
       // Vince's dart stands in the bull: the board's sound from the dart, and no bull of the player's.
       for (const row of darts.landed) engine.dartLanded(row.id);

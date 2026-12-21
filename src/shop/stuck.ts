@@ -88,6 +88,10 @@ export const CATCH = {
   salShowSeconds: 1,
 } as const;
 
+/** First tick on which the caught dart is no longer shown. */
+export const salDartAwayTick = (since: number, tickHz: number): number =>
+  since + Math.max(1, Math.round(CATCH.salShowSeconds * tickHz));
+
 /**
  * A DART A MAN HOLDS (the lead's B8185 and B8190, Dec 15, 2026: "Vince's held dart between accepted catch and
  * release visible in world.shop (id, from, since or throwTick, drawn at from) before its current fromTick"; "dart
@@ -338,7 +342,7 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
         const from: Vec3 = finite3(t.p) ? [t.p[0], t.p[1], t.p[2]] : [BOARD.at[0], BOARD.at[1], BOARD.faceZ + 1];
         const q: DartHeld["q"] = Array.isArray(t.q) && t.q.length === 4 && t.q.every(Number.isFinite) ? [t.q[0], t.q[1], t.q[2], t.q[3]] : [0, 0, 0, 1];
         if (c.man === "Vince") mem.held.push({ id: c.id, man: "Vince", from, q, since: tick, throwTick: tick + Math.max(1, Math.round(CATCH.holdSeconds * tickHz)) });
-        else if (c.man === "Sal") mem.held.push({ id: c.id, man: "Sal", from, q, since: tick, awayTick: tick + Math.max(1, Math.round(CATCH.salShowSeconds * tickHz)) });
+        else if (c.man === "Sal") mem.held.push({ id: c.id, man: "Sal", from, q, since: tick, awayTick: salDartAwayTick(tick, tickHz) });
       } else {
         if (missed === NO_CATCHES) missed = [];
         missed.push(c);

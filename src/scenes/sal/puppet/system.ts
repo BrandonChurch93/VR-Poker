@@ -1055,6 +1055,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (world.game.happenings.length > 0) {
       const inHand = view ? view.order.filter((seat) => view.seats[seat].inHand) : [];
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
+      let salDartOrdinal = 0;
       for (const e of world.game.happenings) {
         if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
         if (e.kind === "hand_started" || e.kind === "night_ended") answerMem.delete(world);
@@ -1066,6 +1067,15 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           const returning = me === "Donnie" && world.shop.temper?.Donnie >= ctx.config.shop.tempers.steps &&
             (e.name === "hands.slap.donnie" || e.name === "hands.pat.donnie");
           notePhysical(s, me, e, T, k, returning);
+          // B15285: his jacket took this hit. Keep the look and the hit
+          // blink below, but never queue a catch for after the deal.
+          if (me === "Sal" && e.man === me && e.name === "use.darts.hit.sal" && e.happenedTick === tick - 1) {
+            const ordinal = salDartOrdinal++;
+            if (world.shop.salDartBounces?.some(b => b.hit + 2 === tick && b.ordinal === ordinal)) {
+              s.inbox.push({ look: "You" });
+              continue;
+            }
+          }
           // The scripted turn replaces the generic recoil and stare.
           // In particular H1.14 must never start a turn toward the player.
           const direction = e.man === me && directionFor(e.name);
