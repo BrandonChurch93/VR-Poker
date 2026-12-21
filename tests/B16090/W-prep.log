@@ -1,0 +1,41 @@
+Before 14726230016 2026-12-21 09:35:30.613428+00:00
+PGID 16471
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16089 -> FETCH_HEAD
+Preparing worktree (detached HEAD 6a07907)
+HEAD is now at 6a07907 Anchor cash pushes to settled wagers and show only usable VR directions (B16089)
+6a079079debe33207f3134b72289507f734b856f
+2d4bb3e34c6bce698a0431d9cd415c7077f5a8b3
+619f39edf7fe4176b8e9b39d88a35fed4cba5e40
+9b3d275849ff1fefce3391349e7805eee86095b0
+M	src/sound/system.ts
+M	src/ui/page/page.ts
+M	tests/page.headset-hint-b15665.test.ts
+M	src/sound/PLAYED-SHOP-MUSIC.md
+M	src/sound/PLAYED.md
+M	src/sound/system.ts
+M	src/ui/page/page.ts
+M	tests/page.headset-hint-b15665.test.ts
+tests/livesound.log.test.ts
+tests/page.headset-hint-b15665.test.ts
+tests/room.shaders.test.ts
+tests/ui.ownpage.test.ts
+2040
+23619
+Verified files 8371
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11854442496 14273359872  46% /
+v20.20.2
+10.8.2
+@iwsdk/core 1.1.0
+three 0.185.0
+@types/node 20.19.43
+iwer 2.9.2
+playwright-core 1.65.2
+tsx 4.23.15
+typescript 7.0.2
+vite 8.4.1
+vitest 4.1.12
+/home/user/workspace/W/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 15
+/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
+After 13816643584 2026-12-21 09:35:41.876397+00:00 wall 11.262936195999828 exit 0

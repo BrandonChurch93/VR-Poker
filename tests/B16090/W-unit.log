@@ -1,0 +1,69 @@
+Before 13816627200 2026-12-21 09:35:55.483078+00:00 budget 30 58 npm test -- --project unit tests/page.headset-hint-b15665.test.ts tests/ui.ownpage.test.ts tests/livesound.log.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+PGID 16958
+
+> vr-poker@0.0.0 test
+> vitest run --project unit tests/page.headset-hint-b15665.test.ts tests/ui.ownpage.test.ts tests/livesound.log.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+ RUN  v4.1.12 /home/user/workspace/W
+
+ ✓ |unit| tests/livesound.log.test.ts > the event log > is the same for the same night, twice over 47ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > is the same in live play as in capture 23ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > differs for another seed 20ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > holds a tick, an id, a piece, a place and a level in every row, in the order of the ticks 21ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > starts the beds on the first tick and never starts one twice 8ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > ticks the fan once on every turn 8ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > makes the neon louder when the lamp goes off 8ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > follow the force: a harder event is louder, and takes a higher piece 3ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > follow the speed: faster is more force, up to the full force of that sound 0ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > are written into the log: soft and hard deals differ in level and in piece 2ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > never give the same piece twice running where the sound has more than one 33ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > leave out an id that is not on the list, and say so 0ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > keep a loop under its key until it is made quiet 1ms
+ ✓ |unit| tests/livesound.log.test.ts > the lines in the log > start from the man's mouth on the tick the talk started them 0ms
+ ✓ |unit| tests/livesound.log.test.ts > the lines in the log > stop when a line is cut off or talked over, and only then 0ms
+ ✓ |unit| tests/livesound.log.test.ts > the radio in the log > plays the four in a seeded order, each once a round, with a gap between 1ms
+ ✓ |unit| tests/livesound.log.test.ts > the radio in the log > puts each piece in the log once, as music from the radio's place, with static only in the gap (M57) 79ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > How to play: 'private denied' 50ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > How to play: 'public denied' 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > How to play: 'normal top page' 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > explicit top denial, still pending 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > explicit top denial beats positive 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > desktop denial 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > desktop without API 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > headset without API 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unreadable API 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, rejected 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > allowed narrow headset 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > allowed frame 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, pending 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, supported 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > probe is not live 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > private denied 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > public denied 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > ignores a stale opposite answer after true 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > ignores a stale opposite answer after false 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > keeps farewell and focus as current support changes 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > late support never replaces a refusal or starts another session 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > support changes never unlock a loading seat 54ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves failedStart 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves noSound 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves noWebgl 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves phone 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > ignores answers and drops devicechange on permanent exit 2ms
+ ✓ |unit| tests/ui.ownpage.test.ts > the game as its own page > asks for the feature the config names 2ms
+ ✓ |unit| tests/ui.ownpage.test.ts > the game as its own page > reads the frame: the top page is not framed, and a browser that does not say is null 1ms
+ ✓ |unit| tests/ui.ownpage.test.ts > the game as its own page > offers nothing on the top page, in a frame that is allowed the feature, or where the browser does not say 0ms
+ ✓ |unit| tests/ui.ownpage.test.ts > the game as its own page > offers the link elsewhere, to the document's own address with nothing after its path 1ms
+ ✓ |unit| tests/ui.ownpage.test.ts > the game as its own page > on the private preview host gives no link and no address: the sentence only 1ms
+ ✓ |unit| tests/ui.ownpage.test.ts > the game as its own page > an address that is no http address has nothing to open 0ms
+ ✓ |unit| tests/ui.ownpage.test.ts > the game as its own page > opens the address in a new tab and says whether the browser gave a window; this page is never moved 0ms
+ ✓ |unit| tests/ui.ownpage.test.ts > the game as its own page > the words name no address and promise no headset 1ms
+
+ Test Files  3 passed (3)
+      Tests  52 passed (52)
+   Start at  09:35:57
+   Duration  3.59s (transform 2.03s, setup 0ms, import 2.63s, tests 453ms, environment 0ms)
+
+After 13816623104 2026-12-21 09:36:01.418652+00:00 wall 5.935491233999528 exit 0
+Group gone, clean

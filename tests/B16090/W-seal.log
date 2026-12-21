@@ -1,0 +1,23 @@
+Before 13657280512 2026-12-21 09:40:26.095285+00:00
+PGID 18629
+{
+  seal: {
+    sha256: '991b60be6d846af5c78e7a1c0a2c39a8093b0f549bbc3c726245732c8a556faa',
+    files: 128,
+    bytes: 143896702
+  },
+  inventory: 'd89c013bd2398cfa905ebaf3833632bc1d01ea568194050301d5dba71cc004cb',
+  entry: [
+    'assets/index-BsFG5cd2.js\t1042628\t19ee195e26820511681c3d56a4a0195efcd3a972803689f901e3efac75c8262e'
+  ],
+  stamp: {
+    lobbyStill: true,
+    made: 'Dec 21, 2026, 2:40 AM MT',
+    commit: '6a079079debe33207f3134b72289507f734b856f',
+    changes: '',
+    index: 'd25a0f53844742a337bc00a19a6cff4f3861c4e1ac66a3b568e06ded65a0788e',
+    embedded: true
+  },
+  hostLines: 14
+}
+After 13657264128 2026-12-21 09:40:26.611893+00:00 wall 0.5165498730002582 exit 0
