@@ -1,0 +1,95 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15514[39m
+
+[90mstdout[2m | tests/B15510/draw-question.test.ts[2m > [22m[2mnight 1: retire an unspoken draw question only after an accepted answer
+[22m[39m{"seed":1551001,"hand":1,"offered":5725,"waiting":["E2.04"],"accepted":5726,"count":0,"remaining":["E2.04"],"starts":[["A5.01","line",5535,5547,5619],["A5.18","line",5725,5737,5837],["E2.04","line",5725,5837,6205],["A5.31","line",5726,6205,6385]]}
+{"seed":1551001,"hand":2,"offered":10512,"waiting":["A5.05"],"accepted":10625,"count":1,"remaining":[],"starts":[["A5.01","line",10372,10384,10456],["A5.18","line",10512,10524,10624],["A5.05","line",10512,10624,10696],["A5.32","line",10513,10714,10886],["A5.26","line",10625,10886,10966]]}
+{"seed":1551001,"hand":3,"offered":15449,"waiting":["A5.05"],"accepted":15634,"count":0,"remaining":[],"starts":[["A5.01","line",15291,15309,15381],["A5.18","line",15449,15461,15561],["A5.05","line",15449,15561,15633],["A5.31","line",15634,15651,15831]]}
+{"seed":1551001,"tick":15837,"elapsedMs":90.703889}
+
+[90mstdout[2m | tests/B15510/draw-question.test.ts[2m > [22m[2mnight 2: retire an unspoken draw question only after an accepted answer
+[22m[39m{"seed":1551002,"hand":1,"offered":2024,"waiting":["A5.05"],"accepted":2025,"count":1,"remaining":["A5.05"],"starts":[["A5.01","line",1901,1919,1991],["A5.18","line",2024,2036,2136],["A5.05","line",2024,2136,2208],["A5.26","line",2025,2226,2306]]}
+{"seed":1551002,"hand":2,"offered":6857,"waiting":["A5.05"],"accepted":6970,"count":1,"remaining":[],"starts":[["A5.01","line",6657,6675,6747],["A5.18","line",6857,6869,6969],["A5.05","line",6857,6969,7041],["A5.32","line",6858,7059,7231],["A5.26","line",6970,7231,7311]]}
+{"seed":1551002,"hand":3,"offered":11659,"waiting":["A5.05"],"accepted":11844,"count":0,"remaining":[],"starts":[["A5.01","line",11492,11504,11576],["A5.18","line",11659,11671,11771],["A5.05","line",11659,11771,11843],["A5.31","line",11844,11861,12041]]}
+{"seed":1551002,"tick":12042,"elapsedMs":39.68881799999997}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15510/draw-question.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 143[2mms[22m[39m
+[31m   [31m×[31m night 1: retire an unspoken draw question only after an accepted answer[39m[32m 101[2mms[22m[39m
+[31m   [31m×[31m night 2: retire an unspoken draw question only after an accepted answer[39m[32m 41[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15510/draw-question.test.ts[2m > [22mnight 1: retire an unspoken draw question only after an accepted answer
+[31m[1mAssertionError[22m: Sal started the queued question after the guest's draw was accepted: expected [ { what: 'line', …(11) } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "act": "",[39m
+[31m+     "cause": 908,[39m
+[31m+     "endTick": 6205,[39m
+[31m+     "lands": "right away",[39m
+[31m+     "level": 1,[39m
+[31m+     "lineId": "E2.04",[39m
+[31m+     "moment": "E2.m04",[39m
+[31m+     "reason": "E2.m04 (Help the first time you need it: Your first draw), set off by draw.turn",[39m
+[31m+     "setOffTick": 5725,[39m
+[31m+     "speaker": "Sal",[39m
+[31m+     "tick": 5837,[39m
+[31m+     "what": "line",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/B15510/draw-question.test.ts:[2m142:99[22m[39m
+    [90m140|[39m   [90m// Assert after collecting all three hands, so a pre-fix failure also[39m
+    [90m141|[39m   // records whether the stale lesson used up the next hand's teaching…
+    [90m142|[39m   expect(traces[0]!.asked, "Sal started the queued question after the …
+    [90m   |[39m                                                                                                   [31m^[39m
+    [90m143|[39m   [34mexpect[39m(traces[[34m0[39m][33m![39m[33m.[39mremaining)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m144|[39m   [34mexpect[39m(traces[[34m1[39m][33m![39m[33m.[39mid)[33m.[39m[34mtoBe[39m(nightNumber [33m===[39m [34m1[39m [33m?[39m [32m"E2.04"[39m [33m:[39m [32m"A5.05"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15510/draw-question.test.ts[2m > [22mnight 2: retire an unspoken draw question only after an accepted answer
+[31m[1mAssertionError[22m: Sal started the queued question after the guest's draw was accepted: expected [ { what: 'line', …(11) } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "act": "",[39m
+[31m+     "cause": 901,[39m
+[31m+     "endTick": 2208,[39m
+[31m+     "lands": "right away",[39m
+[31m+     "level": 1,[39m
+[31m+     "lineId": "A5.05",[39m
+[31m+     "moment": "A5.m01",[39m
+[31m+     "reason": "A5.m01 (The draw: Sal asks), set off by draw.turn",[39m
+[31m+     "setOffTick": 2024,[39m
+[31m+     "speaker": "Sal",[39m
+[31m+     "tick": 2136,[39m
+[31m+     "what": "line",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/B15510/draw-question.test.ts:[2m142:99[22m[39m
+    [90m140|[39m   [90m// Assert after collecting all three hands, so a pre-fix failure also[39m
+    [90m141|[39m   // records whether the stale lesson used up the next hand's teaching…
+    [90m142|[39m   expect(traces[0]!.asked, "Sal started the queued question after the …
+    [90m   |[39m                                                                                                   [31m^[39m
+    [90m143|[39m   [34mexpect[39m(traces[[34m0[39m][33m![39m[33m.[39mremaining)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m144|[39m   [34mexpect[39m(traces[[34m1[39m][33m![39m[33m.[39mid)[33m.[39m[34mtoBe[39m(nightNumber [33m===[39m [34m1[39m [33m?[39m [32m"E2.04"[39m [33m:[39m [32m"A5.05"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m   Start at [22m 04:34:37
+[2m   Duration [22m 730ms[2m (transform 285ms, setup 0ms, import 354ms, tests 143ms, environment 0ms)[22m
+
