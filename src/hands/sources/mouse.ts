@@ -1871,6 +1871,28 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     aimedAt(world);
     return aimSeen.man;
   };
+  // Sal stands up for payment. A pointer on his temple can then miss the
+  // seated eyes by over half a metre and send the clippers down to the felt.
+  // Only recover a missed aim for those clippers, on the actual unexpanded
+  // silhouette. This is not a contact: broughtOut, onArm and the shop still
+  // decide how close the held tool gets and whether it touches any hair.
+  const broughtTarget = (world: Readonly<World>, shape: ThingShape) => {
+    const man = manPointed(world);
+    if (man) return { man, to: aimedAt(world) };
+    if (shape.kind !== "clippers" || world.hands[s.active].holds !== shape.id) return null;
+    const egg = port.headEggOf?.(world, "Sal");
+    if (!egg || !egg.half.every(h => h > 0)) return null;
+    const inv = qConj(egg.q);
+    const unit = (v: Vec3): Vec3 => {
+      const p = rot(inv, v);
+      return [p[0] / egg.half[0], p[1] / egg.half[1], p[2] / egg.half[2]];
+    };
+    const delta = sub(egg.p, headAt), d = ray();
+    const centre = unit(delta), along = unit(d);
+    const t = dot(centre, along) / dot(along, along);
+    if (!(t > 0 && dist(centre, scale(along, t)) <= 1)) return null;
+    return { man: "Sal" as const, to: add(headAt, scale(d, Math.max(AIM.outM, dot(delta, d)))) };
+  };
   // A cash sweep crosses the whole felt before it points at a man. Keep the wrist in while
   // the pointer travels, then let a deliberate stop over the felt reach the pot as before.
   // The fan can be flicked across the line, so never brake it early on the way to a fold.
@@ -1921,9 +1943,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const broughtPose = (world: Readonly<World>, side: HandSide, shape: ThingShape, base: HandPose): HandPose | null => {
     const now = world.hands[side];
     if (now.holds !== shape.id) return null;
-    const man = manPointed(world);
-    if (man === null) return null;
-    const to = aimedAt(world);
+    const target = broughtTarget(world, shape);
+    if (!target) return null;
+    const { man, to } = target;
     const S = shoulderNow(side, c);
     const far = dist(to, S);
     if (!(far > 1e-6)) return null;
@@ -2020,8 +2042,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const shape = held(world, h);
     const now = world.hands[side];
     if (!shape || !broughtToHead(shape) || now.holds !== shape.id) return next;
-    const man = manPointed(world);
-    const out = man ? broughtOut(world, man) : null;
+    const target = broughtTarget(world, shape);
+    const out = target ? broughtOut(world, target.man) : null;
     if (!out) return next;
     // the thing's middle as this wrist carries it (the thing in the hand as the hands' system has it now)
     const mid = add(next, rot(q, rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p))));
@@ -7878,7 +7900,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (s.leanTo !== null) {
           const hb = s[s.active];
           const tool = hb.holds !== null && hb.mode === "carry" ? held(world, hb) : null;
-          const man = tool && broughtToHead(tool) ? manPointed(world) : null;
+          const man = tool && broughtToHead(tool) ? broughtTarget(world, tool)?.man : null;
           const head = man ? (port.headOf?.(world, man) ?? null) : null;
           if (head) s.leanTo = [head[0], head[1], head[2]];
         }

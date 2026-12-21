@@ -157,7 +157,7 @@ for(const route of ["right","left"] as const)it.runIf(process.env.B16842_RECORD=
     push({type:"move",x:a.x,y:a.y});
     keyDown("KeyE",true,1);
     const rows:Record<string,{n:number;miss:number;minToolY:number;maxArm:number;maxLean:number;maxOffset:number;maxRay:number;minRatio:number;minGap:number;minDist:number;grey:number;skin:number;inside:number;offscreen:number}>={};
-    let lost=0;
+    let lost=0,raised=0;
     for(let i=0;i<count;i++){
       const h=w.men[man].headDrawn!,at=pick(),eye=w.hands.head.p;
       const d=norm(sub(at.p,eye)),v=sub(layout,eye);
@@ -178,6 +178,9 @@ for(const route of ["right","left"] as const)it.runIf(process.env.B16842_RECORD=
       const r=rows[action]??={n:0,miss:0,minToolY:10,maxArm:0,maxLean:0,maxOffset:0,maxRay:0,minRatio:10,minGap:10,minDist:10,grey:0,skin:0,inside:0,offscreen:0};
       const dd=dist(tool.p,head.p);
       const off=x!==at.x||y!==at.y;
+      if(action==="take the money" && !off && ray>AIM.nearM && tool.p[1]>1.10)raised++;
+      if(dd<r.minDist || ratio<r.minRatio)
+        log("nearest",{man,i,action,xy:[x,y],head:head.p,tool:tool.p,wrist:wrist.p,own,reach,L,offset,dd,ratio,grey,gap});
       if((i%16===0 || (gap<r.minGap && man==="Sal" && action==="take the money") || (ratio<=1 && r.minRatio>1)))
         log("position",{man,i,action,xy:[x,y],off,ray,eye:w.hands.head.p,head:head.p,q:head.q,target:at.p,wrist:wrist.p,tool:tool.p,reach,L,offset,dd,ratio,grey,gap});
       r.n++;if(off)r.offscreen++;if(!off && ray>AIM.nearM)r.miss++;
@@ -188,12 +191,18 @@ for(const route of ["right","left"] as const)it.runIf(process.env.B16842_RECORD=
       r.maxArm=Math.max(r.maxArm,reach);r.maxLean=Math.max(r.maxLean,L);r.maxOffset=Math.max(r.maxOffset,offset);
       r.maxRay=Math.max(r.maxRay,ray);r.minRatio=Math.min(r.minRatio,ratio);r.minGap=Math.min(r.minGap,gap);
     }
-    log("result",{man,lost,rows,...reading(),events:events()});
+    log("result",{man,lost,raised,rows,...reading(),events:events()});
     keyDown("KeyT",false,8);keyDown("KeyE",false,90);
     assert.equal(lost,0);
     for(const r of Object.values(rows)){
       assert(r.maxLean<=MOUSE_LEAN.mostM+.000002);
       assert(r.maxArm<=arm+.000002);
+    }
+    if(man==="Sal"){
+      const pay=rows["take the money"];
+      assert(pay.miss>80 && raised>.8*pay.miss);
+      assert(rows.serve.minRatio>1 && rows.serve.grey===0);
+      assert(!w.shop.hair.donnieMulletCut);
     }
   };
   track("Sal",700);
