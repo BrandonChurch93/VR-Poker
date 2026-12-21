@@ -100,13 +100,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 10:54 AM MT
+- Tick: Dec 21, 2026, 11:04 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 358 h 25 min (open); phase 4 358 h 25 min (open); phase 5 358 h 25 min (open); phase 6 133 h 40 min (open); phase 7 133 h 40 min (open).
-- Last status: Dec 21, 2026, 10:40 AM MT, 14 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 358 h 35 min (open); phase 4 358 h 35 min (open); phase 5 358 h 35 min (open); phase 6 133 h 50 min (open); phase 7 133 h 50 min (open).
+- Last status: Dec 21, 2026, 10:40 AM MT, 24 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -177,6 +177,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 21, 11:01:45 AM MT, B16832, ledger call 843, Donnie F1.43 take 1. MEASURED: [record and raw material](https://github.com/BrandonChurch93/VR-Poker/commit/e40ebd1a9ffbebf9a6ccb2cc55e7d8915880a6a5). 18 characters, eleven_v4 sent and confirmed by history, original voice, no settings. Planned 8, service character-cost 8, total 25,415/26,400, 985 left (584 below the independent B4173 stop). Account 52,086 on both reads, not the bill. SHA256 of all 842 old rows unchanged; new ledger a70c64da384579844be197f54da8e1a6dae1b89e9042ca8a66ca3b6a147f4a01, zero open or sum faults. 0.880 s mono PCM48, -7.8 dBTP, -23.3 LUFS. Kept 0.100 to 0.730 s with one 0.40 s burst; SHA256 a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74. STATED small.en: Pfft, no other word; manual medium.en cross-check reported by recorder, not in the standard words-heard row. UNKNOWN listening. Not yet shipped. 12 eligible first takes remain, estimated 79 credits at measured price (25,494 projected); 81 if every remaining alternate is needed, before other proposals. Prior unused inventory 117/4,162, new cuts pending until the inventory is rebuilt. F1.36 next.
 
 - Dec 21, 10:54 AM MT: decision 8 answered. Use the development [ledger at 955273a9](https://github.com/BrandonChurch93/VR-Poker/blob/955273a9832406cf65a41f410c07c4dd4d153f99/audio/LEDGER.csv), verified blob df6b06200d52472d181840dd50b4418dd5252f08, 842 calls, 25,407 charged of 26,400, 993 left. Main's older ledger is NOT the buyer's base. 117 unused takes / 4,162 credits at the prior inventory. Subscription read OK; the shared balance differs from the last Dec 8 reading and is not this project's spend. No newly paid call at this checkpoint. Only lead buys, only eleven_v4 for voices. Check both prompt rules, every receipt, the two encodings, pulse and live sound before admitting a cut. Treat listening quality as UNKNOWN.
 
@@ -327,6 +329,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- B16826/B16832, Dec 21, 11:03 MT. The lead alone permits individual purchases. The isolated voice_hearing_engineer is the sole executing buyer, able to use the allowed credential and run both real local transcribers. Its audio-only chain starts at [19c3d8a9](https://github.com/BrandonChurch93/VR-Poker/commit/19c3d8a91986f0779818da1a0254b5dd554da561); do not use main's older ledger for purchases. One first string at a time, each reconciled, measured, committed, pushed and logged before the next. Keep the paid switch closed in Git. Preserve B4173 and the order's lower limits; do not reopen restbuy or restloop. No alteration of the script, new voice IDs, substitute, remake of a good take or automatic retry. Decline the two failed tape.load recordings; a button sound is not a cassette. No third call. Keep gameplay tests going in parallel.
 
 - Dec 21, 10:41 MT. B16806 journal continuity. B16807 keep both visibility guards for a lost house card. B16808 interrupted seat change, B16809 bounded alternative launch for a single purchased spray can on a crowded table. B16810 distinguish the nominal event trim from the dry audition gain. B16813 stage a development-only join, not a release, with typecheck, focused regressions and both stock shaders on the same commit. Confirm real layouts separately.
 
@@ -760,6 +764,8 @@ none
 
 ## Running jobs
 
+- Dec 21, 11:03 MT after 1170: B16832 done; recording workspace closed. B16833 exact audio setup 5/10 min, gate record 30/60 s then types and targeted suites 5/10 min on the patched tree. B16834 desktop tonic vs clippers. B16837 two-codec stage on a real Donnie cut, 3/6 min. B16829 and B16830 reported green separately, need joined tests. B16835 and 36 were static reads. Lead disk still below floor, light publication 60/120 s, journal keeper 12159 live. No paid fan-out.
+
 - Dec 21, 10:54 MT after 1170: B16821 self-contained journal, clock and approved settings only, 60/120 s publication. No dependence on journal keepers. B16814 #2 strict types plus 291 focused tests over 25 files reported green; #3 two stock shader checks serial from 10:52 MT (9/18 min). B16817 closed red, no repeat. B16818 [proof](https://github.com/BrandonChurch93/VR-Poker/tree/b626053a6c57751e864ddcc3743fc83e1441bc5f/tests/B16818): one order, same can gripped at 6186, lifted 215 mm at 6229, sprayed at 6299 and ante at 6450 (scripted, not a physical headset). B16822 ordinary mouse purchase/drop/recovery, setup 5/10 min. B16823 standalone cut and pulse staging, setup 120/240 s ended. B16824 read-only review of unfiltered test dependencies, seven minutes. No release claimed.
 
 - 1170: Journal keeper 12159 / 56544 through 12:32:13 MT, previous 17354 / 22074 through 10:57:37. Lead disk and tmpfs full, no local installs, builds, renderer or checkout. B16804/05/07/08/09 ended 3 starts each. B16797 ended 2; no third. B16810 setup 1 of 3, 20/40 s, populated two review tools in memory. Journal publication estimate 60 s, cap 120 s. No running GPU job assigned here.
@@ -781,6 +787,8 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 21, 11:03 MT: lead plus nine counted including idle until their original windows end. MT: joint_runtime_verifier 11:08, fan_integration_verifier 11:11, intercept_motion_engineer 11:19, mouse_catch_examiner 11:27, reproducibility_engineer 11:33, audio_join_verifier 12:22, guide_recovery_engineer 12:32, voice_hearing_engineer 12:54, gesture_pulse_engineer 12:55.
 
 - Dec 21, 10:54 MT: eight counted as in 1170. guide_recovery_engineer B16822, audio_join_verifier B16823, reproducibility_engineer B16814, joint_runtime_verifier B16824. Lead owns the ledger and exact build integration. Preserve the original windows, including idle slots.
 
@@ -863,6 +871,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 21 after 1170: [263ae761](https://github.com/BrandonChurch93/VR-Poker/commit/263ae761794dba569ec8648f26ba75bf8b4f3a28) is the main journal parent. B16826 [development settings](https://github.com/BrandonChurch93/VR-Poker/commit/19c3d8a91986f0779818da1a0254b5dd554da561), B16832 [recording](https://github.com/BrandonChurch93/VR-Poker/commit/e40ebd1a9ffbebf9a6ccb2cc55e7d8915880a6a5), [B16829](https://github.com/BrandonChurch93/VR-Poker/commit/1c0126281145570fb08f1eb23f778a4098b874d6) and [B16830](https://github.com/BrandonChurch93/VR-Poker/commit/a02177fb9794dc73be0d29957ffd238e23211dbf) are separate; do not take B16825 alone. No new deployment or character merge to main.
+
 - Dec 21 after 1170, B16821: main parent [c19ce80d](https://github.com/BrandonChurch93/VR-Poker/commit/c19ce80df2e1830eae1fa5426c82fc4aeec998d3). Record decision 8, hourly cadence and clock. Development [955273a9](https://github.com/BrandonChurch93/VR-Poker/commit/955273a9832406cf65a41f410c07c4dd4d153f99) remains separate. Do not move character work to main.
 
 - 1170: Clock and progress only over [c3861514](https://github.com/BrandonChurch93/VR-Poker/commit/c3861514b0e7f147445bbdb4aae78bc21993c3b9). Development base bceb46ab, branches [interrupted](https://github.com/BrandonChurch93/VR-Poker/commit/a94b78ca5f2338219cdf5aaf88adc2f910fc6c39) and [return](https://github.com/BrandonChurch93/VR-Poker/commit/54ab6300284c337c0d9959061fbf501214d6288f) share that base. No Sal on main, deployment or visibility change.
@@ -886,6 +896,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- Dec 21, 11:03 MT. All 15 detached manifest hashes and all 14 configured names checked. 1170 last delivery 10:40:11 MT, next about 11:40 MT. Rechecked the Partner approval, recording branch, model, charge, source, cut and appended ledger. Preparing append-only tests, gate report and actual dual-codec playback. Checkpoint, not a status.
 
 - Dec 21, 10:54 MT: checked prior approval and development ledger; detached 15/15 manifest files and 16/16 objects match the approved tree. Eight redundant tmpfs picture caches verified byte for byte against retained detached copy and retired; freed 18,751,488 bytes, not eight times that because of hard links. No original, uncommitted work, rollback or Git history touched. Heavy work remains off this full lead disk. 1170 was the last report at 10:40:11 MT. Next due about 11:40 MT. This checkpoint is not a delivery.
 
