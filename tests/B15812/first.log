@@ -1,0 +1,73 @@
+Mon Dec 21 06:58:01 UTC 2026
+c823630c375bc7d69c8121ddcbd38560e503f872
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   11G   14G  44% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace[39m
+
+[90mstdout[2m | tests/B15812/gather.test.ts[2m > [22m[2mone pickup at the left wrist from five on felt; none for carrying, pinching one out or returning it
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+B15812 { gap: [33m4.4300228172346005e-8[39m } {"tick":1831,"phases":[[1297,"felt"],[1359,"five"],[1588,"four+one"],[1710,"five"]],"ids":["card.22","card.10","card.3","card.6","card.14"],"antes":[10],"funds":190,"pot":40,"pickup":1359,"wrist":[-0.0717081,0.7917749,0.5419609],"high":0.30130731636632513,"carried":350,"apart":122,"pending":{"actor":"You","what":"turn"},"holds":["fan.You",null],"skipped":[],"cards":[["card.22","fan",0,"left","hand",[-0.2289571470990579,1.0611623031454525,0.5801284077233696]],["card.10","fan",1,"left","hand",[-0.2058810093387544,1.062470373626728,0.5715747855088247]],["card.3","fan",2,"left","hand",[-0.18152543766978638,1.0592561476820377,0.5696104750547748]],["card.6","fan",3,"left","hand",[-0.15850732242866394,1.0519200494909267,0.574481991182474]],["card.14","fan",4,"left","hand",[-0.13929922192293825,1.0413073163663251,0.5856981583483812]]],"sounds":[{"tick":1008,"action":"play","id":"cards.pickup","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"seat:Donnie","gain":0.380064,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1028,"action":"play","id":"cards.pickup","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"seat:Vince","gain":0.373919,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1040,"action":"play","id":"cards.pickup","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.362019,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ [31m❯[39m tests/B15812/gather.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 4281[2mms[22m[39m
+[31m   [31m×[31m one pickup at the left wrist from five on felt; none for carrying, pinching one out or returning it[39m[33m 4280[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/B15812/gather.test.ts[2m > [22mone pickup at the left wrist from five on felt; none for carrying, pinching one out or returning it
+[31m[1mAssertionError[22m: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   [
+-     'play',
+-     1359,
+-     'hand:left',
+-     [
+-       -0.0717081,
+-       0.7917749,
+-       0.5419609
+-     ]
+-   ]
+- ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   [[39m
+[32m-     "play",[39m
+[32m-     1359,[39m
+[32m-     "hand:left",[39m
+[32m-     [[39m
+[32m-       -0.0717081,[39m
+[32m-       0.7917749,[39m
+[32m-       0.5419609,[39m
+[32m-     ],[39m
+[32m-   ],[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m tests/B15812/gather.test.ts:[2m133:10[22m[39m
+    [90m131|[39m   [35mconst[39m rows [33m=[39m w[33m.[39msound[33m.[39mevents[33m.[39m[34mfilter[39m(e[33m=>[39me[33m.[39mid[33m===[39m[32m"cards.pickup"[39m [33m&&[39m
+    [90m132|[39m     [33m![39m[[32m"seat:Sal"[39m[33m,[39m[32m"seat:Vince"[39m[33m,[39m[32m"seat:Donnie"[39m][33m.[39m[34mincludes[39m(e[33m.[39msource[33m??[39m[32m""[39m))[33m;[39m
+    [90m133|[39m   assert.deepEqual(rows.map(e=>[e.action,e.tick,e.source,e.at]),[["pla…
+    [90m   |[39m          [31m^[39m
+    [90m134|[39m   assert(rows[0].kind==="sound" && !rows[0].loop && rows[0].key===null…
+    [90m135|[39m     rows[[34m0[39m][33m.[39mgain[33m>[39m[34m0[39m [33m&&[39m [[34m0[39m[33m,[39m[34m1[39m[33m,[39m[34m2[39m][33m.[39m[34mincludes[39m(rows[[34m0[39m][33m.[39mtake))[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 06:58:02
+[2m   Duration [22m 8.36s[2m (transform 3.16s, setup 0ms, import 3.91s, tests 4.28s, environment 0ms)[22m
+
+
+real	0m8.814s
+user	0m12.494s
+sys	0m1.102s
+exit=1
+Mon Dec 21 06:58:10 UTC 2026
