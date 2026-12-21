@@ -1,0 +1,28 @@
+{
+  "made": "Dec 20, 2026, 5:23 PM MT",
+  "agent": "portrait_path_engineer",
+  "commit": "3e91f0f805d937ffd288424d32cac14f68062696",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "tree": "9fa4df62941eb084433755978eb95ce93cc58d1e",
+  "clean": true,
+  "viewport": [
+    1280,
+    720
+  ],
+  "mount": "/site/",
+  "tier": "rough",
+  "file": "nested-seated.png",
+  "sha256": "fbe27a5a820dd3cc0eb1d6a1a9450a8b48a3624eae105815d8481c898d13d183",
+  "bytes": 1124495,
+  "requestLog": "nested.json"
+}

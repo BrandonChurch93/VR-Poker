@@ -1,0 +1,551 @@
+{
+  "made": "Dec 20, 2026, 5:23 PM MT",
+  "agent": "portrait_path_engineer",
+  "commit": "3e91f0f805d937ffd288424d32cac14f68062696",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "tree": "9fa4df62941eb084433755978eb95ce93cc58d1e",
+  "clean": true,
+  "stamp": {
+    "lobbyStill": true,
+    "made": "Dec 20, 2026, 5:22 PM MT",
+    "commit": "3e91f0f805d937ffd288424d32cac14f68062696",
+    "changes": "",
+    "index": "9d3b592434a07dc38d0ff099dde2a59e651133b25f7a0f0a75716b3e3884a0ea",
+    "embedded": false
+  },
+  "mount": "/site/",
+  "query": "",
+  "freeGiB": 13.172767639160156,
+  "endFreeGiB": 13.169258117675781,
+  "viewport": [
+    1280,
+    720
+  ],
+  "tier": "rough",
+  "direct": [
+    {
+      "kind": "independent GET, not game traffic",
+      "path": "/site/audio/opus/decode-test.ogg",
+      "status": 200,
+      "bytes": 4214,
+      "sha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+      "gitBlob": "1bececccbf295106cf475e6ed03b19eef58258fc",
+      "sourceSha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+      "identical": true,
+      "source": "public/audio/opus/decode-test.ogg"
+    },
+    {
+      "kind": "independent GET, not game traffic",
+      "path": "/site/audio/mp3/decode-test.mp3",
+      "status": 200,
+      "bytes": 5780,
+      "sha256": "283895f86c2c5a0ab746582d74be9f046af24797977eb89823403611e0df550f",
+      "gitBlob": "b1de55e6d996f05b6a3adf759040a8ff2e3924cb",
+      "sourceSha256": "283895f86c2c5a0ab746582d74be9f046af24797977eb89823403611e0df550f",
+      "identical": true,
+      "source": "public/audio/mp3/decode-test.mp3"
+    }
+  ],
+  "guestBodies": [
+    {
+      "kind": "fetch",
+      "path": "/site/assets/ui/portrait-sal.png",
+      "status": 200,
+      "bytes": 388219,
+      "sha256": "1a95584c3a06a314ff863a20b641f35688dcfbe5262de9a7530cf9acdbe8944c",
+      "gitBlob": "21425bdb0ee3422085265f5e9cae4c9f3f05522d",
+      "sourceSha256": "1a95584c3a06a314ff863a20b641f35688dcfbe5262de9a7530cf9acdbe8944c",
+      "identical": true,
+      "source": "public/assets/ui/portrait-sal.png"
+    },
+    {
+      "kind": "fetch",
+      "path": "/site/assets/ui/portrait-vince.png",
+      "status": 200,
+      "bytes": 382941,
+      "sha256": "4d74f0d36777b0be8041aeae3fc8f81493baf632c8e1567346d7931cc507865c",
+      "gitBlob": "3dc7a703b5d78f6e294c9ea627880ca104352ab2",
+      "sourceSha256": "4d74f0d36777b0be8041aeae3fc8f81493baf632c8e1567346d7931cc507865c",
+      "identical": true,
+      "source": "public/assets/ui/portrait-vince.png"
+    },
+    {
+      "kind": "fetch",
+      "path": "/site/assets/ui/portrait-donnie.png",
+      "status": 200,
+      "bytes": 393428,
+      "sha256": "e455acf759703cfc4611a83f8d1e90d509c2b45175f3dc383b245052104b6e33",
+      "gitBlob": "c6862dddf0116cc29ac64fa8f088b6cb1749b214",
+      "sourceSha256": "e455acf759703cfc4611a83f8d1e90d509c2b45175f3dc383b245052104b6e33",
+      "identical": true,
+      "source": "public/assets/ui/portrait-donnie.png"
+    }
+  ],
+  "control": {
+    "label": "Sit down",
+    "id": "sit",
+    "enabled": true
+  },
+  "state": {
+    "seated": true,
+    "tick": 8,
+    "seed": 3711500503,
+    "caption": {
+      "lineId": "E1.01",
+      "speaker": "Donnie",
+      "text": "There he is!",
+      "fromTick": 6,
+      "toTick": 73,
+      "place": {
+        "p": [
+          0.1517847337560484,
+          1.4472411365091666,
+          0.029284884555079604
+        ],
+        "q": [
+          -0.08804160011150095,
+          0,
+          0,
+          0.9961167986987302
+        ],
+        "widthM": 0.5066551149990003,
+        "heightM": 0.13123647834360386,
+        "atEdge": false,
+        "sinceTick": 6
+      }
+    }
+  },
+  "photos": [
+    {
+      "file": "nested-ready.png",
+      "sha256": "64bb0e14198467951dd52eb2c7b122e4d835972351fbc2c2785162c6ac10c49a",
+      "bytes": 823064
+    },
+    {
+      "file": "nested-seated.png",
+      "sha256": "fbe27a5a820dd3cc0eb1d6a1a9450a8b48a3624eae105815d8481c898d13d183",
+      "bytes": 1124495
+    }
+  ],
+  "requests": [
+    {
+      "stage": "standalone-probes",
+      "path": "/site/audio/opus/decode-test.ogg",
+      "status": 200,
+      "bytes": 4214,
+      "sha256": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83"
+    },
+    {
+      "stage": "standalone-probes",
+      "path": "/site/audio/mp3/decode-test.mp3",
+      "status": 200,
+      "bytes": 5780,
+      "sha256": "283895f86c2c5a0ab746582d74be9f046af24797977eb89823403611e0df550f"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/",
+      "status": 200,
+      "bytes": 6555,
+      "sha256": "9d3b592434a07dc38d0ff099dde2a59e651133b25f7a0f0a75716b3e3884a0ea"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/sw.js",
+      "status": 200,
+      "bytes": 5235,
+      "sha256": "6d774cf7494ebac2b65ba2e2c03f069992bb9558370d19d67aee4da0d67bdcbe"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/index-BG8Dmklv.js",
+      "status": 200,
+      "bytes": 6817963,
+      "sha256": "cc58053cb9422e422db39d6d0a43db46863e1a79504f7c84978ad013293606b3"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/lobby-still.json",
+      "status": 200,
+      "bytes": 246,
+      "sha256": "a2db6c74c0056644ff4fcc170486121fb76d2e43808f8218723b805ffaaebdd7"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/lobby-still.png",
+      "status": 200,
+      "bytes": 1643010,
+      "sha256": "2a49ac3b43c06898a90ed1991a9e4e429263ebd7b50d0d196438b59d3a602394"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/manifest.json",
+      "status": 200,
+      "bytes": 5794,
+      "sha256": "8bdd50988601333e7d3742f23d1172b99457cd0eaa4a195497b80830bdfdabf3"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/models/hands/right-hand.rough.glb",
+      "status": 200,
+      "bytes": 1783424,
+      "sha256": "081b2bb85e76be3afb17d6cee392c2c9993e4f95dd9ee8023abc6c16686a890e"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/models/hands/left-hand.rough.glb",
+      "status": 200,
+      "bytes": 1826140,
+      "sha256": "f8c79b1a8494a255003fc1c264fb3643756b9f1252515ef0500fdbbae5517a1d"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/models/table/table.rough.glb",
+      "status": 200,
+      "bytes": 1508532,
+      "sha256": "44ed2d233d059d47959ce6c036f7a8bec0a32601b3066da7dee332750d8ddf35"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/models/table/table_props.rough.glb",
+      "status": 200,
+      "bytes": 2355900,
+      "sha256": "7aae4ee2e19fb736800d274b4f8a64b8e95cb0f587bc06f0d062954bb9e66a82"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/men/sal-head.rough.glb",
+      "status": 200,
+      "bytes": 3397200,
+      "sha256": "b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/men/sal-body.rough.glb",
+      "status": 200,
+      "bytes": 4391100,
+      "sha256": "0b7ed72fffc0728cd92891320435d749d93b72670f752c3facb3ee686acd3a55"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/men/donnie-body.rough.glb",
+      "status": 200,
+      "bytes": 1644264,
+      "sha256": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/men/vince-head.rough.glb",
+      "status": 200,
+      "bytes": 3539896,
+      "sha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/models/room/room.rough.glb",
+      "status": 200,
+      "bytes": 1064560,
+      "sha256": "cc627a6beaa189e65a9a4b00b76d0c3101a393bfe5aee1f6c9e76d1068f79958"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/men/vince-body.rough.glb",
+      "status": 200,
+      "bytes": 1445796,
+      "sha256": "968dadd0f8a57101db1a9c90291b3c24121e2c27530958b3ba929958c6cd67dd"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/men/donnie-head.rough.glb",
+      "status": 200,
+      "bytes": 3406476,
+      "sha256": "58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/audio/manifest.json",
+      "status": 200,
+      "bytes": 3722206,
+      "sha256": "60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.clay.512.webp",
+      "status": 200,
+      "bytes": 557580,
+      "sha256": "87d08e5b87f7b022cab8793a5e1029927cb3a55d091769f32ec56d08d7a67734"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.plaster.512.webp",
+      "status": 200,
+      "bytes": 291012,
+      "sha256": "0f84dffdcbf9034675442fa308f75b7d25fd3d4110fbfb7247cf28dbc9f358fe"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.wood.512.webp",
+      "status": 200,
+      "bytes": 69816,
+      "sha256": "8b856218d7ca55a913f47fd5ec238d418205ebe6b4c83ffb696ef1e8a57a1669"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.steel.512.webp",
+      "status": 200,
+      "bytes": 113312,
+      "sha256": "55369915b5887ae6e26b04cd7ae5342e0bbaef5acd70717671d61ffa07fade22"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.floor.512.webp",
+      "status": 200,
+      "bytes": 148602,
+      "sha256": "84db3b95e4429608eb71ee8555df9a6ee72f1b0df656023470ed41d202cb35c5"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.wool.512.webp",
+      "status": 200,
+      "bytes": 418916,
+      "sha256": "9a7bf33eb15367d0320ccf234490cafd8fe4756b1c4de2cc7813aa495c1d054e"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.leather.512.webp",
+      "status": 200,
+      "bytes": 318406,
+      "sha256": "6b3ee9e1569c11cfa210b7359d293a0a767743be6a292483df9cf9bdcb8759a3"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.satin.512.webp",
+      "status": 200,
+      "bytes": 687258,
+      "sha256": "df1fbb57db5391f2e938b6cae5f9fc639c1e22ce12e4945475319644216ae995"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.knit.512.webp",
+      "status": 200,
+      "bytes": 446050,
+      "sha256": "7f88b31c15e985075ae7e040773d36118984f24c93820ae30394604fa2088e11"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.denim.512.webp",
+      "status": 200,
+      "bytes": 466266,
+      "sha256": "7b20215251b0f32b8d64f13443fe2eb936f37973ac9844d4ae823048e89a7259"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.backdrop.512.webp",
+      "status": 200,
+      "bytes": 381750,
+      "sha256": "f6392cae97c955a2d9998596036af80fbd464876384d26e5a2aa289c110018fc"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.plain.512.webp",
+      "status": 200,
+      "bytes": 474766,
+      "sha256": "d510df4ec810469496514212e9df637468401eddd9c00400669854bb2394b7d2"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.smoke.512.webp",
+      "status": 200,
+      "bytes": 253570,
+      "sha256": "69326fb93fb960bbe42123665f979f86375781d256e64c0f8bfff2759708245d"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/layer.enamel.512.webp",
+      "status": 200,
+      "bytes": 482448,
+      "sha256": "1b6ed055cecf0bc092c40bea83b12d308a4452428055ed5e4d25001159598913"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/backing.card_797x1104_c70_f2ead8.webp",
+      "status": 200,
+      "bytes": 410786,
+      "sha256": "f0c190b2b31046ba8b7f07b750689b47246b724a7bfceb31277ad1e435ffcff1"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/dartboard.256.webp",
+      "status": 200,
+      "bytes": 65234,
+      "sha256": "4d68d8a25f3e3a22cf0b7e4da382293647dcf31f6beebdab2b890adb9a774060"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/backing.card_685x948_c46_f2ead8.webp",
+      "status": 200,
+      "bytes": 322174,
+      "sha256": "7193547c8a34713e6a2eb3bdc4d7e0d83ed378445c04a48cc112489b3d818b4c"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/backing.card_797x1104_c70_b6aa92.webp",
+      "status": 200,
+      "bytes": 394462,
+      "sha256": "919409fedcb9dfafdcbda14b59806682baa6a1d04dbfe14eef947abdcab398f2"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/backing.card_1007x1272_c70_f2eada.webp",
+      "status": 200,
+      "bytes": 594996,
+      "sha256": "ab598053ff74266696de6890a3f28ddd4512a93efa16765b5088b15a3d03bdf4"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/baked/backing.soft_1551x401_c70_default.webp",
+      "status": 200,
+      "bytes": 103192,
+      "sha256": "bb08a8a4f0e31b42ff485c3f46e4d6aa20ce86fe3a951cb1baf4891bcd56621b"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/packs/manifest.json",
+      "status": 200,
+      "bytes": 1071,
+      "sha256": "bc48ccb4040c68dd8b9078de2f15cf374aba5bf5509626354ca07bd4555e4ea3"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/packs/audio-index.e3657521.json",
+      "status": 200,
+      "bytes": 46307,
+      "sha256": "e36575211db5849f56e08b83305753fdce0aabbc9c97c53bde7113b171e5f4f8"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/packs/audio-0.4b152eda.bin",
+      "status": 200,
+      "bytes": 1606636,
+      "sha256": "4b152edacea0e39ae60e5ca7345b0a044232de7a23eacfb1e29f37aa655888d7"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/packs/faces.9b788acb.json",
+      "status": 200,
+      "bytes": 1940372,
+      "sha256": "9b788acb72367d585054075b9345d4432e615e32735f78bac9de025373454973"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/packs/audio-1.a97f341f.bin",
+      "status": 200,
+      "bytes": 1096754,
+      "sha256": "a97f341f4d7a8df956bf356b98addbc9b3c90c1e085d00d1b8cb8e5557b2fcc5"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/packs/audio-4.9d7c64c0.bin",
+      "status": 200,
+      "bytes": 709139,
+      "sha256": "9d7c64c0b3833c745d2ddb16336d1f7230c05d5e96874bd38bab404aae6963a4"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/packs/audio-2.58815cdf.bin",
+      "status": 200,
+      "bytes": 7290503,
+      "sha256": "58815cdffb50023c23635703a4cac162bf7337236d3925a7055d941a7ac48a51"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/packs/audio-3.0e723ac1.bin",
+      "status": 200,
+      "bytes": 6344470,
+      "sha256": "0e723ac137e739e6cfd2a89db24f185c89be9e5c52a25935c3f7c391897cae2a"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/packs/audio-5.b5a218a3.bin",
+      "status": 200,
+      "bytes": 4900840,
+      "sha256": "b5a218a32f8e789dafa08c67e52560480c592da744a4d9d5cea3a24094ee6759"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/models/room/room.rough.light.json",
+      "status": 200,
+      "bytes": 1618,
+      "sha256": "60193817d3d2b7601578adbca0b3298c2cb51e0d2491e236b9aa27c7d2a639d7"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/models/room/room.rough.light.png",
+      "status": 200,
+      "bytes": 1884085,
+      "sha256": "103803f599358aaa01b7614432984de59e081c2dc4e688a190cd8c45f93d5f10"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/Lekton-Bold-C1Wa-41i.ttf",
+      "status": 200,
+      "bytes": 113684,
+      "sha256": "9aab5a281f3428d882e67d9a945930822380f5b28ad00f5fbf79e21dadee375f"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/PermanentMarker-Regular-DnjE0ONq.ttf",
+      "status": 200,
+      "bytes": 74632,
+      "sha256": "28f82c8a7943cb8e9d599f8554da1d4fc75dbcf69b9885ad6c0611d20c6946c5"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/ui/portrait-sal.png",
+      "status": 200,
+      "bytes": 388219,
+      "sha256": "1a95584c3a06a314ff863a20b641f35688dcfbe5262de9a7530cf9acdbe8944c"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/ui/portrait-vince.png",
+      "status": 200,
+      "bytes": 382941,
+      "sha256": "4d74f0d36777b0be8041aeae3fc8f81493baf632c8e1567346d7931cc507865c"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/assets/ui/portrait-donnie.png",
+      "status": 200,
+      "bytes": 393428,
+      "sha256": "e455acf759703cfc4611a83f8d1e90d509c2b45175f3dc383b245052104b6e33"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/packs/faces-later.1a60b216.json",
+      "status": 200,
+      "bytes": 1229176,
+      "sha256": "1a60b2166019867a0d81303770de92ddbb1b09dd3acc59827ab5049fce62497b"
+    },
+    {
+      "stage": "guest",
+      "path": "/site/packs/audio-6.97409e0f.bin",
+      "status": 200,
+      "bytes": 7596035,
+      "sha256": "97409e0f5624b5a754cabaaa3295ca8801fd260b3c7e685787fdba63593e6fa8"
+    }
+  ],
+  "failed": [],
+  "errors": [],
+  "outside": []
+}
