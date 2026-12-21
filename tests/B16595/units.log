@@ -1,0 +1,353 @@
+45d47e5dd8e935c75fd58a1670d7d54c7b5291ba
+1b68b1c37dab9bcb52b96fed115feb5e99538608
+selected files: 24
+762d08dfb4ea29278dbb261878ce8d7d67499261 tests/B16563/activity-pieces.test.ts
+93aa1c0230ecaf0833713e09fdf64dd468276272 tests/B16564/listener.test.ts
+9a80e7995c3aea453f60703f7892f73ddf0de52b tests/B16571/flare-pair.test.ts
+961404767e833f6e04dba46524a9268f23efbbc3 tests/B16217/listener.test.ts
+d6ff700bcecab10c3242284966ec640cbfba9a53 tests/B16246/flare.test.ts
+82d8018a5e8b556294b73d2a35b05fbef772df88 tests/B16447/flare.test.ts
+704593a7f22c619e75d9f1b162a56e9312234164 tests/B16480/stale-shot.test.ts
+8115c4a6d7532051dbb56daa0c2ba9626ee391d5 tests/B16521/initial-xr.test.ts
+1e9c9d7dcc30e3f37b6b592f5fe8720a070cd824 tests/flare-during-blast/controller.test.ts
+4aba7c9b99a85e184cb81f07b751f09154011694 tests/capture.headset.entry.test.ts
+6c6432dae2f6d945c1b3b36c96f817b882390c75 tests/capture.headset.seatagain.test.ts
+419352441b4ab3a8086c499428970f1406dfbfd8 tests/shop.flare.test.ts
+8c54f988106cb2438f6a7539de19c11720c74237 tests/shop.flare-order.test.ts
+43a725432d8dcde8d54a47984b7f280f82171c98 tests/world.flare.light.test.ts
+1df11a7216f345a88197f68c3d43c8ef6dbfa95b tests/sound.activity.test.ts
+1dd13bef16bf60b5b6ae1adfb42dea9ec98f5dfc tests/sound.tablesays.test.ts
+6a04018ac8a0b59e38d70b55d40cdf590267e136 tests/sound.pour-space-b16107.test.ts
+880534a55d7c7ed8e39e5ae4948f950c02ef8bd7 tests/livesound.log.test.ts
+dd1552094aed0a3eca154c84754f2d4c8b0f27c6 tests/livesound.ranked.test.ts
+ed903975b27bb1486143c6dac4fd6193b683d5df tests/livesound.ranking.test.ts
+77b49e9673c2ab603dd75477db122fae582d7ba4 tests/livesound.played.test.ts
+874f31c75bb5bb3a96586f45c3463f4cb384b154 tests/livesound.playedshop.test.ts
+ffa25c14bf29cc3cdb4b3c0eceba80e9ad35563e tests/livesound.player.test.ts
+8ff616b72c876bdd24b068315901427e459c1afa tests/livesound.visibility.test.ts
+d9042c502568852280612d170129eb712469689f tests/shop.printpicture.rows.ts
+c6f9ff9993e585bb621c619e1e321c854b794bb7 pipeline/blender/sal/body.json
+7774e3a66d562fa32108892ca3b1ed3288d63e31 pipeline/blender/donnie/body.json
+40d0c1f2e93463f7cee49f068b786fbe5b8f161e pipeline/blender/vince/body.json
+7e7ba138056f32391b296e71f7a1a1c7bfbdccfa pipeline/blender/sal/sal.json
+743de1d9656cd1f633bac61201ce3d2aa567c49f pipeline/heads/vince/presets.json
+d16d70a45633d167c7f0d8c55881defd62ad6562 pipeline/sound/reports/f1-rows-nights.tsv
+03c2f9a48f79896f00e7617a0ec0faf86c513668 kit/08-BUILD-ORDER.md
+2026-12-21T15:22:18Z free=16497405952 threshold=9663676416
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit=0
+2026-12-21T15:22:28Z free=16497508352 threshold=9663676416
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16563/activity-pieces.test.ts tests/B16564/listener.test.ts tests/B16571/flare-pair.test.ts tests/B16217/listener.test.ts tests/B16246/flare.test.ts tests/B16447/flare.test.ts tests/B16480/stale-shot.test.ts tests/B16521/initial-xr.test.ts tests/flare-during-blast/controller.test.ts tests/capture.headset.entry.test.ts tests/capture.headset.seatagain.test.ts tests/shop.flare.test.ts tests/shop.flare-order.test.ts tests/world.flare.light.test.ts tests/sound.activity.test.ts tests/sound.tablesays.test.ts tests/sound.pour-space-b16107.test.ts tests/livesound.log.test.ts tests/livesound.ranked.test.ts tests/livesound.ranking.test.ts tests/livesound.played.test.ts tests/livesound.playedshop.test.ts tests/livesound.player.test.ts tests/livesound.visibility.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+stdout | tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > two glasses that touch: the table's `hit` and its action of one touch are one clink; the action's force is read from its closing speed
+MEASURED: glass.clink at 0.2 m/s gain 0.193814, at 2 m/s gain 1
+
+ ✓ |unit| tests/livesound.player.test.ts (44 tests) 1743ms
+     ✓ plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57)  440ms
+stdout | tests/sound.activity.test.ts > the chair as the player gets up > a night in which the player presses "Leave the table": one row of chair.scrape on the tick the game says he left, and none in a night he stays
+MEASURED: the leave pressed on tick 900; player_left and chair.scrape on tick 900, gain 0.340743
+
+ ❯ |unit| tests/livesound.played.test.ts (17 tests | 1 failed) 6944ms
+     ✓ the game's own is 89 rows of the list, and every one of them is in the table once 7ms
+     ✓ a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 4ms
+     ✓ the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails)  1388ms
+     ✓ the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+     ✓ a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 4ms
+     ✓ what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 3ms
+     ✓ every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails)  1259ms
+     × B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 1394ms
+     ✓ B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 3ms
+     ✓ B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 17ms
+     ✓ B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 1ms
+     ✓ B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 2ms
+     ✓ B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 3ms
+     ✓ B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's  1432ms
+     ✓ B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 1ms
+     ✓ B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault  1423ms
+     ✓ a road that is no longer in the code is a failure of the tool, not a silence 1ms
+stdout | tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > is what the tool writes now from the shipped list, and --check says so
+sound:ranked: src/sound/ranked.json is what the tool writes now (132 sounds, 98 of several pieces, 98 of them by peakDb, 73 whose order is not the order they were cut; 292 spans of 119 sounds that are not loops, 0 with a piece that has none).
+
+stdout | tests/sound.activity.test.ts > built is "the page reaches it": the tool counts a line as a play only where a unit says its cue > in this tree: every line of ACTIVITY_SOUNDS is read; a sound whose cue a unit says is played and out of the plan, one nobody says is planned or played by another line
+MEASURED in this tree: 21 lines of ACTIVITY_SOUNDS; cues said by a unit: 20 (pour.own, pour.for, pour.overfill, glass.clink, glass.smash, bottle.smash, bottle.smash, beer.smash, beer.pop, beer.take, cigar.cut, cigar.light, peanut.crack, pour.short, lighter.open, lighter.miss, money.fine, money.price, pot.take, pot.take); listening only: 1
+
+ ✓ |unit| tests/sound.activity.test.ts (24 tests) 3828ms
+     ✓ pour.own of a whiskey_bottle: one row of pour.glug  514ms
+     ✓ a night in which the player presses "Leave the table": one row of chair.scrape on the tick the game says he left, and none in a night he stays  1619ms
+     ✓ in this tree: every line of ACTIVITY_SOUNDS is read; a sound whose cue a unit says is played and out of the plan, one nobody says is planned or played by another line  1397ms
+ ✓ |unit| tests/livesound.ranked.test.ts (12 tests) 606ms
+ ✓ |unit| tests/shop.flare.test.ts (9 tests) 3634ms
+     ✓ in a night the world is told of the flare from the tick it is struck, for shop.flareBurnSeconds and the clear time after, and of nothing before or after  3539ms
+ ❯ |unit| tests/livesound.playedshop.test.ts (11 tests | 1 failed) 2538ms
+     ✓ a hook with the id as a string plays it, a hook in a comment does not, and a name is followed to its const just above 2ms
+     ✓ a hook that says stop is no play and stands apart; a line that only names the id plays nothing 1ms
+     ✓ the verdict is the two proofs together: the file real, and a line that plays it 0ms
+     ✓ the radio's piece counts by the config's list and the radio's writer; the tape by the hook of music.tape.id; a piece in neither is not played 0ms
+     ✓ a hook the tool reads no id from is told, and a sound of the game's own that a hook plays is named apart 1ms
+     ✓ the table of the game's own (played.mjs) counts a hook of the shop as a play, names the road's end in its words, and stops when a hook plays a row and the road's end is gone 2ms
+     ✓ the road's end, the page's systems and the radio's writer must be found, or the tool fails and writes nothing 4ms
+     ✓ counts the ids of the function whose rows a caller hands to the method, at their own lines, and says the road 1ms
+     ✓ counts nothing when no caller hands the method a row's id, when the function is gone, or when the hook stands outside the method 1ms
+     ✓ holds every row of the shop and every piece of music once, and no other row 11ms
+     × is what the tool writes now 2514ms
+ ✓ |unit| tests/livesound.log.test.ts (17 tests) 338ms
+stdout | tests/sound.tablesays.test.ts > the table's pour, heard (pour.own, pour.overfill) > the whiskey bottle leant over the player's glass: one pour.glug on the tick of pour.own at the rim; leant further till it runs over: one pour.overflow on the tick of pour.overfill; one stream from the first tick drink leaves the mouth to POUR.holdSeconds after the last, and the pour's end there
+MEASURED the table said: 361 pour.own whiskey_bottle; 457 pour.overfill whiskey_bottle. The sound wrote: 320 play pour.stream; 361 play pour.glug; 457 play pour.overflow; 653 stop pour.stream; 653 play pour.end. pour.glug at (0.238, 0.825, 0.328), the rim (0.238, 0.825, 0.328).
+MEASURED drink left the mouth on 319 ticks running, 320 to 638; the stream: 320 play pour.stream; 653 stop pour.stream; 653 play pour.end.
+
+stdout | tests/sound.tablesays.test.ts > the table's clink, heard once a meeting (B8073) > two glasses in his two hands closed at 0.3 m/s, held together a second, parted and met again: one glass.clink a meeting, on the tick the table says it
+MEASURED two held glasses, touch at 3 mm: the table said glass.clink on ticks 41, 121; its other rows of the two glasses: none. The sound wrote glass.clink on ticks 41 play, 121 play, gains 0.205494, 0.222634.
+
+stdout | tests/sound.tablesays.test.ts > the table's clink, heard once a meeting (B8073) > a held glass brought against a man's glass standing on the felt at 0.3 m/s and held against it for two seconds: one glass.clink, whatever else the table says of the touch
+MEASURED a held glass against glass.Vince on the felt (gap 0.1000 m before): the table said glass.clink on ticks 41; its other rows of the two: none; Vince's glass moved 0.0 mm. The sound wrote glass.clink on ticks 41 play.
+
+ ✓ |unit| tests/sound.tablesays.test.ts (3 tests) 2461ms
+     ✓ the whiskey bottle leant over the player's glass: one pour.glug on the tick of pour.own at the rim; leant further till it runs over: one pour.overflow on the tick of pour.overfill; one stream from the first tick drink leaves the mouth to POUR.holdSeconds after the last, and the pour's end there  2334ms
+stdout | tests/B16447/flare.test.ts > resumes the original flare after drop without a draw during loading
+{"row":{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[-0.31,0.92,0.3],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0},"flare":{"since":1201,"until":2401,"thing":"bought.1"},"receipts":[{"uid":"bought.1","item":"flare","tick":229},{"uid":"bought.2","item":"flare","tick":829}]}
+
+stdout | tests/B16447/flare.test.ts > resumes the original flare after drop without a draw during loading
+{"mode":"drop","where":"air","tick":1813,"origin":[-0.31,0.92,0.3],"current":[-0.19,1.06,0.23],"starts":1,"expected":0.6833333333333336,"actual":0.6833333333333336,"pan":[-0.19,1.06,0.23]}
+
+stdout | tests/B16447/flare.test.ts > resumes the original flare after hand without a draw during loading
+{"mode":"hand","where":"hand","tick":1813,"origin":[-0.31,0.92,0.3],"current":[-0.19,1.06,0.23],"starts":1,"expected":0.6833333333333336,"actual":0.6833333333333336,"pan":[-0.19,1.06,0.23]}
+
+stdout | tests/B16447/flare.test.ts > resumes the original flare after hidden without a draw during loading
+{"mode":"hidden","where":"air","tick":1813,"origin":[-0.31,0.92,0.3],"current":[-0.19,1.06,0.23],"starts":1,"expected":0.6833333333333336,"actual":0.6833333333333336,"pan":[-0.19,1.06,0.23]}
+
+stdout | tests/B16480/stale-shot.test.ts > does not thaw an expired paid string under the later live table
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+ ✓ |unit| tests/B16447/flare.test.ts (20 tests) 2235ms
+stdout | tests/B16480/stale-shot.test.ts > does not thaw an expired paid string under the later live table
+SHOT80 {"tick":940,"take":0,"live":{"tick":944,"audio":16.733333333333665,"state":"suspended","stopped":null,"connected":true,"starts":1},"justBefore":{"tick":1180,"audio":16.733333333333665,"state":"suspended","stopped":null,"connected":true,"starts":1},"atEnd":{"tick":1181,"audio":16.733333333333665,"state":"suspended","stopped":16.733333333333665,"connected":false,"starts":1},"beforeRetry":{"tick":1211,"audio":16.733333333333665,"state":"suspended","stopped":16.733333333333665,"connected":false,"starts":1},"beforeDraw":{"tick":1211,"audio":16.733333333333665,"state":"running","stopped":16.733333333333665,"connected":false,"starts":1}}
+
+ ✓ |unit| tests/B16480/stale-shot.test.ts (13 tests) 3847ms
+   ✓ does not thaw an expired paid string under the later live table  2773ms
+ ✓ |unit| tests/B16521/initial-xr.test.ts (5 tests) 1691ms
+   ✓ only a current visible select retries a rejected player Sit; a second rejection permits squeeze  506ms
+   ✓ only a current visible squeeze retries a rejected player Sit; a second rejection permits select  420ms
+   ✓ a late rejected Sit cannot arm a new seat or appropriate a later external suspension  395ms
+   ✓ neither a pending owned wake nor an ended session supplies another attempt  366ms
+ ✓ |unit| tests/sound.pour-space-b16107.test.ts (8 tests) 204ms
+ ✓ |unit| tests/livesound.visibility.test.ts (7 tests) 217ms
+ ✓ |unit| tests/capture.headset.entry.test.ts (13 tests) 33ms
+stdout | tests/B16571/flare-pair.test.ts > two controller triggers on one tick: first hand owns the strike and burn, second needs a fresh pull
+simultaneous {"tick":2300,"costs":[20,20],"left":"bought.1","right":"bought.2","leftAt":[-0.2167273,1.0755917,0.4765165],"rightAt":[0.2579287,1.1555917,0.4785096],"lit":{"since":2300,"until":3500,"thing":"bought.1"},"sounds":[{"tick":2300,"action":"play","id":"flare.strike","kind":"sound","at":[-0.2167273,1.0755917,0.4765165],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2300,"action":"play","id":"flare.burn","kind":"sound","at":[-0.2167273,1.0755917,0.4765165],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}],"events":[{"event":"use.flare.strike","man":null,"moment":"G4.m08","raisedTick":2300,"dispatchedTick":2300,"givenTick":null}],"work":[{"tick":2300,"by":"work","what":"flare.strike"},{"tick":2300,"by":"work","what":"flare.strike"}]}
+stop and reuse {"stops":[{"tick":3499,"action":"stop","id":"flare.burn","kind":"sound","at":[-0.2167273,1.0755917,0.4765165],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"flare.burn","offsetTicks":0,"fadeTicks":3}],"again":4111,"flare":{"since":4111,"until":5311,"thing":"bought.2"},"held":["bought.1","bought.2"],"costs":[20,20]}
+
+stdout | tests/B16571/flare-pair.test.ts > tie: first eligible order wins, independently of list order
+tie {"tick":1201,"expected":"bought.2","flare":{"since":1201,"until":2401,"thing":"bought.2"},"rows":[{"tick":1201,"action":"play","id":"flare.strike","kind":"sound","at":[-0.31,0.92,0.3],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[-0.31,0.92,0.3],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16571/flare-pair.test.ts > right first: first eligible order wins, independently of list order
+right first {"tick":1201,"expected":"bought.1","flare":{"since":1201,"until":2401,"thing":"bought.1"},"rows":[{"tick":1201,"action":"play","id":"flare.strike","kind":"sound","at":[0.31,0.92,0.3],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[0.31,0.92,0.3],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16571/flare-pair.test.ts > stale left: first eligible order wins, independently of list order
+stale left {"tick":1201,"expected":"bought.1","flare":{"since":1201,"until":2401,"thing":"bought.1"},"rows":[{"tick":1201,"action":"play","id":"flare.strike","kind":"sound","at":[0.31,0.92,0.3],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[0.31,0.92,0.3],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16571/flare-pair.test.ts (4 tests) 9278ms
+   ✓ two controller triggers on one tick: first hand owns the strike and burn, second needs a fresh pull  9247ms
+stdout | tests/B16217/listener.test.ts > moves a sustained Sal line across the ears with constant power and no step at a slice boundary
+Sal L-R before/after, max relative jump, power error, head reads -0.07270479947328568 0.07270479947328568 0.0007404185494881771 1.0037709508026182e-7 17
+
+stdout | tests/B16217/listener.test.ts > tracks distance independently of a keyed loop's gain change and stop fade
+loop relative gains [
+     1, 0.75, 0.5,
+  0.25,  0.5, 0.5,
+  0.25,    0
+]
+
+stdout | tests/B16217/listener.test.ts > keeps a stationary mix byte-identical including same-key replacement, set and stop
+stationary Float32 pair SHA256 c7f22a231a07bcb60a7f9c766ba2d13b8059625617f2eae88574cba2d12dcb5d
+
+ ✓ |unit| tests/B16217/listener.test.ts (5 tests) 194ms
+ ✓ |unit| tests/livesound.ranking.test.ts (4 tests) 242ms
+ ✓ |unit| tests/capture.headset.seatagain.test.ts (1 test) 6ms
+ ✓ |unit| tests/B16563/activity-pieces.test.ts (4 tests) 51ms
+ ✓ |unit| tests/world.flare.light.test.ts (2 tests) 190ms
+stdout | tests/B16246/flare.test.ts > tracks the named flare through release and rolling, not another order, away pose or stop fade
+shipped flare {
+  'sound|flare.burn|0': {
+    file: 'public/audio/opus/sfx/flare.burn.ogg',
+    sha256: '139c13a54b24a4f0620b09fa4efee4fc3002a7666a04f8258fa40f9cda0fce40',
+    by: "the list's shipped file",
+    road: 'shipped',
+    why: "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 10.5 s, the piece's loop on the list, which the page loops",
+    cut: { start: 0.5, end: 10.5 },
+    gainDb: 0,
+    sourceSeconds: 11,
+    seconds: 10
+  }
+} R-L shares 2,6,10,14,17,19,21,25 [
+  -0.6461136389486136,
+  0.6461136380321283,
+  -0.6461136403834489,
+  0.6461136376432248,
+  0.6461136397840685,
+  0.6461136350225797,
+  0.6461136382416625,
+  0.6461136379876055
+]
+
+stdout | tests/B16246/flare.test.ts > seeks from pre-roll and follows a new purchase only on a new keyed play
+separate plays R-L shares 2,16,22 [ 0.6461136352700817, 0.6461136344182807, -0.6461136378970255 ]
+
+ ✓ |unit| tests/B16564/listener.test.ts (2 tests) 163ms
+stdout | tests/B16246/flare.test.ts > leaves stationary, wrong thing, wrong key and anonymous controls byte-identical
+fixed stereo SHA256 50e356f11852a45a490394959ae2a7a5751d22f800d2dc2a80cfb7eb3a648484
+
+ ✓ |unit| tests/B16246/flare.test.ts (3 tests) 2601ms
+   ✓ tracks the named flare through release and rolling, not another order, away pose or stop fade  811ms
+   ✓ leaves stationary, wrong thing, wrong key and anonymous controls byte-identical  1636ms
+ ✓ |unit| tests/shop.flare-order.test.ts (3 tests) 50ms
+stdout | tests/flare-during-blast/controller.test.ts > a held blast reaches the tip of a later strike; release, burnout and a fresh squeeze stay distinct
+{
+  tick: 2397,
+  lit: { since: 2324, until: 3524, thing: 'bought.1' },
+  blast: { since: 2317, until: null },
+  angle: 0.000006156649318399953,
+  flare: { since: 2324, until: 2384, thing: 'bought.1' },
+  work: [
+    'extinguisher.pull_pin',
+    'extinguisher.squeeze',
+    'flare.strike',
+    'extinguisher.sweep'
+  ]
+}
+{
+  tick: 5946,
+  costs: [ 20, 40, 20 ],
+  second: { since: 3005, until: 4205, thing: 'bought.1' },
+  third: { since: 5914, until: 7114, thing: 'bought.3' },
+  end: { since: 5914, until: 5931, thing: 'bought.3' },
+  work: [
+    'extinguisher.pull_pin',
+    'extinguisher.squeeze',
+    'flare.strike',
+    'extinguisher.sweep',
+    'extinguisher.release',
+    'flare.strike',
+    'extinguisher.squeeze',
+    'extinguisher.release',
+    'flare.strike',
+    'extinguisher.squeeze',
+    'extinguisher.release'
+  ]
+}
+
+ ✓ |unit| tests/flare-during-blast/controller.test.ts (1 test) 12380ms
+   ✓ a held blast reaches the tip of a later strike; release, burnout and a fresh squeeze stay distinct  12378ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both
+AssertionError: expected '# What plays each sound of the game\'…' to be '# What plays each sound of the game\'…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -33,11 +33,11 @@
+  | cards.riffle | cards | src/sound/system.ts:241 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:201 | Sal's hands and the deck; Sal shuffles before every deal |  |  |
+  | cards.overhand | cards | src/sound/system.ts:304 (`sounding`) | plays today | src/sound/loader.ts:205 | Sal's hands and the deck; now and then in place of the riffle |  |  |
+  | cards.deal | cards | src/sound/deal.ts:230 (`sounding`) | plays today | src/sound/deal.ts:52; src/sound/loader.ts:206 | Sal's hand, each card as it lands; each card dealt, placed where it lands |  |  |
+  | cards.toss | cards | src/sound/system.ts:248 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:207 | the cards as they land in the middle; a fold, by the player or a man |  |  |
+  | cards.flip | cards | src/sound/system.ts:259 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/system.ts:573 (`sounding`) | plays today | src/sound/loader.ts:208 | the cards turned over; showdown; cards turned face up |  |  |
+- | cards.pickup | cards | src/sound/system.ts:703 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/things.ts:869 (`sounding`) | plays today | src/sound/card-fan.ts:59; src/sound/loader.ts:245; src/sound/player.ts:1636 | the player's or a man's hand; five cards picked up and squared into a fan |  |  |
++ | cards.pickup | cards | src/sound/system.ts:703 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/things.ts:869 (`sounding`) | plays today | src/sound/card-fan.ts:59; src/sound/loader.ts:245; src/sound/player.ts:1635 | the player's or a man's hand; five cards picked up and squared into a fan |  |  |
+  | cards.slide | cards | src/sound/system.ts:257 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/draw-slide.ts:12; src/sound/loader.ts:209 | the card under the player's fingertips; the player slides unwanted cards forward to swap them |  |  |
+  | cards.floor | cards | src/sound/things.ts:101 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/core/activity.ts:46; src/sound/loader.ts:291; src/talk/facts.ts:83; src/talk/list.ts:61; src/talk/triggers.ts:404 | the cards on the floor; cards leave the table |  |  |
+  | money.push | cards | src/sound/system.ts:245 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/system.ts:249 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/system.ts:269 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:210 | the stack as it moves; a banded stack pushed over the line: bet, call or raise |  |  |
+  | money.drop | cards | src/scenes/table/moneydrop.ts:35 (`sounding`) | plays today | src/scenes/table/moneydrop.ts:15; src/sound/loader.ts:212 | the pile in the middle; stacks dropped or tossed onto the pot |  |  |
+  | money.rake | cards | src/sound/system.ts:262 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:211 | the pot as it is pulled in; the winner pulls the pot in |  |  |
+@@ -96,11 +96,11 @@
+  | chair.scrape | room | src/sound/things.ts:1038 (`sounding`) | plays today | src/sound/loader.ts:321; src/sound/things.ts:936; src/sound/things.ts:936 | the chair legs; a chair is shoved a few inches |  |  |
+  | cloth.leather | room | src/sound/gesture.ts:24 (a row of GESTURE_CLOTH; stepGestures hands it to `sounding` on the first drawn step of a man's hand answering a touch); src/sound/system.ts:686 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:691 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:694 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:727 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:239 | Vince's jacket; Vince moves |  |  |
+  | cloth.wool | room | src/sound/system.ts:685 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:690 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:747 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:748 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:238 | Sal's suit; Sal moves |  |  |
+  | cloth.satin | room | src/sound/gesture.ts:24 (a row of GESTURE_CLOTH; stepGestures hands it to `sounding` on the first drawn step of a man's hand answering a touch); src/sound/system.ts:687 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:692 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:741 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:742 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:240 | Donnie's jacket; Donnie moves |  |  |
+  | beads.click | room | src/scenes/room/room.ts:485 (`addSound`); src/scenes/room/room.ts:494 (`addSound`) | plays today | src/scenes/room/room.ts:26; src/sound/loader.ts:221 | the bead curtain; the bead curtain stirs now and then |  |  |
+- | felt.brush | room | src/sound/brush.ts:82 (`sounding`) | plays today | src/sound/brush.ts:95; src/sound/loader.ts:255; src/sound/player.ts:1630 | the player's sleeve on the felt; a hand or forearm drags on the felt |  |  |
++ | felt.brush | room | src/sound/brush.ts:82 (`sounding`) | plays today | src/sound/brush.ts:95; src/sound/loader.ts:255; src/sound/player.ts:1629 | the player's sleeve on the felt; a hand or forearm drags on the felt |  |  |
+  | drop.felt | room | src/sound/things.ts:129 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:298 | where it lands; a small hard thing is dropped on the felt |  |  |
+  | drop.metal_floor | room | src/sound/things.ts:130 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:299 | where it lands; the lighter, or another small metal thing, hits the floor |  |  |
+  | drop.plastic_floor | room | src/sound/things.ts:131 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:300 | where it lands; a heavy plastic thing hits the floor (camera, tape player) |  |  |
+  | drop.wall | room | src/sound/things.ts:136 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:301 | where it hits; a thrown thing hits the plaster wall |  |  |
+  | hit.slap | hands | src/shop/items.ts:154 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/temper.ts:339 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/shop/returns.ts:34; src/sound/loader.ts:265 | the man's cheek; the player slaps a man |  |  |
+
+ ❯ tests/livesound.played.test.ts:200:27
+    198|     }
+    199|     // The file on disk is what the tool writes with the plan, and no …
+    200|     expect(playedText(t)).toBe(file);
+       |                           ^
+    201|     for (const row of tableRows) if (row[7]) expect(row[3], row[0]).to…
+    202|     for (const row of tableRows) if (row[3] === "plays today") expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/livesound.playedshop.test.ts > src/sound/PLAYED-SHOP-MUSIC.md > is what the tool writes now
+AssertionError: expected '# What plays each sound of the shop a…' to be '# What plays each sound of the shop a…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -29,28 +29,28 @@
+  | camera.print | shop | PLAYED | src/shop/hears.ts:2281 (returned by `noisesHeard`; src/shop/system.ts:1345 hands each to `heardNoise`, a hook pushed to the shop's `sounds` (src/shop/engine.ts:990); ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2080; src/shop/hears.ts:2214 | an item of 2 pieces, each on disk in both sets | the print; the print is shaken |
+  | tape.buttons | shop | PLAYED | src/shop/items.ts:468 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:493 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | an item of 4 pieces, each on disk in both sets | the tape player; play, stop and eject are pressed |
+  | tape.load | shop | PLAYED BY THE CODE, NO FILE | src/shop/items.ts:469 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | no item | the tape player; a cassette goes in |
+  | tape.hiss | shop | PLAYED | src/shop/items.ts:471 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:504; src/shop/items.ts:528 | src/shop/engine.ts:1337; src/shop/engine.ts:1365; src/sound/levels.ts:165; src/sound/player.ts:225 | an item of 1 piece, each on disk in both sets | the tape player; under the tape's music while it plays |
+  | spray.burst | shop | PLAYED | src/shop/items.ts:549 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2080; src/shop/uses.ts:178 | an item of 3 pieces, each on disk in both sets | the hairspray can; a short burst of hairspray |
+- | spray.stream | shop | PLAYED | src/shop/items.ts:555 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:730 | src/shop/engine.ts:1342; src/shop/engine.ts:1370; src/shop/engine.ts:2080; src/shop/items.ts:721; src/shop/uses.ts:182; src/sound/player.ts:658; src/sound/player.ts:1378; src/sound/player.ts:1379; src/sound/pressurized.ts:10 | an item of 1 piece, each on disk in both sets | the hairspray can; while the nozzle is held down |
++ | spray.stream | shop | PLAYED | src/shop/items.ts:555 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:730 | src/shop/engine.ts:1342; src/shop/engine.ts:1370; src/shop/engine.ts:2080; src/shop/items.ts:721; src/shop/uses.ts:182; src/sound/player.ts:658; src/sound/player.ts:1379; src/sound/player.ts:1380; src/sound/pressurized.ts:10 | an item of 1 piece, each on disk in both sets | the hairspray can; while the nozzle is held down |
+  | spray.shake | shop | PLAYED | src/shop/hears.ts:2241 (returned by `noisesHeard`; src/shop/system.ts:1345 hands each to `heardNoise`, a hook pushed to the shop's `sounds` (src/shop/engine.ts:990); ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/hears.ts:2271 (returned by `noisesHeard`; src/shop/system.ts:1345 hands each to `heardNoise`, a hook pushed to the shop's `sounds` (src/shop/engine.ts:990); ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:993; src/shop/hears.ts:2214 | an item of 2 pieces, each on disk in both sets | the hairspray can; the can is shaken or dropped |
+  | fire.ball | shop | PLAYED | src/shop/items.ts:574 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2080; src/shop/uses.ts:188 | an item of 2 pieces, each on disk in both sets | the flame in front of the can; hairspray is sprayed through the lighter flame |
+  | flare.strike | shop | PLAYED | src/shop/items.ts:594 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2054 | an item of 1 piece, each on disk in both sets | the road flare; the flare is struck |
+  | flare.burn | shop | PLAYED | src/shop/engine.ts:2086 (`addSound`); src/shop/items.ts:599 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:760 | src/shop/engine.ts:1341; src/shop/engine.ts:1369; src/shop/engine.ts:2054; src/shop/items.ts:755; src/sound/flare-burn.ts:9; src/sound/player.ts:658 | an item of 1 piece, each on disk in both sets | the road flare; while the flare burns |
+  | crackers.fuse | shop | PLAYED | src/shop/items.ts:606 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | an item of 1 piece, each on disk in both sets | the fuse; a fuse is lit |
+  | crackers.string | shop | PLAYED | src/shop/items.ts:607 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/uses.ts:191 | an item of 2 pieces, each on disk in both sets | where the string lies; a string of firecrackers goes off |
+  | crackers.single | shop | PLAYED | src/shop/engine.ts:1177 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:620 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/uses.ts:194 | an item of 3 pieces, each on disk in both sets | where it lies; one firecracker goes off |
+- | rocket.launch | shop | PLAYED | src/shop/items.ts:626 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2067; src/sound/flight.ts:12; src/sound/player.ts:1206; src/sound/player.ts:1638 | an item of 1 piece, each on disk in both sets | the bottle rocket; a bottle rocket goes |
+- | rocket.skitter | shop | PLAYED | src/shop/items.ts:627 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2067; src/sound/flight.ts:12; src/sound/flight.ts:17; src/sound/player.ts:1206; src/sound/player.ts:1638 | an item of 1 piece, each on disk in both sets | the rocket along the wall; the rocket runs around the room |
++ | rocket.launch | shop | PLAYED | src/shop/items.ts:626 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2067; src/sound/flight.ts:12; src/sound/player.ts:1206; src/sound/player.ts:1639 | an item of 1 piece, each on disk in both sets | the bottle rocket; a bottle rocket goes |
++ | rocket.skitter | shop | PLAYED | src/shop/items.ts:627 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2067; src/sound/flight.ts:12; src/sound/flight.ts:17; src/sound/player.ts:1206; src/sound/player.ts:1639 | an item of 1 piece, each on disk in both sets | the rocket along the wall; the rocket runs around the room |
+  | ext.pin | shop | PLAYED | src/shop/items.ts:638 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | an item of 2 pieces, each on disk in both sets | the extinguisher; the pin is pulled |
+  | ext.start | shop | PLAYED | src/shop/items.ts:659 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:946 | an item of 1 piece, each on disk in both sets | the nozzle; the blast starts |
+  | ext.blast | shop | PLAYED | src/shop/engine.ts:715 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/engine.ts:1052 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:661 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/engine.ts:1323; src/shop/engine.ts:1401; src/shop/engine.ts:1405; src/shop/items.ts:643 | src/shop/engine.ts:946; src/shop/engine.ts:1051; src/shop/engine.ts:1338; src/shop/engine.ts:1366; src/sound/player.ts:658; src/sound/pressurized.ts:11 | an item of 1 piece, each on disk in both sets | the nozzle; while the handle is held |
+  | ext.end | shop | PLAYED | src/shop/items.ts:644 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/sound/tuning.ts:148 | an item of 1 piece, each on disk in both sets | the nozzle; the blast stops |
+  | ext.down | shop | PLAYED | src/shop/hears.ts:2242 (returned by `noisesHeard`; src/shop/system.ts:1345 hands each to `heardNoise`, a hook pushed to the shop's `sounds` (src/shop/engine.ts:990); ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:993; src/shop/hears.ts:2214 | an item of 2 pieces, each on disk in both sets | the extinguisher; the extinguisher is set down or dropped |
+  | clip.on | shop | PLAYED | src/shop/items.ts:680 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/system.ts:1506; src/shop/system.ts:1508 | an item of 1 piece, each on disk in both sets | the clippers; the clippers are switched on |
+- | clip.buzz | shop | PLAYED | src/shop/items.ts:688 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:774 | src/shop/engine.ts:1339; src/shop/engine.ts:1368; src/shop/items.ts:764; src/shop/system.ts:1506; src/shop/system.ts:1510; src/sound/clipper.ts:7; src/sound/player.ts:658; src/sound/player.ts:1651 | an item of 1 piece, each on disk in both sets | the clippers; while the clippers run |
+- | clip.cut | shop | PLAYED | src/shop/items.ts:791 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:797 | src/shop/engine.ts:1340; src/shop/engine.ts:1367; src/shop/items.ts:778; src/shop/system.ts:1266; src/shop/system.ts:1498; src/sound/player.ts:1641 | an item of 1 piece, each on disk in both sets | the clippers in the hair; while the clippers are in hair |
++ | clip.buzz | shop | PLAYED | src/shop/items.ts:688 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:774 | src/shop/engine.ts:1339; src/shop/engine.ts:1368; src/shop/items.ts:764; src/shop/system.ts:1506; src/shop/system.ts:1510; src/sound/clipper.ts:7; src/sound/player.ts:658; src/sound/player.ts:1652 | an item of 1 piece, each on disk in both sets | the clippers; while the clippers run |
++ | clip.cut | shop | PLAYED | src/shop/items.ts:791 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:797 | src/shop/engine.ts:1340; src/shop/engine.ts:1367; src/shop/items.ts:778; src/shop/system.ts:1266; src/shop/system.ts:1498; src/sound/player.ts:1642 | an item of 1 piece, each on disk in both sets | the clippers in the hair; while the clippers are in hair |
+  | clip.off | shop | PLAYED | src/shop/items.ts:694 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | an item of 1 piece, each on disk in both sets | the clippers; the clippers are switched off |
+  | tonic.open | shop | PLAYED | src/shop/items.ts:710 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | an item of 2 pieces, each on disk in both sets | the tonic bottle; the tonic is opened |
+  | tonic.splash | shop | PLAYED | src/shop/items.ts:887 (a hook in a list `sounds` of the shop; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2075 | an item of 2 pieces, each on disk in both sets | the man's head; tonic is shaken onto a man's head |
+  | tonic.grow | shop | PLAYED | src/shop/items.ts:898 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:913 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:927 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2075 | an item of 2 pieces, each on disk in both sets | the man's head; hair comes in after the tonic |
+  | drop.can_floor | shop | PLAYED | src/shop/hears.ts:2240 (returned by `noisesHeard`; src/shop/system.ts:1345 hands each to `heardNoise`, a hook pushed to the shop's `sounds` (src/shop/engine.ts:990); ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:993; src/shop/hears.ts:2214 | an item of 2 pieces, each on disk in both sets | where it lands; the hairspray can or the tonic bottle hits the floor |
+
+ ❯ tests/livesound.playedshop.test.ts:220:18
+    218|     const now = shopMusicTable(r.rows, r.music, readTree(), r.config, …
+    219|     expect(now.faults).toEqual([]);
+    220|     expect(file).toBe(shopMusicText(now));
+       |                  ^
+    221|   });
+    222| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 22 passed (24)
+      Tests  2 failed | 230 passed (232)
+   Start at  15:22:30
+   Duration  28.95s (transform 7.18s, setup 0ms, import 23.03s, tests 55.47s, environment 2ms)
+
+vitest exit=1
+2026-12-21T15:22:59Z free=16497463296 threshold=9663676416
+## agent/gate-B16595
