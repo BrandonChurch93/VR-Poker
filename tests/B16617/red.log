@@ -1,0 +1,108 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8160116736 17967685632  32% /
+64bcf7c103cbdcbdee651bc2f995cb88c736fc29
+++ NO_COLOR=1
+++ timeout -k 1 119 node --input-type=module -e 'import {startVitest} from "vitest/node"; const v=await startVitest("test",["tests/B16617/handful.test.ts"],{config:false,watch:false,run:true,maxWorkers:2,silent:false,reporters:["verbose"],testTimeout:80000}); await v.close()'
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16617/handful.test.ts > physical handful: miss
+released 1736 [
+  [ 'made.1', 'made.1', 1736 ],
+  [ 'made.1.2', 'made.1', 1736 ],
+  [ 'made.1.3', 'made.1', 1736 ],
+  [ 'made.1.4', 'made.1', 1736 ],
+  [ 'made.1.5', 'made.1', 1736 ],
+  [ 'made.1.6', 'made.1', 1736 ]
+]
+miss {"landings":[{"what":"landed","id":"made.1","at":[0.11775,0.740875,0.3225],"speed":0.6515522627940272,"on":"felt","tick":1739},{"what":"landed","id":"made.1.2","at":[0.11778687419562563,0.740875,0.3227589040114764],"speed":0.6515522627940272,"on":"felt","tick":1739},{"what":"landed","id":"made.1.3","at":[0.11782374839125125,0.740875,0.32301780802295277],"speed":0.6515522627940272,"on":"felt","tick":1739},{"what":"landed","id":"made.1.4","at":[0.11786062258687688,0.740875,0.3232767120344292],"speed":0.6515522627940272,"on":"felt","tick":1739}],"hits":[],"plays":[{"tick":1290,"action":"play","id":"coins.scatter","kind":"sound","at":[0.3701435055776949,0.752,0.4126421186445352],"source":"table","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16617/handful.test.ts > physical handful: Donnie
+released 1745 [
+  [ 'made.1', 'made.1', 1745 ],
+  [ 'made.1.2', 'made.1', 1745 ],
+  [ 'made.1.3', 'made.1', 1745 ],
+  [ 'made.1.4', 'made.1', 1745 ],
+  [ 'made.1.5', 'made.1', 1745 ],
+  [ 'made.1.6', 'made.1', 1745 ]
+]
+Donnie {"landings":[{"what":"landed","id":"made.1","at":[0.5663995573365448,0.000875,0.3178303103806256],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1.2","at":[0.5668983053648415,0.000875,0.3182858722623459],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1.3","at":[0.5673965050117298,0.000875,0.31874002243880656],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1.4","at":[0.5663998756188421,0.000875,0.3208544123954868],"speed":4.516870576803463,"on":"floor","tick":1778},{"what":"landed","id":"made.1.5","at":[0.5669015137171349,0.000875,0.3213098702823147],"speed":4.516870576803463,"on":"floor","tick":1778},{"what":"landed","id":"made.1.6","at":[0.5674025972855695,0.000875,0.3217639181899725],"speed":4.516870576803463,"on":"floor","tick":1778},{"what":"landed","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"landed","id":"made.1.2","at":[0.5165950755616506,0.000875,0.37360838838735033],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"landed","id":"made.1.3","at":[0.5172453846664988,0.000875,0.37420115523097214],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"landed","id":"made.1.4","at":[0.5128570926823298,0.0033316839820487906,0.380394237328828],"speed":0.8906797481015168,"on":"floor","tick":1789},{"what":"landed","id":"made.1.5","at":[0.5135212923331419,0.0033316839820487906,0.38099718426937246],"speed":0.8906797481015168,"on":"floor","tick":1789},{"what":"landed","id":"made.1.6","at":[0.5141847728022457,0.0033316839820487906,0.38159824784587965],"speed":0.8906797481015168,"on":"floor","tick":1789}],"hits":["made.1","made.1.2","made.1.3","made.1.4","made.1.5","made.1.6"],"plays":[{"tick":1290,"action":"play","id":"coins.scatter","kind":"sound","at":[0.3701435055776949,0.752,0.4126421186445352],"source":"table","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ × tests/B16617/handful.test.ts > physical handful: miss 6786ms
+   → expected [ { tick: 1290, …(12) } ] to have a length of 2 but got 1
+ ✓ tests/B16617/handful.test.ts > physical handful: Donnie 5084ms
+ × tests/B16617/handful.test.ts > two concurrent groups get independent first contacts, no bounces or stream drift 4ms
+   → expected [] to deeply equal [ [ +0, +0, 0.2 ], [ 0.2, +0, 0.2 ] ]
+ ✓ tests/B16617/handful.test.ts > no scatter after lost 1ms
+ ✓ tests/B16617/handful.test.ts > no scatter after regrip 0ms
+ ✓ tests/B16617/handful.test.ts > no scatter after replace 0ms
+ ✓ tests/B16617/handful.test.ts > no scatter after reset 0ms
+ ✓ tests/B16617/handful.test.ts > no scatter after glass 0ms
+ ✓ tests/B16617/handful.test.ts > no scatter after man 0ms
+ ✓ tests/B16617/handful.test.ts > no scatter after invalid 0ms
+ ✓ tests/B16617/handful.test.ts > no scatter after expired 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16617/handful.test.ts > physical handful: miss
+AssertionError: expected [ { tick: 1290, …(12) } ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/B16617/handful.test.ts:94:19
+     92|     expect(singles).toHaveLength(0);
+     93|     expect(landings[0]?.on).toBe("felt");
+     94|     expect(plays).toHaveLength(2);
+       |                   ^
+     95|     expect(plays[1]).toMatchObject({ tick: landings[0]!.tick, at: land…
+     96|     expect(plays[1]!.take).not.toBe(plays[0]!.take);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/B16617/handful.test.ts > two concurrent groups get independent first contacts, no bounces or stream drift
+AssertionError: expected [] to deeply equal [ [ +0, +0, 0.2 ], [ 0.2, +0, 0.2 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     0,
+-     0,
+-     0.2,
+-   ],
+-   [
+-     0.2,
+-     0,
+-     0.2,
+-   ],
+- ]
++ []
+
+ ❯ tests/B16617/handful.test.ts:142:34
+    140|   const { w, ctx, step, release, land, plays } = flight(["left", "righ…
+    141|   release(); land(); step(); step();
+    142|   expect(plays().map(e => e.at)).toEqual([[0,0,0.2],[0.2,0,0.2]]);
+       |                                  ^
+    143|   expect(plays()[0]!.at).not.toBe(w.things.happened[0]!.at);
+    144|   expect(plays()[0]!.take).not.toBe(plays()[1]!.take);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  15:30:39
+   Duration  16.43s (transform 3.48s, setup 0ms, import 4.34s, tests 11.92s, environment 0ms)
+
+
+real	0m16.932s
+user	0m24.160s
+sys	0m1.289s
+++ rc=1
+++ set +x
+exit=1

@@ -6,15 +6,14 @@ import { TUNING } from "./tuning";
 
 type Memory = {
   tick: number;
-  held: Partial<Record<HandSide, Thing>>;
-  flying: Map<Thing, number>;
+  held: Partial<Record<HandSide, Thing[]>>;
+  flying: Map<Thing[], number>;
 };
 const nights = new WeakMap<SoundEvent[], Memory>();
 const surfaces = new Set(["felt", "rail", "side table", "crate", "floor"]);
 
-// The shop owns the cracked roll, the handful and the hit on a man.
-// Only a tracked release of a single coin arms a landing. Remember the
-// grip: the table clears flight stamps when a coin disappears into a glass.
+// The shop owns the cracked roll and the hit on a man. Remember the
+// actual grip: the table clears flight stamps on rest or inside a glass.
 export function stepQuarterLandings(world: World, ctx: Ctx, written: SoundEvent[]) {
   const { tick, hands, things, sound } = world;
   let mem = nights.get(sound.events);
@@ -26,32 +25,50 @@ export function stepQuarterLandings(world: World, ctx: Ctx, written: SoundEvent[
   mem.tick = tick;
   for (const side of ["left", "right"] as const) {
     const hand = hands?.[side], more = hands?.more?.[side], prior = mem.held[side];
-    if (prior && hand?.tracked && hand.holds === null && more?.lastHeld === prior.id &&
-        more.letGoAt === tick && !more.sentTo && !prior.data.quarterThrow &&
-        (prior.data.quarterAt === tick || prior.data.inGlass)) mem.flying.set(prior, tick);
+    if (prior && hand?.tracked && hand.holds === null && more?.lastHeld === prior[0].id &&
+        more.letGoAt === tick && !more.sentTo) {
+      const first = prior[0];
+      const released = prior.length === 1
+        ? !first.data.quarterThrow && (first.data.quarterAt === tick || first.data.inGlass)
+        : prior.every(t => t.data.quarterThrow === first.id && t.data.quarterAt === tick);
+      if (released) mem.flying.set(prior, tick);
+    }
     const id = hand?.tracked && hand.holds;
     const coin = id && things.list.find(t => t.id === id && t.kind === "quarter");
-    mem.held[side] = coin && coin.heldBy === side && coin.where === "hand" &&
-      !things.list.some(t => t.heldBy === side && t.data.quarterWith === id) ? coin : undefined;
+    mem.held[side] = coin && coin.heldBy === side && coin.where === "hand"
+      ? [coin, ...things.list.filter(t => t !== coin && t.kind === "quarter" && t.heldBy === side &&
+          t.where === "hand" && t.data.quarterWith === id)] : undefined;
   }
-  for (const [coin, released] of mem.flying) {
-    if (!things.list.includes(coin) || coin.heldBy !== null || coin.data.path || coin.data.quarterThrow ||
-        tick - released > 3 * ctx.clock.tickHz || things.happened.some(h => h.id === coin.id &&
-          h.what === "hit" && (h.on === "Sal" || h.on === "Vince" || h.on === "Donnie"))) {
-      mem.flying.delete(coin);
+  for (const [group, released] of mem.flying) {
+    const coin = group[0], handful = group.length > 1;
+    const member = (id: string) => group.some(t => t.id === id);
+    // A regrip, replacement, glass or man contact cancels the whole handful,
+    // even if a different member lands earlier in this tick's row order.
+    const cancelled = group.some(t => {
+      if (!things.list.includes(t) || t.heldBy !== null || t.data.path) return true;
+      if (!handful) return !!t.data.quarterThrow;
+      return t.data.scripted || t.data.script || t.data.inGlass || t.where === "man" || t.where === "away" ||
+        (t.data.quarterThrow && t.data.quarterThrow !== coin.id) ||
+        (typeof t.data.quarterAt === "number" && t.data.quarterAt >= 0 && t.data.quarterAt !== released);
+    });
+    if (cancelled || tick - released > 3 * ctx.clock.tickHz ||
+        things.happened.some(h => h.what === "hit" && member(h.id) &&
+          (h.on === "Sal" || h.on === "Vince" || h.on === "Donnie"))) {
+      mem.flying.delete(group);
       continue;
     }
-    const hit = things.happened.find(h => h.id === coin.id && h.what === "landed");
-    if (!hit && coin.data.quarterAt === released && !coin.asleep && coin.where !== "away" && coin.where !== "man") continue;
-    mem.flying.delete(coin);
+    const hit = things.happened.find(h => h.what === "landed" && member(h.id));
+    if (!hit && group.every(t => t.data.quarterAt === released && !t.asleep &&
+        t.where !== "away" && t.where !== "man")) continue;
+    mem.flying.delete(group);
     if (!hit || !Number.isFinite(hit.speed) || hit.speed < 0 || !Array.isArray(hit.at) ||
         hit.at.length !== 3 || !hit.at.every(Number.isFinite)) continue;
-    const glass = coin.data.inGlass === hit.on && things.list.some(t => t.id === hit.on && t.kind === "glass");
+    const glass = !handful && coin.data.inGlass === hit.on && things.list.some(t => t.id === hit.on && t.kind === "glass");
     if (!glass && (!(hit.speed > 0) || !surfaces.has(hit.on))) continue;
 
     // Use the ordinary force pool and last actual play (including shop
     // impacts), without drawing from the shop's piece or level streams.
-    const id = "coins.single", ranks = rankedOf(id);
+    const id = handful ? "coins.scatter" : "coins.single", ranks = rankedOf(id);
     if (!ranks.length) continue;
     const last = indexOf(world).lastPiece.get(id);
     const force = hit.speed > 0 ? forceOfSpeed(id, hit.speed) : TUNING.plainForce;
