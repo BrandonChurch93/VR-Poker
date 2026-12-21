@@ -28,6 +28,8 @@ it("pays for and handles a camera between a split fold and a new five-card deal"
   });
   night.setSource(mouse);
   const events: GameEvent[] = [], inputs: string[] = [];
+  const moves: typeof w.hands.moves = [];
+  let opened = -1;
   const held = "left", free = "right";
   const ten = () => moneyOf(w.things, "You").find(t => t.id === "stack.You.12")!;
   const r = w.hands.more.reader;
@@ -55,7 +57,11 @@ it("pays for and handles a camera between a split fold and a new five-card deal"
       engine.step(1);
       if (w.hands.autoplay || w.mode !== "live") throw Error("not mouse live play");
       events.push(...w.game.happenings);
-      for (const m of w.hands.moves) inputs.push(m.do);
+      for (const m of w.hands.moves) {
+        inputs.push(m.do);
+        moves.push(m);
+        mark("reader", { m });
+      }
       const tick = w.tick - 1;
       const raw = engine.lastInputs!;
       assert(raw.hands.left.tracked && raw.hands.right.tracked && !raw.presses.length);
@@ -64,6 +70,7 @@ it("pays for and handles a camera between a split fold and a new five-card deal"
       const contact = night.set.shop.cardTouch();
       for (const p of contact.presses) if (!p.startsWith("shop.hover")) {
         taps.push(p);
+        if (p === "shop.card.pick") opened = tick;
         mark("contact", { p, selected: w.shop.card.selected, fingers: contact.fingers.map(f => [f.side,f.touching,f.hit.press]) });
         assert(contact.fingers.some(f => f.touching && (p === "shop.card.pick" || f.hit.press === p)));
       }
@@ -338,6 +345,30 @@ it("pays for and handles a camera between a split fold and a new five-card deal"
   expect(w.shop.bought).toMatchObject([{ uid, item:"camera" }]);
   expect(w.things.list.filter(t => t.data.bought === uid)).toMatchObject([{ id:uid,kind:"camera",owner:"You" }]);
   expect(taps).toEqual(["shop.card.pick",category,"shop.tile:camera","shop.buy"]);
-  expect(inputs).toEqual(["push_stacks","knock","push_stacks","cards_past_line","push_stacks"]);
+  // The shop itself adds each notification on the following tick
+  // (shop/system.ts gives). They are not mouse presses or extra wagers.
+  const notices = [
+    { name:"buy.card", man:null, happenedTick:opened },
+    { name:"buy.camera", man:null, happenedTick:delivered },
+  ];
+  assert(opened > ended && opened < paid);
+  const dispatched = night.set.shop.dispatchedEvents();
+  mark("notifications", { dispatched, moves, seen:events.filter(e => e.kind === "thing_done") });
+  expect(dispatched).toMatchObject(notices.map(n => ({
+    event:n.name, man:null, dispatchedTick:n.happenedTick, givenTick:n.happenedTick + 1,
+  })));
+  expect(events.filter(e => e.kind === "thing_done")).toMatchObject(notices.map(n => ({
+    ...n, hand:2, tick:n.happenedTick + 1,
+  })));
+  expect(inputs).toEqual(["push_stacks","knock","push_stacks","cards_past_line","thing","thing","push_stacks"]);
+  expect(moves).toStrictEqual([
+    { do:"push_stacks", stacks:1 }, { do:"knock" }, { do:"push_stacks", stacks:1 },
+    { do:"cards_past_line", cards:[1] }, ...notices.map(n => ({ do:"thing", ...n })),
+    { do:"push_stacks", stacks:1 },
+  ]);
+  expect(collected).toEqual(["stack.You.12","stack.You.10","stack.You.8","stack.You.6"]);
+  expect(top.id).toBe("stack.You.13");
+  expect(shop.buying.purchaseHistory).toMatchObject([{ uid, itemId:"camera", priceDollars:40 }]);
+  expect(Object.values(w.men).map(m => m.from.length)).toEqual([12,12,12]);
   expect(referee).toEqual([]);
 },240000);
