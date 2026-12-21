@@ -18,6 +18,7 @@ import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
 import { seatHeadYawBounds } from "../../../faces/live";
 import { applyFace, type Head } from "../../../faces/head";
+import { gestureMouth } from "../../../faces/gesture-pulse";
 import { applyHair, shopHairOf } from "../../../faces/hair";
 import type { Face, Performance } from "../../../faces/types";
 import { VINCE } from "../character";
@@ -694,6 +695,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       }
       // The breath act's dip of the head, on top of the face's own pitch (not on a face a bench or test gave); the neck takes its share in `applyBody`.
       if (breathAct > 0 && !o.face) face = { ...face, head: { ...face.head, pitch: face.head.pitch + BREATH_ACT_DIP_RAD * breathAct } };
+      if (!o.face && !o.play) face = gestureMouth(world, tick, face, c, options.lines);
       order.push("faceAt");
       // Restore the mouth frame before the lip ride, even on a seek or cut.
       if (head.own) head.own.node.position.fromArray(head.own.rest);

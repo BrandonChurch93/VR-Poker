@@ -16,6 +16,7 @@ import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
+import { gestureMouth } from "../../../faces/gesture-pulse";
 import { applyHair, shopHairOf } from "../../../faces/hair";
 import type { ManState } from "../../../core/world";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
@@ -606,6 +607,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     if (!o.face && !o.play && now.as === "PLAYS" && riseInsideEase(world, "Donnie", s, now.step, sips.get(now.name), c)) {
       face = { ...face, head: faceOf(s.actionSince, offs, pace).head };
     }
+    if (!o.face && !o.play) face = gestureMouth(world, tick, face, c, options.lines);
     order.push("faceAt");
 
     // 3. Apply face (when Phase 5 finished head is mounted) and body look (`neck` + `head`).

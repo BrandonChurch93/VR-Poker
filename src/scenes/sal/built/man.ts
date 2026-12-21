@@ -24,6 +24,7 @@ import { speakingOnStep } from "./steptalk";
 import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
+import { gestureMouth } from "../../../faces/gesture-pulse";
 import { applyHair, shopHairOf } from "../../../faces/hair";
 import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
@@ -2891,6 +2892,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       e.mat.emissive.copy(e.baseColor).lerp(EMBER_HOT, emberPuff);
       e.mat.emissiveIntensity = cigarOut ? 0 : e.baseIntensity + 8.0 * emberPuff;
     }
+    if (!o.face && !o.play) face = gestureMouth(world, tick, face, c, options.lines);
     order.push("faceAt");
     // The look held still round the cigar's take (LOOK_STILL) and through a sip (B707: eased out over
     // grab-6..grab, nil on grab..back, eased back in over back..back+6), eased across blendChain on cuts

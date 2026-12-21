@@ -4,6 +4,7 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { SoundEvent, World } from "../core/world";
 import { gesturesAt, type Gesture } from "../faces/gesture-cue";
+import { attachPulse } from "../faces/gesture-pulse";
 import { allowedGestures, matches, type Acceptance } from "./gesture-approval";
 export type { Acceptance } from "./gesture-approval";
 import { sirenStartTick } from "../talk/system";
@@ -19,10 +20,16 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
   const seen = new WeakMap<SoundEvent[], number>();
   let previous: SoundEvent[] | undefined;
   let frontier = -1, publishedHit: number | null | undefined, hit = -1;
-  let offered: Gesture | undefined;
-  let live: { act: Gesture; cancel: () => void } | undefined;
-  const stop = () => { live?.cancel(); live = undefined; };
-  const pause = () => { previous = undefined; frontier = hit = -1; offered = undefined; stop(); };
+  let offered: { act: Gesture; row: SoundEvent; world: Readonly<World>; alias: string } | undefined;
+  let live: { act: Gesture; cancel: () => void; clear?: () => void } | undefined;
+  const stop = () => {
+    offered = undefined;
+    const old = live;
+    live = undefined;
+    old?.clear?.();
+    old?.cancel();
+  };
+  const pause = () => { previous = undefined; frontier = hit = -1; stop(); };
   // Sound steps after men, before the engine publishes tick+1. Record
   // continuity only; never sample, start or retire a voice between draws.
   function step(w: Readonly<World>) {
@@ -58,7 +65,8 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
         w.game.happenings.some(e => e.kind === "player_left")) { stop(); return; }
     if (live) {
       const { id, man, since } = live.act;
-      if (gesturesAt(w, man, c).some(g => g.id === id && g.since === since)) return;
+      if (!w.men[man].lineId && !w.men[man].faceLineId &&
+          gesturesAt(w, man, c).some(g => g.id === id && g.since === since)) return;
       stop();
     }
     // First draw, skipped ticks, a seek, a resumed draw or a second draw
@@ -75,14 +83,31 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
       const act = gesturesAt(w, a.man, c).find(g => g.id === a.id && g.since === onset);
       if (!act) continue;
       if (!matches(list, a) || !loaded(a.id)) continue;
-      offered = act;
-      return { id: a.id, action: "play", kind: "line", loop: false, tick: t - 1, take: 0, gain: 1,
+      const row: SoundEvent = { id: a.id, action: "play", kind: "line", loop: false, tick: t - 1, take: 0, gain: 1,
         rate: 1, fadeTicks: 0, offsetTicks: 0, key: "gesture:" + a.man, source: a.man + ".mouth",
         at: [...mouth] };
+      offered = { act, row, world: w, alias: a.id + "." + a.cut };
+      return row;
     }
   }
-  return { read, step, pause, stop, attach(row: SoundEvent, cancel: () => void) {
-    if (offered?.id === row.id) live = { act: offered, cancel };
+  const matchesFile = (row: SoundEvent, file?: string) =>
+    offered?.row === row && file === "voice/" + offered.alias;
+  return { read, step, pause, stop, matchesFile, attach(row: SoundEvent, cancel: () => void, audible?: () => boolean) {
+    if (offered?.row !== row) return;
+    const { act, world, alias } = offered;
+    offered = undefined;
+    const log = world.sound.events;
+    const clear = audible && attachPulse({ world, act, alias, onset: world.tick,
+      audible: () => world.sound.events === log && !world.game.happenings.some(e => e.kind === "player_left") &&
+        sirenStartTick(world) === null && audible() });
+    const owner = { act, cancel, clear };
+    live = owner;
+    // Natural expiry releases this voice without recursively cancelling
+    // the player, or clearing a replacement attached to the same seat.
+    return () => {
+      clear?.();
+      if (live === owner) live = undefined;
+    };
   } };
 }
 export type LiveGestures = ReturnType<typeof liveGestures>;

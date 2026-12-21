@@ -2,6 +2,7 @@
 // the pipeline's (pipeline/faces/FORMAT.md). A row with no file, or with a file this player cannot
 // read, is kept as null: it then plays with a resting mouth (CONTRACT, section 5).
 import { giveActFile } from "./acts";
+import { gestureOwners } from "./gesture-cue";
 import { sound } from "../sound";
 import { loadRank } from "../sound/loader";
 import { getFacesLaterPack, getFacesPack, needsPacks } from "../core/packs";
@@ -300,13 +301,20 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
     }
     const perf = readPerformance(raw);
     if (!perf) return null;
+    // A private cut has a separate performance, not another sound item.
+    // Reject mislabelled files before they can register as the silent act.
+    const stem = /^(F1\.\d{2})\.[0-9a-f]{64}$/.exec(id)?.[1];
+    if (stem && (perf.id !== id || perf.silent || perf.kind !== "sound" ||
+        !gestureOwners.has(stem) || gestureOwners.get(stem) !== perf.man ||
+        perf.words.length || perf.timing.from !== "pulses")) return null;
     giveActFile(perf);
     if (perf.silent) return perf;
     if (perf.words.length === 0 || id.startsWith("F1.") || id.includes(".r") || id === "C6.21") {
       const { manifest, setName, manifestUrl } = await resolveManifestAndSet(url, options);
-      const item = manifest?.items[id];
+      const item = manifest?.items[stem ?? id];
       const set = setName && manifest ? manifest.sets[setName] : undefined;
       const file = item?.pieces[0]?.file;
+      if (stem && file !== "voice/" + id) return null;
       if (item && set && file) {
         try {
           const sidecarUrl = `${setFolder(set, manifestUrl)}/${file}.json`;
@@ -319,9 +327,11 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
             const sa = await fetch(sidecarUrl);
             if (sa.ok) rawSidecar = await sa.json();
           }
-          if (rawSidecar && !BREATH_EXHALE_ROW_IDS.has(id) && !isBreathSidecar(rawSidecar)) {
+          // Gesture pulses drive only the mouth, never the laugh pose or shake.
+          if (rawSidecar && (stem || (!BREATH_EXHALE_ROW_IDS.has(id) && !isBreathSidecar(rawSidecar)))) {
             const ls = readLaughSound(rawSidecar);
-            if (ls) perf.sound = ls;
+            if (ls && (!stem || (Number.isFinite(ls.seconds) &&
+                ls.bursts.every(([a, b]) => a >= 0 && a < b && b <= ls.seconds + .005)))) perf.sound = ls;
           }
         } catch {
           // optional sidecar
