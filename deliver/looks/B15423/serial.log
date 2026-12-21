@@ -1,0 +1,89 @@
+
+ RUN  v4.1.12 /home/user/workspace/referee199/X15324
+
+stdout | tests/B15417/heat.test.ts > a real flame aimed at lit Sal heats both built embers briefly, not on delayed G4.08
+B15417 live {"id":"bought.1","hit":1403,"line":2376,"peaks":[[7.986610517222761],[7.986610517222761]],"trace":[{"aim":"Sal","gap":0.0858680883398483,"cash":180},{"age":1,"gains":[[7.986610517222761],[7.986610517222761]],"at":1403},{"age":10,"gains":[[6.855415181945794],[6.855415181945794]],"at":1403},{"age":21,"gains":[[4],[4]],"at":1403},{"age":42,"gains":[[0],[0]]},{"age":54,"gains":[[0],[0]]}]}
+
+ ✓ |unit| tests/B15417/heat.test.ts > a real flame aimed at lit Sal heats both built embers briefly, not on delayed G4.08 7853ms
+stdout | tests/B15417/heat.test.ts > no spill, stale warmth, reset carry or heat revived by release, dry-off or thaw
+B15417 controls [["room",2,false,null,[0]],["other",3,false,null,[0]],["already wet",6,true,null,[0]],["dry",486,false,null,[0]],["frozen",490,true,null,[0]],["thawed",2890,false,null,[0]],["out before application",2893,false,null,[0]],["simultaneous wet",2895,true,null,[0]],["miss",2898,true,null,[0]],["miss cleared",2899,false,null,[0]],["wet cancels",2902,true,null,[0]],["later dry",3382,false,null,[0]],["frost cancels",3385,true,null,[0]],["later thaw",5785,false,null,[0]],["next night",5788,false,null,[0]],["fresh",5789,5788,[7.986610517222761]],["idle",5831,false,null,[0]],["still sooty",5873,false,null,[0]]]
+
+ ✓ |unit| tests/B15417/heat.test.ts > no spill, stale warmth, reset carry or heat revived by release, dry-off or thaw 248ms
+stdout | tests/B15412/quiet.test.ts > paid Vince frost, dodge before the blast: false
+B15412 {"silent":false,"uid":"bought.1","tick":2904,"side":"right","contacts":[[2432,"Vince"],[2446,"none"]],"changes":[[2433,2732,4532],[2554,2732,2903],[2732,null,2903],[2903,null,null]],"starts":[2432],"ends":[2732],"clears":[2903],"lines":[[2552,2603]],"hits":[2432],"dodge":false,"temper":1,"seen":["extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"},"cash":150,"pot":40}
+
+ ✓ |unit| tests/B15412/quiet.test.ts > paid Vince frost, dodge before the blast: false 8786ms
+stdout | tests/B15412/quiet.test.ts > paid Vince frost, dodge before the blast: true
+B15412 {"silent":true,"uid":"bought.1","tick":3367,"side":"right","contacts":[[2708,"Vince"],[2722,"none"],[3051,"Vince"]],"changes":[[2709,3008,3008],[3008,null,null],[3052,3351,3351],[3351,null,null]],"starts":[2708,3051],"ends":[3008,3351],"clears":[3008,3351],"lines":[],"hits":[],"dodge":true,"temper":3,"seen":["fist.Vince","fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"},"cash":150,"pot":40}
+
+ ✓ |unit| tests/B15412/quiet.test.ts > paid Vince frost, dodge before the blast: true 7526ms
+stdout | tests/B15411/overhead.test.ts > left clear
+{"side":"left","path":"clear","gates":5,"peak":0,"minPadGap":0.028297496030307536,"minWristGap":0.05086054591636513}
+
+ ✓ |unit| tests/B15411/overhead.test.ts > left clear 426ms
+stdout | tests/B15411/overhead.test.ts > left body
+{"side":"left","path":"body","gates":18,"peak":0.05360624999999991,"minPadGap":-0.012,"minWristGap":0.01744271909999159}
+
+ ✓ |unit| tests/B15411/overhead.test.ts > left body 112ms
+stdout | tests/B15411/overhead.test.ts > left neck
+{"side":"left","path":"neck","gates":18,"peak":0.05360624999999991,"minPadGap":-0.012,"minWristGap":0.01744271909999159}
+
+ ✓ |unit| tests/B15411/overhead.test.ts > left neck 106ms
+stdout | tests/B15411/overhead.test.ts > left finger
+{"side":"left","path":"finger","gates":18,"peak":0.05062812499999991,"minPadGap":-0.012,"minWristGap":0.02931726674375731}
+
+stdout | tests/B15411/overhead.test.ts > left wrist
+{"side":"left","path":"wrist","gates":5,"peak":0.011912499999999993,"minPadGap":-0.012,"minWristGap":-0.013999999999999988}
+
+ ✓ |unit| tests/B15411/overhead.test.ts > left finger 92ms
+ ✓ |unit| tests/B15411/overhead.test.ts > left wrist 51ms
+stdout | tests/B15411/overhead.test.ts > left raw pad
+{"side":"left","path":"raw pad","gates":5,"peak":0.01489062499999999,"minPadGap":-0.012,"minWristGap":0.05086054591636513}
+
+stdout | tests/B15411/overhead.test.ts > left controller
+{"side":"left","path":"controller","gates":5,"peak":0.01489062499999999,"minPadGap":0.012365597823059498,"minWristGap":0.05086054591636513}
+
+stdout | tests/B15411/overhead.test.ts > left fast
+{"side":"left","path":"fast","gates":1,"peak":0.0021447918440415936,"minPadGap":0.028297496030307536,"minWristGap":0.05086054591636513}
+
+ ✓ |unit| tests/B15411/overhead.test.ts > left raw pad 50ms
+ ✓ |unit| tests/B15411/overhead.test.ts > left controller 49ms
+ ✓ |unit| tests/B15411/overhead.test.ts > left fast 45ms
+stdout | tests/B15411/overhead.test.ts > right clear
+{"side":"right","path":"clear","gates":5,"peak":0,"minPadGap":0.028297496030307467,"minWristGap":0.050860545916365074}
+
+stdout | tests/B15411/overhead.test.ts > right body
+{"side":"right","path":"body","gates":18,"peak":0.05360624999999991,"minPadGap":-0.012,"minWristGap":0.01744271909999159}
+
+ ✓ |unit| tests/B15411/overhead.test.ts > right clear 84ms
+ ✓ |unit| tests/B15411/overhead.test.ts > right body 72ms
+stdout | tests/B15411/overhead.test.ts > right neck
+{"side":"right","path":"neck","gates":18,"peak":0.05360624999999991,"minPadGap":-0.012,"minWristGap":0.01744271909999159}
+
+stdout | tests/B15411/overhead.test.ts > right finger
+{"side":"right","path":"finger","gates":18,"peak":0.05062812499999991,"minPadGap":-0.012,"minWristGap":0.02931726674375731}
+
+ ✓ |unit| tests/B15411/overhead.test.ts > right neck 64ms
+ ✓ |unit| tests/B15411/overhead.test.ts > right finger 64ms
+stdout | tests/B15411/overhead.test.ts > right wrist
+{"side":"right","path":"wrist","gates":5,"peak":0.011912499999999993,"minPadGap":-0.012,"minWristGap":-0.013999999999999988}
+
+stdout | tests/B15411/overhead.test.ts > right raw pad
+{"side":"right","path":"raw pad","gates":5,"peak":0.01489062499999999,"minPadGap":-0.012,"minWristGap":0.050860545916365074}
+
+stdout | tests/B15411/overhead.test.ts > right controller
+{"side":"right","path":"controller","gates":5,"peak":0.01489062499999999,"minPadGap":0.01236559782305947,"minWristGap":0.050860545916365074}
+
+ ✓ |unit| tests/B15411/overhead.test.ts > right wrist 49ms
+ ✓ |unit| tests/B15411/overhead.test.ts > right raw pad 48ms
+ ✓ |unit| tests/B15411/overhead.test.ts > right controller 51ms
+stdout | tests/B15411/overhead.test.ts > right fast
+{"side":"right","path":"fast","gates":1,"peak":0.0021447918440415936,"minPadGap":0.028297496030307467,"minWristGap":0.050860545916365074}
+
+ ✓ |unit| tests/B15411/overhead.test.ts > right fast 49ms
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  03:53:11
+   Duration  31.93s (transform 3.48s, setup 0ms, import 5.51s, tests 25.91s, environment 0ms)
+
