@@ -1,0 +1,41 @@
+B16385 2/3 build + capture 23m cap 46m; stock embedded build allowance 5m cap 10m.
+2026-12-21T05:49:57,489393755-07:00
+a8dd5ed500cfca3a0bcc298665adf6ec59ed7639 d4805c80a7cc901873487f1260fa5bbea83142f9 eceb7df972c9a4cd24ce2df2eaf4ec9d8dd18f08
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+c91c9e66a460b7e9daeded6fe4cdf2f51292d4e550bf772f9888d5fb726a1523  parts/PARTS.json
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17033056256 9094746112  66% /
+
+> vr-poker@0.0.0 build:embedded
+> node tools/build.mjs --embedded
+
+Config: valid with what is on disk.
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 4000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Embedded: 3820 checked members. Kept the face index and both direct decoder probes.
+Packs: 657 faces + 76 sidecars -> packs/faces.caf5b18c.json; 946 Opus, 946 MP3 and 1270 timing files -> 21 packs; sw cache vr-poker-a8dd5ed5.
+Lobby still: out/work/embedded/site/lobby-still.png (1604.5 KB, commit a8dd5ed5).
+Site: out/work/embedded/site/, 112 files, 242.38 MB of 400 MB.
+Largest file: assets/men/vince-head.film.glb, 9.99 MB of 10 MB.
+The page and the code it asks for at once: 6.60 MB of 25 MB (what the game then loads is measured by hostcheck).
+    9.99 MB  assets/men/vince-head.film.glb
+    9.10 MB  models/hands/left-hand.film.glb
+    8.70 MB  models/hands/right-hand.film.glb
+    8.28 MB  packs/audio-12.bb8873c3.bin
+    8.15 MB  packs/audio-18.700acfad.bin
+    7.63 MB  assets/men/donnie-head.film.glb
+Stamp: dist.stamp.json, commit a8dd5ed500cf, nothing uncommitted.
+Build done in 22.9 s.
+
+real	0m24.257s
+user	0m8.654s
+sys	0m4.026s
+2026-12-21T05:50:21,832324837-07:00
