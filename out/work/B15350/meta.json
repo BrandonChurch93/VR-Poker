@@ -1,0 +1,902 @@
+{
+  "inputs": {
+    "config/showcase.json": {
+      "bytes": 63998,
+      "imports": []
+    },
+    "config/look.json": {
+      "bytes": 27770,
+      "imports": []
+    },
+    "src/core/config.ts": {
+      "bytes": 1294,
+      "imports": [
+        {
+          "path": "config/showcase.json",
+          "kind": "import-statement",
+          "original": "../../config/showcase.json"
+        },
+        {
+          "path": "config/look.json",
+          "kind": "import-statement",
+          "original": "../../config/look.json"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/game/gaps.ts": {
+      "bytes": 4482,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/scenes/sal/draw.ts": {
+      "bytes": 3195,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/scenes/sal/built/seconds.json": {
+      "bytes": 9399,
+      "imports": []
+    },
+    "src/scenes/sal/puppet/actions.ts": {
+      "bytes": 44664,
+      "imports": [
+        {
+          "path": "src/game/gaps.ts",
+          "kind": "import-statement",
+          "original": "../../../game/gaps"
+        },
+        {
+          "path": "src/scenes/sal/draw.ts",
+          "kind": "import-statement",
+          "original": "../draw"
+        },
+        {
+          "path": "src/scenes/sal/built/seconds.json",
+          "kind": "import-statement",
+          "original": "../built/seconds.json"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/sal/parts.ts": {
+      "bytes": 3021,
+      "imports": [
+        {
+          "path": "src/scenes/sal/puppet/actions.ts",
+          "kind": "import-statement",
+          "original": "./puppet/actions"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/sal/built/cigar.json": {
+      "bytes": 958,
+      "imports": []
+    },
+    "src/scenes/sal/built/glass.json": {
+      "bytes": 596,
+      "imports": []
+    },
+    "src/scenes/sal/built/sip-windows.ts": {
+      "bytes": 960,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/scenes/sal/built/walkhome.ts": {
+      "bytes": 3097,
+      "imports": [
+        {
+          "path": "src/scenes/sal/built/cigar.json",
+          "kind": "import-statement",
+          "original": "./cigar.json"
+        },
+        {
+          "path": "src/scenes/sal/built/glass.json",
+          "kind": "import-statement",
+          "original": "./glass.json"
+        },
+        {
+          "path": "src/scenes/sal/built/sip-windows.ts",
+          "kind": "import-statement",
+          "original": "./sip-windows"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/sal/puppet/character.ts": {
+      "bytes": 5108,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/scenes/sal/character.ts": {
+      "bytes": 1623,
+      "imports": [
+        {
+          "path": "src/scenes/sal/parts.ts",
+          "kind": "import-statement",
+          "original": "./parts"
+        },
+        {
+          "path": "src/scenes/sal/built/walkhome.ts",
+          "kind": "import-statement",
+          "original": "./built/walkhome"
+        },
+        {
+          "path": "src/scenes/sal/puppet/character.ts",
+          "kind": "import-statement",
+          "original": "./puppet/character"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/core/random.ts": {
+      "bytes": 3056,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/scenes/table/hyp.ts": {
+      "bytes": 3942,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/scenes/table/layout.ts": {
+      "bytes": 33282,
+      "imports": [
+        {
+          "path": "src/core/config.ts",
+          "kind": "import-statement",
+          "original": "../../core/config"
+        },
+        {
+          "path": "src/scenes/table/hyp.ts",
+          "kind": "import-statement",
+          "original": "./hyp"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/core/stare.ts": {
+      "bytes": 2294,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/shop/coins.ts": {
+      "bytes": 9569,
+      "imports": [
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "../scenes/table/layout"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/table/kinds.ts": {
+      "bytes": 13175,
+      "imports": [
+        {
+          "path": "src/scenes/table/hyp.ts",
+          "kind": "import-statement",
+          "original": "./hyp"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/table/floor-pickup.ts": {
+      "bytes": 1235,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/scenes/table/landing.ts": {
+      "bytes": 66505,
+      "imports": [
+        {
+          "path": "src/scenes/table/kinds.ts",
+          "kind": "import-statement",
+          "original": "./kinds"
+        },
+        {
+          "path": "src/core/config.ts",
+          "kind": "import-statement",
+          "original": "../../core/config"
+        },
+        {
+          "path": "src/scenes/table/cards.ts",
+          "kind": "import-statement",
+          "original": "./cards"
+        },
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "./layout"
+        },
+        {
+          "path": "src/scenes/table/hyp.ts",
+          "kind": "import-statement",
+          "original": "./hyp"
+        },
+        {
+          "path": "src/scenes/table/floor-pickup.ts",
+          "kind": "import-statement",
+          "original": "./floor-pickup"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/table/dieface.ts": {
+      "bytes": 2776,
+      "imports": [
+        {
+          "path": "src/scenes/table/hyp.ts",
+          "kind": "import-statement",
+          "original": "./hyp"
+        },
+        {
+          "path": "src/scenes/table/kinds.ts",
+          "kind": "import-statement",
+          "original": "./kinds"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/hands/state.ts": {
+      "bytes": 14214,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/core/world.ts": {
+      "bytes": 79866,
+      "imports": [
+        {
+          "path": "src/hands/state.ts",
+          "kind": "import-statement",
+          "original": "../hands/state"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/room/fit.ts": {
+      "bytes": 10166,
+      "imports": [
+        {
+          "path": "src/core/config.ts",
+          "kind": "import-statement",
+          "original": "../../core/config"
+        },
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "../table/layout"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/room/layout.ts": {
+      "bytes": 40483,
+      "imports": [
+        {
+          "path": "src/core/config.ts",
+          "kind": "import-statement",
+          "original": "../../core/config"
+        },
+        {
+          "path": "src/core/world.ts",
+          "kind": "import-statement",
+          "original": "../../core/world"
+        },
+        {
+          "path": "src/scenes/room/fit.ts",
+          "kind": "import-statement",
+          "original": "./fit"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/room/solids.ts": {
+      "bytes": 6980,
+      "imports": [
+        {
+          "path": "src/scenes/room/layout.ts",
+          "kind": "import-statement",
+          "original": "./layout"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/table/things.ts": {
+      "bytes": 185949,
+      "imports": [
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "./layout"
+        },
+        {
+          "path": "src/scenes/table/kinds.ts",
+          "kind": "import-statement",
+          "original": "./kinds"
+        },
+        {
+          "path": "src/scenes/table/hyp.ts",
+          "kind": "import-statement",
+          "original": "./hyp"
+        },
+        {
+          "path": "src/scenes/table/dieface.ts",
+          "kind": "import-statement",
+          "original": "./dieface"
+        },
+        {
+          "path": "src/scenes/table/floor-pickup.ts",
+          "kind": "import-statement",
+          "original": "./floor-pickup"
+        },
+        {
+          "path": "src/scenes/room/layout.ts",
+          "kind": "import-statement",
+          "original": "../room/layout"
+        },
+        {
+          "path": "src/scenes/room/solids.ts",
+          "kind": "import-statement",
+          "original": "../room/solids"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/table/handsteps.ts": {
+      "bytes": 72617,
+      "imports": [
+        {
+          "path": "src/scenes/table/hyp.ts",
+          "kind": "import-statement",
+          "original": "./hyp"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/table/pot-heap.json": {
+      "bytes": 1643,
+      "imports": []
+    },
+    "src/scenes/table/potheap.ts": {
+      "bytes": 15882,
+      "imports": [
+        {
+          "path": "src/core/random.ts",
+          "kind": "import-statement",
+          "original": "../../core/random"
+        },
+        {
+          "path": "src/scenes/table/hyp.ts",
+          "kind": "import-statement",
+          "original": "./hyp"
+        },
+        {
+          "path": "src/scenes/table/kinds.ts",
+          "kind": "import-statement",
+          "original": "./kinds"
+        },
+        {
+          "path": "src/scenes/table/landing.ts",
+          "kind": "import-statement",
+          "original": "./landing"
+        },
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "./layout"
+        },
+        {
+          "path": "src/scenes/table/pot-heap.json",
+          "kind": "import-statement",
+          "original": "./pot-heap.json"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/table/money.ts": {
+      "bytes": 85422,
+      "imports": [
+        {
+          "path": "src/core/config.ts",
+          "kind": "import-statement",
+          "original": "../../core/config"
+        },
+        {
+          "path": "src/core/random.ts",
+          "kind": "import-statement",
+          "original": "../../core/random"
+        },
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "./layout"
+        },
+        {
+          "path": "src/scenes/table/landing.ts",
+          "kind": "import-statement",
+          "original": "./landing"
+        },
+        {
+          "path": "src/scenes/table/kinds.ts",
+          "kind": "import-statement",
+          "original": "./kinds"
+        },
+        {
+          "path": "src/scenes/table/things.ts",
+          "kind": "import-statement",
+          "original": "./things"
+        },
+        {
+          "path": "src/scenes/table/cards.ts",
+          "kind": "import-statement",
+          "original": "./cards"
+        },
+        {
+          "path": "src/scenes/table/handsteps.ts",
+          "kind": "import-statement",
+          "original": "./handsteps"
+        },
+        {
+          "path": "src/scenes/table/hyp.ts",
+          "kind": "import-statement",
+          "original": "./hyp"
+        },
+        {
+          "path": "src/scenes/table/potheap.ts",
+          "kind": "import-statement",
+          "original": "./potheap"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/men/contactbeats.ts": {
+      "bytes": 5570,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/scenes/men/physicals.ts": {
+      "bytes": 6703,
+      "imports": [
+        {
+          "path": "src/scenes/men/contactbeats.ts",
+          "kind": "import-statement",
+          "original": "./contactbeats"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/men/known.ts": {
+      "bytes": 8508,
+      "imports": [
+        {
+          "path": "src/game/gaps.ts",
+          "kind": "import-statement",
+          "original": "../../game/gaps"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/men/cashplay.ts": {
+      "bytes": 4073,
+      "imports": [
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "../table/layout"
+        },
+        {
+          "path": "src/scenes/table/things.ts",
+          "kind": "import-statement",
+          "original": "../table/things"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/men/gesture.ts": {
+      "bytes": 15455,
+      "imports": [
+        {
+          "path": "src/core/config.ts",
+          "kind": "import-statement",
+          "original": "../../core/config"
+        },
+        {
+          "path": "src/shop/coins.ts",
+          "kind": "import-statement",
+          "original": "../../shop/coins"
+        },
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "../table/layout"
+        },
+        {
+          "path": "src/scenes/table/money.ts",
+          "kind": "import-statement",
+          "original": "../table/money"
+        },
+        {
+          "path": "src/scenes/table/things.ts",
+          "kind": "import-statement",
+          "original": "../table/things"
+        },
+        {
+          "path": "src/scenes/men/physicals.ts",
+          "kind": "import-statement",
+          "original": "./physicals"
+        },
+        {
+          "path": "src/scenes/men/known.ts",
+          "kind": "import-statement",
+          "original": "./known"
+        },
+        {
+          "path": "src/scenes/men/contactbeats.ts",
+          "kind": "import-statement",
+          "original": "./contactbeats"
+        },
+        {
+          "path": "src/scenes/men/cashplay.ts",
+          "kind": "import-statement",
+          "original": "./cashplay"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/table/fan-pass.ts": {
+      "bytes": 4132,
+      "imports": [
+        {
+          "path": "src/core/config.ts",
+          "kind": "import-statement",
+          "original": "../../core/config"
+        },
+        {
+          "path": "src/core/stare.ts",
+          "kind": "import-statement",
+          "original": "../../core/stare"
+        },
+        {
+          "path": "src/scenes/men/gesture.ts",
+          "kind": "import-statement",
+          "original": "../men/gesture"
+        },
+        {
+          "path": "src/scenes/men/cashplay.ts",
+          "kind": "import-statement",
+          "original": "../men/cashplay"
+        },
+        {
+          "path": "src/scenes/men/known.ts",
+          "kind": "import-statement",
+          "original": "../men/known"
+        },
+        {
+          "path": "src/scenes/men/physicals.ts",
+          "kind": "import-statement",
+          "original": "../men/physicals"
+        },
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "./layout"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/game/cards.ts": {
+      "bytes": 7354,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/scenes/table/stack-lift.ts": {
+      "bytes": 5402,
+      "imports": [
+        {
+          "path": "src/scenes/table/kinds.ts",
+          "kind": "import-statement",
+          "original": "./kinds"
+        },
+        {
+          "path": "src/scenes/table/landing.ts",
+          "kind": "import-statement",
+          "original": "./landing"
+        },
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "./layout"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/table/cards.ts": {
+      "bytes": 132509,
+      "imports": [
+        {
+          "path": "src/core/config.ts",
+          "kind": "import-statement",
+          "original": "../../core/config"
+        },
+        {
+          "path": "src/scenes/table/fan-pass.ts",
+          "kind": "import-statement",
+          "original": "./fan-pass"
+        },
+        {
+          "path": "src/scenes/men/physicals.ts",
+          "kind": "import-statement",
+          "original": "../men/physicals"
+        },
+        {
+          "path": "src/game/cards.ts",
+          "kind": "import-statement",
+          "original": "../../game/cards"
+        },
+        {
+          "path": "src/core/random.ts",
+          "kind": "import-statement",
+          "original": "../../core/random"
+        },
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "./layout"
+        },
+        {
+          "path": "src/scenes/table/kinds.ts",
+          "kind": "import-statement",
+          "original": "./kinds"
+        },
+        {
+          "path": "src/scenes/sal/built/glass.json",
+          "kind": "import-statement",
+          "original": "../sal/built/glass.json"
+        },
+        {
+          "path": "src/scenes/sal/built/walkhome.ts",
+          "kind": "import-statement",
+          "original": "../sal/built/walkhome"
+        },
+        {
+          "path": "src/scenes/table/things.ts",
+          "kind": "import-statement",
+          "original": "./things"
+        },
+        {
+          "path": "src/scenes/table/handsteps.ts",
+          "kind": "import-statement",
+          "original": "./handsteps"
+        },
+        {
+          "path": "src/scenes/table/hyp.ts",
+          "kind": "import-statement",
+          "original": "./hyp"
+        },
+        {
+          "path": "src/scenes/table/stack-lift.ts",
+          "kind": "import-statement",
+          "original": "./stack-lift"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/sal/puppet/picture.ts": {
+      "bytes": 3276,
+      "imports": [
+        {
+          "path": "src/core/config.ts",
+          "kind": "import-statement",
+          "original": "../../../core/config"
+        },
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "../../table/layout"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/sal/puppet/vec.ts": {
+      "bytes": 1695,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/scenes/sal/puppet/pose.ts": {
+      "bytes": 31707,
+      "imports": [
+        {
+          "path": "src/core/config.ts",
+          "kind": "import-statement",
+          "original": "../../../core/config"
+        },
+        {
+          "path": "src/core/random.ts",
+          "kind": "import-statement",
+          "original": "../../../core/random"
+        },
+        {
+          "path": "src/scenes/sal/puppet/actions.ts",
+          "kind": "import-statement",
+          "original": "./actions"
+        },
+        {
+          "path": "src/scenes/table/layout.ts",
+          "kind": "import-statement",
+          "original": "../../table/layout"
+        },
+        {
+          "path": "src/scenes/table/cards.ts",
+          "kind": "import-statement",
+          "original": "../../table/cards"
+        },
+        {
+          "path": "src/scenes/sal/puppet/picture.ts",
+          "kind": "import-statement",
+          "original": "./picture"
+        },
+        {
+          "path": "src/scenes/sal/puppet/vec.ts",
+          "kind": "import-statement",
+          "original": "./vec"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/scenes/men/facerow.ts": {
+      "bytes": 2703,
+      "imports": [],
+      "format": "esm"
+    },
+    "<stdin>": {
+      "bytes": 3761,
+      "imports": [
+        {
+          "path": "src/core/config.ts",
+          "kind": "import-statement",
+          "original": "./src/core/config"
+        },
+        {
+          "path": "src/scenes/sal/character.ts",
+          "kind": "import-statement",
+          "original": "./src/scenes/sal/character"
+        },
+        {
+          "path": "src/scenes/sal/puppet/pose.ts",
+          "kind": "import-statement",
+          "original": "./src/scenes/sal/puppet/pose"
+        },
+        {
+          "path": "src/scenes/men/facerow.ts",
+          "kind": "import-statement",
+          "original": "./src/scenes/men/facerow"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "out/work/B15350/smile-expression.js": {
+      "imports": [],
+      "exports": [],
+      "entryPoint": "<stdin>",
+      "inputs": {
+        "<stdin>": {
+          "bytesInOutput": 2191
+        },
+        "config/showcase.json": {
+          "bytesInOutput": 50406
+        },
+        "src/core/config.ts": {
+          "bytesInOutput": 219
+        },
+        "src/game/gaps.ts": {
+          "bytesInOutput": 620
+        },
+        "src/scenes/sal/draw.ts": {
+          "bytesInOutput": 591
+        },
+        "src/scenes/sal/built/seconds.json": {
+          "bytesInOutput": 7320
+        },
+        "src/scenes/sal/puppet/actions.ts": {
+          "bytesInOutput": 17739
+        },
+        "src/scenes/sal/parts.ts": {
+          "bytesInOutput": 1339
+        },
+        "src/scenes/sal/built/cigar.json": {
+          "bytesInOutput": 745
+        },
+        "src/scenes/sal/built/glass.json": {
+          "bytesInOutput": 464
+        },
+        "src/scenes/sal/built/walkhome.ts": {
+          "bytesInOutput": 511
+        },
+        "src/scenes/sal/character.ts": {
+          "bytesInOutput": 607
+        },
+        "src/core/random.ts": {
+          "bytesInOutput": 202
+        },
+        "src/scenes/table/hyp.ts": {
+          "bytesInOutput": 194
+        },
+        "src/scenes/table/layout.ts": {
+          "bytesInOutput": 10644
+        },
+        "src/shop/coins.ts": {
+          "bytesInOutput": 63
+        },
+        "src/scenes/table/kinds.ts": {
+          "bytesInOutput": 4077
+        },
+        "src/scenes/table/landing.ts": {
+          "bytesInOutput": 667
+        },
+        "src/core/world.ts": {
+          "bytesInOutput": 407
+        },
+        "src/scenes/room/fit.ts": {
+          "bytesInOutput": 3404
+        },
+        "src/scenes/room/layout.ts": {
+          "bytesInOutput": 18589
+        },
+        "src/scenes/room/solids.ts": {
+          "bytesInOutput": 814
+        },
+        "src/scenes/table/things.ts": {
+          "bytesInOutput": 641
+        },
+        "src/scenes/table/handsteps.ts": {
+          "bytesInOutput": 227
+        },
+        "src/scenes/table/pot-heap.json": {
+          "bytesInOutput": 1200
+        },
+        "src/scenes/table/potheap.ts": {
+          "bytesInOutput": 76
+        },
+        "src/scenes/table/money.ts": {
+          "bytesInOutput": 59
+        },
+        "src/scenes/men/contactbeats.ts": {
+          "bytesInOutput": 1014
+        },
+        "src/scenes/men/physicals.ts": {
+          "bytesInOutput": 923
+        },
+        "src/scenes/men/cashplay.ts": {
+          "bytesInOutput": 56
+        },
+        "src/scenes/men/gesture.ts": {
+          "bytesInOutput": 630
+        },
+        "src/scenes/table/stack-lift.ts": {
+          "bytesInOutput": 85
+        },
+        "src/scenes/table/cards.ts": {
+          "bytesInOutput": 518
+        },
+        "src/scenes/sal/puppet/picture.ts": {
+          "bytesInOutput": 385
+        },
+        "src/scenes/sal/puppet/vec.ts": {
+          "bytesInOutput": 632
+        },
+        "src/scenes/sal/puppet/pose.ts": {
+          "bytesInOutput": 10614
+        },
+        "src/scenes/men/facerow.ts": {
+          "bytesInOutput": 368
+        }
+      },
+      "bytes": 139748
+    }
+  }
+}
