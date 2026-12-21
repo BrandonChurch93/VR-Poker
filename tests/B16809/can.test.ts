@@ -17,7 +17,7 @@ import { grabNear } from "../../src/scenes/table/queries";
 import { halfOf, layAt, makeThing, wake } from "../../src/scenes/table/things";
 import { ballBackOf, feltThingsOf } from "../../src/shop/ballback";
 import { shopSystem } from "../../src/shop/system";
-import { vinceKeptOf, type VinceBack } from "../../src/shop/vincekeeps";
+import { keepStep, vinceKeptOf, type VinceBack } from "../../src/shop/vincekeeps";
 
 const clock = clockNumbers();
 const kinds = {kindOf:(k:string)=>KINDS[k],yawOf,inReach:(x:number,z:number)=>insideReach([x,z])};
@@ -131,17 +131,60 @@ it("Vince's blocked roll: the purchased can settles in reach and works again",()
   const raw=ballBackOf("Vince",hand,TABLE.feltY,TABLE.feltRadius,blockers,kinds.inReach);
   assert.equal(raw.how,"throw");
   assert.equal(vinceKeptOf(w)[0].away,true);
+  // Counterfactual copies of the same pre-end scene. Do not ask the
+  // engine for another purchase, contact or hand end.
+  const control = (label:string, change:(c:typeof w)=>void, mode="throw") => {
+    const c={...w,things:structuredClone(w.things),shop:structuredClone(w.shop),
+      men:{...w.men,Vince:structuredClone(w.men.Vince)}};
+    change(c);
+    const mem={kept:structuredClone([...vinceKeptOf(w)])};
+    const got=keepStep(c,end,mem,[],true,TABLE.feltY,TABLE.feltRadius,kinds).back[0]!;
+    const before=ballBackOf("Vince",hand,TABLE.feltY,TABLE.feltRadius,
+      feltThingsOf(c,id,TABLE.feltY,TABLE.feltRadius,kinds),kinds.inReach);
+    if(mode==="drop"){
+      assert.deepEqual(got.v,[0,0,0]);
+      assert.deepEqual(got.p,[0,TABLE.feltY+.15,TABLE.feltRadius*.4]);
+    } else {
+      assert.equal(before.how,mode);
+      assert.deepEqual(got.p,before.p,label);
+      assert.deepEqual(got.v,before.v,label);
+    }
+    log({label,mode,unchanged:true});
+  };
+  control("roll",c=>{c.things.list=c.things.list.filter(t=>t.id===id)},"roll");
+  control("no hand",c=>{delete c.men.Vince.handR; delete c.men.Vince.handL},"drop");
+  control("duplicate receipt",c=>{c.shop.bought.push({...c.shop.bought[0]})});
+  control("other purchase",c=>{
+    const b=c.things.list.find(t=>t.id===id)!;
+    b.kind="ball"; b.data.item="ball"; c.shop.bought[0].item="ball";
+  });
+  control("duplicate can",c=>{c.things.list.push(structuredClone(can))});
+  control("tipped",c=>{c.things.list.find(t=>t.id===id)!.data.tip=true});
+  control("hand",c=>{makeThing(c.things,"ball",[0,1,.17],{where:"hand"}).heldBy="right"});
+  control("air",c=>{wake(makeThing(c.things,"ball",[0,1,.17],{where:"air"}))});
+  control("head",c=>{c.men.Vince.headDrawn!.p=[-.34,1.36,.06]});
+  control("other release",c=>{
+    (c.shop as {back?: VinceBack[]}).back=[{id:"bought.2",p:raw.p,v:raw.v}];
+  });
+  control("ball held",c=>{
+    c.shop.ballHeld=[{id:"bought.2",man:"Vince",p:raw.p,hand,since:end-20}];
+  });
+  control("blocked landing",c=>{
+    for(const x of [-.08,.02,.12,.22]) for(const z of [.15,.25,.35])
+      makeThing(c.things,"ball",[x,TABLE.feltY+.03,z]);
+  });
   w.game.happenings=[{kind:"hand_ended",tick:end,hand:1,dollarsAfter:{You:180,Vince:200,Sal:200,Donnie:200}}];
   step();
   w.game.happenings=[];
   const given=row()!;
   log({took,end,obstacles:blockers.length,raw,given,q:can.q});
   assert.deepEqual(given.p,raw.p);
+  assert.equal(given.v[1],raw.v[1]);
   assert.equal(given.returnedAt,end);
   assert.equal(given.overflow?.id,"made.48");
   assert.equal(vinceKeptOf(w).length,0);
   assert.equal(can.where,"away");
-  let last=given.p, maxStep=0, nearest=Infinity, moved=0;
+  let last=given.p, maxStep=0, nearest=Infinity, moved=0, first:Vec3|undefined;
   const radius=Math.hypot(...kindOf(can.kind).size)/2;
   const other=Math.hypot(...kindOf("firecracker").size)/2;
   for(let n=1;n<=180;n++){
@@ -156,12 +199,19 @@ it("Vince's blocked roll: the purchased can settles in reach and works again",()
       nearest=Math.min(nearest,dist(t.p,can.p)-radius-other-d);
     });
     const events=w.things.happened.filter(r=>r.id===id);
+    for(const event of events) {
+      assert.equal(event.what,"landed");
+      assert.equal(event.on,"felt");
+      first??=event.at;
+    }
     if(n===1 || n%12===0 || events.length || can.asleep)
       log({tick:w.tick-1,n,p:can.p,v:can.v,where:can.where,events,asleep:can.asleep});
     if(can.asleep)break;
   }
   log({at:w.tick-1,rest:can.p,where:can.where,inside:insideReach([can.p[0],can.p[2]]),maxStep,nearest,moved});
   assert.equal(can.where,"table");
+  assert.notDeepEqual(given.v,raw.v);
+  assert(first && dist(first,can.p)>.01);
   assert(maxStep<.085 && nearest>0 && moved===0);
   assert(can.asleep && can.data.on==="felt" && !can.data.tip);
   assert(Math.abs(can.p[1]-TABLE.feltY-halfOf(can))<1e-8);

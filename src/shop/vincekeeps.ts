@@ -20,7 +20,10 @@ import type { Thing, Vec3, World } from "../core/world";
 import { ballBackOf, feltThingsOf, type BallBack, type FeltKinds } from "./ballback";
 import { keptRestOf } from "./kept";
 import { CUTTER, heldCutter, keptCutter } from "./stockcutter";
-import { BOUGHT } from "../scenes/table/kinds";
+import { BOUGHT, hasKind, kindOf } from "../scenes/table/kinds";
+import { clockNumbers } from "../core/config";
+import { TABLE } from "../scenes/table/layout";
+import { halfOf, headsOf, SIM, stepFreeThings, wake } from "../scenes/table/things";
 import { orderUidOfThing, thingIdsOfOrder } from "./buying";
 import { boughtUidOf, drawnThings, madeRowOf, MAX_DRAWN_THINGS, stableOverflow } from "./things";
 
@@ -167,6 +170,67 @@ export const vinceGivingHand = (world: Readonly<World>): Vec3 | null => {
   return null;
 };
 
+// The ball's chest pass goes beyond the rim. For a single purchased can,
+// keep the release and vertical arc; try first contacts on the player's
+// half. Only the full fall, bounce AND slide can approve a velocity.
+const canToss = (world: Readonly<World>, tick: number, id: string, p: Vec3, up: number, reach: NonNullable<FeltKinds["inReach"]>): Vec3 | undefined => {
+  const { shop, things, hands } = world;
+  const order = shop.bought?.filter(o => o?.uid === id);
+  const sources = things.list.filter(t => t?.id === id || boughtUidOf(t) === id);
+  const t = sources[0];
+  if (orderUidOfThing(id) !== id || order?.length !== 1 || order[0]?.item !== "hairspray" ||
+      sources.length !== 1 || !t || t.id !== id || boughtUidOf(t) !== id || t.kind !== "hairspray" ||
+      t.data.item !== t.kind || t.data.path || t.data.tip || t.data.broken || t.where !== "away" ||
+      t.heldBy !== null || t.owner !== "You" || !Array.isArray(t.q) || !(Math.abs(Math.hypot(...t.q)-1) < .001) ||
+      hands?.left?.holds || hands?.right?.holds || shop.ballHeld?.length || shop.dartHeld?.length ||
+      shop.serve || shop.jolt?.length || (shop as { back?: BallBack[] }).back?.length) return;
+
+  // No prediction for active props (including those invisible to the
+  // ball's lane test). Bound arbitrary rotations by half diagonals.
+  const obstacles: { p: Vec3; r: number }[] = [];
+  const radius = Math.hypot(...kindOf(t.kind).size)/2;
+  for (const b of things.list) {
+    if (!b || b.heldBy !== null || b.data?.path) return;
+    if (b.where === "away") continue;
+    if (!b.asleep || (b.where !== "table" && b.where !== "floor") || !hasKind(b.kind) || !finite3(b.p)) return;
+    obstacles.push({ p: b.p, r: Math.hypot(...kindOf(b.kind).size)/2 });
+  }
+  const heads = headsOf(world.men);
+  for (const h of heads) if (h) {
+    if (!finite3(h.p) || !finite3(h.halfM)) return;
+    obstacles.push({ p: h.p, r: Math.max(h.radiusM ?? 0, ...h.halfM) });
+  }
+  const clock = clockNumbers();
+  const flight = (up + Math.sqrt(up*up + 2*SIM.gravity*(p[1]-TABLE.feltY-halfOf(t)))) / SIM.gravity;
+  if (!(flight > .3 && flight < .9)) return;
+  for (const [x,z] of [[.07,.19], [.03,.28], [-.09,.21]]) {
+    const v: Vec3 = [(x-p[0])/flight, up, (z-p[2])/flight];
+    const copy = structuredClone(things);
+    const can = copy.list.find(b => b.id === id)!;
+    can.where = "air" as Thing["where"]; // stepFreeThings changes this in place
+    can.p = [...p];
+    can.v = [...v];
+    can.w = [0,0,0];
+    wake(can);
+    for (let n = 1; n <= 2*clock.tickHz; n++) {
+      // Pad by a whole tick of travel, including gravity, plus 5 mm.
+      const pad = radius + .005 + (Math.hypot(...can.v) + SIM.gravity/clock.tickHz)/clock.tickHz;
+      const [a,b,c] = can.p;
+      if (obstacles.some(o => !(Math.hypot(a-o.p[0],b-o.p[1],c-o.p[2]) > o.r+pad))) break;
+      copy.happened.length = 0;
+      stepFreeThings(copy, clock, tick+n, heads);
+      if (copy.happened.some(e => e.what !== "landed" || e.id !== id || e.on !== "felt") ||
+          can.data.tip || !finite3(can.p) || copy.list.some(o => o !== can && o.where !== "away" && !o.asleep)) break;
+      if (!can.asleep) continue;
+      const [u,y,w] = can.p;
+      if (can.where === "table" && can.data.on === "felt" && Math.abs(y-TABLE.feltY-halfOf(can)) < 1e-6 &&
+          Math.hypot(u,w)+radius+.005 < TABLE.feltRadius && w > radius &&
+          reach(u,w) && reach(u-radius,w-radius) && reach(u+radius,w-radius)) return v;
+      break;
+    }
+  }
+};
+
 /**
  * One tick of what Vince keeps. `took`: the orders (uids) or stock cutter id he asked for this tick; `handOver`: the hand's end
  * gave his things back on this tick (both the engine's). Reads the world and `mem`; writes only `mem`.
@@ -246,8 +310,10 @@ export const keepStep = (world: Readonly<World>, tick: number, mem: KeepMemory, 
       (back ??= []).push({ id: k.id, p: [0, feltY + 0.15, feltRadius * 0.4], v: [0, 0, 0], ...continuity });
       continue;
     }
-    const { p, v } = ballBackOf("Vince", hand, feltY, feltRadius, kinds ? feltThingsOf(world, k.id, feltY, feltRadius, kinds) : [], kinds?.inReach);
-    (back ??= []).push({ id: k.id, p, v, ...continuity });
+    const { p, v, how } = ballBackOf("Vince", hand, feltY, feltRadius, kinds ? feltThingsOf(world, k.id, feltY, feltRadius, kinds) : [], kinds?.inReach);
+    const toss = how === "throw" && kinds?.inReach && !back && !mem.kept.length &&
+      feltY === TABLE.feltY && feltRadius === TABLE.feltRadius ? canToss(world, tick, k.id, p, v[1], kinds.inReach) : undefined;
+    (back ??= []).push({ id: k.id, p, v: toss ?? v, ...continuity });
   }
   return taken === null && back === null && !changed ? NOTHING : { orders: orders ?? NO_IDS, taken: taken ?? NO_IDS, back: back ?? NO_BACKS, changed };
 };
