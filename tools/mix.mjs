@@ -316,8 +316,8 @@ export const listenerOf = (take, cfg, withPose = false) => {
   return () => seat;
 };
 
-// Only the held flame has this trajectory. Its play names the lighter, not a hand
-// or the nearest thing. worldtake's slices are already local, like soundLogOf's
+// Each burning loop names its own thing, never a hand or the newest purchase.
+// worldtake's slices are already local, like soundLogOf's
 // retimed rows. Keep one cursor per play; two uses of a key never share a place.
 const flameTrackOf = (take) => {
   const slices = take.slices?.things;
@@ -325,7 +325,8 @@ const flameTrackOf = (take) => {
   const thingId = (name) => typeof name === "string" && name.startsWith("thing:") ? name.slice(6) : "";
   const valid = (p) => Array.isArray(p) && p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
   return (row) => {
-    if (row.id !== "lighter.flame" || row.key !== row.id || row.kind !== "sound" || !row.loop) return null;
+    const flare = row.id === "flare.burn";
+    if ((!flare && row.id !== "lighter.flame") || row.key !== row.id || row.kind !== "sound" || !row.loop) return null;
     let id = thingId(row.source), last = row.at;
     if (!id || !valid(last)) return null;
     // Seek to the first audible tick, then visit changed slices in order.
@@ -349,7 +350,12 @@ const flameTrackOf = (take) => {
         while (index + 1 < slices.length && slices[index + 1][0] <= tick) index++;
         const list = slices[index]?.[1]?.list;
         const item = Array.isArray(list) && list.find((t) => t?.id === id);
-        if (item && item.kind === "lighter" && (item.heldBy === "left" || item.heldBy === "right") && valid(item.p)) last = item.p;
+        // A flare keeps burning after release until it goes out or leaves
+        // the room (shop/engine.ts). A lighter must still be in a hand.
+        if (item && valid(item.p)) {
+          if (flare ? item.kind === "flare" && item.where !== "away"
+            : item.kind === "lighter" && (item.heldBy === "left" || item.heldBy === "right")) last = item.p;
+        }
         return last;
       },
     };
