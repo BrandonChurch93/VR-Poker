@@ -1,0 +1,19 @@
+Base fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3
+Source Git blob IDs and SHA-256 of the evidence and final test
+100644 blob 95bd041b070f05724801840301f47de1641d4ddb	config/showcase.json
+100644 blob 0e921c5404c8fd21f358e156e7cce8c532d90499	kit/notes/third_reader/backed22.ts
+100644 blob c6816c8153126ecab13ea1157950b1a9bbeb37aa	public/audio/manifest.json
+100644 blob b1a713c38503b31be5fc16805ebadae923de0df8	public/faces/F1.39.json
+100644 blob 6dbfa906e3d2eb73b90025fd793f0f1973af747c	public/faces/F1.40.json
+100644 blob a47c49053be1365a033906a5c1707632edb6326b	public/faces/F1.46.json
+100644 blob 83b59de5df828ade87d575a00e9193b9a31fab16	src/capture/api.ts
+100644 blob 485725540b562368c06a52e410bbb224af2c11de	src/capture/worldtake.ts
+100644 blob fcf83d947fab5a66f041c7db5ae7a2879535baef	src/faces/acts.ts
+100644 blob ed53f28a29c7a33d282e96448af29e34b5e57e2a	src/faces/gesture-cue.ts
+100644 blob 722220af6d3225bf3feb561ce507360d450ed3ca	src/faces/witness.ts
+100644 blob 3ac8c887790a9a53d8013929b562ff4dbe4ac4c1	src/scenes/sal/puppet/system.ts
+100644 blob d476aaf00e8bc903ed47f4b5ed2a58ea9c80d43b	src/talk/engine.ts
+100644 blob da33c414f039a839f9043f9a43913fb02a7815d6	src/talk/system.ts
+29d09e2eabcc9235e17c7f66fc81eba92e6622e6e44194241b3402f240d9b3ed  tests/B16998/extended.ndjson
+032b2051a5a6a084efd4039d7be5b36bd03fc36a3fd99f4c45b0b88d0c0446f5  tests/B16998/historical.ndjson
+99fd3d4dd9d76b02cce9a7218cfb79d5fd3b754946100e1b60d650e2fcc1e87d  tests/B16998/lulls.test.mjs
