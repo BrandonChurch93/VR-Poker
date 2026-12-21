@@ -1,0 +1,2358 @@
+{
+  "base": "bfe51591be151904b6526eb98017260fc525c88d",
+  "baseTree": "7497f7afdac2b2093aad3bfd2df9b80b01d73507",
+  "head": "9202e823ee7f404f832d110bcca1de09d5164eed",
+  "tree": "1bf3951c19bfca74af2fe511744a52c6140d5620",
+  "node": "v20.20.2",
+  "freeAtStart": 18126176256,
+  "files": {
+    "public/audio/manifest.json": "60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a",
+    "public/audio/opus/decode-test.ogg": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "public/audio/opus/sfx/bed.room_tone.ogg": "c47a6c606a6b3698599795c2c3638d64b1a7a3b14b9fe5e499b82926ff46cf07",
+    "public/audio/opus/sfx/money.handle.1.ogg": "9ff2bc1c8679117c5773ea69d8fc1578af5b0796c46b3d9abca80ca18278a09e",
+    "public/audio/opus/sfx/money.handle.2.ogg": "88e434fbda0212d3d6b7bdc6e4c37b712a06016ae6ff97571fc30e40e44baca8",
+    "public/audio/opus/sfx/money.handle.3.ogg": "b89a7edcae1300c026b385b90649dfdbf854b3a211374e7eeb0c14fdd8021970",
+    "public/audio/mp3/decode-test.mp3": "283895f86c2c5a0ab746582d74be9f046af24797977eb89823403611e0df550f",
+    "public/audio/mp3/sfx/bed.room_tone.mp3": "6abc11ea8725843b4dc46695df3ad5582dbb8f754f516896fb5ea60af9ed4b93",
+    "public/audio/mp3/sfx/money.handle.1.mp3": "815a78834bcf22c845ef31fef403da32944952c56c8a9dc9826424ef4cb49a5b",
+    "public/audio/mp3/sfx/money.handle.2.mp3": "e154bc86f3a61be179a8b9419845bab005d1a67ded3bfc77d23ec79702031115",
+    "public/audio/mp3/sfx/money.handle.3.mp3": "b3c215b03c3b07a1f54246d1994f5a275be762931daf0f60b3029320b1e25fd2"
+  },
+  "listening": "UNKNOWN",
+  "headset": "UNKNOWN",
+  "browser": "159.0.8154.6",
+  "results": [
+    {
+      "fallback": false,
+      "start": {
+        "state": "ready",
+        "set": "first",
+        "reason": "the first set is loaded (ogg)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "decoded"
+          }
+        ]
+      },
+      "requests": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/bed.room_tone.ogg",
+        "audio/opus/sfx/money.handle.1.ogg",
+        "audio/opus/sfx/money.handle.2.ogg",
+        "audio/opus/sfx/money.handle.3.ogg"
+      ],
+      "hz": 60,
+      "rate": 48000,
+      "frames": 153600,
+      "lift": 47,
+      "grace": 15,
+      "delay": 240,
+      "faults": [],
+      "cases": [
+        {
+          "name": "no-lift",
+          "free": 18125156352,
+          "seed": 1,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": null,
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 0,
+          "rows": [],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 1,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "stereo": [
+            {
+              "onset": 3737,
+              "last": 153599,
+              "peakFrame": 97276,
+              "peak": 0.011035338044166565,
+              "peakDb": -39.14428717217151,
+              "rmsDb": -50.566728951239384
+            },
+            {
+              "onset": 3357,
+              "last": 153599,
+              "peakFrame": 105070,
+              "peak": 0.010102268308401108,
+              "peakDb": -39.9116220229263,
+              "rmsDb": -50.86264183867179
+            }
+          ],
+          "truePeakDb": -39.140809767246125,
+          "delta": [
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            },
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            }
+          ],
+          "feed": {
+            "onset": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          }
+        },
+        {
+          "name": "roll",
+          "side": "right",
+          "pile": -1,
+          "free": 18125156352,
+          "seed": 1,
+          "thing": "roll.You.0",
+          "home": [
+            -0.165,
+            0.767,
+            0.292
+          ],
+          "at": [
+            -0.165,
+            0.792,
+            0.292
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 1,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "stereo": [
+            {
+              "onset": 3737,
+              "last": 153599,
+              "peakFrame": 97276,
+              "peak": 0.011035338044166565,
+              "peakDb": -39.14428717217151,
+              "rmsDb": -50.566728951239384
+            },
+            {
+              "onset": 3357,
+              "last": 153599,
+              "peakFrame": 105070,
+              "peak": 0.010102268308401108,
+              "peakDb": -39.9116220229263,
+              "rmsDb": -50.86264183867179
+            }
+          ],
+          "truePeakDb": -39.140809767246125,
+          "delta": [
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            },
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            }
+          ],
+          "feed": {
+            "onset": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          }
+        },
+        {
+          "name": "left",
+          "side": "left",
+          "free": 18125156352,
+          "seed": 1,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            -0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.301233,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.301233,
+          "stereo": [
+            {
+              "onset": 3737,
+              "last": 153599,
+              "peakFrame": 71083,
+              "peak": 0.09705367684364319,
+              "peakDb": -20.25976013747384,
+              "rmsDb": -48.82700071674869
+            },
+            {
+              "onset": 3357,
+              "last": 153599,
+              "peakFrame": 71082,
+              "peak": 0.04565291106700897,
+              "peakDb": -26.81063048744373,
+              "rmsDb": -50.25701410510859
+            }
+          ],
+          "truePeakDb": -20.25976013747384,
+          "delta": [
+            {
+              "onset": 39287,
+              "last": 83069,
+              "peakFrame": 71083,
+              "peak": 0.09728748351335526,
+              "peakDb": -20.23886060280166,
+              "rmsDb": -53.500600328127526
+            },
+            {
+              "onset": 39402,
+              "last": 82827,
+              "peakFrame": 71082,
+              "peak": 0.04526779428124428,
+              "peakDb": -26.884213328483266,
+              "rmsDb": -58.628249275151134
+            }
+          ],
+          "feed": {
+            "onset": 38554,
+            "last": 80898,
+            "peakFrame": 70004,
+            "peak": 0.15577879548072815,
+            "peakDb": -16.149833171066906,
+            "rmsDb": -51.570847116948556
+          },
+          "source": {
+            "file": "sfx/money.handle.1",
+            "frames": 43200,
+            "channels": [
+              {
+                "onset": 93,
+                "last": 42963,
+                "peakFrame": 31604,
+                "peak": 0.5669395923614502,
+                "peakDb": -4.929264257827809,
+                "rmsDb": -35.16143719144261
+              },
+              {
+                "onset": 100,
+                "last": 42911,
+                "peakFrame": 31604,
+                "peak": 0.4673348665237427,
+                "peakDb": -6.607436325844265,
+                "rmsDb": -35.522351221272274
+              }
+            ],
+            "maxError": 8.493572456469423e-9
+          },
+          "leftOverRightDb": 5.127648947023609,
+          "deltaLufs": -44.86862882914011,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.9999999996543592,
+            "gainDb": 7.00130445601698e-7
+          }
+        },
+        {
+          "name": "right",
+          "side": "right",
+          "pile": 1,
+          "free": 18125135872,
+          "seed": 1,
+          "thing": "stack.You.1",
+          "home": [
+            -0.2693659281763248,
+            0.743,
+            0.34620203520031645
+          ],
+          "at": [
+            -0.2693659281763248,
+            0.768,
+            0.34620203520031645
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.2693659281763248,
+                0.768,
+                0.34620203520031645
+              ],
+              "source": null,
+              "gain": 0.301233,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.301233,
+          "stereo": [
+            {
+              "onset": 3737,
+              "last": 153599,
+              "peakFrame": 70730,
+              "peak": 0.0924728587269783,
+              "peakDb": -20.679714325706726,
+              "rmsDb": -48.8633631320681
+            },
+            {
+              "onset": 3357,
+              "last": 153599,
+              "peakFrame": 71082,
+              "peak": 0.04738150164484978,
+              "peakDb": -26.487823589133942,
+              "rmsDb": -50.219562909592945
+            }
+          ],
+          "truePeakDb": -20.679714325706726,
+          "delta": [
+            {
+              "onset": 39287,
+              "last": 83069,
+              "peakFrame": 70730,
+              "peak": 0.09229180216789246,
+              "peakDb": -20.696737470568234,
+              "rmsDb": -53.609635377708244
+            },
+            {
+              "onset": 39401,
+              "last": 82827,
+              "peakFrame": 71082,
+              "peak": 0.04699638485908508,
+              "peakDb": -26.55871096730083,
+              "rmsDb": -58.368232087488366
+            }
+          ],
+          "feed": {
+            "onset": 38554,
+            "last": 80898,
+            "peakFrame": 70004,
+            "peak": 0.15577879548072815,
+            "peakDb": -16.149833171066906,
+            "rmsDb": -51.570847116948556
+          },
+          "source": {
+            "file": "sfx/money.handle.1",
+            "frames": 43200,
+            "channels": [
+              {
+                "onset": 93,
+                "last": 42963,
+                "peakFrame": 31604,
+                "peak": 0.5669395923614502,
+                "peakDb": -4.929264257827809,
+                "rmsDb": -35.16143719144261
+              },
+              {
+                "onset": 100,
+                "last": 42911,
+                "peakFrame": 31604,
+                "peak": 0.4673348665237427,
+                "peakDb": -6.607436325844265,
+                "rmsDb": -35.522351221272274
+              }
+            ],
+            "maxError": 8.493572456469423e-9
+          },
+          "leftOverRightDb": 4.758596709780122,
+          "deltaLufs": -44.89129674237857,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.999999999630954,
+            "gainDb": 0.0000014199952705027381
+          }
+        },
+        {
+          "name": "mirror",
+          "side": "left",
+          "mirror": true,
+          "free": 18125135872,
+          "seed": 1,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.301233,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.301233,
+          "stereo": [
+            {
+              "onset": 3737,
+              "last": 153599,
+              "peakFrame": 71084,
+              "peak": 0.04475279524922371,
+              "peakDb": -26.983596671363287,
+              "rmsDb": -49.941014414975356
+            },
+            {
+              "onset": 3357,
+              "last": 153599,
+              "peakFrame": 70730,
+              "peak": 0.10436554998159409,
+              "peakDb": -19.628856678387024,
+              "rmsDb": -49.08981480904194
+            }
+          ],
+          "truePeakDb": -19.628856678387024,
+          "delta": [
+            {
+              "onset": 39385,
+              "last": 83069,
+              "peakFrame": 71084,
+              "peak": 0.044631194323301315,
+              "peakDb": -27.007229827124295,
+              "rmsDb": -58.335579000829654
+            },
+            {
+              "onset": 39287,
+              "last": 82827,
+              "peakFrame": 70730,
+              "peak": 0.1047554761171341,
+              "peakDb": -19.596465298442737,
+              "rmsDb": -53.6502125519356
+            }
+          ],
+          "feed": {
+            "onset": 38554,
+            "last": 80898,
+            "peakFrame": 70004,
+            "peak": 0.15577879548072815,
+            "peakDb": -16.149833171066906,
+            "rmsDb": -51.570847116948556
+          },
+          "source": {
+            "file": "sfx/money.handle.1",
+            "frames": 43200,
+            "channels": [
+              {
+                "onset": 93,
+                "last": 42963,
+                "peakFrame": 31604,
+                "peak": 0.5669395923614502,
+                "peakDb": -4.929264257827809,
+                "rmsDb": -35.16143719144261
+              },
+              {
+                "onset": 100,
+                "last": 42911,
+                "peakFrame": 31604,
+                "peak": 0.4673348665237427,
+                "peakDb": -6.607436325844265,
+                "rmsDb": -35.522351221272274
+              }
+            ],
+            "maxError": 8.493572456469423e-9
+          },
+          "leftOverRightDb": -4.685366448894051,
+          "deltaLufs": -44.89531999917696,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.9999999996653793,
+            "gainDb": -0.0000014466881086847504
+          }
+        },
+        {
+          "name": "piece2",
+          "side": "left",
+          "piece": 1,
+          "free": 18125135872,
+          "seed": 7,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            -0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.404116,
+              "take": 1,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.404116,
+          "stereo": [
+            {
+              "onset": 3737,
+              "last": 153599,
+              "peakFrame": 70399,
+              "peak": 0.1294560432434082,
+              "peakDb": -17.75755342200131,
+              "rmsDb": -48.51453944765681
+            },
+            {
+              "onset": 3357,
+              "last": 153599,
+              "peakFrame": 70406,
+              "peak": 0.06731248646974564,
+              "peakDb": -23.438087333079874,
+              "rmsDb": -49.758725006483246
+            }
+          ],
+          "truePeakDb": -16.83633294190826,
+          "delta": [
+            {
+              "onset": 39228,
+              "last": 83584,
+              "peakFrame": 70399,
+              "peak": 0.12479263544082642,
+              "peakDb": -18.07622087028092,
+              "rmsDb": -52.62313157719932
+            },
+            {
+              "onset": 39550,
+              "last": 83274,
+              "peakFrame": 70406,
+              "peak": 0.06358131021261215,
+              "peakDb": -23.933410537470312,
+              "rmsDb": -55.88046542838018
+            }
+          ],
+          "feed": {
+            "onset": 38480,
+            "last": 76714,
+            "peakFrame": 69665,
+            "peak": 0.2449101209640503,
+            "peakDb": -12.219865343809085,
+            "rmsDb": -49.07265408820002
+          },
+          "source": {
+            "file": "sfx/money.handle.2",
+            "frames": 38400,
+            "channels": [
+              {
+                "onset": 27,
+                "last": 38382,
+                "peakFrame": 31265,
+                "peak": 0.5599393248558044,
+                "peakDb": -5.037180613731518,
+                "rmsDb": -35.52361594582977
+              },
+              {
+                "onset": 50,
+                "last": 38383,
+                "peakFrame": 31265,
+                "peak": 0.6521390676498413,
+                "peakDb": -3.7131956352766493,
+                "rmsDb": -34.30000186957163
+              }
+            ],
+            "maxError": 1.4868855452432328e-8
+          },
+          "leftOverRightDb": 3.25733385118086,
+          "deltaLufs": -43.8901828767149,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.9999999997295926,
+            "gainDb": 0.0000015238268984826318
+          }
+        },
+        {
+          "name": "piece3",
+          "side": "left",
+          "piece": 2,
+          "free": 18125070336,
+          "seed": 2,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            -0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.305525,
+              "take": 2,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.305525,
+          "stereo": [
+            {
+              "onset": 3737,
+              "last": 153599,
+              "peakFrame": 75104,
+              "peak": 0.09934419393539429,
+              "peakDb": -20.057150193731093,
+              "rmsDb": -48.61218557735083
+            },
+            {
+              "onset": 3357,
+              "last": 153599,
+              "peakFrame": 75111,
+              "peak": 0.056477099657058716,
+              "peakDb": -24.962552285611423,
+              "rmsDb": -49.9021063571884
+            }
+          ],
+          "truePeakDb": -19.7815646784764,
+          "delta": [
+            {
+              "onset": 39477,
+              "last": 87312,
+              "peakFrame": 75104,
+              "peak": 0.09879649430513382,
+              "peakDb": -20.10516931289269,
+              "rmsDb": -53.110359307820346
+            },
+            {
+              "onset": 39563,
+              "last": 87974,
+              "peakFrame": 75111,
+              "peak": 0.05655894801020622,
+              "peakDb": -24.94997353924836,
+              "rmsDb": -57.22666858411393
+            }
+          ],
+          "feed": {
+            "onset": 38716,
+            "last": 77463,
+            "peakFrame": 74446,
+            "peak": 0.11890080571174622,
+            "peakDb": -18.49630404892477,
+            "rmsDb": -51.31401003147607
+          },
+          "source": {
+            "file": "sfx/money.handle.3",
+            "frames": 39360,
+            "channels": [
+              {
+                "onset": 130,
+                "last": 39340,
+                "peakFrame": 35877,
+                "peak": 0.3989604115486145,
+                "peakDb": -7.981403935837976,
+                "rmsDb": -34.90777190193123
+              },
+              {
+                "onset": 118,
+                "last": 39297,
+                "peakFrame": 35718,
+                "peak": 0.43741869926452637,
+                "peakDb": -7.1820531038910715,
+                "rmsDb": -34.12966683443558
+              }
+            ],
+            "maxError": 5.240365863468099e-9
+          },
+          "leftOverRightDb": 4.116309276293585,
+          "deltaLufs": -44.442469210918794,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.9999999997161161,
+            "gainDb": 3.8839735688315075e-7
+          }
+        },
+        {
+          "name": "last-accepted",
+          "side": "left",
+          "lag": 15,
+          "free": 18124570624,
+          "seed": 1,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            -0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.301233,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 50400,
+          "readFrame": 50432,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.301233,
+          "stereo": [
+            {
+              "onset": 3737,
+              "last": 153599,
+              "peakFrame": 82762,
+              "peak": 0.09189821779727936,
+              "peakDb": -20.733858218047597,
+              "rmsDb": -48.7996267749893
+            },
+            {
+              "onset": 3357,
+              "last": 153599,
+              "peakFrame": 83114,
+              "peak": 0.052196599543094635,
+              "peakDb": -25.64715578201357,
+              "rmsDb": -50.21220131423212
+            }
+          ],
+          "truePeakDb": -20.733858218047597,
+          "delta": [
+            {
+              "onset": 51319,
+              "last": 95101,
+              "peakFrame": 83115,
+              "peak": 0.097287617623806,
+              "peakDb": -20.23884862934188,
+              "rmsDb": -53.500599826617744
+            },
+            {
+              "onset": 51434,
+              "last": 94859,
+              "peakFrame": 83114,
+              "peak": 0.0452677384018898,
+              "peakDb": -26.88422405050349,
+              "rmsDb": -58.62824787895721
+            }
+          ],
+          "feed": {
+            "onset": 50586,
+            "last": 92930,
+            "peakFrame": 82036,
+            "peak": 0.15577879548072815,
+            "peakDb": -16.149833171066906,
+            "rmsDb": -51.570847116948556
+          },
+          "source": {
+            "file": "sfx/money.handle.1",
+            "frames": 43200,
+            "channels": [
+              {
+                "onset": 93,
+                "last": 42963,
+                "peakFrame": 31604,
+                "peak": 0.5669395923614502,
+                "peakDb": -4.929264257827809,
+                "rmsDb": -35.16143719144261
+              },
+              {
+                "onset": 100,
+                "last": 42911,
+                "peakFrame": 31604,
+                "peak": 0.4673348665237427,
+                "peakDb": -6.607436325844265,
+                "rmsDb": -35.522351221272274
+              }
+            ],
+            "maxError": 8.493572456469423e-9
+          },
+          "leftOverRightDb": 5.127648052339467,
+          "deltaLufs": -44.87159272589176,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.9999999996570234,
+            "gainDb": -6.644740861418043e-7
+          }
+        },
+        {
+          "name": "expired",
+          "side": "left",
+          "lag": 16,
+          "free": 18124570624,
+          "seed": 1,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            -0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.301233,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 51200,
+          "readFrame": 51200,
+          "player": {
+            "started": 1,
+            "late": 1,
+            "lateRows": [
+              {
+                "id": "money.handle",
+                "key": null,
+                "tick": 47,
+                "why": "came too late",
+                "intoSeconds": 0.26666666666666666,
+                "fileSeconds": null
+              }
+            ],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.301233,
+          "stereo": [
+            {
+              "onset": 3737,
+              "last": 153599,
+              "peakFrame": 97276,
+              "peak": 0.011035338044166565,
+              "peakDb": -39.14428717217151,
+              "rmsDb": -50.566728951239384
+            },
+            {
+              "onset": 3357,
+              "last": 153599,
+              "peakFrame": 105070,
+              "peak": 0.010102268308401108,
+              "peakDb": -39.9116220229263,
+              "rmsDb": -50.86264183867179
+            }
+          ],
+          "truePeakDb": -39.140809767246125,
+          "delta": [
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            },
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            }
+          ],
+          "feed": {
+            "onset": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          }
+        }
+      ]
+    },
+    {
+      "fallback": true,
+      "start": {
+        "state": "ready",
+        "set": "second",
+        "reason": "the second set is loaded (mp3; the first set's probe audio/opus/decode-test.ogg not decoded; the second set's probe audio/mp3/decode-test.mp3 decoded)",
+        "probes": [
+          {
+            "set": "first",
+            "url": "audio/opus/decode-test.ogg",
+            "result": "not decoded"
+          },
+          {
+            "set": "second",
+            "url": "audio/mp3/decode-test.mp3",
+            "result": "decoded"
+          }
+        ]
+      },
+      "requests": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/bed.room_tone.mp3",
+        "audio/mp3/sfx/money.handle.1.mp3",
+        "audio/mp3/sfx/money.handle.2.mp3",
+        "audio/mp3/sfx/money.handle.3.mp3"
+      ],
+      "hz": 60,
+      "rate": 48000,
+      "frames": 153600,
+      "lift": 47,
+      "grace": 15,
+      "delay": 240,
+      "faults": [],
+      "cases": [
+        {
+          "name": "no-lift",
+          "free": 18124562432,
+          "seed": 1,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": null,
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 0,
+          "rows": [],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 1,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "stereo": [
+            {
+              "onset": 3740,
+              "last": 153599,
+              "peakFrame": 97277,
+              "peak": 0.011034306138753891,
+              "peakDb": -39.14509942056697,
+              "rmsDb": -50.85083420215864
+            },
+            {
+              "onset": 3738,
+              "last": 153599,
+              "peakFrame": 105070,
+              "peak": 0.010072130709886551,
+              "peakDb": -39.93757293716568,
+              "rmsDb": -51.10707830944908
+            }
+          ],
+          "truePeakDb": -39.12884231740715,
+          "delta": [
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            },
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            }
+          ],
+          "feed": {
+            "onset": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          }
+        },
+        {
+          "name": "roll",
+          "side": "right",
+          "pile": -1,
+          "free": 18124562432,
+          "seed": 1,
+          "thing": "roll.You.0",
+          "home": [
+            -0.165,
+            0.767,
+            0.292
+          ],
+          "at": [
+            -0.165,
+            0.792,
+            0.292
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 1,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "stereo": [
+            {
+              "onset": 3740,
+              "last": 153599,
+              "peakFrame": 97277,
+              "peak": 0.011034306138753891,
+              "peakDb": -39.14509942056697,
+              "rmsDb": -50.85083420215864
+            },
+            {
+              "onset": 3738,
+              "last": 153599,
+              "peakFrame": 105070,
+              "peak": 0.010072130709886551,
+              "peakDb": -39.93757293716568,
+              "rmsDb": -51.10707830944908
+            }
+          ],
+          "truePeakDb": -39.12884231740715,
+          "delta": [
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            },
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            }
+          ],
+          "feed": {
+            "onset": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          }
+        },
+        {
+          "name": "left",
+          "side": "left",
+          "free": 18124562432,
+          "seed": 1,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            -0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.301233,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.301233,
+          "stereo": [
+            {
+              "onset": 3740,
+              "last": 153599,
+              "peakFrame": 70730,
+              "peak": 0.09151017665863037,
+              "peakDb": -20.770612125025735,
+              "rmsDb": -49.117237830057775
+            },
+            {
+              "onset": 3738,
+              "last": 153599,
+              "peakFrame": 71082,
+              "peak": 0.045268163084983826,
+              "peakDb": -26.88414256348176,
+              "rmsDb": -50.50452561601751
+            }
+          ],
+          "truePeakDb": -20.770612125025735,
+          "delta": [
+            {
+              "onset": 39286,
+              "last": 83069,
+              "peakFrame": 70730,
+              "peak": 0.09166234731674194,
+              "peakDb": -20.756180508122853,
+              "rmsDb": -53.79799002041585
+            },
+            {
+              "onset": 39390,
+              "last": 82827,
+              "peakFrame": 71082,
+              "peak": 0.04467179998755455,
+              "peakDb": -26.999330957765835,
+              "rmsDb": -58.883831911369704
+            }
+          ],
+          "feed": {
+            "onset": 38509,
+            "last": 80904,
+            "peakFrame": 70004,
+            "peak": 0.15352106094360352,
+            "peakDb": -16.276640739349496,
+            "rmsDb": -51.92142465021006
+          },
+          "source": {
+            "file": "sfx/money.handle.1",
+            "frames": 43200,
+            "channels": [
+              {
+                "onset": 0,
+                "last": 42815,
+                "peakFrame": 31604,
+                "peak": 0.5570676922798157,
+                "peakDb": -5.081840563407235,
+                "rmsDb": -35.447716970980984
+              },
+              {
+                "onset": 0,
+                "last": 42816,
+                "peakFrame": 31604,
+                "peak": 0.462216854095459,
+                "peakDb": -6.70308445246474,
+                "rmsDb": -35.79227805985714
+              }
+            ],
+            "maxError": 9.935528039184405e-9
+          },
+          "leftOverRightDb": 5.085841890953851,
+          "deltaLufs": -45.174384661283156,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.9999999996337022,
+            "gainDb": 0.0000023834024362181557
+          }
+        },
+        {
+          "name": "right",
+          "side": "right",
+          "pile": 1,
+          "free": 18124562432,
+          "seed": 1,
+          "thing": "stack.You.1",
+          "home": [
+            -0.2693659281763248,
+            0.743,
+            0.34620203520031645
+          ],
+          "at": [
+            -0.2693659281763248,
+            0.768,
+            0.34620203520031645
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.2693659281763248,
+                0.768,
+                0.34620203520031645
+              ],
+              "source": null,
+              "gain": 0.301233,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.301233,
+          "stereo": [
+            {
+              "onset": 3740,
+              "last": 153599,
+              "peakFrame": 70730,
+              "peak": 0.0914071798324585,
+              "peakDb": -20.780393801045,
+              "rmsDb": -49.153112942105246
+            },
+            {
+              "onset": 3738,
+              "last": 153599,
+              "peakFrame": 71082,
+              "peak": 0.04677792638540268,
+              "peakDb": -26.599180678043655,
+              "rmsDb": -50.468231474779785
+            }
+          ],
+          "truePeakDb": -20.780393801045,
+          "delta": [
+            {
+              "onset": 39183,
+              "last": 83069,
+              "peakFrame": 70730,
+              "peak": 0.09155935049057007,
+              "peakDb": -20.76594593623689,
+              "rmsDb": -53.90594939813568
+            },
+            {
+              "onset": 39357,
+              "last": 82827,
+              "peakFrame": 71082,
+              "peak": 0.046181563287973404,
+              "peakDb": -26.71062739812601,
+              "rmsDb": -58.6310242598194
+            }
+          ],
+          "feed": {
+            "onset": 38509,
+            "last": 80904,
+            "peakFrame": 70004,
+            "peak": 0.15352106094360352,
+            "peakDb": -16.276640739349496,
+            "rmsDb": -51.92142465021006
+          },
+          "source": {
+            "file": "sfx/money.handle.1",
+            "frames": 43200,
+            "channels": [
+              {
+                "onset": 0,
+                "last": 42815,
+                "peakFrame": 31604,
+                "peak": 0.5570676922798157,
+                "peakDb": -5.081840563407235,
+                "rmsDb": -35.447716970980984
+              },
+              {
+                "onset": 0,
+                "last": 42816,
+                "peakFrame": 31604,
+                "peak": 0.462216854095459,
+                "peakDb": -6.70308445246474,
+                "rmsDb": -35.79227805985714
+              }
+            ],
+            "maxError": 9.935528039184405e-9
+          },
+          "leftOverRightDb": 4.725074861683716,
+          "deltaLufs": -45.19739769084543,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.9999999996062114,
+            "gainDb": 0.000005870842162824773
+          }
+        },
+        {
+          "name": "mirror",
+          "side": "left",
+          "mirror": true,
+          "free": 18124562432,
+          "seed": 1,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.301233,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.301233,
+          "stereo": [
+            {
+              "onset": 3740,
+              "last": 153599,
+              "peakFrame": 71084,
+              "peak": 0.04185096174478531,
+              "peakDb": -27.565891147367097,
+              "rmsDb": -50.22017465615009
+            },
+            {
+              "onset": 3738,
+              "last": 153599,
+              "peakFrame": 70730,
+              "peak": 0.09758299589157104,
+              "peakDb": -20.21251705523853,
+              "rmsDb": -49.3493406986244
+            }
+          ],
+          "truePeakDb": -20.21251705523853,
+          "delta": [
+            {
+              "onset": 39387,
+              "last": 83069,
+              "peakFrame": 71084,
+              "peak": 0.041629813611507416,
+              "peakDb": -27.61191067137088,
+              "rmsDb": -58.58373218751893
+            },
+            {
+              "onset": 39288,
+              "last": 82827,
+              "peakFrame": 70730,
+              "peak": 0.09817427396774292,
+              "peakDb": -20.16004603603122,
+              "rmsDb": -53.93560845682502
+            }
+          ],
+          "feed": {
+            "onset": 38509,
+            "last": 80904,
+            "peakFrame": 70004,
+            "peak": 0.15352106094360352,
+            "peakDb": -16.276640739349496,
+            "rmsDb": -51.92142465021006
+          },
+          "source": {
+            "file": "sfx/money.handle.1",
+            "frames": 43200,
+            "channels": [
+              {
+                "onset": 0,
+                "last": 42815,
+                "peakFrame": 31604,
+                "peak": 0.5570676922798157,
+                "peakDb": -5.081840563407235,
+                "rmsDb": -35.447716970980984
+              },
+              {
+                "onset": 0,
+                "last": 42816,
+                "peakFrame": 31604,
+                "peak": 0.462216854095459,
+                "peakDb": -6.70308445246474,
+                "rmsDb": -35.79227805985714
+              }
+            ],
+            "maxError": 9.935528039184405e-9
+          },
+          "leftOverRightDb": -4.648123730693911,
+          "deltaLufs": -45.185003343974046,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.9999999996257222,
+            "gainDb": 0.0000013914640983123507
+          }
+        },
+        {
+          "name": "piece2",
+          "side": "left",
+          "piece": 1,
+          "free": 18124562432,
+          "seed": 7,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            -0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.404116,
+              "take": 1,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.404116,
+          "stereo": [
+            {
+              "onset": 3740,
+              "last": 153599,
+              "peakFrame": 70399,
+              "peak": 0.12535622715950012,
+              "peakDb": -18.03708174566923,
+              "rmsDb": -48.76276767716216
+            },
+            {
+              "onset": 3738,
+              "last": 153599,
+              "peakFrame": 70406,
+              "peak": 0.06516176462173462,
+              "peakDb": -23.720143264709158,
+              "rmsDb": -50.014168842340865
+            }
+          ],
+          "truePeakDb": -17.08887344582703,
+          "delta": [
+            {
+              "onset": 39228,
+              "last": 83584,
+              "peakFrame": 70399,
+              "peak": 0.1214265525341034,
+              "peakDb": -18.31372670044897,
+              "rmsDb": -52.78503890152614
+            },
+            {
+              "onset": 39551,
+              "last": 83274,
+              "peakFrame": 70406,
+              "peak": 0.061920005828142166,
+              "peakDb": -24.16338022895487,
+              "rmsDb": -56.18593131916606
+            }
+          ],
+          "feed": {
+            "onset": 38480,
+            "last": 76728,
+            "peakFrame": 69665,
+            "peak": 0.24300673604011536,
+            "peakDb": -12.287633755646443,
+            "rmsDb": -49.37086185508072
+          },
+          "source": {
+            "file": "sfx/money.handle.2",
+            "frames": 38400,
+            "channels": [
+              {
+                "onset": 40,
+                "last": 38382,
+                "peakFrame": 31265,
+                "peak": 0.5495810508728027,
+                "peakDb": -5.19936499652654,
+                "rmsDb": -35.79503095872788
+              },
+              {
+                "onset": 55,
+                "last": 38399,
+                "peakFrame": 31265,
+                "peak": 0.6530773043632507,
+                "peakDb": -3.700708170170527,
+                "rmsDb": -34.525378640004895
+              }
+            ],
+            "maxError": 1.1685490630686246e-8
+          },
+          "leftOverRightDb": 3.4008924176399162,
+          "deltaLufs": -44.11297972504289,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.999999999658283,
+            "gainDb": 0.0000014527206684954104
+          }
+        },
+        {
+          "name": "piece3",
+          "side": "left",
+          "piece": 2,
+          "free": 18124562432,
+          "seed": 2,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            -0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.305525,
+              "take": 2,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 38400,
+          "readFrame": 38400,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.305525,
+          "stereo": [
+            {
+              "onset": 3740,
+              "last": 153599,
+              "peakFrame": 75104,
+              "peak": 0.10044901072978973,
+              "peakDb": -19.961086720715645,
+              "rmsDb": -48.82611087709712
+            },
+            {
+              "onset": 3738,
+              "last": 153599,
+              "peakFrame": 75153,
+              "peak": 0.05389489233493805,
+              "peakDb": -25.36904782645458,
+              "rmsDb": -50.14893783120493
+            }
+          ],
+          "truePeakDb": -19.562018815915216,
+          "delta": [
+            {
+              "onset": 39450,
+              "last": 87311,
+              "peakFrame": 75104,
+              "peak": 0.0999101847410202,
+              "peakDb": -20.007804759730607,
+              "rmsDb": -53.23343582762568
+            },
+            {
+              "onset": 39563,
+              "last": 87974,
+              "peakFrame": 75111,
+              "peak": 0.052182991057634354,
+              "peakDb": -25.64942062713969,
+              "rmsDb": -57.52463903268179
+            }
+          ],
+          "feed": {
+            "onset": 38716,
+            "last": 77469,
+            "peakFrame": 74446,
+            "peak": 0.11144550144672394,
+            "peakDb": -19.05874914686819,
+            "rmsDb": -51.600382443138066
+          },
+          "source": {
+            "file": "sfx/money.handle.3",
+            "frames": 39360,
+            "channels": [
+              {
+                "onset": 29,
+                "last": 39327,
+                "peakFrame": 35877,
+                "peak": 0.3970780670642853,
+                "peakDb": -8.022482017776401,
+                "rmsDb": -35.07800239369197
+              },
+              {
+                "onset": 8,
+                "last": 39297,
+                "peakFrame": 36046,
+                "peak": 0.40722590684890747,
+                "peakDb": -7.803292017962907,
+                "rmsDb": -34.408045176791674
+              }
+            ],
+            "maxError": 8.194893597046615e-9
+          },
+          "leftOverRightDb": 4.291203205056114,
+          "deltaLufs": -44.626452266439074,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.9999999997153772,
+            "gainDb": -0.0000011347979307151673
+          }
+        },
+        {
+          "name": "last-accepted",
+          "side": "left",
+          "lag": 15,
+          "free": 18124562432,
+          "seed": 1,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            -0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.301233,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 50400,
+          "readFrame": 50432,
+          "player": {
+            "started": 2,
+            "late": 0,
+            "lateRows": [],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.301233,
+          "stereo": [
+            {
+              "onset": 3740,
+              "last": 153599,
+              "peakFrame": 82762,
+              "peak": 0.09128046035766602,
+              "peakDb": -20.792443565861277,
+              "rmsDb": -49.08943658319616
+            },
+            {
+              "onset": 3738,
+              "last": 153599,
+              "peakFrame": 83114,
+              "peak": 0.05128556489944458,
+              "peakDb": -25.80009712922514,
+              "rmsDb": -50.45689004755615
+            }
+          ],
+          "truePeakDb": -20.792443565861277,
+          "delta": [
+            {
+              "onset": 51318,
+              "last": 95101,
+              "peakFrame": 82762,
+              "peak": 0.09166225045919418,
+              "peakDb": -20.756189686312588,
+              "rmsDb": -53.79798887734141
+            },
+            {
+              "onset": 51422,
+              "last": 94859,
+              "peakFrame": 83114,
+              "peak": 0.044671811163425446,
+              "peakDb": -26.99932878475358,
+              "rmsDb": -58.8838316942094
+            }
+          ],
+          "feed": {
+            "onset": 50541,
+            "last": 92936,
+            "peakFrame": 82036,
+            "peak": 0.15352106094360352,
+            "peakDb": -16.276640739349496,
+            "rmsDb": -51.92142465021006
+          },
+          "source": {
+            "file": "sfx/money.handle.1",
+            "frames": 43200,
+            "channels": [
+              {
+                "onset": 0,
+                "last": 42815,
+                "peakFrame": 31604,
+                "peak": 0.5570676922798157,
+                "peakDb": -5.081840563407235,
+                "rmsDb": -35.447716970980984
+              },
+              {
+                "onset": 0,
+                "last": 42816,
+                "peakFrame": 31604,
+                "peak": 0.462216854095459,
+                "peakDb": -6.70308445246474,
+                "rmsDb": -35.79227805985714
+              }
+            ],
+            "maxError": 9.935528039184405e-9
+          },
+          "leftOverRightDb": 5.085842816867988,
+          "deltaLufs": -45.1771015901349,
+          "guard": {
+            "shift": 432,
+            "correlation": 0.9999999996296821,
+            "gainDb": 9.726033379204914e-7
+          }
+        },
+        {
+          "name": "expired",
+          "side": "left",
+          "lag": 16,
+          "free": 18124562432,
+          "seed": 1,
+          "thing": "stack.You.0",
+          "home": [
+            -0.3301593000729897,
+            0.743,
+            0.28531046780252733
+          ],
+          "at": [
+            -0.3301593000729897,
+            0.768,
+            0.28531046780252733
+          ],
+          "head": {
+            "p": [
+              0,
+              1.2,
+              0.8999999999999999
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "heldTicks": 144,
+          "rows": [
+            {
+              "tick": 47,
+              "action": "play",
+              "id": "money.handle",
+              "kind": "sound",
+              "at": [
+                -0.3301593000729897,
+                0.768,
+                0.28531046780252733
+              ],
+              "source": null,
+              "gain": 0.301233,
+              "take": 0,
+              "rate": 1,
+              "loop": false,
+              "key": null,
+              "offsetTicks": 0,
+              "fadeTicks": 0
+            }
+          ],
+          "expectedReadFrame": 51200,
+          "readFrame": 51200,
+          "player": {
+            "started": 1,
+            "late": 1,
+            "lateRows": [
+              {
+                "id": "money.handle",
+                "key": null,
+                "tick": 47,
+                "why": "came too late",
+                "intoSeconds": 0.26666666666666666,
+                "fileSeconds": null
+              }
+            ],
+            "unknown": 0,
+            "notLoaded": 0,
+            "limiter": "on",
+            "limiterWhy": null
+          },
+          "expectedGain": 0.301233,
+          "stereo": [
+            {
+              "onset": 3740,
+              "last": 153599,
+              "peakFrame": 97277,
+              "peak": 0.011034306138753891,
+              "peakDb": -39.14509942056697,
+              "rmsDb": -50.85083420215864
+            },
+            {
+              "onset": 3738,
+              "last": 153599,
+              "peakFrame": 105070,
+              "peak": 0.010072130709886551,
+              "peakDb": -39.93757293716568,
+              "rmsDb": -51.10707830944908
+            }
+          ],
+          "truePeakDb": -39.12884231740715,
+          "delta": [
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            },
+            {
+              "onset": -1,
+              "last": -1,
+              "peakFrame": -1,
+              "peak": 0,
+              "peakDb": null,
+              "rmsDb": null
+            }
+          ],
+          "feed": {
+            "onset": -1,
+            "last": -1,
+            "peakFrame": -1,
+            "peak": 0,
+            "peakDb": null,
+            "rmsDb": null
+          }
+        }
+      ]
+    }
+  ],
+  "console": [],
+  "passed": true
+}
