@@ -1,0 +1,207 @@
+Mon Dec 21 11:59:48 UTC 2026
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+567ec077962b59796888188e304214ba7a74f718
+0618d2cfa6a2b4c993ea3638f5eb92706e5eb2f3
+37a25adf80569e55c4d7b03ebf9bad862b5dbab692348b7422cbcd48b90abaf7  tests/B16332/guards.test.ts
+49fbd1db846d5c3ce45f14e0cd354a8f92617998dbea7b2ae77c65c025240ee2  tests/B16332/print.test.ts
+d9677a4a05eb75b434dcb5a16e21c3a5fcfb1a030d0a2563bf37e1f92514cd36  src/shop/items.ts
+a3339dacded488478011bdea769c2f5e7e07cee5a779991613846d27280a6311  src/shop/engine.ts
+917bed7182a71d18571f37b1fa5352d3b70e1c49ed7ce0acb47c586285407664  src/shop/hears.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8519528448 17608273920  33% /
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md written: 49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 552 files read.
+5c8542e24718fba04b221db2f669ee56147b5e414e178a0341cfa9e006f1241c  src/sound/PLAYED-SHOP-MUSIC.md
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8519528448 17608273920  33% /
+
+ RUN  v4.1.12 <workspace>
+
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles darts without ever sticking in a man and separates player bullseye 5ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles rubber ball: Donnie/Vince catch with free hand (temper 0), Sal never catches, head bounce is specific 1ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles camera recharge, printsKept cap, and center-man targeting 10ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles boombox play/stop/eject/tape-end and wires music.tape 2ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles hairspray fire ordering, flare, firecrackers, bottle rocket, and extinguisher extinguishing all flames 1ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles clippers and hair tonic across Sal, Donnie, and Vince including new-night reset 8ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > can raise every single one of the 125 events declared in script/shop_events.json (1:1 parity) 39ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > wets a man on drink splash from bottle, glass, or beer and dries off after dryOffSeconds 3ms
+stdout | tests/shop.snaplens.test.ts > a snap by a hand that holds the camera near one man's head: the picture is of the man in the lens (B9510) > (1) the camera 0.3 m from Donnie's head, he behind it, its lens on Sal's head: the print's subject is the man in the lens and his is the one event
+MEASURED the right hand, the camera at 0.642 1.256 -0.189 (asked 0.6419479953148255 1.2557683793234644 -0.18867414002353106), the lens toward -0.004 1.211 -0.708: Sal 0.829 m from the camera, 0.2 degrees off the lens's line, 0.802 m ahead; Vince 1.471 m from the camera, 47.2 degrees off the lens's line, 0.987 m ahead; Donnie 0.291 m from the camera, 176.1 degrees off the lens's line, -0.318 m ahead; the flash fired; the print's subject Sal; events use.camera.shot.sal; heard by hands {"tick":1178,"by":"work","what":"camera.snap"}; the picture's own lens (the camera's row, the two ticks after the flash) has Sal, Sal in it, 0.00 degrees from the line the name was read on
+
+ ✓ |unit| tests/shop.snaplens.test.ts > a snap by a hand that holds the camera near one man's head: the picture is of the man in the lens (B9510) > (1) the camera 0.3 m from Donnie's head, he behind it, its lens on Sal's head: the print's subject is the man in the lens and his is the one event 3948ms
+stdout | tests/shop.snaplens.test.ts > a snap by a hand that holds the camera near one man's head: the picture is of the man in the lens (B9510) > (1) the camera 0.3 m from Vince's head, he behind it, its lens on Sal's head: the print's subject is the man in the lens and his is the one event
+MEASURED the right hand, the camera at -0.589 1.297 -0.199 (asked -0.5885604296616032 1.2968883543751104 -0.19937869095648503), the lens toward -0.004 1.211 -0.708: Sal 0.779 m from the camera, 0.2 degrees off the lens's line, 0.752 m ahead; Vince 0.328 m from the camera, 175.4 degrees off the lens's line, -0.354 m ahead; Donnie 1.470 m from the camera, 49.5 degrees off the lens's line, 0.943 m ahead; the flash fired; the print's subject Sal; events use.camera.shot.sal; heard by hands {"tick":1178,"by":"work","what":"camera.snap"}; the picture's own lens (the camera's row, the two ticks after the flash) has Sal, Sal in it, 0.00 degrees from the line the name was read on
+
+ ✓ |unit| tests/shop.snaplens.test.ts > a snap by a hand that holds the camera near one man's head: the picture is of the man in the lens (B9510) > (1) the camera 0.3 m from Vince's head, he behind it, its lens on Sal's head: the print's subject is the man in the lens and his is the one event 3043ms
+stdout | tests/shop.snaplens.test.ts > a snap by a hand that holds the camera near one man's head: the picture is of the man in the lens (B9510) > (1) the camera 0.3 m from Donnie's head, he behind it, its lens on Vince's head: the print's subject is the man in the lens and his is the one event
+MEASURED the right hand, the camera at 0.575 1.282 -0.001 (asked 0.5754805895849524 1.282402380550164 -0.0013571631606588246), the lens toward -0.814 1.330 -0.004: Sal 0.916 m from the camera, 52.3 degrees off the lens's line, 0.551 m ahead; Vince 1.391 m from the camera, 0.7 degrees off the lens's line, 1.364 m ahead; Donnie 0.294 m from the camera, 175.9 degrees off the lens's line, -0.321 m ahead; the flash fired; the print's subject Vince; events use.camera.shot.vince; heard by hands {"tick":1178,"by":"work","what":"camera.snap"}; the picture's own lens (the camera's row, the two ticks after the flash) has Vince, Vince in it, 0.00 degrees from the line the name was read on
+
+ ✓ |unit| tests/shop.snaplens.test.ts > a snap by a hand that holds the camera near one man's head: the picture is of the man in the lens (B9510) > (1) the camera 0.3 m from Donnie's head, he behind it, its lens on Vince's head: the print's subject is the man in the lens and his is the one event 2843ms
+stdout | tests/shop.snaplens.test.ts > a snap by a hand that holds the camera near one man's head: the picture is of the man in the lens (B9510) > (2) the camera 0.3 m from Donnie's head, he behind it, its lens up over Sal's head at the ceiling: the flash and a print with no subject, and no event of a shot
+MEASURED the right hand, the camera at 0.642 1.256 -0.189 (asked 0.6419479953148255 1.2557683793234644 -0.18867414002353106), the lens toward -1.692 4.256 -2.067: Sal 0.829 m from the camera, 49.4 degrees off the lens's line, 0.535 m ahead; Vince 1.471 m from the camera, 59.4 degrees off the lens's line, 0.745 m ahead; Donnie 0.291 m from the camera, 138.9 degrees off the lens's line, -0.227 m ahead; the flash fired; the print's subject null; events none; heard by hands {"tick":1178,"by":"work","what":"camera.snap"}; the picture's own lens (the camera's row, the two ticks after the flash) has null, null in it, 0.00 degrees from the line the name was read on
+
+ ✓ |unit| tests/shop.snaplens.test.ts > a snap by a hand that holds the camera near one man's head: the picture is of the man in the lens (B9510) > (2) the camera 0.3 m from Donnie's head, he behind it, its lens up over Sal's head at the ceiling: the flash and a print with no subject, and no event of a shot 2618ms
+stdout | tests/shop.snaplens.test.ts > a snap by a hand that holds the camera near one man's head: the picture is of the man in the lens (B9510) > (3) the camera 0.3 m from Donnie's head on the line to the player's head, its lens on Donnie's head: he is in it and he is named
+MEASURED the right hand, the camera at 0.667 1.255 0.214 (asked 0.6665878493225221 1.2549156052652302 0.2139576839913837), the lens toward 0.875 1.272 -0.001: Sal 1.140 m from the camera, 81.6 degrees off the lens's line, 0.165 m ahead; Vince 1.499 m from the camera, 126.4 degrees off the lens's line, -0.898 m ahead; Donnie 0.299 m from the camera, 5.0 degrees off the lens's line, 0.272 m ahead; the flash fired; the print's subject Donnie; events use.camera.shot.donnie; heard by hands {"tick":1178,"by":"work","what":"camera.snap"}; the picture's own lens (the camera's row, the two ticks after the flash) has Donnie, Donnie in it, 0.00 degrees from the line the name was read on
+
+ ✓ |unit| tests/shop.snaplens.test.ts > a snap by a hand that holds the camera near one man's head: the picture is of the man in the lens (B9510) > (3) the camera 0.3 m from Donnie's head on the line to the player's head, its lens on Donnie's head: he is in it and he is named 2802ms
+stdout | tests/shop.printpicture.test.ts > the print's picture: what the drawer stands on, from the world alone > a print's row is given its own thing from the newest back, on every tick of 8 shots with quarters cracked between
+PRINT the rows and their things: both things rested on the felt on tick 1477; shots that flashed 8; loose quarters in the room at the most 9; rows at the end print_3@1957 print_4@2167 print_5@2377 print_6@2587 print_7@2797 print_8@3007; print things in the room made.4 made.5 made.6 made.7 made.8 made.9; ticks from each snap to its thing 2 2 2 2 2 2 2 2; rows paired at the most 6; faults 0:
+
+ ✓ |unit| tests/shop.printpicture.test.ts > the print's picture: what the drawer stands on, from the world alone > a print's row is given its own thing from the newest back, on every tick of 8 shots with quarters cracked between 5013ms
+stdout | tests/shop.printpicture.test.ts > the print's picture: what the drawer stands on, from the world alone > the picture comes up by ticks: (tick - T) / (D - T), held to 0..1
+PRINT the share at T - 5, T, T + 2, a quarter, a half, three quarters, D, D + 600 (D - T = 240 ticks): 0.0000 0.0000 0.0083 0.2500 0.5000 0.7500 1.0000 1.0000
+
+stdout | tests/shop.printpicture.test.ts > the print's picture: what the drawer stands on, from the world alone > never a picture of another tick: in time means the row's first tick in the world up to the bar's ticks after the snap
+PRINT in time, a capture at T, T + 1, T + 2, T + 3, T + 60: false true true false false; live play at T, T + 1, T + 4, T + 5: false true true false
+
+stdout | tests/shop.printpicture.test.ts > the print's picture: what the drawer stands on, from the world alone > the lens is the front of the camera's lens glass, looking down the thing's +z with its +y up
+PRINT the lens of the camera at 0.21 0.7875 0.13: level 0.21000 0.80161 0.15695 q 0.0000 1.0000 0.0000 0.0000; a quarter turn about y 0.23695 0.80161 0.13000 q 0.0000 0.7071 0.0000 -0.7071
+
+stdout | tests/shop.printpicture.test.ts > the print's picture: what the drawer stands on, from the world alone > the cap: at most shop.printsKept targets are ever made, and from the 7th print on none is made
+PRINT the cap 6: made.1: slot 0 made; made.2: slot 1 made; made.3: slot 2 made; made.4: slot 3 made; made.5: slot 4 made; made.6: slot 5 made; made.7: slot 0 taken over; made.8: slot 1 taken over; targets made after each 1 2 3 4 5 6 6 6; held after each 1 2 3 4 5 6 6 6
+
+ ✓ |unit| tests/shop.printpicture.test.ts > the print's picture: what the drawer stands on, from the world alone > the picture comes up by ticks: (tick - T) / (D - T), held to 0..1 1ms
+ ✓ |unit| tests/shop.printpicture.test.ts > the print's picture: what the drawer stands on, from the world alone > never a picture of another tick: in time means the row's first tick in the world up to the bar's ticks after the snap 1ms
+ ✓ |unit| tests/shop.printpicture.test.ts > the print's picture: what the drawer stands on, from the world alone > the lens is the front of the camera's lens glass, looking down the thing's +z with its +y up 1ms
+ ✓ |unit| tests/shop.printpicture.test.ts > the print's picture: what the drawer stands on, from the world alone > the cap: at most shop.printsKept targets are ever made, and from the 7th print on none is made 2ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > a hook with the id as a string plays it, a hook in a comment does not, and a name is followed to its const just above 3ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > a hook that says stop is no play and stands apart; a line that only names the id plays nothing 1ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the verdict is the two proofs together: the file real, and a line that plays it 1ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the radio's piece counts by the config's list and the radio's writer; the tape by the hook of music.tape.id; a piece in neither is not played 0ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > a hook the tool reads no id from is told, and a sound of the game's own that a hook plays is named apart 1ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the table of the game's own (played.mjs) counts a hook of the shop as a play, names the road's end in its words, and stops when a hook plays a row and the road's end is gone 2ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > the table of the shop's sounds and the music, on a made-up tree > the road's end, the page's systems and the radio's writer must be found, or the tool fails and writes nothing 2ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > a hook whose id is handed to its method (the shop's heardNoise, Dec 15, 2026) > counts the ids of the function whose rows a caller hands to the method, at their own lines, and says the road 1ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > a hook whose id is handed to its method (the shop's heardNoise, Dec 15, 2026) > counts nothing when no caller hands the method a row's id, when the function is gone, or when the hook stands outside the method 1ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > src/sound/PLAYED-SHOP-MUSIC.md > holds every row of the shop and every piece of music once, and no other row 6ms
+ ✓ |unit| tests/livesound.playedshop.test.ts > src/sound/PLAYED-SHOP-MUSIC.md > is what the tool writes now 2176ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right mouse: take the developed paper, read the face upright and release it 9713ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right controller: take the developed paper, read the face upright and release it 6279ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right mouse: both grip and shutter survive turning away and back; each man is inside the lens 9214ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right controller: real squeeze, lens faces out of the grip, rotating the wrist reverses the lens without tracking a man 2755ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left mouse: take the developed paper, read the face upright and release it 6926ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left controller: take the developed paper, read the face upright and release it 5619ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left mouse: both grip and shutter survive turning away and back; each man is inside the lens 8823ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left controller: real squeeze, lens faces out of the grip, rotating the wrist reverses the lens without tracking a man 2374ms
+ ✓ |unit| tests/shop.noises.test.ts > what the table says happened to a can, a bottle or the extinguisher > the can or the tonic bottle on the floor is drop.can_floor; the extinguisher landed on anything is ext.down; the can come down hard on anything else is spray.shake 5ms
+ ✓ |unit| tests/shop.noises.test.ts > what the table says happened to a can, a bottle or the extinguisher > each of the three is a sound the sound's own list holds 1ms
+ ✓ |unit| tests/shop.noises.test.ts > the can shaken in the hand > shaken back and forth fast it rattles, no more often than once in shakeRestSeconds; carried in one sweep, moved slowly, or not held, it does not 3ms
+ ✓ |unit| tests/shop.noises.test.ts > the can shaken in the hand > the same leading gives the same ticks twice 2ms
+ ✓ |unit| tests/shop.noises.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the extinguisher let fall on the felt: the table says it landed and ext.down is asked for from where it is 2377ms
+ ✓ |unit| tests/shop.noises.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the hairspray let fall beside the table: the table says it came to the floor and drop.can_floor is asked for 1524ms
+ ✓ |unit| tests/shop.noises.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the hairspray let fall on the felt from a hand's height: spray.shake is asked for 1169ms
+stdout | tests/shop.printout.test.ts > a real night: the camera bought, served, and one shot > on the tick of the flash one row stands in world.shop.printOut for the print the table makes on its next step; it stands through outTick and is gone the tick after; drawn, the print leaves the camera's slot and is where the table has it at the end; played twice, the same
+MEASURE row since 828 outTick 873; first seen with world.tick 829, last 873; made seen 829; drawn 44
+MEASURE the print out: flash tick 828, out on 873; drawn from 30 mm to 134 mm from the camera's middle
+
+ ✓ |unit| tests/shop.printout.test.ts > printOutAt and the drawer's list (no night) > in the slot under the camera's middle on the tick of the flash, where the print itself is from outTick on; between them it only goes on, by under 6 mm a tick 7ms
+ ✓ |unit| tests/shop.printout.test.ts > printOutAt and the drawer's list (no night) > the drawer's list: the print's entry is put anew at that place through outTick and left alone after; the world's thing is never written; no camera in the room, no print in the list: nothing moved 1ms
+ ✓ |unit| tests/shop.printout.test.ts > a real night: the camera bought, served, and one shot > on the tick of the flash one row stands in world.shop.printOut for the print the table makes on its next step; it stands through outTick and is gone the tick after; drawn, the print leaves the camera's slot and is where the table has it at the end; played twice, the same 3924ms
+stdout | tests/B16332/print.test.ts > the shutter and recharge are not the sound of shaking the sheet
+order {"tick":1248,"flash":-1,"grip":[null,null,0,0,-1,null],"history":null,"prints":[],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[],"response":["buy.card"]}
+camera grip {"tick":2172,"flash":-1,"camera":[0.1651019,0.9485095,0.3535334],"grip":["bought.1","fist",1,0,1998,[0.1651019,0.9485095,0.3535334]],"history":"bought.1","prints":[],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[],"response":["buy.card","buy.camera"]}
+flash {"tick":2268,"flash":2268,"camera":[0.1499989,0.9500012,0.2899993],"grip":["bought.1","fist",1,0,1998,[0.1499989,0.9500012,0.2899993]],"history":"bought.1","prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+landed {"tick":2334,"flash":2268,"camera":[0,0.7884999999999999,0.3215],"paper":["made.1","table",[0.16882037607914793,0.74025,0.41407992716718534],null,"made.1"],"grip":[null,null,0,0,1998,null],"history":null,"prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+paper grip {"tick":2393,"flash":2268,"camera":[0.10079206401263816,0.7875,0.42229206401263814],"paper":["made.1","hand",[0.1688204,0.7513797,0.41408],"right","made.1"],"grip":["made.1","pinch",1,0,2369,[0.1688204,0.7513797,0.41408]],"history":"made.1","prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+lift {"tick":2417,"flash":2268,"camera":[0.10079206401263816,0.7875,0.42229206401263814],"paper":["made.1","hand",[0.0893947,1.0350145,0.372261],"right","made.1"],"grip":["made.1","pinch",1,0,2369,[0.0893947,1.0350145,0.372261]],"history":"made.1","prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+shake {"tick":2473,"flash":2268,"camera":[0.10079206401263816,0.7875,0.42229206401263814],"paper":["made.1","hand",[0.0893947,1.0350145,0.372261],"right","made.1"],"grip":["made.1","pinch",1,0,2369,[0.0893947,1.0350145,0.372261]],"history":"made.1","prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2438,"action":"play","id":"camera.print","kind":"sound","at":[0.0893947,1.0350145,0.372261],"source":"thing:made.1","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+travel {"start":2418,"x":[118,140,153,153,140,118,89,61,39,26,26,39,61,89,118,140,153,153,140,118,89,61,39,26,26,39,61,89,118,140,153,153,140,118,89,61,39,26,26,39,61,89,118,140,153,153,140,118,89,61,39,26,26,39,61,89]}
+shake {"tick":2600,"flash":2268,"camera":[0.10079206401263816,0.7875,0.42229206401263814],"paper":["made.1","hand",[0.0893947,1.0350145,0.372261],"right","made.1"],"grip":["made.1","pinch",1,0,2369,[0.0893947,1.0350145,0.372261]],"history":"made.1","prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2438,"action":"play","id":"camera.print","kind":"sound","at":[0.0893947,1.0350145,0.372261],"source":"thing:made.1","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2579,"action":"play","id":"camera.print","kind":"sound","at":[0.0893947,1.0350145,0.372261],"source":"thing:made.1","gain":0.887176,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+travel {"start":2559,"x":[118,140,153,153,140,118,89,61,39,26,26,39,61,89,118,140,153,153,140,118,89,61,39,26,26,39,61,89,118,140,153,153,140,118,89,61,39,26,26,39,61,89]}
+dropped {"tick":2790,"flash":2268,"camera":[0.10079206401263816,0.7879999999999999,0.42229206401263814],"paper":["made.1","table",[0.09994817322453264,0.74025,0.41858763253246684],null,"made.1"],"grip":[null,null,0,0,2369,null],"history":null,"prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2438,"action":"play","id":"camera.print","kind":"sound","at":[0.0893947,1.0350145,0.372261],"source":"thing:made.1","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2579,"action":"play","id":"camera.print","kind":"sound","at":[0.0893947,1.0350145,0.372261],"source":"thing:made.1","gain":0.887176,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+
+ ✓ |unit| tests/B16332/print.test.ts > the shutter and recharge are not the sound of shaking the sheet 9959ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says
+MEASURED the ball let fall 0.3 m on the felt: the table's rows: hit on dice.0 at 2.37, landed on felt at 0.57, landed on felt at 0.39; sounds: G3.07@838, ball.table@850, ball.table@855, fan.tick@879, hit.body@917, fan.tick@959, A1.10@998
+
+ ✓ |unit| tests/shop.bounces.test.ts > what the table says happened to the ball and to a dart > the ball on the floor, on the felt or the rail, off the wall: its three sounds; slower than ballSpeedMps, on a man or on anything else: none 4ms
+ ✓ |unit| tests/shop.bounces.test.ts > what the table says happened to the ball and to a dart > each of the four is a sound the sound's own list holds 0ms
+ ✓ |unit| tests/shop.bounces.test.ts > a thrown thing that hits a man, by its kind > one loose quarter is the quarters' own use; the paper roll thrown whole is any other thing 0ms
+ ✓ |unit| tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says 2149ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall beside the table: ball.floor is asked for
+MEASURED the ball let fall beside the table: the table's rows: landed on floor at 4.33, landed on floor at 3.21, landed on floor at 2.42, landed on floor at 1.78, landed on floor at 1.28, landed on floor at 0.92, left_table on floor at 0.69, landed on floor at 0.62, landed on floor at 0.44; sounds: G3.07@838, ball.floor@854, fan.tick@879, ball.floor@893, hit.body@917, ball.floor@923, ball.floor@945, fan.tick@959, ball.floor@961, ball.floor@972, ball.floor@980, ball.floor@986, A1.10@998, fan.tick@1039
+
+ ✓ |unit| tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall beside the table: ball.floor is asked for 1509ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > a dart let fall beside the table: darts.bounce is asked for
+MEASURED a dart let fall beside the table: the table's rows: landed on floor at 4.41, left_table on floor at 0.22; sounds: G3.01@838, darts.bounce@854, fan.tick@879, cloth.satin@906, chair.creak@912, darts.bounce@917, fan.tick@959, fan.tick@1039, A1.10@1042
+
+ ✓ |unit| tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > a dart let fall beside the table: darts.bounce is asked for 1366ms
+ ✓ |unit| tests/B16332/guards.test.ts > no print at a scripted snap, a blocked shutter, or a second exposure 8ms
+ ✓ |unit| tests/B16332/guards.test.ts > one sustained bout per print, simultaneous independent hands and exact identities 3ms
+ ✓ |unit| tests/B16332/guards.test.ts > release cannot bypass the full piece, but a later new gesture can play again 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: still 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: slow 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: jitter 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: turning 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: one sweep 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: two turns 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: teleport 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: air 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: landed 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: eject 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: stale 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: path 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: grip 3ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: lost 1ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: wrong id 1ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: not made 1ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: unseated 2ms
+ ✓ |unit| tests/B16332/guards.test.ts > no sound: owner 1ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across switch 1ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across new grab 0ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across gap 1ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across release 0ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across untracked 0ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across recovering 0ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across recoveryStep 0ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across awaitingOpen 1ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across missing pose 0ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across wrong pose 1ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across missing grip 0ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across gone 0ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across jump 0ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across NaN 0ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across infinite 0ms
+ ✓ |unit| tests/B16332/guards.test.ts > cannot splice partial gestures across sparse 0ms
+ ✓ |unit| tests/hands.covered-print.test.ts > camera prints at a controller pinch > reaches the exposed sixth print, not made.4 through four sheets 5ms
+ ✓ |unit| tests/hands.covered-print.test.ts > camera prints at a controller pinch > does not cross a gap or a moving print 1ms
+ ✓ |unit| tests/hands.covered-print.test.ts > camera prints at a controller pinch > leaves an exposed lower edge, a low hand and a separate print alone 1ms
+ ✓ |unit| tests/hands.covered-print.test.ts > staggered print support is not a distance search > follows geometry with reversed list, reversed face and rotated middle 1ms
+ ✓ |unit| tests/hands.covered-print.test.ts > staggered print support is not a distance search > does not use an air gap, tilted, held or missing sheet as a bridge 1ms
+ ✓ |unit| tests/hands.covered-print.test.ts > staggered print support is not a distance search > cannot jump to a neighbouring pile, even at matching elevations 0ms
+ ✓ |unit| tests/hands.covered-print.test.ts > staggered print support is not a distance search > distinguishes either side of a 0.1 mm edge sliver 0ms
+ ✓ |unit| tests/hands.take-developed-print.test.ts > camera in the left hand > free hand: print 4976ms
+ ✓ |unit| tests/hands.take-developed-print.test.ts > camera in the left hand > free hand: glass 3976ms
+ ✓ |unit| tests/hands.take-developed-print.test.ts > camera in the left hand > free hand: idle 3662ms
+ ✓ |unit| tests/hands.take-developed-print.test.ts > camera in the right hand > free hand: print 3659ms
+ ✓ |unit| tests/hands.take-developed-print.test.ts > camera in the right hand > free hand: glass 3470ms
+ ✓ |unit| tests/hands.take-developed-print.test.ts > camera in the right hand > free hand: idle 3440ms
+
+ Test Files  12 passed (12)
+      Tests  104 passed (104)
+   Start at  11:59:53
+   Duration  134.12s (transform 3.35s, setup 0ms, import 10.61s, tests 121.55s, environment 1ms)
+
+Mon Dec 21 12:02:07 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8519561216 17608241152  33% /
+Mon Dec 21 12:02:16 UTC 2026
+tests=0 types=0
