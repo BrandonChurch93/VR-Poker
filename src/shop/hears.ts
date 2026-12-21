@@ -16,7 +16,7 @@ import donnieHead from "../scenes/donnie/built/head.json";
 import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
 import { BOUGHT, kindOf } from "../scenes/table/kinds";
 import { eyesOf } from "../scenes/table/layout";
-import { isOpen, mouthPointOf } from "../scenes/table/pour";
+import { isOpen, mouthPointOf, POUR } from "../scenes/table/pour";
 import { throwOf } from "../scenes/table/queries";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
@@ -672,8 +672,8 @@ export interface WorkMemory {
   tonicShook: Map<string, Partial<Record<ManName, Vec3>>>;
   /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
   zoneAt: Map<string, ClippersZone>;
-  /** Pours already answered: "<thing>@<tick the hold began>@<man>". */
-  poured: Set<string>;
+  /** One answer per man for the current pour, not for the entire grip. */
+  poured: Map<string, { grip: number; lastFlow: number; men: Set<ManName> }>;
   /** The man an empty hand is on, the tick it last came off one, and its speed on the tick before. */
   touching: Record<HandSide, ManName | null>;
   touchEndedAt: Record<HandSide, number>;
@@ -724,7 +724,7 @@ export const newWorkMemory = (): WorkMemory => ({
   tonicWaited: new Map(),
   tonicShook: new Map(),
   zoneAt: new Map(),
-  poured: new Set(),
+  poured: new Map(),
   touching: { left: null, right: null },
   touchEndedAt: { left: -1e9, right: -1e9 },
   speedWas: { left: 0, right: 0 },
@@ -1599,14 +1599,24 @@ const underPour = (world: Readonly<World>, thing: Thing): ManName | null => {
   return hit;
 };
 
-/** A fresh spill or a still-running pour: one hold of one thing wets one man once. */
-export const poursHeard = (world: Readonly<World>, mem: WorkMemory): HeardPour[] => {
+/** A fresh spill or a still-running pour (addendum 001 §4, start to stop). */
+export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c?: ShowcaseConfig): HeardPour[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardPour[] = [];
-  const report = (thing: Thing, side: HandSide, man: ManName) => {
-    const key = `${thing.id}@${world.hands?.more?.[side]?.grabbedAt ?? -1}@${man}`;
-    if (mem.poured.has(key)) return;
-    mem.poured.add(key);
+  // Keep the table's quiet gap even while a stream misses, fills a glass
+  // or is drunk. The normal event debounce still applies across pours.
+  const hear = (thing: Thing, side: HandSide, man: ManName | null) => {
+    const flowing = thing.data?.pourTick === world.tick;
+    if (!flowing && !man) return;
+    const grip = world.hands?.more?.[side]?.grabbedAt ?? -1;
+    let pour = mem.poured.get(thing.id);
+    if (!pour || pour.grip !== grip || (flowing && world.tick - pour.lastFlow > secondsToTicks(POUR.gapSeconds, c))) {
+      pour = { grip, lastFlow: world.tick, men: new Set() };
+      mem.poured.set(thing.id, pour);
+    }
+    if (flowing) pour.lastFlow = world.tick;
+    if (!man || pour.men.has(man)) return;
+    pour.men.add(man);
     const whiskey = thing.kind === "whiskey_bottle";
     const order = whiskey && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
       boughtUidOf(thing) === thing.id ? thing.id : null;
@@ -1621,18 +1631,19 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): HeardPour[]
     // A glass intercepts this tick's flow even when full: overflow lands at its foot.
     // Leave the same grip free to splash a man later (pourTo outlives the flow).
     const d = thing.data;
-    if (d?.pourTick === world.tick && (d.sipTick === world.tick || d.pourInTick === world.tick)) continue;
+    if (d?.pourTick === world.tick && (d.sipTick === world.tick || d.pourInTick === world.tick)) {
+      hear(thing, side, null);
+      continue;
+    }
     const held = world.hands?.more?.[side]?.thing?.p;
-    const man = manAt(world, isPlace(held) ? held : thing.p);
-    if (man !== null) report(thing, side, man);
+    hear(thing, side, manAt(world, isPlace(held) ? held : thing.p));
   }
   for (const side of SIDES) {
     const id = world.hands?.[side]?.holds;
     if (!id || rows.some(row => row?.what === "spill" && row.id === id)) continue;
     const thing = world.things?.list?.find(t => t.id === id);
     if (!thing || thing.where !== "hand" || thing.heldBy !== side) continue;
-    const man = underPour(world, thing);
-    if (man !== null) report(thing, side, man);
+    hear(thing, side, underPour(world, thing));
   }
   return out;
 };

@@ -1271,8 +1271,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           byHands.push({ tick: safeTick, by: "eat", what: "peanut.eat" });
           engine.raiseTableName("peanut.eat");
         }
-        // A glass or a bottle the hand poured out at a man: the table's own row "spill".
-        for (const { man, act, order } of poursHeard(world, workMemory)) {
+        // A glass or bottle poured at a man: a spill or the continuing stream.
+        for (const { man, act, order } of poursHeard(world, workMemory, engine.config)) {
           note("pour", "hand" in act ? act.hand : act.use);
           if ("hand" in act) engine.handOnMan(act.hand);
           else if (usableNow(engine, act.use.item)) {
