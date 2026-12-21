@@ -12,7 +12,9 @@ export const variants: readonly (readonly ShopItemId[])[] = [
   ["boombox","hairspray","flare","camera","camera","bottle_rocket"],
   ["boombox","camera","camera","extinguisher","firecrackers","ball"],
 ];
-export function triple(path: number, end = 32000) {
+export function triple(path: number, end = 32000, turn?: {
+  quartersAfterBall: number; postPot: readonly (readonly [number, ShopItemId])[];
+}) {
   const tally: Tally = {served:[], byTheGuard:-1, lastTick:-1, over:false, shortTicks:[], noOrder:[], replies:[],
     bill:{offers:[],debits:[],antes:[],deliveries:[]}};
   const plan = variants[path];
@@ -35,7 +37,9 @@ export function triple(path: number, end = 32000) {
           scheduled.set(tick+1,plan[5]);
           scheduled.set(tick+31,"extinguisher");
         }
-        if(pots===3) {
+        if(pots===3 && turn) {
+          for (const [offset,id] of turn.postPot) scheduled.set(tick+offset,id);
+        } else if(pots===3) {
           // Queue legitimate purchases ahead of the repeat. Three waits
           // across the next ante and betting turns; never change the wallet.
           let spend=free-40;
@@ -51,7 +55,7 @@ export function triple(path: number, end = 32000) {
       exits=shop.shortOrders.length;
       if(exits===1 && shop.shortOrders[0].itemId==="extinguisher") {
         scheduled.set(tick+1,"ball");
-        scheduled.set(tick+301,"quarters");
+        scheduled.set(tick+1+(turn?.quartersAfterBall ?? 300),"quarters");
       }
     }
     const head=shop.buying.queue[0];
