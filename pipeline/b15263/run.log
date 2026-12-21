@@ -1,0 +1,590 @@
+{
+  "ticks": 450,
+  "seed": 1987,
+  "held": 92,
+  "lost": true,
+  "impacts": [
+    186
+  ],
+  "rest": 232,
+  "available": 218,
+  "longestFree": 218,
+  "readings": 450,
+  "peakReach": 0.5087297907534017,
+  "peakCatch": 0.03593338294455442,
+  "recovery": 11,
+  "latched": 72,
+  "contact": 62,
+  "cleared": 18,
+  "firstHelp": 295,
+  "fresh": 1,
+  "watchEvents": [
+    {
+      "tick": 295,
+      "phase": "tap",
+      "p": "watch.help",
+      "gap": 0.01755033309774861,
+      "prevTip": 0.02426001003902035
+    }
+  ],
+  "moves": [
+    "thing"
+  ],
+  "geometryResult": [
+    {
+      "tier": "film",
+      "n": 185,
+      "maxMM": 0.000004049496312194416,
+      "samples": 450
+    },
+    {
+      "tier": "rough",
+      "n": 105,
+      "maxMM": 0.000004049511753698388,
+      "samples": 450
+    }
+  ],
+  "localTop": 0.0030000000065192583,
+  "maxGlassMM": 1.8522505025887438e-7,
+  "firstReturnMM": 384.84776724109673,
+  "sourceGap": 0.008000047324840534,
+  "peakLeft": 0.3294511222277416,
+  "count": {
+    "made": 1,
+    "gathered": 0,
+    "inGlass": 0
+  },
+  "uncovered": [],
+  "faults": [],
+  "shots": [
+    {
+      "tick": 0,
+      "geometry": [
+        [
+          "film",
+          185,
+          0.000004049495950023136
+        ],
+        [
+          "rough",
+          105,
+          0.000004049511384479195
+        ]
+      ]
+    },
+    {
+      "tick": 63,
+      "phase": "reach",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.172621,
+        0.7995797,
+        0.5126399
+      ],
+      "hold": null,
+      "p": [
+        0.143,
+        0.740875,
+        0.428
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "where": "table",
+      "gap": 0.4271759685240941,
+      "latched": false,
+      "waiting": false,
+      "recovering": false
+    },
+    {
+      "tick": 64,
+      "phase": "grip",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.172621,
+        0.7995797,
+        0.5126399
+      ],
+      "hold": "quarter.B15263",
+      "p": [
+        0.1426976,
+        0.7421684,
+        0.4271914
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "hand",
+      "gap": 0.42066897234713374,
+      "latched": false,
+      "waiting": false,
+      "recovering": false
+    },
+    {
+      "tick": 81,
+      "phase": "grip",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.172621,
+        0.8019983,
+        0.5126399
+      ],
+      "hold": "quarter.B15263",
+      "p": [
+        0.1344811,
+        0.7797339,
+        0.4052174
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "hand",
+      "gap": 0.4190853483461746,
+      "latched": false,
+      "waiting": false,
+      "recovering": false
+    },
+    {
+      "tick": 113,
+      "phase": "lift",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.172621,
+        1.1395797,
+        0.5126399
+      ],
+      "hold": "quarter.B15263",
+      "p": [
+        0.129621,
+        1.1224547,
+        0.4156399
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "hand",
+      "gap": 0.3245385985693924,
+      "latched": false,
+      "waiting": false,
+      "recovering": false
+    },
+    {
+      "tick": 173,
+      "phase": "carry",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.545,
+        1.319,
+        0.072
+      ],
+      "hold": "quarter.B15263",
+      "p": [
+        0.642,
+        1.301875,
+        0.029
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "hand",
+      "gap": 0.601932077382025,
+      "latched": false,
+      "waiting": false,
+      "recovering": false
+    },
+    {
+      "tick": 174,
+      "phase": "loss",
+      "source": {
+        "left": "controller",
+        "right": "lost"
+      },
+      "hand": [
+        0.545,
+        1.319,
+        0.072
+      ],
+      "hold": null,
+      "p": [
+        0.642,
+        1.299833520360243,
+        0.029
+      ],
+      "v": [
+        0,
+        -0.16329568177083334,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "air",
+      "gap": 0.601932077382025,
+      "latched": false,
+      "waiting": false,
+      "recovering": true,
+      "head": [
+        0.8748385031085305,
+        1.2679723690326217,
+        -0.000917122843495391
+      ]
+    },
+    {
+      "tick": 184,
+      "phase": "return",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.5163381,
+        1.3002411,
+        0.0828538
+      ],
+      "hold": null,
+      "p": [
+        0.642,
+        1.1306627813221073,
+        0.029
+      ],
+      "v": [
+        0,
+        -1.7813644985476667,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "air",
+      "gap": 0.34793422685187486,
+      "latched": true,
+      "waiting": false,
+      "recovering": true
+    },
+    {
+      "tick": 186,
+      "row": {
+        "what": "hit",
+        "id": "quarter.B15263",
+        "at": [
+          0.642,
+          1.0690695620593538,
+          0.029
+        ],
+        "speed": 2.101753352587076,
+        "on": "Donnie"
+      },
+      "stamp": -1
+    },
+    {
+      "tick": 202,
+      "row": {
+        "what": "landed",
+        "id": "quarter.B15263",
+        "at": [
+          0.34890482676710804,
+          0.788875,
+          0.06853376755234349
+        ],
+        "speed": 2.341344823678158,
+        "on": "felt"
+      },
+      "stamp": -1
+    },
+    {
+      "tick": 211,
+      "row": {
+        "what": "landed",
+        "id": "quarter.B15263",
+        "at": [
+          0.19678064253140698,
+          0.740875,
+          0.08905284356553102
+        ],
+        "speed": 1.0785443156978194,
+        "on": "felt"
+      },
+      "stamp": -1
+    },
+    {
+      "tick": 219,
+      "phase": "return",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.1365349,
+        1.1180916,
+        0.4017332
+      ],
+      "hold": null,
+      "p": [
+        0.11308633916218161,
+        0.740875,
+        0.10034184262463582
+      ],
+      "v": [
+        -0.4325676898692044,
+        0,
+        0.05834633956375309
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "table",
+      "gap": 0.00800002537290483,
+      "latched": true,
+      "waiting": true,
+      "recovering": false
+    },
+    {
+      "tick": 232,
+      "rest": [
+        0.08737109408441028,
+        0.740875,
+        0.10381041056535846
+      ],
+      "radius": 0.1356845953793398,
+      "on": "felt"
+    },
+    {
+      "tick": 255,
+      "phase": "return",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.0350349,
+        1.1180916,
+        0.6152332
+      ],
+      "hold": null,
+      "p": [
+        0.08737109408441028,
+        0.740875,
+        0.10381041056535846
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "table",
+      "gap": 0.008000025372904925,
+      "latched": true,
+      "waiting": true,
+      "recovering": false
+    },
+    {
+      "tick": 267,
+      "phase": "withdraw",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.0266527,
+        1.1477496,
+        0.6735953
+      ],
+      "hold": null,
+      "p": [
+        0.08737109408441028,
+        0.740875,
+        0.10381041056535846
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "table",
+      "gap": 0.0739999720185757,
+      "latched": true,
+      "waiting": true,
+      "recovering": false
+    },
+    {
+      "tick": 285,
+      "phase": "open",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.0685623,
+        1.1251718,
+        0.6692115
+      ],
+      "hold": null,
+      "p": [
+        0.08737109408441028,
+        0.740875,
+        0.10381041056535846
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "table",
+      "gap": 0.0740000323883289,
+      "latched": false,
+      "waiting": false,
+      "recovering": false
+    },
+    {
+      "tick": 299,
+      "phase": "tap",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.0769445,
+        1.0955139,
+        0.6108493
+      ],
+      "hold": null,
+      "p": [
+        0.08737109408441028,
+        0.740875,
+        0.10381041056535846
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "table",
+      "gap": 0.008000042251429718,
+      "latched": false,
+      "waiting": false,
+      "recovering": false
+    },
+    {
+      "tick": 449,
+      "phase": "after",
+      "source": {
+        "left": "controller",
+        "right": "controller"
+      },
+      "hand": [
+        0.0685623,
+        1.1251718,
+        0.6692115
+      ],
+      "hold": null,
+      "p": [
+        0.08737109408441028,
+        0.740875,
+        0.10381041056535846
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "stamp": -1,
+      "where": "table",
+      "gap": 0.0740000323883289,
+      "latched": false,
+      "waiting": false,
+      "recovering": false
+    }
+  ]
+}
