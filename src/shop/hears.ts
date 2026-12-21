@@ -16,7 +16,7 @@ import donnieHead from "../scenes/donnie/built/head.json";
 import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
 import { BOUGHT, kindOf } from "../scenes/table/kinds";
 import { eyesOf } from "../scenes/table/layout";
-import { isOpen, mouthPointOf } from "../scenes/table/pour";
+import { isOpen, mouthPointOf, POUR } from "../scenes/table/pour";
 import { throwOf } from "../scenes/table/queries";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
@@ -672,8 +672,8 @@ export interface WorkMemory {
   tonicShook: Map<string, Partial<Record<ManName, Vec3>>>;
   /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
   zoneAt: Map<string, ClippersZone>;
-  /** Pours already answered: "<thing>@<tick the hold began>@<man>". */
-  poured: Set<string>;
+  /** One answer per man for the vessel's current pour, independent of who holds it. */
+  poured: Map<string, { lastFlow: number; spillGrip?: number; men: Set<ManName> }>;
   /** The man an empty hand is on, the tick it last came off one, and its speed on the tick before. */
   touching: Record<HandSide, ManName | null>;
   touchEndedAt: Record<HandSide, number>;
@@ -724,7 +724,7 @@ export const newWorkMemory = (): WorkMemory => ({
   tonicWaited: new Map(),
   tonicShook: new Map(),
   zoneAt: new Map(),
-  poured: new Set(),
+  poured: new Map(),
   touching: { left: null, right: null },
   touchEndedAt: { left: -1e9, right: -1e9 },
   speedWas: { left: 0, right: 0 },
@@ -1599,14 +1599,38 @@ const underPour = (world: Readonly<World>, thing: Thing): ManName | null => {
   return hit;
 };
 
-/** A fresh spill or a still-running pour: one hold of one thing wets one man once. */
-export const poursHeard = (world: Readonly<World>, mem: WorkMemory): HeardPour[] => {
+/** A fresh spill or a still-running pour (addendum 001 §4, start to stop). */
+export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c?: ShowcaseConfig): HeardPour[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardPour[] = [];
-  const report = (thing: Thing, side: HandSide, man: ManName) => {
-    const key = `${thing.id}@${world.hands?.more?.[side]?.grabbedAt ?? -1}@${man}`;
-    if (mem.poured.has(key)) return;
-    mem.poured.add(key);
+  // Track only pours that reached someone. A miss, sip, glass or airborne
+  // catch can keep the stream alive without attributing another contact.
+  // Test the quiet gap before counting this tick's flow (table/pour.ts).
+  const gap = secondsToTicks(POUR.gapSeconds, c);
+  for (const [id, pour] of mem.poured) {
+    const vessel = world.things?.list?.find(t => t.id === id);
+    if (pour.spillGrip !== undefined && vessel?.data?.pourTick !== world.tick) {
+      // No stream clock: a legacy row stays answered only for that hold.
+      if (!vessel?.heldBy || world.hands?.[vessel.heldBy]?.holds !== id) mem.poured.delete(id);
+    } else if (!vessel || world.tick - pour.lastFlow > gap) mem.poured.delete(id);
+    else if (vessel.data?.pourTick === world.tick) {
+      pour.lastFlow = world.tick;
+      delete pour.spillGrip;
+    }
+  }
+  const hear = (thing: Thing, side: HandSide, man: ManName | null) => {
+    if (!man || thing.where !== "hand" || thing.heldBy !== side) return;
+    // A legacy spill row can be the only evidence available. Keep its
+    // grip distinction only until we have a real stream to follow.
+    const spillGrip = thing.data?.pourTick === world.tick ? undefined : world.hands?.more?.[side]?.grabbedAt ?? -1;
+    let pour = mem.poured.get(thing.id);
+    if (!pour || (pour.spillGrip !== undefined && pour.spillGrip !== spillGrip)) {
+      pour = { lastFlow: world.tick, men: new Set() };
+      if (spillGrip !== undefined) pour.spillGrip = spillGrip;
+      mem.poured.set(thing.id, pour);
+    }
+    if (pour.men.has(man)) return;
+    pour.men.add(man);
     const whiskey = thing.kind === "whiskey_bottle";
     const order = whiskey && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
       boughtUidOf(thing) === thing.id ? thing.id : null;
@@ -1623,16 +1647,14 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): HeardPour[]
     const d = thing.data;
     if (d?.pourTick === world.tick && (d.sipTick === world.tick || d.pourInTick === world.tick)) continue;
     const held = world.hands?.more?.[side]?.thing?.p;
-    const man = manAt(world, isPlace(held) ? held : thing.p);
-    if (man !== null) report(thing, side, man);
+    hear(thing, side, manAt(world, isPlace(held) ? held : thing.p));
   }
   for (const side of SIDES) {
     const id = world.hands?.[side]?.holds;
     if (!id || rows.some(row => row?.what === "spill" && row.id === id)) continue;
     const thing = world.things?.list?.find(t => t.id === id);
     if (!thing || thing.where !== "hand" || thing.heldBy !== side) continue;
-    const man = underPour(world, thing);
-    if (man !== null) report(thing, side, man);
+    hear(thing, side, underPour(world, thing));
   }
   return out;
 };
