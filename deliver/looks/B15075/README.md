@@ -1,6 +1,6 @@
 # B15075 · Paid use through hand end
 
-20 Dec 2026, 18:36 MT snapshot. F 47fb7b45d2ce6a8bf06e8ec5a4a7e8418abf6be0: **168/315 aimed cells** with paid simulated grip/use, intended event and settlement verified in the linked receipts; **56** also show a cue-matched actor start in those same runs. No rendered proof credited on F. This is a read-only inventory, not a gate rerun, headset test or assertion that the other cases fail.
+20 Dec 2026, 18:38 MT snapshot. F 47fb7b45d2ce6a8bf06e8ec5a4a7e8418abf6be0: **210/315 aimed cells** with paid simulated grip/use, intended event and settlement verified in the linked receipts; **89** also show a cue-matched actor start in those same runs. No rendered proof credited on F. This is a read-only inventory, not a gate rerun, headset test or assertion that the other cases fail.
 
 matrix.tsv has 378 unique item/man/stage rows. The 63 boombox, flare and bottle_rocket rows have no individual target: count them once per stage as 21 room uses, not 63 hits. C proves room activation via supplied actions, not physical use. Stage is before processing activation or impact; not necessarily the release stage. F numbers are in-game dollars and simulation ticks; a dash is unmeasured, never a zero.
 
@@ -18,12 +18,15 @@ All receipts dated 20 Dec MT, under deliver/looks/B15xxx at the commit shown. Nu
 | 64 | df2b6d3 cells.json | Extinguisher 21 pin pulls, horn puff, single-target frost and 300-tick thaw, redeal. |
 | 67 | 08e35a3 cells.json | Beer 21 first spills, wetness by proximity and redeal. Ground was felt (Sal) or floor. No jet-face proof. All 14 Sal/Vince tips exceed 0.60 m (spill_long); Donnie 7 have an answer-code receipt, not actor measurements. |
 | 86 | a298224 cells.json | Whiskey 21 paid spills, felt/rail or floor. 12 over 0.60 m; 14 Sal/Donnie cue starts, no Vince start observed by this reader. |
+| 81 | 7d2e8ae cells.json | Tonic 21 lines started, 7 Sal actions and 5 side gestures. Nine line-only. A2 corrected the two ante reader errors. |
+| 82 | f09d3ec manifest.json | 21 rail cracks and single loose paid coin flights, hits and actions. Donnie shots land on floor; no gathering credit. |
+| room88 | 0911043 manifest.json | Boombox 7/7 room uses. Floor-key Play, tape and duck through settlement; earlier deal trigger in ante preserved. Three repeated TSV entries per phase represent one room action. Flare and rocket lack corresponding physical grids. |
 
 An actor start can be delayed. B15063 a13db16 and B15068 1311ce3 report missing immediate dice recoil on F during occupied actions. Their fixes are separate branches: the former includes a rough isolated Sal crop, the latter bone transforms only. Neither is rendered evidence on F.
 
 Stock shop.by-hands.test.ts:1813–1827 checks who heard whiskey, glass and tonic, not seven stages through payout. A held spill near the man is not stream impact (src/shop/hears.ts:1527–1546). Quarters need loose-coin use.quarters.hit.*, not an intact roll's hands.throw.*.
 
-Gaps: glass, quarters, tonic. Hold: lighter/firecrackers (ignition), darts and clippers (haircut) intersect prior exhausted scenarios; do not rerun those routes. Hold flags are conservative, not three failures for each cell. No queue replay. B15052 56dac73 F-forty.log.gz includes Sal paid dart catches, Donnie ball return and Donnie peanut reply controls, not a stage-matched payout grid. B15060 e20784e paired.jsonl separately measures three camera subjects during card motion and wager, not 21 actor proofs or rendered images.
+Gap: glass. Hold: lighter/firecrackers (ignition), darts and clippers (haircut) intersect prior exhausted scenarios; do not rerun those routes. Hold flags are conservative, not three failures for each cell. No queue replay. B15052 56dac73 F-forty.log.gz includes Sal paid dart catches, Donnie ball return and Donnie peanut reply controls, not a stage-matched payout grid. B15060 e20784e paired.jsonl separately measures three camera subjects during card motion and wager, not 21 actor proofs or rendered images.
 
 ## What C proves separately
 
