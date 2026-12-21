@@ -1,0 +1,7 @@
+{"event":"native Enter","start":1797845145773,"end":1797845145791}
+{"event":"lobby.jpg","start":1797845162195,"end":1797845162699}
+{"event":"browser_click_ref","ref":"ref_71","start":1797845166112,"end":1797845170093}
+{"event":"before","start":1797845182316,"end":1797845184125,"value":{"hidden":false,"visibility":"visible","focus":true,"origin":1797845145842.5,"now":38313.700000000186,"tick":20}}
+{"event":"seated.jpg","start":1797845184125,"end":1797845184202}
+{"event":"Ctrl+T","start":1797845186476,"end":1797845186497}
+{"event":"away1","start":1797845187535,"end":1797845187643,"value":{"hidden":true,"visibility":"hidden","focus":true,"origin":1797845145842.5,"now":41837.10000000056,"tick":24}}

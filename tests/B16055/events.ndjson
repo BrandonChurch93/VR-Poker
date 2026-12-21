@@ -1,0 +1,2 @@
+{"event":"browser_navigate request","epoch_ms":1797845120554,"target":"C07E7F45A84E9E12054A6EDF6EDECD66","result":"Target C07E7F45A84E9E12054A6EDF6EDECD66 is not in the agent's tab group; claim it with claim_tab before driving it.","tab":{"title":"New Incognito Tab","url":"chrome://newtab/","owned":true,"claimable":false,"shielded":false,"discarded":false},"hostRequests":0}
+{"event":"private.jpg","window_id":16777228,"start":1797845129273,"end":1797845129333}

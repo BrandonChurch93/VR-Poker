@@ -1,0 +1,12 @@
+{"event":"away.jpg","start":1797845192929,"end":1797845192978}
+{"event":"away2","start":1797845193162,"end":1797845193193,"value":{"hidden":true,"visibility":"hidden","focus":true,"origin":1797845145842.5,"now":47381.60000000056,"tick":24}}
+{"event":"Ctrl+W blank","start":1797845194798,"end":1797845194815}
+{"event":"back1","start":1797845195857,"end":1797845198233,"value":{"hidden":false,"visibility":"visible","focus":true,"origin":1797845145842.5,"now":52422.700000000186,"tick":24}}
+{"event":"back2","start":1797845200023,"end":1797845201727,"value":{"hidden":false,"visibility":"visible","focus":true,"origin":1797845145842.5,"now":55921.60000000056,"tick":28}}
+{"event":"returned.jpg","start":1797845201727,"end":1797845201794}
+{"event":"w","start":1797845203463,"end":1797845203483}
+{"event":"watch.jpg","start":1797845217902,"end":1797845218047}
+{"event":"h","start":1797845220521,"end":1797845220543}
+{"event":"help.jpg","start":1797845231849,"end":1797845231928}
+{"event":"after H","start":1797845234253,"end":1797845237827,"value":{"hidden":false,"visibility":"visible","focus":true,"origin":1797845145842.5,"now":92021.60000000056,"tick":69}}
+{"event":"later.jpg","start":1797845237827,"end":1797845237888}

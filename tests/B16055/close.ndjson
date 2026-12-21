@@ -1,0 +1,5 @@
+{"event":"end","start":1797845244128,"end":1797845245260,"value":{"hidden":false,"visibility":"visible","focus":true,"origin":1797845145842.5,"now":99454.29999999981,"tick":77}}
+{"event":"end.jpg","start":1797845245260,"end":1797845245338}
+{"event":"final","start":1797845252202,"end":1797845252489,"value":{"hidden":false,"visibility":"visible","focus":true,"origin":1797845145842.5,"now":106679.90000000037,"tick":85}}
+{"event":"final.jpg","start":1797845252489,"end":1797845252566}
+{"event":"Ctrl+W game","start":1797845254691,"end":1797845254713,"windowAbsentAfter":true}
