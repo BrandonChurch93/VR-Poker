@@ -5,6 +5,7 @@ import { config } from "../../src/core/config";
 import type { Thing } from "../../src/core/world";
 import { cardOf } from "../../src/game/cards";
 import type { GameEvent, HandStage, ManName } from "../../src/game/events";
+import { paceSeconds } from "../../src/game/gaps";
 import { pokerKeys } from "../../src/hands/shortcuts";
 import { scriptedHands } from "../../src/hands/sources/scripted";
 import { tablePort } from "../../src/hands/table-port";
@@ -30,6 +31,11 @@ export function play(man: ManName, phase: Phase) {
   const contacts: { tick: number; stage: string; hand: number; id: string; on: string; speed: number }[] = [];
   let buy = -1, served = -1, take = -1, held = 0, grabbed = -1, released = -1, asked = -1;
   let stamped = false, checkCount = 0, endTick = -1, matched = false;
+  let releaseStage: HandStage | undefined;
+  // The deal input stage is a single tick. Start a normal swing during
+  // shuffle, using the take-to-hit durations measured in the ante routes.
+  // This predicts timing only: a late or early hit does not pass.
+  const swing = { Sal: 141, Vince: 144, Donnie: 128 };
   let dice: Thing[] = [];
   const cue = "hands.throw." + man.toLowerCase();
   const acts: { tick: number; event: string; action: string; since: number; cue?: number }[] = [];
@@ -59,7 +65,10 @@ export function play(man: ManName, phase: Phase) {
       const last = prompts.at(-1);
       if (!last || last[1] !== view.stage || last[2] !== pending.what || last[3] !== pending.actor)
         prompts.push([tick, view.stage, pending.what, pending.actor]);
-      if (served >= 0 && tick >= served + 120 && take < 0 && view.stage === phase) {
+      const begin = phase === "deal" ? pending.what === "deal" &&
+        tick - prompts.at(-1)![0] === Math.round(paceSeconds.shuffle * config.clock.tickHz) - swing[man]
+        : view.stage === phase;
+      if (served >= 0 && tick >= served + 120 && take < 0 && begin) {
         take = tick;
         hands.add([{ do: "take", hand: side, thing: dice[0].id },
           { do: "toss", hand: side, toward: [aim[0], aim[2]] }, { do: "rest", hand: side }]);
@@ -94,6 +103,7 @@ export function play(man: ManName, phase: Phase) {
     }
     if (m.letGoAt === tick && m.lastHeld === dice[0].id) {
       released = tick;
+      releaseStage = view?.stage;
       stamped = h.tracked && dice.every(d => !d.heldBy && d.data.thrown && d.data.throwTick === tick);
     }
     if (released < 0) continue;
@@ -128,7 +138,7 @@ export function play(man: ManName, phase: Phase) {
     !routed ? "contact without matching receipt" : !responds ? "receipt without observed action" :
     !finishes ? "hand or ledger incomplete" : "paid pair, hit, action, settlement";
   return { item: "dice", man, phase, reaches, responds, finishes, note, buy, served, take, grabbed, held,
-    released, stamped, ids: dice.map(d => d.id), skipped: hands.skipped, contacts, heard, sent, told, routed, acts,
+    released, releaseStage, stamped, ids: dice.map(d => d.id), skipped: hands.skipped, contacts, heard, sent, told, routed, acts,
     payment, opening: Object.fromEntries(opening), pot, pushed: push?.tick, endTick, dollars: end?.dollarsAfter,
     ledger, matched, checkCount, refused, prompts, presses };
 }
