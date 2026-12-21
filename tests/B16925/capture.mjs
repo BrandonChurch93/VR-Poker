@@ -31,10 +31,13 @@ try {
     }
     const payload=JSON.stringify(take), hash=createHash("sha256").update(payload).digest("hex");
     await page.evaluate(async text=>{const a=window.vrPoker;a.setCamera(null);a.setFormat(80,60);await a.loadTake(text);},payload);
-    let camera;
+    // The player's left wrist at (-.296,1.243,.519) occluded the
+    // scouting ball view. Shoot from inside the wrist, toward the lip.
+    let camera=!before && label==="ball"?{from:[-.57,1.295,.457],aim:[-.722,1.22,.061],fov:39}:null;
+    if(camera)await page.evaluate(c=>{const a=window.vrPoker;a.setCamera(c.from,c.aim,c.fov);a.setFormat(480,360);},camera);
     for(const tick of ticks){
       const index=(tick-take.startTick)/2;
-      const shot=await page.evaluate(({index,camera,label})=>{
+      const shot=await page.evaluate(({index,camera,label,isScout})=>{
         const a=window.vrPoker;
         // One small evaluation to find the eye line; freeze that transform
         // for every frame of the event. No writes to the scene graph.
@@ -49,7 +52,7 @@ try {
           const l=elem("eyeball_L"),r=elem("eyeball_R"),m=mount.matrixWorld.elements;
           const aim=[0,1,2].map(i=>(l[i+12]+r[i+12])/2-(i===1?.065:0));
           const len=Math.hypot(m[8],m[9],m[10]);
-          const from=aim.map((v,i)=>v+.72*m[8+i]/len);
+          const from=aim.map((v,i)=>v+.72*m[8+i]/len-(!isScout && label==="laugh"?.28*m[i]/len:0));
           camera={from,aim,fov:label==="ball"?28:label==="laugh"?22:17};
           a.setCamera(from,aim,camera.fov);
           a.setFormat(480,360);
@@ -62,7 +65,7 @@ try {
         const pick=p?{visible:visible(p),parent:p.parent?.name,xyz:p.position.toArray(),world:p.matrixWorld.elements.slice(12,15)}:null;
         return {png,camera,actual:w.tick,action:s.action,line:s.lineId,loss:s.replacingPick,ball:w.things.list.find(x=>x.kind==="ball")?.p,
           jaw:weight("jawOpen"),smile:weight("mouthSmileLeft"),stretch:weight("mouthStretchLeft"),pick,calls:a.stats().calls};
-      },{index,camera,label});
+      },{index,camera,label,isScout:before});
       if(shot.actual!==tick)throw Error("wrong take tick "+shot.actual+" vs "+tick);
       camera=shot.camera;
       const {png,...record}=shot;
