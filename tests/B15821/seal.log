@@ -1,0 +1,16 @@
+[
+  {
+    "file": "B15821-from-BJ.tar.gz",
+    "count": 31,
+    "size": 2265677,
+    "archiveBytes": 780784,
+    "sha256": "14580d7343cc3c3372833d7f97fe138ac8a632259934bba20fdc4c76dbcb9e31"
+  },
+  {
+    "file": "B15821-full.tar.gz",
+    "count": 128,
+    "size": 143878981,
+    "archiveBytes": 119916402,
+    "sha256": "62dd74dac8655a0cd23820fc85fb6c4650365208f809e1ff1da4d9c9d38b5bf0"
+  }
+]
