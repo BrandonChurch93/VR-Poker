@@ -1,0 +1,71 @@
+2026-12-21T05:40:56,941669801-07:00
+free=17174851584
+12/21/2026, 05:40:57 pin and inventory 17174851584
+pin and inventory exit 0 12/21/2026, 05:40:57
+12/21/2026, 05:40:57 frozenSite() 17174851584
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+frozenSite exit 0 12/21/2026, 05:40:59 {
+  dir: '/home/user/workspace/joined/out/work/site/p7321.M0C6pA',
+  publicDir: '/home/user/workspace/joined/public',
+  sha256: '1dd8480414f5a0587dfbdbce07d271619f92ce9eb6b973f054e4ec41008b70ba',
+  files: 4,
+  bytes: 7128307,
+  seconds: 2.103965127
+}
+12/21/2026, 05:40:59 launch and live stepped visit 17174843392
+locator.click: Timeout 90000ms exceeded.
+Call log:
+  - waiting for locator('#sit')
+    - locator resolved to <button id="sit" disabled type="button" aria-busy="false" aria-label="Sit down at the table and start the night">Sit down</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    156 × waiting for element to be visible, enabled and stable
+        - element is not visible
+      - retrying click action
+        - waiting 500ms
+
+    at /home/user/workspace/out/b16362/visit.mjs:111:29 {
+  log: [
+    "  - waiting for locator('#sit')",
+    '    - locator resolved to <button id="sit" disabled type="button" aria-busy="false" aria-label="Sit down at the table and start the night">Sit down</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    156 × waiting for element to be visible, enabled and stable',
+    '        - element is not visible',
+    '      - retrying click action',
+    '        - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+{"keys":[],"moves":[],"cues":[],"spoken":[],"missing":["/sw.js","/lobby-still.json","/lobby-still.png"]}
+{
+  liveInput: false,
+  w21: false,
+  sameTurn: false,
+  lowered: false,
+  contacts: false,
+  native: false,
+  bet: false,
+  draw: false,
+  payout: false,
+  next: false
+}
+12/21/2026, 05:42:38 visit exit 1 
+exit=1
+2026-12-21T05:42:38,575037313-07:00

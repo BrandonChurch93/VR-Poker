@@ -1,0 +1,176 @@
+{
+  "sha": "eceb7df972c9a4cd24ce2df2eaf4ec9d8dd18f08",
+  "tree": "07aba5fbd2abd60ad7f968896f7072b4e811f6b8",
+  "site": {
+    "dir": "/home/user/workspace/joined/out/work/site/p7321.M0C6pA",
+    "publicDir": "/home/user/workspace/joined/public",
+    "sha256": "1dd8480414f5a0587dfbdbce07d271619f92ce9eb6b973f054e4ec41008b70ba",
+    "files": 4,
+    "bytes": 7128307,
+    "seconds": 2.103965127
+  },
+  "seed": 16356,
+  "browser": "159.0.8154.6",
+  "files": [
+    {
+      "id": "watch.button",
+      "take": 0,
+      "path": "public/audio/opus/sfx/watch.button.1.ogg",
+      "length": 2979,
+      "sha256": "64ff938ebe254a314cb67916006e7dba7e2c4de210f56b8b5abd8e591ea1bbab"
+    },
+    {
+      "id": "watch.button",
+      "take": 1,
+      "path": "public/audio/opus/sfx/watch.button.2.ogg",
+      "length": 2521,
+      "sha256": "ad23a9068d91f902ca1a0de2d345ff1163c9aeb2464d83f488f395afaa2ca17b"
+    },
+    {
+      "id": "watch.button",
+      "take": 2,
+      "path": "public/audio/opus/sfx/watch.button.3.ogg",
+      "length": 1966,
+      "sha256": "dfaba94a9fdf52cdcd1dc271e82131d652d67fb1f3397b0f53274be3e4bc3168"
+    },
+    {
+      "id": "watch.button",
+      "take": 0,
+      "path": "public/audio/mp3/sfx/watch.button.1.mp3",
+      "length": 3476,
+      "sha256": "414e9c91eab84c6183cc16822932398cbeea3fde66fee94701f404b6fc6410a7"
+    },
+    {
+      "id": "watch.button",
+      "take": 1,
+      "path": "public/audio/mp3/sfx/watch.button.2.mp3",
+      "length": 2900,
+      "sha256": "d5bd4aef09e1a17ac4c8dd83360c7bea843e12b06b4724f8ab57a051df86f2f7"
+    },
+    {
+      "id": "watch.button",
+      "take": 2,
+      "path": "public/audio/mp3/sfx/watch.button.3.mp3",
+      "length": 2900,
+      "sha256": "f8fa72c9188744d98bc7ef02f060693a6bd25caa922e92f6b79be704aded76d1"
+    },
+    {
+      "id": "A6.08",
+      "take": 0,
+      "path": "public/audio/opus/voice/A6.08.ogg",
+      "length": 6103,
+      "sha256": "385d7eaa99e41c87154f59c3b0bddf5bbd00a57af525c465d31e6f8ff3da12dc"
+    },
+    {
+      "id": "A6.08",
+      "take": 0,
+      "path": "public/audio/mp3/voice/A6.08.mp3",
+      "length": 5780,
+      "sha256": "dbc615a822d76e7fe556cbabd4ba36ea4428bbd5e7ed7d4a36ddc09c6ada4a8a"
+    },
+    {
+      "id": "E2.02",
+      "take": 0,
+      "path": "public/audio/opus/voice/E2.02.ogg",
+      "length": 46143,
+      "sha256": "09262418d229abd665045c811a1c6ddf8d713ed3509dbf287e076acdf01c23d4"
+    },
+    {
+      "id": "E2.02",
+      "take": 0,
+      "path": "public/audio/mp3/voice/E2.02.mp3",
+      "length": 40724,
+      "sha256": "f91d2fc2499feb133d29c4ebcb85766fc4b0a6901c00d6d1ec1cd7ded3e14055"
+    }
+  ],
+  "errors": [
+    [
+      404,
+      "/lobby-still.png"
+    ],
+    [
+      404,
+      "/lobby-still.json"
+    ]
+  ],
+  "snapshots": [],
+  "started": "12/21/2026, 05:40:59",
+  "failure": "locator.click: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator('#sit')\n    - locator resolved to <button id=\"sit\" disabled type=\"button\" aria-busy=\"false\" aria-label=\"Sit down at the table and start the night\">Sit down</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    156 × waiting for element to be visible, enabled and stable\n        - element is not visible\n      - retrying click action\n        - waiting 500ms\n\n    at /home/user/workspace/out/b16362/visit.mjs:111:29",
+  "trace": {
+    "keys": [],
+    "clicks": [],
+    "starts": [],
+    "decodes": [
+      {
+        "tick": 0,
+        "length": 2979,
+        "decoded": 0,
+        "duration": 0.085,
+        "sha256": "64ff938ebe254a314cb67916006e7dba7e2c4de210f56b8b5abd8e591ea1bbab",
+        "id": "watch.button",
+        "take": 0,
+        "path": "public/audio/opus/sfx/watch.button.1.ogg"
+      },
+      {
+        "tick": 0,
+        "length": 2521,
+        "decoded": 0,
+        "duration": 0.068,
+        "sha256": "ad23a9068d91f902ca1a0de2d345ff1163c9aeb2464d83f488f395afaa2ca17b",
+        "id": "watch.button",
+        "take": 1,
+        "path": "public/audio/opus/sfx/watch.button.2.ogg"
+      },
+      {
+        "tick": 0,
+        "length": 1966,
+        "decoded": 0,
+        "duration": 0.051,
+        "sha256": "dfaba94a9fdf52cdcd1dc271e82131d652d67fb1f3397b0f53274be3e4bc3168",
+        "id": "watch.button",
+        "take": 2,
+        "path": "public/audio/opus/sfx/watch.button.3.ogg"
+      },
+      {
+        "tick": 0,
+        "length": 6103,
+        "decoded": 0,
+        "duration": 0.67,
+        "sha256": "385d7eaa99e41c87154f59c3b0bddf5bbd00a57af525c465d31e6f8ff3da12dc",
+        "id": "A6.08",
+        "take": 0,
+        "path": "public/audio/opus/voice/A6.08.ogg"
+      }
+    ],
+    "speeches": [],
+    "events": [],
+    "hands": [],
+    "frames": [],
+    "turns": []
+  },
+  "matches": [],
+  "summary": {
+    "keys": [],
+    "moves": [],
+    "cues": [],
+    "spoken": [],
+    "missing": [
+      "/sw.js",
+      "/lobby-still.json",
+      "/lobby-still.png"
+    ]
+  },
+  "checks": {
+    "liveInput": false,
+    "w21": false,
+    "sameTurn": false,
+    "lowered": false,
+    "contacts": false,
+    "native": false,
+    "bet": false,
+    "draw": false,
+    "payout": false,
+    "next": false
+  },
+  "ended": "12/21/2026, 05:42:38"
+}
