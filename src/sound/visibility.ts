@@ -8,6 +8,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
   let hidden = false;
   let ours = false;
   let refusedWake: AudioLike | null = null;
+  let onRefusal: ((audio: AudioLike) => void) | null = null;
   let starting: Promise<boolean> | null = null;
   let canNudge = false;
   let moving: Promise<boolean> | null = null;
@@ -45,9 +46,14 @@ export const soundVisibility = (active: () => AudioLike | null) => {
       }
       moving = null;
       canNudge = false;
+      const check = onRefusal;
+      onRefusal = null;
       if (!active()) return true;
       refusedWake = !pause && !ok ? audio : null;
       if (ok) ours = pause;
+      // The next trusted gesture can precede the next draw. Finish the
+      // suspended frame's cut check before that gesture can open the clock.
+      if (!ok && !pause && wakeRefused() && audio.state === "suspended") check?.(audio);
       // Coalesce reversals during the native call. A refused resume keeps ownership for a
       // later visible press; do not spin, and do not hold a user gesture behind a timer.
       return hidden === pause ? ok : sync();
@@ -96,6 +102,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
   };
 
   const leave = () => {
+    onRefusal = null;
     refusedWake = null;
     moving = starting = denied = null;
     hidden = ours = canNudge = false;
@@ -149,6 +156,10 @@ export const soundVisibility = (active: () => AudioLike | null) => {
     ownsPause: Object.assign(() => ours, {
       // A hidden page or an in-flight resume is not a refused wake.
       refusedWake: wakeRefused,
+      // Only the last drawn frame of this pending owned wake, never a Sit.
+      onWakeRefusal(check: (audio: AudioLike) => void) {
+        if (ours && moving && !hidden && !starting) onRefusal = check;
+      },
     }),
     visibility: Object.assign(visibility, { retryStart, needsGesture, retryRefusedWake }),
   };

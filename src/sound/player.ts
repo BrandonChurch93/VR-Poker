@@ -159,7 +159,10 @@ export interface PlayerStats {
 
 export interface PlayerDeps {
   audio: AudioLike;
-  ownsPause?: (() => boolean) & { refusedWake?: () => boolean };
+  ownsPause?: (() => boolean) & {
+    refusedWake?: () => boolean;
+    onWakeRefusal?: (check: (audio: AudioLike) => void) => void;
+  };
   loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState"> & Partial<Pick<Loader, "demand" | "lineTiming">>;
   config: ShowcaseConfig;
   clock: ClockNumbers;
@@ -1221,6 +1224,38 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     } else l.setOrientation?.(f[0], f[1], f[2], u[0], u[1], u[2]);
   };
 
+  const retireSuspended = (log: readonly SoundEvent[], tick: number, limit: number) => {
+    // Natural speech ends have no stop row. Retire expired voices while
+    // silent, before a trusted press can restart them under the next line.
+    if (log === events) for (const [key, v] of keyed) {
+      const { row, source } = v;
+      if (row.kind !== "line" || row.loop || !source.buffer || v.startedAt > audio.currentTime || stopLater.has(key)) continue;
+      const elapsed = row.offsetTicks + Math.max(0, tick - row.tick - 1);
+      // A cut and its fade can finish before the uncut file would end.
+      // Until then only a refused wake can retire an unheld voice early.
+      const withinFile = elapsed / clock.tickHz * row.rate < source.buffer.duration;
+      if (withinFile && (v.behindTicks !== 0 || !ownsPause?.refusedWake?.())) continue;
+      // After a refused wake an expired cut can sound before the next draw.
+      // As in handle, atWord needs a word tail only for a delayed voice.
+      // Keep every held voice and any fall still due on the game clock.
+      let keepCut = withinFile; // No matching stop: keep until natural expiry.
+      let reused = false;
+      for (let i = cursor; i < limit; i++) {
+        const next = log[i];
+        if (next.key !== key) continue;
+        if (next.action === "play") reused = true;
+        if (next.action !== "stop" || next.id !== row.id) continue;
+        const fade = Math.max(next.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds);
+        keepCut = reused || next.kind !== "line" || v.behindTicks !== 0 ||
+          !ownsPause?.refusedWake?.() || (tick - next.tick - 1) / clock.tickHz < fade;
+        break; // Never consume rows here; handle still sees them in order.
+      }
+      if (keepCut) continue;
+      end(v, 0);
+      drop(v);
+    }
+  };
+
   /** Ends everything that sounds, `after` seconds from now. */
   const silence = (after = 0) => {
     for (const v of [...keyed.values(), ...loose]) {
@@ -1298,36 +1333,17 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       // A refused wake can leave game ticks advancing on a frozen audio clock.
       if (!running || !clockOpened) return;
       if (audio.state === "suspended" && ownsPause?.()) {
-        // Natural speech ends have no stop row. Retire expired voices while
-        // silent, before a trusted press can restart them under the next line.
-        const log = world.sound.events;
-        if (log === events) for (const [key, v] of keyed) {
-          const { row, source } = v;
-          if (row.kind !== "line" || row.loop || !source.buffer || v.startedAt > audio.currentTime || stopLater.has(key)) continue;
-          const elapsed = row.offsetTicks + Math.max(0, world.tick - row.tick - 1);
-          // A cut and its fade can finish before the uncut file would end.
-          // Until then only a refused wake can retire an unheld voice early.
-          const withinFile = elapsed / clock.tickHz * row.rate < source.buffer.duration;
-          if (withinFile && (v.behindTicks !== 0 || !ownsPause.refusedWake?.())) continue;
-          // After a refused wake an expired cut can sound before the next draw.
-          // As in handle, atWord needs a word tail only for a delayed voice.
-          // Keep every held voice and any fall still due on the game clock.
-          let keepCut = withinFile; // No matching stop: keep until natural expiry.
-          let reused = false;
-          for (let i = cursor; i < log.length; i++) {
-            const next = log[i];
-            if (next.key !== key) continue;
-            if (next.action === "play") reused = true;
-            if (next.action !== "stop" || next.id !== row.id) continue;
-            const fade = Math.max(next.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds);
-            keepCut = reused || next.kind !== "line" || v.behindTicks !== 0 ||
-              !ownsPause.refusedWake?.() || (world.tick - next.tick - 1) / clock.tickHz < fade;
-            break; // Never consume rows here; handle still sees them in order.
-          }
-          if (keepCut) continue;
-          end(v, 0);
-          drop(v);
-        }
+        const log = world.sound.events, tick = world.tick, limit = log.length;
+        retireSuspended(log, tick, limit);
+        // A pending wake may reject between frames. Recheck only the unread
+        // rows observed here, without consuming them or keeping a World.
+        const mine = visit, read = cursor, frozen = audio.currentTime;
+        ownsPause.onWakeRefusal?.(clockAudio => {
+          if (clockAudio === audio && visit === mine && running && clockOpened &&
+              audio.state === "suspended" && audio.currentTime === frozen &&
+              cursor === read && log.length >= limit && ownsPause.refusedWake?.())
+            retireSuspended(log, tick, limit);
+        });
         return;
       }
       watchGuard();
