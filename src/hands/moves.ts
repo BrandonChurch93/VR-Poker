@@ -338,7 +338,9 @@ export const movesSystem = (port: TablePort): System => {
         r.keysGesture = r.toldKeys ? undefined : "expired";
       } else if (r.keysGesture === "left" || r.keysGesture === "right") {
         // A replacement reader can be tracked while the old grip is lost.
-        r.keysGesture = stage === "keys_offer" && inputs.hands[r.keysGesture].tracked &&
+        // An opening seen while obscured or on first visibility is not consent.
+        // A continuous grip above, or a release already settling, survives.
+        r.keysGesture = stage === "keys_offer" && !inputs.xrWatchBlocked && inputs.hands[r.keysGesture].tracked &&
           world.hands[r.keysGesture].tracked ? "released" : undefined;
       }
       // A stake that was told is forgotten when the keys are back on his side or in a hand, not when they
