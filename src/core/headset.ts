@@ -19,6 +19,7 @@ import { controllerHand } from "../hands/sources/controllers";
 import { handsTuning } from "../hands/tuning";
 import { poseFromXR, jointsFromXR, trackedHand, type XRFrameLike, type XRHandLike } from "../hands/sources/tracked";
 import { commonField } from "./eyes";
+import { stereoSample } from "./stereo";
 
 export const HEADSET_MODE = "immersive-vr";
 /**
@@ -104,6 +105,8 @@ export interface HeadsetFrame {
   /** The viewer's pose; null when the headset gave none this frame (the last one is kept). */
   head: Pose | null;
   headsetField?: Inputs["headsetField"];
+  /** Raw room evidence only. The session must also establish the previous draw. */
+  stereo?: ReturnType<typeof stereoSample>;
   left: HeadsetHand;
   right: HeadsetHand;
 }
@@ -149,7 +152,7 @@ export const headsetSource = (read: (tick: number, world: Readonly<World>) => He
     at(tick, world) {
       const f = read(tick, world) ?? { head: null, left: noHeadsetHand(), right: noHeadsetHand() };
       const field = f.headsetField ?? last.headsetField;
-      last = { tick, head: f.head ?? last.head, hands: { left: sample("left", f.left, world), right: sample("right", f.right, world) }, presses: [] };
+      last = { tick, head: f.head ?? last.head, stereoView: null, hands: { left: sample("left", f.left, world), right: sample("right", f.right, world) }, presses: [] };
       if (field) last.headsetField = field;
       return last;
     },
@@ -173,7 +176,7 @@ export interface XRHeadsetFrameLike extends XRFrameLike {
 export const readHeadsetFrame = (frame: XRHeadsetFrameLike, sources: Iterable<XRInputSourceLike>, space: unknown): HeadsetFrame => {
   const viewer = frame?.getViewerPose?.(space);
   const head = poseFromXR(viewer);
-  const out: HeadsetFrame = { head, left: noHeadsetHand(), right: noHeadsetHand() };
+  const out: HeadsetFrame = { head, stereo: stereoSample(viewer), left: noHeadsetHand(), right: noHeadsetHand() };
   const field = head && commonField(head, viewer?.views);
   if (field) out.headsetField = field;
   for (const source of sources) {
