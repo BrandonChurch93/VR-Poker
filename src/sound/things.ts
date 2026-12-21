@@ -53,7 +53,7 @@
 import type { Ctx, SoundEvent, Thing, ThingHappening, Vec3, World } from "../core/world";
 import { CIGAR, cigarEndsOf } from "../shop/cigar";
 import { litLighterOf as litLighter } from "../shop/things";
-import { isSounding, quiet, sounding } from "./log";
+import { isSounding, quiet, resound, sounding } from "./log";
 import { isPastLineOf } from "../scenes/table/money";
 export interface ThingSound {
   /** What happened to the thing (the table's word). */
@@ -396,63 +396,63 @@ export const POURING_KINDS: readonly string[] = ["whiskey_bottle", "beer_bottle"
  */
 export const POUR = { holdSeconds: 0.25, fadeSeconds: 0.05 } as const;
 
-/** The tick and the source of the last "spill" row of a bottle in a hand, by the log the stream is written in. */
-const pouredLast = new WeakMap<object, { tick: number; source: string }>();
+/** One stream per log. Keep the active bottle while both pour; release it when its stream closes. */
+const pouredLast = new WeakMap<object, { tick: number; id: string; source: string }>();
 
 /** Is the bottle at the player's mouth on this tick (the table's `data.sipTick`: what leaves it is drunk, not poured)? */
 const drunkNow = (t: Thing, tick: number): boolean => t.data?.sipTick === tick;
 
-/**
- * The bottle in a hand of the player that pours on this tick, or null. Pure. Two things of the table say it: a
- * "spill" row (the bottle's level fell: it was leant further), and `data.pourTick` of the bottle (drink left its
- * mouth on this tick: src/scenes/table/pour.ts, since Dec 15, 2026; at a lean held still the level falls once and
- * the drink runs on for seconds, MEASURED 15 ticks of stream over a pour of 480). A bottle he drinks from is not
- * pouring: the list has no row of drinking.
- */
-export const pouringNow = (world: Readonly<World>): Thing | null => {
+const canPour = (t: Thing, tick: number) => POURING_KINDS.includes(t.kind) && held(t) && !drunkNow(t, tick);
+
+/** A spill marks the initial lean; pourTick marks continued flow even without another spill.
+ * Keep the original first-spill then first-flow order unless the current owner is still pouring. */
+export const pouringNow = (world: Readonly<World>, owner?: string): Thing | null => {
   const rows = world.things?.happened;
   const list = world.things?.list;
   if (!Array.isArray(rows) || !Array.isArray(list)) return null;
-  for (let i = 0; i < rows.length; i++) {
-    const row = rows[i];
+  let first: Thing | null = null;
+  for (const row of rows) {
     if (!row || row.what !== "spill" || typeof row.id !== "string") continue;
     const t = thingOf(list, row.id);
-    if (t && POURING_KINDS.includes(t.kind) && held(t) && !drunkNow(t, world.tick)) return t;
+    if (!t || !canPour(t, world.tick)) continue;
+    if (owner === undefined || t.id === owner) return t;
+    first ??= t;
   }
   for (let i = 0; i < list.length; i++) {
-    const t = list[i]!;
-    if (t.data?.pourTick === world.tick && POURING_KINDS.includes(t.kind) && held(t) && !drunkNow(t, world.tick)) return t;
+    const t = list[i];
+    if (t?.data?.pourTick !== world.tick || !canPour(t, world.tick)) continue;
+    if (owner === undefined || t.id === owner) return t;
+    first ??= t;
   }
-  return null;
+  return first;
 };
 
-/**
- * Called once a tick by the sound system, after the things have stepped. "While the player holds the bottle
- * tipped": the stream's loop from the first tick the table says a bottle in his hand lost drink until
- * POUR.holdSeconds after the last such tick; then the stop row, and "the pour stops" (pour.end) from the same
- * bottle. The air going back into the bottle, a glass run over and a short pour are the table's actions (pour.glug,
- * pour.overflow, pour.short: stepActivities below). A short pour is its own end: on the tick the table says it, a
- * stream that no longer runs is stopped with no pour.end (the sound builder's call, Dec 15, 2026; the lead may rule
- * otherwise). A stream that still runs then (it misses the glass) goes on and ends as any other.
- */
+/** Move the same loop without a restart or a new gain. The last bottle owns the end after
+ * POUR.holdSeconds. stepActivities still plays glug, overflow and short cues at the glass. */
 export const stepPour = (world: World, ctx: Ctx): void => {
   const log = world.sound.events;
-  const bottle = pouringNow(world);
+  const open = isSounding(world, POUR_KEY);
+  const last = open ? pouredLast.get(log) : undefined;
+  const bottle = pouringNow(world, last?.id);
   if (bottle) {
+    if (last && last.id === bottle.id) {
+      last.tick = world.tick;
+      return;
+    }
     const source = `thing:${bottle.id}`;
-    pouredLast.set(log, { tick: world.tick, source });
-    if (!isSounding(world, POUR_KEY)) sounding(world, ctx, { id: "pour.stream", key: POUR_KEY, source, force: 1, fadeTicks: Math.max(1, Math.round(POUR.fadeSeconds * ctx.clock.tickHz)) });
+    pouredLast.set(log, { tick: world.tick, id: bottle.id, source });
+    if (!open) sounding(world, ctx, { id: "pour.stream", key: POUR_KEY, source, force: 1, fadeTicks: Math.max(1, Math.round(POUR.fadeSeconds * ctx.clock.tickHz)) });
+    else resound(world, ctx, POUR_KEY, { source });
     return;
   }
-  if (!isSounding(world, POUR_KEY)) return;
-  const last = pouredLast.get(log);
-  // The table says a short pour on this tick: the stream stops, and "a short pour" (pour.short, by stepActivities) is
-  // its end; no pour.end beside it, so that one pour does not end twice.
-  const rows = world.things?.happened as readonly unknown[] | undefined;
-  if (Array.isArray(rows) && rows.some((h) => cueOf(h) === "pour.short")) return void quiet(world, ctx, POUR_KEY, POUR.fadeSeconds);
-  if (last && world.tick - last.tick < Math.round(POUR.holdSeconds * ctx.clock.tickHz)) return;
+  if (!open) return;
+  // A delayed short from the other bottle cannot stop this stream or replace its end.
+  const rows = world.things?.happened;
+  const short = Array.isArray(rows) && rows.some(h => cueOf(h) === "pour.short" && (!last || h.id === last.id));
+  if (!short && last && world.tick - last.tick < Math.round(POUR.holdSeconds * ctx.clock.tickHz)) return;
+  pouredLast.delete(log);
   quiet(world, ctx, POUR_KEY, POUR.fadeSeconds);
-  sounding(world, ctx, { id: "pour.end", source: last?.source ?? "seat:You" });
+  if (!short) sounding(world, ctx, { id: "pour.end", source: last?.source ?? "seat:You" });
 };
 
 // ---- a thing taken up, and the dice shaken in the hand ----

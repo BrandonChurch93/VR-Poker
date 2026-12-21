@@ -1,0 +1,194 @@
+Mon Dec 21 09:40:43 UTC 2026
+6a079079debe33207f3134b72289507f734b856f
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10478821376 15648980992  41% /
+14e19613f9e482551fbd8982796d2f311645cf26982cacbcefea96c270296735  src/sound/things.ts
+4f589ce504b2f9edcc4c7cc14fcd419538bd9ba1efbe72e495b3ecf16887b481  tests/sound.pour-space-b16107.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/pourW[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/sound.pour-space-b16107.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[32m 157[2mms[22m[39m
+[31m     [31m×[31m moves the original live player panner to the other bottle and tracks it without another row[39m[32m 137[2mms[22m[39m
+[31m     [31m×[31m hands off left to right inside the hold without a restart[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m hands off right to left inside the hold without a restart[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m keeps the pouring owner across overlap, then switches once when only the other runs[39m[32m 2[2mms[22m[39m
+     [32m✓[39m does not re-place the same bottle after a pause or take ownership from a sip[32m 2[2mms[22m[39m
+     [32m✓[39m a short splash ends its own stream without pour.end[32m 2[2mms[22m[39m
+     [32m✓[39m keeps the second vessel's glug at its glass and ends once[32m 4[2mms[22m[39m
+[31m     [31m×[31m the first bottle's late short cue cannot consume the second bottle's end[39m[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/sound.pour-space-b16107.test.ts[2m > [22mB16107: one live stream follows the held bottle actually pouring[2m > [22mmoves the original live player panner to the other bottle and tracks it without another row
+[31m[1mAssertionError[22m: expected [ -0.22, 1.15, 0.35 ] to deeply equal [ 0.22, 1.15, 0.35 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0.22,[39m
+[31m+   -0.22,[39m
+[2m    1.15,[22m
+[2m    0.35,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/sound.pour-space-b16107.test.ts:[2m69:21[22m[39m
+    [90m 67|[39m     [35mconst[39m starts [33m=[39m audio[33m.[39mstarts[33m.[39mlength[33m;[39m
+    [90m 68|[39m     [34mdraw[39m(b)[33m;[39m
+    [90m 69|[39m     [34mexpect[39m(pan[33m?.[39mat)[33m.[39m[34mtoEqual[39m(b[33m.[39mp)[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m 70|[39m     b[33m.[39mp[[34m0[39m] [33m+=[39m [34m0.035[39m[33m;[39m
+    [90m 71|[39m     [34mdraw[39m(b)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/sound.pour-space-b16107.test.ts[2m > [22mB16107: one live stream follows the held bottle actually pouring[2m > [22mhands off left to right inside the hold without a restart
+[31m[1mAssertionError[22m: expected [ [ 1, 'play', 'pour.stream' ], …(2) ] to deeply equal [ [ 1, 'play', 'pour.stream' ], …(3) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -3,15 +3,10 @@[39m
+[2m      1,[22m
+[2m      "play",[22m
+[2m      "pour.stream",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     15,[39m
+[32m-     "set",[39m
+[32m-     "pour.stream",[39m
+[32m-   ],[39m
+[32m-   [[39m
+[2m      31,[22m
+[2m      "stop",[22m
+[2m      "pour.stream",[22m
+[2m    ],[22m
+[2m    [[22m
+
+[36m [2m❯[22m tests/sound.pour-space-b16107.test.ts:[2m88:55[22m[39m
+    [90m 86|[39m       [35mconst[39m last [33m=[39m [34mstep[39m(second)[33m;[39m
+    [90m 87|[39m       [34mdry[39m(holdTicks)[33m;[39m
+    [90m 88|[39m       [34mexpect[39m(rows[33m.[39m[34mmap[39m(r [33m=>[39m [r[33m.[39mtick[33m,[39m r[33m.[39maction[33m,[39m r[33m.[39mid]))[33m.[39m[34mtoEqual[39m([
+    [90m   |[39m                                                       [31m^[39m
+    [90m 89|[39m         [start[33m,[39m [32m"play"[39m[33m,[39m [33mPOUR_KEY[39m][33m,[39m [handoff[33m,[39m [32m"set"[39m[33m,[39m [33mPOUR_KEY[39m][33m,[39m
+    [90m 90|[39m         [last + holdTicks, "stop", POUR_KEY], [last + holdTicks, "play…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/sound.pour-space-b16107.test.ts[2m > [22mB16107: one live stream follows the held bottle actually pouring[2m > [22mhands off right to left inside the hold without a restart
+[31m[1mAssertionError[22m: expected [ [ 1, 'play', 'pour.stream' ], …(2) ] to deeply equal [ [ 1, 'play', 'pour.stream' ], …(3) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -3,15 +3,10 @@[39m
+[2m      1,[22m
+[2m      "play",[22m
+[2m      "pour.stream",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     2,[39m
+[32m-     "set",[39m
+[32m-     "pour.stream",[39m
+[32m-   ],[39m
+[32m-   [[39m
+[2m      18,[22m
+[2m      "stop",[22m
+[2m      "pour.stream",[22m
+[2m    ],[22m
+[2m    [[22m
+
+[36m [2m❯[22m tests/sound.pour-space-b16107.test.ts:[2m88:55[22m[39m
+    [90m 86|[39m       [35mconst[39m last [33m=[39m [34mstep[39m(second)[33m;[39m
+    [90m 87|[39m       [34mdry[39m(holdTicks)[33m;[39m
+    [90m 88|[39m       [34mexpect[39m(rows[33m.[39m[34mmap[39m(r [33m=>[39m [r[33m.[39mtick[33m,[39m r[33m.[39maction[33m,[39m r[33m.[39mid]))[33m.[39m[34mtoEqual[39m([
+    [90m   |[39m                                                       [31m^[39m
+    [90m 89|[39m         [start[33m,[39m [32m"play"[39m[33m,[39m [33mPOUR_KEY[39m][33m,[39m [handoff[33m,[39m [32m"set"[39m[33m,[39m [33mPOUR_KEY[39m][33m,[39m
+    [90m 90|[39m         [last + holdTicks, "stop", POUR_KEY], [last + holdTicks, "play…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/sound.pour-space-b16107.test.ts[2m > [22mB16107: one live stream follows the held bottle actually pouring[2m > [22mkeeps the pouring owner across overlap, then switches once when only the other runs
+[31m[1mAssertionError[22m: expected [ Array(1) ] to deeply equal [ [ 1, 'play', …(1) ], …(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -2,11 +2,6 @@[39m
+[2m    [[22m
+[2m      1,[22m
+[2m      "play",[22m
+[2m      "thing:beer_bottle.0",[22m
+[2m    ],[22m
+[32m-   [[39m
+[32m-     4,[39m
+[32m-     "set",[39m
+[32m-     "thing:whiskey_bottle.0",[39m
+[32m-   ],[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/sound.pour-space-b16107.test.ts:[2m106:57[22m[39m
+    [90m104|[39m     [35mconst[39m change [33m=[39m [34mstep[39m(a)[33m;[39m
+    [90m105|[39m     [34mstep[39m(a)[33m;[39m
+    [90m106|[39m     expect(rows.map(r => [r.tick, r.action, r.source])).toEqual([[star…
+    [90m   |[39m                                                         [31m^[39m
+    [90m107|[39m   })[33m;[39m
+    [90m108|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/sound.pour-space-b16107.test.ts[2m > [22mB16107: one live stream follows the held bottle actually pouring[2m > [22mthe first bottle's late short cue cannot consume the second bottle's end
+[31m[1mAssertionError[22m: expected [ [ 1, 'play', 'pour.stream' ], …(2) ] to deeply equal [ [ 1, 'play', 'pour.stream' ], …(4) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -3,25 +3,15 @@[39m
+[2m      1,[22m
+[2m      "play",[22m
+[2m      "pour.stream",[22m
+[2m    ],[22m
+[2m    [[22m
+[32m-     7,[39m
+[32m-     "set",[39m
+[31m+     21,[39m
+[31m+     "stop",[39m
+[2m      "pour.stream",[22m
+[2m    ],[22m
+[2m    [[22m
+[2m      21,[22m
+[2m      "play",[22m
+[2m      "pour.short",[22m
+[32m-   ],[39m
+[32m-   [[39m
+[32m-     22,[39m
+[32m-     "stop",[39m
+[32m-     "pour.stream",[39m
+[32m-   ],[39m
+[32m-   [[39m
+[32m-     22,[39m
+[32m-     "play",[39m
+[32m-     "pour.end",[39m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/sound.pour-space-b16107.test.ts:[2m151:53[22m[39m
+    [90m149|[39m     [35mconst[39m change [33m=[39m [34mstep[39m(b)[33m;[39m
+    [90m150|[39m     [34mdry[39m(holdTicks)[33m;[39m
+    [90m151|[39m     [34mexpect[39m(rows[33m.[39m[34mmap[39m(r [33m=>[39m [r[33m.[39mtick[33m,[39m r[33m.[39maction[33m,[39m r[33m.[39mid]))[33m.[39m[34mtoEqual[39m([
+    [90m   |[39m                                                     [31m^[39m
+    [90m152|[39m       [1, "play", POUR_KEY], [change, "set", POUR_KEY], [short, "play"…
+    [90m153|[39m       [change + holdTicks, "stop", POUR_KEY], [change + holdTicks, "pl…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 09:40:46
+[2m   Duration [22m 2.75s[2m (transform 1.91s, setup 0ms, import 2.43s, tests 157ms, environment 0ms)[22m
+
+
+real	0m4.910s
+user	0m4.989s
+sys	0m0.910s
