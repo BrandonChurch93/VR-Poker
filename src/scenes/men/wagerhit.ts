@@ -1,17 +1,28 @@
 import type { ManState, ThingsSlice } from "../../core/world";
 import type { ManName } from "../../game/events";
 
-// The free answer already moves him. When a wager owns his arms, the brush
+// The free answer already moves him. When a wager owns his arms, the gesture
 // waits; only the head reacts on the first puppet step after the impact.
 export const HIT_PITCH = -0.13;
 export const HIT_ROLL = 0.065;
 const steps = [0, 0.72, 1, 0.55, 0.18];
 
-export function wagerHit(s: Pick<ManState, "action" | "actionSince" | "startledAt" | "startledBefore">,
+type WagerState = Pick<ManState, "action" | "actionSince" | "startledAt" | "startledBefore"> &
+  { replies?: { seen: Record<string, number> } };
+
+export function wagerHit(s: WagerState,
   man: ManName, tick: number, k: number, things?: Readonly<ThingsSlice>): number {
   const hit = s.startledAt;
   if (hit == null || hit < s.actionSince || tick <= hit || tick - hit >= steps.length * k ||
       !things?.list || (s.action !== "push a bet" && s.action !== "raise" && s.action !== "call")) return 0;
+  // Only the uncaught ball gets a bounce receipt. Match its impact clock,
+  // not the later gesture start. The very next felt bounce can overwrite
+  // lastHitOn while his head is still moving.
+  if (s.replies?.seen["bounce." + man.toLowerCase()] === hit && things.list.some(t =>
+    t?.kind === "ball" && !t.heldBy && t.where !== "man" && t.data.item === "ball" && t.data.bought === t.id &&
+    typeof t.data.ballGripTick === "number" && t.data.ballGripTick < hit &&
+    typeof t.data.lastHitTick === "number" && (t.data.lastHitTick === hit ? t.data.lastHitOn === man : t.data.lastHitTick > hit)))
+    return steps[Math.floor(tick / k) - Math.floor(hit / k)] ?? 0;
   // A caught object or a generic shop receipt is not a loose paid die.
   const die = things.list.find(t => t?.kind === "die" && !t.heldBy && t.where !== "man" &&
     t.data.bought && t.data.pair === t.data.bought && t.data.lastHitOn === man && t.data.lastHitTick === hit &&
