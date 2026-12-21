@@ -1,0 +1,23 @@
+2026-12-21T09:04:09.490989+00:00 npm test -- tests/B16015/xr-graphics-hold.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose disk 5619060736 available memory 7532224512 load (1.330078125, 2.05908203125, 1.8125)
+2026-12-21T09:04:09.491545+00:00 PGID 2737
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16015/xr-graphics-hold.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+ RUN  v4.1.12 <repo>
+
+ ✓ |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: holds ongoing speech once and restores only its own clock 147ms
+ ✓ |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: hiding the flat document alone is not graphics loss 16ms
+ ✓ |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: earlier graphics hold applies on attachment, independently of document visibility 13ms
+ ✓ |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: never claims an external suspension 10ms
+ ✓ |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > XR: loss through timeout and disposal cannot wake on a late restore 13ms
+ ✓ |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > desktop: a simultaneous tab hold survives graphics restore 15ms
+ ✓ |unit| tests/B16015/xr-graphics-hold.test.ts > M45 graphics hold at the audio boundary > unseated: a graphics cycle never starts the audio clock 6ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  09:04:11
+   Duration  2.93s (transform 1.99s, setup 0ms, import 2.55s, tests 223ms, environment 0ms)
+
+2026-12-21T09:04:14.827523+00:00 rc 0 elapsed 5.336295727999641 disk 5619064832 group gone
