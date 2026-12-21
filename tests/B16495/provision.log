@@ -1,0 +1,13 @@
+Start 1/3: sparse checkout + install; estimate 4m cap 8m
+Mon Dec 21 14:49:14 UTC 2026
+Free 18638307328 bytes, projected 3 GiB + 5 GiB reserve
+Cloning into '/home/user/B16495'...
+541025070cc6a5d6221ebb0f90a54273f810b110
+b9f0f3fdc04ac01bb34061644756dde21c1facc7
+HEAD is now at 5410250 B16496 Keep the cut sound with the hand when Donnie returns a peanut
+v20.20.2
+10.8.2
+Free 17924075520 bytes, projected 2 GiB + 5 GiB reserve
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/zustand failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/user/.npm/_logs/2026-12-21T14_49_33_086Z-debug-0.log
