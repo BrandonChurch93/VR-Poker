@@ -234,12 +234,12 @@ for (const p of ["leave", "seat"] as const) it("B15872 coalesced off-and-back ca
   const touch = () => {
     d.down(at);
     for (let i = 0; i < 140 && !w.ui.hold; i++) step();
-    expect(w.ui.hold?.item).toBe(p);
+    expect(w.ui.hold?.item).toBe(item(p));
     const first = moreOf(w).watch.touchingSince;
     move(at); step();
     move(at, []); step();
     move(at, [[at[0] + 0.00001, at[1]], at]); step();
-    expect(w.ui.hold?.item).toBe(p);
+    expect(w.ui.hold?.item).toBe(item(p));
     step(first + second - w.tick);
     expect(w.tick - first).toBe(second);
     expect(d.presses).toEqual([]);
