@@ -1,0 +1,1230 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9862438912 16265363456  38% /
+af6e52641454ff2216964c234bb32cb263facce2
+b1242bfecb12f3270213ce4487f90f888a3b31e1
+manifest.json 3722437 82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f
+opus/decode-test.ogg 4214 dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83
+opus/sfx/pour.stream.ogg 193975 325436a34d745492bca41bc26c5bae3e4973cfce8931e7d3f32afc4452f16ab9
+opus/sfx/ext.blast.ogg 132682 21a7d065645128fa3408309804e61e265d0f07ab24095318436dde7d088e4441
+mp3/decode-test.mp3 5780 283895f86c2c5a0ab746582d74be9f046af24797977eb89823403611e0df550f
+mp3/sfx/pour.stream.mp3 199316 bb96b6357aaf9907a75e03660d7f390742c39f4cf08021065ef358fd7076b1b2
+mp3/sfx/ext.blast.mp3 217172 5e417ab3dc5cdc08ae1b3b431cfe8ed52c2b8a9194ccb24aa2ed21a3af37e9c7
+http://127.0.0.1:18728/
+GET /audio/manifest.json
+GET /audio/opus/decode-test.ogg
+GET /audio/opus/sfx/ext.blast.ogg
+GET /audio/manifest.json
+GET /audio/opus/decode-test.ogg
+GET /audio/opus/sfx/pour.stream.ogg
+GET /audio/manifest.json
+GET /audio/opus/decode-test.ogg
+GET /audio/mp3/decode-test.mp3
+GET /audio/mp3/sfx/ext.blast.mp3
+GET /audio/manifest.json
+GET /audio/opus/decode-test.ogg
+GET /audio/mp3/decode-test.mp3
+GET /audio/mp3/sfx/pour.stream.mp3
+{
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "arms": [
+    {
+      "id": "ext.blast",
+      "codec": "opus",
+      "forced": false,
+      "fetches": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/ext.blast.ogg"
+      ],
+      "decodes": [
+        {
+          "path": "audio/opus/decode-test.ogg",
+          "frames": 9120,
+          "channels": 2,
+          "decline": false
+        },
+        {
+          "path": "audio/opus/sfx/ext.blast.ogg",
+          "frames": 432000,
+          "channels": 2,
+          "decline": false
+        }
+      ],
+      "windows": [
+        {
+          "label": "original",
+          "tick": 0,
+          "from": 0.22133333333333333,
+          "x": -0.6000000238418579,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.1616306679538487,
+            "share": -0.5661000835338473
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.09402061209034034,
+            "share": -0.6646255710488563
+          }
+        },
+        {
+          "label": "original moves",
+          "tick": 1,
+          "from": 0.672,
+          "x": 0.550000011920929,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.15869853405968198,
+            "share": 0.6120798194656685
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.1596852950231419,
+            "share": 0.6206559008568765
+          }
+        },
+        {
+          "label": "SET",
+          "tick": 2,
+          "from": 1.1226666666666667,
+          "x": -0.5799999833106995,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.16244763197094841,
+            "share": -0.7858303677545383
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.1634339067929521,
+            "share": -0.7843099248986554
+          }
+        },
+        {
+          "label": "new owner moves",
+          "tick": 3,
+          "from": 1.5733333333333333,
+          "x": 0.5699999928474426,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.16152306440965486,
+            "share": 0.5854788437347694
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.16258632808574416,
+            "share": 0.5916159066889638
+          }
+        },
+        {
+          "label": "restart",
+          "tick": 5,
+          "from": 2.026666666666667,
+          "x": -0.5099999904632568,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.16873006671496188,
+            "share": -0.7613853984015222
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.1698536095215625,
+            "share": -0.7589190901787184
+          }
+        }
+      ],
+      "starts": [
+        {
+          "args": [
+            0.22133333333333333,
+            0.5
+          ],
+          "time": 0.22133333333333333,
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5,
+          "ended": 2.074666666666667
+        },
+        {
+          "args": [
+            2.026666666666667,
+            0.5
+          ],
+          "time": 2.026666666666667,
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5,
+          "ended": 2.525333333333333
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            2.0766666666666667
+          ],
+          "time": 2.026666666666667
+        },
+        {
+          "args": [
+            2.527333333333333
+          ],
+          "time": 2.477333333333333
+        }
+      ],
+      "probes": [
+        {
+          "set": "first",
+          "url": "audio/opus/decode-test.ogg",
+          "result": "decoded"
+        }
+      ],
+      "frozen": [
+        {
+          "index": 0,
+          "last": 0.57,
+          "retired": -0.57,
+          "fade": 0.04999999999999982,
+          "old": 0.5699999928474426
+        },
+        {
+          "index": 1,
+          "last": -0.51,
+          "retired": 0.51,
+          "fade": 0.04999999999999982,
+          "old": -0.5099999904632568
+        }
+      ],
+      "tail": {
+        "dry": {
+          "blocks": 112,
+          "rms": 0,
+          "share": 0
+        },
+        "bus": {
+          "blocks": 112,
+          "rms": 9.759594281604983e-9,
+          "share": 0.029709770109685677
+        }
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.2",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 4,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 5,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.974787,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 6,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "stats": {
+        "running": true,
+        "started": 2,
+        "playing": 0,
+        "waitingForFile": 0,
+        "waitingForLine": 0,
+        "notLoaded": 0,
+        "late": 0,
+        "unknown": 0,
+        "noLevel": 0,
+        "skipped": [],
+        "lateRows": [],
+        "heldUnheard": 0,
+        "unheardRows": [],
+        "heldByPeak": 0,
+        "guardHolds": 0,
+        "guardHeldSeconds": 0,
+        "guardDeepestDb": 0,
+        "guardUnseenSeconds": 3.1466666666666665,
+        "guardWatched": true,
+        "limiter": "on",
+        "limiterWhy": null
+      }
+    },
+    {
+      "id": "pour.stream",
+      "codec": "opus",
+      "forced": false,
+      "fetches": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/opus/sfx/pour.stream.ogg"
+      ],
+      "decodes": [
+        {
+          "path": "audio/opus/decode-test.ogg",
+          "frames": 9120,
+          "channels": 2,
+          "decline": false
+        },
+        {
+          "path": "audio/opus/sfx/pour.stream.ogg",
+          "frames": 396000,
+          "channels": 2,
+          "decline": false
+        }
+      ],
+      "windows": [
+        {
+          "label": "original",
+          "tick": 0,
+          "from": 3.970666666666667,
+          "x": -0.6000000238418579,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.0027360310052310485,
+            "share": -0.8236193811980661
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.0013384111385550158,
+            "share": -0.8376159040787543
+          }
+        },
+        {
+          "label": "original moves",
+          "tick": 1,
+          "from": 4.421333333333333,
+          "x": 0.550000011920929,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.00529227190827592,
+            "share": 0.7010755724600265
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.005269816071602768,
+            "share": 0.7090734936955622
+          }
+        },
+        {
+          "label": "SET",
+          "tick": 2,
+          "from": 4.872,
+          "x": -0.5799999833106995,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.0026641181469128426,
+            "share": -0.8858340149723155
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.002674279955666864,
+            "share": -0.8775372985810919
+          }
+        },
+        {
+          "label": "new owner moves",
+          "tick": 3,
+          "from": 5.322666666666667,
+          "x": 0.5699999928474426,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.0046694354308736774,
+            "share": -0.19272165543601333
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.004697719317898023,
+            "share": -0.1728404245251608
+          }
+        },
+        {
+          "label": "restart",
+          "tick": 19,
+          "from": 6.053333333333334,
+          "x": -0.5099999904632568,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.0023404648475841166,
+            "share": -0.8264063464803713
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.0023564761207267677,
+            "share": -0.8239089497197848
+          }
+        }
+      ],
+      "starts": [
+        {
+          "args": [
+            3.970666666666667,
+            0.5
+          ],
+          "time": 3.970666666666667,
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75,
+          "ended": 6.101333333333334
+        },
+        {
+          "args": [
+            6.053333333333334,
+            0.5
+          ],
+          "time": 6.053333333333334,
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75,
+          "ended": 6.842666666666666
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            6.1033333333333335
+          ],
+          "time": 6.053333333333334
+        },
+        {
+          "args": [
+            6.844666666666667
+          ],
+          "time": 6.794666666666667
+        }
+      ],
+      "probes": [
+        {
+          "set": "first",
+          "url": "audio/opus/decode-test.ogg",
+          "result": "decoded"
+        }
+      ],
+      "frozen": [
+        {
+          "index": 0,
+          "last": 0.57,
+          "retired": -0.57,
+          "fade": 0.04999999999999982,
+          "old": 0.5699999928474426
+        },
+        {
+          "index": 1,
+          "last": -0.51,
+          "retired": 0.51,
+          "fade": 0.04999999999999982,
+          "old": -0.5099999904632568
+        }
+      ],
+      "tail": {
+        "dry": {
+          "blocks": 112,
+          "rms": 0,
+          "share": 0
+        },
+        "bus": {
+          "blocks": 112,
+          "rms": 3.317992222707914e-10,
+          "share": 0.5536318487443728
+        }
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 18,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 19,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 0.861189,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 34,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "stats": {
+        "running": true,
+        "started": 2,
+        "playing": 0,
+        "waitingForFile": 0,
+        "waitingForLine": 0,
+        "notLoaded": 0,
+        "late": 0,
+        "unknown": 0,
+        "noLevel": 0,
+        "skipped": [],
+        "lateRows": [],
+        "heldUnheard": 0,
+        "unheardRows": [],
+        "heldByPeak": 0,
+        "guardHolds": 0,
+        "guardHeldSeconds": 0,
+        "guardDeepestDb": 0,
+        "guardUnseenSeconds": 3.1546666666666665,
+        "guardWatched": true,
+        "limiter": "on",
+        "limiterWhy": null
+      }
+    },
+    {
+      "id": "ext.blast",
+      "codec": "mp3",
+      "forced": true,
+      "fetches": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/ext.blast.mp3"
+      ],
+      "decodes": [
+        {
+          "path": "audio/opus/decode-test.ogg",
+          "frames": 9120,
+          "channels": 2,
+          "decline": true
+        },
+        {
+          "path": "audio/mp3/decode-test.mp3",
+          "frames": 9120,
+          "channels": 2,
+          "decline": false
+        },
+        {
+          "path": "audio/mp3/sfx/ext.blast.mp3",
+          "frames": 432000,
+          "channels": 2,
+          "decline": false
+        }
+      ],
+      "windows": [
+        {
+          "label": "original",
+          "tick": 0,
+          "from": 8.269333333333334,
+          "x": -0.6000000238418579,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.15663525316647486,
+            "share": -0.7626489693305689
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.09140720206354032,
+            "share": -0.7637076344810455
+          }
+        },
+        {
+          "label": "original moves",
+          "tick": 1,
+          "from": 8.72,
+          "x": 0.550000011920929,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.15599478503179973,
+            "share": 0.609500859675013
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.15693529193843725,
+            "share": 0.6176396488049815
+          }
+        },
+        {
+          "label": "SET",
+          "tick": 2,
+          "from": 9.173333333333334,
+          "x": -0.5799999833106995,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.1569887912509229,
+            "share": -0.7944507957268288
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.15800415362501424,
+            "share": -0.7923632827305483
+          }
+        },
+        {
+          "label": "new owner moves",
+          "tick": 3,
+          "from": 9.632,
+          "x": 0.5699999928474426,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.158733090979581,
+            "share": 0.5818702072566397
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.15987026329520915,
+            "share": 0.5871466248890579
+          }
+        },
+        {
+          "label": "restart",
+          "tick": 5,
+          "from": 10.082666666666666,
+          "x": -0.5099999904632568,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.16408837210710375,
+            "share": -0.7603358078911024
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.16525048003528173,
+            "share": -0.7576062360990752
+          }
+        }
+      ],
+      "starts": [
+        {
+          "args": [
+            8.269333333333334,
+            0.5
+          ],
+          "time": 8.269333333333334,
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5,
+          "ended": 10.130666666666666
+        },
+        {
+          "args": [
+            10.082666666666666,
+            0.5
+          ],
+          "time": 10.082666666666666,
+          "loop": true,
+          "from": 0.5,
+          "to": 8.5,
+          "ended": 10.581333333333333
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            10.132666666666667
+          ],
+          "time": 10.082666666666666
+        },
+        {
+          "args": [
+            10.583333333333334
+          ],
+          "time": 10.533333333333333
+        }
+      ],
+      "probes": [
+        {
+          "set": "first",
+          "url": "audio/opus/decode-test.ogg",
+          "result": "not decoded"
+        },
+        {
+          "set": "second",
+          "url": "audio/mp3/decode-test.mp3",
+          "result": "decoded"
+        }
+      ],
+      "frozen": [
+        {
+          "index": 0,
+          "last": 0.57,
+          "retired": -0.57,
+          "fade": 0.05000000000000071,
+          "old": 0.5699999928474426
+        },
+        {
+          "index": 1,
+          "last": -0.51,
+          "retired": 0.51,
+          "fade": 0.05000000000000071,
+          "old": -0.5099999904632568
+        }
+      ],
+      "tail": {
+        "dry": {
+          "blocks": 112,
+          "rms": 0,
+          "share": 0
+        },
+        "bus": {
+          "blocks": 112,
+          "rms": 9.311154353628876e-9,
+          "share": 0.012851936375794898
+        }
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.2",
+          "gain": 0.928087,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 4,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 5,
+          "action": "play",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bought.1",
+          "gain": 0.974787,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 6,
+          "action": "stop",
+          "id": "ext.blast",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "ext.blast",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "stats": {
+        "running": true,
+        "started": 2,
+        "playing": 0,
+        "waitingForFile": 0,
+        "waitingForLine": 0,
+        "notLoaded": 0,
+        "late": 0,
+        "unknown": 0,
+        "noLevel": 0,
+        "skipped": [],
+        "lateRows": [],
+        "heldUnheard": 0,
+        "unheardRows": [],
+        "heldByPeak": 0,
+        "guardHolds": 0,
+        "guardHeldSeconds": 0,
+        "guardDeepestDb": 0,
+        "guardUnseenSeconds": 3.1546666666666665,
+        "guardWatched": true,
+        "limiter": "on",
+        "limiterWhy": null
+      }
+    },
+    {
+      "id": "pour.stream",
+      "codec": "mp3",
+      "forced": true,
+      "fetches": [
+        "audio/manifest.json",
+        "audio/opus/decode-test.ogg",
+        "audio/mp3/decode-test.mp3",
+        "audio/mp3/sfx/pour.stream.mp3"
+      ],
+      "decodes": [
+        {
+          "path": "audio/opus/decode-test.ogg",
+          "frames": 9120,
+          "channels": 2,
+          "decline": true
+        },
+        {
+          "path": "audio/mp3/decode-test.mp3",
+          "frames": 9120,
+          "channels": 2,
+          "decline": false
+        },
+        {
+          "path": "audio/mp3/sfx/pour.stream.mp3",
+          "frames": 396000,
+          "channels": 2,
+          "decline": false
+        }
+      ],
+      "windows": [
+        {
+          "label": "original",
+          "tick": 0,
+          "from": 12.005333333333333,
+          "x": -0.6000000238418579,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.00265123062851914,
+            "share": -0.8307589843871848
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.0012986777576522478,
+            "share": -0.8445995478559726
+          }
+        },
+        {
+          "label": "original moves",
+          "tick": 1,
+          "from": 12.456,
+          "x": 0.550000011920929,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.005196026983173311,
+            "share": 0.7074151332881797
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.005172581200342282,
+            "share": 0.7161854779201343
+          }
+        },
+        {
+          "label": "SET",
+          "tick": 2,
+          "from": 12.909333333333333,
+          "x": -0.5799999833106995,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.0025457691880866693,
+            "share": -0.8958500045790337
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.002555095916487976,
+            "share": -0.8877607491088325
+          }
+        },
+        {
+          "label": "new owner moves",
+          "tick": 3,
+          "from": 13.36,
+          "x": 0.5699999928474426,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.004521467493972544,
+            "share": -0.22184120538695049
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.004547860905683741,
+            "share": -0.20172596394433548
+          }
+        },
+        {
+          "label": "restart",
+          "tick": 19,
+          "from": 14.130666666666666,
+          "x": -0.5099999904632568,
+          "dry": {
+            "blocks": 78,
+            "rms": 0.002267859853932863,
+            "share": -0.8332262009465109
+          },
+          "bus": {
+            "blocks": 78,
+            "rms": 0.0022812997282259974,
+            "share": -0.8300820875577223
+          }
+        }
+      ],
+      "starts": [
+        {
+          "args": [
+            12.005333333333333,
+            0.5
+          ],
+          "time": 12.005333333333333,
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75,
+          "ended": 14.178666666666667
+        },
+        {
+          "args": [
+            14.130666666666666,
+            0.5
+          ],
+          "time": 14.130666666666666,
+          "loop": true,
+          "from": 0.5,
+          "to": 7.75,
+          "ended": 14.930666666666667
+        }
+      ],
+      "stops": [
+        {
+          "args": [
+            14.180666666666667
+          ],
+          "time": 14.130666666666666
+        },
+        {
+          "args": [
+            14.932666666666668
+          ],
+          "time": 14.882666666666667
+        }
+      ],
+      "probes": [
+        {
+          "set": "first",
+          "url": "audio/opus/decode-test.ogg",
+          "result": "not decoded"
+        },
+        {
+          "set": "second",
+          "url": "audio/mp3/decode-test.mp3",
+          "result": "decoded"
+        }
+      ],
+      "frozen": [
+        {
+          "index": 0,
+          "last": 0.57,
+          "retired": -0.57,
+          "fade": 0.05000000000000071,
+          "old": 0.5699999928474426
+        },
+        {
+          "index": 1,
+          "last": -0.51,
+          "retired": 0.51,
+          "fade": 0.05000000000000071,
+          "old": -0.5099999904632568
+        }
+      ],
+      "tail": {
+        "dry": {
+          "blocks": 112,
+          "rms": 0,
+          "share": 0
+        },
+        "bus": {
+          "blocks": 112,
+          "rms": 3.59256718918895e-10,
+          "share": 0.5190455135270345
+        }
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.6,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 2,
+          "action": "set",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.58,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.1",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 18,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 19,
+          "action": "play",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": [
+            -0.51,
+            1.1,
+            0.45
+          ],
+          "source": "thing:bottle.0",
+          "gain": 0.861189,
+          "take": 0,
+          "rate": 1,
+          "loop": true,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        },
+        {
+          "tick": 34,
+          "action": "stop",
+          "id": "pour.stream",
+          "kind": "sound",
+          "at": null,
+          "source": null,
+          "gain": 0,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": "pour.stream",
+          "offsetTicks": 0,
+          "fadeTicks": 3
+        }
+      ],
+      "stats": {
+        "running": true,
+        "started": 2,
+        "playing": 0,
+        "waitingForFile": 0,
+        "waitingForLine": 0,
+        "notLoaded": 0,
+        "late": 0,
+        "unknown": 0,
+        "noLevel": 0,
+        "skipped": [],
+        "lateRows": [],
+        "heldUnheard": 0,
+        "unheardRows": [],
+        "heldByPeak": 0,
+        "guardHolds": 0,
+        "guardHeldSeconds": 0,
+        "guardDeepestDb": 0,
+        "guardUnseenSeconds": 3.1493333333333333,
+        "guardWatched": true,
+        "limiter": "on",
+        "limiterWhy": null
+      }
+    }
+  ],
+  "failures": [
+    "pour.stream/opus: new owner moves direction",
+    "pour.stream/mp3: new owner moves direction"
+  ],
+  "sampleRate": 48000,
+  "pass": false
+}
+
+real	0m24.904s
+user	0m0.214s
+sys	0m0.123s
+result=1
