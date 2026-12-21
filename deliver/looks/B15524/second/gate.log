@@ -1,0 +1,15 @@
+Mon Dec 21 04:38:59 UTC 2026
+645d98779d6927ca553d59b7ac6ef5c32fe4eea6 73a6655f319d92402915b6f74894a7fefa139b1b 22c4b0800a7be8b443626daac1e47815d9887246
+tests/B15520/keys-deadline.test.ts: OK
+d8feff9f5f572ebbeda7eaf6878a2e7a35867fba741cff58a87252940a0f1c12  tests/B15520/keys-deadline.test.ts
+b58c6e3555348108f6d9287f5e8f676d0a58733fd2a6958b3384cb70ba01f39b  tests/helpers/keys-decks.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+export VRPOKER_REFERENCE_COPY=/tmp/b15524/out/refs
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+verified 15 15
+v20.20.2
+123 installed; mismatches 0 vitest 4.1.12
+Clean, fresh caches
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   13G  48% /
+B15524 2/3 45s/90s: timeout -k 1s 90s node node_modules/vitest/vitest.mjs run tests/B15520/keys-deadline.test.ts --reporter=verbose

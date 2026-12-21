@@ -1,0 +1,78 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/tmp/b15491/run[39m
+
+[90mstdout[2m | tests/B15520/keys-deadline.test.ts[2m > [22m[2mstake early: Sal says no keys only on an actual expiry
+[22m[39m{"seed":1552001,"choice":"stake early","due":7868,"action":7867,"pending":false,"end":13107,"elapsedMs":77.83613300000002,"events":[["keys_offered",6668],["keys_staked",7867],["keys_matched",7957],["keys_matched",8108],["keys_matched",8198],["keys_won",11080],["keys_offered",11667],["keys_kept",12867],["night_ended",13107]],"voices":[["line","B12.04",6668,6680,6780],["line","B12.05",6668,6825,7109],["line","B12.06",6668,7121,7245],["line","B12.07",6668,7290,7362],["line","B12.08",6668,7374,7482],["line","B12.09",7867,7879,7963],["line","B12.10",7867,8008,8108],["line","B12.12",11080,11195,11287],["line","B12.13",11080,11278,11410],["line","B12.14",11080,11500,11636],["line","B12.19",12867,12926,13082]]}
+
+[90mstdout[2m | tests/B15520/keys-deadline.test.ts[2m > [22m[2mstake due: Sal says no keys only on an actual expiry
+[22m[39m{"seed":1552001,"choice":"stake due","due":7868,"action":7868,"pending":true,"end":13101,"elapsedMs":65.86170300000003,"events":[["keys_offered",6668],["keys_staked",7868],["keys_matched",7958],["keys_matched",8048],["keys_matched",8138],["keys_won",11074],["keys_offered",11661],["keys_kept",12861],["night_ended",13101]],"voices":[["line","B12.04",6668,6680,6780],["line","B12.05",6668,6825,7109],["line","B12.06",6668,7121,7245],["line","B12.07",6668,7290,7362],["line","B12.08",6668,7374,7482],["line","B12.19",7868,7868,8024],["line","B12.09",7868,8024,8108],["line","B12.10",7868,8153,8253],["line","B12.12",11074,11189,11281],["line","B12.13",11074,11272,11404],["line","B12.14",11074,11494,11630]]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15520/keys-deadline.test.ts[2m > [22mstake early: Sal says no keys only on an actual expiry[32m 82[2mms[22m[39m
+[90mstdout[2m | tests/B15520/keys-deadline.test.ts[2m > [22m[2mleave due: Sal says no keys only on an actual expiry
+[22m[39m{"seed":1552001,"choice":"leave due","due":7868,"action":7868,"pending":true,"end":8641,"elapsedMs":24.175911000000042,"events":[["keys_offered",6668],["player_left",7868],["night_ended",8641]],"voices":[["line","B12.04",6668,6680,6780],["line","B12.05",6668,6825,7109],["line","B12.06",6668,7121,7245],["line","B12.07",6668,7290,7362],["line","B12.08",6668,7374,7482],["line","B12.19",7868,7868,8024],["line","E9.03",7868,8024,8256],["line","E9.04",7868,8268,8524],["line","E9.05",7868,8569,8641]]}
+
+[90mstdout[2m | tests/B15520/keys-deadline.test.ts[2m > [22m[2mtimeout: Sal says no keys only on an actual expiry
+[22m[39m{"seed":1552001,"choice":"timeout","due":7868,"action":7868,"pending":true,"end":8108,"elapsedMs":12.517178000000058,"events":[["keys_offered",6668],["keys_kept",7868],["night_ended",8108]],"voices":[["line","B12.04",6668,6680,6780],["line","B12.05",6668,6825,7109],["line","B12.06",6668,7121,7245],["line","B12.07",6668,7290,7362],["line","B12.08",6668,7374,7482],["line","B12.19",7868,7868,8024]]}
+
+[90mstdout[2m | tests/B15520/keys-deadline.test.ts[2m > [22m[2mrefused due: Sal says no keys only on an actual expiry
+[22m[39m{"seed":1552001,"choice":"refused due","due":7868,"action":7868,"pending":true,"end":8108,"elapsedMs":9.668667000000028,"events":[["keys_offered",6668],["move_refused",7868],["keys_kept",7868],["night_ended",8108]],"voices":[["line","B12.04",6668,6680,6780],["line","B12.05",6668,6825,7109],["line","B12.06",6668,7121,7245],["line","B12.07",6668,7290,7362],["line","B12.08",6668,7374,7482],["line","B12.19",7868,7868,8024]]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15520/keys-deadline.test.ts[2m > [22mstake due: Sal says no keys only on an actual expiry[32m 74[2mms[22m[39m
+[31m   → No keys must be caused by keys_kept and nothing else: expected [ 7868 ] to deeply equal [ 12861 ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15520/keys-deadline.test.ts[2m > [22mleave due: Sal says no keys only on an actual expiry[32m 26[2mms[22m[39m
+[31m   → No keys must be caused by keys_kept and nothing else: expected [ 7868 ] to deeply equal [][39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15520/keys-deadline.test.ts[2m > [22mtimeout: Sal says no keys only on an actual expiry[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15520/keys-deadline.test.ts[2m > [22mrefused due: Sal says no keys only on an actual expiry[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15520/keys-deadline.test.ts[2m > [22mstand-alone timer retains the full hold and early cancellation (stake=false)[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15520/keys-deadline.test.ts[2m > [22mstand-alone timer retains the full hold and early cancellation (stake=true)[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15520/keys-deadline.test.ts[2m > [22mstake due: Sal says no keys only on an actual expiry
+[31m[1mAssertionError[22m: No keys must be caused by keys_kept and nothing else: expected [ 7868 ] to deeply equal [ 12861 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   12861,[39m
+[31m+   7868,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15520/keys-deadline.test.ts:[2m110:8[22m[39m
+    [90m108|[39m     [34mexpect[39m(night[33m.[39mgame[33m.[39m[34mview[39m()[33m.[39mplayer[33m.[39mhasKeys)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m109|[39m     expect(goodbyes.map(s => s.setOffTick), "No keys must be caused by…
+    [90m110|[39m       [33m.[39m[34mtoEqual[39m([34mticks[39m([32m"keys_kept"[39m))[33m;[39m
+    [90m   |[39m        [31m^[39m
+    [90m111|[39m     [34mexpect[39m(pending)[33m.[39m[34mtoBe[39m([33m![39mstake [33m&&[39m [33m![39mleave)[33m;[39m
+    [90m112|[39m     expect(lines("B12.09").map(s => s.setOffTick)).toEqual(stake ? [ac…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15520/keys-deadline.test.ts[2m > [22mleave due: Sal says no keys only on an actual expiry
+[31m[1mAssertionError[22m: No keys must be caused by keys_kept and nothing else: expected [ 7868 ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   7868,[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/B15520/keys-deadline.test.ts:[2m110:8[22m[39m
+    [90m108|[39m     [34mexpect[39m(night[33m.[39mgame[33m.[39m[34mview[39m()[33m.[39mplayer[33m.[39mhasKeys)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m109|[39m     expect(goodbyes.map(s => s.setOffTick), "No keys must be caused by…
+    [90m110|[39m       [33m.[39m[34mtoEqual[39m([34mticks[39m([32m"keys_kept"[39m))[33m;[39m
+    [90m   |[39m        [31m^[39m
+    [90m111|[39m     [34mexpect[39m(pending)[33m.[39m[34mtoBe[39m([33m![39mstake [33m&&[39m [33m![39mleave)[33m;[39m
+    [90m112|[39m     expect(lines("B12.09").map(s => s.setOffTick)).toEqual(stake ? [ac…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 04:39:01
+[2m   Duration [22m 856ms[2m (transform 382ms, setup 0ms, import 458ms, tests 212ms, environment 0ms)[22m
+
