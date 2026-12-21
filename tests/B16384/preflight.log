@@ -1,0 +1,7 @@
+2026-12-21T05:50:22,579168392-07:00 free=17181474816 node --check ../out/b16384/camera.mjs
+2026-12-21T05:50:22,645152453-07:00 exit=0
+2026-12-21T05:50:22,654456379-07:00 free=17181470720 node --import tsx ../out/b16384/camera.mjs /home/user/workspace/out/b16384 --preflight
+12/21/2026, 05:50:22 pin and module inventory free 17181470720
+12/21/2026, 05:50:23 pin and module inventory exit 0 { width: 1280, height: 720 } ?preset=night.later&seed=37&w=800&h=450 10
+2026-12-21T05:50:23,651264482-07:00 exit=0
+72a395c5736934acba0e1c74598438b6b24dcbe3653d4b385831cc195d84ede2  ../out/b16384/camera.mjs

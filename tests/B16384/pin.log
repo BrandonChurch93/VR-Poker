@@ -1,0 +1,29 @@
+2026-12-21T05:49:40,960293988-07:00
+free=17181790208
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16379 -> FETCH_HEAD
+Switched to a new branch 'agent/b16384-evidence'
+a8dd5ed500cfca3a0bcc298665adf6ec59ed7639 d4805c80a7cc901873487f1260fa5bbea83142f9 eceb7df972c9a4cd24ce2df2eaf4ec9d8dd18f08
+src/hands/sources/mouse.ts
+tests/B16365/camera-tap.test.ts
+2026-12-21T05:49:42,309219003-07:00
+free=17181474816
+/home/user/workspace/out/b16346-copy
+exit=0
+2026-12-21T05:49:42,847412271-07:00
+PARTS.json
+make-parts.mjs
+231M	public
+assets
+audio
+baked
+faces
+models
+manifest.json
+mp3
+opus
+public/audio/opus/sfx/camera.charge.ogg
+public/audio/opus/sfx/camera.print.1.ogg
+public/audio/opus/sfx/camera.print.2.ogg
+public/audio/opus/sfx/camera.shot.1.ogg
+public/audio/opus/sfx/camera.shot.2.ogg
