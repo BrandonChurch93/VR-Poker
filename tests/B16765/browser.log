@@ -1,0 +1,37 @@
+Chromium 159.0.8154.6
+HRTF proof ms 1.599999999627471
+audio /audio/manifest.json 82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f
+audio /audio/opus/sfx/darts.bounce.2.ogg 0d898d1cabfcbb5b804ee337b0c3d57e33e5c05762ac75550ef21af1ab6dd46b
+render prior e8a39f24db01dada4f45997261c228a6f701da33fd19795fbf1133d75cd0e250 {"preset":"prior","seed":1060,"ticks":53,"seconds":1.8833333333333333,"frames":90400,"rows":1,"files":1,"notOnList":[],"notFetched":[],"stats":{"running":true,"started":1,"playing":1,"waitingForFile":0,"waitingForLine":0,"notLoaded":0,"late":0,"unknown":0,"noLevel":0,"skipped":[],"lateRows":[],"heldUnheard":0,"unheardRows":[],"heldByPeak":0,"guardHolds":0,"guardHeldSeconds":0,"guardDeepestDb":0,"guardUnseenSeconds":0,"guardWatched":true,"limiter":"on","limiterWhy":null},"samplePeakDb":[-8.952802079414766,-14.2317546212177],"peakTick":17,"soundingAtPeak":[],"overFullScale":0}
+prior guarded [{"sha":"afc734f41f0f256011d2b4559c429a149a32605bf6522b1ec33cbb752497f73e","first":11009,"first60":11663,"first45":11909,"nonfinite":0},{"sha":"bac8af68ece082c8212426b29bbdee7bbb0ccf5cf7aa4cb8f4d52a56b722e9f6","first":11009,"first60":11751,"first45":11919,"nonfinite":0}]
+prior wav 3ac80d66a0b85912d3861473b3bb1883a3c62ecb006ec83e729abf9a98605cb0
+prior pre [{"sha":"71cee1947a61a5891e36e590d8ee0dce3aa04fe5940ca52e686bcadd2f517d2c","first":10496,"first60":11231,"first45":11477,"nonfinite":0},{"sha":"672c89cfa655d7d81422053aec1d59d4071e13c2bf6d0e77ef40c3c0383d3922","first":10496,"first60":11319,"first45":11487,"nonfinite":0}]
+audio /audio/manifest.json 82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f
+audio /audio/opus/sfx/catch.palm.1.ogg d5ea10adfa6a3ccb5133c33d6d08d5a19491841481f16d024bbea91affd7f158
+audio /audio/opus/sfx/darts.board.1.ogg f7727d6cd515d5648dd647f0c1cc9eb3238e35827f079801b61d881b76b01fb1
+render free 272fdb96d172a9cb9250944c0a90236148473ef098a6796a13e3ea26990e5168 {"preset":"free","seed":1060,"ticks":53,"seconds":1.8833333333333333,"frames":90400,"rows":2,"files":2,"notOnList":[],"notFetched":[],"stats":{"running":true,"started":2,"playing":1,"waitingForFile":0,"waitingForLine":0,"notLoaded":0,"late":0,"unknown":0,"noLevel":0,"skipped":[],"lateRows":[],"heldUnheard":0,"unheardRows":[],"heldByPeak":0,"guardHolds":0,"guardHeldSeconds":0,"guardDeepestDb":0,"guardUnseenSeconds":0,"guardWatched":true,"limiter":"on","limiterWhy":null},"samplePeakDb":[-3.5132378745480897,-12.292689774843746],"peakTick":15,"soundingAtPeak":[],"overFullScale":0}
+free guarded [{"sha":"f2a1f0d8024dfd307a41a96d595a5e5342857b5734501205605b4bdedec53e5c","first":10753,"first60":11331,"first45":11664,"nonfinite":0},{"sha":"0c49a7a2866a4e110bd6685d65655aa6237e4d3e7dea0509737678bff7178a72","first":10753,"first60":11607,"first45":11904,"nonfinite":0}]
+free wav 41e8189a899a6de6e40ccdd574130e33b984d509f06881b4ad4d33f8658cdbf1
+free pre [{"sha":"293f7707b2d614299d19963415f4ca79fae865f4e3fce4158fbfa7496d1f00d3","first":10496,"first60":10899,"first45":11232,"nonfinite":0},{"sha":"1b43ef58b376b4248b0da326e75b3af934d326b1dd910e7a97e1054d0e004d0b","first":10496,"first60":11175,"first45":11472,"nonfinite":0}]
+audio complete 2026-12-21T16:58:05.345Z
+audio /audio/manifest.json 82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f
+audio /audio/opus/voice/C6.21.json 4c1d830fb92961729a620fa176559d97377a23315d84acab3dc9a616ccca9fe5
+audio /audio/opus/voice/C8.r01.json 60a02e8b0cd74fafa0b122edd370c09d38ff110918a747ee9044818280664757
+audio /audio/opus/voice/D2.r01.json 4fbbe294dca9551157fe3ee0829f7da26d61d2ee1872e5e5895143b85041109d
+audio /audio/opus/voice/D2.r04.json f7c49b2f3ea729fb916bc2f8f294767760bbef3a18fe4de7bca56907f06538c1
+audio /audio/opus/voice/F1.18.json cf3ad3a8772f77fa93d3075edb3c710ba3695cb45c57e6b30bf0ce880a55444a
+audio /audio/opus/voice/F1.19.json 1e38de2856301a5efa3d59edbcf5d14290e0903b1af07d6a4af9a49ad9fa2240
+audio /audio/opus/voice/F1.24.json e93e87e4ca178a26442fe07f96f72984f0f1675932354eac599ebe2811229322
+audio /audio/opus/voice/F1.25.json dce2cb92bfa2de77cb9f3a1581e647f86ad1181fc7e649a705862be3693697bc
+audio /audio/opus/voice/F1.20.json 066e65b6e855e51570fd202bad7d4b6d9a7f5f878df2046b7ceae6aa03fd2296
+audio /audio/opus/voice/F1.22.json 923059e571403d91a9bf5be5a733d55e62d82307495ecd8cc6407afe7f2d2a8f
+audio /audio/opus/voice/F1.23.json bf3aa79d911201091d9fccaa7acef3cbc28af457d3f92b01dfd5e2b59119bf1c
+audio /audio/opus/voice/F1.26.json 24090a74aa95dcf48fc373eea1bea2e68d80a1e5b2bfb70edc05603559479c6c
+audio /audio/opus/voice/F1.27.json ddd20ae0b4b1a9b6a15f72e241ca46cdefd2a38885a7368166a989daa66a6277
+audio /audio/opus/voice/F1.29.json 47ed4b28dc5196f3a0b2d3d80288a2d6fd5b8ff8ed812c863b9ac9c6452d6605
+audio /audio/opus/voice/G5.r02.json ec901c435a5ea0ba29292ac008d24e3f476858ae04b39bb54f964187a4df7bb6
+picture 99a77de939ca79ffd92d7b4b8c1f8525c8469c191cbeccfdf1d7475019b909e9 {"name":"prior3224","T":3224,"wrist":{"xyz":[-0.6485121833891447,0.8138871698529033,0.2044643048776654],"px":[457.8975478491532,704.7341992335436]},"tip":{"xyz":[-0.49215420130369897,0.7913083753711216,0.1281488665759587],"px":[651.9202151121754,744.0169036345355]},"standIns":[]}
+picture cc2875468a8ae7ac54884329c947399d3b2c4b4d5f0cfa90f48790ceefa01125 {"name":"free3224","T":3224,"wrist":{"xyz":[-0.6990522699815575,0.8762855419336246,0.2413781142146888],"px":[386.03401386118736,637.1861691473508]},"tip":{"xyz":[-0.6680901306580799,1.0061267820071194,0.12751739241816992],"px":[495.4003178678405,477.2776266595135]},"standIns":[]}
+picture 099c15af66c1fbe62d8f5b2747824e960f8b2a1578bf7fe80dc4ff2e513b651c {"name":"prior3236","T":3236,"wrist":{"xyz":[-0.6501114182771215,0.8139953929362159,0.2061219854797629],"px":[455.3008979809318,704.7826189122466]},"tip":{"xyz":[-0.49316835742172355,0.7914165984544161,0.13101712337410149],"px":[649.1319202639274,744.730955824319]},"standIns":[]}
+picture bb401a6ed135dde6fead226810a0a2767c096a1d450c8a3838ed5019b8cccfe9 {"name":"free3236","T":3236,"wrist":{"xyz":[-0.7952731718659471,0.9575836009767,0.2381957358083722],"px":[313.46235793992435,531.4144582565518]},"tip":{"xyz":[-0.6680901367582678,1.0061267978310555,0.12751737019204512],"px":[495.4003283269836,477.2776056382026]},"standIns":[]}
+console ["warning: THREE.WARNING: Multiple instances of Three.js being imported.","warning: [.WebGL-0xc540751b200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"] missing []
