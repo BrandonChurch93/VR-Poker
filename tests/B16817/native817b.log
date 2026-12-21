@@ -1,0 +1,30 @@
+Mon Dec 21 17:46:41 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8939708416 17188093952  35% /
+[agent/native-b16817 4afb231] B16817: distinguish active dry and feed PCM from idle param readback
+ 3 files changed, 24 insertions(+), 4 deletions(-)
+4afb23132458f6682e707ac572eb6632693dfad3
+ca5f97bbf707aa474dc09263489fa6c5aa9db60f
+ce59f07ed7203ca2e8ad3f604326443622ac40b5ef52eb98cf49e7e66b06a386  tests/B16817/check.mjs
+8871c664bf404e3171cd0a95e892b536a54177f50d0d4b956f1c8b0148e2856a  tests/B16817/index.html
+73267eeb82446dcd629a226cd84f596d4d8bb0009a0ecc4eac013dc53577d616  tests/B16817/probe.js
+f2a8e58c335113706cb20a522d8e4ba7d00af79fe8d8868d0c7d00cbf70c6bcf  tests/B16817/tap.js
+Chromium 159.0.8154.6
+[]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: Incomplete PCM
+    at stereo (<local>/native-bundle.js:94078:37)
+    at measure (<local>/native-bundle.js:94092:23)
+    at async <anonymous>:381:23
+    at tests/B16817/check.mjs:21:39 {
+  log: []
+}
+
+Node.js v20.20.2
+native exit 1
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8944754688 17183047680  35% /
+Mon Dec 21 17:46:53 UTC 2026
