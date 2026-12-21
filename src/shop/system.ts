@@ -514,21 +514,11 @@ const ballOwnsR = (world: Readonly<World>, balls: Readonly<BallMemory>, caught: 
       caught < (b.backTick ?? b.since + Math.max(1, Math.round(BALL_CATCH.holdSeconds * hz))));
 };
 
-// A cuff adjustment already in progress before impact owns the hand until
-// actionUntil (a puppet step). On throwTick the dart is no longer held, so
-// even an adjustment ending exactly then leaves no step for the catch.
-const cuffsThroughThrow = (world: Readonly<World>, caught: number, hz: number): boolean => {
-  const v = world.men.Vince;
-  return v.action === "shoot his cuffs" && v.actionSince < caught - 1 &&
-    v.actionUntil >= caught + Math.max(1, Math.round(CATCH.holdSeconds * hz));
-};
-
 /** Vince's scheduling decision at shop entry. No contact, inventory or catch is needed to read it. */
 export const vinceDartReserved = (world: Readonly<World>, caught: number, hz: number, darts?: Readonly<StickMemory>, balls?: Readonly<BallMemory>): boolean =>
   (darts !== undefined && dartOwnsR(darts, caught)) ||
   (balls !== undefined && ballOwnsR(world, balls, caught, hz)) ||
-  pushingThroughThrow(world, caught, hz) || waitingThroughThrow(world, caught, hz) ||
-  cuffsThroughThrow(world, caught, hz);
+  pushingThroughThrow(world, caught, hz) || waitingThroughThrow(world, caught, hz) || cuffsThroughThrow(world, caught, hz);
 
 /**
  * A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held.
@@ -1494,4 +1484,13 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       drawer = null;
     },
   };
+};
+
+// A cuff adjustment already in progress before impact owns the hand until
+// actionUntil (a puppet step). On throwTick the dart is no longer held, so
+// even an adjustment ending exactly then leaves no step for the catch.
+const cuffsThroughThrow = (world: Readonly<World>, caught: number, hz: number): boolean => {
+  const v = world.men.Vince;
+  return v.action === "shoot his cuffs" && v.actionSince < caught - 1 &&
+    v.actionUntil >= caught + Math.max(1, Math.round(CATCH.holdSeconds * hz));
 };
