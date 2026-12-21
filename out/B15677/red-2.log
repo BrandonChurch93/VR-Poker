@@ -1,0 +1,80 @@
+f8beea50ca574741fb0c4bd340ccbc8d4767d03b
+96f2737d7f794c9787dfbfaf306c37e0bddd4818
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8198500352 17929302016  32% /
+15 MANIFEST.sha256
+46e64f4737460c78bf1944051e8029e03a7d943731aa5d3052f2431393ca57df  tests/B15677/camera.test.ts
+ea94d26a006f5f30d759928a0c4c3c9f332b63d8bd85568f448e1f3340640636  src/scenes/table/acts.ts
+Mon Dec 21 05:50:50 UTC 2026
+timeout 90 npm test -- --maxWorkers=1 tests/B15677/camera.test.ts
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15677/camera.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b15677[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15677/camera.test.ts [2m([22m[2m27 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 64[2mms[22m[39m
+[31m   [31m×[31m clears just the discarded camera and its loose slot; keeps the receipt and developed photo[39m[32m 20[2mms[22m[39m
+   [32m✓[39m never clears a missed floor delivery or a dropped boombox[32m 4[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: in play[32m 2[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: before first hand[32m 2[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: night over[32m 2[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: input sees it[32m 2[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: hand view sees it[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: missing eye[32m 6[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: no receipt[32m 2[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: wrong purchase[32m 2[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: late receipt[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: in hand[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: regrip after landing[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: on felt[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: awake[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: rolling[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: queued pickup[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: input grip[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: world grip[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: script[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: on a path[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: Vince[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: return[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: pending print[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: lens or paper out[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: recharging[32m 1[2mms[22m[39m
+   [32m✓[39m leaves a protected camera untouched: developing[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15677/camera.test.ts[2m > [22mclears just the discarded camera and its loose slot; keeps the receipt and developed photo
+[31m[1mAssertionError[22m: expected [ 'floor', 1, 1 ] to deeply equal [ 'away', +0, +0 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "away",[39m
+[32m-   0,[39m
+[32m-   0,[39m
+[31m+   "floor",[39m
+[31m+   1,[39m
+[31m+   1,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15677/camera.test.ts:[2m51:91[22m[39m
+    [90m 49|[39m   [34mreadLooseFromWorld[39m(buying[33m,[39m w[33m.[39mthings[33m.[39mlist[33m,[39m away)[33m;[39m
+    [90m 50|[39m   expect({ shop: w.shop, paper, events: w.things.happened }).toEqual(b…
+    [90m 51|[39m   expect([t.where, buying.looseItems.length, standingOrders(w.things.l…
+    [90m   |[39m                                                                                           [31m^[39m
+    [90m 52|[39m })[33m;[39m
+    [90m 53|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (27)[39m
+[2m   Start at [22m 05:50:52
+[2m   Duration [22m 2.28s[2m (transform 1.58s, setup 0ms, import 2.05s, tests 64ms, environment 0ms)[22m
+
+exit=1
+Mon Dec 21 05:50:54 UTC 2026
