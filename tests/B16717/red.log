@@ -1,0 +1,284 @@
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14719844352 11407958016  57% /
+68ec7b7aa2b4b0c509abc40f09d89dee0337fb2e
+72a98c430664286ea1982daf95e816ba9522e81f
+311fe9aedbe1735f976057892739a223459a5644
+efa7b85220995b83e7938f9aea992ab9bbb3dadd
+++ df -B1 --output=avail .
+++ tail -1
++ test 11407945728 -gt 5905580032
++ export GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL= NO_COLOR=1
++ GIT_NO_LAZY_FETCH=1
++ GIT_ALLOW_PROTOCOL=
++ NO_COLOR=1
++ node_modules/.bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --types node,vite/client --resolveJsonModule --isolatedModules src/core/facts.d.ts src/scenes/sal/puppet/system.ts tests/B16717/flip.test.ts
++ types=0
++ node --input-type=module -e 'import {startVitest} from "vitest/node";const v=await startVitest("test",process.argv.slice(1),{config:false,watch:false,run:true,maxWorkers:1,silent:false,reporters:["verbose"],testTimeout:120000});await v.close()' tests/B16717/flip.test.ts
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16717/flip.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16717/flip.test.ts > live / right hand: one accepted flip at the five held cards
+show live right 4508 4436 4508 true [ { do: 'show' } ] [
+  [
+    'card.9',
+    0,
+    'right',
+    'fan',
+    [ 0.33555241161160804, 1.1949836334897608, 0.5999997480286043 ]
+  ],
+  [
+    'card.0',
+    1,
+    'right',
+    'fan',
+    [ 0.3115814652541653, 1.2006772587366812, 0.5993997500437088 ]
+  ],
+  [
+    'card.31',
+    2,
+    'right',
+    'fan',
+    [ 0.2870589553832281, 1.1982960512758285, 0.5987997534072053 ]
+  ],
+  [
+    'card.15',
+    3,
+    'right',
+    'fan',
+    [ 0.2646312363177888, 1.1880969798452494, 0.5981997577561213 ]
+  ],
+  [
+    'card.30',
+    4,
+    'right',
+    'fan',
+    [ 0.24671860237151347, 1.1711806804198313, 0.5975997626211419 ]
+  ]
+] []
+RESULT {"mode":"live","side":"right","at":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"seat":[0,0.74,0.39999999999999997],"row":{"tick":4508,"action":"play","id":"cards.flip","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.328014,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"onset":[0,0.74,0.39999999999999997],"connected":[0,0.74,0.39999999999999997],"seatMm":571.1284742182216,"errorMm":571.1284742182216}
+guards live right [
+  'shortcut', 'scripted',
+  'autoplay', 'stale',
+  'missing',  'duplicate',
+  'replaced', 'invalid',
+  'path',     'partial',
+  'split',    'lost',
+  'noCommit', 'staleGrip',
+  'refused'
+]
+
+stdout | tests/B16717/flip.test.ts > live / left hand: one accepted flip at the five held cards
+show live left 4584 4512 4584 true [ { do: 'show' } ] [
+  [
+    'card.9',
+    0,
+    'left',
+    'fan',
+    [ -0.2540162409455893, 1.1842494119284714, 0.5999998897225722 ]
+  ],
+  [
+    'card.0',
+    1,
+    'left',
+    'fan',
+    [ -0.2756967792842893, 1.1959531671798547, 0.5993998850013212 ]
+  ],
+  [
+    'card.31',
+    2,
+    'left',
+    'fan',
+    [ -0.30000000690135836, 1.1999999878933778, 0.5987998809920196 ]
+  ],
+  [
+    'card.15',
+    3,
+    'left',
+    'fan',
+    [ -0.324303233373813, 1.1959531601361595, 0.5981998781273327 ]
+  ],
+  [
+    'card.30',
+    4,
+    'left',
+    'fan',
+    [ -0.34598376840219125, 1.18424939858289, 0.5975998767164038 ]
+  ]
+] []
+RESULT {"mode":"live","side":"left","at":[-0.3000000057814482,1.1920810251441507,0.5987998821119299],"seat":[0,0.74,0.39999999999999997],"row":{"tick":4584,"action":"play","id":"cards.flip","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.328014,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"onset":[0,0.74,0.39999999999999997],"connected":[0,0.74,0.39999999999999997],"seatMm":577.8396402912944,"errorMm":577.8396402912944}
+guards live left [
+  'shortcut', 'scripted',
+  'autoplay', 'stale',
+  'missing',  'duplicate',
+  'replaced', 'invalid',
+  'path',     'partial',
+  'split',    'lost',
+  'noCommit', 'staleGrip',
+  'refused'
+]
+
+ × tests/B16717/flip.test.ts > live / right hand: one accepted flip at the five held cards 9868ms
+   → expected 571.1284742182216 to be less than 0.001
+   → expected 571.1284742182216 to be less than 0.001
+   → expected 571.1284742182216 to be less than 0.001
+stdout | tests/B16717/flip.test.ts > capture / right hand: one accepted flip at the five held cards
+show capture right 4508 4436 4508 true [ { do: 'show' } ] [
+  [
+    'card.9',
+    0,
+    'right',
+    'fan',
+    [ 0.33555241161160804, 1.1949836334897608, 0.5999997480286043 ]
+  ],
+  [
+    'card.0',
+    1,
+    'right',
+    'fan',
+    [ 0.3115814652541653, 1.2006772587366812, 0.5993997500437088 ]
+  ],
+  [
+    'card.31',
+    2,
+    'right',
+    'fan',
+    [ 0.2870589553832281, 1.1982960512758285, 0.5987997534072053 ]
+  ],
+  [
+    'card.15',
+    3,
+    'right',
+    'fan',
+    [ 0.2646312363177888, 1.1880969798452494, 0.5981997577561213 ]
+  ],
+  [
+    'card.30',
+    4,
+    'right',
+    'fan',
+    [ 0.24671860237151347, 1.1711806804198313, 0.5975997626211419 ]
+  ]
+] []
+RESULT {"mode":"capture","side":"right","at":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"seat":[0,0.74,0.39999999999999997],"row":{"tick":4508,"action":"play","id":"cards.flip","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.328014,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"seatMm":571.1284742182216,"errorMm":571.1284742182216}
+guards capture right [
+  'shortcut', 'scripted',
+  'autoplay', 'stale',
+  'missing',  'duplicate',
+  'replaced', 'invalid',
+  'path',     'partial',
+  'split',    'lost',
+  'noCommit', 'staleGrip',
+  'refused'
+]
+
+ × tests/B16717/flip.test.ts > live / left hand: one accepted flip at the five held cards 9126ms
+   → expected 577.8396402912944 to be less than 0.001
+   → expected 577.8396402912944 to be less than 0.001
+   → expected 577.8396402912944 to be less than 0.001
+ × tests/B16717/flip.test.ts > capture / right hand: one accepted flip at the five held cards 7323ms
+   → expected 571.1284742182216 to be less than 0.001
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16717/flip.test.ts > live / right hand: one accepted flip at the five held cards
+AssertionError: expected 571.1284742182216 to be less than 0.001
+ ❯ tests/B16717/flip.test.ts:128:33
+    126|       onset=[pan.positionX,pan.positionY,pan.positionZ].map(p=>p.calls…
+    127|       connected=pan.at;
+    128|       expect.soft(mm(onset,at)).toBeLessThan(.001);
+       |                                 ^
+    129|       expect.soft(mm(connected,at)).toBeLessThan(.001);
+    130|       player.sync(w);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/B16717/flip.test.ts > live / right hand: one accepted flip at the five held cards
+AssertionError: expected 571.1284742182216 to be less than 0.001
+ ❯ tests/B16717/flip.test.ts:129:37
+    127|       connected=pan.at;
+    128|       expect.soft(mm(onset,at)).toBeLessThan(.001);
+    129|       expect.soft(mm(connected,at)).toBeLessThan(.001);
+       |                                     ^
+    130|       player.sync(w);
+    131|       expect(audio.starts.length).toBe(start+1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/B16717/flip.test.ts > live / right hand: one accepted flip at the five held cards
+AssertionError: expected 571.1284742182216 to be less than 0.001
+ ❯ tests/B16717/flip.test.ts:134:39
+    132|     }
+    133|     console.log("RESULT",JSON.stringify({mode,side,at,seat,row,onset,c…
+    134|     expect.soft(mm(serialized.at,at)).toBeLessThan(.001);
+       |                                       ^
+    135|     guards(w,n.engine.lastInputs!,side);
+    136|     n.engine.step(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/B16717/flip.test.ts > live / left hand: one accepted flip at the five held cards
+AssertionError: expected 577.8396402912944 to be less than 0.001
+ ❯ tests/B16717/flip.test.ts:128:33
+    126|       onset=[pan.positionX,pan.positionY,pan.positionZ].map(p=>p.calls…
+    127|       connected=pan.at;
+    128|       expect.soft(mm(onset,at)).toBeLessThan(.001);
+       |                                 ^
+    129|       expect.soft(mm(connected,at)).toBeLessThan(.001);
+    130|       player.sync(w);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/B16717/flip.test.ts > live / left hand: one accepted flip at the five held cards
+AssertionError: expected 577.8396402912944 to be less than 0.001
+ ❯ tests/B16717/flip.test.ts:129:37
+    127|       connected=pan.at;
+    128|       expect.soft(mm(onset,at)).toBeLessThan(.001);
+    129|       expect.soft(mm(connected,at)).toBeLessThan(.001);
+       |                                     ^
+    130|       player.sync(w);
+    131|       expect(audio.starts.length).toBe(start+1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/B16717/flip.test.ts > live / left hand: one accepted flip at the five held cards
+AssertionError: expected 577.8396402912944 to be less than 0.001
+ ❯ tests/B16717/flip.test.ts:134:39
+    132|     }
+    133|     console.log("RESULT",JSON.stringify({mode,side,at,seat,row,onset,c…
+    134|     expect.soft(mm(serialized.at,at)).toBeLessThan(.001);
+       |                                       ^
+    135|     guards(w,n.engine.lastInputs!,side);
+    136|     n.engine.step(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/B16717/flip.test.ts > capture / right hand: one accepted flip at the five held cards
+AssertionError: expected 571.1284742182216 to be less than 0.001
+ ❯ tests/B16717/flip.test.ts:134:39
+    132|     }
+    133|     console.log("RESULT",JSON.stringify({mode,side,at,seat,row,onset,c…
+    134|     expect.soft(mm(serialized.at,at)).toBeLessThan(.001);
+       |                                       ^
+    135|     guards(w,n.engine.lastInputs!,side);
+    136|     n.engine.step(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  16:17:47
+   Duration  31.06s (transform 3.64s, setup 0ms, import 4.52s, tests 26.35s, environment 0ms)
+
++ tests=1
++ echo tsc=0 vitest=1
+tsc=0 vitest=1
++ exit 1
+
+real	0m34.005s
+user	0m49.670s
+sys	0m2.273s
+result=1
