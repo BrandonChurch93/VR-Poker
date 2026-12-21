@@ -12,7 +12,7 @@ import { rememberImpact } from "./impact-at";
 import type { HandSide, Inputs, Pose, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { HEAD_GATE_LEAN } from "../hands/head-ball";
-import { add, dot, len, scale, sub } from "../hands/math";
+import { add, dot, len, rot, scale, sub } from "../hands/math";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
 import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
@@ -1274,8 +1274,14 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           // MT: clippers that passed his mustache on the way to his crown never cut his mullet).
           // Sal's bald top from his sides, or his sides from his bald top, likewise (./clipzone.ts; B11136).
           // Clippers that are only near him (HEAD_REACH_M) cut nothing: B3301 (4).
-          const zone = man !== null ? zoneOf(man, world, here) : null;
-          const atHair = man !== null && zone !== null && (zone === "mustache" || atHairOf(world, man, here));
+          const centreZone = man !== null ? zoneOf(man, world, here) : null;
+          const atHair = man !== null && centreZone !== null && (centreZone === "mustache" || atHairOf(world, man, here));
+          // The gate and all motion measurements stay at the held centre.
+          // Only the paint and the side of an accepted cut use the teeth.
+          const face = atHair && man === "Sal" && world.shop?.hair?.salBald &&
+            (centreZone === "skin" || centreZone === "sides") && mem.on.has(id)
+            ? salToothContact(world, here, heldPose(side, thing), world.hands.more?.[side]?.thing) : null;
+          const zone = face?.zone ?? centreZone;
           const cameToHair = atHair && !mem.zoneAt.has(id);
           const was = mem.zoneAt.get(id);
           const toOtherPart = atHair && man !== null && zone !== null && was !== undefined && toAnotherPart(man, was, zone);
@@ -1439,7 +1445,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
                 const dx = x - (min[0] + max[0]) / 2;
                 out.push({ ...contact, [DONNIE_PATCH]: Math.abs(dx) < (max[0] - min[0]) / 6 ? 1 : dx < 0 ? 2 : 4 });
               } else if (drawnThen !== FAR && drawnThen !== null && man === "Sal" && zone === "sides") {
-                out.push({ ...contact, [SAL_PATCH]: inHeadsAxes(drawnThen, here)[0] < 0 ? 2 : 4 });
+                out.push({ ...contact, [SAL_PATCH]: (face?.own ?? inHeadsAxes(drawnThen, here))[0] < 0 ? 2 : 4 });
               } else if (drawnThen !== FAR && drawnThen !== null && man === "Vince" && zone === "hair") {
                 const patch = vincePatchAt(inHeadsAxes(drawnThen, here), drawnThen.halfM);
                 out.push(patch === 1 ? contact : { ...contact, [VINCE_PATCH]: patch });
@@ -1732,6 +1738,38 @@ export const CLIPPERS_BLADE_M = 0.06;
 // (-44 to +59). draw3d.ts scales along its length. The side switch makes
 // the whole thing wider than the teeth. Check the mesh on both tiers.
 export const CLIPPERS_HALF_EDGE_M = kindOf("clippers").size[2] * (18 / 103);
+// props3d.buildClippers, millimetres: bounds X [-18,21], Z [-44,59].
+// draw3d centres X/Z and places the base half a kind height below centre.
+// The 36 x 6 mm metal face is centred at (0,9,59) before that transform.
+const clipSize = kindOf("clippers").size;
+const clipMM = clipSize[2] / 103;
+export const CLIPPERS_FACE_M: Vec3 = [-1.5 * clipMM, 9 * clipMM - clipSize[1] / 2, clipSize[2] / 2];
+export const CLIPPERS_HALF_THICKNESS_M = 3 * clipMM;
+
+// B11140: skin must not take grey off. Resolve a disagreement only when
+// the actual cutting end enters the head from outside and the face reads
+// as one part, on one side. Never infer an aim from a loose thing's turn.
+const salToothContact = (world: Readonly<World>, here: Vec3, pose: Pose, held: Pose | null | undefined) => {
+  if (pose !== held || !isPlace(pose.p) || !pose.q.every(Number.isFinite) ||
+      Math.abs(Math.hypot(...pose.q) - 1) > 1e-5) return null;
+  const h = drawnHeadOf(world, "Sal", here);
+  if (h === null || h === FAR || outOfHead(h, here, 0) <= 1) return null;
+  const tip = add(here, rot(pose.q, CLIPPERS_FACE_M));
+  if (outOfHead(h, tip, 0) > 1) return null;
+  const own = inHeadsAxes(h, tip);
+  const grey = hairAt("Sal", "grey", own, h.halfM);
+  const across = rot(pose.q, [CLIPPERS_HALF_EDGE_M, 0, 0]);
+  const up = rot(pose.q, [0, CLIPPERS_HALF_THICKNESS_M, 0]);
+  for (const y of [-1, 0, 1]) {
+    const row = add(tip, scale(up, y));
+    for (let x = -6; x <= 6; x++) {
+      const sample = inHeadsAxes(h, add(row, scale(across, x / 6)));
+      if (sample[0] * own[0] <= 0 || salsPartAt(sample, h.halfM) === "bald" ||
+          hairAt("Sal", "grey", sample, h.halfM) !== grey) return null;
+    }
+  }
+  return { own, zone: grey ? "sides" as const : "skin" as const };
+};
 /** A slow hand on a man has come to rest at or under this speed, metres a second: where it rests names the act. */
 export const REST_HAND_MPS = 0.1;
 /** A hand that let a thing go is not heard on a man for this long after, seconds: the follow-through of a throw is not a pat. */
