@@ -1436,10 +1436,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // still-closed return. A return clear of the controls costs no fresh tap.
     const returning = more.left.recoveryStep || more.right.recoveryStep || more.left.awaitingOpen || more.right.awaitingOpen;
     if ((!tracked || returning) && w.touching) w.waitForClear = true;
-    // Never finish a hold or accept a new touch using a carried viewer.
+    // Never finish a hold or accept a new touch using a carried viewer or
+    // across an XR visibility interruption, even with a valid tracked pose.
     // Even a gap between ticks needs a fresh clear sample before re-entry.
-    if (inputs.xrViewerGap) w.waitForClear = true;
-    if (!valid || inputs.xrViewerGap) {
+    const blocked = inputs.xrViewerGap || inputs.xrWatchBlocked;
+    if (blocked) w.waitForClear = true;
+    if (!valid || blocked) {
       w.up = false;
       w.touching = null;
       w.given = false;
@@ -1590,7 +1592,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // the watch reads the two hands, the head and whether the help is open; with none of them changed and no held press running, it stays as it is
       const w = more.watch;
       // Joint positions (and loss of joint input) can change without changing the wrist or the five curls.
-      const sampling = inputs.xrViewerGap || w.waitForClear || w.clearIndex || w.returnLeave ||
+      const sampling = inputs.xrViewerGap || inputs.xrWatchBlocked || w.waitForClear || w.clearIndex || w.returnLeave ||
         (w.up && (more.left.awaitingOpen || more.right.awaitingOpen) && inputs.hands.right?.joints);
       if (sampling || !(allSkipped && headStill && w.helpOpen === world.ui.helpOpen && (w.touching === null || w.given))) stepWatch(world, safeTick, ctx, inputs);
     },

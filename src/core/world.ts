@@ -116,6 +116,8 @@ export interface Inputs {
   xrHandoverAt?: number;
   /** A missing or invalid XR viewer on this sample or since the last tick. Not a hand loss. */
   xrViewerGap?: true;
+  /** XR visibility interrupted physical watch contact. Not viewer or hand loss. */
+  xrWatchBlocked?: true;
   /** The player's head (the eyes), in room space. */
   head: Pose;
   /** Only present when the headset has supplied its projection. Never a browser object. */
