@@ -83965,6 +83965,62 @@
    "model": "medium.en",
    "when": "Dec 21, 2026, 11:12 AM MT",
    "file": "out/work/sound/rest-cuts/F1.41.take1/F1.41.wav"
+  },
+  "e32681a98c91007f74bcbfd1118c7e6d7aa1d5df85ec95a63927290fc7f075de:small.en": {
+   "text": "Ahh!",
+   "words": [
+    {
+     "w": "Ahh!",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.243
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:14 AM MT",
+   "file": "audio/voice/source/F1.42.take1.wav"
+  },
+  "31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095:small.en": {
+   "text": "Ah!",
+   "words": [
+    {
+     "w": "Ah!",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.215
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.42.take1/F1.42.wav"
+  },
+  "31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095:medium.en": {
+   "text": "Ah!",
+   "words": [
+    {
+     "w": "Ah!",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.139
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.42.take1/F1.42.wav"
+  },
+  "e32681a98c91007f74bcbfd1118c7e6d7aa1d5df85ec95a63927290fc7f075de:medium.en": {
+   "text": "Ah!",
+   "words": [
+    {
+     "w": "Ah!",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.141
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:14 AM MT",
+   "file": "audio/voice/source/F1.42.take1.wav"
   }
  },
  "rows": {
@@ -116495,6 +116551,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 21, 2026, 11:10 AM MT"
+  },
+  "F1.42": {
+   "id": "F1.42",
+   "piece": "rest9",
+   "take": "F1.42.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.42.take1.wav",
+    "start": 0.08,
+    "end": 0.72
+   },
+   "sha256": "31efaec715e9c6b0",
+   "first": {
+    "model": "small.en",
+    "heard": "Ah!",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ah"
+    ]
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Ah!",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ah"
+    ]
+   },
+   "verdict": "passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "tail": true,
+   "when": "Dec 21, 2026, 11:14 AM MT"
   }
  }
 }
