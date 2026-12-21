@@ -316,15 +316,68 @@ export const listenerOf = (take, cfg, withPose = false) => {
   return () => seat;
 };
 
+// Sal's one-shot has no thing ID in the log. As in player.ts, bind only
+// at the recorded serve edge. Never substitute a later order or predict
+// a position while the table hasn't made the thing yet.
+const deliveryTrack = (take, row, valid) => {
+  const edge = row.tick + 1;
+  if (row.source !== "Sal" || row.kind !== "sound" || row.key !== null || row.loop || !valid(row.at)
+      || !Number.isSafeInteger(take.startTick) || edge < 0 || edge > take.ticks) return null;
+  // Changed slices use local ticks. Seek once per stream, then advance
+  // through every intermediate state even on a deferred start.
+  const cursor = (rows) => {
+    let lo = 0, hi = rows?.length ?? 0;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (rows[mid][0] <= edge) lo = mid + 1;
+      else hi = mid;
+    }
+    return (tick) => {
+      while (rows?.[lo]?.[0] <= tick) lo++;
+      return rows?.[lo - 1]?.[1];
+    };
+  };
+  const shop = cursor(take.slices.shop), game = cursor(take.slices.game);
+  const serve = shop(edge)?.serve, since = take.startTick + edge;
+  if (serve?.phase !== "sliding" || serve.since !== since || !serve.uid || !serve.item
+      || game(edge)?.over || game(edge)?.view?.nightOver) return null;
+  const { uid, item } = serve, things = cursor(take.slices.things);
+  let last = row.at, t = edge, done = false;
+  return {
+    at(tick) {
+      while (!done && t < tick) {
+        t++;
+        const state = shop(t), s = state?.serve, now = take.startTick + t;
+        const active = s?.phase === "sliding" && s.uid === uid && s.item === item && s.since === since;
+        // The receipt precedes the last pose by one tick.
+        const arriving = !s && state?.bought?.some(b => b.uid === uid && b.item === item &&
+          (b.tick === now || b.tick === now - 1));
+        const obj = things(t)?.list?.find(o => o.id === uid);
+        if ((!active && !arriving) || game(t)?.over || game(t)?.view?.nightOver ||
+            !obj || obj.data?.bought !== uid || obj.data.item !== item || obj.data.pathT0 !== since ||
+            obj.heldBy !== null || obj.where === "away" || !valid(obj.p)) {
+          done = true;
+        } else if (obj.data.path === true) last = obj.p;
+        else {
+          if (arriving && obj.where === "table") last = obj.p;
+          done = true;
+        }
+      }
+      return last;
+    },
+  };
+};
+
 // Each burning loop or cassette speaker names its own thing, never a hand or the newest purchase.
 // worldtake's slices are already local, like soundLogOf's
 // retimed rows. Keep one cursor per play; two uses of a key never share a place.
-const sourceTrackOf = (take) => {
+export const sourceTrackOf = (take) => {
   const slices = take.slices?.things;
   if (take.format !== "vr-poker-world-take" || !Array.isArray(slices) || !slices.length) return null;
   const thingId = (name) => typeof name === "string" && name.startsWith("thing:") ? name.slice(6) : "";
   const valid = (p) => Array.isArray(p) && p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
   return (row) => {
+    if (row.id === "shop.slide") return deliveryTrack(take, row, valid);
     // Only the two rows of physical Play. isTape is a level rule and
     // deliberately includes other sounds, such as the hand on the keys.
     const deck = (row.key === "boombox.tape" && row.id === "tape.donnie" && row.kind === "music" && row.loop === false)
