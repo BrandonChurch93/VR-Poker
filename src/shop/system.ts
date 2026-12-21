@@ -1138,6 +1138,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           note("throw", "hand" in thrown.act ? thrown.act.hand : thrown.act.use);
           if ("hand" in thrown.act) {
             const outcome = engine.handOnMan(thrown.act.hand);
+            // Only the physical glass carries a point here. Never transfer it to a temper reply.
+            placeImpact(thrown.act.hand, outcome.effect.sounds);
             if (thrown.act.hand.kind === "throw_peanut") {
               for (const r of outcome.resolutions) {
                 if (r.debounced || !r.raisedEvents.includes(r.event)) continue;
@@ -1199,7 +1201,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         for (const act of touchesHeard(world, inputs, safeTick, engine.config.clock.tickHz, workMemory)) {
           note("touch", act);
           const result = engine.handOnMan(act);
-          if (act.kind === "slap") placeImpact(act, result.effect.sounds);
+          if (act.kind === "slap" || act.kind === "head_pat" || act.kind === "hair_ruffle") placeImpact(act, result.effect.sounds);
         }
         // A hand of the player's that took hold of a man's own glass, of his cards or of his money.
         for (const act of grabsHeard(world, safeTick, engine.config.clock.tickHz, workMemory)) {

@@ -293,6 +293,8 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
       const spilt = rows.some((r) => r && r.what === "spill" && r.id === row.id && r.on === row.on);
       if (spilt && SIDES.some((side) => world.hands?.[side]?.holds === row.id)) continue;
       act = spilt ? { hand: { kind: "drink_splash", man: row.on, soundId: "liquid.thrown" } } : { hand: { kind: "throw_other", man: row.on } };
+      // The glass may already have rebounded. Use the hit, not its current centre or a later spill.
+      if (isPlace(row.at) && row.at[1] > 0) rememberImpact(act.hand, row.at);
     }
     // The ball off Sal's HEAD is its own row of the rule (use.ball.head.sal; src/shop/items.ts): the place the
     // table says it hit him is on his head as drawn, grown by the ball's own radius and BALL_ON_HEAD_M.
@@ -1999,6 +2001,7 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
           ? previous.act : slow(waits, real);
         const at = mem.slowAt[side];
         if (act.kind === "pat" && at) notePat(act, { side, at });
+        if ((act.kind === "head_pat" || act.kind === "hair_ruffle") && isPlace(at) && at[1] > 0) rememberImpact(act, at);
         out.push(act);
       }
       mem.slowOn[side] = null;
