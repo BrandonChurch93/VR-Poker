@@ -10,6 +10,7 @@ import { fanPass } from "./fan-pass";
 import { layAt, isLow } from "./things";
 import { indexClearOfWrap } from "../../hands/system";
 import { checkSide, reserveSide, sideFree, sideThrow } from "./side-reach";
+import { beyondSeats, cashClaimed, restoreUnseen } from "./hidden-cash";
 import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
@@ -1587,6 +1588,17 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
     } else if (sweep === "floor" || t.where !== "table" || (t.kind !== "house_card" && t.kind !== "ranking_card")
       || t.owner !== "You" || !t.asleep || insideReach([t.p[0], t.p[2]])) continue;
     if (!t.asleep || !isFree(t) || !alwaysComesBack(t)) continue;
+    if (view && t.kind === "stack" && t.owner === "You" && t.data.spot === "pile" && beyondSeats(t.p)) {
+      // Do not turn a failed visibility or claim check into a fictitious
+      // handback. Re-read the live thing and its support at the next sweep.
+      if (cashNotForAHand(things, t) || cashClaimed(view.world, view.inputs, t, tick)) continue;
+      const home = homeOf(things, t);
+      if (home && restoreUnseen(view.world, view.inputs, t, home)) {
+        clearStackExit(t);
+        back.push(t.id);
+      }
+      continue;
+    }
     if (rearCard(t, things, view)) { back.push(t.id); continue; }
     const guide = farGuide(t, things, view);
     if (guide === "home" || (guide === "ordinary" && comeBack(things, t, tick, clock))) back.push(t.id);
