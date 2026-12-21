@@ -27,7 +27,7 @@ The page opens on the first view and waits for "Sit down". The mouse hands play 
 
 ## Play
 
-The game keys work once you are seated. The public preview (F) and the local build use the same controls for staking your keys and shopping on the felt. The local How to play guide adds instructions for both.
+The game keys work once you are seated. These instructions describe the local build (T, `8d86c9561`). The shared desktop preview last recorded here is F (`47fb7b45d`), not T. Both use the same gestures for staking your keys and shopping on the felt. T adds instructions for both and changes how the mouse hand approaches the house card: it can lift the palm before crossing the card to avoid pushing it away.
 
 The moves, by your two hands:
 
@@ -109,7 +109,9 @@ For Quest, open a standalone HTTPS game page that allows `xr-spatial-tracking`, 
 
 For Help, turn the back of your left wrist toward your eyes and bring it within 60 cm. Tap the watch face with your right index finger, lift it clear and wait for Help to unfold. Keep the watch facing you and hold your fingertip on **Set my seat again** or **Leave the table** for one second. Lift early to cancel.
 
-To use the lighter or camera, **hold the grip button and leave the trigger up**. Once the item settles in your hand, keep holding the grip and pull the trigger to light the flame or take the picture. Pulling the trigger to pick something up does not also use it. With tracked hands, hold with your last three fingers and pinch your thumb and index finger to use the item.
+To shop with controllers, use the trigger (pinch) or grip (fist) to hold the house card in either hand. Keep your other hand open. Tap a category, an item tile and then **Buy** with your index finger. Lift your finger clear between taps.
+
+To use the lighter, camera or hairspray, **hold the grip button and leave the trigger up**. Once the item settles in your hand, keep holding the grip and pull the trigger to light the flame, take the picture or spray. Pulling the trigger to pick something up does not also use it. With tracked hands, hold with your last three fingers and pinch your thumb and index finger to use the item.
 
 - **Blocked inside another site:** If you see Open as its own page, use it and press Sit down in the new tab. If no tab opens, copy the address shown. A private preview may offer no link; use a standalone HTTPS page that allows spatial tracking, or play on a desktop.
 - **Session refused:** If the game says the headset session did not start, you are already seated on the page. Play there with a mouse and keyboard. A refusal does not open a new tab.
@@ -217,10 +219,12 @@ For headset tests, `?xr=emulator` loads the emulator in the default standalone b
 
 - Music: the radio plays four finished recordings and Donnie's tape a fifth, all by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0. The five lines are in `CREDITS.md` and on the game's Credits page.
 - Voices: Sal, Vince and Donnie are fictional. Their recorded lines use ElevenLabs v4. The shipped sounds are listed in `public/audio/manifest.json`; `audio/LEDGER.csv` counts calls, including unsuccessful takes. Some reactions are silent.
-- Models, textures, fonts and code that ship with the game, each with its licence and address: `ASSETS.md`.
+- Asset records: `ASSETS.md`. For the three men, the game uses the head and body files in `public/assets/men/`. The [Tripo technical record](https://github.com/BrandonChurch93/VR-Poker/blob/4e3f70bef42423a8c6f0386d831ed5b135acb978/deliver/looks/B15048/technical-record.md) documents the heads and how they work, not licence terms.
 - Built on three.js and Meta's Immersive Web SDK (`@iwsdk/core`); the headset emulator of the tests is Meta's Immersive Web Emulation Runtime (`iwer`). Versions: `package.json`.
 
 ## What is MEASURED and what is UNKNOWN
+
+MEASURED Dec 20, 2026: the [F upload receipt](https://github.com/BrandonChurch93/VR-Poker/blob/3ba0083e432fbe2545d37aa8c94b37d8df8d1207/deliver/looks/B15112/receipt.md) records an `uploaded` response at 6:35:58 PM MT for the existing desktop address. One signed-out visit stopped at a verification page. Another reached the seated greeting. The full hand in that report was played locally. Whether every hosted file matched the local package is UNKNOWN.
 
 MEASURED Dec 16 on the gameplay branch. Build L (`f610d3857`) passed 14 hosting checks on its own page: 127 files, 146.37 MB total, 6.98 MB to the first view. At `77c7e3e69` the seated browser checks and both room shader checks passed; 23 of 1,838 registered parts remained stand-ins, all sound. They are the cassette loading sound and 22 wordless reactions, not missing poker commands. The physical headset experience is UNKNOWN.
 
