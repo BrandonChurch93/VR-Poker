@@ -1,0 +1,4766 @@
+{
+  "schema": "B16965.offline.1",
+  "base": "6014e28c2245da555f566378dcb454a063e066d0",
+  "hearing": "23b952f879a9ccd169fb1210838e245cfa0cd090",
+  "journal": "278051c33f79ea65924ba9645debf171eb57a872",
+  "listen": "e64975e362c73b3a3055fe90103f87f3b34222a0",
+  "sample": "ff8f8c4977d737b917239a0978a1bce24a260f4b",
+  "ledger": {
+    "sha256": "7874af3c477b28700b0bcd231bd84796afa88d2283f0607101d8d6cf9def1998",
+    "rows": 859,
+    "charged": 25526,
+    "limit": 26400,
+    "orderStop": 25999,
+    "prices": {
+      "sound": 11.05003248862898,
+      "voice": 0.43968126665459345,
+      "soundMeasured": true,
+      "voiceMeasured": true
+    },
+    "authorizedHere": 0,
+    "last": "tape.load.T3 only"
+  },
+  "controls": {
+    "maySend": false,
+    "mayAsk": false,
+    "mayShip": false,
+    "approvals": [],
+    "first": "F1.42"
+  },
+  "exceptions": {
+    "reach": "F1.16 already ships via Sal's own reach pushing another seat the pot, 0.5 s window, at most twice; not a held cue or .15 substitute.",
+    "reachVariants": {
+      "id": "F1.16",
+      "retained": "[strained] Mm.",
+      "unused": "[strained] Ugh.",
+      "maySend": false,
+      "owner": "wordless.ts",
+      "decision": "no change; not proof of subjective approval"
+    },
+    "scene": {
+      "id": "D2.r04",
+      "scriptLink": "F1.17",
+      "manifest": "voice/D2.r04",
+      "source": {
+        "path": "audio/voice/source/pride.take1.wav",
+        "blob": "848bd0272c94df39bbcbb43d8e18961811c9b17d",
+        "bytes": 4293164,
+        "sha256": "87e900616618661145a7c14348a4fbff615fe042b81ba9c40f723465ef11a025"
+      },
+      "cut": {
+        "path": "audio/voice/cuts/D2.r04.wav",
+        "blob": "9c0459dd91fe25237107d75f3ace9e81477b4f7a",
+        "bytes": 71118,
+        "sha256": "3f61af79382f5427e99485d7ca5eff0100b11582d6f28852da5f0975b70df6c7"
+      },
+      "linkOnly": true,
+      "sceneBounds": {
+        "file": "audio/voice/source/pride.take1.wav",
+        "start": 27.42,
+        "end": 28.16
+      }
+    },
+    "physical": [
+      {
+        "id": "cigar.draw",
+        "history": [
+          {
+            "row": 91,
+            "planned": 17,
+            "charged": 17
+          },
+          {
+            "row": 92,
+            "planned": 17,
+            "charged": 17
+          },
+          {
+            "row": 93,
+            "planned": 17,
+            "charged": 17
+          }
+        ],
+        "manifest": [
+          "sfx/cigar.draw.1",
+          "sfx/cigar.draw.2",
+          "sfx/cigar.draw.3"
+        ],
+        "source": [
+          {
+            "path": "audio/sfx/source/cigar.draw.piece1.wav",
+            "blob": "3a32f19e5e80cc407c4d561eedb3f9e1e68bd84b",
+            "bytes": 284204,
+            "sha256": "467fa84af73d85c8b807b60146c565248eb51fda63f357736b4cc9539cb52215"
+          },
+          {
+            "path": "audio/sfx/source/cigar.draw.piece2.wav",
+            "blob": "535c9146d5a62beda38f9954c036688af940ea04",
+            "bytes": 284204,
+            "sha256": "9b05b3153e94ce19b3859fbd89a10e3efdf2320d23ea200b56874764ad2b96c4"
+          },
+          {
+            "path": "audio/sfx/source/cigar.draw.piece3.wav",
+            "blob": "74f2cb8137f45694ef26128589fecdf4e9aada25",
+            "bytes": 284204,
+            "sha256": "f7d96e17f639b4d0cc05435666d8e8bc5e81598b6aaf12cbc14f551b82901a9f"
+          }
+        ],
+        "cuts": [
+          {
+            "path": "audio/sfx/cuts/cigar.draw.piece1.wav",
+            "blob": "b2ab60802f85aa20e84581c578e30e3dcd424784",
+            "bytes": 284204,
+            "sha256": "c6a86b3764f71f416d00b2a6e7852e94c8b72d5c493748c0eabffa7b674b7167"
+          },
+          {
+            "path": "audio/sfx/cuts/cigar.draw.piece2.wav",
+            "blob": "f30d0a1848c66803d3fab17507216809ad2e0069",
+            "bytes": 220844,
+            "sha256": "0f08507701972c6498def65ad13f1c80067bc0494cb01ed1661df4b4caccdaaf"
+          },
+          {
+            "path": "audio/sfx/cuts/cigar.draw.piece3.wav",
+            "blob": "54c87439ec936c098d85c1f93efe946a3f170294",
+            "bytes": 284204,
+            "sha256": "4afd0c3ece32cc23fba05609f245c652c81063bec32a6617db5bc834bdd85f4c"
+          }
+        ]
+      },
+      {
+        "id": "table.fingertap",
+        "history": [
+          {
+            "row": 834,
+            "planned": 6,
+            "charged": 6
+          }
+        ],
+        "manifest": [
+          "sfx/table.fingertap"
+        ],
+        "source": [
+          {
+            "path": "audio/sfx/source/table.fingertap.take1.wav",
+            "blob": "764be7fdd64df87fdc6570671c4bae821d736176",
+            "bytes": 92204,
+            "sha256": "a0135b9f955ebc5be3219629450598ef58951b626c0f6b0c43f8742fadba3bef"
+          }
+        ],
+        "cuts": [
+          {
+            "path": "audio/sfx/cuts/table.fingertap.piece1.wav",
+            "blob": "aba1443f914f050f9dc31259b48be45a24cd789f",
+            "bytes": 92204,
+            "sha256": "43d3797f7a18bf373c751603cfbf51ab499687fbf81474cd44264958e55a778f"
+          }
+        ]
+      }
+    ],
+    "forces": [
+      0.4,
+      0.5,
+      0.45,
+      0.55,
+      0.45,
+      0.35
+    ],
+    "sips": {
+      "vince.action.sip.1": {
+        "grab": 12,
+        "back": 39,
+        "steps": 51,
+        "top": 23,
+        "lowers": 28
+      },
+      "vince.action.sip.2": {
+        "grab": 12,
+        "back": 39,
+        "steps": 54,
+        "top": 23,
+        "lowers": 28
+      },
+      "vince.action.sip.3": {
+        "grab": 12,
+        "back": 39,
+        "steps": 51,
+        "top": 23,
+        "lowers": 28
+      }
+    },
+    "trials": [
+      {
+        "path": "audio/trials/b4285/F1.15.first-then-second.wav",
+        "blob": "09a3b10db255abc5dca1f73b34ea4bf25a93fca4",
+        "bytes": 444524,
+        "sha256": "a1b5e637872e1ee2429cc92866ea10a355c5bcd61f52e572dc65434b727a83b7"
+      },
+      {
+        "path": "audio/trials/b4285/F1.15.first.cut.wav",
+        "blob": "9cdff064a4581f5ee07dd2a8186d679262baa5d4",
+        "bytes": 159438,
+        "sha256": "893e9790d21d3dad02133d93caa119fca3180d6ccd8cc8c65107be36baf31bf9"
+      },
+      {
+        "path": "audio/trials/b4285/F1.15.second.cut.wav",
+        "blob": "d7de0e086d797a8cc7f40e350b5145345302452e",
+        "bytes": 141198,
+        "sha256": "9711a0163044e6a2a74f578b312eca803e12cf4a22d61ae39e0298260fc8024a"
+      },
+      {
+        "path": "audio/trials/b4360/table.fingertap.take-then-cut.2.460s.wav",
+        "blob": "542ac742fe6209678a35ecfafd068e983f8c56fd",
+        "bytes": 472364,
+        "sha256": "c357d8639b7d734a62ecf69486b247c4723947d173d7c04974f7edfec102d80f"
+      },
+      {
+        "path": "audio/trials/b4493/F1.02-F1.17.take-then-cut.wav",
+        "blob": "2415c23143be5ecb4110ebf3c27ee5251844f273",
+        "bytes": 742124,
+        "sha256": "8d07f6feb41c68c3704343199ee3133e6f0c6232da7b10c8c46d6611f2e9f482"
+      },
+      {
+        "path": "audio/trials/b4697/D2.r04.then.F1.17.wav",
+        "blob": "71f0983b61931c270596e39e5085e08e145e8412",
+        "bytes": 202638,
+        "sha256": "4d96ccd23b8086ab74e6a8dbc1c6a392e6b332035eb49579d50e5b53226849a0"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "F1.07",
+      "speaker": "Sal",
+      "text": "a loud \"bah\"",
+      "detail": "",
+      "owner": "Sal",
+      "clock": "witness",
+      "event": "bet raised; preserve the turn-to-player exception",
+      "state": "private-only",
+      "proof": "Test a complete bah before speech; short fragments are not coverage.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": null,
+      "recordingKey": "F1.07",
+      "priorRows": [
+        849
+      ],
+      "variants": [
+        {
+          "prompt": "[loud] Bah.",
+          "spentOn": [
+            849
+          ],
+          "seenInF1": 1,
+          "paperOnly": 5,
+          "maySend": false
+        },
+        {
+          "prompt": "[disgusted] Bah.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 8,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "1171 Sal six; B16884 selection",
+      "cards": [
+        {
+          "source": "audio/voice/cuts/F1.07.wav",
+          "sha256": "5f2aa93077b04da938dda4e2c5e02eca4977349cf7aa815b19015214bbdae19d",
+          "label": "Take 1"
+        }
+      ],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 2,
+        "signal": 2,
+        "wholeFirstBurst": 0,
+        "eof": 0,
+        "releases": 2
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.07",
+        "owner": "Sal",
+        "role": "wordless",
+        "take": "F1.07.take1",
+        "raw": "5f2aa93077b04da938dda4e2c5e02eca4977349cf7aa815b19015214bbdae19d",
+        "alias": "F1.07.5f2aa93077b04da938dda4e2c5e02eca4977349cf7aa815b19015214bbdae19d",
+        "stem": "voice/F1.07.5f2aa93077b04da938dda4e2c5e02eca4977349cf7aa815b19015214bbdae19d",
+        "credits": 0
+      }
+    },
+    {
+      "id": "F1.09",
+      "speaker": "Sal",
+      "text": "\"ohh\", watching someone else lose",
+      "detail": "",
+      "owner": "Sal",
+      "clock": "witness",
+      "event": "bystander, another shown loss at pot_ended",
+      "state": "private-only",
+      "proof": "Prove room before push; no second trigger on push.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": null,
+      "recordingKey": "F1.09",
+      "priorRows": [
+        850
+      ],
+      "variants": [
+        {
+          "prompt": "[amused] Ohh.",
+          "spentOn": [
+            850
+          ],
+          "seenInF1": 1,
+          "paperOnly": 6,
+          "maySend": false
+        },
+        {
+          "prompt": "[gloating] Ohh.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 7,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "1171 Sal six; B16884 selection",
+      "cards": [
+        {
+          "source": "audio/voice/cuts/F1.09.wav",
+          "sha256": "8e1b0a9a2e8b52e4fea91c3757865547995fc85eeca360aff4953567db43b8c2",
+          "label": "Take 1"
+        }
+      ],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 7,
+        "signal": 7,
+        "wholeFirstBurst": 0,
+        "eof": 0,
+        "releases": 7
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.09",
+        "owner": "Sal",
+        "role": "wordless",
+        "take": "F1.09.take1",
+        "raw": "8e1b0a9a2e8b52e4fea91c3757865547995fc85eeca360aff4953567db43b8c2",
+        "alias": "F1.09.8e1b0a9a2e8b52e4fea91c3757865547995fc85eeca360aff4953567db43b8c2",
+        "stem": "voice/F1.09.8e1b0a9a2e8b52e4fea91c3757865547995fc85eeca360aff4953567db43b8c2",
+        "credits": 0
+      }
+    },
+    {
+      "id": "F1.10",
+      "speaker": "Sal",
+      "text": "clearing his throat before a big statement",
+      "detail": "",
+      "owner": "Sal",
+      "clock": "face",
+      "event": "dealer waits to name showdown pot",
+      "state": "private-only",
+      "proof": "Check a throat clear distinct from .11; never shift the announcement.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": null,
+      "recordingKey": "F1.10",
+      "priorRows": [
+        854
+      ],
+      "variants": [
+        {
+          "prompt": "[gruff] Ahem.",
+          "spentOn": [
+            854
+          ],
+          "seenInF1": 1,
+          "paperOnly": 6,
+          "maySend": false
+        },
+        {
+          "prompt": "[solemn] Ahem.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 7,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "1171 Sal six; B16884 selection",
+      "cards": [
+        {
+          "source": "audio/voice/cuts/F1.10.wav",
+          "sha256": "0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e",
+          "label": "Take 1"
+        }
+      ],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 69,
+        "signal": 69,
+        "wholeFirstBurst": 13,
+        "eof": 5,
+        "releases": 64
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.10",
+        "owner": "Sal",
+        "role": "wordless",
+        "take": "F1.10.take1",
+        "raw": "0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e",
+        "alias": "F1.10.0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e",
+        "stem": "voice/F1.10.0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e",
+        "credits": 0
+      }
+    },
+    {
+      "id": "F1.11",
+      "speaker": "Sal",
+      "text": "a short smoker's cough",
+      "detail": "",
+      "owner": "Sal",
+      "clock": "face",
+      "event": "last 1.2 s, puff variants 0/2, seeded about one in three",
+      "state": "private-only",
+      "proof": "Check both pulse peaks, one measured burst. Distinguish cough from .10.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "puffVariants": [
+          0,
+          2
+        ],
+        "startsAfter": "last 72 ticks only, not tell"
+      },
+      "recordingKey": "F1.11",
+      "priorRows": [
+        851
+      ],
+      "variants": [
+        {
+          "prompt": "[hoarse] Ahem.",
+          "spentOn": [
+            851
+          ],
+          "seenInF1": 1,
+          "paperOnly": 7,
+          "maySend": false
+        },
+        {
+          "prompt": "[wheezy] Ahem.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 7,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "1171 Sal six; B16884 selection",
+      "cards": [
+        {
+          "source": "audio/voice/cuts/F1.11.wav",
+          "sha256": "687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002",
+          "label": "Take 1"
+        }
+      ],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 14,
+        "signal": 14,
+        "wholeFirstBurst": 9,
+        "eof": 9,
+        "releases": 5
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.11",
+        "owner": "Sal",
+        "role": "wordless",
+        "take": "F1.11.take1",
+        "raw": "687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002",
+        "alias": "F1.11.687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002",
+        "stem": "voice/F1.11.687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002",
+        "credits": 0
+      }
+    },
+    {
+      "id": "F1.12",
+      "speaker": "Sal",
+      "text": "one slow puff and a long breath out",
+      "detail": "",
+      "owner": "Sal",
+      "clock": "face",
+      "event": "last 1.2 s, slow puff variant 1",
+      "state": "private-only",
+      "proof": "Breath only; keep tobacco on cigar.draw. Check the 1.31 s file against the act and speech handoff.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "puffVariants": [
+          1
+        ],
+        "existing": "cigar.draw",
+        "reuse": "tobacco only"
+      },
+      "recordingKey": "F1.12",
+      "priorRows": [
+        852
+      ],
+      "variants": [
+        {
+          "prompt": "[slow] Phew.",
+          "spentOn": [
+            852
+          ],
+          "seenInF1": 1,
+          "paperOnly": 6,
+          "maySend": false
+        },
+        {
+          "prompt": "[heavy] Phew.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 6,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "1171 Sal six; B16884 selection",
+      "cards": [
+        {
+          "source": "audio/voice/cuts/F1.12.wav",
+          "sha256": "5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3",
+          "label": "Take 1"
+        }
+      ],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 25,
+        "signal": 25,
+        "wholeFirstBurst": 15,
+        "eof": 0,
+        "releases": 9
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.12",
+        "owner": "Sal",
+        "role": "breath-only",
+        "take": "F1.12.take1",
+        "raw": "5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3",
+        "alias": "F1.12.5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3",
+        "stem": "voice/F1.12.5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3",
+        "credits": 0
+      }
+    },
+    {
+      "id": "F1.13",
+      "speaker": "Sal",
+      "text": "three quick puffs",
+      "detail": "his tell when he bluffs",
+      "owner": "Sal",
+      "clock": "body",
+      "event": "bluff tell, puppet steps 4/11/18 in 24, not four source peaks",
+      "state": "token-hold",
+      "proof": "Keep only existing cigar.draw tobacco at each mark. No tripled .12, retokenization or added draw.",
+      "authority": "B4243 classified breath, but B4289 did not admit pfftpfftpfft. No valid standalone string. Lead would need an explicit compliant token ruling and three-mark proof; frozen direction cannot change.",
+      "reuse": "existing tobacco only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "steps": [
+          4,
+          11,
+          18
+        ],
+        "existing": "cigar.draw",
+        "reuse": "tobacco only",
+        "missing": "breath-only triple token"
+      },
+      "recordingKey": "F1.13",
+      "priorRows": [],
+      "variants": [],
+      "hold": null,
+      "survey": null,
+      "exposure": "No cue-specific delivery established",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": null,
+      "ticket": null
+    },
+    {
+      "id": "F1.14",
+      "speaker": "Sal",
+      "text": "a happy \"ahh\" after a drink",
+      "detail": "",
+      "owner": "Sal",
+      "clock": "body",
+      "event": "Sal sip 1/2/3, holdEnd steps 30/38/28",
+      "state": "private-only",
+      "proof": "Check full ahh after contact, not a sip noise or glass clink.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "holdEndSteps": [
+          30,
+          38,
+          28
+        ]
+      },
+      "recordingKey": "F1.14",
+      "priorRows": [
+        853
+      ],
+      "variants": [
+        {
+          "prompt": "[satisfied] Ahh.",
+          "spentOn": [
+            853
+          ],
+          "seenInF1": 1,
+          "paperOnly": 8,
+          "maySend": false
+        },
+        {
+          "prompt": "[pleased] Ahh.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 7,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "1171 Sal six; B16884 selection",
+      "cards": [
+        {
+          "source": "audio/voice/cuts/F1.14.wav",
+          "sha256": "80a0c96e8025f6c64797e49f66929972c426d75bec13c188b49fe9afd43fcb83",
+          "label": "Take 1"
+        }
+      ],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 15,
+        "signal": 15,
+        "wholeFirstBurst": 7,
+        "eof": 0,
+        "releases": 4
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.14",
+        "owner": "Sal",
+        "role": "wordless",
+        "take": "F1.14.take1",
+        "raw": "80a0c96e8025f6c64797e49f66929972c426d75bec13c188b49fe9afd43fcb83",
+        "alias": "F1.14.80a0c96e8025f6c64797e49f66929972c426d75bec13c188b49fe9afd43fcb83",
+        "stem": "voice/F1.14.80a0c96e8025f6c64797e49f66929972c426d75bec13c188b49fe9afd43fcb83",
+        "credits": 0
+      }
+    },
+    {
+      "id": "F1.15",
+      "speaker": "Sal",
+      "text": "humming a few notes, badly, while he shuffles",
+      "detail": "",
+      "owner": "Sal",
+      "clock": "body",
+      "event": "shuffle 1/2/3, 60/74/53 steps at 15 Hz; 3.53 s ceiling",
+      "state": "exhausted",
+      "proof": "B4285 two trial cuts only. Keep 2 and 0 notes versus 3; no third, no changed counter, no .16 substitution.",
+      "authority": "B4285: only Brandon explicitly identifying an existing take as the requested hum could admit an exception. Keep both failures and .40 closed.",
+      "reuse": "archive for explicit same-take exception only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "shuffleSteps": [
+          60,
+          74,
+          53
+        ],
+        "notes": [
+          2,
+          0
+        ],
+        "minimumNotes": 3,
+        "trialOnly": "audio/trials/b4285/README.md",
+        "ships": false
+      },
+      "recordingKey": "F1.15",
+      "priorRows": [
+        832,
+        833
+      ],
+      "variants": [
+        {
+          "prompt": "[tuneless] Hmmhmmhmm.",
+          "spentOn": [
+            832
+          ],
+          "seenInF1": 1,
+          "paperOnly": 10,
+          "maySend": false
+        },
+        {
+          "prompt": "[idle] Hmmhmmhmm.",
+          "spentOn": [
+            833
+          ],
+          "seenInF1": 1,
+          "paperOnly": 8,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "B4285 prepared; delivery not established",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": null,
+      "ticket": null
+    },
+    {
+      "id": "F1.17",
+      "speaker": "Vince",
+      "text": "one breath out through the nose",
+      "detail": "this is Vince laughing",
+      "owner": null,
+      "clock": "face",
+      "event": "pleased lean back, first 1.2 s; silent fallback",
+      "state": "excluded",
+      "proof": "Existing reactive route only. D2.r04 remains a scene cue, not a new gesture alias. Do not recut, duplicate or buy.",
+      "authority": "B4697(3): require Brandon's explicit resolution of the existing Status 344 comparison and a recorded lead disposition before changing the reactive pool. No standalone fallback owner.",
+      "reuse": "existing pool/scene routing only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "excluded": true,
+        "reactiveOnly": true,
+        "sceneCue": "D2.r04",
+        "comparison": "audio/trials/b4697/README.md",
+        "olderTrial": "audio/trials/b4493/README.md",
+        "status": 344,
+        "delivery": "Status 345 records 344 reached chat. No proof of playback.",
+        "pilots": [
+          {
+            "ruling": "B2795(2)",
+            "halfSeconds": [
+              1.12,
+              1.14
+            ],
+            "machineOnly": [
+              "Sigh; second reader not run",
+              "Whew"
+            ],
+            "approval": false
+          },
+          {
+            "ruling": "B4117",
+            "firstBurstSeconds": [
+              0.87,
+              0.9
+            ],
+            "pitchBandHz": [
+              70,
+              400
+            ],
+            "voiced": [
+              [
+                14,
+                73
+              ],
+              [
+                9,
+                76
+              ]
+            ],
+            "approval": false
+          }
+        ],
+        "fourth": {
+          "pitched": 54,
+          "sounding": 149,
+          "bandHz": [
+            55,
+            400
+          ],
+          "maxShare": 0.05
+        },
+        "note": "Methods differ. Even an old machine pass cannot resolve identity. B4697 exclusion controls."
+      },
+      "recordingKey": "F1.17",
+      "priorRows": [
+        818,
+        823,
+        837,
+        840
+      ],
+      "variants": [
+        {
+          "prompt": "[amused] Hm.",
+          "spentOn": [
+            837
+          ],
+          "seenInF1": 1,
+          "paperOnly": 6,
+          "maySend": false
+        },
+        {
+          "prompt": "[faint] Hmm.",
+          "spentOn": [
+            840
+          ],
+          "seenInF1": 1,
+          "paperOnly": 6,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "Status 344 comparison D2.r04 then fourth; unresolved",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": null,
+      "ticket": null
+    },
+    {
+      "id": "F1.21",
+      "speaker": "Vince",
+      "text": "a slow breath in through the teeth",
+      "detail": "at somebody's bad beat",
+      "owner": "Vince",
+      "clock": "face",
+      "event": "another showed two pair or better and lost, Vince did not win",
+      "state": "token-hold",
+      "proof": "Keep silent. Neither .17 nor D2.r04 exhales supply a slow inhale.",
+      "authority": "B846(2): no admitted inhalation syllable. A lead ruling on an admissible breath-in token and teeth timing is absent.",
+      "reuse": "none established",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "inbound": true,
+        "forbid": [
+          "F1.17",
+          "D2.r04"
+        ]
+      },
+      "recordingKey": "F1.21",
+      "priorRows": [],
+      "variants": [],
+      "hold": "the lead's mail B846 (2): no syllable on the config's list for a breath in",
+      "survey": null,
+      "exposure": "No cue-specific delivery established",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": null,
+      "ticket": null
+    },
+    {
+      "id": "F1.28",
+      "speaker": "Vince",
+      "text": "the toothpick clicking against his teeth",
+      "detail": "",
+      "owner": "Vince",
+      "clock": "body",
+      "event": "settled home idle ticks +33 to +103; moving pick, no current or recent stopped tell",
+      "state": "catalog-hold",
+      "proof": "Require all three distinct whole accents of two or three dry ticks, never one tap per piece. Verify mouth location and no tongue, voice or pen.",
+      "authority": "B854/B869/B4173: lead must reconcile B4155 one vs proposal two takes, retain keep=3 and prove composite fit. Manager catalog addendum and effect route required; no voice alias or nearest effect.",
+      "reuse": "none established",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "settleSteps": 8,
+        "allowedTickOffsetsInclusive": [
+          33,
+          103
+        ],
+        "ticksPerAccent": [
+          2,
+          3
+        ],
+        "wholeVariants": 3,
+        "draftTakes": [
+          2,
+          1
+        ],
+        "plannerSecondsPerEvent": 0.5,
+        "rule": "B19/M15 perf. No sequential repeat. No single-tick extraction; hold if a whole accent will not fit."
+      },
+      "recordingKey": "F1.28",
+      "priorRows": [],
+      "variants": [],
+      "hold": "the lead's mails B846 (2) and B854 (4): a thing's sound, not a voice. It belongs with the game's own sounds (a proposal for sound/sounds.json is in pipeline/sound/proposals/). No call, and no nearest row stands in",
+      "survey": {
+        "id": "vince.toothpick_click",
+        "proposalTakes": 2,
+        "keep": 3,
+        "seconds": 2,
+        "costs": [
+          6,
+          6,
+          6
+        ],
+        "mustNot": "a voice, a breath, a tongue click, lip smacks, chewing, a pen or a clock",
+        "active": false
+      },
+      "exposure": "No cue-specific delivery established",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": null,
+      "ticket": null
+    },
+    {
+      "id": "F1.30",
+      "speaker": "Vince",
+      "text": "a sip and a quiet swallow",
+      "detail": "",
+      "owner": "Vince",
+      "clock": "body",
+      "event": "carried tumbler; all drawn sips at top 23, face threshold 28, back 39",
+      "state": "catalog-hold",
+      "proof": "Check entire sip then quiet swallow by return, not just the loudest stretch. No timer-only start, set-down, sigh or extra lip event.",
+      "authority": "B854/B869/B4173: lead needs playable two-part clock, two takes, minimum one intact keep and keep both if passing (kit 12 §4); manager catalog addendum and effect route. No voice alias or nearest effect.",
+      "reuse": "none established",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "sipVariants": [
+          1,
+          2,
+          3
+        ],
+        "topStep": 23,
+        "swallowTargetStep": 28,
+        "backStep": 39,
+        "offsetTicks": [
+          0,
+          20,
+          64
+        ],
+        "takes": 2,
+        "keepMinimum": 1,
+        "keepBothPassing": true,
+        "rule": "Kit 12 §4 and addendum 008 §3.2. Never trim away either half. Composite exception not presumed or requested."
+      },
+      "recordingKey": "F1.30",
+      "priorRows": [],
+      "variants": [],
+      "hold": "the lead's mails B846 (2) and B854 (4): a thing's sound, not a voice. It belongs with the game's own sounds (a proposal for sound/sounds.json is in pipeline/sound/proposals/). No call, and no nearest row stands in",
+      "survey": {
+        "id": "vince.sip_swallow",
+        "proposalTakes": 2,
+        "keep": 1,
+        "seconds": 3,
+        "costs": [
+          34,
+          34
+        ],
+        "mustNot": "a slurp, a gulp, ice, a sigh or any voiced sound after it, a glass set down",
+        "active": false
+      },
+      "exposure": "No cue-specific delivery established",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": null,
+      "ticket": null
+    },
+    {
+      "id": "F1.36",
+      "speaker": "Donnie",
+      "text": "a long \"ohhh\", watching a big pot go",
+      "detail": "",
+      "owner": "Donnie",
+      "clock": "witness",
+      "event": "bystander at pot_pushed, big single-winner pot after other priorities",
+      "state": "private-only",
+      "proof": "Check long ohhh with no second onset and no conflict with payout.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": null,
+      "recordingKey": "F1.36",
+      "priorRows": [
+        844
+      ],
+      "variants": [
+        {
+          "prompt": "[awed] Ohhh.",
+          "spentOn": [
+            844
+          ],
+          "seenInF1": 1,
+          "paperOnly": 6,
+          "maySend": false
+        },
+        {
+          "prompt": "[hushed] Ohhh.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 7,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "1171 Donnie three; B16847 selection",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 2,
+        "signal": 2,
+        "wholeFirstBurst": 1,
+        "eof": 1,
+        "releases": 1
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.36",
+        "owner": "Donnie",
+        "role": "wordless",
+        "take": "F1.36.take1",
+        "raw": "351596ebc6eda64f077bd13a2e125a6452b6a1a625a1f4323ab9cbdb1a36f46d",
+        "alias": "F1.36.351596ebc6eda64f077bd13a2e125a6452b6a1a625a1f4323ab9cbdb1a36f46d",
+        "stem": "voice/F1.36.351596ebc6eda64f077bd13a2e125a6452b6a1a625a1f4323ab9cbdb1a36f46d",
+        "credits": 0
+      }
+    },
+    {
+      "id": "F1.37",
+      "speaker": "Donnie",
+      "text": "\"ooh\", wincing",
+      "detail": "",
+      "owner": "Donnie",
+      "clock": "witness",
+      "event": "bad-beat observer at pot_ended, before .38",
+      "state": "private-only",
+      "proof": "Find natural onset, distinguish wince from .36. A constructed witness is insufficient.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": null,
+      "recordingKey": "F1.37",
+      "priorRows": [
+        845
+      ],
+      "variants": [
+        {
+          "prompt": "[wincing] Ooh.",
+          "spentOn": [
+            845
+          ],
+          "seenInF1": 1,
+          "paperOnly": 7,
+          "maySend": false
+        },
+        {
+          "prompt": "[pained] Ooh.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 6,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "1171 Donnie three; B16847 selection",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 0,
+        "signal": 0,
+        "wholeFirstBurst": 0,
+        "eof": 0,
+        "releases": 0
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.37",
+        "owner": "Donnie",
+        "role": "wordless",
+        "take": "F1.37.take1",
+        "raw": "fec16fae138b8f0ae22a34573070259c0bb1fc46e176406e33d9d12c6a9c45a1",
+        "alias": "F1.37.fec16fae138b8f0ae22a34573070259c0bb1fc46e176406e33d9d12c6a9c45a1",
+        "stem": "voice/F1.37.fec16fae138b8f0ae22a34573070259c0bb1fc46e176406e33d9d12c6a9c45a1",
+        "credits": 0
+      }
+    },
+    {
+      "id": "F1.38",
+      "speaker": "Donnie",
+      "text": "a low whistle, impressed",
+      "detail": "",
+      "owner": "Donnie",
+      "clock": "witness",
+      "event": "observer of winning trips or better; no strong loser; pot_ended",
+      "state": "private-only",
+      "proof": "B16848: both readers returned Whew, harmonic sweep to 442 Hz. Require actual low whistle identity, pucker and audible onset, not jaw alone. No second on this evidence.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "toneHz": 442,
+        "readerReports": [
+          "Whew",
+          "Whew"
+        ],
+        "required": "low impressed whistle, not speech or .39 tune",
+        "alternateAllowed": false
+      },
+      "recordingKey": "F1.38",
+      "priorRows": [
+        846
+      ],
+      "variants": [
+        {
+          "prompt": "[impressed] Whew.",
+          "spentOn": [
+            846
+          ],
+          "seenInF1": 1,
+          "paperOnly": 8,
+          "maySend": false
+        },
+        {
+          "prompt": "[awed] Whew.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 6,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "B16897 private export failed -0.6 dBTP vs -1.0. No 1171 exposure established.",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 1,
+        "signal": 0,
+        "wholeFirstBurst": 0,
+        "eof": 0,
+        "releases": 1
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.38",
+        "owner": "Donnie",
+        "role": "wordless",
+        "take": "F1.38.take1",
+        "raw": "d1e589c1167d1797fe06aa78aab68f30e5740c092823a0bf1ee28bd449aaab33",
+        "alias": "F1.38.d1e589c1167d1797fe06aa78aab68f30e5740c092823a0bf1ee28bd449aaab33",
+        "stem": "voice/F1.38.d1e589c1167d1797fe06aa78aab68f30e5740c092823a0bf1ee28bd449aaab33",
+        "credits": 0
+      }
+    },
+    {
+      "id": "F1.39",
+      "speaker": "Donnie",
+      "text": "whistling a tune, off key",
+      "detail": "",
+      "owner": "Donnie",
+      "clock": "witness",
+      "event": "non-late lull with radio off, cut on radio start",
+      "state": "token-hold",
+      "proof": "Hold off-key tune; never loop .38 or use radio music.",
+      "authority": "B4243 held: no sanctioned off-key tune string. Need lead rule for that exact performance and timing; no invented spelling or melody.",
+      "reuse": "none established",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "radio": "off",
+        "late": false,
+        "forbid": [
+          "F1.38"
+        ]
+      },
+      "recordingKey": "F1.39",
+      "priorRows": [],
+      "variants": [],
+      "hold": null,
+      "survey": null,
+      "exposure": "No cue-specific delivery established",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": null,
+      "ticket": null
+    },
+    {
+      "id": "F1.40",
+      "speaker": "Donnie",
+      "text": "humming along with the radio",
+      "detail": "",
+      "owner": "Donnie",
+      "clock": "witness",
+      "event": "non-late lull, same radio piece continues, stop on change",
+      "state": "dependency-hold",
+      "proof": "B4214 four-second ceiling. Keep visual reaction only. Do not reorder, retune or copy Sal.",
+      "authority": "B4243(b)/B4285: .15 remake below three notes forbids further hum calls. User preference on .15 alone would not satisfy this machine prerequisite.",
+      "reuse": "none established",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "radio": "same continuing piece",
+        "late": false,
+        "requires": "F1.15",
+        "met": false,
+        "secondsCeiling": 4
+      },
+      "recordingKey": "F1.40",
+      "priorRows": [],
+      "variants": [
+        {
+          "prompt": "[cheerful] Hmmhmmhmmhmm.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 11,
+          "maySend": false
+        },
+        {
+          "prompt": "[easy] Hmmhmmhmmhmm.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 9,
+          "maySend": false
+        }
+      ],
+      "hold": "STATED by the lead, mail B4243 (b), Dec 8, 2026: \"One call more for F1.15 with the second string, [idle] Hmmhmmhmm., by the guard's road. If it reads 3 notes or more, it ships as F1.15 in a commit of its own and F1.40 is bought, one call. If under 3: no further call of a hum; both takes kept, none shipped\". The guard buys no take of this row until F1.15 has a take that passed its checks (lib/rest.mjs, b4173Guard)",
+      "survey": null,
+      "exposure": "No cue-specific delivery established",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": null,
+      "ticket": null
+    },
+    {
+      "id": "F1.41",
+      "speaker": "Donnie",
+      "text": "a groan with his head on the table",
+      "detail": "",
+      "owner": "Donnie",
+      "clock": "face",
+      "event": "Donnie shows and loses, head on table",
+      "state": "private-only",
+      "proof": "Only the .93 s remake for private checks. First split gap .50 s but only .290 clean versus .300 required. Keep +12 speech collision red. No third.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "gapSeconds": 0.5,
+        "cleanSeconds": 0.29,
+        "requiredCleanSeconds": 0.3,
+        "eligibleOriginal": false,
+        "comparisonOnly": true,
+        "thirdAllowed": false
+      },
+      "recordingKey": "F1.41",
+      "priorRows": [
+        847,
+        856
+      ],
+      "variants": [
+        {
+          "prompt": "[muffled] Ugh.",
+          "spentOn": [
+            847
+          ],
+          "seenInF1": 1,
+          "paperOnly": 7,
+          "maySend": false
+        },
+        {
+          "prompt": "[defeated] Ugh.",
+          "spentOn": [
+            856
+          ],
+          "seenInF1": 1,
+          "paperOnly": 7,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "1171 whole first and two extracts only, NOT the later remake",
+      "cards": [
+        {
+          "source": "audio/voice/source/F1.41.take1.wav",
+          "sha256": "f37cb4d355ed87db58fdad38d6dbe5230dc247c5e5783ee1f2a71f0d29e45db4",
+          "label": "Whole take"
+        },
+        {
+          "source": "tests/B16882/F1.41.wav",
+          "sha256": "bc285e395e0b937efc5e51f815f25e5fa8e3045b73e958ba5098200939e0a232",
+          "label": "First part  /  Proposal"
+        },
+        {
+          "source": "tests/B16882/second.wav",
+          "sha256": "97087cb7d06e4abef43b67402d9e2a8a863287e36384fcda91de64ff3d67bc3e",
+          "label": "Second part  /  Comparison"
+        }
+      ],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": null,
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.41",
+        "owner": "Donnie",
+        "role": "wordless",
+        "take": "F1.41.take1.remake",
+        "raw": "6fb845fbb90b5514b9015db7360780641742ef8565f13763ac561dc93ab0f31c",
+        "alias": "F1.41.6fb845fbb90b5514b9015db7360780641742ef8565f13763ac561dc93ab0f31c",
+        "stem": "voice/F1.41.6fb845fbb90b5514b9015db7360780641742ef8565f13763ac561dc93ab0f31c",
+        "credits": 0
+      }
+    },
+    {
+      "id": "F1.42",
+      "speaker": "Donnie",
+      "text": "a gasp",
+      "detail": "",
+      "owner": "Donnie",
+      "clock": "face",
+      "event": "actual thrown/dropped hit at startledAt; bounce vs catch",
+      "state": "private-only",
+      "proof": "First ticket: compare B16942 gain-only 39-frame identity, impact, repeated-hit and incoming speech cancellation. Shop event alone, hit.body, catch.palm and G3.m07 are not the gasp.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "hitKinds": [
+          "thrown",
+          "dropped"
+        ],
+        "controls": [
+          "prior hit",
+          "bounce",
+          "catch plus line",
+          "script event without physical hit",
+          "speech",
+          "muted comparison"
+        ]
+      },
+      "recordingKey": "F1.42",
+      "priorRows": [
+        848
+      ],
+      "variants": [
+        {
+          "prompt": "[startled] Ah.",
+          "spentOn": [
+            848
+          ],
+          "seenInF1": 1,
+          "paperOnly": 7,
+          "maySend": false
+        },
+        {
+          "prompt": "[shocked] Hah.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 7,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "B16897 private export failed -0.6 dBTP vs -1.0. No 1171 exposure established.",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 2,
+        "signal": 2,
+        "wholeFirstBurst": 2,
+        "eof": 0,
+        "releases": 2
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.42",
+        "owner": "Donnie",
+        "role": "wordless",
+        "take": "F1.42.take1",
+        "raw": "31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095",
+        "alias": "F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095",
+        "stem": "voice/F1.42.31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095",
+        "credits": 0,
+        "packet": {
+          "raw": "31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095",
+          "pcm": "8711da5f7c31ee4166d3c6ac8cd50ed6da4bc3000777023b8c1f8118ec77050a",
+          "timing": "865cd9fab306c74acd23d4d44ebe9b71326268d1daf27d086da3ed4b2ad79a49",
+          "gainDb": -0.4,
+          "frames": 39,
+          "evidence": "8e9c338827acdd516d1521b6add11df9f8ead89a:tests/B16942/RESULT.md"
+        }
+      }
+    },
+    {
+      "id": "F1.43",
+      "speaker": "Donnie",
+      "text": "\"pff\"",
+      "detail": "",
+      "owner": "Donnie",
+      "clock": "witness",
+      "event": "his bet raised OR You fold when check was free",
+      "state": "private-only",
+      "proof": "Prove both triggers separately, reject fragments and duplicate releases.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "triggers": [
+          "own raised bet",
+          "player folds free check"
+        ]
+      },
+      "recordingKey": "F1.43",
+      "priorRows": [
+        843
+      ],
+      "variants": [
+        {
+          "prompt": "[dismissive] Pfft.",
+          "spentOn": [
+            843
+          ],
+          "seenInF1": 1,
+          "paperOnly": 8,
+          "maySend": false
+        },
+        {
+          "prompt": "[scornful] Pfft.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 8,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "1171 Donnie three; B16847 selection",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 31,
+        "signal": 31,
+        "wholeFirstBurst": 12,
+        "eof": 11,
+        "releases": 18
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.43",
+        "owner": "Donnie",
+        "role": "wordless",
+        "take": "F1.43.take1",
+        "raw": "a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74",
+        "alias": "F1.43.a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74",
+        "stem": "voice/F1.43.a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74",
+        "credits": 0
+      }
+    },
+    {
+      "id": "F1.44",
+      "speaker": "Donnie",
+      "text": "drumming on the table with two fingers",
+      "detail": "",
+      "owner": null,
+      "clock": "body",
+      "event": "drum the rail, six knock marks, right hand free, no line interruption",
+      "state": "physical-only",
+      "proof": "Keep the one existing table.fingertap piece on six knocks; rail position with seat fallback. No extra voice, click or duplicate asset.",
+      "authority": "B4285(3)/B4321/B4338/B4360 already cover the physical sound. Lead must reconcile the outstanding stand-in classification against six marks; not an automatic signoff.",
+      "reuse": "existing physical marks only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": {
+        "existing": "table.fingertap",
+        "knockCount": 6,
+        "pieces": 1,
+        "sourceSeconds": 0.48,
+        "headCutSeconds": 0.215,
+        "trialOnly": "audio/trials/b4360/README.md",
+        "timing": "Use action marks, not historical fixed offsets. No added taps after interruption."
+      },
+      "recordingKey": "F1.44",
+      "priorRows": [],
+      "variants": [],
+      "hold": null,
+      "survey": null,
+      "exposure": "B4360 prepared; delivery not established",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": null,
+      "ticket": null
+    },
+    {
+      "id": "F1.46",
+      "speaker": "Donnie",
+      "text": "a yawn he tries to hide",
+      "detail": "late",
+      "owner": "Donnie",
+      "clock": "witness",
+      "event": "late lull takes priority over both radio branches",
+      "state": "private-only",
+      "proof": "Prove natural yawn timing before filler. Keep complete 1.42 s file distinct from a 1.2 s face witness.",
+      "authority": "Only same-row cut for offline evidence. Need full event and mouth proof, both codec and interruption checks, human identity and mix verdict tied to this exact cut, and explicit owner/role/digest acceptance before release. No spend or ask.",
+      "reuse": "same-cut offline inspection only",
+      "newSpendAllowed": false,
+      "inspectionCredits": 0,
+      "conditions": null,
+      "recordingKey": "F1.46",
+      "priorRows": [
+        855
+      ],
+      "variants": [
+        {
+          "prompt": "[sleepy] Ahh.",
+          "spentOn": [
+            855
+          ],
+          "seenInF1": 1,
+          "paperOnly": 6,
+          "maySend": false
+        },
+        {
+          "prompt": "[drowsy] Ahh.",
+          "spentOn": [],
+          "seenInF1": 0,
+          "paperOnly": 6,
+          "maySend": false
+        }
+      ],
+      "hold": null,
+      "survey": null,
+      "exposure": "B16897 private export failed -0.6 dBTP vs -1.0. No 1171 exposure established.",
+      "cards": [],
+      "hearing": "unknown",
+      "decision": null,
+      "historical": {
+        "starts": 0,
+        "signal": 0,
+        "wholeFirstBurst": 0,
+        "eof": 0,
+        "releases": 0
+      },
+      "ticket": {
+        "action": "inspect-local-only",
+        "id": "F1.46",
+        "owner": "Donnie",
+        "role": "wordless",
+        "take": "F1.46.take1",
+        "raw": "67e17a949cbe157ea525754df2a9c9578be25dde7d5f673ec412abefef685f11",
+        "alias": "F1.46.67e17a949cbe157ea525754df2a9c9578be25dde7d5f673ec412abefef685f11",
+        "stem": "voice/F1.46.67e17a949cbe157ea525754df2a9c9578be25dde7d5f673ec412abefef685f11",
+        "credits": 0
+      }
+    }
+  ],
+  "recordings": [
+    {
+      "id": "F1.01",
+      "speaker": "Sal",
+      "direction": "a short laugh through the nose",
+      "detail": "",
+      "manifest": [
+        "voice/F1.01"
+      ],
+      "record": "audio/records/talk.F1.01.md",
+      "sources": [
+        {
+          "take": "F1.01.take1",
+          "row": 815,
+          "planned": 16,
+          "charged": 16,
+          "sent": "[a short laugh through the nose] ...",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "05f8af6e8fcdaa98a29a5dd008012cc63bafbedf",
+          "raw": {
+            "path": "audio/voice/source/F1.01.take1.wav",
+            "blob": "5b03d22f494bf27927d739af25c9a870c77be30b",
+            "bytes": 169004,
+            "sha256": "6c8e647cb590cbab17c1634446c8092700ede2a54e856fb04c0098080199dfab"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.01.take1.remake",
+          "row": 820,
+          "planned": 16,
+          "charged": 16,
+          "sent": "[a short laugh through the nose] ...",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "ca5b7d5c7c33c05337c672edd755f6762bdf1c6f",
+          "raw": {
+            "path": "audio/voice/source/F1.01.take1.remake.wav",
+            "blob": "3667909e759fe362452c8b82dcde71ed09d60c7f",
+            "bytes": 176684,
+            "sha256": "8220ec641926c0a796991b4a63c4bcdeb4572390f2deb8bc98ab3447ba1af94a"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.01.take1.third",
+          "row": 835,
+          "planned": 8,
+          "charged": 7,
+          "sent": "[amused] Hmhmhm.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "b840cc7b45efbacb434a3501b3cae9b703a2ed5c",
+          "raw": {
+            "path": "audio/voice/source/F1.01.take1.third.wav",
+            "blob": "4062d388433d55f74b55e6a1a4d129b1c97f97f5",
+            "bytes": 138284,
+            "sha256": "210e9aa19d35cb03854211fb4f05bf253b63ab09502d28d0dded5e5cf94562f4"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.01.take1.fourth",
+          "row": 838,
+          "planned": 7,
+          "charged": 7,
+          "sent": "[wry] Hmhmhmhm.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "80ea6c1f293e568346ac5b43a6c8a1b82bb90aa7",
+          "raw": {
+            "path": "audio/voice/source/F1.01.take1.fourth.wav",
+            "blob": "720a2dab961fa73562894e97572d366b6b5d9d09",
+            "bytes": 169004,
+            "sha256": "a7188148c984e1aa7c6c9267c11d01a423d8cf4c144566dc4c0c67bdf85142cb"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.01.take1.fifth",
+          "row": 841,
+          "planned": 7,
+          "charged": 6,
+          "sent": "[soft] Hmhmhm.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "d21d224b7313282f385d09119a5e834e7494a537",
+          "raw": {
+            "path": "audio/voice/source/F1.01.take1.fifth.wav",
+            "blob": "1dc1377946305dcfd8a64588f14569b6d7e7f123",
+            "bytes": 130604,
+            "sha256": "069c41487b0f375a4599855990068b94b082f808d05c935c18344f9cb84c2861"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.01.take1.sixth",
+          "row": 842,
+          "planned": 7,
+          "charged": 6,
+          "sent": "[deep] Hmhmhm.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "8a8ca7d3e43212f36051d2b67d78abc452b53ce1",
+          "raw": {
+            "path": "audio/voice/source/F1.01.take1.sixth.wav",
+            "blob": "b826cdc02e7a5046c5ccadc3392fd703713161ee",
+            "bytes": 138284,
+            "sha256": "1b31e6538ceb4923408b1f98a9c944249cdfe6a0cdd112f3af4b5c42a9511f32"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.01.wav",
+        "blob": "b71fc1d895457165ee028e8c886e2a4ce8c2ccc7",
+        "bytes": 117198,
+        "sha256": "a2d556ea2bab5fa9957d32e8892f0c459889120ec5fec0385a856f8c38296134",
+        "metaBlob": "a0b2f1533512ee20e7b9d91b8c32bec48f1235a7",
+        "take": "F1.01.take1.sixth",
+        "from": 0.04,
+        "to": 1.26,
+        "seconds": 1.22,
+        "pulses": [
+          [
+            0.15,
+            0.21,
+            0.31
+          ],
+          [
+            0.4,
+            0.45,
+            0.54
+          ],
+          [
+            0.64,
+            0.69,
+            0.97
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.02",
+      "speaker": "Sal",
+      "direction": "a real laugh, three or four beats",
+      "detail": "",
+      "manifest": [
+        "voice/F1.02"
+      ],
+      "record": "audio/records/talk.F1.02.md",
+      "sources": [
+        {
+          "take": "F1.02.take1",
+          "row": 816,
+          "planned": 18,
+          "charged": 17,
+          "sent": "[a real laugh, three or four beats] ...",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "aa54b01a6fdbe29c55db5631f2f811b38a5601fd",
+          "raw": {
+            "path": "audio/voice/source/F1.02.take1.wav",
+            "blob": "c50822d23dd66a5e6d7842bb3c9832bb2883ac44",
+            "bytes": 430124,
+            "sha256": "c4591e31366d1b1ee1ee1b7ce19e7fb8b85804f02e41a51083d5631f5abc2907"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.02.take1.remake",
+          "row": 821,
+          "planned": 18,
+          "charged": 17,
+          "sent": "[a real laugh, three or four beats] ...",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "272b3a220de08199f748323d9e3c92ce7bd62b44",
+          "raw": {
+            "path": "audio/voice/source/F1.02.take1.remake.wav",
+            "blob": "2cbf1d000e793f8a5663d2e9e1f680a6d47f92ec",
+            "bytes": 376364,
+            "sha256": "83bc8f6f424ca252bd10cb7f8c3c01c6b14177f9b18229b5e62e85290da21a4e"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.02.take1.third",
+          "row": 836,
+          "planned": 8,
+          "charged": 7,
+          "sent": "[warm] Hahahaha.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "cebfff63070f0471375a06e75374b45bec377bdc",
+          "raw": {
+            "path": "audio/voice/source/F1.02.take1.third.wav",
+            "blob": "163eb967e77cf73daf02f802e027cf1b07c6fb05",
+            "bytes": 161324,
+            "sha256": "c6a74cc4d295eeccd4a9bdc30cfe845393d0a2bc1815ff315be36e7875a9e0fa"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.02.take1.fourth",
+          "row": 839,
+          "planned": 8,
+          "charged": 8,
+          "sent": "[hearty] Hahahaha.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "2bedd7e764fa58cd4c21cfaa2e0f9d8425fc2050",
+          "raw": {
+            "path": "audio/voice/source/F1.02.take1.fourth.wav",
+            "blob": "d09a6b15f91f98fb82c1bdda406e21f41c6d0c24",
+            "bytes": 169004,
+            "sha256": "d1c03c9ab88afc94b2c8f8435d23bae8ae89d9e16dfe1fd0e48ec211834b40fd"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.02.wav",
+        "blob": "8a5e767de2668bc5c49fb45b3fe8481c5d11dbee",
+        "bytes": 157518,
+        "sha256": "6df24252182482770d82ba8bedffd44828006a181dc7979b75e5548a598d0001",
+        "metaBlob": "b79333c7a066993b0e546c5af6f2624fe0771511",
+        "take": "F1.02.take1.fourth",
+        "from": 0.01,
+        "to": 1.65,
+        "seconds": 1.64,
+        "pulses": [
+          [
+            0.11,
+            0.32,
+            0.41
+          ],
+          [
+            0.44,
+            0.45,
+            0.45
+          ],
+          [
+            0.52,
+            0.58,
+            0.68
+          ],
+          [
+            0.8,
+            0.89,
+            0.96
+          ],
+          [
+            1.07,
+            1.18,
+            1.36
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.03",
+      "speaker": "Sal",
+      "direction": "a big wheezing laugh that turns into a cough",
+      "detail": "saved for the best moments",
+      "manifest": [
+        "voice/F1.03"
+      ],
+      "record": "audio/records/talk.F1.03.md",
+      "sources": [
+        {
+          "take": "F1.03.take1",
+          "row": 492,
+          "planned": 40,
+          "charged": 40,
+          "sent": "[a big wheezing laugh, ending in a smoker's cough] Hahahahahaha [wheezing] hahaha [coughs]",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "0353537b344e08288e95d8d6844cb699925741e3",
+          "raw": {
+            "path": "audio/voice/source/F1.03.take1.wav",
+            "blob": "70394b3aab1c1f491fc0f27750649fa28ca3b488",
+            "bytes": 875564,
+            "sha256": "5fdc48824e74ee8c7e4d891d204ea1c626faef626e90eba143b500b3c8d2b879"
+          },
+          "verdict": "historical miss"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.03.wav",
+        "blob": "6dfcc647b558713dbe57241ec00f605c44502708",
+        "bytes": 853518,
+        "sha256": "f7c7de3661f2c6978772f954b572cb9b8883552e48bf936ae3fec93397a61649",
+        "metaBlob": "a57cbff96fa0b106a55bdab6a6e845b6ff68b27e",
+        "take": "F1.03.take1",
+        "from": 0.02,
+        "to": 8.91,
+        "seconds": 8.89,
+        "pulses": [
+          [
+            0.08,
+            0.23,
+            0.66
+          ],
+          [
+            0.66,
+            0.75,
+            1.02
+          ],
+          [
+            1.02,
+            1.11,
+            1.2
+          ],
+          [
+            1.37,
+            1.48,
+            1.54
+          ],
+          [
+            1.72,
+            1.84,
+            1.88
+          ],
+          [
+            2.05,
+            2.27,
+            2.31
+          ],
+          [
+            2.41,
+            2.44,
+            2.47
+          ],
+          [
+            2.47,
+            2.71,
+            2.99
+          ],
+          [
+            2.99,
+            3.07,
+            3.3
+          ],
+          [
+            3.33,
+            3.41,
+            3.47
+          ],
+          [
+            3.94,
+            4.15,
+            4.25
+          ],
+          [
+            4.25,
+            4.5,
+            4.55
+          ],
+          [
+            4.55,
+            4.73,
+            4.83
+          ],
+          [
+            4.95,
+            5.08,
+            5.12
+          ],
+          [
+            5.25,
+            5.36,
+            5.43
+          ],
+          [
+            5.66,
+            5.88,
+            5.91
+          ],
+          [
+            6.02,
+            6.06,
+            6.08
+          ],
+          [
+            6.08,
+            6.19,
+            6.29
+          ],
+          [
+            6.29,
+            6.33,
+            6.6
+          ],
+          [
+            6.61,
+            6.64,
+            6.7
+          ],
+          [
+            6.84,
+            6.87,
+            6.89
+          ],
+          [
+            6.89,
+            7.12,
+            7.29
+          ],
+          [
+            7.29,
+            7.4,
+            7.44
+          ],
+          [
+            7.46,
+            7.52,
+            7.53
+          ],
+          [
+            7.6,
+            7.68,
+            7.71
+          ],
+          [
+            7.9,
+            8.06,
+            8.09
+          ],
+          [
+            8.23,
+            8.26,
+            8.29
+          ],
+          [
+            8.29,
+            8.42,
+            8.49
+          ],
+          [
+            8.49,
+            8.58,
+            8.62
+          ],
+          [
+            8.65,
+            8.69,
+            8.71
+          ]
+        ],
+        "bursts": 10,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.04",
+      "speaker": "Sal",
+      "direction": "laughing while he tries to talk",
+      "detail": "",
+      "manifest": [
+        "voice/F1.04"
+      ],
+      "record": "audio/records/talk.F1.04.md",
+      "sources": [
+        {
+          "take": "F1.04.take1",
+          "row": 493,
+          "planned": 28,
+          "charged": 28,
+          "sent": "[laughing while trying to talk, breathless] Hahaha ah hahahaha!",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "b62cf93eb884b49d576e0ef84a4af1f0e2a4b183",
+          "raw": {
+            "path": "audio/voice/source/F1.04.take1.wav",
+            "blob": "d1e3d3781b8e07d61ed1678be66455a03ebc79e0",
+            "bytes": 353324,
+            "sha256": "b0af02c115033afab0605ecdb82b80545af45ddda006e08b51256e3742fb48ba"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.04.wav",
+        "blob": "11b3e08f68f172cd6013bd947c4715309e45263a",
+        "bytes": 340878,
+        "sha256": "d1d592fbc5e10f47c1f6c27f85f267859511ed47543640cb6d784dc9ec9a3f28",
+        "metaBlob": "10a9c461d0351e934f5855ab318880e990ebf80d",
+        "take": "F1.04.take1",
+        "from": 0.01,
+        "to": 3.56,
+        "seconds": 3.55,
+        "pulses": [
+          [
+            0.08,
+            0.24,
+            0.31
+          ],
+          [
+            0.31,
+            0.46,
+            0.52
+          ],
+          [
+            0.52,
+            0.68,
+            0.84
+          ],
+          [
+            0.84,
+            0.94,
+            1.37
+          ],
+          [
+            1.53,
+            1.62,
+            1.72
+          ],
+          [
+            1.85,
+            1.93,
+            2.01
+          ],
+          [
+            2.12,
+            2.22,
+            2.27
+          ],
+          [
+            2.36,
+            2.47,
+            2.51
+          ],
+          [
+            2.63,
+            2.73,
+            2.76
+          ],
+          [
+            2.9,
+            2.98,
+            3
+          ],
+          [
+            3.17,
+            3.21,
+            3.23
+          ]
+        ],
+        "bursts": 5,
+        "stopStart": null
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.05",
+      "speaker": "Sal",
+      "direction": "a low chuckle to himself",
+      "detail": "he thinks nobody notices he likes his cards",
+      "manifest": [
+        "voice/F1.05"
+      ],
+      "record": "audio/records/talk.F1.05.md",
+      "sources": [
+        {
+          "take": "F1.05.take1",
+          "row": 494,
+          "planned": 31,
+          "charged": 30,
+          "sent": "[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "ff8b88f34387e125734f2602029d29aeb9b5a7e3",
+          "raw": {
+            "path": "audio/voice/source/F1.05.take1.wav",
+            "blob": "ebc0ea92ef35143be2d021552f8fbbd357718194",
+            "bytes": 253484,
+            "sha256": "af25d54b82923d6760df643ffb968a5c0f5de4a1d6e1e93387395cfe98dd90d7"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.05.take1.remake",
+          "row": 510,
+          "planned": 19,
+          "charged": 18,
+          "sent": "[chuckles low, in one breath] Hehehehehe.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "3644e2e32d2c46535ab21205ea96cd89f658c06d",
+          "raw": {
+            "path": "audio/voice/source/F1.05.take1.remake.wav",
+            "blob": "4ba9246802fe20dc74357a77c23da0f650521392",
+            "bytes": 314924,
+            "sha256": "9a46ea9b78f1a8774106c50222554284a1cd3ea9d20438419c1e582124474cbc"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.05.take1.third",
+          "row": 817,
+          "planned": 19,
+          "charged": 18,
+          "sent": "[chuckles low, in one breath] Hehehehehe.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "7778b1bc4d6698baee552678be8f627bd14f5ebf",
+          "raw": {
+            "path": "audio/voice/source/F1.05.take1.third.wav",
+            "blob": "38001422cdeb71a37a2156ca2f91ddc91bbf6359",
+            "bytes": 291884,
+            "sha256": "24419bdc031b55cf0a21b6f8231f3fad4c88cfb9e080d671a6b09656d461a1ba"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.05.take1.fourth",
+          "row": 822,
+          "planned": 19,
+          "charged": 18,
+          "sent": "[chuckles low, in one breath] Hehehehehe.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "92175af1c6b2b0f18d88d4856aae4820cb6c1be5",
+          "raw": {
+            "path": "audio/voice/source/F1.05.take1.fourth.wav",
+            "blob": "93836a0ee1253e1cf5ac8ac4a0d3d7b1901a5589",
+            "bytes": 291884,
+            "sha256": "dbf34a898d280fcaa0fe21d18d51fd97ad7887272f522f40608ed6c6f116def8"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.05.take1.fifth",
+          "row": 826,
+          "planned": 8,
+          "charged": 7,
+          "sent": "[chuckles] Hmhm.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "055f435bc28b474c86e57d9920db3443df466142",
+          "raw": {
+            "path": "audio/voice/source/F1.05.take1.fifth.wav",
+            "blob": "5b87b8535b1cdc652cffbd6bb936631eeeff5f95",
+            "bytes": 145964,
+            "sha256": "798a2a0dbd764985d11381c2df0a234e790bf02b28b2064dfb15f5de0aa69360"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.05.take1.sixth",
+          "row": 831,
+          "planned": 6,
+          "charged": 6,
+          "sent": "[low] Hmhmhm.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "c5d49340882aa7f1577b5ca0d965ff91e670ed03",
+          "raw": {
+            "path": "audio/voice/source/F1.05.take1.sixth.wav",
+            "blob": "bc8595431a10ef3ae31fa53cd57ed8110588be87",
+            "bytes": 130604,
+            "sha256": "b2271f14549a91ae961e9c4604251aa1eab08f8888da95c44fd261b7c078b452"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.05.wav",
+        "blob": "49d63d5170b97c449dc3b722135651522c16c9ec",
+        "bytes": 114318,
+        "sha256": "9552b50958e4a81a92736cb042b3a670ae36844fa343fcc56b53d8a93153a188",
+        "metaBlob": "f2196671d444cf251b1595da79756643d9a685a7",
+        "take": "F1.05.take1.sixth",
+        "from": 0.05,
+        "to": 1.24,
+        "seconds": 1.19,
+        "pulses": [
+          [
+            0.14,
+            0.2,
+            0.28
+          ],
+          [
+            0.39,
+            0.43,
+            0.51
+          ],
+          [
+            0.62,
+            0.66,
+            0.74
+          ],
+          [
+            0.77,
+            0.79,
+            0.8
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.06",
+      "speaker": "Sal",
+      "direction": "a groan at a bad card",
+      "detail": "",
+      "manifest": [
+        "voice/F1.06"
+      ],
+      "record": "audio/records/talk.F1.06.md",
+      "sources": [
+        {
+          "take": "F1.06.take1",
+          "row": 827,
+          "planned": 6,
+          "charged": 6,
+          "sent": "[pained] Ugh.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "5e62fe70cbcf1a9528cc7bd9da6b6f5cd6111316",
+          "raw": {
+            "path": "audio/voice/source/F1.06.take1.wav",
+            "blob": "4bd24aeb16236a9be1df8b513a815b9b8cc23530",
+            "bytes": 99884,
+            "sha256": "4a7173c7bfb63ef67b69573a35367d85cf300d0eb496ebe0f5244b77d51ffd27"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.06.wav",
+        "blob": "a977303a9e8fc677d2ff5de362d7f91c21556485",
+        "bytes": 86478,
+        "sha256": "627ab7c99325dfdf06bde0858c4557d5aec8fc3cbf314dddfc4a8ea282bfd3c6",
+        "metaBlob": "e5d6ffcf3e9ef5d3bf64a0d9dc3f299310a643d8",
+        "take": "F1.06.take1",
+        "from": 0.06,
+        "to": 0.96,
+        "seconds": 0.9,
+        "pulses": [
+          [
+            0.07,
+            0.29,
+            0.59
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.07",
+      "speaker": "Sal",
+      "direction": "a loud \"bah\"",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.07.md",
+      "sources": [
+        {
+          "take": "F1.07.take1",
+          "row": 849,
+          "planned": 5,
+          "charged": 5,
+          "sent": "[loud] Bah.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "9bbf7cbf2a78176672947c98275742e423816d09",
+          "raw": {
+            "path": "audio/voice/source/F1.07.take1.wav",
+            "blob": "bd98b10f2585816eb5d9c34562390e3cf85fb8de",
+            "bytes": 107564,
+            "sha256": "d37b70a3e59b407a13bae0c20e92a191cc1b8f710f33ae8c4d6356be63808149"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.07.wav",
+        "blob": "ddb8c4ef70cca05b146efa7fcde177cfb8bc00cf",
+        "bytes": 74958,
+        "sha256": "5f2aa93077b04da938dda4e2c5e02eca4977349cf7aa815b19015214bbdae19d",
+        "metaBlob": "718041c33f8905a642be93aced542ccb5bd6e53f",
+        "take": "F1.07.take1",
+        "from": 0.1,
+        "to": 0.88,
+        "seconds": 0.78,
+        "pulses": [
+          [
+            0.06,
+            0.14,
+            0.56
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.08",
+      "speaker": "Sal",
+      "direction": "a long tired sigh",
+      "detail": "",
+      "manifest": [
+        "voice/F1.08"
+      ],
+      "record": "audio/records/talk.F1.08.md",
+      "sources": [
+        {
+          "take": "F1.08.take1",
+          "row": 828,
+          "planned": 6,
+          "charged": 5,
+          "sent": "[tired] Ahh.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "2b29ef823cdacb2f2b6cca9f9eea02a68b3af576",
+          "raw": {
+            "path": "audio/voice/source/F1.08.take1.wav",
+            "blob": "cc124877f69bf41f136e5c6bd3f66bfcf0d85f47",
+            "bytes": 122924,
+            "sha256": "7447699b2ce9fd26b0e51ffae51814140b9c9ca023029366eccf228965802eca"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.08.wav",
+        "blob": "e65c00b01d71a496eb6e025b708993acca2414d8",
+        "bytes": 107598,
+        "sha256": "bac077013631da162757cb25c5461ec5c9a41355c68ed24a8dc769a230748f4c",
+        "metaBlob": "2eaf83a78fc2fcd2c4eea63f5ecb024d63c4731e",
+        "take": "F1.08.take1",
+        "from": 0.02,
+        "to": 1.14,
+        "seconds": 1.12,
+        "pulses": [
+          [
+            0.09,
+            0.29,
+            0.83
+          ],
+          [
+            0.84,
+            0.85,
+            0.85
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.09",
+      "speaker": "Sal",
+      "direction": "\"ohh\", watching someone else lose",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.09.md",
+      "sources": [
+        {
+          "take": "F1.09.take1",
+          "row": 850,
+          "planned": 6,
+          "charged": 6,
+          "sent": "[amused] Ohh.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "8edaf5b4d67376ef2014147d99123bb9c7bf2cab",
+          "raw": {
+            "path": "audio/voice/source/F1.09.take1.wav",
+            "blob": "851c656dabda0e1badc7be1c4e9be0f450f4be03",
+            "bytes": 115244,
+            "sha256": "74c2d5b19c893ece3c144089796ce9a90af3cf1b41b36762e08a738a45869cde"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.09.wav",
+        "blob": "3c9f811e2b02eb8cdccca0f900a3cf1c00de3034",
+        "bytes": 102798,
+        "sha256": "8e1b0a9a2e8b52e4fea91c3757865547995fc85eeca360aff4953567db43b8c2",
+        "metaBlob": "59e82207ea441786184c33a4383bdfd9e7bf5162",
+        "take": "F1.09.take1",
+        "from": 0,
+        "to": 1.07,
+        "seconds": 1.07,
+        "pulses": [
+          [
+            0.12,
+            0.25,
+            0.29
+          ],
+          [
+            0.35,
+            0.41,
+            0.93
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.10",
+      "speaker": "Sal",
+      "direction": "clearing his throat before a big statement",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.10.md",
+      "sources": [
+        {
+          "take": "F1.10.take1",
+          "row": 854,
+          "planned": 6,
+          "charged": 6,
+          "sent": "[gruff] Ahem.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "da570b8c2f83df3af28929266e8971bfb897b5d4",
+          "raw": {
+            "path": "audio/voice/source/F1.10.take1.wav",
+            "blob": "e7fe3b6be5d022f525914562ec1fa27f4fb486be",
+            "bytes": 92204,
+            "sha256": "d673064da36c002ee9e1ea28f655c0d31192687d60e00470e43a0e307ff3fb50"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.10.wav",
+        "blob": "4edcfc96feaad1a05b9afdbabb672895f23f9815",
+        "bytes": 73998,
+        "sha256": "0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e",
+        "metaBlob": "e2a487664f816a0b9ee32e4cdf263bf466272b54",
+        "take": "F1.10.take1",
+        "from": 0.09,
+        "to": 0.86,
+        "seconds": 0.77,
+        "pulses": [
+          [
+            0.03,
+            0.1,
+            0.12
+          ],
+          [
+            0.12,
+            0.18,
+            0.21
+          ],
+          [
+            0.21,
+            0.28,
+            0.53
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.11",
+      "speaker": "Sal",
+      "direction": "a short smoker's cough",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.11.md",
+      "sources": [
+        {
+          "take": "F1.11.take1",
+          "row": 851,
+          "planned": 7,
+          "charged": 6,
+          "sent": "[hoarse] Ahem.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "f719a185630af7a7225e7aa5d4b33064f49efb00",
+          "raw": {
+            "path": "audio/voice/source/F1.11.take1.wav",
+            "blob": "d5ca0e15928e2ee8d87b59fd41624654100332f6",
+            "bytes": 99884,
+            "sha256": "7a020564d9c3ac9b86ed84bd70cbe1f0d3b31ee443095b8d2514ab1579b71ed1"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.11.wav",
+        "blob": "743367c0dc043e484a1da740ee971449c18dff2d",
+        "bytes": 82638,
+        "sha256": "687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002",
+        "metaBlob": "c828e03cb25a390f37f2bd816b45e47c3066a663",
+        "take": "F1.11.take1",
+        "from": 0.06,
+        "to": 0.92,
+        "seconds": 0.86,
+        "pulses": [
+          [
+            0.04,
+            0.09,
+            0.14
+          ],
+          [
+            0.18,
+            0.31,
+            0.57
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.12",
+      "speaker": "Sal",
+      "direction": "one slow puff and a long breath out",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.12.md",
+      "sources": [
+        {
+          "take": "F1.12.take1",
+          "row": 852,
+          "planned": 6,
+          "charged": 5,
+          "sent": "[slow] Phew.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "2bc9754cc8f6d01a8f6901f83de32eb6288333fd",
+          "raw": {
+            "path": "audio/voice/source/F1.12.take1.wav",
+            "blob": "faf284bd70725d930fa92933ef9565669bb37d05",
+            "bytes": 145964,
+            "sha256": "b1a011dbbd8ece3a7042dc517d47e3ca0aae6cb22fdd3313786a6e3bd5910f96"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.12.wav",
+        "blob": "d2c128b92d1cd98dfbaa5756c48e4d398a5c5b77",
+        "bytes": 125838,
+        "sha256": "5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3",
+        "metaBlob": "4d75cd04e6530abb3abe17fb0c7442f9da82acc5",
+        "take": "F1.12.take1",
+        "from": 0.11,
+        "to": 1.42,
+        "seconds": 1.31,
+        "pulses": [
+          [
+            0.1,
+            0.49,
+            0.92
+          ],
+          [
+            0.94,
+            1,
+            1.01
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.13",
+      "speaker": "Sal",
+      "direction": "three quick puffs",
+      "detail": "his tell when he bluffs",
+      "manifest": [],
+      "record": null,
+      "sources": [],
+      "cut": null,
+      "levelled": []
+    },
+    {
+      "id": "F1.14",
+      "speaker": "Sal",
+      "direction": "a happy \"ahh\" after a drink",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.14.md",
+      "sources": [
+        {
+          "take": "F1.14.take1",
+          "row": 853,
+          "planned": 8,
+          "charged": 7,
+          "sent": "[satisfied] Ahh.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "50a9f4e127a8b39ac9b4671e3631f0b9b24b2214",
+          "raw": {
+            "path": "audio/voice/source/F1.14.take1.wav",
+            "blob": "51f2db423c70c833c915115ed06d5092fbbd7ce9",
+            "bytes": 138284,
+            "sha256": "a25ed15657c02db035acd5fa3e8ea61e1a403e1a0964e070be61693c6c24bc91"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.14.wav",
+        "blob": "e2b5221872e310a6c936d58ebd87665bc82af0ca",
+        "bytes": 117198,
+        "sha256": "80a0c96e8025f6c64797e49f66929972c426d75bec13c188b49fe9afd43fcb83",
+        "metaBlob": "db8eb8b57c07b0684fddabd0571017570563e8c2",
+        "take": "F1.14.take1",
+        "from": 0.12,
+        "to": 1.34,
+        "seconds": 1.22,
+        "pulses": [
+          [
+            0.06,
+            0.2,
+            0.96
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.15",
+      "speaker": "Sal",
+      "direction": "humming a few notes, badly, while he shuffles",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.15.md",
+      "sources": [
+        {
+          "take": "F1.15.take1",
+          "row": 832,
+          "planned": 10,
+          "charged": 9,
+          "sent": "[tuneless] Hmmhmmhmm.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "f251a5688b8ad5b746176fdc54c5b62a4b87b87f",
+          "raw": {
+            "path": "audio/voice/source/F1.15.take1.wav",
+            "blob": "495e828bd6e57843df5e681f349e7d786d5fd459",
+            "bytes": 169004,
+            "sha256": "ea997b2a8a6fd32e1ad236d35c1d47a3eeb4e3c4261a14891d7ddb6387cd0504"
+          },
+          "verdict": "B4285: 2 notes; failed"
+        },
+        {
+          "take": "F1.15.take1.remake",
+          "row": 833,
+          "planned": 8,
+          "charged": 7,
+          "sent": "[idle] Hmmhmmhmm.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "6950e1564e1488916c4b4d70e3a2827815a8a015",
+          "raw": {
+            "path": "audio/voice/source/F1.15.take1.remake.wav",
+            "blob": "572188400f661f8ef30e1a6d7be49aec155ad59b",
+            "bytes": 153644,
+            "sha256": "150f6aa4e0eb92886ba84a5095c640aac80baf564b644d27152fba4af95be080"
+          },
+          "verdict": "B4285: 0 notes; failed"
+        }
+      ],
+      "cut": null,
+      "levelled": []
+    },
+    {
+      "id": "F1.16",
+      "speaker": "Sal",
+      "direction": "a grunt as he leans across the table",
+      "detail": "",
+      "manifest": [
+        "voice/F1.16"
+      ],
+      "record": "audio/records/talk.F1.16.md",
+      "sources": [
+        {
+          "take": "F1.16.take1",
+          "row": 829,
+          "planned": 7,
+          "charged": 6,
+          "sent": "[strained] Mm.",
+          "voice": "KYrdQDcRTyzpYpK3dMOX",
+          "model": "eleven_v4",
+          "receiptBlob": "b9cc44a0b168f28e634334632f07a15d0298d5f9",
+          "raw": {
+            "path": "audio/voice/source/F1.16.take1.wav",
+            "blob": "f71b06fdda680d894328fd05b24b7ab689c06ab3",
+            "bytes": 107564,
+            "sha256": "f25b02d6e066780db5387a51d4de0eb217bbefae8dff20d7cba27bfad70afe16"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.16.wav",
+        "blob": "1c603d9172a79038e33321b8a7233c1ada1eb222",
+        "bytes": 102798,
+        "sha256": "f160289347c9e4b5c095c0aefa1ed67ca346f5a2caeb5c59926430f327eadc2b",
+        "metaBlob": "28397957863a0491599c7f6c74e2edac9b787d1d",
+        "take": "F1.16.take1",
+        "from": 0,
+        "to": 1.07,
+        "seconds": 1.07,
+        "pulses": [
+          [
+            0.08,
+            0.33,
+            0.84
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.17",
+      "speaker": "Vince",
+      "direction": "one breath out through the nose",
+      "detail": "this is Vince laughing",
+      "manifest": [],
+      "record": "audio/records/talk.F1.17.md",
+      "sources": [
+        {
+          "take": "F1.17.take1",
+          "row": 818,
+          "planned": 17,
+          "charged": 16,
+          "sent": "[one breath out through the nose] ...",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "5797ad8039fa4827bdce9036733a9e2a106238be",
+          "raw": {
+            "path": "audio/voice/source/F1.17.take1.wav",
+            "blob": "f4db04751cb821c80bc25990ecf65a7c18aa5de0",
+            "bytes": 215084,
+            "sha256": "a633b7a74aa1937af54e9c926478e795746f136228ad03109163e91899eb579e"
+          },
+          "verdict": ".60 s gap; failed. B2795 half and B4117 first-burst pilot .060–.930 not accepted."
+        },
+        {
+          "take": "F1.17.take1.remake",
+          "row": 823,
+          "planned": 17,
+          "charged": 16,
+          "sent": "[one breath out through the nose] ...",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "c7b246361782135cb7b94f245133bc5d0e63ca1b",
+          "raw": {
+            "path": "audio/voice/source/F1.17.take1.remake.wav",
+            "blob": "64f34e5f0073bec09f145df2c2e90d9f4d10a076",
+            "bytes": 215084,
+            "sha256": "0b9f336f0b8beeab60208362ce8cde66724d307d1c56f0062e38153bdda655ee"
+          },
+          "verdict": ".65 s gap; failed. Repeated historical filler. B4117 .070–.970 pilot not accepted; no transfer between pitch measures."
+        },
+        {
+          "take": "F1.17.take1.third",
+          "row": 837,
+          "planned": 6,
+          "charged": 5,
+          "sent": "[amused] Hm.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "fad055523fa4faaf36a6582c18027dab5753aec9",
+          "raw": {
+            "path": "audio/voice/source/F1.17.take1.third.wav",
+            "blob": "f3662df28bdbccdf7af024de7b92e681084f46d4",
+            "bytes": 92204,
+            "sha256": "24caf1122cae6d6045c880b7ed01e9cdcf7fe3bc764b5ebba4c7cba83d1311f9"
+          },
+          "verdict": ".29 s gap; short bursts 100% vs 15%, failed; not .30 clean."
+        },
+        {
+          "take": "F1.17.take1.fourth",
+          "row": 840,
+          "planned": 6,
+          "charged": 5,
+          "sent": "[faint] Hmm.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "a11d09336d396bc7b3c288ca29b292d25279fd31",
+          "raw": {
+            "path": "audio/voice/source/F1.17.take1.fourth.wav",
+            "blob": "f02290f4a19145c259f7d0a4d61e6531d57eefc7",
+            "bytes": 92204,
+            "sha256": "e03bc85bb6ed7fd042c7a82e04a47d9acbcfdfb5e925d4e41bc648e33471071c"
+          },
+          "verdict": "Stop-start passed, then excluded: 54/149 pitched above 5% (B4697)."
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.17.wav",
+        "blob": "4b15a0902373c09853ede071156439b9d224fc38",
+        "bytes": 83598,
+        "sha256": "8c428abcf2a74695002e4f8a1f5064f850636ec621894822dccd3f2649b58469",
+        "metaBlob": "dd4291221f20e6320ae1d37ba4cc260c2cfd039c",
+        "take": "F1.17.take1.fourth",
+        "from": 0.09,
+        "to": 0.96,
+        "seconds": 0.87,
+        "pulses": [
+          [
+            0.19,
+            0.27,
+            0.47
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.18",
+      "speaker": "Vince",
+      "direction": "\"hm\", flat",
+      "detail": "",
+      "manifest": [
+        "voice/F1.18"
+      ],
+      "record": "audio/records/talk.F1.18.md",
+      "sources": [
+        {
+          "take": "F1.18.take1",
+          "row": 610,
+          "planned": 5,
+          "charged": 4,
+          "sent": "[flat] Hm.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "d3f93db8bafba77e2af4015cf483879b83ab0de3",
+          "raw": {
+            "path": "audio/voice/source/F1.18.take1.wav",
+            "blob": "8e0040c6d3258df2e4dbc7fbceed242f93042928",
+            "bytes": 76844,
+            "sha256": "a4ea4128153d7c5b96ce9b416b2dd4ca1704231d57273c8737da7fddad3e42aa"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.18.wav",
+        "blob": "4e22caea99dc0157df51505c17ce0dc0cb606c1d",
+        "bytes": 73998,
+        "sha256": "c10a3ee0670ce842bc7b71e14d07102078f7062501d41a67b590fc6b70700f95",
+        "metaBlob": "27c4f4fef354ceee3c109405e3c0368825d0ef7c",
+        "take": "F1.18.take1",
+        "from": 0.03,
+        "to": 0.8,
+        "seconds": 0.77,
+        "pulses": [
+          [
+            0.15,
+            0.2,
+            0.37
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.19",
+      "speaker": "Vince",
+      "direction": "\"hm\", interested",
+      "detail": "",
+      "manifest": [
+        "voice/F1.19"
+      ],
+      "record": "audio/records/talk.F1.19.md",
+      "sources": [
+        {
+          "take": "F1.19.take1",
+          "row": 611,
+          "planned": 8,
+          "charged": 7,
+          "sent": "[interested] Hm?",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "896565333b0e36eaf9946ec548cebd1188fcdd9c",
+          "raw": {
+            "path": "audio/voice/source/F1.19.take1.wav",
+            "blob": "4e8286925ea0626939c60dda9a0157b72c1d5dbf",
+            "bytes": 76844,
+            "sha256": "9e62e721effccc6eecc8f796b6ae8195c2c02a8cec2d9fbeed7c54e542462431"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.19.wav",
+        "blob": "bc7bf4188000aad527866ed02968a43e6f488328",
+        "bytes": 69198,
+        "sha256": "c289538f143bf6aec82caaf253d20af54ffb18dcd8b7bb2979c4e6ccede6f6c3",
+        "metaBlob": "4f35106c5b7aedd342c4a8771d75e5a333d07366",
+        "take": "F1.19.take1",
+        "from": 0.04,
+        "to": 0.76,
+        "seconds": 0.72,
+        "pulses": [
+          [
+            0.15,
+            0.4,
+            0.57
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.20",
+      "speaker": "Vince",
+      "direction": "\"mm\", agreeing",
+      "detail": "",
+      "manifest": [
+        "voice/F1.20"
+      ],
+      "record": "audio/records/talk.F1.20.md",
+      "sources": [
+        {
+          "take": "F1.20.take1",
+          "row": 612,
+          "planned": 7,
+          "charged": 6,
+          "sent": "[agreeing] Mm.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "0985b93e2b62f96ec5bc70a1297f0d15a4356da6",
+          "raw": {
+            "path": "audio/voice/source/F1.20.take1.wav",
+            "blob": "986053457cb031358d722a93105c1054cd264549",
+            "bytes": 199724,
+            "sha256": "61f36458c8bc1c3ead680d239354d51d028c0d62926dc166d2a206654f60ef06"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.20.take1.remake",
+          "row": 613,
+          "planned": 7,
+          "charged": 6,
+          "sent": "[agreeing] Mm.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "6bd18289b9b30bae4e36fbc7c3c9b962f880fe1f",
+          "raw": {
+            "path": "audio/voice/source/F1.20.take1.remake.wav",
+            "blob": "e982e7ba148d8142f34d52c462c4f9e5c1fc8a12",
+            "bytes": 99884,
+            "sha256": "db699e55f81e202be7cfda540eeef6b452a9bae0859cb9af9c69bf93b467c5b0"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.20.wav",
+        "blob": "e3a5027fbd6a7941fe08e36490f907e56206b6b9",
+        "bytes": 82638,
+        "sha256": "8d53a4c6f2ee271d4cfbdb33528b54f1a0ab2ffb69a369abb183e05f03cc5d01",
+        "metaBlob": "4e5a063a75c7e3a41630e480489a8812d0818cc5",
+        "take": "F1.20.take1.remake",
+        "from": 0.07,
+        "to": 0.93,
+        "seconds": 0.86,
+        "pulses": [
+          [
+            0.03,
+            0.29,
+            0.59
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.21",
+      "speaker": "Vince",
+      "direction": "a slow breath in through the teeth",
+      "detail": "at somebody's bad beat",
+      "manifest": [],
+      "record": null,
+      "sources": [],
+      "cut": null,
+      "levelled": []
+    },
+    {
+      "id": "F1.22",
+      "speaker": "Vince",
+      "direction": "a short sigh",
+      "detail": "",
+      "manifest": [
+        "voice/F1.22"
+      ],
+      "record": "audio/records/talk.F1.22.md",
+      "sources": [
+        {
+          "take": "F1.22.take1",
+          "row": 614,
+          "planned": 6,
+          "charged": 5,
+          "sent": "[sighs] Hah.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "613724a1d23bc7f2c9480279005028d18f551239",
+          "raw": {
+            "path": "audio/voice/source/F1.22.take1.wav",
+            "blob": "843125d8c10647de41a5591c39f5a845ef86ca35",
+            "bytes": 176684,
+            "sha256": "6cc689226ca3f2d0d770b62aeeacd952b5d05cdd86f72a99cfc75f41ecc28cdb"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.22.take1.remake",
+          "row": 615,
+          "planned": 6,
+          "charged": 5,
+          "sent": "[sighs] Hah.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "10d9d3f20f9db600652695201fb1d00c2108a17d",
+          "raw": {
+            "path": "audio/voice/source/F1.22.take1.remake.wav",
+            "blob": "3222e0618682a3444bc3544ce120796a7202a92e",
+            "bytes": 169004,
+            "sha256": "068f4fce15c7d7f0d4c2e713c9d6c0845e739f3f947bc682486adfa334fb0f70"
+          },
+          "verdict": "historical miss"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.22.wav",
+        "blob": "6f5b2735c8e86745dcaff75e250c8d27b826c512",
+        "bytes": 86478,
+        "sha256": "71baba269698d33f15275cfd060dbf007b7f187f6cfcfde117a03d6ece1b4d1f",
+        "metaBlob": "6296ef8fa7b019a5921ee953555b79828e058364",
+        "take": "F1.22.take1",
+        "from": 0,
+        "to": 0.9,
+        "seconds": 0.9,
+        "pulses": [
+          [
+            0.1,
+            0.2,
+            0.66
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.23",
+      "speaker": "Vince",
+      "direction": "a quiet \"tsk\"",
+      "detail": "",
+      "manifest": [
+        "voice/F1.23"
+      ],
+      "record": "audio/records/talk.F1.23.md",
+      "sources": [
+        {
+          "take": "F1.23.take1",
+          "row": 616,
+          "planned": 6,
+          "charged": 5,
+          "sent": "[quiet] Tsk.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "075573ae190100b808f2a6cbe711d1638732d4e5",
+          "raw": {
+            "path": "audio/voice/source/F1.23.take1.wav",
+            "blob": "d08c96fab88f32d56dd6d442398de7b877f075b3",
+            "bytes": 76844,
+            "sha256": "648a6d25f8567e5aececde5a9e1d0802c88c1c5cdc7b7f6ee2a66a0b43df3fd2"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.23.wav",
+        "blob": "963c3e03c5abb499569d200584708dd873775f2b",
+        "bytes": 58638,
+        "sha256": "23b679b8ce22c0d4cdf18cf3533acedfa27cc152271b94605b8c98b64b6450cb",
+        "metaBlob": "346f2b0168c0aca6db1494256e64b15b470b18f7",
+        "take": "F1.23.take1",
+        "from": 0.12,
+        "to": 0.73,
+        "seconds": 0.61,
+        "pulses": [
+          [
+            0.03,
+            0.1,
+            0.36
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.24",
+      "speaker": "Vince",
+      "direction": "a low \"huh\", surprised",
+      "detail": "",
+      "manifest": [
+        "voice/F1.24"
+      ],
+      "record": "audio/records/talk.F1.24.md",
+      "sources": [
+        {
+          "take": "F1.24.take1",
+          "row": 617,
+          "planned": 8,
+          "charged": 7,
+          "sent": "[surprised] Huh.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "9d7f57ec84eb41d9558c348420f81753b8e5146a",
+          "raw": {
+            "path": "audio/voice/source/F1.24.take1.wav",
+            "blob": "6c9bbf417fd8a35321d44efd34440ada0ad936fa",
+            "bytes": 84524,
+            "sha256": "c0f8b735adeaba8dab0d8739411574d85af83550e2164d6b6c7030f5755089cc"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.24.wav",
+        "blob": "3324112d5fdb349d63c1a7f04263c167732a562f",
+        "bytes": 73998,
+        "sha256": "dc89e2e0f0cdbb5efea5fe2796ccb2889db6324ad6c07a434190d0bbc0c6e74a",
+        "metaBlob": "4e91a545cd5137400123750fc4f47b70285b3ac6",
+        "take": "F1.24.take1",
+        "from": 0.07,
+        "to": 0.84,
+        "seconds": 0.77,
+        "pulses": [
+          [
+            0.13,
+            0.39,
+            0.49
+          ],
+          [
+            0.49,
+            0.53,
+            0.58
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.25",
+      "speaker": "Vince",
+      "direction": "clearing his throat, once",
+      "detail": "a warning",
+      "manifest": [
+        "voice/F1.25"
+      ],
+      "record": "audio/records/talk.F1.25.md",
+      "sources": [
+        {
+          "take": "F1.25.take1",
+          "row": 618,
+          "planned": 10,
+          "charged": 9,
+          "sent": "[clears throat] Ahem.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "81519da51559d4a5ef0c8aa178451de0e2aeb095",
+          "raw": {
+            "path": "audio/voice/source/F1.25.take1.wav",
+            "blob": "a0977d31d640368ebb15cf37c69cbf99ec5fbca7",
+            "bytes": 169004,
+            "sha256": "784f76abfd850af4abd29651d586ca3e2de8186095b20faf5cd0481e8aebfaf8"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.25.take1.remake",
+          "row": 619,
+          "planned": 10,
+          "charged": 9,
+          "sent": "[clears throat] Ahem.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "0d06b687ff618f92f53b5d84d3ee40ac19632e73",
+          "raw": {
+            "path": "audio/voice/source/F1.25.take1.remake.wav",
+            "blob": "30cb451bbff9953592f13e57b04e05a119c4712b",
+            "bytes": 145964,
+            "sha256": "77a51a53aeec73a46f231deb3e3629e0b3a82e0fb8747cd4aedac2e23a0e6049"
+          },
+          "verdict": "historical miss"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.25.wav",
+        "blob": "4f71edf14a9903e38478823dfd3646675b188450",
+        "bytes": 86478,
+        "sha256": "645354767a3a657ff07024220135d7e83271a361af1a6a2d9aeec778e8379e70",
+        "metaBlob": "d7fa829a68a5b2704d8c0815f50eef5b1160e940",
+        "take": "F1.25.take1",
+        "from": 0.76,
+        "to": 1.66,
+        "seconds": 0.9,
+        "pulses": [
+          [
+            0.13,
+            0.2,
+            0.24
+          ],
+          [
+            0.26,
+            0.37,
+            0.6
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.26",
+      "speaker": "Vince",
+      "direction": "a dry scoff",
+      "detail": "",
+      "manifest": [
+        "voice/F1.26"
+      ],
+      "record": "audio/records/talk.F1.26.md",
+      "sources": [
+        {
+          "take": "F1.26.take1",
+          "row": 620,
+          "planned": 6,
+          "charged": 6,
+          "sent": "[scoffs] Hah!",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "738d3f7a19aadcb2dcb85990928a63e2b6332641",
+          "raw": {
+            "path": "audio/voice/source/F1.26.take1.wav",
+            "blob": "1c05cb5330e8f25dbc81e2902aad6c55c6e97dd8",
+            "bytes": 122924,
+            "sha256": "37aa45ce77ab7f33d5b01e07dbe9251db2fe66999aeebff4dcde01128e9a0dfc"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.26.take1.remake",
+          "row": 621,
+          "planned": 6,
+          "charged": 6,
+          "sent": "[scoffs] Hah!",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "fac4abeec8ea05424e550a753ae8c726053d6174",
+          "raw": {
+            "path": "audio/voice/source/F1.26.take1.remake.wav",
+            "blob": "2a6f1d9e721d18fb5cf506b6c306c0bcb4d86e2f",
+            "bytes": 122924,
+            "sha256": "52c857e5ab44c545b6017884928f9a7f5fd6794bba1a85a5e8fc8f61691df30a"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.26.take1.third",
+          "row": 693,
+          "planned": 5,
+          "charged": 4,
+          "sent": "[dry] Hah!",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "fd7c7c3cd0ceba3766eccf647bbdbb62ec631618",
+          "raw": {
+            "path": "audio/voice/source/F1.26.take1.third.wav",
+            "blob": "64812f6b4c624385c81b6f59c85af2af552781c8",
+            "bytes": 84524,
+            "sha256": "c152c971f42973db9f284c4a9180448c149883cd5cbf0707051ef2a0ab3e2dbf"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.26.wav",
+        "blob": "5bbcc2c9e971f8ec585e2aab23bfec6db2c5deb7",
+        "bytes": 56718,
+        "sha256": "5d8a26c38b8ccf8d15f15518881e28cba2bdc9f88df60d34f5984a9222b0a943",
+        "metaBlob": "6cdbd0500aa424782da92bb85c67d7a0c4f0ace1",
+        "take": "F1.26.take1.third",
+        "from": 0.05,
+        "to": 0.64,
+        "seconds": 0.59,
+        "pulses": [
+          [
+            0.25,
+            0.36,
+            0.42
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": [
+        {
+          "path": "audio/voice/cuts/levelled/F1.26.wav",
+          "blob": "3b162f004cb8f921f4ac5c80e67f79714d13b7ca",
+          "bytes": 56684,
+          "sha256": "77180f18f5a8f84970e96423a523cc33adb9fde5812be6eb46b3fbc644942b1b"
+        }
+      ]
+    },
+    {
+      "id": "F1.27",
+      "speaker": "Vince",
+      "direction": "a long slow breath out",
+      "detail": "the kid has started a story",
+      "manifest": [
+        "voice/F1.27"
+      ],
+      "record": "audio/records/talk.F1.27.md",
+      "sources": [
+        {
+          "take": "F1.27.take1",
+          "row": 622,
+          "planned": 7,
+          "charged": 6,
+          "sent": "[exhales] Hah.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "bfd0547bfa87bda3b5626c943daedfba2d8decd4",
+          "raw": {
+            "path": "audio/voice/source/F1.27.take1.wav",
+            "blob": "00dc63fe6e7f01cd97dc1773eaa46dca948d8b01",
+            "bytes": 169004,
+            "sha256": "b2e6466737e03d731b39e709c36ccbdd5c26ca4d4cef601352610a766777744d"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.27.take1.remake",
+          "row": 623,
+          "planned": 7,
+          "charged": 6,
+          "sent": "[exhales] Hah.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "6a6276563cc426a805c5333555071f58d5867808",
+          "raw": {
+            "path": "audio/voice/source/F1.27.take1.remake.wav",
+            "blob": "6b84a904ff4c542e0269ac8be2f0e29781334613",
+            "bytes": 161324,
+            "sha256": "79da10bb6f6f1ddf83b568fcc7ba8b1887e3c1227860d94eb1f4de7f0d8e284e"
+          },
+          "verdict": "historical miss"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.27.wav",
+        "blob": "eb34e6bdf9f233beda406d46c5cf5bfc9f5f6de8",
+        "bytes": 82638,
+        "sha256": "bda742b6ce5f64e3a68cd35055b3ad3f72396fe0bad37771c8b3e6ba4232fe26",
+        "metaBlob": "cda94324f9b064f00749e453b19d7d45f4a8d5fd",
+        "take": "F1.27.take1",
+        "from": 0,
+        "to": 0.86,
+        "seconds": 0.86,
+        "pulses": [
+          [
+            0.08,
+            0.29,
+            0.69
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.28",
+      "speaker": "Vince",
+      "direction": "the toothpick clicking against his teeth",
+      "detail": "",
+      "manifest": [],
+      "record": null,
+      "sources": [],
+      "cut": null,
+      "levelled": []
+    },
+    {
+      "id": "F1.29",
+      "speaker": "Vince",
+      "direction": "a small grunt as he pushes money in",
+      "detail": "",
+      "manifest": [
+        "voice/F1.29"
+      ],
+      "record": "audio/records/talk.F1.29.md",
+      "sources": [
+        {
+          "take": "F1.29.take1",
+          "row": 624,
+          "planned": 6,
+          "charged": 6,
+          "sent": "[grunts] Ugh.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "7b95f16cfb72055220e980281d6f722ea9e812a0",
+          "raw": {
+            "path": "audio/voice/source/F1.29.take1.wav",
+            "blob": "e931946c33970dfd1f262a947e2503614e5a5747",
+            "bytes": 199724,
+            "sha256": "94b086535d17c26cecf37ed8183ea0ac49128bcb5a30141450a149b1f5c7cdd6"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.29.take1.remake",
+          "row": 625,
+          "planned": 6,
+          "charged": 6,
+          "sent": "[grunts] Ugh.",
+          "voice": "C9irrDLknTy8Zt3d9QPK",
+          "model": "eleven_v4",
+          "receiptBlob": "9060cd143bf63f512ae158a832dfa2123d90f87b",
+          "raw": {
+            "path": "audio/voice/source/F1.29.take1.remake.wav",
+            "blob": "f3b79ec28d29514971799556975211d1688edd1c",
+            "bytes": 207404,
+            "sha256": "b2609ba5eff243fd60d74ba5149da8299d6eb1a50d715e32c966fbe0c3b43342"
+          },
+          "verdict": "historical miss"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.29.wav",
+        "blob": "58a62b09954d9bd0402bd0585d7c56c0a0f80385",
+        "bytes": 97038,
+        "sha256": "47ca2fadc2d55f2a790ae8ec5ead205e8ec6672cfcddbcd9fba8763b0b665bdf",
+        "metaBlob": "bf77fa8db263692eae67e5ef574f5f20f139031e",
+        "take": "F1.29.take1",
+        "from": 0.91,
+        "to": 1.92,
+        "seconds": 1.01,
+        "pulses": [
+          [
+            0.22,
+            0.37,
+            0.7
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": [
+        {
+          "path": "audio/voice/cuts/levelled/F1.29.wav",
+          "blob": "66926412c8b3c3a8e6fefe229ef125c91b97cd1b",
+          "bytes": 97004,
+          "sha256": "a0b33b6d8554dc7f1c1a23fef2327323a07e6633b1fcda8a11b12b5151d63c5c"
+        }
+      ]
+    },
+    {
+      "id": "F1.30",
+      "speaker": "Vince",
+      "direction": "a sip and a quiet swallow",
+      "detail": "",
+      "manifest": [],
+      "record": null,
+      "sources": [],
+      "cut": null,
+      "levelled": []
+    },
+    {
+      "id": "F1.31",
+      "speaker": "Donnie",
+      "direction": "a quick giggle",
+      "detail": "",
+      "manifest": [
+        "voice/F1.31"
+      ],
+      "record": "audio/records/talk.F1.31.md",
+      "sources": [
+        {
+          "take": "F1.31.take1",
+          "row": 487,
+          "planned": 24,
+          "charged": 24,
+          "sent": "[a quick giggle, light, it slips out of him] Hehehehe!",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "6a57a881035244555030036cd193a13c97ed4b61",
+          "raw": {
+            "path": "audio/voice/source/F1.31.take1.wav",
+            "blob": "b9059427e5431092890b78155d647a7a4ec83a8e",
+            "bytes": 384044,
+            "sha256": "e5b3fe15fe561b49e721a71e1d066a5a8e55498fd4f0694f9f6faa6264fd890e"
+          },
+          "verdict": "historical miss"
+        },
+        {
+          "take": "F1.31.take1.remake",
+          "row": 509,
+          "planned": 9,
+          "charged": 8,
+          "sent": "[giggles] Hehehehe!",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "154bd72a8194fe42911cbf9edd8aa7de3b7ea4d2",
+          "raw": {
+            "path": "audio/voice/source/F1.31.take1.remake.wav",
+            "blob": "50f8f9cc208e7117a7c1e0deda1362b31a008efc",
+            "bytes": 215084,
+            "sha256": "83ccfb1a2ed9df8a8387ebb24c0eccff043ff88b8ec51672ff53dbbcbb73490f"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.31.wav",
+        "blob": "983eb6ee805c5b82a949b21192757b869401d3da",
+        "bytes": 198798,
+        "sha256": "7e06ac7814817052f709ef44ebf8579b4584dab76c822eb7887704e95704beea",
+        "metaBlob": "6a9829756687fed438726919b62cbafa4c0b9956",
+        "take": "F1.31.take1.remake",
+        "from": 0.01,
+        "to": 2.08,
+        "seconds": 2.07,
+        "pulses": [
+          [
+            0.12,
+            0.17,
+            0.2
+          ],
+          [
+            0.23,
+            0.27,
+            0.3
+          ],
+          [
+            0.38,
+            0.42,
+            0.46
+          ],
+          [
+            0.55,
+            0.59,
+            0.63
+          ],
+          [
+            0.72,
+            0.76,
+            0.89
+          ],
+          [
+            0.93,
+            1.13,
+            1.18
+          ],
+          [
+            1.26,
+            1.3,
+            1.34
+          ],
+          [
+            1.44,
+            1.49,
+            1.53
+          ],
+          [
+            1.63,
+            1.69,
+            1.72
+          ],
+          [
+            1.84,
+            1.91,
+            1.93
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.32",
+      "speaker": "Donnie",
+      "direction": "a big open laugh",
+      "detail": "",
+      "manifest": [
+        "voice/F1.32"
+      ],
+      "record": "audio/records/talk.F1.32.md",
+      "sources": [
+        {
+          "take": "F1.32.take1",
+          "row": 488,
+          "planned": 25,
+          "charged": 25,
+          "sent": "[a big open laugh, loud, head thrown back] Hahahahahaha!",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "2e6cbf91b539ec0cc0a1e404d2e18233b077a47c",
+          "raw": {
+            "path": "audio/voice/source/F1.32.take1.wav",
+            "blob": "6004254282cba7e10ef9d3148f5f8efd21783c42",
+            "bytes": 622124,
+            "sha256": "dd728a387e5f1f86e428fb259db2890619216469a1b93edfef9e602da4b633e9"
+          },
+          "verdict": "historical miss"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.32.wav",
+        "blob": "2be2e4faa9575b9f0fde84aa45bc4582470dabde",
+        "bytes": 622158,
+        "sha256": "81af51115c91330351efb0da09b33b6b29167060de51316d27dc8b880506e819",
+        "metaBlob": "16f6fa921c55b3ab9b12a8806a7b3d3f2852b810",
+        "take": "F1.32.take1",
+        "from": 0,
+        "to": 6.48,
+        "seconds": 6.48,
+        "pulses": [
+          [
+            0.07,
+            0.29,
+            0.44
+          ],
+          [
+            0.44,
+            0.56,
+            0.61
+          ],
+          [
+            0.71,
+            0.83,
+            0.86
+          ],
+          [
+            0.99,
+            1.11,
+            1.52
+          ],
+          [
+            1.79,
+            2.19,
+            2.29
+          ],
+          [
+            2.36,
+            2.51,
+            2.55
+          ],
+          [
+            2.67,
+            2.8,
+            2.87
+          ],
+          [
+            3,
+            3.08,
+            3.72
+          ],
+          [
+            4,
+            4.29,
+            4.39
+          ],
+          [
+            4.43,
+            4.57,
+            4.62
+          ],
+          [
+            4.69,
+            4.83,
+            4.87
+          ],
+          [
+            4.95,
+            5.08,
+            5.12
+          ],
+          [
+            5.21,
+            5.34,
+            5.38
+          ],
+          [
+            5.47,
+            5.65,
+            6.12
+          ]
+        ],
+        "bursts": 4,
+        "stopStart": false
+      },
+      "levelled": [
+        {
+          "path": "audio/voice/cuts/levelled/F1.32.wav",
+          "blob": "97b1ba05ca2397d1509433409892d641d8e32549",
+          "bytes": 622124,
+          "sha256": "a805e9c38c643c72e34aa73d443e2069329ae0de16aa040b328c6aca0bce334e"
+        }
+      ]
+    },
+    {
+      "id": "F1.33",
+      "speaker": "Donnie",
+      "direction": "laughing so hard he cannot finish the sentence",
+      "detail": "",
+      "manifest": [
+        "voice/F1.33"
+      ],
+      "record": "audio/records/talk.F1.33.md",
+      "sources": [
+        {
+          "take": "F1.33.take1",
+          "row": 489,
+          "planned": 37,
+          "charged": 36,
+          "sent": "[laughing hard, breathless, cannot stop, cannot get a word out] Ahahahahahahahaha!",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "f2dd1e1cec499f691586928574c93d568281db62",
+          "raw": {
+            "path": "audio/voice/source/F1.33.take1.wav",
+            "blob": "1b2201c2bc49266ca0e97ec6ddee84ccb28e8832",
+            "bytes": 783404,
+            "sha256": "cc6e67009edbdc6ceea5a6cd2100fa5f7212ee4e27e42bcdff7ef4b9fb19030c"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.33.wav",
+        "blob": "b25e4f6230fcabea534c6c3ba5cb36e816217ec4",
+        "bytes": 761358,
+        "sha256": "ff4c45fc4483e329ec641c1ef20139fa80e1728f1937a3bd0a8e716dfb3f0888",
+        "metaBlob": "efa0301c1a092dc414201c9e2d14c11c117614e2",
+        "take": "F1.33.take1",
+        "from": 0,
+        "to": 7.93,
+        "seconds": 7.93,
+        "pulses": [
+          [
+            0.23,
+            0.26,
+            0.29
+          ],
+          [
+            0.32,
+            0.39,
+            0.44
+          ],
+          [
+            0.51,
+            0.57,
+            0.64
+          ],
+          [
+            0.74,
+            0.82,
+            0.86
+          ],
+          [
+            0.96,
+            1.05,
+            1.08
+          ],
+          [
+            1.18,
+            1.36,
+            1.4
+          ],
+          [
+            1.42,
+            1.56,
+            1.71
+          ],
+          [
+            1.71,
+            1.76,
+            1.94
+          ],
+          [
+            1.97,
+            2.03,
+            2.11
+          ],
+          [
+            2.21,
+            2.3,
+            2.34
+          ],
+          [
+            2.41,
+            2.55,
+            2.58
+          ],
+          [
+            2.59,
+            2.7,
+            2.89
+          ],
+          [
+            2.89,
+            2.95,
+            3.08
+          ],
+          [
+            3.16,
+            3.26,
+            3.31
+          ],
+          [
+            3.4,
+            3.52,
+            3.55
+          ],
+          [
+            3.63,
+            3.82,
+            3.84
+          ],
+          [
+            3.86,
+            4.03,
+            4.12
+          ],
+          [
+            4.12,
+            4.24,
+            4.42
+          ],
+          [
+            4.43,
+            4.49,
+            4.58
+          ],
+          [
+            4.68,
+            4.79,
+            4.83
+          ],
+          [
+            4.9,
+            5.08,
+            5.11
+          ],
+          [
+            5.13,
+            5.3,
+            5.45
+          ],
+          [
+            5.45,
+            5.51,
+            5.69
+          ],
+          [
+            5.71,
+            5.76,
+            5.86
+          ],
+          [
+            5.95,
+            6.06,
+            6.1
+          ],
+          [
+            6.19,
+            6.3,
+            6.34
+          ],
+          [
+            6.43,
+            6.55,
+            6.58
+          ],
+          [
+            6.68,
+            6.79,
+            6.83
+          ],
+          [
+            6.93,
+            7.05,
+            7.08
+          ],
+          [
+            7.2,
+            7.3,
+            7.32
+          ],
+          [
+            7.47,
+            7.53,
+            7.56
+          ],
+          [
+            7.74,
+            7.78,
+            7.8
+          ]
+        ],
+        "bursts": 2,
+        "stopStart": null
+      },
+      "levelled": [
+        {
+          "path": "audio/voice/cuts/levelled/F1.33.wav",
+          "blob": "0abc3b9df6744012ec3cd90c27f04fbda9c9e720",
+          "bytes": 761324,
+          "sha256": "fe7d0f4d0615e2bbf3d448bae1ea01489e348f408a14e69955c7f8fe9da16161"
+        }
+      ]
+    },
+    {
+      "id": "F1.34",
+      "speaker": "Donnie",
+      "direction": "a nervous laugh",
+      "detail": "the sound of his bluff",
+      "manifest": [
+        "voice/F1.34"
+      ],
+      "record": "audio/records/talk.F1.34.md",
+      "sources": [
+        {
+          "take": "F1.34.take1",
+          "row": 490,
+          "planned": 22,
+          "charged": 21,
+          "sent": "[a nervous laugh, thin and too quick] Ahehehehe.",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "61f8055309416caaee6d397344f59f73afb24af3",
+          "raw": {
+            "path": "audio/voice/source/F1.34.take1.wav",
+            "blob": "d62b8889ee6a6cc1de09f3af5596a4521914d6f3",
+            "bytes": 222764,
+            "sha256": "23b034861e752428290dcd45e4e3f9c0cadae33e884a6c088af1a62e4ccc8747"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.34.wav",
+        "blob": "22cc9d92e16f2dabc1047fd0dbb4099d6ff2c464",
+        "bytes": 209358,
+        "sha256": "182726d566eedae867ed8415cf025eeccaf2d4c94db943d09a10e9c9c4e1c975",
+        "metaBlob": "d4fef3e04772753fcc080ba0047c743100762091",
+        "take": "F1.34.take1",
+        "from": 0,
+        "to": 2.18,
+        "seconds": 2.18,
+        "pulses": [
+          [
+            0.02,
+            0.07,
+            0.23
+          ],
+          [
+            0.23,
+            0.28,
+            0.32
+          ],
+          [
+            0.39,
+            0.43,
+            0.48
+          ],
+          [
+            0.55,
+            0.62,
+            0.77
+          ],
+          [
+            0.82,
+            1.16,
+            1.28
+          ],
+          [
+            1.28,
+            1.35,
+            1.42
+          ],
+          [
+            1.44,
+            1.5,
+            1.55
+          ],
+          [
+            1.61,
+            1.65,
+            1.71
+          ],
+          [
+            1.78,
+            1.85,
+            1.88
+          ],
+          [
+            1.97,
+            2.04,
+            2.06
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": null
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.35",
+      "speaker": "Donnie",
+      "direction": "a snort in the middle of a laugh",
+      "detail": "",
+      "manifest": [
+        "voice/F1.35"
+      ],
+      "record": "audio/records/talk.F1.35.md",
+      "sources": [
+        {
+          "take": "F1.35.take1",
+          "row": 491,
+          "planned": 37,
+          "charged": 37,
+          "sent": "[laughing, with a snort through the nose in the middle] Hahahaha [snorts] hahahaha!",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "fb59f62e78b529db7ad2e1788997265ce2ee99f7",
+          "raw": {
+            "path": "audio/voice/source/F1.35.take1.wav",
+            "blob": "e847d8b32e1ff3adb83af53fe3339b958a314027",
+            "bytes": 545324,
+            "sha256": "a42d7b25fa0f5c1c90d68ddbb34c78b438246cb32e89fa21c346305825da92c1"
+          },
+          "verdict": "historical miss"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.35.wav",
+        "blob": "00cf147c899f6503ebe792bddd964b3b8f863548",
+        "bytes": 545358,
+        "sha256": "4227f2cb1774987b2b6837fad99db84b408fc1e1b2a06acca1d68369c92b829c",
+        "metaBlob": "934307f8b0fda9737d06908fdf6c2aebaa5c68fb",
+        "take": "F1.35.take1",
+        "from": 0,
+        "to": 5.68,
+        "seconds": 5.68,
+        "pulses": [
+          [
+            0.11,
+            0.16,
+            0.18
+          ],
+          [
+            0.2,
+            0.24,
+            0.34
+          ],
+          [
+            0.34,
+            0.41,
+            0.52
+          ],
+          [
+            0.54,
+            0.63,
+            0.67
+          ],
+          [
+            0.79,
+            0.89,
+            0.92
+          ],
+          [
+            1.07,
+            1.18,
+            1.27
+          ],
+          [
+            1.45,
+            1.47,
+            1.49
+          ],
+          [
+            1.5,
+            1.65,
+            1.74
+          ],
+          [
+            1.77,
+            1.84,
+            1.88
+          ],
+          [
+            1.96,
+            2.03,
+            2.07
+          ],
+          [
+            2.16,
+            2.25,
+            2.28
+          ],
+          [
+            2.66,
+            2.85,
+            2.97
+          ],
+          [
+            2.99,
+            3.08,
+            3.13
+          ],
+          [
+            3.2,
+            3.32,
+            3.36
+          ],
+          [
+            3.44,
+            3.56,
+            3.59
+          ],
+          [
+            3.7,
+            3.81,
+            3.87
+          ],
+          [
+            3.94,
+            4.01,
+            4.1
+          ],
+          [
+            4.25,
+            4.48,
+            4.58
+          ],
+          [
+            4.59,
+            4.67,
+            4.72
+          ],
+          [
+            4.8,
+            4.87,
+            4.92
+          ],
+          [
+            5.01,
+            5.13,
+            5.16
+          ],
+          [
+            5.28,
+            5.31,
+            5.33
+          ],
+          [
+            5.35,
+            5.38,
+            5.41
+          ]
+        ],
+        "bursts": 5,
+        "stopStart": false
+      },
+      "levelled": [
+        {
+          "path": "audio/voice/cuts/levelled/F1.35.wav",
+          "blob": "5677152cfb380711079bb9fc9862fe0d610dd050",
+          "bytes": 545324,
+          "sha256": "da46172bb9fe27d67830272c5e7911a0ba5c5b71ff3ff582aaf94b610d6cabcd"
+        }
+      ]
+    },
+    {
+      "id": "F1.36",
+      "speaker": "Donnie",
+      "direction": "a long \"ohhh\", watching a big pot go",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.36.md",
+      "sources": [
+        {
+          "take": "F1.36.take1",
+          "row": 844,
+          "planned": 6,
+          "charged": 5,
+          "sent": "[awed] Ohhh.",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "5d8fb70eb0f273921472fe4a5a3a985be1f4e147",
+          "raw": {
+            "path": "audio/voice/source/F1.36.take1.wav",
+            "blob": "22356de447e7e5d4aca7d38a3eacfa0d39ddc596",
+            "bytes": 153644,
+            "sha256": "fd70595118dbf3a8e29437b9719f28a4968f88db5312e865fd3f8130ba591b79"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.36.wav",
+        "blob": "84bde0c60f9d34940c9e677240c9ae55798d9b7f",
+        "bytes": 132558,
+        "sha256": "351596ebc6eda64f077bd13a2e125a6452b6a1a625a1f4323ab9cbdb1a36f46d",
+        "metaBlob": "7893e3efe7f22102b9185029f6d4cc2b9c5e2a42",
+        "take": "F1.36.take1",
+        "from": 0.05,
+        "to": 1.43,
+        "seconds": 1.38,
+        "pulses": [
+          [
+            0.11,
+            0.55,
+            1.07
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.37",
+      "speaker": "Donnie",
+      "direction": "\"ooh\", wincing",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.37.md",
+      "sources": [
+        {
+          "take": "F1.37.take1",
+          "row": 845,
+          "planned": 7,
+          "charged": 6,
+          "sent": "[wincing] Ooh.",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "81e68cc370b10bf73a49583680335d401cce5e0e",
+          "raw": {
+            "path": "audio/voice/source/F1.37.take1.wav",
+            "blob": "ec2c7ec462040620ffcdbe0fae4ce62c6e46021e",
+            "bytes": 130604,
+            "sha256": "46632a4e58e5b1a832652d48ae0b80fa5f590aaf8e53144f780ae5723c2cb5dc"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.37.wav",
+        "blob": "65bc953e115fecda1a35543188389dbaee056608",
+        "bytes": 119118,
+        "sha256": "fec16fae138b8f0ae22a34573070259c0bb1fc46e176406e33d9d12c6a9c45a1",
+        "metaBlob": "4080d92eea2a001c5975642047a54430321c5f37",
+        "take": "F1.37.take1",
+        "from": 0.04,
+        "to": 1.28,
+        "seconds": 1.24,
+        "pulses": [
+          [
+            0.09,
+            0.4,
+            0.97
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.38",
+      "speaker": "Donnie",
+      "direction": "a low whistle, impressed",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.38.md",
+      "sources": [
+        {
+          "take": "F1.38.take1",
+          "row": 846,
+          "planned": 8,
+          "charged": 7,
+          "sent": "[impressed] Whew.",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "1d10585bf92ce1a95c3297031970848be9761d12",
+          "raw": {
+            "path": "audio/voice/source/F1.38.take1.wav",
+            "blob": "208a3af2061e5dbf1dd1f4889d826a41a1f01693",
+            "bytes": 99884,
+            "sha256": "be3b6bfbf4f9ae27e42b46c4eed869e2f1256b4ee5f716147e09fd6b507c4469"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.38.wav",
+        "blob": "330513e04e7c621c4868e2baca7cbe7461b400a7",
+        "bytes": 96078,
+        "sha256": "d1e589c1167d1797fe06aa78aab68f30e5740c092823a0bf1ee28bd449aaab33",
+        "metaBlob": "8e2a792472e331bed45a26aaff02057bb9ba8a4f",
+        "take": "F1.38.take1",
+        "from": 0.03,
+        "to": 1.03,
+        "seconds": 1,
+        "pulses": [
+          [
+            0.1,
+            0.42,
+            0.74
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.39",
+      "speaker": "Donnie",
+      "direction": "whistling a tune, off key",
+      "detail": "",
+      "manifest": [],
+      "record": null,
+      "sources": [],
+      "cut": null,
+      "levelled": []
+    },
+    {
+      "id": "F1.40",
+      "speaker": "Donnie",
+      "direction": "humming along with the radio",
+      "detail": "",
+      "manifest": [],
+      "record": null,
+      "sources": [],
+      "cut": null,
+      "levelled": []
+    },
+    {
+      "id": "F1.41",
+      "speaker": "Donnie",
+      "direction": "a groan with his head on the table",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.41.md",
+      "sources": [
+        {
+          "take": "F1.41.take1",
+          "row": 847,
+          "planned": 7,
+          "charged": 6,
+          "sent": "[muffled] Ugh.",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "12e65cd872b2974f8327cad3791c95388eafcdd5",
+          "raw": {
+            "path": "audio/voice/source/F1.41.take1.wav",
+            "blob": "d501b4e8d8b6022efce4c78a04203a82ce4cf2ac",
+            "bytes": 207404,
+            "sha256": "f37cb4d355ed87db58fdad38d6dbe5230dc247c5e5783ee1f2a71f0d29e45db4"
+          },
+          "verdict": "Failed stop-start; B16882 isolates not eligible."
+        },
+        {
+          "take": "F1.41.take1.remake",
+          "row": 856,
+          "planned": 7,
+          "charged": 7,
+          "sent": "[defeated] Ugh.",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "f5697954a7bee8d6730f2525352c0b2c4adffd04",
+          "raw": {
+            "path": "audio/voice/source/F1.41.take1.remake.wav",
+            "blob": "ca8bf575a50d869c415ae81c61aa2f3d237ce459",
+            "bytes": 99884,
+            "sha256": "c50dcc601e22fe9f93a01cc0a4da1b6e52a8232601d594409e318930c191178e"
+          },
+          "verdict": "Retained alternate, not exposed by Status 1171."
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.41.wav",
+        "blob": "ed6e47706ee9b5f0d6286178093558ae674bc246",
+        "bytes": 89358,
+        "sha256": "6fb845fbb90b5514b9015db7360780641742ef8565f13763ac561dc93ab0f31c",
+        "metaBlob": "253ce744242bcb1a7ac5aaed95c063cba8bb1766",
+        "take": "F1.41.take1.remake",
+        "from": 0.08,
+        "to": 1.01,
+        "seconds": 0.93,
+        "pulses": [
+          [
+            0.04,
+            0.26,
+            0.66
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.42",
+      "speaker": "Donnie",
+      "direction": "a gasp",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.42.md",
+      "sources": [
+        {
+          "take": "F1.42.take1",
+          "row": 848,
+          "planned": 7,
+          "charged": 6,
+          "sent": "[startled] Ah.",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "70dda706f853ef16fbdc3d9b4f132bac4cbd3d94",
+          "raw": {
+            "path": "audio/voice/source/F1.42.take1.wav",
+            "blob": "8a44b0f494e04ceba4f7b6f9a2f4ffe0d7e4988f",
+            "bytes": 69164,
+            "sha256": "e32681a98c91007f74bcbfd1118c7e6d7aa1d5df85ec95a63927290fc7f075de"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.42.wav",
+        "blob": "8c31a5c9a8736c5c8732641992011b2f7f7436e4",
+        "bytes": 61518,
+        "sha256": "31efaec715e9c6b0e0cd822d6a582b50486fd0928ac1097b3390ad338a01f095",
+        "metaBlob": "e1419ecb16724e1a7336b11c8d8bb5c5cef58677",
+        "take": "F1.42.take1",
+        "from": 0.08,
+        "to": 0.72,
+        "seconds": 0.64,
+        "pulses": [
+          [
+            0.04,
+            0.22,
+            0.33
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.43",
+      "speaker": "Donnie",
+      "direction": "\"pff\"",
+      "detail": "",
+      "manifest": [],
+      "record": "audio/records/talk.F1.43.md",
+      "sources": [
+        {
+          "take": "F1.43.take1",
+          "row": 843,
+          "planned": 8,
+          "charged": 8,
+          "sent": "[dismissive] Pfft.",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "6c8237d67b3a3c82d6f76aa4444ac4c8da7a5585",
+          "raw": {
+            "path": "audio/voice/source/F1.43.take1.wav",
+            "blob": "8e0a053e6690c5efb0c49a1a74b4972730070e5e",
+            "bytes": 84524,
+            "sha256": "f451d2f8227cd0e6eace24640ca8ca0422a054ce42ef3590ed410e965332c697"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.43.wav",
+        "blob": "764227f0c3571ff0ed3bd3fe7f87ba6e24cf94eb",
+        "bytes": 60558,
+        "sha256": "a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74",
+        "metaBlob": "02d020bbbbaffd6d2951a5cdb1f1a68e2af9d466",
+        "take": "F1.43.take1",
+        "from": 0.1,
+        "to": 0.73,
+        "seconds": 0.63,
+        "pulses": [
+          [
+            0.02,
+            0.08,
+            0.44
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.44",
+      "speaker": "Donnie",
+      "direction": "drumming on the table with two fingers",
+      "detail": "",
+      "manifest": [],
+      "record": null,
+      "sources": [],
+      "cut": null,
+      "levelled": []
+    },
+    {
+      "id": "F1.45",
+      "speaker": "Donnie",
+      "direction": "a happy sigh",
+      "detail": "",
+      "manifest": [
+        "voice/F1.45"
+      ],
+      "record": "audio/records/talk.F1.45.md",
+      "sources": [
+        {
+          "take": "F1.45.take1",
+          "row": 830,
+          "planned": 6,
+          "charged": 5,
+          "sent": "[happy] Ahh.",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "e7f685d0bfb3045ddab5c6b227252921c378f60a",
+          "raw": {
+            "path": "audio/voice/source/F1.45.take1.wav",
+            "blob": "877de41a33d51084d99b4cd869750b1eff96b788",
+            "bytes": 122924,
+            "sha256": "30f1fe1d50dc13b50e028c243e4c0eb0dd1bb4cbe296e04ca0ea8eb6897283b2"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.45.wav",
+        "blob": "a02aff3fcc9e60a4b0aa08eeddcbf0cca55a3599",
+        "bytes": 106638,
+        "sha256": "68533772476f37f4f196505c99f7878a086fee709cce6501e243f2af383e631d",
+        "metaBlob": "b45d325754e4d63dc38b427147eeed594b069325",
+        "take": "F1.45.take1",
+        "from": 0.03,
+        "to": 1.14,
+        "seconds": 1.11,
+        "pulses": [
+          [
+            0.08,
+            0.22,
+            0.87
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    },
+    {
+      "id": "F1.46",
+      "speaker": "Donnie",
+      "direction": "a yawn he tries to hide",
+      "detail": "late",
+      "manifest": [],
+      "record": "audio/records/talk.F1.46.md",
+      "sources": [
+        {
+          "take": "F1.46.take1",
+          "row": 855,
+          "planned": 6,
+          "charged": 6,
+          "sent": "[sleepy] Ahh.",
+          "voice": "WnFy9dfFzwMz87nythQR",
+          "model": "eleven_v4",
+          "receiptBlob": "a121c84c89ab4eea5689ed44be4dfb0e8587fb1d",
+          "raw": {
+            "path": "audio/voice/source/F1.46.take1.wav",
+            "blob": "75b3487dded419a8f6e9f3011a7c523cfb6b2bcf",
+            "bytes": 145964,
+            "sha256": "08b4bbafc18df98cb73d4799752f330218f7b9e4697958bda896ea9a577e614a"
+          },
+          "verdict": "see receipt"
+        }
+      ],
+      "cut": {
+        "path": "audio/voice/cuts/F1.46.wav",
+        "blob": "94ab7163b789381c3564fa4b25b6469b1d1d1cc1",
+        "bytes": 136398,
+        "sha256": "67e17a949cbe157ea525754df2a9c9578be25dde7d5f673ec412abefef685f11",
+        "metaBlob": "bbeb957f11c409b9a95f57e7917387063fa4f4bb",
+        "take": "F1.46.take1",
+        "from": 0.04,
+        "to": 1.46,
+        "seconds": 1.42,
+        "pulses": [
+          [
+            0.15,
+            0.42,
+            1.08
+          ]
+        ],
+        "bursts": 1,
+        "stopStart": false
+      },
+      "levelled": []
+    }
+  ]
+}
