@@ -1,0 +1,18 @@
+# B15352 — controller approach, not a night replay
+
+X 39a6153eb82cbdbd89e0dfbcfd0e8b23f7c702eb. [B15333 milestones](https://github.com/BrandonChurch93/VR-Poker/blob/0babda707c6288c179dd76889d2da5192118e64a/deliver/looks/B15333/README.md#L9) show Help still open at 5604 and closed by 5720 (helpAt 5691, clear 5696), BEFORE the planned hold. [Commands](https://github.com/BrandonChurch93/VR-Poker/blob/04a9725f6b113f149cd9111c8f2e94ae00f47f35/out/work/B15333/job.py#L251-L271) return all the way to rest, then turn while lifting. The fingertip, not the wrist, arcs into the 22 mm dial. The command samples are not a log of delivered XR frames; this explains a plausible second toggle, not the exact contact frame.
+
+## Player route
+
+Keep the watch facing you, full Help visible, both hands tracked and empty. Keep the pointing hand open and orientation steady. After the first tap withdraw the index 80 mm outward from dial center, not all the way to rest. Pause for a clear sample. Slide above **either** label center at 56 mm along the wrist normal; settle clear, then lower straight to 10 mm and stay there for 60 elapsed ticks (61 uninterrupted samples). Aim within 10 mm of this tip path relative to the wrist. Withdraw by reversing the descent, not by dragging across the watch. Treat Leave and Recenter as alternate choices, not a sequence through a seat change.
+
+If already at rest, bring the hand back toward the body first (wrist [0.14,0.825,0.70] m at these eyes), turn there to the final pointing orientation, then lift to the chosen hover. To intentionally dismiss Help instead, start clear at 80 mm, wait until at least 15 ticks since the previous accepted tap, approach 15 mm on-axis (keep error below 7 mm), then withdraw to 80 mm. Holding contact does not retrigger; an early entry must clear and re-enter.
+
+## Offline results
+
+[Frozen fixture](https://github.com/BrandonChurch93/VR-Poker/blob/d262304b0269dd02f880946ebb5d237eef3bbb98/tests/B15352/envelope.ts#L29-L73), blob 77d29909a2ce41831a56e4325c9897439992e7fb. Dec 20 20:28 MT; 16 GiB available rounded up before both starts. Isolated tsc strict noEmit exit 0 (1.680 s); node_modules/.bin/tsx tests/B15352/envelope.ts exit 0 (1.510 s). No night, headset, tracking, arm lag, collision or action dispatch tested.
+
+- Facing 0.990268; rest 231.424 mm from dial. Original 30-step Leave: watch hits 19–22, minimum sampled dial distance 6.890 mm. Direct Seat: no hits, 47.669 mm minimum dial distance.
+- Continuous lower margins after subtracting touch radius and between-sample allowance, mm (rounded): withdrawal to Leave / Seat 33.688 / 33.651; rest to rear 198.014; rear turn 158.526; turned to Leave / Seat 33.631 / 33.581. Descent to Leave / Seat clears unintended targets by 57.328 / 70.828. Turned to dial hover 57.171; deliberate tap clears pads by 45.311. Reverse legs have identical geometry.
+- [Watch shapes](../../src/hands/watch.ts#L24-L54), [sampled contact and timing](../../src/hands/system.ts#L1360-L1462), [fold](../../src/ui/system.ts#L1387-L1416). Loss, gap or hidden pad may require another clear sample; unfold fully first. The special 25-joint recovery branch requires both measured and rendered tips clear above Leave (>22 and ≤66 mm), then both crossing locally within 66 mm under its other tracking constraints. A controller proof does not certify that branch.
+- [X to Y](https://github.com/BrandonChurch93/VR-Poker/compare/39a6153eb82cbdbd89e0dfbcfd0e8b23f7c702eb...002c1c618a2938d7a835dbedce59ed511c4816b4): only Sal recoil and two table files differ under src/config. Same accidental-toggle exposure expected, not evidence of an unreachable pad, successful hold on Y or a reason to change debounce.
