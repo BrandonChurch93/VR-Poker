@@ -192,6 +192,9 @@ interface Timer {
   key: string;
 }
 
+/** A planned first spoken line and its earliest due tick, not a promise that it will run. */
+export interface FirstSpeech { lineId: string; due: number }
+
 export interface Talk {
   /** Tell the talk one thing that just happened. Answers with what starts at that tick. */
   tell(h: Happening): Said[];
@@ -240,6 +243,7 @@ export interface Talk {
    * condition, reserves no line. It may name a line that is never said (the play can be dropped).
    */
   linesSetOff(): string[];
+  firstSpeech(): FirstSpeech[];
   /** Vince has seen the player's cards in this hand (B7.m01). The game asks before Vince's next turn. */
   vinceSawCards(): boolean;
   /** Is anything of level 1 or 2 waiting or being said? */
@@ -1007,6 +1011,18 @@ export const createTalk = (options: TalkOptions): Talk => {
       if (item && !item.actOnly && !ids.includes(item.lineId)) ids.push(item.lineId);
     }
     return ids;
+  };
+  // Like linesSetOff, inspect only the actual next entry. Do not conflate
+  // it with timers, later speakers in an exchange or an unrelated minimum
+  // from nextLineTick. No condition, choice or clock is advanced here.
+  const firstSpeech = (): FirstSpeech[] => {
+    const out: FirstSpeech[] = [];
+    for (const p of queue) {
+      const item = p.items[p.idx];
+      if (p.started || p.held || !item || item.actOnly || quietHolds(p) || LINE.get(item.lineId)?.kind !== "line") continue;
+      out.push({ lineId: item.lineId, due: dueOf(p, item) });
+    }
+    return out;
   };
   /** Is the start of this play's next entry held back by a siren's quiet? A line of level 3 or 4 that is not D1.m15's own. */
   const quietHolds = (p: Play): boolean => siren !== null && p.level >= 3 && p !== siren.play && p.idx < p.items.length && !p.items[p.idx].actOnly;
@@ -1920,6 +1936,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     saying: () => liveVoices().map((v) => ({ lineId: v.lineId, speaker: v.speaker, startTick: v.start, endTick: v.end, level: v.level })),
     nextLineTick,
     linesSetOff,
+    firstSpeech,
     vinceSawCards: () => vinceSaw,
     busy: () => queue.some((p) => p.level <= 2) || liveVoices().some((v) => v.level <= 2),
     keysFarewellPending: (outcome) => {

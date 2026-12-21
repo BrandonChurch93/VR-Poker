@@ -39,14 +39,15 @@ import puffSteps from "./puff.json";
 import { actFor, playingPose, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../draw";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
-import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
+import { FINE_PIVOTS, ROLL_ACTION, fineOn, fineRollStepsOf, fineRoom, fineStepAt, type FineStep } from "./fine";
+import { clearAtGrip } from "./gripclear";
 import { backHoldAt } from "./back";
 import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealCollarTurn, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
 import { makePayArm, payHoldAt } from "./pay";
 import { fineSeamOf, makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
-import { KEYS_TAKE, keysLeanAt, keysMendAt, keysPlanAt, keysTakeIn, keysTurnAt } from "./keys";
+import { KEYS_TAKE, keysLeanAt, keysMendAt, keysPlanAt, keysTakeEnd, keysTakeIn, keysTurnAt } from "./keys";
 import { rollBreakIn, rollBreakLeanAt, rollBreakMendAt, rollBreakPlanAt } from "./rollbreak";
 import { chestSquareAt, NO_CHEST_SQUARE, squaredYawOf, type ChestSquare } from "./chestsquare";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
@@ -2134,7 +2135,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         for (const m of drawnLanded) standingTop = Math.max(standingTop, m.p[1]! + moneyTopOver(m.kind));
         liftFrom = liftFrom.filter((m) => !drawnLanded.some((x) => x.id === m.id));
       }
-      const liftWay = (touchesMoney || payNow) && liftFrom.length > 0 ? liftFrom.map((m) => ({ ...m, share: moneyShareByStep(m, liftStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) })) : liftFrom;
+      // The roll's hold is fixed by fineRig on his body step. A live lift before fineRig.note
+      // changed the bend used by its solve between steps even with the hold perfectly still.
+      const liftWay = (touchesMoney || payNow || s.action === ROLL_ACTION) && liftFrom.length > 0 ? liftFrom.map((m) => ({ ...m, share: moneyShareByStep(m, liftStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) })) : liftFrom;
       salStacksTopY = moneyTopWithWay(standingTop, liftWay, feltY);
       salMoneyShare = moneyLiftShare(standingTop, liftWay, feltY);
       // With none standing the share is laid on once, by the lift, not twice: the top is handed over whole.
@@ -2507,6 +2510,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // True where the plan is his hand's for the extra he slides back (./slideback.ts): laid by the serve's rig as a take-off's is.
     let isSlidePlan = false;
     let slideMend = 0;
+    let keyBlend = 1;
     // The roll break (./rollbreak.ts): how much of a turn of his chest away from the arm that is out is taken off.
     let chestSq: Readonly<ChestSquare> = NO_CHEST_SQUARE;
     let slideOtherKept = false;
@@ -2585,6 +2589,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           // The keys past his arm and his lean: his chest turns, the reaching shoulder forward (./keys.ts `keysTurnAt`).
           if (took && servePlan) takeYaw = keysTurnAt(took, safeTick, restShoulders, serveRig.palmReachM, s);
           keysMendMore = took !== null && servePlan !== null;
+          if (took && servePlan && took.cut === null) {
+            // A key reach can start during the pot push, with his shoulders still turned.
+            // Ease in and out over one body step, never across the grip itself.
+            keyBlend = Math.min(1, (safeTick - took.since) / Math.max(1, Math.min(k, took.touch - took.since)), (keysTakeEnd(took) - safeTick) / k);
+          }
           slideMend = !isSlidePlan ? 0 : took ? keysMendAt(took, safeTick, s) : broke ? rollBreakMendAt(broke, safeTick, s) : slideBackMendAt(slid, safeTick, s);
           // The slide back squares his chest as the roll break does, by its own share (./slideback.ts `slideBackShare`):
           // MEASURED from his idle, seed 1: his look had his shoulders 10.9 degrees away from the arm at the touch, his
@@ -2644,6 +2653,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         _fineZ.setFromMatrixColumn(root.matrixWorld, 2);
         const seat = { at: [_fineSeat.x, _fineSeat.y, _fineSeat.z] as [number, number, number], forward: [_fineZ.x, 0, _fineZ.z] as [number, number, number] };
         fineStep = fineStepAt(fine.j, fine.ticks, k, fine.ask, fineRoom(FINE_PIVOTS.holdRest, seat.at, seat.forward), seat);
+        if (fine.ask.kind === "roll") {
+          // Once the change is down, the empty hand comes back across his winnings.
+          // Swivelling the elbow alone cannot free a hand buried in a tall pile.
+          // Raise the middle of the return only, not the release, the body or the giver.
+          const { letGo, steps } = fineRollStepsOf(fine.ticks, k);
+          if (fine.j > letGo && fine.j < steps - 1) {
+            const u = (fine.j - letGo) / (steps - 1 - letGo);
+            const rise = Math.min(0.05, Math.max(0, salStacksTopY - feltY - 0.05));
+            const [x, y, z] = fineStep.hold;
+            fineStep = { ...fineStep, hold: [x, y + rise * Math.sin(Math.PI * u), z] };
+          }
+        }
         // B9591: begun on an action cut short, both his arms come to the take's places over its first steps.
         const fineSeam = fineSeamOf(s, fine.j, fine.ticks, k);
         if (fineSeam !== undefined) fineStep = { ...fineStep, seam: fineSeam };
@@ -3035,6 +3056,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       order.push("cash");
     }
     if (servePlan) {
+      const seam = keyBlend < 1 ? keysArmBones[servePlan.side].map(b => b.quaternion.clone()) : null;
       // The slide back (./slideback.ts): the rig sets both collarbones to rest; his other one is given back
       // as his performance had it (MEASURED without: his other hold stepped 77 mm on the plan's first tick).
       const otherCollar = isSlidePlan ? slideCollar[servePlan.side === "L" ? "R" : "L"] : null;
@@ -3079,6 +3101,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
       }
       if (otherCollar) otherCollar.quaternion.copy(_slideCollarQ);
+      if (seam) {
+        keysArmBones[servePlan.side].forEach((b, i) => b.quaternion.slerp(seam[i]!, 1 - keyBlend));
+        root.updateMatrixWorld(true);
+      }
       // The slide back's other wrist: laid where it stood in the room before the lean, turned as it was.
       if (isSlidePlan && slideOtherKept) {
         const arm = reachArms[servePlan.side === "L" ? 1 : 0]!;
@@ -3670,6 +3696,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
     }
     const right = reachArms[1]!;
+    // These final poses replace or bypass the earlier standing-money clear. The grip may
+    // already be carrying a thing; do not re-aim it or run the two-sided wrist guard here.
+    const lateArm = (fineStep && s.action === ROLL_ACTION) || (dealKeys && !servePlan) || keysMendMore;
+    if (lateArm && right.upper && right.hand && payList) {
+      const stacks = payList.filter(t => t && t.kind === "stack" && t.where === "table");
+      const table = { ...safeWorld, things: { list: stacks } };
+      clearAtGrip(right.upper, right.hand, body.holds.R, () => {
+        sipRig.clearRightStandingProps(table, undefined, _clearSeen);
+        return _clearSeen.pen - RIGHT_CLEAR_CUSHION_M;
+      });
+    }
     if (s.replacingCigar && own && cigarRoot && cigarTip && right.hand) {
       carryCigar(s.replacingCigar, safeTick, k, own.node, cigarRoot, cigarTip,
         body.holds.R, right.hand, at => reachWrist(right, at));

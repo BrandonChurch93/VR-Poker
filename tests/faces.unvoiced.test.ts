@@ -54,6 +54,7 @@ import { tablePort } from "../src/hands/table-port";
 import { faceRowWorld } from "../src/scenes/men/facerow";
 import { menSystems } from "../src/scenes/sal/puppet/night";
 import { readTheList } from "../src/sound/testing/listread";
+import { LINE } from "../src/talk/data";
 
 type Class = "body" | "face" | "witness";
 interface Row { id: string; man: ManName; cls: Class; action?: string; tell?: string }
@@ -210,6 +211,8 @@ interface Night {
   acts: Record<string, ActStat>;
   /** The two different rows separated by a handoff, tied to the same act instance. */
   handoffs: { act: string; since: number; from: string; to: string; at: number }[];
+  /** Actual frames of each slow puff, including any fade after another action cuts it. */
+  puffs: Map<number, { tick: number; end: number; playing: string | null; held: number }[]>;
   /** A slow puff of Sal's with no row on his face, 36 ticks into F1.12. */
   f12snap: { men: Record<ManName, ManState>; since: number; until: number } | null;
   hits: number;
@@ -222,7 +225,7 @@ let night: Night;
 const runNight = (seed: number): Night => {
   const n = startNight({ preset: "night.first" as never, seed, mode: "capture", autoplay: true } as never);
   const world = n.engine.world as World;
-  const out: Night = { seed, ticks: 0, heard: new Set(), begun: {}, tellTicks: {}, puffsUnderTell: 0, laughs: [], cues: [], pleased: [], cut17: [], acts: {}, handoffs: [], f12snap: null, hits: 0, snaps: [] };
+  const out: Night = { seed, ticks: 0, heard: new Set(), begun: {}, tellTicks: {}, puffsUnderTell: 0, laughs: [], cues: [], pleased: [], cut17: [], acts: {}, handoffs: [], puffs: new Map(), f12snap: null, hits: 0, snaps: [] };
   const stat = (id: string): ActStat => (out.acts[id] ??= { begun: 0, firsts: [], due: 0, rows: 0, second: 0, busy: 0, busyThenRow: 0, maxStep: 0, why: "", lidStepOnBlink: 0, mouth: [], other: [], firstTick: [], afterHandoff: [], overBound: [], cutPeak: 0, cutWhy: "", handoffStep: 0 });
   const note = (ids: string[], step: number, why: string) => {
     const bound = boundOf(ids);
@@ -303,6 +306,15 @@ const runNight = (seed: number): Night => {
         st.due++;
         st.lidStepOnBlink = Math.max(st.lidStepOnBlink, lid);
         const key = `${a.id}@${a.since}`;
+        if (a.id === "F1.12") {
+          const frames = out.puffs.get(a.since) ?? [];
+          const end = a.fadeFrom === undefined ? a.until : Math.min(a.until, a.fadeFrom + EASE);
+          // Require the face and a real play on this man's mouth, not just a retained body row.
+          const playing = f.line.state === "playing" && !f.line.silent && s.lineSince <= tick &&
+            rowsIn(world, m, s.lineSince, s.lineSince).some(e => e.id === f.line.id) ? f.line.id : null;
+          frames.push({ tick, end, playing, held: most(d).v });
+          out.puffs.set(a.since, frames);
+        }
         let it = inst.get(key);
         if (!it) {
           it = { row: null, busy: s.lineId != null && (s.lineUntil <= s.lineSince || tick < s.lineUntil) ? s.lineId : null, second: false };
@@ -348,6 +360,7 @@ const runNight = (seed: number): Night => {
       prev[m] = { tick, d, blink: f.blink, ids };
     }
   }
+  expect(world.game.over, `seed ${seed}: completed the night before the safety limit`).toBeTruthy();
   out.ticks = world.tick;
   return out;
 };
@@ -357,6 +370,7 @@ beforeAll(async () => {
   for (const r of FACE_ACTS) giveActFile(fileOf(r.id));
   for (const seed of [2, 1987]) {
     const out = (nights[seed] = runNight(seed));
+    console.log(`[unvoiced] MEASURED seed ${seed} same-act handoffs: ${JSON.stringify(out.handoffs)}`);
     console.log(`[unvoiced] night.first seed ${seed}, ${out.ticks} ticks: heard of the 22 ${out.heard.size}; begun ${JSON.stringify(out.begun)}; tell ticks ${JSON.stringify(out.tellTicks)}; Sal puffs begun under sal_puffs_faster ${out.puffsUnderTell}; Vince laughs ${out.laughs.length}; the cue D2.r04 on Vince ${JSON.stringify(out.cues)}; things that hit Donnie ${out.hits}`);
     for (const r of FACE_ACTS) {
       const st = out.acts[r.id];
@@ -544,11 +558,66 @@ describe("the 22 originally silent rows of F1, one by one", () => {
       }
     }
     expect(rows).toBeGreaterThan(0);
-    // B10196: since the dealer's reach changed, the old 54292 puff is not in this night.
-    // Check both actual lines on one instance, not a start tick and an unrelated busy act.
-    expect(nights[1987]!.acts["F1.12"]!.busyThenRow).toBeGreaterThan(0);
-    expect(nights[1987]!.handoffs).toContainEqual({ act: "F1.12", since: 101020, from: "A3.01", to: "B1.01", at: 101054 });
+    // B16930: both nights still exercise the fade. Only seed 2 currently begins a slow
+    // puff during one spoken line and takes another in that very puff. Do not pin the deal clock.
+    for (const seed of [2, 1987]) expect(nights[seed]!.acts["F1.12"]!.rows, `seed ${seed}`).toBeGreaterThan(0);
+    const live = nights[2]!;
+    expect(live.acts["F1.12"]!.busyThenRow).toBeGreaterThan(0);
+    const overlap = live.handoffs.find(h => h.act === "F1.12" && h.from === "A3.02" && h.to === "B1.01");
+    expect(overlap, JSON.stringify(live.handoffs)).toBeDefined();
+    const { since, from, to, at } = overlap!;
+    for (const id of [from, to]) expect(LINE.get(id)).toMatchObject({ speaker: "Sal", kind: "line" });
+    const frames = live.puffs.get(since)!;
+    const end = frames.at(-1)!.end;
+    expect(frames.map(f => f.tick)).toEqual(Array.from({ length: end - since }, (_, i) => since + i));
+    expect(frames[0]).toMatchObject({ playing: from, held: 0 });
+    expect(at).toBeGreaterThan(since);
+    expect(at + EASE).toBeLessThan(end);
+    // Talk steps after the men: the sound log leads the face. Require the incoming
+    // performance during the fade, not on the tick that wrote the play.
+    expect(frames[at - since]!.held).toBeGreaterThan(0);
+    expect(frames.slice(at - since + 1, at - since + EASE).some(f => f.playing === to)).toBe(true);
+    expect(frames.slice(at - since + EASE).every(f => f.held === 0)).toBe(true);
+    console.log(`[unvoiced] MEASURED live Sal ${from} → ${to}, F1.12 ${since}..${end - 1}, row ${at}, clear ${at + EASE} through last tick`);
     console.log(`[unvoiced] MEASURED the spoken handoff, both nights: a row began in ${rows} acts (${busyThenRow} of them begun while he was saying another); the most an act held on the tick before a row ${cut.toFixed(4)} (a cut in one tick would drop that); the largest one-tick step of the 12 ticks after ${after.toFixed(4)}`);
+  });
+
+  it("B10196 controlled replay: Sal's A3.01 → B1.01 in the slow puff at 101020, new row at 101054", () => {
+    // Historical act and incoming tick, not a claim about today's seed 1987. Place the
+    // files back to back for this control; the original outgoing start was not recorded.
+    const since = 101020, at = 101054, until = since + ACT_TICKS;
+    const w = emptyWorld(config, 1987);
+    const span = (id: string) => Math.round(fileOf(id)!.seconds * config.clock.tickHz);
+    const play = (id: string, tick: number) => ({ id, tick, action: "play" as const, kind: "line" as const, source: "Sal.mouth" });
+    const events = [play("A3.01", at - span("A3.01")), play("B1.01", at)];
+    const control: FaceWorld = { seed: w.seed, men: w.men, talk: { speaking: [] }, sound: { events } };
+    const puff = night.f12snap!.men.Sal;
+    Object.assign(w.men.Sal, { action: PUFF_ACTION, variant: SLOW_PUFF_VARIANT,
+      actionSince: until - (puff.actionUntil - puff.actionSince), actionUntil: until });
+    expect(faceActAt(control, "Sal", since - 1, config)).toBeNull();
+    expect(faceActAt(control, "Sal", until, config)).toBeNull();
+    let previous = 0;
+    const bound = fileNumbers("F1.12").bound;
+    for (let t = since; t < until; t++) {
+      const { id, tick } = events[t < at ? 0 : 1]!;
+      Object.assign(w.men.Sal, { lineId: id, lastLineId: id, lineSince: tick, lineUntil: tick + span(id) });
+      const f = face(control, "Sal", t), none = faceWithNoAct(control, "Sal", t);
+      expect(f.line).toMatchObject({ id, state: "playing", silent: false });
+      expect(f.act).toEqual({ id: "F1.12", frame: t - since });
+      expect(firstRowSince(control, "Sal", since, t)).toBe(t < at ? null : at);
+      expect(mouthDiff(f, none, "Sal")).toEqual([]);
+      const d = added(f, none);
+      const brow = d.browInnerUp ?? 0;
+      expect(Math.abs(brow - previous)).toBeLessThanOrEqual(bound + 1e-9);
+      previous = brow;
+      if (t === since || t >= at + EASE) expect(d, `tick ${t}`).toEqual({});
+      if (t >= at && t < at + EASE) {
+        const full = aboveTheMouth(fileOf("F1.12")!, t - since, "Sal", config).browInnerUp!;
+        const k = 1 - (t - at) / EASE;
+        expect(full).toBeGreaterThan(0);
+        expect(brow, `tick ${t}`).toBeCloseTo(full * k * k * (3 - 2 * k), 8);
+      }
+    }
   });
 
   it("the spoken handoff by its ticks: full to the row's first tick, gone 12 ticks later and to the act's end; a second row brings nothing back; a row before the act takes nothing", () => {
