@@ -58,7 +58,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
     }
   };
 
-  const begin = (resume: () => Promise<void>): Promise<boolean> => {
+  const begin = (resume: Promise<void>, retry: (() => Promise<void>) | null): Promise<boolean> => {
     const audio = active();
     denied = null;
     const finish = (ok: boolean): boolean | Promise<boolean> => {
@@ -68,12 +68,12 @@ export const soundVisibility = (active: () => AudioLike | null) => {
       }
       starting = null;
       if (!ok) {
-        denied = resume;
+        denied = retry;
         return false;
       }
       return sync();
     };
-    const mine: Promise<boolean> = resume().then(() => finish(true), () => finish(false));
+    const mine: Promise<boolean> = resume.then(() => finish(true), () => finish(false));
     starting = mine;
     return mine;
   };
@@ -90,12 +90,12 @@ export const soundVisibility = (active: () => AudioLike | null) => {
   // Only the seat's trusted press handler calls this, still inside the gesture.
   const retryStart = () => {
     if (!active() || hidden) return done;
-    return denied ? begin(denied) : sync();
+    return denied ? begin(denied(), denied) : sync();
   };
   return {
-    start(resume: () => Promise<void>) {
+    start(resume: Promise<void>, retry: (() => Promise<void>) | null = null) {
       leave();
-      void begin(resume);
+      void begin(resume, retry);
     },
     leave,
     visibility: Object.assign(visibility, { retryStart }),
