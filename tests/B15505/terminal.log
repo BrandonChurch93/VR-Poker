@@ -1,0 +1,43 @@
+0.072 Tesla T4, 620.70.10
+0.951 verified 52b77fbad4d9870d5014a5d478f2f224e9cde55956d1a887a9ee223ae416e547
+5.068 ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)
+15.841 error: AssertionError
+/root/job.py:54: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+17.329 committed error
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 45428)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.11/socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.11/http/server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.11/socketserver.py", line 755, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.11/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.11/http/server.py", line 424, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.11/http/server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.11/http/server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.11/shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.11/socketserver.py", line 834, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+17.901 closed error
+19.080 committed error
+19.080 terminal error
