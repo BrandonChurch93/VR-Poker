@@ -52,6 +52,37 @@ Filled in at Phase 0, one row per tool that makes a picture, a sound, a voice or
 | --- | --- | --- | --- |
 | ElevenLabs, speech and effects | [Publishing and permitted use](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) | Dec 16, 2026 | Paid-plan output can be used commercially subject to the product terms, rights and policy requirements. Beta services are excluded. Free output requires attribution and is not licensed for commercial use. The ledger by itself does not verify subscription or beta status. |
 
+## Tripo heads supplied for the game
+
+STATED in the [project journal at the source revision](https://github.com/BrandonChurch93/VR-Poker/blob/39a6153eb82cbdbd89e0dfbcfd0e8b23f7c702eb/kit/PROGRESS.md#L998) (Status 152): on Dec 5, 2026 at 12:04 PM MT, the project owner supplied three Tripo GLBs and requested their use in place of the previous heads. The SHA-256 values below identify those inputs without publishing the originals or their transfer locations. The sizes and hashes are transcribed from the intake record, not remeasured here.
+
+| Input | From and date | Bytes | Recorded source SHA-256 | Licence and credit |
+| --- | --- | ---: | --- | --- |
+| Sal head | Owner-supplied Tripo GLB, Dec 5, 2026 | 147,729,916 | `cafbfc00ba20383432a8a6bca0604a43e3e80ce02b9b2fd04f66cddc301989cc` | Specific terms UNKNOWN; see below |
+| Vince head | Owner-supplied Tripo GLB, Dec 5, 2026 | 146,987,832 | `7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6` | Specific terms UNKNOWN; see below |
+| Donnie head | Owner-supplied Tripo GLB, Dec 5, 2026 | 148,755,372 | `dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03` | Specific terms UNKNOWN; see below |
+
+### Mounted game files
+
+STATED in [Status 164](https://github.com/BrandonChurch93/VR-Poker/blob/39a6153eb82cbdbd89e0dfbcfd0e8b23f7c702eb/kit/PROGRESS.md#L986): integration at `cba93995` used the three supplied heads for all six exports. That is a lineage record, not a claim that the initial exports and later game files are byte-identical. The [technical record](https://github.com/BrandonChurch93/VR-Poker/blob/4e3f70bef42423a8c6f0386d831ed5b135acb978/deliver/looks/B15048/technical-record.md) describes the meshes, named shapes and eyes, not the rights to the inputs.
+
+MEASURED Dec 20, 2026: SHA-256 of the game derivatives in [public/assets/men/ at 39a6153](https://github.com/BrandonChurch93/VR-Poker/tree/39a6153eb82cbdbd89e0dfbcfd0e8b23f7c702eb/public/assets/men), Git tree `6e058b53f86ef6042cb16dca6e057697a6d1b2fc`. Each row derives from the input of the same name above. [The loader](src/faces/head.ts) selects rough for live play and film for preview and film. [The mount](src/faces/body.ts) attaches the head root to the matching body socket with zero local offset, identity rotation and unit local scale. The body is a separate project asset, not a fourth supplied model.
+
+| Game file relative to public/assets/men/ | Matching body | Bytes | Game file SHA-256 |
+| --- | --- | ---: | --- |
+| `sal-head.rough.glb` | `sal-body.rough.glb` | 3,397,200 | `b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54` |
+| `sal-head.film.glb` | `sal-body.film.glb` | 5,451,236 | `a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351` |
+| `vince-head.rough.glb` | `vince-body.rough.glb` | 3,539,896 | `cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f` |
+| `vince-head.film.glb` | `vince-body.film.glb` | 9,989,532 | `29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843` |
+| `donnie-head.rough.glb` | `donnie-body.rough.glb` | 3,406,476 | `58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1` |
+| `donnie-head.film.glb` | `donnie-body.film.glb` | 7,627,712 | `80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327` |
+
+### Licence and attribution limits
+
+STATED by Tripo, read Dec 20, 2026: [Terms of Service §§5.2.1–5.2.2](https://www.tripo3d.ai/terms) (updated Nov 13, 2026) distinguish paid content from free outputs. They describe commercial use of paid content subject to the agreement and third-party rights, and a waiver or public licence for qualifying free outputs, excluding uploaded inputs. The [commercial-use guide](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) and [pricing guide](https://www.tripo3d.ai/product-doc/getting-started/pricing-credits) give different guidance on free outputs, attribution and private settings.
+
+UNKNOWN for these three inputs: generation dates, applicable terms at generation, paid entitlement, visibility settings, independent input-rights evidence and any required credit wording. The project owner's instruction documents the requested use. Neither that instruction nor the hashes establish a specific commercial licence for the game or video, or permission to redistribute the source GLBs.
+
 ## Generated sounds and voices
 
 Use the shipped manifest, not the number of API calls, to count playable sounds. One request can yield multiple edits, and a paid take can be rejected.
