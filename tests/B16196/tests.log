@@ -1,0 +1,367 @@
+Mon Dec 21 10:32:36 UTC 2026
+04558ed03a54a82bb3687d14c869b74be0e0c641
+102dab14859aff35d4e47778cfc1f4b4ae4134a2
+15
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11318898688 14808903680  44% /
+PGID= 9801
++ exec node_modules/.bin/vitest run --project unit tests/B16180/rocket-sound.test.ts tests/B16190/mounted-wake.test.ts tests/table.rocket-bottle.test.ts tests/shop.bottle-ignition.test.ts tests/table.takeoff.test.ts tests/shop.rocketconfig.test.ts tests/return-lift/probe.test.ts --maxWorkers=1
+
+ RUN  v4.1.12 <checkout>
+
+stdout | tests/table.takeoff.test.ts > the named thing goes off the table by Sal's hand > the rows
+ROWS take-off, 21 cases:
+lighter: rest (0.230, 0.130) side 1; away at +196; longest step 34.5 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 142.3 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 34.5 mm
+whiskey_bottle: rest (0.220, 0.130) side 1; away at +196; longest step 32.8 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 80.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 32.8 mm
+glass: rest (0.220, 0.130) side 1; away at +196; longest step 33.8 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 134.5 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 33.8 mm
+beer: rest (0.220, 0.130) side 1; away at +196; longest step 35.1 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 80.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 35.1 mm
+dice: rest (0.186, 0.100) side 1; away at +196; longest step 38.9 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 176.4 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 9.0 mm at most to +155 and 9.0 mm from +156, his palm's longest step 38.9 mm
+peanuts: rest (0.220, 0.130) side 1; away at +196; longest step 30.3 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 146.2 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 30.3 mm
+darts: rest (0.200, 0.150) side 1; away at +196; longest step 39.2 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 171.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 9.0 mm at most to +155 and 9.0 mm from +156, his palm's longest step 39.2 mm
+ball: rest (0.210, 0.120) side 1; away at +196; longest step 35.1 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 148.5 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 35.1 mm
+quarters: rest (0.200, 0.110) side 1; away at +196; longest step 34.4 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 164.9 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 9.0 mm at most to +155 and 9.0 mm from +156, his palm's longest step 34.4 mm
+camera: rest (0.210, 0.130) side 1; away at +196; longest step 45.5 mm; least over a thing 215.0 mm; least over the rail 288.0 mm, its top under the felt by 123.7 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 45.5 mm
+boombox: not asked (where floor; mayTakeOff false)
+hairspray: rest (0.220, 0.130) side 1; away at +196; longest step 36.2 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 92.5 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 36.2 mm
+flare: rest (0.250, 0.160) side 1; away at +196; longest step 41.3 mm; least over a thing 215.0 mm; least over the rail 288.0 mm, its top under the felt by 152.2 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 3.0 mm at most to +155 and 3.0 mm from +156, his palm's longest step 41.3 mm
+firecrackers: rest (0.210, 0.150) side 1; away at +196; longest step 39.5 mm; least over a thing 215.0 mm; least over the rail 288.0 mm, its top under the felt by 164.1 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 9.0 mm at most to +155 and 9.0 mm from +156, his palm's longest step 39.5 mm
+bottle_rocket: rest (0.180, 0.150) side 1; away at +196; longest step 41.4 mm; least over a thing 215.0 mm; least over the rail 288.0 mm, its top under the felt by 151.2 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 41.4 mm
+extinguisher: rest (0.220, 0.130) side 1; away at +196; longest step 37.7 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 80.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 37.7 mm
+clippers: rest (0.220, 0.160) side 1; away at +196; longest step 40.9 mm; least over a thing 215.0 mm; least over the rail 288.0 mm, its top under the felt by 154.7 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 5.5 mm at most to +155 and 5.5 mm from +156, his palm's longest step 40.9 mm
+tonic: rest (0.220, 0.140) side 1; away at +196; longest step 34.8 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 97.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 34.8 mm
+lighter at (-0.2, -0.1): rest (-0.200, -0.100) side -1; away at +196; longest step 34.5 mm; least over a thing 46.0 mm; least over the rail 88.0 mm, its top under the felt by 142.3 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 34.5 mm
+glass at (-0.26, -0.16): rest (-0.260, -0.160) side -1; away at +196; longest step 33.8 mm; least over a thing 46.0 mm; least over the rail 88.0 mm, its top under the felt by 134.5 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 33.8 mm
+whiskey_bottle at (0.12, -0.24): rest (0.120, -0.240) side 1; away at +196; longest step 32.8 mm; least over a thing 20.0 mm; least over the rail 93.0 mm, its top under the felt by 80.0 mm at least where it is under the table; others moved 0.00 mm; Sal's palm from its hold 0.0 mm at most to +155 and 0.0 mm from +156, his palm's longest step 32.8 mm
+
+stdout | tests/table.takeoff.test.ts > what comes down on the thing Sal has touched, before he lifts it (B1428, 2 e) > the rows
+ROWS let go over the touched thing, 70:
+lighter, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+lighter, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.240, 0.040) 0.000 mm over what is under it
+lighter, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+lighter, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+whiskey_bottle, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+whiskey_bottle, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.200, 0.030) 0.000 mm over what is under it
+whiskey_bottle, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+whiskey_bottle, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+glass, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+glass, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.240, 0.040) 0.000 mm over what is under it
+glass, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+glass, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+beer, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+beer, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.170, 0.060) 0.000 mm over what is under it
+beer, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+beer, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+dice, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+dice, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.210, 0.160) 0.000 mm over what is under it
+dice, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+dice, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+peanuts, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+peanuts, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.210, 0.250) 0.000 mm over what is under it
+peanuts, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+peanuts, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+darts, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+darts, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.160, 0.260) 0.000 mm over what is under it
+darts, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+darts, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+ball, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+ball, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.170, 0.050) 0.000 mm over what is under it
+ball, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+ball, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+quarters, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+quarters, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.180, 0.020) 0.000 mm over what is under it
+quarters, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+quarters, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+camera, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+camera, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.350, -0.050) 0.000 mm over what is under it
+camera, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+camera, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+boombox: not asked
+hairspray, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+hairspray, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.240, 0.050) 0.000 mm over what is under it
+hairspray, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+hairspray, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+flare, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+flare, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.180, 0.180) 0.000 mm over what is under it
+flare, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+flare, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+firecrackers, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+firecrackers, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.180, 0.020) 0.000 mm over what is under it
+firecrackers, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+firecrackers, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+bottle_rocket, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+bottle_rocket, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.260, 0.270) 0.000 mm over what is under it
+bottle_rocket, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+bottle_rocket, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+extinguisher, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+extinguisher, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.200, 0.250) 0.000 mm over what is under it
+extinguisher, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+extinguisher, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+clippers, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+clippers, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.160, 0.290) 0.000 mm over what is under it
+clippers, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+clippers, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+tonic, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+tonic, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.180, 0.220) 0.000 mm over what is under it
+tonic, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.165, 0.292) 0.000 mm over what is under it
+tonic, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+flat: a stack dropped 10 mm over the touched card: least 0.000 mm under/over its top before the lift, 0.000 mm at the lift; 0.000 mm over the felt at the end
+
+stdout | tests/table.takeoff.test.ts > a thing that falls on the thing Sal has touched goes as on the same thing not touched (the bare fall) > the rows
+ROWS the bare fall over the touched thing, 54:
+lighter, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+lighter, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+lighter, lighter: off 0.000000 mm over 10 ticks; on the edge of  not touched, of  touched
+whiskey_bottle, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+whiskey_bottle, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+whiskey_bottle, lighter: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+glass, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+glass, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+glass, lighter: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+beer, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+beer, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+beer, lighter: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+dice, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+dice, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+dice, lighter: off 0.000000 mm over 10 ticks; on the edge of  not touched, of  touched
+peanuts, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+peanuts, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+peanuts, lighter: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+darts, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+darts, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+darts, lighter: off 0.000409 mm over 10 ticks; on the edge of  not touched, of  touched
+ball, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+ball, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+ball, lighter: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+quarters, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+quarters, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+quarters, lighter: off 0.000000 mm over 10 ticks; on the edge of  not touched, of  touched
+camera, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+camera, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+camera, lighter: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+boombox, keys: not asked
+boombox, roll: not asked
+boombox, lighter: not asked
+hairspray, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+hairspray, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+hairspray, lighter: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+flare, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+flare, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+flare, lighter: off 0.000000 mm over 10 ticks; on the edge of  not touched, of  touched
+firecrackers, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+firecrackers, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+firecrackers, lighter: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+bottle_rocket, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+bottle_rocket, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+bottle_rocket, lighter: off 0.000000 mm over 10 ticks; on the edge of  not touched, of  touched
+extinguisher, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+extinguisher, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+extinguisher, lighter: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+clippers, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+clippers, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+clippers, lighter: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+tonic, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+tonic, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+tonic, lighter: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+
+stdout | tests/table.takeoff.test.ts > what is still on the thing when Sal lifts it comes down by a fall and rests clear (B4290) > the rows
+ROWS still on it at the lift, 128:
+by a hand: lighter, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: lighter, glass: on it at the lift no; at rest (0.2400, 0.0400) table, 0.000 mm over what is under it, 95.46 mm from whiskey_bottle by the 2 mm rule
+by a hand: lighter, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: lighter, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: whiskey_bottle, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: whiskey_bottle, glass: on it at the lift no; at rest (0.2000, 0.0300) table, 0.000 mm over what is under it, 83.10 mm from dice.1 by the 2 mm rule
+by a hand: whiskey_bottle, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: whiskey_bottle, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: glass, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: glass, glass: on it at the lift no; at rest (0.2400, 0.0400) table, 0.000 mm over what is under it, 95.46 mm from whiskey_bottle by the 2 mm rule
+by a hand: glass, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: glass, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: beer, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: beer, glass: on it at the lift no; at rest (0.1700, 0.0600) table, 0.000 mm over what is under it, 42.44 mm from dice.1 by the 2 mm rule
+by a hand: beer, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: beer, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: dice, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: dice, glass: on it at the lift no; at rest (0.2100, 0.1600) table, 0.000 mm over what is under it, 29.74 mm from dice.1 by the 2 mm rule
+by a hand: dice, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: dice, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: peanuts, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: peanuts, glass: on it at the lift no; at rest (0.2100, 0.2500) table, 0.000 mm over what is under it, 41.89 mm from whiskey_bottle by the 2 mm rule
+by a hand: peanuts, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: peanuts, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: darts, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: darts, glass: on it at the lift no; at rest (0.1600, 0.2600) table, 0.000 mm over what is under it, 27.44 mm from bought.1.2 by the 2 mm rule
+by a hand: darts, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: darts, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: ball, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: ball, glass: on it at the lift no; at rest (0.1700, 0.0500) table, 0.000 mm over what is under it, 51.63 mm from dice.1 by the 2 mm rule
+by a hand: ball, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: ball, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: quarters, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: quarters, glass: on it at the lift no; at rest (0.1800, 0.0200) table, 0.000 mm over what is under it, 83.21 mm from dice.1 by the 2 mm rule
+by a hand: quarters, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: quarters, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: camera, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: camera, glass: on it at the lift no; at rest (0.3500, -0.0500) table, 0.000 mm over what is under it, 25.35 mm from glass.Donnie by the 2 mm rule
+by a hand: camera, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: camera, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: boombox, keys: not asked
+by a hand: boombox, glass: not asked
+by a hand: boombox, roll: not asked
+by a hand: boombox, house_card: not asked
+by a hand: hairspray, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: hairspray, glass: on it at the lift no; at rest (0.2400, 0.0500) table, 0.000 mm over what is under it, 87.02 mm from whiskey_bottle by the 2 mm rule
+by a hand: hairspray, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: hairspray, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: flare, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: flare, glass: on it at the lift no; at rest (0.1800, 0.1800) table, 0.000 mm over what is under it, 9.37 mm from dice.1 by the 2 mm rule
+by a hand: flare, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: flare, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: firecrackers, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: firecrackers, glass: on it at the lift no; at rest (0.1800, 0.0200) table, 0.000 mm over what is under it, 83.21 mm from dice.1 by the 2 mm rule
+by a hand: firecrackers, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: firecrackers, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: bottle_rocket, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: bottle_rocket, glass: on it at the lift no; at rest (0.2600, 0.2700) table, 0.000 mm over what is under it, 11.67 mm from whiskey_bottle by the 2 mm rule
+by a hand: bottle_rocket, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: bottle_rocket, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: extinguisher, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: extinguisher, glass: on it at the lift no; at rest (0.2000, 0.2500) table, 0.000 mm over what is under it, 51.13 mm from whiskey_bottle by the 2 mm rule
+by a hand: extinguisher, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: extinguisher, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: clippers, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: clippers, glass: on it at the lift no; at rest (0.1600, 0.2900) table, 0.000 mm over what is under it, 99.15 mm from dice.1 by the 2 mm rule
+by a hand: clippers, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: clippers, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: tonic, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: tonic, glass: on it at the lift no; at rest (0.1800, 0.2200) table, 0.000 mm over what is under it, 40.44 mm from dice.1 by the 2 mm rule
+by a hand: tonic, roll: on it at the lift no; at rest (-0.1650, 0.2920) table, 0.000 mm over what is under it, 7.78 mm from ashtray by the 2 mm rule
+by a hand: tonic, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+by a hand: 68 asked, 0 still on the item at the lift
+no rule: lighter, keys: on it at the lift, then 5 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2883, 0.1058) table, 0.000 mm over what is under it
+no rule: lighter, roll: on it at the lift, then 5 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.3027, 0.1300) table, 0.000 mm over what is under it
+no rule: lighter, lighter: not on it at the lift
+no rule: whiskey_bottle, keys: on it at the lift, then 14 free ticks of a fall, off gravity's step by 1.9e-16 m/s at the most; at rest (0.3026, 0.0880) table, 0.000 mm over what is under it
+no rule: whiskey_bottle, roll: on it at the lift, then 12 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3270, 0.1203) table, 0.000 mm over what is under it
+no rule: whiskey_bottle, lighter: on it at the lift, then 14 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3418, 0.1300) table, 0.000 mm over what is under it
+no rule: glass, keys: on it at the lift, then 6 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.2858, 0.1089) table, 0.000 mm over what is under it
+no rule: glass, roll: on it at the lift, then 6 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3016, 0.1300) table, 0.000 mm over what is under it
+no rule: glass, lighter: on it at the lift, then 6 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3033, 0.1300) table, 0.000 mm over what is under it
+no rule: beer, keys: on it at the lift, then 13 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3009, 0.0901) table, 0.000 mm over what is under it
+no rule: beer, roll: on it at the lift, then 11 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3187, 0.1238) table, 0.000 mm over what is under it
+no rule: beer, lighter: on it at the lift, then 13 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3323, 0.1300) table, 0.000 mm over what is under it
+no rule: dice, keys: on it at the lift, then 2 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2445, 0.1004) table, 0.000 mm over what is under it
+no rule: dice, roll: on it at the lift, then 2 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2412, 0.1004) table, 0.000 mm over what is under it
+no rule: dice, lighter: not on it at the lift
+no rule: peanuts, keys: on it at the lift, then 4 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2800, 0.1162) table, 0.000 mm over what is under it
+no rule: peanuts, roll: on it at the lift, then 4 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2897, 0.1300) table, 0.000 mm over what is under it
+no rule: peanuts, lighter: on it at the lift, then 4 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2953, 0.1300) table, 0.000 mm over what is under it
+no rule: darts, keys: on it at the lift, then 1 free ticks of a fall, off gravity's step by 0.0e+0 m/s at the most; at rest (0.2576, 0.1377) table, 0.000 mm over what is under it
+no rule: darts, roll: on it at the lift, then 1 free ticks of a fall, off gravity's step by 0.0e+0 m/s at the most; at rest (0.2681, 0.1500) table, 0.000 mm over what is under it
+no rule: darts, lighter: not on it at the lift
+no rule: ball, keys: on it at the lift, then 5 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2844, 0.1190) table, 0.000 mm over what is under it
+no rule: ball, roll: on it at the lift, then 5 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2822, 0.1200) table, 0.000 mm over what is under it
+no rule: ball, lighter: on it at the lift, then 6 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2898, 0.1200) table, 0.000 mm over what is under it
+no rule: quarters, keys: on it at the lift, then 2 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2608, 0.1100) table, 0.000 mm over what is under it
+no rule: quarters, roll: on it at the lift, then 2 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2577, 0.1100) table, 0.000 mm over what is under it
+no rule: quarters, lighter: not on it at the lift
+no rule: camera, keys: on it at the lift, then 8 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.2831, 0.1122) table, 0.000 mm over what is under it
+no rule: camera, roll: on it at the lift, then 7 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.2941, 0.1300) table, 0.000 mm over what is under it
+no rule: camera, lighter: on it at the lift, then 9 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3017, 0.1300) table, 0.000 mm over what is under it
+no rule: boombox, keys: not asked
+no rule: boombox, roll: not asked
+no rule: boombox, lighter: not asked
+no rule: hairspray, keys: on it at the lift, then 12 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.2963, 0.0958) table, 0.000 mm over what is under it
+no rule: hairspray, roll: on it at the lift, then 8 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3084, 0.1284) table, 0.000 mm over what is under it
+no rule: hairspray, lighter: on it at the lift, then 10 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3187, 0.1300) table, 0.000 mm over what is under it
+no rule: flare, keys: on it at the lift, then 4 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.1839, 0.1269) table, 0.000 mm over what is under it
+no rule: flare, roll: on it at the lift, then 4 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.3026, 0.1114) table, 0.000 mm over what is under it
+no rule: flare, lighter: not on it at the lift
+no rule: firecrackers, keys: on it at the lift, then 1 free ticks of a fall, off gravity's step by 0.0e+0 m/s at the most; at rest (0.2529, 0.1443) table, 0.000 mm over what is under it
+no rule: firecrackers, roll: on it at the lift, then 1 free ticks of a fall, off gravity's step by 0.0e+0 m/s at the most; at rest (0.2627, 0.1500) table, 0.000 mm over what is under it
+no rule: firecrackers, lighter: on it at the lift, then 1 free ticks of a fall, off gravity's step by 0.0e+0 m/s at the most; at rest (0.2664, 0.1500) table, 0.000 mm over what is under it
+no rule: bottle_rocket, keys: on it at the lift, then 4 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2503, 0.1500) table, 0.000 mm over what is under it
+no rule: bottle_rocket, roll: on it at the lift, then 4 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2472, 0.1500) table, 0.000 mm over what is under it
+no rule: bottle_rocket, lighter: not on it at the lift
+no rule: extinguisher, keys: on it at the lift, then 25 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3378, -0.0160) table, 0.000 mm over what is under it
+no rule: extinguisher, roll: on it at the lift, then 16 free ticks of a fall, off gravity's step by 1.9e-16 m/s at the most; at rest (0.3396, 0.1148) table, 0.000 mm over what is under it
+no rule: extinguisher, lighter: on it at the lift, then 19 free ticks of a fall, off gravity's step by 1.9e-16 m/s at the most; at rest (0.3598, 0.1300) table, 0.000 mm over what is under it
+no rule: clippers, keys: on it at the lift, then 3 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2583, 0.1267) table, 0.000 mm over what is under it
+no rule: clippers, roll: on it at the lift, then 3 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2683, 0.1518) table, 0.000 mm over what is under it
+no rule: clippers, lighter: on it at the lift, then 3 free ticks of a fall, off gravity's step by 2.8e-17 m/s at the most; at rest (0.2883, 0.1600) table, 0.000 mm over what is under it
+no rule: tonic, keys: on it at the lift, then 10 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.2775, 0.1014) table, 0.000 mm over what is under it
+no rule: tonic, roll: on it at the lift, then 9 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3026, 0.1235) table, 0.000 mm over what is under it
+no rule: tonic, lighter: on it at the lift, then 10 free ticks of a fall, off gravity's step by 8.3e-17 m/s at the most; at rest (0.3162, 0.1400) table, 0.000 mm over what is under it
+no rule: 51 asked, 45 still on the item at the lift
+
+ ✓  unit  tests/table.takeoff.test.ts (71 tests) 18122ms
+     ✓ yes for a bought thing at rest within Sal's reach; no for the rest; it writes nothing  366ms
+     ✓ lighter: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  430ms
+     ✓ whiskey_bottle: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  426ms
+     ✓ glass: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  376ms
+     ✓ beer: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  364ms
+     ✓ dice: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  361ms
+     ✓ peanuts: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  361ms
+     ✓ darts: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  367ms
+     ✓ ball: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  408ms
+     ✓ quarters: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  358ms
+     ✓ camera: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  361ms
+     ✓ hairspray: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  356ms
+     ✓ flare: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  357ms
+     ✓ firecrackers: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  365ms
+     ✓ bottle_rocket: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  434ms
+     ✓ extinguisher: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  359ms
+     ✓ clippers: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  358ms
+     ✓ tonic: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched  355ms
+     ✓ let go by a hand over each of the 17 items Sal has touched (the keys, the glass, the roll, the house card): at rest it is clear of every standing thing by the let-go's 2 mm; where it is still on the item at the lift it falls and is on no way  3651ms
+     ✓ put in the air over each of the 17 items Sal has touched with no let-go rule (the keys, a roll, the lighter): what is still on the item at the lift falls from it, on no way, and rests on what is under it  2727ms
+stdout | tests/shop.bottle-ignition.test.ts > the left wick lights only the mounted order, once, straight up
+ignition {"side":"left","tick":2615,"mounted":"bought.1","spare":"bought.2","start":[0.328,1.02,0.199],"wick":[0.358,1.02504,0.199],"flight":{"thing":"bought.1","mounted":true,"since":2611,"until":2791,"from":{"p":[0.328,1.02,0.199],"q":[0,0,0.7071067811865475,0.7071067811865476]}},"spent":[30,30],"launches":[{"event":"use.bottle_rocket.launch","man":null,"moment":"G4.m11","raisedTick":2611,"dispatchedTick":2611,"givenTick":2612}],"sounds":["rocket.launch"],"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/shop.bottle-ignition.test.ts > the right wick lights only the mounted order, once, straight up
+ignition {"side":"right","tick":2615,"mounted":"bought.1","spare":"bought.2","start":[0.328,1.02,0.199],"wick":[0.358,1.02504,0.199],"flight":{"thing":"bought.1","mounted":true,"since":2611,"until":2791,"from":{"p":[0.328,1.02,0.199],"q":[0,0,0.7071067811865475,0.7071067811865476]}},"spent":[30,30],"launches":[{"event":"use.bottle_rocket.launch","man":null,"moment":"G4.m11","raisedTick":2611,"dispatchedTick":2611,"givenTick":2612}],"sounds":["rocket.launch"],"pending":{"actor":"You","what":"turn"}}
+
+ ✓  unit  tests/shop.bottle-ignition.test.ts (17 tests) 8838ms
+   ✓ the left wick lights only the mounted order, once, straight up  5055ms
+   ✓ the right wick lights only the mounted order, once, straight up  3737ms
+stdout | tests/table.rocket-bottle.test.ts > a stick lowered through the whiskey mouth settles without a snap and can be picked up
+whiskey {
+  at: [ 0.33, 1.02, 0.199 ],
+  q: [ 0, 0, 0.7071067811865475, 0.7071067811865476 ],
+  mouth: [ 0.328, 1.02, 0.199 ],
+  fuse: [ 0.33, 1.02504, 0.199 ]
+}
+
+stdout | tests/table.rocket-bottle.test.ts > a stick lowered through the beer mouth settles without a snap and can be picked up
+beer {
+  at: [ -0.088, 0.97, 0.18 ],
+  q: [ 0, 0, 0.7071067811865475, 0.7071067811865476 ],
+  mouth: [ -0.09, 0.97, 0.18 ],
+  fuse: [ -0.088, 0.97504, 0.18 ]
+}
+
+ ✓  unit  tests/table.rocket-bottle.test.ts (50 tests) 1505ms
+   ✓ rocketMouth: read-only aim before insertion, not during descent (beer)  374ms
+stdout | tests/shop.rocketconfig.test.ts > the guard on a launch from the hand, in a shop whose clock is not the default's (B6063 (5)) > the shop's system with a clock of 120 ticks a second: a rocket held in the lit lighter's flame where the flight of that clock's length (360 ticks) goes under the table's top is not heard as a launch on any step of a second; moved, still in the flame, to where the flight of 360 ticks stays over the top, it is heard on that step
+MEASURED the shop's clock 120 ticks a second, its flight 360 ticks (the default's 180); the first start (0.05, 0.75, 1.05): ticks under the top 1 of 360 (of the default's 180: 0), launches heard there on 0 of 120 steps; the second start (0.05, 0.90, 1.05): ticks under the top 0 of 360 (of the default's 180: 0), heard there on the one step: [bottle_rocket.launch]
+
+stdout | tests/shop.rocketconfig.test.ts > the guard on a launch from the hand, in a shop whose clock is not the default's (B6063 (5)) > the shop's system with a clock of 30 ticks a second: a rocket held in the lit lighter's flame where the flight of that clock's length (90 ticks) goes under the table's top is not heard as a launch on any step of a second; moved, still in the flame, to where the flight of 90 ticks stays over the top, it is heard on that step
+MEASURED the shop's clock 30 ticks a second, its flight 90 ticks (the default's 180); the first start (0.40, 0.30, 0.90): ticks under the top 12 of 90 (of the default's 180: 25), launches heard there on 0 of 30 steps; the second start (-0.25, 0.70, 1.05): ticks under the top 0 of 90 (of the default's 180: 1), heard there on the one step: [bottle_rocket.launch]
+
+ ✓  unit  tests/shop.rocketconfig.test.ts (2 tests) 223ms
+ ✓  unit  tests/return-lift/probe.test.ts (13 tests) 71ms
+ ✓  unit  tests/B16180/rocket-sound.test.ts (5 tests) 12ms
+ ✓  unit  tests/B16190/mounted-wake.test.ts (1 test) 5ms
+
+ Test Files  7 passed (7)
+      Tests  159 passed (159)
+   Start at  10:32:39
+   Duration  36.67s (transform 3.27s, setup 0ms, import 6.78s, tests 28.78s, environment 1ms)
+
+
+real	0m38.858s
+user	0m51.213s
+sys	0m2.441s
+RC=0
+## HEAD (no branch)
+Mon Dec 21 10:33:15 UTC 2026
