@@ -1,0 +1,1202 @@
+{
+  "made": "Dec 20, 2026, 6:49 PM MT",
+  "agent": "lead",
+  "commit": "9a82c5c",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "K": "12ae87145f6eddabe405728a8561f56d80172ce5",
+  "head": "9a82c5c5ab57babee88e8255ba8474b5e080e959",
+  "tier": "rough",
+  "format": {
+    "width": 2720,
+    "height": 1530
+  },
+  "view": "shop.things",
+  "frame": 4,
+  "camera": null,
+  "take": {
+    "preset": "show.things",
+    "ticks": 120,
+    "script": [],
+    "seed": 1987,
+    "sha256": "2ab2fd4024c9068c38ebf1831e8b7028f548859c4c562841c07c2fbc6a403f35"
+  },
+  "evidence": {
+    "shown": [
+      {
+        "id": "bought.901",
+        "uid": "bought.901",
+        "item": "extinguisher",
+        "kind": "extinguisher",
+        "p": [
+          -0.24500000000000005,
+          0.9299999999999999,
+          -0.3
+        ],
+        "yaw": 0,
+        "half": [
+          0.065,
+          0.065
+        ]
+      },
+      {
+        "id": "bought.902",
+        "uid": "bought.902",
+        "item": "boombox",
+        "kind": "boombox",
+        "p": [
+          0.08499999999999996,
+          0.889,
+          -0.3
+        ],
+        "yaw": 0,
+        "half": [
+          0.225,
+          0.082
+        ]
+      },
+      {
+        "id": "bought.903",
+        "uid": "bought.903",
+        "item": "whiskey_bottle",
+        "kind": "whiskey_bottle",
+        "p": [
+          -0.37250000000000005,
+          0.88,
+          -0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.046,
+          0.046
+        ]
+      },
+      {
+        "id": "bought.904",
+        "uid": "bought.904",
+        "item": "beer",
+        "kind": "beer_bottle",
+        "p": [
+          -0.25650000000000006,
+          0.855,
+          -0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.03,
+          0.03
+        ]
+      },
+      {
+        "id": "bought.905",
+        "uid": "bought.905",
+        "item": "glass",
+        "kind": "glass",
+        "p": [
+          -0.14750000000000002,
+          0.7825,
+          -0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.039,
+          0.039
+        ]
+      },
+      {
+        "id": "bought.906",
+        "uid": "bought.906",
+        "item": "peanuts",
+        "kind": "peanut_bowl",
+        "p": [
+          -0.004500000000000032,
+          0.765,
+          -0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.064,
+          0.064
+        ]
+      },
+      {
+        "id": "bought.907",
+        "uid": "bought.907",
+        "item": "camera",
+        "kind": "camera",
+        "p": [
+          0.15949999999999998,
+          0.7875,
+          -0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.06,
+          0.067
+        ]
+      },
+      {
+        "id": "bought.908",
+        "uid": "bought.908",
+        "item": "tonic",
+        "kind": "tonic",
+        "p": [
+          0.2915,
+          0.82,
+          -0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.032,
+          0.026
+        ]
+      },
+      {
+        "id": "bought.909",
+        "uid": "bought.909",
+        "item": "hairspray",
+        "kind": "hairspray",
+        "p": [
+          0.39099999999999996,
+          0.8275,
+          -0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.0275,
+          0.0275
+        ]
+      },
+      {
+        "id": "bought.910",
+        "uid": "bought.910",
+        "item": "flare",
+        "kind": "flare",
+        "p": [
+          -0.265,
+          0.759,
+          -0.01
+        ],
+        "yaw": 0,
+        "half": [
+          0.1,
+          0.019
+        ]
+      },
+      {
+        "id": "bought.911",
+        "uid": "bought.911",
+        "item": "bottle_rocket",
+        "kind": "bottle_rocket",
+        "p": [
+          0.014999999999999986,
+          0.76,
+          -0.01
+        ],
+        "yaw": 0,
+        "half": [
+          0.14,
+          0.02
+        ]
+      },
+      {
+        "id": "bought.912",
+        "uid": "bought.912",
+        "item": "ball",
+        "kind": "ball",
+        "p": [
+          0.22499999999999998,
+          0.77,
+          -0.01
+        ],
+        "yaw": 0,
+        "half": [
+          0.03,
+          0.03
+        ]
+      },
+      {
+        "id": "bought.913",
+        "uid": "bought.913",
+        "item": "quarters",
+        "kind": "quarters",
+        "p": [
+          0.32999999999999996,
+          0.75215,
+          -0.01
+        ],
+        "yaw": 0,
+        "half": [
+          0.035,
+          0.01215
+        ]
+      },
+      {
+        "id": "bought.914",
+        "uid": "bought.914",
+        "item": "firecrackers",
+        "kind": "firecrackers",
+        "p": [
+          -0.21020000000000005,
+          0.74715,
+          0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.0445,
+          0.075
+        ]
+      },
+      {
+        "id": "bought.915",
+        "uid": "bought.915",
+        "item": "clippers",
+        "kind": "clippers",
+        "p": [
+          -0.09370000000000003,
+          0.7565,
+          0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.032,
+          0.085
+        ]
+      },
+      {
+        "id": "bought.916",
+        "uid": "bought.916",
+        "item": "darts",
+        "kind": "dart",
+        "p": [
+          -0.015700000000000026,
+          0.746,
+          0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.006,
+          0.07
+        ]
+      },
+      {
+        "id": "bought.916.2",
+        "uid": "bought.916",
+        "item": "darts",
+        "kind": "dart",
+        "p": [
+          0.016299999999999974,
+          0.746,
+          0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.006,
+          0.07
+        ]
+      },
+      {
+        "id": "bought.916.3",
+        "uid": "bought.916",
+        "item": "darts",
+        "kind": "dart",
+        "p": [
+          0.048299999999999975,
+          0.746,
+          0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.006,
+          0.07
+        ]
+      },
+      {
+        "id": "bought.917",
+        "uid": "bought.917",
+        "item": "dice",
+        "kind": "die",
+        "p": [
+          0.1023,
+          0.748,
+          0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.008,
+          0.008
+        ]
+      },
+      {
+        "id": "bought.917.2",
+        "uid": "bought.917",
+        "item": "dice",
+        "kind": "die",
+        "p": [
+          0.1383,
+          0.748,
+          0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.008,
+          0.008
+        ]
+      },
+      {
+        "id": "bought.918",
+        "uid": "bought.918",
+        "item": "lighter",
+        "kind": "lighter",
+        "p": [
+          0.2205,
+          0.7746999999999999,
+          0.13
+        ],
+        "yaw": 0,
+        "half": [
+          0.0342,
+          0.0065
+        ]
+      }
+    ],
+    "list": [
+      {
+        "id": "bought.901",
+        "kind": "extinguisher",
+        "p": [
+          -0.24500000000000005,
+          0.9299999999999999,
+          -0.3
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.901",
+          "item": "extinguisher",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.902",
+        "kind": "boombox",
+        "p": [
+          0.08499999999999996,
+          0.889,
+          -0.3
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.902",
+          "item": "boombox",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.903",
+        "kind": "whiskey_bottle",
+        "p": [
+          -0.37250000000000005,
+          0.88,
+          -0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.903",
+          "item": "whiskey_bottle",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0,
+          "fill": 1
+        }
+      },
+      {
+        "id": "bought.904",
+        "kind": "beer_bottle",
+        "p": [
+          -0.25650000000000006,
+          0.855,
+          -0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.904",
+          "item": "beer",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0,
+          "fill": 1
+        }
+      },
+      {
+        "id": "bought.905",
+        "kind": "glass",
+        "p": [
+          -0.14750000000000002,
+          0.7825,
+          -0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.905",
+          "item": "glass",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0,
+          "fill": 0.5
+        }
+      },
+      {
+        "id": "bought.906",
+        "kind": "peanut_bowl",
+        "p": [
+          -0.004500000000000032,
+          0.765,
+          -0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.906",
+          "item": "peanuts",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.907",
+        "kind": "camera",
+        "p": [
+          0.15949999999999998,
+          0.7875,
+          -0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.907",
+          "item": "camera",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.908",
+        "kind": "tonic",
+        "p": [
+          0.2915,
+          0.82,
+          -0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.908",
+          "item": "tonic",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.909",
+        "kind": "hairspray",
+        "p": [
+          0.39099999999999996,
+          0.8275,
+          -0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.909",
+          "item": "hairspray",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.910",
+        "kind": "flare",
+        "p": [
+          -0.265,
+          0.759,
+          -0.01
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.910",
+          "item": "flare",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.911",
+        "kind": "bottle_rocket",
+        "p": [
+          0.014999999999999986,
+          0.76,
+          -0.01
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.911",
+          "item": "bottle_rocket",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.912",
+        "kind": "ball",
+        "p": [
+          0.22499999999999998,
+          0.77,
+          -0.01
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.912",
+          "item": "ball",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.913",
+        "kind": "quarters",
+        "p": [
+          0.32999999999999996,
+          0.75215,
+          -0.01
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.913",
+          "item": "quarters",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.914",
+        "kind": "firecrackers",
+        "p": [
+          -0.21020000000000005,
+          0.74715,
+          0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.914",
+          "item": "firecrackers",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.915",
+        "kind": "clippers",
+        "p": [
+          -0.09370000000000003,
+          0.7565,
+          0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.915",
+          "item": "clippers",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.916",
+        "kind": "dart",
+        "p": [
+          -0.015700000000000026,
+          0.746,
+          0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.916",
+          "item": "darts",
+          "orderN": 0,
+          "orderOf": 3,
+          "stepX": -0.032,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.916.2",
+        "kind": "dart",
+        "p": [
+          0.016299999999999974,
+          0.746,
+          0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.916",
+          "item": "darts",
+          "orderN": 1,
+          "orderOf": 3,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.916.3",
+        "kind": "dart",
+        "p": [
+          0.048299999999999975,
+          0.746,
+          0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.916",
+          "item": "darts",
+          "orderN": 2,
+          "orderOf": 3,
+          "stepX": 0.032,
+          "stepZ": 0
+        }
+      },
+      {
+        "id": "bought.917",
+        "kind": "die",
+        "p": [
+          0.1023,
+          0.748,
+          0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.917",
+          "item": "dice",
+          "orderN": 0,
+          "orderOf": 2,
+          "stepX": -0.018000000000000002,
+          "stepZ": 0,
+          "pair": "bought.917",
+          "face": 6
+        }
+      },
+      {
+        "id": "bought.917.2",
+        "kind": "die",
+        "p": [
+          0.1383,
+          0.748,
+          0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.917",
+          "item": "dice",
+          "orderN": 1,
+          "orderOf": 2,
+          "stepX": 0.018000000000000002,
+          "stepZ": 0,
+          "pair": "bought.917",
+          "face": 6
+        }
+      },
+      {
+        "id": "bought.918",
+        "kind": "lighter",
+        "p": [
+          0.2205,
+          0.7746999999999999,
+          0.13
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table",
+        "owner": "You",
+        "data": {
+          "rest": 0,
+          "on": "felt",
+          "bought": "bought.918",
+          "item": "lighter",
+          "orderN": 0,
+          "orderOf": 1,
+          "stepX": 0,
+          "stepZ": 0
+        }
+      }
+    ]
+  },
+  "sha256": "dad7c38dce470fbbbeeba38997ce949bf385cca0bf1c2547bc8ecc77c99b2242"
+}

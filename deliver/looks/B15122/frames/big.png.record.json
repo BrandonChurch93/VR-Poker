@@ -1,0 +1,114 @@
+{
+  "made": "Dec 20, 2026, 6:49 PM MT",
+  "agent": "lead",
+  "commit": "9a82c5c",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "K": "12ae87145f6eddabe405728a8561f56d80172ce5",
+  "head": "9a82c5c5ab57babee88e8255ba8474b5e080e959",
+  "tier": "rough",
+  "format": {
+    "width": 2720,
+    "height": 1530
+  },
+  "view": "eyes",
+  "frame": 245,
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 26
+  },
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 510,
+    "script": [
+      {
+        "tick": 200,
+        "presses": [
+          "shop.category:Bad ideas"
+        ]
+      },
+      {
+        "tick": 360,
+        "presses": [
+          "shop.tile:flare"
+        ]
+      }
+    ],
+    "seed": 1987,
+    "sha256": "9b700684c3115aeee8dbc65e03f39e0ca61c6f989073d4b9eaed50b5fec21e52"
+  },
+  "evidence": {
+    "thing": {
+      "id": "house_card",
+      "kind": "house_card",
+      "p": [
+        -0.075,
+        0.99,
+        0.47
+      ],
+      "q": [
+        -0.5736268971073659,
+        -0.07050539964446172,
+        0.04965079974962541,
+        -0.8145648958923855
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "asleep": false,
+      "heldBy": "left",
+      "where": "hand",
+      "owner": "You",
+      "data": {
+        "rest": 0,
+        "on": "felt",
+        "place": "house_card",
+        "homeX": 0.005,
+        "homeZ": 0.286,
+        "homeYaw": 0,
+        "path": false,
+        "byX": -0.011594273588638803,
+        "byZ": 0.33570175582794404,
+        "headX": 0,
+        "headZ": -1,
+        "tip": false,
+        "atRail": false
+      }
+    },
+    "card": {
+      "view": "detail",
+      "category": "Bad ideas",
+      "selected": "flare",
+      "hovered": null,
+      "focus": null,
+      "dollars": 200
+    },
+    "cardOpen": true
+  },
+  "sha256": "7ea2123af30cd8c0fa60324fe2eb7145352a751c87bf945108f0e8e706bb856b"
+}
