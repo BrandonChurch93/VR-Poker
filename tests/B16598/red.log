@@ -1,0 +1,9 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8002994176 18124808192  31% /
+3b257458e3fafa1b0c8d85255aaf470ec4b51d70
+++ NO_COLOR=1
+++ time timeout -k 1 59 node --input-type=module -e 'import {startVitest} from "vitest/node"; const v=await startVitest("test",["tests/B16598/line-recovery.test.ts"],{config:false,watch:false,run:true,maxWorkers:2,silent:true,reporters:["verbose"],testTimeout:30000}); await v.close()'
+/bin/bash: line 2: time: command not found
+++ rc=127
+++ set +x
+exit=127

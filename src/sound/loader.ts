@@ -426,7 +426,13 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const buttonReady = new Promise<void>((resolve) => (buttonDone = resolve));
   let idleWaiters: (() => void)[] = [];
   /** The bytes of every line as they came, kept so that a line can be decoded again after it was let go. */
-  const raw = new Map<string, ArrayBuffer>();
+  const raw = new Map<string, { bytes: ArrayBuffer; proven: boolean }>();
+  // A failed re-decode ends the current play. Only a later demand may use
+  // the retained copy; a first bad file and a spent retry have no copy.
+  const canRetryLine = (id: string, piece = 0) => {
+    const key = keyOf(id, piece);
+    return state.get(key) === "undecodable" && raw.has(key) && !deps.letGo?.();
+  };
   /** The decoded lines in the order they were decoded, with the bytes each takes decoded. */
   const decodedLines = new Map<string, number>();
   /** The lines that have been played, the one played longest ago first. */
@@ -531,9 +537,9 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     const work = (async () => {
       try {
         // A browser's decoder takes the bytes it is given away: it gets a copy.
-        const buffer = await deps.decode(data.slice(0));
+        const buffer = await deps.decode(data.bytes.slice(0));
         // B11716: a decoder can finish after page shutdown or after its pack has been replaced.
-        if (deps.letGo?.() === true) return;
+        if (deps.letGo?.() === true || raw.get(key) !== data) return;
         if (!(buffer.length > 0)) throw new Error("empty");
         if (prospect && !wantedAt.has(key)) {
           // A real demand can arrive while the speculative decoder runs.
@@ -544,16 +550,22 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
               demanding || inFlight.size || queue.length) return;
           borrowed.add(key);
         } else if (borrowed.size) yieldSpace(sizeOf(buffer));
+        data.proven = true;
         buffers.set(key, buffer);
         state.set(key, "loaded");
         decodedLines.set(key, sizeOf(buffer));
         decodedLineBytes += sizeOf(buffer);
         if (makeRoom || (prospect && wantedAt.has(key))) trim(key);
       } catch {
-        if (deps.letGo?.() === true) return;
+        if (deps.letGo?.() === true || raw.get(key) !== data) return;
         if (prospect && !wantedAt.has(key)) return;
-        raw.delete(key);
         state.set(key, "undecodable");
+        if (data.proven) {
+          data.proven = false;
+          log(`${url} did not decode again: keeping the file for the next play of ${id}`);
+          return;
+        }
+        raw.delete(key);
         log(`${url} does not decode: the game goes on without ${id}`);
       }
     })().finally(() => {
@@ -1126,7 +1138,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       }
     }
     if (manifest.items[job.id]?.kind === "line") {
-      raw.set(key, data);
+      raw.set(key, { bytes: data, proven: false });
       state.set(key, "fetched");
       // Decoded now while the decoded lines fit their budget; after that, when the talk comes to it.
       // Loading never lets a decoded line go: the lines loaded first are the ones the night needs first.
@@ -1387,6 +1399,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       queue = [...front, ...queue.filter((j) => !ids.includes(j.id))];
       if (begun) pump();
     },
+    canRetryLine,
     /** B2946 (2): Immediately fetches and decodes a requested clip on demand without waiting behind background slots. */
     demand(id: string, piece = 0): Promise<void> {
       if (deps.letGo?.() === true) return Promise.resolve();
@@ -1398,6 +1411,12 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       const file = item?.pieces[piece]?.file;
       if (!item || !file) return Promise.resolve();
       if (item.kind === "line") wantedAt.set(key, clock());
+      if (canRetryLine(id, piece)) {
+        // A synchronous throw can precede the first decode's finally.
+        const joining = decoding.get(key);
+        if (joining) return joining;
+        state.set(key, "fetched");
+      }
       if (state.get(key) === "fetched") {
         const url = urlOfFile(manifest, set, file, manifestUrl) as string;
         return decodeLine(key, id, url, true);

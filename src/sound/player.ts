@@ -194,7 +194,7 @@ export interface PlayerDeps {
     refusedWake?: () => boolean;
     onWakeRefusal?: (check: (audio: AudioLike) => void) => void;
   };
-  loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState"> & Partial<Pick<Loader, "demand" | "lineTiming">>;
+  loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState"> & Partial<Pick<Loader, "demand" | "lineTiming" | "canRetryLine">>;
   config: ShowcaseConfig;
   clock: ClockNumbers;
   /**
@@ -639,6 +639,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   // A return to this night rereads the same rows. Only the exact line that sounded can
   // have a bookmark. null means it has no remaining voice; the next night has fresh rows.
   const spoken = new WeakMap<SoundEvent, number | null>();
+  const requestedLines = new WeakSet<SoundEvent>();
   // A return to the same frozen night rereads its log inside the late-start
   // grace. Distinct taps can share both an id and a tick.
   const startedLoose = new WeakSet<SoundEvent>();
@@ -1069,6 +1070,22 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     // Never round away elapsed ticks on a return, even within the first-frame grace.
     const late = bookmark !== undefined || lateTicks / clock.tickHz > TUNING.lateSeconds;
     const long = row.loop || row.kind === "music" || row.kind === "line";
+    // Only a new spoken row can revive a failed decode. In particular
+    // canCome stays false for the previous wait and for pageshow recovery.
+    let retryLine = false;
+    if (row.kind === "line" && row.key !== null && !row.loop) {
+      if (loader.canRetryLine?.(row.id, pieceIndexOf(row))) {
+        if (requestedLines.has(row) || row.take !== pieceIndexOf(row)) return;
+        for (let i = cursor + 1; i < world.sound.events.length; i++) {
+          const next = world.sound.events[i];
+          if (next.key === row.key && (next.action === "stop" || next.action === "play")) return;
+        }
+        const seconds = loader.pieces(row.id)[row.take]?.seconds;
+        if (!seconds || ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate >= seconds) return;
+        retryLine = true;
+      }
+      requestedLines.add(row);
+    }
     // Join a moving siren in progress: the table is still waiting for it to pass.
     if (late && !long && !streetSiren(row)) {
       countLate(row, "came too late", ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate, null);
@@ -1151,7 +1168,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     // A loop, a piece of music or a line whose file is on its way, or is fetched and not decoded, is
     // held and started when it is here: a loop or a piece of music at the place in the file the night has
     // come to by then; a line at its own first sample (the trial of B3745 (2), see `begin`).
-    if (row.key !== null && (long || typeof loader.demand === "function") && canCome(row)) {
+    if (row.key !== null && (long || typeof loader.demand === "function") && (retryLine || canCome(row))) {
       // Held under its own key, so that its stop row and its change rows reach it while it waits. A sound
       // under a key that is no loop (the shop's blast, as its row is written) is held so too: held under a
       // name of the player's own it would start after its stop row (tests/livesound.demand, seen red).
