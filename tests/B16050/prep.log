@@ -1,0 +1,61 @@
+Mon Dec 21 09:24:28 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9237647360 16890155008  36% /
+++ ps -o pgid= -p 21417
++ echo prep_PGID=21416
+prep_PGID=21416
++ git worktree add --detach --no-checkout ../night-v 619f39edf7fe4176b8e9b39d88a35fed4cba5e40
+Preparing worktree (detached HEAD 619f39e)
++ cd ../night-v
++ git sparse-checkout set --no-cone '/*' '!/*/' /src/ /config/ '/script/*.json' /sound/sounds.json /public/ /audio/FORMAT.json /parts/PARTS.json /tools/lib/reference-setup.mjs /tools/lib/facts.mjs /tools/lib/paths.mjs /tools/lib/package-version.mjs /tools/lib/page.mjs /tools/lib/takepieces.mjs /tools/lib/browser.mjs /tools/lib/frozen.mjs /tools/lib/gate-hands.ts /tools/lib/grip-routes.ts /tools/emulator/hands-map.ts /tools/emulator/xr-emulator.ts /tools/determinism.mjs /tools/hooks/ /pipeline/blender/donnie/body.json /pipeline/blender/sal/body.json /pipeline/blender/sal/sal.json /pipeline/blender/vince/body.json /pipeline/heads/vince/presets.json
++ git checkout --detach 619f39edf7fe4176b8e9b39d88a35fed4cba5e40
+HEAD is now at 619f39e Refresh game and shop sound source locations on U (B16046)
++ git rev-parse HEAD 'HEAD^{tree}'
+619f39edf7fe4176b8e9b39d88a35fed4cba5e40
+0db1e33e0db48615703f0c63b5b766670559820d
++ test '!' -e references
++ id=4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
++ export VRPOKER_REFERENCE_COPY=/home/user/workspace/night-v/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
++ VRPOKER_REFERENCE_COPY=/home/user/workspace/night-v/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
++ mkdir -p /home/user/workspace/night-v/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
++ git archive 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
++ tar -xf - -C /home/user/workspace/night-v/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
++ cd /home/user/workspace/night-v/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
++ sha256sum MANIFEST.sha256
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
++ rg -c ': OK$'
++ sha256sum -c MANIFEST.sha256
+15
++ node --input-type=module -e 'import {verifiedNames} from "./tools/lib/facts.mjs";console.log(verifiedNames(process.env.VRPOKER_REFERENCE_COPY).size)'
+15
++ cmp package-lock.json ../night-u/package-lock.json
++ sha256sum package-lock.json package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
++ node -v
+v20.20.2
++ npm -v
+10.8.2
++ rsync -a --exclude=.vite --exclude=.vite-temp --exclude=.cache ../night-u/node_modules/ node_modules/
++ node -e 'const p=require("./package.json"),l=require("./package-lock.json");for(const [k,v] of Object.entries({...p.dependencies,...p.devDependencies})){const a=require("./node_modules/"+k+"/package.json").version;console.log(k,v,a);if(a!==l.packages["node_modules/"+k].version)process.exit(1)}'
+@iwsdk/core 1.1.0 1.1.0
+three npm:super-three@0.185.0 0.185.0
+@types/node 20.19.43 20.19.43
+iwer 2.9.2 2.9.2
+playwright-core 1.65.2 1.65.2
+tsx 4.23.15 4.23.15
+typescript 7.0.2 7.0.2
+vite 8.4.1 8.4.1
+vitest 4.1.12 4.1.12
++ test -x /home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
+++ git status --porcelain
++ test -z ''
++ df -B1 .
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9998233600 16129568768  39% /
+
+real	0m12.123s
+user	0m3.219s
+sys	0m5.893s
+RC=0
+Mon Dec 21 09:24:41 UTC 2026
