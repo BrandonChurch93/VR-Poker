@@ -1,0 +1,63 @@
+GIT_NO_LAZY_FETCH=1 timeout 200 node tests/B16828/seat.mjs grip felt spray poker
+{
+  name: 'grip',
+  tick: 5354,
+  assets: 'rough',
+  drawn: {
+    built: [ 'sal', 'vince', 'donnie' ],
+    fellBack: [],
+    flagged: 0,
+    standIns: 0,
+    registerKnown: false,
+    continuing: true
+  },
+  missing: { faces: 152, audio: 12 }
+}
+1aa502988fa90003e0d75f8d1c02bac67bd5510eef6746f6ba007b72ee867e44 tests/B16828/grip.png
+{
+  name: 'felt',
+  tick: 5595,
+  assets: 'rough',
+  drawn: {
+    built: [ 'sal', 'vince', 'donnie' ],
+    fellBack: [],
+    flagged: 0,
+    standIns: 0,
+    registerKnown: false,
+    continuing: true
+  },
+  missing: { faces: 152, audio: 12 }
+}
+ea4f78dc8226d216ecad04617bc274e878bf9eca4aef6dfcc416c997220bd809 tests/B16828/felt.png
+{
+  name: 'spray',
+  tick: 5954,
+  assets: 'rough',
+  drawn: {
+    built: [ 'sal', 'vince', 'donnie' ],
+    fellBack: [],
+    flagged: 0,
+    standIns: 0,
+    registerKnown: false,
+    continuing: true
+  },
+  missing: { faces: 152, audio: 12 }
+}
+8eda2ec083986b6f8fc402d79fe83e4793960f603ac98fadd1127732d97d125a tests/B16828/spray.png
+{
+  name: 'poker',
+  tick: 6840,
+  assets: 'rough',
+  drawn: {
+    built: [ 'sal', 'vince', 'donnie' ],
+    fellBack: [],
+    flagged: 0,
+    standIns: 0,
+    registerKnown: false,
+    continuing: true
+  },
+  missing: { faces: 152, audio: 12 }
+}
+38cad63d100b0493ab9e714033c54d4a09b74f731daeb1958fbfb951d3ea4cb3 tests/B16828/poker.png
+
+exit 0
