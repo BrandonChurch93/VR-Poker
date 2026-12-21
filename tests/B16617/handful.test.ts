@@ -146,10 +146,12 @@ it("two concurrent groups get independent first contacts, no bounces or stream d
     expect(ctx.random.stream(stream + scatter).next()).toBe(ctxOf(1987).random.stream(stream + scatter).next());
 });
 
-it.each(["lost","regrip","replace","reset","glass","man","invalid","expired"])("no scatter after %s", mode => {
+it.each(["lost","regrip","replace","reset","glass","man","invalid","expired","scripted","restamped"])("no scatter after %s", mode => {
   const { w, step, release, land, groups, plays } = flight();
   const primary = groups[0]!.pair[0]!;
+  if (mode === "scripted") primary.data.scripted = true;
   release(mode === "lost");
+  if (mode === "restamped") primary.data.quarterAt = w.tick;
   if (mode === "regrip") { primary.heldBy = "right"; primary.where = "hand"; primary.data.quarterAt = -1; }
   if (mode === "replace") w.things.list = w.things.list.map(t => t === primary ? { ...t } : t);
   if (mode === "reset") w.sound.events = [];
@@ -160,4 +162,25 @@ it.each(["lost","regrip","replace","reset","glass","man","invalid","expired"])("
   if (mode === "invalid") for (const h of w.things.happened) h.at[1] = NaN;
   step(); land(); step();
   expect(plays()).toHaveLength(0);
+});
+
+it("one quarter disappears into a glass: single at rim, not scatter", () => {
+  const w = emptyWorld(config, 1987), ctx = ctxOf(1987);
+  const t: Thing = { id: "q", kind: "quarter", heldBy: "right", where: "hand", owner: "You",
+    p: [0,1,0], q: [0,0,0,1], v: [0,0,0], w: [0,0,0], asleep: false, data: {} };
+  w.things.list.push(t, { ...t, kind: "glass", id: "glass.You", heldBy: null, where: "table", data: {} });
+  w.hands.right.holds = t.id;
+  w.hands.right.tracked = true;
+  stepThings(w, ctx);
+  w.tick++;
+  w.hands.right.holds = null;
+  w.hands.more.right.lastHeld = t.id;
+  w.hands.more.right.letGoAt = w.tick;
+  t.heldBy = null;
+  t.where = "away";
+  t.data.quarterAt = -1;
+  t.data.inGlass = "glass.You";
+  w.things.happened = [{ what: "landed", id: t.id, on: "glass.You", at: [0,0.825,0], speed: 0 }];
+  stepThings(w, ctx);
+  expect(w.sound.events.map(e => [e.id, e.at])).toEqual([["coins.single", [0,0.825,0]]]);
 });
