@@ -1,0 +1,32 @@
+
+> vr-poker@0.0.0 test
+> vitest run --config tests/B15816/isolated.config.ts tests/B15816/reveal.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/welcome[39m
+
+[90mstdout[2m | tests/B15816/reveal.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/B15816/reveal.test.ts[2m > [22m[2mdesktop reveal: showdown
+[22m[39m{"arm":"showdown","seed":9,"end":4842,"pending":{"actor":"Sal","what":"end_hand"},"keys":[[506,"ante","shortcut:9:4:1:5:ante:a"],[1436,"turn","Space"],[2221,"draw","shortcut:9:4:1:16:draw:d"],[2919,"turn","Space"],[3401,"turn","shortcut:9:4:1:25:turn:a"],[3756,"show","shortcut:9:4:1:28:show:s"]],"turns":[[1393,"Donnie","check"],[1457,"You","check"],[1699,"Vince","check"],[1885,"Sal","check"],[2876,"Donnie","check"],[2940,"You","check"],[3056,"Vince","check"],[3192,"Sal","bet"],[3358,"Donnie","fold"],[3401,"You","call"],[3661,"Vince","call"]],"rejected":[],"won":4303,"winner":"You","ending":"showdown","pushed":4751,"attempted":3756,"repeats":30,"repeatedTokens":0,"accepted":[],"normal":[3756],"reveal":3756,"tagged":3757,"visible":3762,"settled":3767,"before":[-1,-1,-1,-1,-1],"after":[1,1,1,1,1],"faces":[[3756,"5/0/0/0",[-1,-1,-1,-1,-1],null],[3757,"5/5/5/0",[-0.9973242640409623,-0.9973242640409623,-0.9973242640409623,-0.9973242640409623,-0.9973242640409623],11],[3762,"5/5/5/5",[0.21198865652072785,0.21198865652072785,0.21198865652072785,0.21198865652072785,0.21198865652072785],11],[3767,"5/5/0/5",[1,1,1,1,1],null]],"at":[0,0.74,0.39999999999999997],"flips":[{"tick":3756,"action":"play","id":"cards.flip","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.349873,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":3962,"action":"play","id":"cards.flip","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"seat:Vince","gain":0.410207,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":4082,"action":"play","id":"cards.flip","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.354135,"take":3,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15816/reveal.test.ts[2m > [22mdesktop reveal: showdown[33m 9779[2mms[22m[39m
+[90mstdout[2m | tests/B15816/reveal.test.ts[2m > [22m[2mdesktop reveal: no show
+[22m[39m{"arm":"no show","seed":268,"end":2368,"pending":{"actor":"Sal","what":"end_hand"},"keys":[[357,"ante","shortcut:268:4:1:5:ante:a"],[1266,"turn","shortcut:268:4:1:11:turn:b"]],"turns":[[1223,"Donnie","check"],[1266,"You","bet"],[1407,"Vince","fold"],[1509,"Sal","fold"],[1707,"Donnie","fold"]],"rejected":[],"won":1707,"winner":"You","ending":"everyone_folded","pushed":2277,"attempted":-1,"repeats":0,"repeatedTokens":0,"accepted":[],"normal":[],"reveal":-1,"tagged":-1,"visible":-1,"settled":-1,"before":[],"after":[],"faces":[[1707,"5/0/0/0",[-1,-1,-1,-1,-1],null]],"at":[0,0.74,0.39999999999999997],"flips":[]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15816/reveal.test.ts[2m > [22mdesktop reveal: no show[33m 2559[2mms[22m[39m
+[90mstdout[2m | tests/B15816/reveal.test.ts[2m > [22m[2mdesktop reveal: push_pot
+[22m[39m{"arm":"push_pot","seed":268,"end":2352,"pending":{"actor":"Sal","what":"end_hand"},"keys":[[357,"ante","shortcut:268:4:1:5:ante:a"],[1266,"turn","shortcut:268:4:1:11:turn:b"],[1712,"push_pot","shortcut:268:4:1:15:push_pot:s"]],"turns":[[1223,"Donnie","check"],[1266,"You","bet"],[1407,"Vince","fold"],[1509,"Sal","fold"],[1707,"Donnie","fold"]],"rejected":[],"won":1707,"winner":"You","ending":"everyone_folded","pushed":2261,"attempted":1712,"repeats":30,"repeatedTokens":0,"accepted":[1712],"normal":[],"reveal":1712,"tagged":1713,"visible":1718,"settled":1723,"before":[-1,-1,-1,-1,-1],"after":[1,1,1,1,1],"faces":[[1707,"5/0/0/0",[-1,-1,-1,-1,-1],null],[1713,"5/5/5/0",[-0.9973242640409623,-0.9973242640409623,-0.9973242640409623,-0.9973242640409623,-0.9973242640409623],11],[1718,"5/5/5/5",[0.21198865652072785,0.21198865652072785,0.21198865652072785,0.21198865652072785,0.21198865652072785],11],[1723,"5/5/0/5",[1,1,1,1,1],null]],"at":[0,0.74,0.39999999999999997],"flips":[{"tick":1712,"action":"play","id":"cards.flip","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.407401,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15816/reveal.test.ts[2m > [22mdesktop reveal: push_pot[33m 2166[2mms[22m[39m
+[90mstdout[2m | tests/B15816/reveal.test.ts[2m > [22m[2mdesktop reveal: end_hand
+[22m[39m{"arm":"end_hand","seed":268,"end":2368,"pending":{"actor":"Sal","what":"end_hand"},"keys":[[357,"ante","shortcut:268:4:1:5:ante:a"],[1266,"turn","shortcut:268:4:1:11:turn:b"],[2282,"end_hand","shortcut:268:4:1:16:end_hand:s"]],"turns":[[1223,"Donnie","check"],[1266,"You","bet"],[1407,"Vince","fold"],[1509,"Sal","fold"],[1707,"Donnie","fold"]],"rejected":[],"won":1707,"winner":"You","ending":"everyone_folded","pushed":2277,"attempted":2282,"repeats":30,"repeatedTokens":0,"accepted":[2282],"normal":[],"reveal":2282,"tagged":2283,"visible":2288,"settled":2293,"before":[-1,-1,-1,-1,-1],"after":[1,1,1,1,1],"faces":[[1707,"5/0/0/0",[-1,-1,-1,-1,-1],null],[2283,"5/5/5/0",[-0.9973242640409623,-0.9973242640409623,-0.9973242640409623,-0.9973242640409623,-0.9973242640409623],11],[2288,"5/5/5/5",[0.21198865652072785,0.21198865652072785,0.21198865652072785,0.21198865652072785,0.21198865652072785],11],[2293,"5/5/0/5",[1,1,1,1,1],null]],"at":[0,0.74,0.39999999999999997],"flips":[{"tick":2282,"action":"play","id":"cards.flip","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.407401,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15816/reveal.test.ts[2m > [22mdesktop reveal: end_hand[33m 2061[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 07:00:16
+[2m   Duration [22m 20.31s[2m (transform 2.85s, setup 0ms, import 3.54s, tests 16.61s, environment 0ms)[22m
+
