@@ -1,0 +1,56 @@
+Mon Dec 21 04:27:00 UTC 2026
+c495de762fdb48f45dee100ea7e75cb3a0f6b0a6 6adf56cef45dea2cde23c99d481644c4027f8e0d ef4a52abe056a6f9cf28ca7075f4608a816ebd39
+A	tests/B15493/fresh-input.test.ts
+## HEAD (no branch)
+95ec20ea7b61b47760a44a7d79d0bdea3d640728
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+99cf6107ac4da26d2e8f465b5e30d1c3b69e3883
+refs=15
+tests/B15493/fresh-input.test.ts: OK
+package.json: OK
+package-lock.json: OK
+tsconfig.json: OK
+vite.config.ts: OK
+f3cf31feb23092fe0a1ec35b106c8073397a34b3bdf1ccf10661b3348859ba93  tests/B15493/fresh-input.test.ts
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+8f29e23da31187326da415cd1b246c61ed8636cbde6d5cf0ca2accaf56ceab3f  src/core/world.ts
+630da7a02f034e99c1dd26a4c86da981bc21856d57dde43e262f6c56372132a5  src/hands/moves.ts
+eefadd2fec078d28cfe804af5e6f5bba91a459bb1cf2a5c45ec501cd31fc44c4  src/hands/state.ts
+d997fd6522734fcbd6681be4d02d338c04540747a7c9e7a99e2187c24bafe3ac  src/hands/system.ts
+edc482570fd06fc6fad956345223a7ce629890d13a7a2304bf4e9e3c3a1c5b9f  src/hands/sources/mouse.ts
+{ installed: 123, mismatch: 0 }
+v20.20.2
+typescript 7.0.2
+vitest 4.1.12
+three 0.185.0
+vite 8.4.1
+@types/node 20.19.43
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13733904384 12393897984  53% /
+No active Node or TS jobs
+Mon Dec 21 04:27:01 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace/check-b15493
+
+stdout | tests/B15493/fresh-input.test.ts > D trades only card two on the exact lift tick of an out-of-turn Space
+{"tick":1773,"count":1,"trace":{"contacts":[{"tick":1771,"side":"right"}],"lifts":[{"tick":1773,"side":"right","struckAt":1771}],"moves":[{"tick":1773,"move":{"do":"cards_past_line","cards":[1]}}],"refused":[],"swaps":[{"tick":1773,"count":1}]},"elapsedMs":393.9301310000001}
+
+ ✓ |unit| tests/B15493/fresh-input.test.ts > D trades only card two on the exact lift tick of an out-of-turn Space 398ms
+stdout | tests/B15493/fresh-input.test.ts > Space begun on my draw keeps all five exactly once on the physical lift
+{"tick":1775,"count":0,"trace":{"contacts":[{"tick":1773,"side":"right"}],"lifts":[{"tick":1775,"side":"right","struckAt":1773}],"moves":[{"tick":1775,"move":{"do":"knock"}}],"refused":[],"swaps":[{"tick":1775,"count":0}]},"elapsedMs":190.66384900000003}
+
+ ✓ |unit| tests/B15493/fresh-input.test.ts > Space begun on my draw keeps all five exactly once on the physical lift 192ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  04:27:03
+   Duration  3.65s (transform 2.32s, setup 0ms, import 2.91s, tests 591ms, environment 0ms)
+
+
+real	0m5.709s
+user	0m6.292s
+sys	0m1.179s
+exit=0
+Mon Dec 21 04:27:06 UTC 2026
+## HEAD (no branch)

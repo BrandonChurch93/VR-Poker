@@ -1,0 +1,47 @@
+Mon Dec 21 04:26:39 UTC 2026
+c495de762fdb48f45dee100ea7e75cb3a0f6b0a6 6adf56cef45dea2cde23c99d481644c4027f8e0d ef4a52abe056a6f9cf28ca7075f4608a816ebd39
+A	tests/B15493/fresh-input.test.ts
+## HEAD (no branch)
+95ec20ea7b61b47760a44a7d79d0bdea3d640728
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+99cf6107ac4da26d2e8f465b5e30d1c3b69e3883
+refs=15
+tests/B15493/fresh-input.test.ts: OK
+package.json: OK
+package-lock.json: OK
+tsconfig.json: OK
+vite.config.ts: OK
+f3cf31feb23092fe0a1ec35b106c8073397a34b3bdf1ccf10661b3348859ba93  tests/B15493/fresh-input.test.ts
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+8f29e23da31187326da415cd1b246c61ed8636cbde6d5cf0ca2accaf56ceab3f  src/core/world.ts
+630da7a02f034e99c1dd26a4c86da981bc21856d57dde43e262f6c56372132a5  src/hands/moves.ts
+eefadd2fec078d28cfe804af5e6f5bba91a459bb1cf2a5c45ec501cd31fc44c4  src/hands/state.ts
+d997fd6522734fcbd6681be4d02d338c04540747a7c9e7a99e2187c24bafe3ac  src/hands/system.ts
+edc482570fd06fc6fad956345223a7ce629890d13a7a2304bf4e9e3c3a1c5b9f  src/hands/sources/mouse.ts
+{ installed: 123, mismatch: 0 }
+v20.20.2
+typescript 7.0.2
+vitest 4.1.12
+node:internal/modules/cjs/loader:1210
+  throw err;
+  ^
+
+Error: Cannot find module './node_modules/super-three/package.json'
+Require stack:
+- /home/user/workspace/check-b15493/[eval]
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
+    at Module._load (node:internal/modules/cjs/loader:1038:27)
+    at Module.require (node:internal/modules/cjs/loader:1289:19)
+    at require (node:internal/modules/helpers:182:18)
+    at [eval]:1:469
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:118:14
+    at [eval]-wrapper:6:24
+    at runScript (node:internal/process/execution:101:62)
+    at evalScript (node:internal/process/execution:133:3) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/home/user/workspace/check-b15493/[eval]' ]
+}
+
+Node.js v20.20.2
