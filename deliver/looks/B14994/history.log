@@ -1,0 +1,46 @@
+80b82c90 B14989 Retain both tier depth traces and B14986 boundaries, including the red withdrawal control
+1b2a5c85 B14989 Check row tap support and skin clearance independently; preserve B14986 mixed controls
+# B14989 — depth of the keep-five tap
+
+One correction, 1410d48c87373a4bf3bb7cd26bc91b0adb62f36f. Only src/scenes/men/side-draw.ts. Resolve the support point in the final wrist orientation rather than treating the longest finger as lowest. Check the posed pad heights again during the turn and correct any undershoot. No change to the cards, action clock, throw or prior tests.
+
+MEASURED at 1b2a5c85afc58d3d89716c379bf0cd22b6dfb4f1 (tree e3f43cb7d0d5a997f3217cf090a8bef98924fbf3). Type passed, depth probe 4/4. Both tiers, forced inbox 2043 and 2074. The independent reader checked the distal skin and row card slot 0, both wrists and the head at every published tick 2010–2189. The closest samples were 2137 and 2157. Maximum closest gap 0.000083 mm, lowest post-release pad over felt at least 0.3000 mm above felt. No detected pad penetration of the card at contact. Floor clearance at least 2.9999 mm. Right wrist step under 46.28 mm, left under 57.94 mm, head centre mismatch under 18.46 mm. Both asks played 96 ticks, same unmoved rows, one claim, first air 2122, rest 2151.
+
+depth89.log contains per-tick DEPTH89 traces, in metres. A null felt value means no measured pad above the table disc. type89.log and depth89.log record commands, times, free bytes, measured commit and exit. Same verified copy and environment as B14986. No rerun of the prior matrix. This independent check is not an all-suite green or a substitute for the earlier failed withdrawal control; see ../B14986/README.md.
+2026-12-20T17:11:21-07:00
+1b2a5c85afc58d3d89716c379bf0cd22b6dfb4f1
+e3f43cb7d0d5a997f3217cf090a8bef98924fbf3
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9917722624 16210079744  38% /
+120s estimate, 240s cap node_modules/.bin/vitest run tests/B14989
+
+ RUN  v4.1.12 /home/user/workspace/recover86
+
+stdout | tests/B14989/depth.test.ts > rough post-throw tap: fingertip depth against row and felt (2043)
+
+stdout | tests/B14989/depth.test.ts > rough post-throw tap: fingertip depth against row and felt (2074)
+
+stdout | tests/B14989/depth.test.ts > film post-throw tap: fingertip depth against row and felt (2043)
+
+stdout | tests/B14989/depth.test.ts > film post-throw tap: fingertip depth against row and felt (2074)
+
+ ✓ |unit| tests/B14989/depth.test.ts (4 tests) 14285ms
+   ✓ rough post-throw tap: fingertip depth against row and felt (2043)  4711ms
+   ✓ rough post-throw tap: fingertip depth against row and felt (2074)  3234ms
+   ✓ film post-throw tap: fingertip depth against row and felt (2043)  3227ms
+   ✓ film post-throw tap: fingertip depth against row and felt (2074)  3111ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  17:11:24
+   Duration  21.43s (transform 5.88s, setup 0ms, import 6.96s, tests 14.28s, environment 0ms)
+
+EXIT:0
+2026-12-20T17:11:46-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9917956096 16209846272  38% /
+2a1f020c6f2f8774b5ece95d31173cb5b8a64292
+2a1f020c6f2f8774b5ece95d31173cb5b8a64292
+src/hands/state.ts
+src/hands/system.ts
+src/shop/system.ts

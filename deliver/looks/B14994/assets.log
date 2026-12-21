@@ -1,0 +1,39 @@
+3e91f0f805d937ffd288424d32cac14f68062696
+9fa4df62941eb084433755978eb95ce93cc58d1e
+100644 blob 000a00befef02b7f31ce916487317b25dd964ad0	public/assets/men/vince-body.film.glb
+100644 blob d5e9b31128f21b48d5b007da7c3d808ba3a89549	public/assets/men/vince-body.rough.glb
+100644 blob 4bcaaff2541e780a61e9c549424e8c0e0a355568	public/assets/men/vince-head.film.glb
+100644 blob b8de1b3f95d5de4ba7b3567688b892013957f8fc	public/assets/men/vince-head.rough.glb
+cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f  public/assets/men/vince-head.rough.glb
+29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843  public/assets/men/vince-head.film.glb
+968dadd0f8a57101db1a9c90291b3c24121e2c27530958b3ba929958c6cd67dd  public/assets/men/vince-body.rough.glb
+61eb41df97b45f790b5b9bff88ea70a9288e5a5c07bcb204dbf1a563de1bd5b7  public/assets/men/vince-body.film.glb
+public/assets/men/vince-body.film.glb { generator: 'Khronos glTF Blender I/O v5.3.43', version: '2.0' }
+public/assets/men/vince-body.rough.glb { generator: 'Khronos glTF Blender I/O v5.3.43', version: '2.0' }
+public/assets/men/vince-head.film.glb { version: '2.0', generator: 'pipeline/heads/vince/tripo/fit_head.py' }
+public/assets/men/vince-head.rough.glb { version: '2.0', generator: 'pipeline/heads/vince/tripo/fit_head.py' }
+export const seatThree = async (tier: Tier, reach = true): Promise<SeatedMen> => {
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const file = (man: string, part: string): string => repoPath("public", "assets", "men", `${man}-${part}.${tier}.glb`);
+  const sal = await joinFromDisk(tier);
+  seatSal(sal, config);
+  const vb = await parseGlb(file("vince", "body")), vh = await parseGlb(file("vince", "head"));
+  const vince = joinVince({ config, body: vb.scene, animations: vb.animations, tier, head: headOf("Vince", tier, vh.scene), lines } as never);
+  seatVince(vince, config);
+    standinHead.removeFromParent();
+	getVertexPosition( index, target ) {
+
+		super.getVertexPosition( index, target );
+
+		this.applyBoneTransform( index, target );
+
+		return target;
+
+	}
+  card: k("table.thing.cards", "box", [0.0635, 0.0003, 0.089], 0.0018, "single card", 0xe9e6f0, { flat: true, drag: 0.45, bounce: 0, air: 1.2 }),
+    "tableDiameterM": 1.2,
+    "tableHeightM": 0.74,
+v20.20.2
+136f0559f33d2c2d1128823b3319f8a19a05b17524f772ee79c9af374524e4e2  -
+136f0559f33d2c2d1128823b3319f8a19a05b17524f772ee79c9af374524e4e2  -
