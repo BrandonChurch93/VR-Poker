@@ -10,6 +10,7 @@ import { halfOf } from "../table/things";
 import { alreadyAnswered, eyesOnly, hasPhysical, peanutLook } from "./physicals";
 import { knownNextTick } from "./known";
 import { contactSpans } from "./contactbeats";
+import { cashPoseAt } from "./cashplay";
 
 // Rise, time at the target, recovery in whole puppet steps. Allow enough
 // room to come down after a short line, in particular Vince's "We're even."
@@ -94,6 +95,40 @@ export function gestureStep(g: Pick<NonNullable<ManState["gesture"]>, "id" | "si
   return { id: g.id, step, rise, hold, fall, share };
 }
 
+// A booked stroke (even one cut short) is final. Only an unstarted
+// direction with its own uninterrupted words may use a later gap.
+function missedCut(world: Readonly<World>, man: ManName, tick: number, k: number, hz: number) {
+  const s = world.men[man], c = s.clipperCue;
+  if (!c) return;
+  const g = s.gesture, view = world.game.view;
+  if (!view || view.handNumber !== c.hand || world.game.over || view.stage === "over" ||
+      tick < c.cue || tick >= c.cue + 192*k || (g?.id === c.id && g.since != null)) {
+    delete s.clipperCue;
+    return;
+  }
+  const voice = world.talk.speaking.find(l => l.speaker === man && l.lineId === c.id &&
+    l.setOffTick === c.cue && l.momentId === (man === "Sal" ? "G5.m05" : "G5.m02"));
+  if (voice && voice.cutTick == null && g?.id === c.id && g.cue === (man === "Sal" ? voice.startTick : c.cue))
+    c.end = voice.endTick;
+  if (c.end == null) return;
+  if (voice?.cutTick != null || (!voice && tick + k < c.end) || tick >= c.end + 96*k) {
+    delete s.clipperCue;
+    return;
+  }
+  if (tick < c.end || g || s.replies?.waiting.length || s.heldBusiness || s.handback || s.homing ||
+      s.showdownLoss || s.counter || s.catchMotion || s.dip || s.lineId || s.carried.length ||
+      !gestureFree(s,tick) || s.inbox.some(r => r.action) || world.shop.serve ||
+      world.things.owed?.some(r => r.hand === man && r.stacks > 0) || cashPoseAt(world,man,tick,k) ||
+      world.things.list.some(t => t.kind === "glass" && t.owner === man && t.data.glassSince != null)) return;
+  const [up,on,down] = spans[c.id]!;
+  const until = tick + k * (up + on + down);
+  if (until > knownNextTick(world,man,s,tick,hz,false,true)) return;
+  // No wait in the physical queue. The normal booking below gets one
+  // step to accept this, with all its existing guards and no new speech.
+  s.gesture = { event:c.event, id:c.id, cue:c.cue, until:tick+k };
+  delete s.clipperCue;
+}
+
 export function stepGesture(world: Readonly<World>, man: ManName, tick: number, k: number, hz = config.clock.tickHz): void {
   const s = world.men[man];
   const id = s.lineId;
@@ -137,6 +172,7 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
       }
     }
   }
+  if (s.clipperCue) missedCut(world,man,tick,k,hz);
   const g = s.gesture;
   if (!g) return;
   const posing = gestureAt(s, tick, k);
