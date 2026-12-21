@@ -1,0 +1,10 @@
+B16608 #2 npm run typecheck 180s/360s 5+1GiB
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9706070016 16421732352  38% /
+2026-12-21T08:26:54,592983144-07:00
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+2026-12-21T08:27:04,322300988-07:00
+exit=0
