@@ -1,0 +1,12 @@
+# B15964 · A closer bottle blocks the glass reaction
+
+2/2 passed on start 2. The [red run](https://github.com/BrandonChurch93/VR-Poker/blob/8841e00ae9af6c84ee40c3f76f4fc8abcfbcbf02/tests/B15964/RED.md) failed the blocked response only. These are two approaches with live simulated controller input, not a device test.
+
+- [Production](https://github.com/BrandonChurch93/VR-Poker/commit/4d99e7094f47df161ec85189524a24bec6e3eca4) direct child of e5bfc791593ec88c03d1420a3e55dfc994cd6743, tree 5b3cbf953b1b8ca8bf7755a83b24b5f5d1675f2d, only src/shop/hears.ts, blob bc24c9b25c12c57b5975162ebe7b2657771f09a5, SHA256 c31580dec9d6aab835513cef8c26cb74c77ea051f9507862cab3878a92f92c23.
+- [Test child](https://github.com/BrandonChurch93/VR-Poker/commit/010706ab444222df74bcb8a02260710b22106bec) tree 30e724af7d45eadd5e66b40058b801133b7b7d8e, clean before and after, differs from red test child 6bfc1b48baac7d68513b9542fa6f4a176fc5e904 only in src/shop/hears.ts. Unchanged observer SHA256 1f230c07dcbb491357732e799c73a837e50fa0fe524ffc0ab7bd7ee104623243. Same modules and setup as red.
+- NO_COLOR=1 npm test -- tests/B15964/solo.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose. Estimate 25 s; isolated PGID 11824, hard group SIGKILL at 50 s if needed. Exit 0 after 15.430 s, group gone. Free 15530557440 → 15530622976 bytes. [Console and timestamps](./green.txt) with worktree root redacted. Local log SHA256 a4afbca0e02b8481c98827716070d7bd7d20717d315363552255ea819b3b897e.
+- Static comparison only: all ten hears.ts inventory lines 84, 294, 1646, 2166, 2190, 2191, 2192, 2194, 2196, 2221 unchanged in place. No inventory command, shader, typecheck or neighboring suite run.
+
+Both approaches kept all sampled geometry, table rows, reach, closures, balances, owners and turn identical to red. At 3685 the low pinch had whiskey at 25.964 mm vs glass at 32.500 mm: no table grab, now no shop event, heard grab, guard or temper change. Clear pinch at identical pose with whiskey at 265.827 mm still has the table row, hands.grab.glass.donnie and grab.Donnie at 3685, guard first seen 3692 and temper 1. Both kept You ante, pot $30, seat dollars [190,200,190,190] and 116 card/money owners through the 120 observed ticks.
+
+The change applies the table grip metric and owner rules to the unnamed fallback for a glass on the table. It leaves a named glass, carried glass, held object, out-of-radius wrist fallback and ties alone. Those adjacent cases were not independently run here.
