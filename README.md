@@ -2,9 +2,12 @@
 
 [Play VR Poker on desktop](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). You have the fourth seat at a five-card draw table with Sal, Vince and Donnie. Built by Brandon Church with Perplexity Computer.
 
-- Use a mouse and keyboard. Open **How to play** while the room loads, close it and choose **Sit down** when the button is ready. On your turn, carry a $10 stack across the stitched line and release it, or press `A` to ante.
+1. Use a mouse and keyboard. Open **How to play** while the room loads, close it and choose **Sit down** when the button is ready.
+2. When asked to ante, press `A` or carry a $10 stack across the stitched line and release it. Pick up your five cards and press `F` to see them. Follow [your first hand](#your-first-hand-at-a-desktop) or use the [poker shortcuts](#poker-shortcuts).
+3. For Help at the table, start with empty hands and the mouse button up. Press `W` to raise the watch, then `H` once. Wait for your finger to pull away before lowering the watch with `W`.
+
 - If you see only the room and a desktop/headset message, widen the game pane to at least 821 CSS pixels. A touch-only browser with a coarse pointer and no hover also hides the controls.
-- Latest [shared upload](#what-is-measured-and-what-is-unknown): **AD** (`819c604`). Reloading starts a first night. To play another night on the same page, [leave via the watch](#the-watch-on-desktop), wait for the fade and choose **Sit down** again.
+- Latest [shared upload](#what-is-measured-and-what-is-unknown): **AO** (`bf79570a`). Reloading starts a first night. To play another night on the same page, [leave via the watch](#the-watch-on-desktop), wait for the fade and choose **Sit down** again.
 - No immersive route through the shared frame has been verified. See [headset requirements](#in-a-headset).
 - Where the build stands: `kit/PROGRESS.md`. The plan: `AGENTS.md` and `kit/`.
 - For the plan that films it: `FILMING.md`.
@@ -128,7 +131,7 @@ Switching browser tabs does not leave the table. It interrupts a pickup or watch
 
 ### In a headset
 
-These are control instructions, not a hardware test. Use a standalone HTTPS game page that allows `xr-spatial-tracking`. Enlarging the shared frame is not a verified way to obtain that permission. Sit in your playing position and press **Sit down**. The game requests tracked hands or controllers when available. No physical Quest 3 session has been verified.
+The desktop link above does not provide a verified Quest route. For immersive play, open the game as a top-level HTTPS page that allows `xr-spatial-tracking`, or use a host that grants that permission to the game frame. Enlarging a frame cannot grant permission. Sit in your playing position and press **Sit down**. The game requests tracked hands or controllers when available. No physical Quest 3 session has been verified.
 
 For Help, turn the back of your left wrist toward your eyes and bring it within 60 cm. Tap the dial once with your right index finger, then lift straight off it. Wait for Help to unfold. Keep your finger clear while moving over the label you want, then touch **Set my seat again** or **Leave the table** for one uninterrupted second. Lift early to cancel. Crossing the dial again can close Help.
 
@@ -136,7 +139,7 @@ To shop with controllers, use the trigger (pinch) or grip (fist) to hold the hou
 
 To use the lighter, camera or hairspray, **hold the grip button and leave the trigger up**. Once the item settles in your hand, keep holding the grip and pull the trigger to light the flame, take the picture or spray. Pulling the trigger to pick something up does not also use it. With tracked hands, hold with your last three fingers and pinch your thumb and index finger to use the item.
 
-- **Blocked inside another site:** If you see Open as its own page, use it and press Sit down in the new tab. If no tab opens, copy the address shown. A private preview may offer no link; use a standalone HTTPS page that allows spatial tracking, or play on a desktop.
+- **Blocked inside another site:** On a host that offers **Open as its own page**, choose it and press **Sit down** in the new tab. A private preview may offer no link. In that case, play on desktop.
 - **Session refused:** If the game says the headset session did not start, you are already seated on the page. Play there with a mouse and keyboard. A refusal does not open a new tab.
 
 ## Build
@@ -247,11 +250,13 @@ For headset tests, `?xr=emulator` loads the emulator in the default standalone b
 
 ## What is MEASURED and what is UNKNOWN
 
-### AD upload, December 20, 2026
+### Shared desktop player, December 20, 2026
 
-The [in-place upload receipt](https://github.com/BrandonChurch93/VR-Poker/blob/f9182fba8b3ff9a781d6cc9c0fa68be3fa554f8b/deliver/looks/B15457/receipt.md) records the same app and address, with a catalog time of 9:07:17 PM MT. All 128 returned filenames matched the [AD build](https://github.com/BrandonChurch93/VR-Poker/blob/377a98e4a5babbe79926878787c145ed61dd367e/deliver/looks/B15422/play.md) (`819c604`, 143,856,419 bytes locally), including `assets/index-BfZUcXty.js`.
+The [AO upload](https://github.com/BrandonChurch93/VR-Poker/blob/87eaa10fd546c1a67ac2a606f2d923b384b85474/deliver/looks/B15579/receipt.md) kept the same app and address. All 128 returned paths matched the [local player](https://github.com/BrandonChurch93/VR-Poker/blob/c000f8750ecf86aac69f8e0db38dd7594ed898c9/deliver/looks/B15567/README.md), including `assets/index-DMeNPjNo.js`. The receipt does not verify the hosted bytes or signed-out access.
 
-A [private desktop visit](https://github.com/BrandonChurch93/VR-Poker/blob/7a6a73fc100466462abca287e66dead14d5c82a4/deliver/looks/B15428/README.md) reached payout and the next ante. Neither that visit nor the upload verifies signed-out access to AD, the hosted file contents, a hosted hand or headset play.
+A [private T4 desktop visit](https://github.com/BrandonChurch93/VR-Poker/blob/63f68f26422978c4e103f978789658519af22467/tests/B15560/evidence/README.md) used matching AO files. The player checked while holding the fan, exchanged the second card and called $20. The visit stopped before showdown and payout.
+
+On the previous build, AD, a [signed-out visitor](https://github.com/BrandonChurch93/VR-Poker/blob/a4534106da95ca116910e0d523059f7045d0485f/deliver/looks/B15462/guest.md) sat down and opened watch Help. The frame did not allow spatial tracking. That visit did not test AO.
 
 ### Earlier shared desktop build X
 
