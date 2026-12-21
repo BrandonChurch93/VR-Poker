@@ -29,3 +29,5 @@ MEASURED: One normal left-button drag in the 858×458 top viewport started at (3
 MEASURED: At tick 513, 19:04:34 MT, the player had contributed one stack, all four seats had $190 each, and the pot held $40. Total $800. The table was waiting on Sal to shuffle (paid.jpg). These amounts come from read-only game state, not an overlay or an inference from the pictures. The nine JPEGs in images.csv are in visit order, with dimensions, blob IDs and SHA256 digests. Screenshots document visible moments near the state samples, not exact tick readbacks.
 
 UNKNOWN at this checkpoint: draw, showdown and payout on this guest visit. A paid ante is not a completed hand.
+
+MEASURED: The next pending action was deal by tick 581. At tick 985 the player had five cards in state, before the draw. At 19:16:23 MT the original guest frame dealt.jpg shows the cards at the bottom of the table, partially obscured at the right. Adjacent state at tick 1341: night 2, hand 1, five player cards, $190 behind, $40 pot, $800 total, Sal pending open_round. The frame had 98 resource timings, none with HTTP status 400 or above, and no game failure flag. This is not a complete browser console audit.
