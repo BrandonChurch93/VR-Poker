@@ -1,0 +1,9 @@
+# B15974 · A closed replacement controller is not consent to call
+
+One start, charged as the third and final [B15715](https://github.com/BrandonChurch93/VR-Poker/tree/5782f05f31ff1a1b277eeca829bc377f35066a3f/tests/B15715) ownership check. On Dec 21 2026 at 01:39:33 MST, clean 510be29398277cb166269777be248eb1720e3dbf (J 0df5bb02224f0ceb82410a564d7eed6f2e5b9648 plus [one test](owner-payment.test.ts) only), exit 0 in 16.141 s. Estimate 40 s / hard group stop 80 s. [Launch](launch.log) and [raw output](raw.log). No relaunch or product edit.
+
+Live night.later seed 1987 using scripted motion through modeled WebXR callbacks, not a browser or a headset. With one short ten and another held past the line, two complete left joint callbacks consumed zero ticks, bridging removal of controller A and arrival of already closed B. No raw tracking gap. Left lost ownership for one tick (3073); at 3074 closed B could not inherit it. Open at 3075 cleared the latch. Right retained fan.You throughout the wager.
+
+The second stack was resting by 3097. After 73 further ticks the first ten was still counted, no call, player $190, pot $60. B regripped the returned stack by 3239. Only deliberate reoffer paid the $20 call, observed at 3353: player $170, pot $80, stack.You.12 and .13 both in the pot. One short refusal and one accepted call. Physical total $800 and unique money IDs throughout, game total $800 when available.
+
+3,353 input reads over 3,353 ticks. Compared with [B14997's historical direct reader switch](https://github.com/BrandonChurch93/VR-Poker/blob/94ab482d8ff75528c8d8bfe2ef2fcdcd5a28eead/deliver/looks/B14997/README.md), short 3045 → 2955, held across 3163 → 3073, safe 3260 → 3170, paid 3443 → 3353. The uniform 90-tick difference was already present before replacement. No attribution to a particular change or equivalence of builds. No clocks, settings, seed, prior tests or assertions were edited.

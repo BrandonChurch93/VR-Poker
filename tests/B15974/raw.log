@@ -1,0 +1,65 @@
+
+ RUN  v4.1.12 /home/user/workspace/b15956
+
+stdout | tests/B15974/owner-payment.test.ts > a closed successor cannot pay with a predecessor's grip; fresh rearm pays once
+before switch [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'controller A to controller B',
+  marks: { turn: 2772, short: 2955, over: 3073 },
+  tick: 3073,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'controller'
+}
+boundary {"t":3073,"count":0,"sources":["R","A","J"],"jointData":175,"rawTracked":true,"rawPinch":1,"gap":null,"tracked":true,"left":"stack.You.13","right":"fan.You","latch":false}
+boundary {"t":3073,"count":0,"sources":["R","J","B"],"jointData":175,"rawTracked":true,"rawPinch":1,"gap":null,"tracked":true,"left":"stack.You.13","right":"fan.You","latch":false}
+boundary {"t":3073,"count":1,"sources":["R","B"],"rawTracked":true,"rawPinch":1,"gap":null,"tracked":false,"left":null,"right":"fan.You","latch":false}
+boundary {"t":3074,"count":1,"sources":["R","B"],"rawTracked":true,"rawPinch":1,"gap":null,"tracked":true,"left":null,"right":"fan.You","latch":true}
+closed handoffs [ null, null ] {
+  from: 'controller A to controller B',
+  marks: { turn: 2772, short: 2955, over: 3073 },
+  tick: 3075,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'controller'
+}
+boundary {"t":3075,"count":1,"sources":["R","B"],"rawTracked":true,"rawPinch":0,"gap":null,"tracked":true,"left":null,"right":"fan.You","latch":false}
+safe {"deadline":3170,"second":"stack.You.13","p":[-0.27,0.779,0.344],"from":"controller A to controller B","marks":{"turn":2772,"short":2955,"over":3073,"settled":3097,"safe":3170},"tick":3170,"pushes":[1],"calls":[],"due":20,"past":1,"cash":190,"pot":60,"grip":null,"reader":"controller"}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'controller A to controller B',
+  marks: {
+    turn: 2772,
+    short: 2955,
+    over: 3073,
+    settled: 3097,
+    safe: 3170,
+    regripped: 3239
+  },
+  tick: 3353,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'controller'
+}
+final {"pair":["stack.You.12","stack.You.13"],"losses":1,"reads":3353,"short":1,"from":"controller A to controller B","marks":{"turn":2772,"short":2955,"over":3073,"settled":3097,"safe":3170,"regripped":3239},"tick":3353,"pushes":[1,1],"calls":[["call",20]],"due":20,"past":0,"cash":170,"pot":80,"grip":null,"reader":"controller"}
+
+ ✓ |unit| tests/B15974/owner-payment.test.ts > a closed successor cannot pay with a predecessor's grip; fresh rearm pays once 9933ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  08:39:35
+   Duration  13.88s (transform 3.00s, setup 0ms, import 3.74s, tests 9.98s, environment 0ms)
+
