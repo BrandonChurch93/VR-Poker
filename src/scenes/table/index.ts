@@ -31,6 +31,8 @@ import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseO
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 import { glassArms } from "../../hands/glass-arms";
 import { isBodied } from "../../hands/reach";
+import { jointsOf } from "../../hands/skeleton";
+import { CURLS } from "../../hands/poses";
 import { isOpen } from "../../hands/system";
 import { refuseGrip } from "../../hands/release";
 import { reservedForDealer } from "./queries";
@@ -213,6 +215,26 @@ const settledSplitFold = (world: World, slots: readonly number[], tick: number, 
   });
 };
 
+// B16325. A Tab-latched mouse fan names both holds, including the
+// empty hand. Names alone are not evidence: require the desktop eyes,
+// the settled mouse grip and both complete skeletons on both ticks.
+const desktopFoldHands = (world: World, inputs: Inputs) => {
+  const x = inputs.desktopFovXDegrees;
+  if (inputs.desktopFovYDegrees !== config.formats.seatFovDegrees ||
+      (x !== undefined && (!Number.isFinite(x) || x <= 0 || x >= 180)) ||
+      inputs.headsetField !== undefined || inputs.stereoView !== undefined || world.hands.more.bodyWithHead) return false;
+  return HAND_SIDES.every(side => {
+    const raw = inputs.hands[side], fan = raw.holds === FAN_ID;
+    if (raw.holds !== world.hands[side].holds || isBodied(raw) || "releasing" in raw ||
+        raw.pinch !== (fan ? 1 : 0) || !Array.isArray(raw.curl) || raw.curl.length !== 5 ||
+        !Array.from(raw.curl).every(n => Number.isFinite(n) && n >= 0 && n <= 1) ||
+        (fan ? !CURLS.pinchRest.every((n, i) => raw.curl[i] === n) : !isOpen(raw)) ||
+        !Array.isArray(raw.joints) || raw.joints.length !== 175) return false;
+    const joints = raw.joints;
+    return jointsOf(side, raw.wrist, raw.pinch, raw.curl).every((n, i) => Number.isFinite(n) && n === joints[i]);
+  });
+};
+
 // B16299. A proper subset can cross after the rest was laid down.
 // Match both sides of the reader's commit: the pending count on its
 // due tick, then the actual fold before show clears the cards. A move:
@@ -229,9 +251,11 @@ const feltReceipt = (world: World, inputs: Inputs, tick: number, clock: Clock, s
   // B16309. A single tracked fan can remain when loose cards lie
   // on both sides of the line. Never count held cards as laid down.
   let fan: HandSide | undefined;
+  const desktop = HAND_SIDES.some(side => inputs.hands[side].holds !== undefined);
+  if (desktop && (slots.length !== 1 || !desktopFoldHands(world, inputs))) return;
   for (const side of HAND_SIDES) {
     const raw = inputs.hands[side], h = hands[side], m = hands.more[side], was = things.handWas[side];
-    if (!raw.tracked || raw.holds !== undefined || raw.pendingPickup !== undefined || raw.sentTo || raw.intoFan ||
+    if (!raw.tracked || raw.pendingPickup !== undefined || raw.sentTo || raw.intoFan ||
         raw.keyboardKnockStep !== undefined || raw.quarterFist || raw.liftStack || raw.keyContact ||
         !h.tracked || h.holds !== was.holds || m.recoveryStep || m.recovering || m.awaitingOpen ||
         m.sentTo || (m.slide && inputs.tick <= m.slide.until)) return;
@@ -248,6 +272,7 @@ const feltReceipt = (world: World, inputs: Inputs, tick: number, clock: Clock, s
   const mine = handOf(things, "You"), dealt = v.seats.You.cards;
   if (mine.length !== 5 || dealt.length !== 5 || new Set(mine.map(t => t.id)).size !== 5) return;
   const held = fan ? mine.filter(t => spotOf(t) === "fan") : [];
+  if (desktop && held.length !== 3) return;
   if (fan && (!held.length || held.length + slots.length > mine.length ||
       mine.some(t => spotOf(t) !== "fan" && spotOf(t) !== "loose"))) return;
   for (const [i, t] of mine.entries()) {
@@ -270,13 +295,16 @@ const feltReceipt = (world: World, inputs: Inputs, tick: number, clock: Clock, s
   // to have taken and released one of the crossed cards during this grip,
   // by the start of the count. Bind that history to the confirmation tick.
   let history = "";
-  if (fan && held.length + slots.length === mine.length) {
+  // A named mouse grip needs this same release history even with a
+  // parked card. Keep that receipt separate from an unnamed XR grip.
+  if (fan && (desktop || held.length + slots.length === mine.length)) {
     const fanGrab = hands.more[fan].grabbedAt;
     const { grabbedAt, letGoAt, lastHeld } = hands.more[fan === "right" ? "left" : "right"];
-    if (slots.length < 2 || !Number.isSafeInteger(fanGrab) || !Number.isSafeInteger(grabbedAt) ||
+    if ((desktop ? fanGrab <= r.stacksSince : slots.length < 2) || !Number.isSafeInteger(fanGrab) || !Number.isSafeInteger(grabbedAt) ||
         !Number.isSafeInteger(letGoAt) || fanGrab < 0 || fanGrab >= grabbedAt || grabbedAt >= letGoAt ||
         letGoAt > r.cardsSince || !past.cards.some(c => c.id === lastHeld)) return;
-    history = [fanGrab, grabbedAt, letGoAt, lastHeld].join(",") + ":";
+    history = (desktop ? "mouse:" + (inputs.desktopFovXDegrees ?? "") + ":" : "") +
+      [fanGrab, grabbedAt, letGoAt, lastHeld].join(",") + ":";
   }
   // The table has not carried this tick's grip yet. Predict that carry
   // only on the due tick; compare to the actual cards before the next one.
