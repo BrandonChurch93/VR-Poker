@@ -1,0 +1,257 @@
+3b257458e3fafa1b0c8d85255aaf470ec4b51d70
+ M src/shop/engine.ts
+?? tests/B16570/
+ src/shop/engine.ts | 1 +
+ 1 file changed, 1 insertion(+)
+27c55f38e0b264a135fb4d80d5103cceb31fbec8279b07d7f5f1f6f446650c8a  tests/B16570/tonic.test.ts
+9dbc6527012001d408b5a6dc7feede65f32433af813efeedfb802377b41aa942  src/shop/engine.ts
+Mon Dec 21 15:15:44 UTC 2026 tests free=17151254528 growth=1073741824
+
+ RUN  v4.1.12 /home/user/workspace/intercept
+
+stdout | tests/shop.hands-combinations.test.ts > 1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back") > Donnie: the led clippers cut (use.clippers.mullet.donnie), his mullet is cut (world.shop.hair); the led tonic shaken on him is heard as use.tonic.grow.<man>, once, and his hair is whole again
+MEASURED 1, Donnie, cut: clippers bought.1 worked at the top of Donnie's head from tick 1098: use.clippers.mullet.donnie on tick 1154 (held back 115 ticks); hair then {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":true,"donnieMustacheWhole":true,"vinceHairCut":false,"donnieMulletMask":2}; tonic bought.2 worked there from tick 2355: use.tonic.grow.donnie on tick 2441 (held back 101 ticks); hair at the end {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; by the hands: work clippers.switch_on on tick 1153, work clippers.cut on tick 1153, work clippers.switch_off on tick 1183, work tonic.open on tick 2410, work tonic.shake_on_man on tick 2440
+
+stdout | tests/shop.hands-combinations.test.ts > 1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back") > Vince: the led clippers cut (use.clippers.hair.vince), his slicked hair is cut (world.shop.hair); the led tonic shaken on him is heard as use.tonic.grow.<man>, once, and his hair is whole again
+MEASURED 1, Vince, cut: clippers bought.1 worked at the top of Vince's head from tick 1098: use.clippers.hair.vince on tick 1154 (held back 102 ticks); hair then {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true,"vinceHairMask":4}; tonic bought.2 worked there from tick 2463: use.tonic.grow.vince on tick 2549 (held back 110 ticks); hair at the end {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; by the hands: work clippers.switch_on on tick 1153, work clippers.cut on tick 1153, work clippers.switch_off on tick 1183, work tonic.open on tick 2518, work tonic.shake_on_man on tick 2548
+
+stdout | tests/shop.hands-combinations.test.ts > 1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back") > Donnie, the other arm: the clippers held at his head and never switched on cut nothing (no use.clippers.mullet.donnie), and the same tonic shaken on him is use.tonic.nothing.<man>: nothing grows on hair that was not cut
+MEASURED 1, Donnie, not cut: clippers bought.1 held, never switched on, at the top of Donnie's head from tick 1098: nothing heard (held back 117 ticks); hair then {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; tonic bought.2 worked there from tick 2463: use.tonic.nothing.donnie on tick 2549 (held back 100 ticks); hair at the end {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; by the hands: work tonic.open on tick 2518, work tonic.shake_on_man on tick 2548
+
+stdout | tests/shop.hands-combinations.test.ts > 1. the clippers cut a man's hair and the tonic shaken on him grows it back, by led hands (kit/13-SHOP.md, section 5: "Cut hair grows back") > Vince, the other arm: the clippers held at his head and never switched on cut nothing (no use.clippers.hair.vince), and the same tonic shaken on him is use.tonic.nothing.<man>: nothing grows on hair that was not cut
+MEASURED 1, Vince, not cut: clippers bought.1 held, never switched on, at the top of Vince's head from tick 1098: nothing heard (held back 102 ticks); hair then {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; tonic bought.2 worked there from tick 2463: use.tonic.nothing.vince on tick 2549 (held back 110 ticks); hair at the end {"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}; by the hands: work tonic.open on tick 2518, work tonic.shake_on_man on tick 2548
+
+stdout | tests/shop.hands-combinations.test.ts > 2. the extinguisher's blast by a led hand puts out the burning flare and the lit lighter (kit/13-SHOP.md, section 5: "A white blast that puts out the flare, the lighter") > the flare struck in the left hand burns; the extinguisher in the right, its pin pulled, puts nothing out; squeezed, the flare is out on the blast's first tick, before its own end
+MEASURED 2, flare: flare bought.1 burning since 1911, to burn until 3111; after the pin: flare {"since":1911,"until":3111,"thing":"bought.1"}, blast null; squeeze led from tick 2209; the blast since tick 2222; the flare's end changed on tick 2222; flare now {"since":1911,"until":2222,"thing":"bought.1"}; by the hands: work flare.strike on tick 1911, work extinguisher.pull_pin on tick 2141, work extinguisher.squeeze on tick 2221, work extinguisher.release on tick 2231
+
+stdout | tests/shop.hands-combinations.test.ts > 2. the extinguisher's blast by a led hand puts out the burning flare and the lit lighter (kit/13-SHOP.md, section 5: "A white blast that puts out the flare, the lighter") > the room's lighter flicked in the left hand is lit; the extinguisher in the right, its pin pulled, leaves it lit; squeezed, the flame is out on the blast's first tick with the lighter still in the hand; let go of the handle, a new flick lights it again
+MEASURED 2, lighter: lit after the flick: true; after the pin: {"lit":true,"blast":null}; squeeze led from tick 1408, heard on 1420; the flame out on tick 1421; after the blast: {"lit":false,"holds":"lighter","blast":{"since":1421,"until":1431}}; after the new flick: lit true; by the hands: work lighter.flick on tick 1110, work extinguisher.pull_pin on tick 1340, work extinguisher.squeeze on tick 1420, work extinguisher.release on tick 1430, work lighter.flick on tick 1500
+
+stdout | tests/shop.hands-combinations.test.ts > 3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter) > the lit lighter led to Sal: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand
+MEASURED 3, Sal, lit: the room's lighter in the left hand, flicked (lit true), led from tick 396 (136 ticks waited for him) to 300 mm before the middle of Sal's head as drawn; nearest it stood 290 mm (the shop's reach 400 mm); held back 0 ticks; heard: use.lighter.flame.sal on tick 431; lit at the end true; by the hands: work lighter.flame_at_man on tick 430
+
+stdout | tests/shop.hands-combinations.test.ts > 3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter) > the lit lighter led to Donnie: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand
+MEASURED 3, Donnie, lit: the room's lighter in the left hand, flicked (lit true), led from tick 292 (32 ticks waited for him) to 300 mm before the middle of Donnie's head as drawn; nearest it stood 293 mm (the shop's reach 400 mm); held back 0 ticks; heard: use.lighter.flame.donnie on tick 320; lit at the end true; by the hands: work lighter.flame_at_man on tick 319
+
+stdout | tests/shop.hands-combinations.test.ts > 3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter) > the lit lighter led to Vince: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand
+MEASURED 3, Vince, lit: the room's lighter in the left hand, flicked (lit true), led from tick 328 (68 ticks waited for him) to 300 mm before the middle of Vince's head as drawn; nearest it stood 291 mm (the shop's reach 400 mm); held back 0 ticks; heard: use.lighter.flame.vince on tick 364; lit at the end true; by the hands: work lighter.flame_at_man on tick 363
+
+stdout | tests/shop.hands-combinations.test.ts > 3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter) > the other arm, Sal: the same lighter never flicked, led the same way, is heard on no man and is not lit
+MEASURED 3, Sal, not lit: the room's lighter in the left hand, not flicked (lit false), led from tick 396 (136 ticks waited for him) to 300 mm before the middle of Sal's head as drawn; nearest it stood 300 mm (the shop's reach 400 mm); held back 0 ticks; heard: nothing; lit at the end false; by the hands: nothing
+
+stdout | tests/shop.hands-combinations.test.ts > 3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter) > the other arm, Donnie: the same lighter never flicked, led the same way, is heard on no man and is not lit
+MEASURED 3, Donnie, not lit: the room's lighter in the left hand, not flicked (lit false), led from tick 292 (32 ticks waited for him) to 300 mm before the middle of Donnie's head as drawn; nearest it stood 298 mm (the shop's reach 400 mm); held back 0 ticks; heard: nothing; lit at the end false; by the hands: nothing
+
+stdout | tests/shop.hands-combinations.test.ts > 3. the lit lighter's flame held to a man by a led wrist is heard as use.lighter.flame.<man>, by itself (kit/13-SHOP.md, section 5; src/shop/hears.ts, the lighter) > the other arm, Vince: the same lighter never flicked, led the same way, is heard on no man and is not lit
+MEASURED 3, Vince, not lit: the room's lighter in the left hand, not flicked (lit false), led from tick 328 (68 ticks waited for him) to 300 mm before the middle of Vince's head as drawn; nearest it stood 300 mm (the shop's reach 400 mm); held back 0 ticks; heard: nothing; lit at the end false; by the hands: nothing
+
+stdout | tests/shop.hands-combinations.test.ts > 4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches") > through the lit flame at Sal: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet
+MEASURED 4, Sal, lit: the can bought.1 in the right hand, the room's lighter in the left flicked (lit true); led from tick 1328 (0 ticks waited for him), aimed at Sal; nearest the lighter the can stood 84 mm (the flame's reach 150 mm); the can ended 886 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.fire on tick 1384, use.hairspray.fire.sal on tick 1384; world.shop.marks.Sal {"frostUntil":null,"sootUntil":3693,"wetUntil":null}; by the hands: work hairspray.spray_through_flame on tick 1383, work hairspray.spray_through_flame on tick 1413
+
+stdout | tests/shop.hands-combinations.test.ts > 4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches") > through the lit flame at Donnie: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet
+MEASURED 4, Donnie, lit: the can bought.1 in the right hand, the room's lighter in the left flicked (lit true); led from tick 1332 (4 ticks waited for him), aimed at Donnie; nearest the lighter the can stood 130 mm (the flame's reach 150 mm); the can ended 699 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.fire on tick 1388, use.hairspray.fire.donnie on tick 1388; world.shop.marks.Donnie {"frostUntil":null,"sootUntil":3697,"wetUntil":null}; by the hands: work hairspray.spray_through_flame on tick 1387, work hairspray.spray_through_flame on tick 1417
+
+stdout | tests/shop.hands-combinations.test.ts > 4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches") > through the lit flame at Vince: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet
+MEASURED 4, Vince, lit: the can bought.1 in the right hand, the room's lighter in the left flicked (lit true); led from tick 1328 (0 ticks waited for him), aimed at Vince; nearest the lighter the can stood 137 mm (the flame's reach 150 mm); the can ended 1085 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.fire on tick 1384, use.hairspray.fire.vince on tick 1384; world.shop.marks.Vince {"frostUntil":null,"sootUntil":3693,"wetUntil":null}; by the hands: work hairspray.spray_through_flame on tick 1383, work hairspray.spray_through_flame on tick 1413
+
+stdout | tests/shop.hands-combinations.test.ts > 4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches") > the other arm, Sal: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty
+MEASURED 4, Sal, not lit: the can bought.1 in the right hand, the room's lighter in the left not flicked (lit false); led from tick 1328 (0 ticks waited for him), aimed at Sal; nearest the lighter the can stood 85 mm (the flame's reach 150 mm); the can ended 876 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.spray.sal on tick 1384; world.shop.marks.Sal {"frostUntil":null,"sootUntil":null,"wetUntil":1893}; by the hands: work hairspray.spray on tick 1383, work hairspray.spray on tick 1413
+
+stdout | tests/shop.hands-combinations.test.ts > 4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches") > the other arm, Donnie: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty
+MEASURED 4, Donnie, not lit: the can bought.1 in the right hand, the room's lighter in the left not flicked (lit false); led from tick 1332 (4 ticks waited for him), aimed at Donnie; nearest the lighter the can stood 133 mm (the flame's reach 150 mm); the can ended 701 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.spray.donnie on tick 1388; world.shop.marks.Donnie {"frostUntil":null,"sootUntil":null,"wetUntil":1897}; by the hands: work hairspray.spray on tick 1387, work hairspray.spray on tick 1417
+
+stdout | tests/shop.hands-combinations.test.ts > 4. the hairspray sprayed through the lighter's flame with a man in its stream, by led hands (kit/13-SHOP.md, section 5: "spray it through the lighter's flame"; "leaves soot on what it reaches") > the other arm, Vince: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty
+MEASURED 4, Vince, not lit: the can bought.1 in the right hand, the room's lighter in the left not flicked (lit false); led from tick 1328 (0 ticks waited for him), aimed at Vince; nearest the lighter the can stood 135 mm (the flame's reach 150 mm); the can ended 1086 mm from the middle of his head as drawn; held back 0 ticks; heard: use.hairspray.spray.vince on tick 1384; world.shop.marks.Vince {"frostUntil":null,"sootUntil":null,"wetUntil":1893}; by the hands: work hairspray.spray on tick 1383, work hairspray.spray on tick 1413
+
+ ✓ |unit| tests/shop.hands-combinations.test.ts (18 tests) 44706ms
+     ✓ Donnie: the led clippers cut (use.clippers.mullet.donnie), his mullet is cut (world.shop.hair); the led tonic shaken on him is heard as use.tonic.grow.<man>, once, and his hair is whole again  5458ms
+     ✓ Vince: the led clippers cut (use.clippers.hair.vince), his slicked hair is cut (world.shop.hair); the led tonic shaken on him is heard as use.tonic.grow.<man>, once, and his hair is whole again  4177ms
+     ✓ Donnie, the other arm: the clippers held at his head and never switched on cut nothing (no use.clippers.mullet.donnie), and the same tonic shaken on him is use.tonic.nothing.<man>: nothing grows on hair that was not cut  3605ms
+     ✓ Vince, the other arm: the clippers held at his head and never switched on cut nothing (no use.clippers.hair.vince), and the same tonic shaken on him is use.tonic.nothing.<man>: nothing grows on hair that was not cut  3566ms
+     ✓ the flare struck in the left hand burns; the extinguisher in the right, its pin pulled, puts nothing out; squeezed, the flare is out on the blast's first tick, before its own end  2914ms
+     ✓ the room's lighter flicked in the left hand is lit; the extinguisher in the right, its pin pulled, leaves it lit; squeezed, the flame is out on the blast's first tick with the lighter still in the hand; let go of the handle, a new flick lights it again  2296ms
+     ✓ the lit lighter led to Sal: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand  1615ms
+     ✓ the lit lighter led to Donnie: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand  1391ms
+     ✓ the lit lighter led to Vince: use.lighter.flame.<man>, once, nothing else on a man, and the flame still up in the hand  1456ms
+     ✓ the other arm, Sal: the same lighter never flicked, led the same way, is heard on no man and is not lit  1448ms
+     ✓ the other arm, Donnie: the same lighter never flicked, led the same way, is heard on no man and is not lit  1225ms
+     ✓ the other arm, Vince: the same lighter never flicked, led the same way, is heard on no man and is not lit  1344ms
+     ✓ through the lit flame at Sal: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet  2510ms
+     ✓ through the lit flame at Donnie: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet  2466ms
+     ✓ through the lit flame at Vince: use.hairspray.fire and use.hairspray.fire.<man>, once each, nothing else on a man, and he is sooty (world.shop.marks.<man>.sootUntil), not wet  2439ms
+     ✓ the other arm, Sal: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty  2262ms
+     ✓ the other arm, Donnie: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty  2272ms
+     ✓ the other arm, Vince: the lighter not flicked, the same can led and aimed the same way is a plain spray on him (use.hairspray.spray.<man>), no fire, and he is wet, not sooty  2255ms
+stdout | tests/shop.tonic-seam.test.ts > the opened tonic by real hands at Sal, every system: bought, served, taken, led to the top of his head as drawn > 6. the lead that showed the fault (40 ticks there, 90 there, the finger closed twice, the hand turned over for the last 30, 40 back): use.tonic.grow.sal once and no use.tonic.nothing.sal
+MEASURED the opened tonic held at the top of Sal's head: held 300 of 300 ticks; the shop heard use.tonic.grow.sal@1183; the bottle stood 205.9 mm from the middle of his head at the nearest; having come within the reach (400.0 mm) it stood past it and came back within it 1 times, the furthest of those 411.1 mm (it leaves him past 450.0 mm)
+
+stdout | tests/shop.tonic-seam.test.ts > the opened tonic by real hands at Sal, every system: bought, served, taken, led to the top of his head as drawn > 7. a deliberate second use by real hands: shaken on him, taken away past the seam, brought back with the finger open: use.tonic.grow.sal, then use.tonic.nothing.sal once on the coming back (his hair is whole)
+MEASURED the deliberate second use: first use.tonic.grow.sal@1183; taken away to 887.9 mm; brought back to 204.8 mm at the nearest, the shop heard use.tonic.nothing.sal@1318
+
+ ✓ |unit| tests/shop.tonic-seam.test.ts (15 tests) 5722ms
+     ✓ 1. the opened tonic at Sal: it comes once; one tick 5.9 mm past the reach and back within it is NOT a second coming (the false re-use), nor are forty such steps  521ms
+     ✓ 6. the lead that showed the fault (40 ticks there, 90 there, the finger closed twice, the hand turned over for the last 30, 40 back): use.tonic.grow.sal once and no use.tonic.nothing.sal  2555ms
+     ✓ 7. a deliberate second use by real hands: shaken on him, taken away past the seam, brought back with the finger open: use.tonic.grow.sal, then use.tonic.nothing.sal once on the coming back (his hair is whole)  2115ms
+stdout | tests/B16343/repair.test.ts > a catch of the open tonic is not a second man's repair
+dispatch {"r":{"event":"buy.card","man":null,"moment":"G1.m01","raisedTick":250,"dispatchedTick":250,"givenTick":null},"bank":200,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"head":null,"triggers":[0,0]}
+dispatch {"r":{"event":"buy.clippers","man":null,"moment":"G5.m01","raisedTick":836,"dispatchedTick":835,"givenTick":null},"bank":170,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"t":["bought.1","clippers","bought.1",null,[0.21998975856385458,0.7565,0.1597580020807526]],"head":null,"blend":null,"triggers":[0,0]}
+spoken {"id":"G5.01","who":"Sal","cue":835,"at":847,"end":1062,"hair":[false,false]}
+caption {"tick":851,"id":"G5.01","who":"Sal","text":"Clippers —\ndon't look at me,","hair":[false,false],"p":[0.4420297582670568,0.8417976961708293,0.486665545081728]}
+caption {"tick":979,"id":"G5.01","who":"Sal","text":"I got nothing left to cut.","hair":[false,false],"p":[0.4420297582670568,0.8417976961708293,0.486665545081728]}
+spoken {"id":"G5.02","who":"Donnie","cue":835,"at":1074,"end":1271,"hair":[false,false]}
+caption {"tick":1076,"id":"G5.02","who":"Donnie","text":"Then why's he looking\nat me?","hair":[false,false],"p":[0.4508284920956902,0.8421716246942517,0.48709702623289575]}
+caption {"tick":1166,"id":"G5.02","who":"Donnie","text":"Uncle Sal,\nwhy is he looking at me?","hair":[false,false],"p":[0.4508284920956902,0.8421716246942517,0.48709702623289575]}
+dispatch {"r":{"event":"buy.tonic","man":null,"moment":"G5.m08","raisedTick":1428,"dispatchedTick":1427,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"t":["bought.2","tonic","bought.2",null,[-0.17000869952368827,0.82,0.059757941746222135]],"head":null,"blend":null,"triggers":[0,0]}
+spoken {"id":"G5.10","who":"Sal","cue":1427,"at":1439,"end":1741,"hair":[false,false]}
+caption {"tick":1444,"id":"G5.10","who":"Sal","text":"Hair tonic,\nworks every time... what?","hair":[false,false],"p":[0.4420297582670568,0.8417976961708293,0.486665545081728]}
+caption {"tick":1662,"id":"G5.10","who":"Sal","text":"Don't look at me like that.","hair":[false,false],"p":[0.4420297582670568,0.8417976961708293,0.486665545081728]}
+take {"hand":"left","id":"bought.1","bank":140,"p":[0.2194619,0.836713,0.1609481],"held":"bought.1","owner":"You"}
+take {"hand":"right","id":"bought.2","bank":140,"p":[-0.1700034,1.0199435,0.0599922],"held":"bought.2","owner":"You"}
+at hair {"who":"Vince","blade":[-0.7558783168600863,1.4848826,-0.07442865902300184],"head":{"p":[-0.8230820951006761,1.3282856100853673,0.03174898499968888],"q":[0.01445300933877965,0.38700282313328044,-0.008157949684995797,0.9219291584850002],"halfM":[0.13697,0.19032,0.15642],"radiusM":0.13697,"mouth":[-0.7251654341076353,1.219423964233902,0.12977728213254902],"next":{"p":[-0.8230820951006761,1.3282856100853673,0.03174898499968888],"q":[0.01445300933877965,0.38700282313328044,-0.008157949684995797,0.9219291584850002],"mouth":[-0.7251654341076353,1.219423964233902,0.12977728213254902]}},"grip":"bought.1"}
+dispatch {"r":{"event":"use.clippers.hair.vince","man":"Vince","moment":"G5.m04","raisedTick":1952,"dispatchedTick":1952,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true,"vinceHairMask":4},"t":["bought.1","clippers","bought.1","left",[-0.755997557786808,1.4848826,-0.07423654268186065]],"head":[-0.8230820951006761,1.3282856100853673,0.03174898499968888],"blend":1,"triggers":[1,0]}
+act {"who":"Vince","g":{"id":"G5.06","event":"use.clippers.hair.vince","cue":1952,"until":2338,"since":1956},"now":1955,"action":"idle"}
+at hair {"who":"Donnie","blade":[0.8644557,1.4544239,-0.0570691],"head":{"p":[0.8261045118797978,1.265354069534955,-0.0019655303066660745],"q":[0.1506084351348869,-0.6899624032870784,0.15018875619182592,0.6918903950988854],"halfM":[0.12824,0.1984,0.14209],"radiusM":0.12824,"mouth":[0.7283723197804918,1.144606365621819,-0.0014228141638310647],"next":{"p":[0.8261045118797978,1.2658697745791376,-0.0019655303066660745],"q":[0.1506084351348869,-0.6899624032870784,0.15018875619182592,0.6918903950988854],"mouth":[0.7283723197804918,1.1451220706660017,-0.0014228141638310647]}},"grip":"bought.1"}
+dispatch {"r":{"event":"use.clippers.mullet.donnie","man":"Donnie","moment":"G5.m02","raisedTick":2051,"dispatchedTick":2051,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":true,"donnieMustacheWhole":true,"vinceHairCut":true,"vinceHairMask":4,"donnieMulletMask":2},"t":["bought.1","clippers","bought.1","left",[0.8646331,1.4542474500000002,-0.0572905]],"head":[0.8261045118797978,1.2658697745791376,-0.0019655303066660745],"blend":1,"triggers":[1,0]}
+spoken {"id":"G5.03","who":"Donnie","cue":2051,"at":2052,"end":2303,"hair":[true,true]}
+act {"who":"Donnie","g":{"id":"G5.03","event":"use.clippers.mullet.donnie","cue":2051,"until":2437,"since":2056},"now":2055,"action":"lean back"}
+caption {"tick":2095,"id":"G5.03","who":"Donnie","text":"Not the back! Pal,\nthe back is the whole look!","hair":[true,true],"p":[-0.6038489116812131,0.9407999972152148,0.15324286568538104]}
+dispatch {"r":{"event":"use.tonic.grow.donnie","man":"Donnie","moment":"G5.m09","raisedTick":2167,"dispatchedTick":2167,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true,"vinceHairMask":4},"t":["bought.2","tonic","bought.2","right",[0.513357,1.312479,0.1631109]],"head":[0.8683012646423685,1.2679143062258769,-0.006903831807050415],"blend":1,"triggers":[0,0]}
+act {"who":"Donnie","g":{"id":"G5.11","event":"use.tonic.grow.donnie","cue":2167,"until":2553,"since":2244},"now":2243,"action":"lean in"}
+spoken {"id":"G5.11","who":"Donnie","cue":2167,"at":2303,"end":2661,"hair":[true,false]}
+caption {"tick":2338,"id":"G5.11","who":"Donnie","text":"It's back! It's back,\nand it's better than","hair":[true,false],"p":[0.46241225561518884,0.8532380422279457,0.3974740107724337]}
+above {"tick":2402,"p":[-0.7622937,1.7188268,-0.0021605],"v":[0,0,0],"where":"hand","held":"right","blend":1,"trigger":0,"real":[-0.7652936726148195,1.8518710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3069893748433168,-0.0021604886019512375],"distance":0.4118374251566833,"hair":[true,false]}
+fall {"tick":2403,"p":[-0.7622937,1.71678305,-0.0021605],"v":[0,-0.1635,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.8518710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.4094836024816234,"hair":[true,false]}
+fall {"tick":2404,"p":[-0.7622937,1.7120143,-0.0021605],"v":[0,-0.327,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.8193710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.4047148524816235,"hair":[true,false]}
+fall {"tick":2405,"p":[-0.7622937,1.70452055,-0.0021605],"v":[0,-0.4905,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.7868710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.3972211024816234,"hair":[true,false]}
+fall {"tick":2406,"p":[-0.7622937,1.6943018,-0.0021605],"v":[0,-0.654,0],"where":"air","held":null,"blend":0,"trigger":0,"real":[-0.7652936726148195,1.7868710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3072994475183768,-0.0021604886019512375],"distance":0.38700235248162346,"hair":[true,false]}
+catch {"tick":2407,"p":[-0.7622937,1.6933602,-0.0021605],"v":[0,0,0],"where":"hand","held":"right","blend":0.1428571,"trigger":0,"real":[-0.7652936726148195,1.7868710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3075871276194229,-0.0021604886019512375],"distance":0.3857730723805774,"hair":[true,false]}
+seated {"tick":2439,"p":[-0.7622937,1.6538268,-0.0021605],"v":[0,0,0],"where":"hand","held":"right","blend":1,"trigger":0,"real":[-0.7652936726148195,1.7868710248152286,0.06583946669849182],"head":[-0.7622936986884201,1.3088222809302266,-0.0021604886019512375],"distance":0.34500451906977364,"hair":[true,false]}
+dispatch {"r":{"event":"use.tonic.grow.vince","man":"Vince","moment":"G5.m10","raisedTick":2444,"dispatchedTick":2444,"givenTick":null},"bank":140,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"t":["bought.2","tonic","bought.2","right",[-0.7622937,1.6321587,-0.0021605]],"head":[-0.7622936986884201,1.3088222809302266,-0.0021604886019512375],"blend":1,"triggers":[0,0]}
+act {"who":"Vince","g":{"id":"G5.12","event":"use.tonic.grow.vince","cue":2444,"until":2830,"since":2448},"now":2447,"action":"lean in"}
+caption {"tick":2492,"id":"G5.11","who":"Donnie","text":"before! Is it better?\nIt's better.","hair":[false,false],"p":[0.46241225561518884,0.8532380422279457,0.3974740107724337]}
+spoken {"id":"G5.06","who":"Vince","cue":1952,"at":2661,"end":2720,"hair":[false,false]}
+caption {"tick":2669,"id":"G5.06","who":"Vince","text":"Even it up.","hair":[false,false],"p":[0.5649886834547283,0.8992703063120497,0.27825576135001895]}
+spoken {"id":"G5.12","who":"Vince","cue":2444,"at":2751,"end":2813,"hair":[false,false]}
+caption {"tick":2755,"id":"G5.12","who":"Vince","text":"We're even.","hair":[false,false],"p":[0.5649341650990578,0.8992993251028348,0.2783157563101507]}
+audio events [{"tick":847,"action":"play","id":"G5.01","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0},{"tick":1074,"action":"play","id":"G5.02","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0},{"tick":1439,"action":"play","id":"G5.10","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0},{"tick":2052,"action":"play","id":"G5.03","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0},{"tick":2148,"action":"play","id":"tonic.open","kind":"sound","at":[0.223,1.1169558,0.302],"source":"tonic","gain":0.86274,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2167,"action":"play","id":"tonic.splash","kind":"sound","at":[0.8683012646423685,1.2679143062258769,-0.006903831807050415],"source":"Donnie","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2167,"action":"play","id":"tonic.grow","kind":"sound","at":[0.8683012646423685,1.2679143062258769,-0.006903831807050415],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2303,"action":"play","id":"G5.11","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0},{"tick":2444,"action":"play","id":"tonic.splash","kind":"sound","at":[-0.7622936986884201,1.3088222809302266,-0.0021604886019512375],"source":"Vince","gain":0.889766,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2444,"action":"play","id":"tonic.grow","kind":"sound","at":[-0.7622936986884201,1.3088222809302266,-0.0021604886019512375],"source":"Vince","gain":0.863684,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2661,"action":"play","id":"G5.06","kind":"line","at":[-0.6556,1.2607,-0.0014],"source":"Vince.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Vince","offsetTicks":0,"fadeTicks":0},{"tick":2751,"action":"play","id":"G5.12","kind":"line","at":[-0.6556,1.2607,-0.0014],"source":"Vince.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Vince","offsetTicks":0,"fadeTicks":0}]
+captions enabled true
+result {"start":200,"bank":140,"orders":[["bought.1","clippers",30],["bought.2","tonic",30]],"intended":2440,"uses":[{"event":"use.clippers.hair.vince","man":"Vince","moment":"G5.m04","raisedTick":1952,"dispatchedTick":1952,"givenTick":1953},{"event":"use.clippers.mullet.donnie","man":"Donnie","moment":"G5.m02","raisedTick":2051,"dispatchedTick":2051,"givenTick":2052},{"event":"use.tonic.grow.donnie","man":"Donnie","moment":"G5.m09","raisedTick":2167,"dispatchedTick":2167,"givenTick":2168},{"event":"use.tonic.grow.vince","man":"Vince","moment":"G5.m10","raisedTick":2444,"dispatchedTick":2444,"givenTick":2445}],"moves":[{"event":"use.clippers.hair.vince","man":"Vince","cue":1952},{"event":"use.clippers.mullet.donnie","man":"Donnie","cue":2051},{"event":"use.tonic.grow.donnie","man":"Donnie","cue":2167},{"event":"use.tonic.grow.vince","man":"Vince","cue":2444}],"words":[{"id":"G5.01","who":"Sal","cue":835,"at":847},{"id":"G5.02","who":"Donnie","cue":835,"at":1074},{"id":"G5.10","who":"Sal","cue":1427,"at":1439},{"id":"G5.03","who":"Donnie","cue":2051,"at":2052},{"id":"G5.11","who":"Donnie","cue":2167,"at":2303},{"id":"G5.06","who":"Vince","cue":1952,"at":2661},{"id":"G5.12","who":"Vince","cue":2444,"at":2751}],"acts":[["G5.06",{"who":"Vince","event":"use.clippers.hair.vince","cue":1952,"at":1955}],["G5.03",{"who":"Donnie","event":"use.clippers.mullet.donnie","cue":2051,"at":2055}],["G5.11",{"who":"Donnie","event":"use.tonic.grow.donnie","cue":2167,"at":2243}],["G5.12",{"who":"Vince","event":"use.tonic.grow.vince","cue":2444,"at":2447}]]}
+
+ ✓ |unit| tests/B16343/repair.test.ts (1 test) 7634ms
+   ✓ a catch of the open tonic is not a second man's repair  7632ms
+stdout | tests/shop.tonic-recut.test.ts > Sal: shake, clip the new hair, restore it with the same tonic; one shuffle reply, full through a hand, bald next night
+MEASURED Sal bought.1 bought.2 [
+  [ [32m'use.tonic.grow.sal'[39m, [33m1188[39m ],
+  [ [32m'use.tonic.shuffle'[39m, [33m1430[39m ],
+  [ [32m'use.clippers.newhair.sal'[39m, [33m7006[39m ],
+  [ [32m'use.tonic.grow.sal'[39m, [33m7189[39m ]
+] [ [33m4897[39m, [33m5214[39m ] [ [33m9721[39m, [33m10130[39m ] [
+  [ [32m'tonic.splash'[39m, [33m1188[39m ],
+  [ [32m'tonic.grow'[39m, [33m1188[39m ],
+  [ [32m'clip.cut'[39m, [33m7006[39m ],
+  [ [32m'tonic.splash'[39m, [33m7189[39m ],
+  [ [32m'tonic.grow'[39m, [33m7189[39m ]
+]
+
+ ✓ |unit| tests/shop.tonic-recut.test.ts (1 test) 26962ms
+   ✓ Sal: shake, clip the new hair, restore it with the same tonic; one shuffle reply, full through a hand, bald next night  26960ms
+stdout | tests/B16570/tonic.test.ts > an anonymous cap without a placed bottle keeps the seat fallback
+unplaced {"seat":[0,0.74,0.39999999999999997],"rows":[{"tick":0,"action":"play","id":"tonic.open","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"tonic","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16570/tonic.test.ts > two paid tonics: each controller opens its own bottle once, newest first
+paid {"orders":[["bought.1","tonic",30],["bought.2","tonic",30]],"initialBank":200,"after":140,"tick":1638}
+seed [33m41[39m
+generic {"tick":2030,"generic":[-0.2805143,1.0589733,0.4023472],"delta":0.5681517016553678}
+opened {"tick":2030,"uid":"bought.2","side":"right","at":[0.2876278,1.0586115,0.399064],"spare":[-0.2805143,1.0589733,0.4023472],"seat":[0,0.74,0.39999999999999997],"row":{"tick":2030,"action":"play","id":"tonic.open","kind":"sound","at":[0.2876278,1.0586115,0.399064],"source":"tonic","gain":0.86274,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"expected":{"take":0,"gain":0.86274}}
+generic {"tick":2050,"generic":[-0.2805143,1.0589733,0.4023472],"delta":0}
+opened {"tick":2050,"uid":"bought.1","side":"left","at":[-0.2805143,1.0589733,0.4023472],"spare":[0.2876278,1.0586115,0.399064],"seat":[0,0.74,0.39999999999999997],"row":{"tick":2050,"action":"play","id":"tonic.open","kind":"sound","at":[-0.2805143,1.0589733,0.4023472],"source":"tonic","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"expected":{"take":1,"gain":1}}
+
+ ✓ |unit| tests/B16570/tonic.test.ts (2 tests) 3952ms
+   ✓ two paid tonics: each controller opens its own bottle once, newest first  3943ms
+ ✓ |unit| tests/B16539/touch-sound.test.ts (3 tests) 1387ms
+   ✓ Donnie's second ruffle gets the other buffer while the answer is still locked out  1380ms
+stdout | tests/tonic-replies/queued.test.ts > use.hairspray.spray.sal: tonic before the first word
+use.hairspray.spray.sal { grow: [33mtrue[39m, raised: [33m1560[39m, blockerEnd: [33m1617[39m, grown: [33m1562[39m, spoken: [] }
+
+stdout | tests/tonic-replies/queued.test.ts > use.hairspray.spray.sal: still bald after the wait
+use.hairspray.spray.sal {
+  grow: [33mfalse[39m,
+  raised: [33m1560[39m,
+  blockerEnd: [33m1617[39m,
+  grown: [90mundefined[39m,
+  spoken: [ [ [32m'G4.04'[39m, [33m1649[39m ] ]
+}
+
+stdout | tests/tonic-replies/queued.test.ts > buy.clippers: tonic before the first word
+buy.clippers { grow: [33mtrue[39m, raised: [33m1516[39m, blockerEnd: [33m1617[39m, grown: [33m1560[39m, spoken: [] }
+
+stdout | tests/tonic-replies/queued.test.ts > buy.clippers: still bald after the wait
+buy.clippers {
+  grow: [33mfalse[39m,
+  raised: [33m1516[39m,
+  blockerEnd: [33m1617[39m,
+  grown: [90mundefined[39m,
+  spoken: [ [ [32m'G5.01'[39m, [33m1649[39m ], [ [32m'G5.02'[39m, [33m1876[39m ] ]
+}
+
+ ✓ |unit| tests/tonic-replies/queued.test.ts (5 tests) 5811ms
+   ✓ use.hairspray.spray.sal: tonic before the first word  2376ms
+   ✓ use.hairspray.spray.sal: still bald after the wait  1222ms
+   ✓ buy.clippers: tonic before the first word  1119ms
+   ✓ buy.clippers: still bald after the wait  1050ms
+
+ Test Files  7 passed (7)
+      Tests  45 passed (45)
+   Start at  15:15:46
+   Duration  106.36s (transform 3.70s, setup 0ms, import 8.93s, tests 96.17s, environment 1ms)
+
+vitest_exit=0
+Mon Dec 21 15:17:32 UTC 2026 tsc free=17151229952 growth=1073741824
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/B15184/beer.test.ts(25,26): error TS2307: Cannot find module '../../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/faces.adjacent-closure-lips-gap.test.ts(3,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.backed22.test.ts(13,26): error TS2307: Cannot find module '../kit/notes/third_reader/backed22' or its corresponding type declarations.
+tests/faces.closure-lips-gap.test.ts(2,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.diphthong-lips-gap.test.ts(2,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.lead-lips-gap.test.ts(7,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.lips-gap-rest-sort.test.ts(7,35): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(7,67): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(26,68): error TS7053: Element implicitly has an 'any' type because expression of type 'Speaker' can't be used to index type '{ Sal: any; Vince: any; Donnie: any; }'.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(46,68): error TS7053: Element implicitly has an 'any' type because expression of type 'Speaker' can't be used to index type '{ Sal: any; Vince: any; Donnie: any; }'.
+tests/hands.bowl-rim.test.ts(32,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.cigar.test.ts(12,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.cigar.test.ts(13,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-hold.test.ts(12,99): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-hold.test.ts(153,69): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-hold.test.ts(155,45): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-spots.test.ts(17,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(25,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(43,60): error TS7006: Parameter '_' implicitly has an 'any' type.
+tests/hands.fan-thumb.test.ts(43,63): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/hands.fan-turn.test.ts(9,25): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.house-card.test.ts(22,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.house-card.test.ts(27,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.lamp-chain.test.ts(33,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.lamp-chain.test.ts(106,53): error TS7006: Parameter 'g' implicitly has an 'any' type.
+tests/hands.lamp-chain.test.ts(107,55): error TS7006: Parameter 'g' implicitly has an 'any' type.
+tests/hands.mouse-boombox-clear-served.test.ts(40,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.mouse-boombox-clear.test.ts(40,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.read-cards.test.ts(21,39): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.read-cards.test.ts(22,38): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.single-card.test.ts(12,39): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.single-card.test.ts(13,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(13,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(32,46): error TS7006: Parameter 'x' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,23): error TS7006: Parameter 'i' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,26): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/ui.ranking.grip-print.test.ts(30,29): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/ui.ranking.grip-print.test.ts(31,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+typecheck_exit=1
+
+real	1m57.688s
+user	2m58.713s
+sys	0m8.434s
+exit=1

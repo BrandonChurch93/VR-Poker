@@ -1,0 +1,12 @@
+diff --git a/src/shop/engine.ts b/src/shop/engine.ts
+index ff09d600ed..5888cc8a32 100644
+--- a/src/shop/engine.ts
++++ b/src/shop/engine.ts
+@@ -976,6 +976,7 @@ export class ShopEngine {
+     }
+     const resolutions = this.resolveEffectEvents(effect);
+     for (const s of effect.sounds) {
++      if (s.id === "tonic.open" && heldItem?.kind === "tonic" && !heldItem.scripted) this.noiseThing.set(s, heldItem.uid);
+       this.sounds.push(string && action.kind === "light_string" ? { ...s, source: THING_SOURCE + string.id } : s);
+     }
+     return { effect, resolutions };
