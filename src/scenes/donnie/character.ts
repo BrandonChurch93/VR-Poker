@@ -11,7 +11,11 @@ export const DONNIE: Character = {
   // Dec 7, 2026; the field is Sal's wrist's builder's, src/scenes/sal/puppet/character.ts; the number is the
   // holds' builder's): the built Donnie draws a cut sip's own steps home before what cut it and joins that at its
   // own first step (src/scenes/men/drawn.ts), so the start after the cutter must still find the sip in the list.
-  beforesKeepSteps: 46,
+  // B17008: one rest can also hold the entire swap after an ask (25 steps + 3 half-step
+  // repeats), settling, his grin and the mix back to rest. Keep the ask through that
+  // last step: enteredBeforeOf reads one step BEFORE the next start, and the list
+  // stops at equality. This also covers the previous 46 steps needed for a cut sip.
+  beforesKeepSteps: 28 + 8 + 23 + 8 + 1,
   // Read by eye off picture L: top of head 88, eyes 180, shoulders 262, crotch 530, soles 875 of 1241x927.
   build: { legs: 0.439, trunk: 0.34, neck: 0.104, headTop: 0.117, shoulderHalf: 0.14, upperArm: 0.17, forearm: 0.2, chestDepth: 0.08 },
   gesture: 1.1,
