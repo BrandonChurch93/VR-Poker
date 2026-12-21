@@ -1,0 +1,92 @@
+Mon Dec 21 04:29:39 UTC 2026
+b1ee57e5842fad2336f742dd44646158acd1d244 bfe52159120ce25dfe7d0b9a85be55a3b964a05f c495de762fdb48f45dee100ea7e75cb3a0f6b0a6
+A	tests/B15500/call-collision.test.ts
+## HEAD (no branch)
+95ec20ea7b61b47760a44a7d79d0bdea3d640728
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+3d9b6df7cfe484a505ded9eae7951b7987c470d2
+refs=15
+tests/B15500/call-collision.test.ts: OK
+package.json: OK
+package-lock.json: OK
+tsconfig.json: OK
+vite.config.ts: OK
+b6c83624b053019eab78fe7fd3c1ec9bcc002b722a8b6ab34fb45d5d28047802  tests/B15500/call-collision.test.ts
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+8f29e23da31187326da415cd1b246c61ed8636cbde6d5cf0ca2accaf56ceab3f  src/core/world.ts
+630da7a02f034e99c1dd26a4c86da981bc21856d57dde43e262f6c56372132a5  src/hands/moves.ts
+eefadd2fec078d28cfe804af5e6f5bba91a459bb1cf2a5c45ec501cd31fc44c4  src/hands/state.ts
+d997fd6522734fcbd6681be4d02d338c04540747a7c9e7a99e2187c24bafe3ac  src/hands/system.ts
+edc482570fd06fc6fad956345223a7ce629890d13a7a2304bf4e9e3c3a1c5b9f  src/hands/sources/mouse.ts
+{ installed: 123, mismatch: 0 }
+v20.20.2
+typescript 7.0.2
+vitest 4.1.12
+three 0.185.0
+vite 8.4.1
+@types/node 20.19.43
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14466347008 11661455360  56% /
+No active Node or TS jobs
+Mon Dec 21 04:29:39 UTC 2026
+
+ RUN  v4.1.12 <worktree>
+
+stdout | tests/B15500/call-collision.test.ts > a fresh call survives the lift of Space begun before my betting turn
+{"spaceDown":{"tick":989,"step":10,"pending":{"actor":"Donnie","what":"turn"},"debt":0,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":4,"potDollars":40,"past":0}}}
+{"beforeA":{"tick":1010,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0}},"stamp":"shortcut:5:1:1:11:turn:a","legal":{"do":"push_stacks","stacks":1}}
+{"early":true,"afterA":{"tick":1011,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0},"legal":{"do":"push_stacks","stacks":1}},"end":{"tick":1041,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0}},"trace":{"contacts":[{"tick":1008,"side":"right"}],"lifts":[{"tick":1010,"side":"right","struckAt":1008}],"reader":[{"tick":1010,"move":{"do":"knock"}}],"payments":[],"refused":[{"kind":"move_refused","tried":"knock","reason":"knock_facing_a_bet","words":"a knock is a check, and there is a bet to answer: it is still his turn","tick":1010,"hand":1}]},"elapsedMs":347.80275500000016}
+
+stdout | tests/B15500/call-collision.test.ts > Space begun on my betting turn still takes priority and is refused once
+{"spaceDown":{"tick":1010,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0}}}
+{"beforeA":{"tick":1031,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0}},"stamp":"shortcut:5:1:1:11:turn:a","legal":{"do":"push_stacks","stacks":1}}
+{"early":false,"afterA":{"tick":1032,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0},"legal":{"do":"push_stacks","stacks":1}},"end":{"tick":1062,"step":11,"pending":{"actor":"You","what":"turn"},"debt":1,"money":{"bank":19,"dollars":190,"hand":1,"round":0,"pot":5,"potDollars":50,"past":0}},"trace":{"contacts":[{"tick":1029,"side":"right"}],"lifts":[{"tick":1031,"side":"right","struckAt":1029}],"reader":[{"tick":1031,"move":{"do":"knock"}}],"payments":[],"refused":[{"kind":"move_refused","tried":"knock","reason":"knock_facing_a_bet","words":"a knock is a check, and there is a bet to answer: it is still his turn","tick":1031,"hand":1}]},"elapsedMs":149.16070200000013}
+
+ × |unit| tests/B15500/call-collision.test.ts > a fresh call survives the lift of Space begun before my betting turn 360ms
+   → expected [ { tick: 1010, …(1) } ] to deeply equal [ { tick: 1010, move: { …(2) } } ]
+ ✓ |unit| tests/B15500/call-collision.test.ts > Space begun on my betting turn still takes priority and is refused once 151ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15500/call-collision.test.ts > a fresh call survives the lift of Space begun before my betting turn
+AssertionError: expected [ { tick: 1010, …(1) } ] to deeply equal [ { tick: 1010, move: { …(2) } } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "move": {
+-       "do": "push_stacks",
+-       "stacks": 1,
++       "do": "knock",
+      },
+      "tick": 1010,
+    },
+  ]
+
+ ❯ collision tests/B15500/call-collision.test.ts:119:24
+    117|   expect(trace.contacts).toEqual([{ tick: at - 2, side: "right" }]);
+    118|   expect(trace.lifts).toEqual([{ tick: at, side: "right", struckAt: at…
+    119|   expect(trace.reader).toEqual([{ tick: at, move: early ? call : { do:…
+       |                        ^
+    120|   if (early) {
+    121|     expect(trace.refused).toEqual([]);
+ ❯ tests/B15500/call-collision.test.ts:149:82
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  04:29:41
+   Duration  3.68s (transform 2.41s, setup 0ms, import 3.01s, tests 512ms, environment 0ms)
+
+
+real	0m5.832s
+user	0m6.426s
+sys	0m1.106s
+exit=1
+Mon Dec 21 04:29:45 UTC 2026
+## HEAD (no branch)
