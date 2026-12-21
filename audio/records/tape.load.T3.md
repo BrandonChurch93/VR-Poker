@@ -49,3 +49,17 @@ PASS: one sound, no hole — 1 sounding part counts; 2 slivers do not (a part co
 checks passed
 
 Blind review pending. Listening UNKNOWN. No approval or release.
+
+## B16958 — evidence supplement to B16952
+
+Direct response: HTTP 200 (final status line HTTP/1.1 200 OK). The retained response headers report character-cost 11, audio/pcm and 192000 bytes. The response did not independently identify the model. The model and settings above describe the submitted request.
+
+Runner evidence: One submission, no retries. The live runner (SHA256 1c00d153e436d39b8b1ecbfa13091f145a3769ead782d25c7fb53f3286398b24) consumed the exclusive marker and persisted the plan before the single generation POST with curl --retry 0. It required exit status 0 and final HTTP code 200. The separate account reads returned 51,978 before and after; the debit comes from the response header, not a balance difference.
+
+Immutable claim: refs/heads/agent/claim-m50-t3-first at 278051c33f79ea65924ba9645debf171eb57a872, raw kit/PROGRESS.md SHA256 b5b7432ba7abdeb163c1bfdf8fc03c4e4b14c819804e194860d88bd848987217. M50-T3-first.claim and its .verified copy both have SHA256 f42e5edd20df39dadd64ef9b7a05b60462341b8faa6014fd6d16a23575f2a09e. The .consumed marker has SHA256 d8fbea7300768c24cb7278f98605c9c93a66214ffeba8cb9c98d2623c78bf512. No reuse.
+
+Ledger evidence for audio/LEDGER.csv:
+
+- Previous buyer commit a4cb864f6ffd730ef845d5c4946593d9669c6273, 858 closed rows, 25,515 credits. Blob e275a6f77e0aed389c116fa58b8f6889c4d86422, SHA256 68f28bf6b80cfdfe2bd46c0ca1dd8aa343a84ba67f59e64da1d0c4a01753d670.
+- Planned ledger SHA256 4dde077c445731f619cb018c77960c8956cb581fd274b6654a8e216055fff647, as recorded by the runner before submission.
+- Original receipt commit a7d1d49db915ff38c9d053d0f90ff39a5f96fa8a, 859 closed rows, 25,526 credits. Closed ledger blob 3680d4708f9336663f9bd495a272dfaaa25ed015, SHA256 7874af3c477b28700b0bcd231bd84796afa88d2283f0607101d8d6cf9def1998.
