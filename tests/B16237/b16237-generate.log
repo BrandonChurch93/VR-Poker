@@ -1,0 +1,42 @@
+2026-12-21T10:53:09,058946179+00:00
+4ebedb02d65bfd0834d57cccb9c1c0ee0ca28d04
+f90570a81b84e3ab0ef93dc16ca67c8e10524ba5
+15
+17312473088
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 89 rows, 89 played today by a line of the code, 0 planned (RULED by the lead), 0 UNKNOWN, 28 writer calls with no id read, 549 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 0 rows name more than one): . By phase: . Plan entries 0: RULED 0, PROPOSED 0, UNKNOWN 0; faults 0.
+
+real	0m1.628s
+user	0m1.582s
+sys	0m0.114s
+2026-12-21T10:53:10,914454232+00:00
+4ebedb02d65bfd0834d57cccb9c1c0ee0ca28d04
+f90570a81b84e3ab0ef93dc16ca67c8e10524ba5
+15
+17312481280
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md written: 49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 549 files read.
+
+real	0m2.350s
+user	0m2.587s
+sys	0m0.154s
+## agent/b16237-catalog
+ M src/sound/PLAYED-SHOP-MUSIC.md
+ M src/sound/PLAYED.md
+ src/sound/PLAYED-SHOP-MUSIC.md | 16 ++++++++--------
+ src/sound/PLAYED.md            |  6 +++---
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+145418d5d683f45123f0ae18e48a9a7e2efb78a2cff1b24dd35a1adaf41ef9c1  src/sound/PLAYED-SHOP-MUSIC.md
+5a7c14744558950c3c7cd6cb3545ef502d1f05e62cf0e22c673b249dc79ef63d  src/sound/PLAYED.md
+2026-12-21T10:53:13,563706148+00:00
+
+real	0m4.609s
+user	0m4.560s
+sys	0m0.413s

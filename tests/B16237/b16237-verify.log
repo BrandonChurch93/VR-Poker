@@ -1,0 +1,68 @@
+2026-12-21T10:53:20,214009221+00:00
+4ebedb02d65bfd0834d57cccb9c1c0ee0ca28d04
+f90570a81b84e3ab0ef93dc16ca67c8e10524ba5
+15
+17312481280
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --check
+
+sound:played: src/sound/PLAYED.md is what the tool writes now (89 rows, 89 played today, 0 planned (RULED), 0 UNKNOWN; 549 files read).
+
+real	0m1.638s
+user	0m1.618s
+sys	0m0.094s
+2026-12-21T10:53:22,115925035+00:00
+4ebedb02d65bfd0834d57cccb9c1c0ee0ca28d04
+f90570a81b84e3ab0ef93dc16ca67c8e10524ba5
+15
+17312477184
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music --check
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md is what the tool writes now (49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 549 files read).
+
+real	0m2.348s
+user	0m2.560s
+sys	0m0.150s
+2026-12-21T10:53:24,689418457+00:00
+4ebedb02d65bfd0834d57cccb9c1c0ee0ca28d04
+f90570a81b84e3ab0ef93dc16ca67c8e10524ba5
+15
+17312464896
+
+> vr-poker@0.0.0 test
+> vitest run tests/livesound.played.test.ts tests/livesound.playedshop.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/hc[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.playedshop.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2159[2mms[22m[39m
+     [33m[2m✓[22m[39m is what the tool writes now [33m 2140[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.played.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 6356[2mms[22m[39m
+     [33m[2m✓[22m[39m the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) [33m 1318[2mms[22m[39m
+     [33m[2m✓[22m[39m every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) [33m 1252[2mms[22m[39m
+     [33m[2m✓[22m[39m B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both [33m 1269[2mms[22m[39m
+     [33m[2m✓[22m[39m B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's [33m 1227[2mms[22m[39m
+     [33m[2m✓[22m[39m B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault [33m 1257[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m28 passed[39m[22m[90m (28)[39m
+[2m   Start at [22m 10:53:27
+[2m   Duration [22m 6.67s[2m (transform 230ms, setup 0ms, import 299ms, tests 8.52s, environment 0ms)[22m
+
+
+real	0m9.035s
+user	0m12.378s
+sys	0m0.953s
+## agent/b16237-catalog
+ M src/sound/PLAYED-SHOP-MUSIC.md
+ M src/sound/PLAYED.md
+145418d5d683f45123f0ae18e48a9a7e2efb78a2cff1b24dd35a1adaf41ef9c1  src/sound/PLAYED-SHOP-MUSIC.md
+5a7c14744558950c3c7cd6cb3545ef502d1f05e62cf0e22c673b249dc79ef63d  src/sound/PLAYED.md
+2026-12-21T10:53:33,992858707+00:00
+
+real	0m13.820s
+user	0m17.168s
+sys	0m1.346s
