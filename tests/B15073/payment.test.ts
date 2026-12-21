@@ -9,6 +9,7 @@ import { TAKE_ACTION } from "../../src/scenes/sal/built/fine";
 import { registerSalHandSteps } from "../../src/scenes/sal/built/handsteps";
 import { seatSal } from "../../src/scenes/sal/built/man";
 import { joinFromDisk } from "../../src/scenes/sal/built/testing";
+import { samplesOf, verifyProxy } from "../B15079/proxy";
 
 // Same purchases, pending moves, throw and quiet night as men.salanswercut.
 // Measure the missing interval before that test draws the end of the take.
@@ -21,6 +22,7 @@ for (const tier of ["rough", "film"] as const) it.each(cases)(tier + " lighter p
   const run = async (thrown: boolean) => {
     const man = await joinFromDisk(tier);
     seatSal(man, config);
+    const sample = samplesOf(man);
     const off = registerSalHandSteps(man, config);
     const night = startNight({ preset: "night.later", seed: 1987 });
     const { engine } = night, w = engine.world;
@@ -46,7 +48,7 @@ for (const tier of ["rough", "film"] as const) it.each(cases)(tier + " lighter p
       const frame = clear ? { ...w, men: { ...w.men, Sal: { ...s, startledAt: null } } } : input;
       const { face } = man.drawAt(frame, w.tick);
       man.root.updateMatrixWorld(true);
-      return { head: orientation(man.body.head), chest: orientation(man.root.getObjectByName("chest")!),
+      return { proxy: sample(frame, !clear && input === w), head: orientation(man.body.head), chest: orientation(man.root.getObjectByName("chest")!),
         holds: JSON.stringify([man.body.holds.L.matrixWorld.elements, man.body.holds.R.matrixWorld.elements]),
         eyes: JSON.stringify(face.eyes), face: JSON.stringify([face.shapes, face.breath]) };
     };
@@ -102,6 +104,7 @@ for (const tier of ["rough", "film"] as const) it.each(cases)(tier + " lighter p
   });
   console.log(JSON.stringify({ tier, press, hit, ball: a.summary, quiet: b.summary, delta }));
   expect(a.summary.contacts).toEqual([hit]);
+  verifyProxy(tier, hit, a.rows.map(r => ({ tick: r.tick, on: r.pose.proxy, off: r.control.proxy })));
   expect(a.summary.negatives).toEqual([0, 0]);
   expect(b.summary.contacts).toEqual([]);
   expect(a.summary.answers).toEqual([a.summary.until]);

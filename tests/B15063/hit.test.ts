@@ -10,6 +10,7 @@ import { tablePort } from "../../src/hands/table-port";
 import { seatSal } from "../../src/scenes/sal/built/man";
 import { registerSalHandSteps } from "../../src/scenes/sal/built/handsteps";
 import { joinFromDisk } from "../../src/scenes/sal/built/testing";
+import { samplesOf, verifyProxy } from "../B15079/proxy";
 
 // B15059 paid dice input path, same swing start, one change: aim at Sal or empty felt.
 const choices: Record<string, string> = { ante: "a", turn: "ab", draw: "d", show: "s" };
@@ -25,6 +26,7 @@ for (const tier of ["rough", "film"] as const) it.each(cases)(tier + " %s: paid 
   const run = async (aimAtSal: boolean) => {
     const man = await joinFromDisk(tier);
     seatSal(man, config);
+    const sample = samplesOf(man);
     const off = registerSalHandSteps(man, config);
     const night = startNight({ preset: "night.later", seed: 1060, mode: "live", byHands: true, autoplay: false });
     const { engine } = night, w = engine.world, keys = pokerKeys();
@@ -52,7 +54,7 @@ for (const tier of ["rough", "film"] as const) it.each(cases)(tier + " %s: paid 
       const { face } = man.drawAt(frame, w.tick);
       man.root.updateMatrixWorld(true);
       const v = w.game.view!;
-      return { tick: w.tick, action: s.action, since: s.actionSince, startled: s.startledAt,
+      return { proxy: sample(frame, !control), tick: w.tick, action: s.action, since: s.actionSince, startled: s.startledAt,
         face: face.shapes, eyes: face.eyes, breath: face.breath, blink: [face.shapes.eyeBlinkLeft, face.shapes.eyeBlinkRight],
         head: orient(man.body.head), chest: orient(man.root.getObjectByName("chest")!),
         holds: [man.body.holds.L, man.body.holds.R].map(h => h.matrixWorld.toArray()),
@@ -103,6 +105,8 @@ for (const tier of ["rough", "film"] as const) it.each(cases)(tier + " %s: paid 
   console.log(JSON.stringify({ tier, stage, hit, contacts: [a.contacts, b.contacts], releases: [a.released, b.released],
     answers: [a.response, b.response], delta: delta.filter(d => [-1, 1, 2, 4, 6, 8, 16, 20, 24].includes(d.offset)) }));
   expect(a.contacts).toContain(hit);
+  expect(a.contacts).toEqual([hit]);
+  verifyProxy(tier, hit, a.frames.map((f, i) => ({ tick: f.tick, on: f.proxy, off: a.controls[i]!.proxy })));
   expect(b.contacts).toEqual([]);
   expect(b.released).toBeGreaterThan(take);
   expect([a.response, b.response]).toEqual([answer, -1]);

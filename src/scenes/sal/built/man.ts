@@ -26,7 +26,7 @@ import { applyHair, shopHairOf } from "../../../faces/hair";
 import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
 import { SAL } from "../character";
-import { safeActionOf } from "../puppet/actions";
+import { headRecoil } from "./recoil";
 import { aheadOf, faceBodyOf, frameOf, poseOf } from "../puppet/pose";
 import { seatedHead } from "../puppet/rest";
 import cigarSteps from "./cigar.json";
@@ -36,7 +36,7 @@ import puffSteps from "./puff.json";
 import { actFor, playingPose, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../draw";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
-import { FINE_PIVOTS, TAKE_ACTION, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
+import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
 import { backHoldAt } from "./back";
 import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealCollarTurn, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
 import { makePayArm, payHoldAt } from "./pay";
@@ -3580,27 +3580,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // the start does not (kit/13 §6). Only the struck head, after the look,
     // not the chest, either arm or the named answer. The puppet's first whole
     // step after impact starts the recoil; a seek reads the same four poses.
-    const impact = s.startledAt;
-    if (impact != null && safeTick > impact && safeTick < impact + 5 * k && !o.play &&
-        payList?.some(t => {
-          if (!t?.data?.bought || t.heldBy !== null || t.where === "man" ||
-              t.data.lastHitOn !== "Sal" || t.data.lastHitTick !== impact) return false;
-          if (t.kind === "die") return safeActionOf(s.action).kind === "game" &&
-            typeof t.data.throwTick === "number" && t.data.throwTick <= impact;
-          // Balls have no die throwTick. Require the actual shop answer waiting
-          // behind this take, not just a dropped ball or a later bounce.
-          if (t.kind !== "ball" || t.owner !== "You" || t.data.bought !== t.id ||
-              typeof t.data.ballGripTick !== "number" || t.data.ballGripTick >= impact ||
-              s.action !== TAKE_ACTION || s.actionSince > impact) return false;
-          const waiting = (r: typeof s.inbox[number]) => r.action === "answer" && r.args?.[0] === "use.ball.hit.sal";
-          return s.inbox.some(waiting) || s.queue.some(waiting);
-        })) {
-      const beat = Math.floor(safeTick / k) - Math.floor(impact / k);
-      const recoil = beat === 1 ? 0.72 : beat === 2 ? 1 : beat === 3 ? 0.55 : beat === 4 ? 0.18 : 0;
-      if (recoil) {
-        body.head.rotateX(-0.13 * recoil).rotateZ(0.065 * recoil);
-        body.head.updateMatrixWorld(true);
-      }
+    const recoil = !o.play && headRecoil(s, payList, safeTick, k);
+    if (recoil) {
+      body.head.rotateX(recoil.x).rotateZ(recoil.z);
+      body.head.updateMatrixWorld(true);
     }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     if (cigarGlide && own && own.heldBy === null) {
