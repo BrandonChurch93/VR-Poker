@@ -81,9 +81,11 @@ it("paid flare "+phase,()=>{
       const state=JSON.stringify([f,room.flareLitUntilTick,room.flareBurnSounding,l>0,s>0,s===1]);
       if(prior!==state)exposures.push({tick,stage,state});
       prior=state;
-      const age=w.tick-(strike+1),on=strike>=0 && age<burn,shown=strike>=0&&age<burn+clear;
-      if(!!f!==shown||room.flareLitUntilTick!==(on?strike+1+burn:null)||room.flareBurnSounding!==on||
-          (f&&(f.thing!==uid||f.since!==strike+1||f.until!==strike+1+burn))||
+      // system.ts applies the held action at input T before engine.step;
+      // the first published sample is T+1. Shop expiry is based on T.
+      const age=w.tick-strike,on=strike>=0 && age<burn,shown=strike>=0&&age<burn+clear;
+      if(w.tick!==tick+1||!!f!==shown||room.flareLitUntilTick!==(on?strike+burn:null)||room.flareBurnSounding!==on||
+          (f&&(f.thing!==uid||f.since!==strike||f.until!==strike+burn))||
           (l>0)!==(age>0&&on)||(s>0)!==(age>0&&shown)||
           (shown&&(!w.hands.left.tracked||w.hands.left.holds!==uid||w.hands.more.left.recoveryStep))){
         if(failures.length<6)failures.push([tick,state]);
@@ -172,11 +174,11 @@ it("paid flare "+phase,()=>{
   expect(told).toMatchObject([{happenedTick:strike,tick:strike+1}]);
   expect(lines.filter(l=>l.id==="G4.12"&&l.cause===strike)).toHaveLength(1);
   expect(failures).toEqual([]);
-  expect([light,smoke,visible]).toEqual([burn-1,burn+clear-1,burn+clear]);
-  expect(fullSmoke).toBeGreaterThan(0);
+  expect([light,smoke,visible]).toEqual([burn-1,burn+clear-1,burn+clear-1]);
+  expect(fullSmoke).toBe(burn-9*hz+1);
   expect(sounds.filter(e=>e.id==="flare.strike")).toMatchObject([{tick:strike,action:"play"}]);
   expect(sounds.filter(e=>e.id==="flare.burn")).toMatchObject([
-    {tick:strike,action:"play",source:"thing:"+uid},{tick:strike+burn,action:"stop"}]);
+    {tick:strike,action:"play",source:"thing:"+uid},{tick:strike+burn-1,action:"stop",source:"thing:"+uid}]);
   expect([held,released,w.shop.flare]).toEqual([uid,null,null]);
   expect(shop.refusedPresses()).toEqual([]);
   expect(events.filter(e=>e.kind==="move_refused")).toEqual([]);
