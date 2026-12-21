@@ -54,6 +54,8 @@ it("seated Donnie: two orders, one cut, restoration, resume poker",async()=>{
   const sounds:{tick:number;id:string;source:string;action:string}[]=[];
   const poses=new Map<string,number>(),lines=new Set<string>(),hair:number[]=[];
   let sound=0,stage="start",payment=0,fold=0,prior="",oldHand=0;
+  const alarms:number[]=[],phaseBounds:Record<string,{arm:number;at:number;shift:number;depth:number;over:number}>={};
+  let previousNudge=-1;
   const metrics={clippers:{shift:0,depth:0,arm:0,held:0},tonic:{shift:0,depth:0,arm:0,held:0}};
   const view=()=>({screen:w.ui.screen,hand:w.game.view?.handNumber,pending:w.game.pending,step:w.game.stepNumber,
     waitingSince:w.game.waitingSince,nudge:w.game.nextNudgeTick,over:w.game.over,active:m.active(),stage,x,y,
@@ -61,7 +63,13 @@ it("seated Donnie: two orders, one cut, restoration, resume poker",async()=>{
   const stageAt=(s:string)=>{stage=s;log("stage",view());};
   const observe=()=>{
     const d=w.men.Donnie,t=w.tick-1;
+    const sal=w.men.Sal;
+    if(sal.action==="nudge"&&sal.actionSince!==previousNudge){
+      previousNudge=sal.actionSince;
+      log("timerPose",{since:sal.actionSince,until:sal.actionUntil,variant:sal.variant});
+    }
     for(const e of w.game.happenings){
+      if(e.kind==="nudge_due"&&e.about==="ante")alarms.push(e.tick-w.game.waitingSince);
       if(e.kind==="ante_paid" && e.seat==="You")payment++;
       if(e.kind==="move" && e.seat==="You"&&e.move==="fold")fold++;
       if(["nudge_due","ante_paid","move","move_refused","hand_started","deal_started","hand_ended","thing"].includes(e.kind))log("game",{e});
@@ -99,6 +107,13 @@ it("seated Donnie: two orders, one cut, restoration, resume poker",async()=>{
       const depth=depthInHeld(side,shownCurls(h.pinch,h.curl),local,tablePort.shape(w,obj.id)!,false,a.around??0);
       const shift=dist(obj.p,a.thing.p),arm=dist(h.wrist.p,add(shoulderOf(side),sub(w.hands.head.p,[0,config.seat.eyeHeightM,config.seat.tableDiameterM/2+.3])));
       const r=metrics[obj.kind];r.held++;r.shift=Math.max(r.shift,shift);r.arm=Math.max(r.arm,arm);r.depth=Math.max(r.depth,depth);
+      const phase=phaseBounds[stage+":"+side]??={arm:0,at:0,shift:0,depth:0,over:0};
+      if(arm>phase.arm){phase.arm=arm;phase.at=t;}
+      phase.shift=Math.max(phase.shift,shift);phase.depth=Math.max(phase.depth,depth);
+      if(arm>.560003||depth>.004||shift>1e-5){
+        if(!phase.over)log("excursion",{stage,kind:obj.kind,arm,shift,depth,side,mask,wrist:h.wrist,source:engine.lastInputs!.hands[side].wrist,eye:w.hands.head});
+        phase.over++;
+      }
       const man=manAt(w,a.thing.p),key=[obj.id,side,stage,man,mask].join(":");
       if(key!==prior||events().some(e=>e.raisedTick===t)){
         prior=key;log("hold",{stage,side,man,mask,kind:obj.kind,id:obj.id,p:obj.p,q:obj.q,wrist:h.wrist,arm,shift,depth,
@@ -111,7 +126,7 @@ it("seated Donnie: two orders, one cut, restoration, resume poker",async()=>{
       engine.step(1);observe();
       while(sound<w.sound.events.length){
         const o=w.sound.events[sound++];
-        if(/^(clip\.|tonic\.|G5\.|timer\.)/.test(o.id)){
+        if(/^(clip\.|tonic\.|G5\.|timer\.|A1\.1[01]$|table\.knock$)/.test(o.id)){
           if(o.action!=="set")sounds.push({id:o.id,tick:o.tick,action:o.action,source:o.source??""});
           log("sound",{o});
         }
@@ -236,6 +251,7 @@ it("seated Donnie: two orders, one cut, restoration, resume poker",async()=>{
     // One shift-wheel notch from palm down to palm up, followed by a
     // still release. Rest flat on the felt. Change hands between takes.
     for(const [i,place] of ([ [.035,.344],[-.046,.347],[.037,.35] ] as const).entries()){
+      stageAt("turn"+i);
       swap();grip(c);
       log("take",{i,...pose()});
       point([place[0],config.seat.tableHeightM,place[1]],40);
@@ -246,7 +262,7 @@ it("seated Donnie: two orders, one cut, restoration, resume poker",async()=>{
       assert.equal(c.where,"table");
       assert(c.asleep);
     }
-    swap(); grip(c);
+    stageAt("finalPickup");swap(); grip(c);
     log("finalTake",pose());
     assert.equal(m.active(),"right");
     assert.deepEqual(spent,[30]);
@@ -279,13 +295,10 @@ it("seated Donnie: two orders, one cut, restoration, resume poker",async()=>{
     once("tonic.open");
     lookUp();
     stageAt("apply");
-    move(.54,.57,30);keyDown("KeyE",true,105);
-    if(w.shop.hair.donnieMulletCut){
-      move(.51,.45,32);
-      if(w.shop.hair.donnieMulletCut){keyDown("KeyT",true,10);keyDown("KeyT",false,15);}
-    }
-    step(80);
-    keyDown("KeyE",false,100);
+    // Half a second leaned in; let the hand come home while he reacts.
+    // No feedback from the mask, contact, gesture or sound drives either key edge.
+    move(.54,.57,30);keyDown("KeyE",true,30);
+    keyDown("KeyE",false,255);
     button("up",210);
     stageAt("restored");
     assert.deepEqual(hair,[0,1,0]);
@@ -312,6 +325,7 @@ it("seated Donnie: two orders, one cut, restoration, resume poker",async()=>{
     wait(()=>fold>0,600);
     wait(()=>w.game.view!.handNumber>1&&w.game.pending?.actor==="You"&&w.game.pending.what==="ante",25000);
     stageAt("next");
+    log("nextMeshes",{draw:heads.map(f=>f())});
     assert.deepEqual(hair,[0,1,0]);
     assert.equal(w.ui.screen,"seated");
     assert(!w.game.over);
@@ -323,9 +337,18 @@ it("seated Donnie: two orders, one cut, restoration, resume poker",async()=>{
       assert.equal(once(id).source,"Donnie.mouth");assert(lines.has(id));assert((poses.get(id)??0)>.9);
     }
     for(const id of ["G5.04","G5.10"])assert.equal(once(id).source,"Sal.mouth");
+    assert.equal(once("clip.cut").tick,events()[0].raisedTick);
+    assert.equal(once("G5.03").tick,events()[0].givenTick);
+    assert.equal(once("tonic.splash").tick,events()[1].raisedTick);
+    assert.equal(once("tonic.grow").tick,events()[1].raisedTick);
+    assert.equal(once("G5.11").tick,events()[1].givenTick);
+    assert.deepEqual(alarms,config.game.anteNudgeSeconds.map(s=>s*config.clock.tickHz));
+    assert.equal(payment,1);assert.equal(fold,1);
     assert(metrics.clippers.shift<=1e-5&&metrics.clippers.depth<=.004);
+    assert(metrics.tonic.shift<=1e-5&&metrics.tonic.depth<=.004);
+    for(const id of ["A1.10","A1.11"])assert.equal(once(id).source,"Sal.mouth");
   }finally{
-    log("summary",{...view(),payment,fold,hair,spent,lines:[...lines],poses:[...poses],sounds,events:events(),metrics});
+    log("summary",{...view(),payment,fold,hair,spent,lines:[...lines],poses:[...poses],sounds,events:events(),metrics,alarms,phaseBounds});
     log("input",{aspect,from,aim,fov:eyesFovDegrees(config,aspect),routeInputs});
   }
 },160000);
