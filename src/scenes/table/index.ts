@@ -185,6 +185,33 @@ const settledFoldRow = (world: World, slots: readonly number[], tick: number, cl
     t.data.slot === i && slots[i] === i && past.cards[i].id === t.id && r.toldCards[i] === t.id);
 };
 
+// B16281. One loose card can fold the hand either face up or face down.
+// Match the reader to that card alone, and the other four to the actual
+// tracked fan. This is evidence for returning the ten, not a fan release.
+const settledSplitFold = (world: World, slots: readonly number[], tick: number, clock: Clock) => {
+  const { hands, things } = world;
+  const r = hands.more.reader;
+  if (slots.length !== 1 || r.toldCards.length !== 1 || r.refusedCards !== "" ||
+      !Number.isSafeInteger(r.cardsSince) || r.cardsSince < 0 ||
+      tick - r.cardsSince < Math.round(config.game.commitSeconds * clock.tickHz)) return false;
+  const fan = hands.left.holds === FAN_ID ? "left" : "right";
+  const free = fan === "left" ? "right" : "left";
+  if (!hands[fan].tracked || hands[fan].holds !== FAN_ID || !hands[free].tracked || hands[free].holds !== null) return false;
+  const past = pastTheLine(things, "You");
+  if (!past.settled || past.cards.length !== 1) return false;
+  const offered = past.cards[0];
+  if (offered.place !== slots[0] || offered.id !== r.toldCards[0] || offered.id !== r.seenCards) return false;
+  const dealt = world.game.view?.seats.You.cards;
+  const mine = handOf(things, "You");
+  if (dealt?.length !== 5 || mine.length !== 5 || new Set(mine.map(t => t.id)).size !== 5) return false;
+  return mine.every((t, i) => {
+    if (t.owner !== "You" || t.data.path || t.data.slot !== i || t.id !== cardId(indexOf(dealt[i]))) return false;
+    return i === offered.place
+      ? t.id === offered.id && spotOf(t) === "loose" && t.where === "table" && t.asleep && t.heldBy === null
+      : spotOf(t) === "fan" && t.where === "hand" && t.heldBy === fan;
+  });
+};
+
 const readFoldOffer = (world: World, tick: number, clock: Clock) => {
   const things: ShortTable = world.things;
   const { game, hands } = world;
@@ -220,7 +247,8 @@ const readFoldOffer = (world: World, tick: number, clock: Clock) => {
       only?.do !== "cards_past_line" || game.stepNumber !== prior.prompt + 1 ||
       !v.seats.You.folded || v.seats.You.inHand || v.player.stacksPastTheLine !== 0 ||
       list.some(e => e !== fold && e.kind !== "turn_started" && !NOTICES.has(e.kind))) return;
-  if (r.shortcutFoldTick !== fold.tick && !settledFoldRow(world, only.cards, fold.tick, clock)) return;
+  if (r.shortcutFoldTick !== fold.tick && !settledFoldRow(world, only.cards, fold.tick, clock) &&
+      !settledSplitFold(world, only.cards, fold.tick, clock)) return;
   returnRefusedStacks(things, tick, clock);
 };
 
