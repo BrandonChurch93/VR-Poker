@@ -1,0 +1,139 @@
+{
+  "ref": "lead/join-b16771",
+  "commit": "0af3f6419aff512098280419ce3f97e7a6f5c64b",
+  "tree": "2777f921b242bfb9a8565c1b3566824dddb2e587",
+  "status": "",
+  "node": "v20.20.2",
+  "files": [
+    {
+      "path": "package-lock.json",
+      "blob": "311fe9aedbe1735f976057892739a223459a5644",
+      "sha256": "9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098"
+    },
+    {
+      "path": "config/showcase.json",
+      "blob": "b2077195d72d81baffd66a6463069b2027861456",
+      "sha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591"
+    },
+    {
+      "path": "config/look.json",
+      "blob": "15a5ac9440b2c54cb020ee9eef2e06e6a6486257",
+      "sha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+    },
+    {
+      "path": "src/capture/gamescene.ts",
+      "blob": "de5857b8b0de7f49346fd4cc85456006a55a1f65",
+      "sha256": "f88f9421f2f9f240497c7b914eba230abcbecf7a18de2cef40d3cdb14bbadb26"
+    },
+    {
+      "path": "src/capture/api.ts",
+      "blob": "83b59de5df828ade87d575a00e9193b9a31fab16",
+      "sha256": "68e305d67b25c31ac576a96c18ab021ffe93c250c0a1c88f8ceb680c74eb8407"
+    },
+    {
+      "path": "src/capture/worldtake.ts",
+      "blob": "59591bd72b88ca32ea28fb456358cc7c7ff10d15",
+      "sha256": "5a627c8ff0e636d244f14f8679b8464c78ab73fe1791e6d7d5ec4aadf62fb6bc"
+    },
+    {
+      "path": "src/core/sampler.ts",
+      "blob": "d5263df23a06e852c914c9fdb119c8d5cd609475",
+      "sha256": "4485e5306ddf857d8e73a227f85850f1927c4e8506d5f81d45887a4be2fad86e"
+    },
+    {
+      "path": "src/shop/engine.ts",
+      "blob": "2de502a2eb814986270d233262ab1177a1d9fd28",
+      "sha256": "813a80236dc277d1b49818468958e8170ac666b6f726d1c20ec4c6ba59a972ba"
+    },
+    {
+      "path": "src/shop/things.ts",
+      "blob": "7716c97a35a8f3a1c527ba5f479a79e5cca2c0e8",
+      "sha256": "6f54731d68623747a5a656dee812b67f57b82a0011bbac37622df8eb6a4a2177"
+    },
+    {
+      "path": "src/shop/draw3d.ts",
+      "blob": "ddf8828b4d8e03a0de43a46827e7d0aff7638b74",
+      "sha256": "d191c61cfd32ff07b3c90cf1d91d4f9898fa7afe559b82c0219ecf5e7407006f"
+    },
+    {
+      "path": "src/shop/vincekeeps.ts",
+      "blob": "bcf067473b626715a55e89ed2897e0682182062c",
+      "sha256": "623a76e0260ca00a5c2c734569e7ce32d620874ffdc4ceae1102ec987d1ac71b"
+    },
+    {
+      "path": "src/shop/kept.ts",
+      "blob": "fb454d29426593f2be13256ef92ebddb35d47745",
+      "sha256": "ec25b2ce4adbdb6923389d0ad7495c7d29610fed97f65efb466e4bd53f1cd364"
+    },
+    {
+      "path": "src/scenes/men/counter.ts",
+      "blob": "b145c5f0251d41fecf5fc7d17a13f5dba8aca303",
+      "sha256": "8932c1f2b04cff08e60c000620b99aa2d36c4fef3deab3674bb9c09376796f26"
+    },
+    {
+      "path": "tests/shop.spray-aim.ts",
+      "blob": "50288fcd7f2550202e9772a6e0f8db06cf160fe7",
+      "sha256": "b7a0962795312657a180ebdeb2e5b050eafff19126148034fcd93a65b38b9bba"
+    },
+    {
+      "path": "tests/shop.vincekeeps.test.ts",
+      "blob": "8620a371c869cb1eee458ab07e81998bd133f418",
+      "sha256": "c8d90b8317ce9a315d0cb4812208e1b53202bf79a56c857696901133f2e99ea4"
+    },
+    {
+      "path": "public/models/hands/left-hand.film.glb",
+      "blob": "98b1d84246122efc3550049bf74e0f6dd01c21d9",
+      "sha256": "6a3bfc478d640d53661df43c744c51fd1c64ce870cb479b9f857a0895d4d3e04"
+    },
+    {
+      "path": "public/models/hands/right-hand.film.glb",
+      "blob": "2169d25b06ca99f5d91c69ae51794f2f144cb0f6",
+      "sha256": "ed874d5ab8bc16369f9b60b82cc992182db58e89328176c8d61ac9eb467d2af3"
+    },
+    {
+      "path": "public/models/table/table.film.glb",
+      "blob": "355be474c1d1ccadcdd678a7dce0b8931a6f8abb",
+      "sha256": "c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec"
+    },
+    {
+      "path": "public/models/table/table_props.film.glb",
+      "blob": "3b1521aa4d362c8078caa9c8719c4ae05522102d",
+      "sha256": "68ba588c8b432a06d9f809e399c34c2e65d938417f25c74080245e9f06a33ab6"
+    },
+    {
+      "path": "public/assets/men/sal-head.film.glb",
+      "blob": "b069756197ec8d64b9c097c6580904c717657c3b",
+      "sha256": "a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351"
+    },
+    {
+      "path": "public/assets/men/sal-body.film.glb",
+      "blob": "6677ab79ec050b6ec5f2879f6bb0320cc1967659",
+      "sha256": "e173dd0daae5b4510e950cfd788098faef8c12c88d55c11b00e3438412981162"
+    },
+    {
+      "path": "public/assets/men/vince-body.film.glb",
+      "blob": "000a00befef02b7f31ce916487317b25dd964ad0",
+      "sha256": "61eb41df97b45f790b5b9bff88ea70a9288e5a5c07bcb204dbf1a563de1bd5b7"
+    },
+    {
+      "path": "public/assets/men/vince-head.film.glb",
+      "blob": "4bcaaff2541e780a61e9c549424e8c0e0a355568",
+      "sha256": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843"
+    },
+    {
+      "path": "public/assets/men/donnie-body.film.glb",
+      "blob": "2784b3f5be0914a21c031af97dd7e1f6ae1b5555",
+      "sha256": "5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737"
+    },
+    {
+      "path": "public/assets/men/donnie-head.film.glb",
+      "blob": "a6ffa9b7f2edcbbd351c8fe7b3d8fe54b761074a",
+      "sha256": "80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327"
+    },
+    {
+      "path": "public/models/room/room.film.glb",
+      "blob": "bccbc881fd88e72edd7203d93ba9deacc1cd4534",
+      "sha256": "109a419a8fa2e3a243cd3ba45c5369548715c2597934d609095a9b9e3c7edfd6"
+    }
+  ]
+}
