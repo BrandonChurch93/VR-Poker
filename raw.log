@@ -1,0 +1,22 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/tmp/b15491/run[39m
+
+[90mstdout[2m | tests/B15510/draw-question.test.ts[2m > [22m[2mnight 1: retire an unspoken draw question only after an accepted answer
+[22m[39m{"seed":1551001,"hand":1,"offered":5725,"waiting":["E2.04"],"accepted":5726,"count":0,"remaining":[],"starts":[["A5.01","line",5535,5547,5619],["A5.18","line",5725,5737,5837],["A5.31","line",5726,5837,6017]]}
+{"seed":1551001,"hand":2,"offered":10144,"waiting":["E2.04"],"accepted":10257,"count":1,"remaining":[],"starts":[["A5.01","line",10004,10016,10088],["A5.18","line",10144,10156,10256],["E2.04","line",10144,10256,10624],["A5.32","line",10145,10624,10796],["A5.26","line",10257,10796,10876]]}
+{"seed":1551001,"hand":3,"offered":15359,"waiting":["A5.05"],"accepted":15544,"count":0,"remaining":[],"starts":[["A5.01","line",15201,15219,15291],["A5.18","line",15359,15371,15471],["A5.05","line",15359,15471,15543],["A5.31","line",15544,15561,15741]]}
+{"seed":1551001,"tick":15747,"elapsedMs":82.4263749999999}
+
+[90mstdout[2m | tests/B15510/draw-question.test.ts[2m > [22m[2mnight 2: retire an unspoken draw question only after an accepted answer
+[22m[39m{"seed":1551002,"hand":1,"offered":2024,"waiting":["A5.05"],"accepted":2025,"count":1,"remaining":[],"starts":[["A5.01","line",1901,1919,1991],["A5.18","line",2024,2036,2136],["A5.26","line",2025,2136,2216]]}
+{"seed":1551002,"hand":2,"offered":6767,"waiting":["A5.05"],"accepted":6880,"count":1,"remaining":[],"starts":[["A5.01","line",6567,6585,6657],["A5.18","line",6767,6779,6879],["A5.05","line",6767,6879,6951],["A5.32","line",6768,6969,7141],["A5.26","line",6880,7141,7221]]}
+{"seed":1551002,"hand":3,"offered":11569,"waiting":["A5.05"],"accepted":11754,"count":0,"remaining":[],"starts":[["A5.01","line",11402,11414,11486],["A5.18","line",11569,11581,11681],["A5.05","line",11569,11681,11753],["A5.31","line",11754,11771,11951]]}
+{"seed":1551002,"tick":11952,"elapsedMs":41.53870400000005}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15510/draw-question.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 130[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 04:36:26
+[2m   Duration [22m 770ms[2m (transform 379ms, setup 0ms, import 482ms, tests 130ms, environment 0ms)[22m
+

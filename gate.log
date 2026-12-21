@@ -1,0 +1,17 @@
+Mon Dec 21 04:36:24 UTC 2026
+B15514 2/3, previous start bc0a074ab red policy at :142; 45s/90s.
+timeout -k 1s 90s ./node_modules/.bin/vitest run tests/B15510/draw-question.test.ts --maxWorkers=1 --no-file-parallelism
+73a6655f319d92402915b6f74894a7fefa139b1b ea4c380c86366994f3b53b927d3470497db299d5 bc0a074ab14463f374fd96e09f4b21f01b69e367 B15510: Retire unspoken draw questions when the player answers
+100644 blob 311fe9aedbe1735f976057892739a223459a5644	package-lock.json
+100644 blob 841b22884a039c2b6c726156057367c02434f6a5	package.json
+100644 blob 95566c493329b866855992008d9cd18457f4b97e	src/talk/engine.ts
+100644 blob 5c01eccaacdb7c47da8c1dd79374cbf0263afde8	tests/B15510/draw-question.test.ts
+0bc149923bd8417883b5db0b589260c87cf95f689c7eb5034226f9b023408f7e  tests/B15510/draw-question.test.ts
+v20.20.2
+packages 123 lock mismatches 0
+Fresh cache and out
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+verified 15 15
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   14G  46% /
+Clean, no running test/install/render processes
