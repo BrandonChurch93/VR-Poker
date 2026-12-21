@@ -1,0 +1,31 @@
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 15
+ src/scenes/table/bought.ts    |  12 +++-
+ tests/B16369/logs/blocked.log |  41 +++++++++++++
+ tests/B16369/service.test.ts  | 136 ++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 188 insertions(+), 1 deletion(-)
+Switched to a new branch 'agent/b16374-grip-receipt'
+## agent/b16374-grip-receipt
+3933121aa17d71a1feffd6f0d32155ae5b5ab0725168166c0884488cca7f9114  tests/shop.xr-lighter-release.test.ts
+cd2c0c4e1a6ba90b5f97e11677abe13fdf3dfb524bd235fc49e0b20c622dd12c  tests/shop.xr-sal-payment.test.ts
+37f85a3b94a85a8c6dd10b4f7530fb1c16e4d096238d7d0b920f075e9f6c354e  tests/shop.xr-two-lighters.test.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+sha256sum: vitest.config.ts: No such file or directory
+147304cac69ca05aa5fd076564d2e35766d519023705cb2f4c101afe16eae993  src/scenes/table/bought.ts
+
+real	0m1.611s
+user	0m0.399s
+sys	0m0.245s
+2026-12-21T12:41:55,230566467+00:00
+exit=1
