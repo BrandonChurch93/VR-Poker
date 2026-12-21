@@ -95,8 +95,8 @@ it("respects desktop wheel direction, cash height and browser-owned gestures", a
     for (const dy of [-300, 300]) {
       const result = send(0, dy);
       expect(result.blocked).toBe(true);
-      expect(result.events.map(e => e.type)).toEqual(["move", "wheel"]);
-      expect(result.events[1]).toEqual({ type: "wheel", dy, shift: false });
+      expect(result.events.map(e => e.type)).toEqual(["wheel"]);
+      expect(result.events[0]).toEqual({ type: "wheel", dy, shift: false });
       run(36);
       const height = stack().p[1] - baseline;
       console.log("CASH", dy, side, height, pose());
@@ -111,8 +111,8 @@ it("respects desktop wheel direction, cash height and browser-owned gestures", a
       run(1);
       turns.push(pose()[0]);
       expect.soft(result.blocked).toBe(true);
-      expect.soft(result.events.map(e => e.type)).toEqual(["move", "wheel"]);
-      expect.soft(result.events[1], "Shift axes " + [dx, dy]).toEqual({ type: "wheel", dy: dy || dx, shift: true });
+      expect.soft(result.events.map(e => e.type)).toEqual(["wheel"]);
+      expect.soft(result.events[0], "Shift axes " + [dx, dy]).toEqual({ type: "wheel", dy: dy || dx, shift: true });
       expect.soft(pose(), "cash turn " + [dx, dy]).toEqual([wanted, 0]);
       expect(world.hands[side].holds).toBe(id);
     }
