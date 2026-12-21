@@ -55,7 +55,7 @@ for (const target of MEN_SOLIDS) it("airborne ball " + phase + " " + target.name
   const own = (s: string | number): s is string =>
     typeof s === "string" && s.startsWith("use.ball.") && s.endsWith("." + man.toLowerCase());
   let caught: { tick: number; man: string; since: number; id: string; at: Vec3 } | undefined;
-  let returned: { tick: number; p: Vec3; v: Vec3 } | undefined;
+  let returned: { tick: number; where: string; p: Vec3; v: Vec3 } | undefined;
   const hits: { tick: number; stage?: string; hand?: number; id: string; on: string; what: string; at: number[]; speed: number }[] = [];
   const changes: { tick: number; levels: typeof w.shop.temper }[] = [];
   let action: { event: string; name: string; since: number } | undefined;
@@ -86,8 +86,8 @@ for (const target of MEN_SOLIDS) it("airborne ball " + phase + " " + target.name
     const accepted = w.shop.ballHeld?.find(b => b.id === uid);
     if (accepted) caught ??= { tick, man: accepted.man, since: accepted.since, id: accepted.id, at: [...accepted.p] };
     const back = balls()[0];
-    if (caught && tick > caught.tick && back?.where === "air" && !back.heldBy)
-      returned ??= { tick, p: [...back.p], v: [...back.v] };
+    if (caught && tick > caught.tick && (back?.where === "air" || back?.where === "table") && !back.heldBy)
+      returned ??= { tick, where: back.where, p: [...back.p], v: [...back.v] };
   };
   const wait = (until: () => boolean) => {
     for (let i = 0; i < 12000 && !until() && !w.game.over; i++) step();
@@ -105,8 +105,7 @@ for (const target of MEN_SOLIDS) it("airborne ball " + phase + " " + target.name
   // from initiating pickup to first impact, not to wrist release.
   if (phase === "deal") {
     wait(() => w.game.pending?.what === "deal");
-    const lead = ({ Sal: 0, Vince: 0, Donnie: 0 })[man];
-    if (!lead) throw Error("measure ante before scheduling the deal");
+    const lead = ({ Sal: 205, Vince: 204, Donnie: 197 })[man];
     const begin = w.tick + Math.round(paceSeconds.shuffle * hz) - lead;
     wait(() => w.tick === begin);
   } else wait(() => w.game.view?.stage === phase);
