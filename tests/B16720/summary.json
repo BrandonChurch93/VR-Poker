@@ -1,0 +1,235 @@
+{
+  "seed": 41,
+  "preset": "night.later",
+  "attempts": [
+    {
+      "id": "bought.1",
+      "begin": 2519,
+      "picked": "bought.1",
+      "release": 2819,
+      "releaseXY": [
+        145,
+        193
+      ],
+      "held": {
+        "id": "bought.1",
+        "man": "Vince",
+        "from": [
+          -0.6790192324516723,
+          0.9768304999999999,
+          0.15008288046776164
+        ],
+        "q": [
+          -0.07916970392758853,
+          -0.0947391046999825,
+          0.4757049235995982,
+          0.870896943204972
+        ],
+        "since": 2860,
+        "throwTick": 2884
+      },
+      "stuck": {
+        "id": "bought.1",
+        "p": [
+          -0.4685995880635415,
+          1.7331806326839048,
+          -1.9120570633186709
+        ],
+        "q": [
+          -0.9475202924846051,
+          0.26360395057730784,
+          0,
+          0.18088187463072317
+        ],
+        "on": "dartboard",
+        "tick": 2896,
+        "by": "Vince",
+        "from": [
+          -0.6790192324516723,
+          0.9768304999999999,
+          0.15008288046776164
+        ],
+        "fromTick": 2884
+      },
+      "events": [
+        {
+          "tick": 2860,
+          "action": "play",
+          "id": "catch.palm",
+          "kind": "sound",
+          "at": [
+            -0.6790192324516723,
+            0.9768304999999999,
+            0.15008288046776164
+          ],
+          "source": "Vince",
+          "gain": 1,
+          "take": 0,
+          "rate": 1,
+          "loop": false,
+          "key": null,
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        },
+        {
+          "tick": 2896,
+          "action": "play",
+          "id": "darts.board",
+          "kind": "sound",
+          "at": [
+            -0.4685995880635415,
+            1.7331806326839048,
+            -1.9120570633186709
+          ],
+          "source": "dart",
+          "gain": 0.926994,
+          "take": 1,
+          "rate": 1,
+          "loop": false,
+          "key": null,
+          "offsetTicks": 0,
+          "fadeTicks": 0
+        }
+      ],
+      "palmMm": 0,
+      "boardMm": 0,
+      "pass": true,
+      "measured": [
+        {
+          "id": "catch.palm",
+          "tick": 2860,
+          "starts": 1,
+          "piece": "catch.palm.1",
+          "mm": 0,
+          "ok": true
+        },
+        {
+          "id": "darts.board",
+          "tick": 2896,
+          "starts": 1,
+          "piece": "darts.board.2",
+          "mm": 0,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stills": [
+    {
+      "utc": "2026-12-21T16:19:40.134Z",
+      "name": "01-purchase",
+      "before": 565,
+      "tick": 565,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    },
+    {
+      "utc": "2026-12-21T16:23:52.470Z",
+      "name": "02-air",
+      "before": 2849,
+      "tick": 2849,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    },
+    {
+      "utc": "2026-12-21T16:25:31.143Z",
+      "name": "03-catch",
+      "before": 2877,
+      "tick": 2877,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    },
+    {
+      "utc": "2026-12-21T16:28:09.588Z",
+      "name": "04-table",
+      "before": 3292,
+      "tick": 3292,
+      "say": "",
+      "drawn": {
+        "built": [
+          "sal",
+          "vince",
+          "donnie"
+        ],
+        "fellBack": [],
+        "flagged": 0,
+        "standIns": 23,
+        "registerKnown": true,
+        "continuing": true
+      }
+    }
+  ],
+  "browser": "159.0.8154.6",
+  "url": "http://127.0.0.1:34219/?mode=live&preset=night.later&seed=41",
+  "info": {
+    "tickHz": 60,
+    "tier": "rough",
+    "preset": "night.later",
+    "game": {
+      "startTick": 0,
+      "tick": 10,
+      "autoplay": false,
+      "over": false,
+      "standInSystems": []
+    },
+    "format": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "waiting": true,
+  "playback": true,
+  "toCall": 1,
+  "poker": true,
+  "move": {
+    "kind": "move",
+    "seat": "You",
+    "round": "before_draw",
+    "move": "call",
+    "stacks": 1,
+    "dollars": 10,
+    "lastRaiseAllowed": false,
+    "allIn": false,
+    "raisedWhose": null,
+    "foldedWhenCheckWasFree": false,
+    "stacksSlidBack": 0,
+    "why": null,
+    "tick": 3256,
+    "hand": 1
+  },
+  "pass": true
+}

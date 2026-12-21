@@ -1,0 +1,240 @@
+[
+  {
+    "tick": 189,
+    "financial": [
+      {
+        "kind": "ante_paid",
+        "seat": "Donnie",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 189,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 219,
+    "financial": [
+      {
+        "kind": "ante_paid",
+        "seat": "Vince",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 219,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 596,
+    "financial": [
+      {
+        "kind": "ante_paid",
+        "seat": "Sal",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 596,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 651,
+    "financial": [],
+    "contacts": [],
+    "spends": [
+      {
+        "stacks": 2,
+        "to": "house",
+        "what": "darts"
+      }
+    ]
+  },
+  {
+    "tick": 652,
+    "financial": [
+      {
+        "kind": "money_spent",
+        "to": "house",
+        "stacks": 2,
+        "dollars": 20,
+        "what": "darts",
+        "tick": 652,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 1523,
+    "financial": [
+      {
+        "kind": "ante_paid",
+        "seat": "You",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 1523,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 1927,
+    "financial": [
+      {
+        "kind": "deal_started",
+        "tick": 1927,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 1928,
+    "financial": [
+      {
+        "kind": "deal_done",
+        "seatsDealt": [
+          "Donnie",
+          "You",
+          "Vince",
+          "Sal"
+        ],
+        "tick": 1928,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 2317,
+    "financial": [
+      {
+        "kind": "turn_started",
+        "seat": "Donnie",
+        "round": "before_draw",
+        "toCallStacks": 0,
+        "toCallDollars": 0,
+        "mayCheck": true,
+        "mayBet": true,
+        "mayRaise": false,
+        "raisesLeft": 2,
+        "playersFirstTurnFacingABet": false,
+        "tick": 2317,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 2467,
+    "financial": [
+      {
+        "kind": "move",
+        "seat": "Donnie",
+        "round": "before_draw",
+        "move": "bet",
+        "stacks": 1,
+        "dollars": 10,
+        "lastRaiseAllowed": false,
+        "allIn": false,
+        "raisedWhose": null,
+        "foldedWhenCheckWasFree": false,
+        "stacksSlidBack": 0,
+        "why": {
+          "code": "pair_bets",
+          "words": "he holds one pair and bets it: this is one of his loose hands"
+        },
+        "tick": 2467,
+        "hand": 1
+      },
+      {
+        "kind": "turn_started",
+        "seat": "You",
+        "round": "before_draw",
+        "toCallStacks": 1,
+        "toCallDollars": 10,
+        "mayCheck": false,
+        "mayBet": false,
+        "mayRaise": true,
+        "raisesLeft": 2,
+        "playersFirstTurnFacingABet": true,
+        "tick": 2467,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  },
+  {
+    "tick": 2859,
+    "financial": [],
+    "contacts": [
+      {
+        "what": "hit",
+        "id": "bought.1",
+        "at": [
+          -0.6854290132281466,
+          0.9923021249999999,
+          0.14473808258728976
+        ],
+        "speed": 2.6709484838036515,
+        "on": "Vince"
+      }
+    ],
+    "spends": []
+  },
+  {
+    "tick": 3256,
+    "financial": [
+      {
+        "kind": "move",
+        "seat": "You",
+        "round": "before_draw",
+        "move": "call",
+        "stacks": 1,
+        "dollars": 10,
+        "lastRaiseAllowed": false,
+        "allIn": false,
+        "raisedWhose": null,
+        "foldedWhenCheckWasFree": false,
+        "stacksSlidBack": 0,
+        "why": null,
+        "tick": 3256,
+        "hand": 1
+      },
+      {
+        "kind": "turn_started",
+        "seat": "Vince",
+        "round": "before_draw",
+        "toCallStacks": 1,
+        "toCallDollars": 10,
+        "mayCheck": false,
+        "mayBet": false,
+        "mayRaise": true,
+        "raisesLeft": 2,
+        "playersFirstTurnFacingABet": false,
+        "tick": 3256,
+        "hand": 1
+      }
+    ],
+    "contacts": [],
+    "spends": []
+  }
+]

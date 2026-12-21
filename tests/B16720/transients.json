@@ -1,0 +1,254 @@
+{
+  "contexts": [
+    {
+      "time": "2026-12-21T16:18:51.102Z",
+      "ms": 1376.5999999996275,
+      "rate": 48000,
+      "ready": true,
+      "readyAt": {
+        "time": "2026-12-21T16:18:51.517Z",
+        "ms": 1790.199999999255
+      }
+    }
+  ],
+  "decodes": [
+    {
+      "length": 4169,
+      "asked": {
+        "time": "2026-12-21T16:19:00.559Z",
+        "ms": 10831.799999999814
+      },
+      "sha256": "d5ea10adfa6a3ccb5133c33d6d08d5a19491841481f16d024bbea91affd7f158",
+      "match": "audio/opus/sfx/catch.palm.1.ogg",
+      "decoded": {
+        "time": "2026-12-21T16:19:00.571Z",
+        "ms": 10843.799999999814
+      },
+      "duration": 0.18,
+      "channels": 2,
+      "frames": 8640
+    },
+    {
+      "length": 3541,
+      "asked": {
+        "time": "2026-12-21T16:19:00.568Z",
+        "ms": 10840.799999999814
+      },
+      "sha256": "f66f200a414a41d2cdb08654533928e1810c3745f7a2cd45342fce49361d674f",
+      "match": "audio/opus/sfx/catch.palm.2.ogg",
+      "decoded": {
+        "time": "2026-12-21T16:19:00.576Z",
+        "ms": 10849
+      },
+      "duration": 0.18,
+      "channels": 2,
+      "frames": 8640
+    },
+    {
+      "length": 5522,
+      "asked": {
+        "time": "2026-12-21T16:19:00.600Z",
+        "ms": 10873.199999999255
+      },
+      "sha256": "f7727d6cd515d5648dd647f0c1cc9eb3238e35827f079801b61d881b76b01fb1",
+      "match": "audio/opus/sfx/darts.board.1.ogg",
+      "decoded": {
+        "time": "2026-12-21T16:19:00.607Z",
+        "ms": 10879.899999999441
+      },
+      "duration": 0.31,
+      "channels": 2,
+      "frames": 14880
+    },
+    {
+      "length": 4491,
+      "asked": {
+        "time": "2026-12-21T16:19:00.601Z",
+        "ms": 10873.699999999255
+      },
+      "sha256": "510e55756e43a21e03f6740a819366c196ab3b68fc3f61b788cb52676f3a6255",
+      "match": "audio/opus/sfx/darts.board.2.ogg",
+      "decoded": {
+        "time": "2026-12-21T16:19:00.607Z",
+        "ms": 10880.099999999627
+      },
+      "duration": 0.33,
+      "channels": 2,
+      "frames": 15840
+    },
+    {
+      "length": 5140,
+      "asked": {
+        "time": "2026-12-21T16:19:00.607Z",
+        "ms": 10879.799999999814
+      },
+      "sha256": "d2113dc3bcf051971bdec9f5f5617cb09dfbf04b5e0bba74e74882dba1861f63",
+      "match": "audio/opus/sfx/darts.board.3.ogg",
+      "decoded": {
+        "time": "2026-12-21T16:19:00.611Z",
+        "ms": 10884.199999999255
+      },
+      "duration": 0.26,
+      "channels": 2,
+      "frames": 12480
+    },
+    {
+      "length": 5149,
+      "asked": {
+        "time": "2026-12-21T16:19:00.607Z",
+        "ms": 10880
+      },
+      "sha256": "cc967307b82074bbe0be739e6d35040189bd9a2c67864ad8f1b4264576dedd05",
+      "match": "audio/opus/sfx/darts.board.4.ogg",
+      "decoded": {
+        "time": "2026-12-21T16:19:00.624Z",
+        "ms": 10896.799999999814
+      },
+      "duration": 0.28,
+      "channels": 2,
+      "frames": 13440
+    }
+  ],
+  "starts": [
+    {
+      "decode": 0,
+      "when": 321.70933333333335,
+      "offset": 0,
+      "contextTime": 321.70933333333335,
+      "contextState": "running",
+      "rate": 48000,
+      "chain": [
+        "AudioBufferSourceNode",
+        "GainNode",
+        "PannerNode"
+      ],
+      "panner": "HRTF",
+      "scheduled": [
+        {
+          "v": -0.6790192324516723,
+          "t": 321.70933333333335
+        },
+        {
+          "v": 0.9768304999999999,
+          "t": 321.70933333333335
+        },
+        {
+          "v": 0.15008288046776164,
+          "t": 321.70933333333335
+        }
+      ],
+      "downstream": [
+        "GainNode"
+      ],
+      "meters": [
+        {
+          "point": "source",
+          "frame": 15442048,
+          "rate": 48000,
+          "peaks": [
+            0.0016357088461518288,
+            0.0012521673925220966
+          ],
+          "received": {
+            "time": "2026-12-21T16:24:31.431Z",
+            "ms": 341703.89999999944
+          }
+        },
+        {
+          "point": "postHRTF",
+          "frame": 15442304,
+          "rate": 48000,
+          "peaks": [
+            0.0005083708092570305,
+            0.000158225346240215
+          ],
+          "received": {
+            "time": "2026-12-21T16:24:31.432Z",
+            "ms": 341705.2999999998
+          }
+        }
+      ],
+      "time": "2026-12-21T16:24:28.030Z",
+      "ms": 338303.0999999996,
+      "observing": true,
+      "nativeReturned": true,
+      "worldTick": 2861,
+      "ended": {
+        "time": "2026-12-21T16:24:31.431Z",
+        "ms": 341704,
+        "contextTime": 325.1066666666667
+      }
+    },
+    {
+      "decode": 3,
+      "when": 441.128,
+      "offset": 0,
+      "contextTime": 441.128,
+      "contextState": "running",
+      "rate": 48000,
+      "chain": [
+        "AudioBufferSourceNode",
+        "GainNode",
+        "PannerNode"
+      ],
+      "panner": "HRTF",
+      "scheduled": [
+        {
+          "v": -0.4685995880635415,
+          "t": 441.128
+        },
+        {
+          "v": 1.7331806326839048,
+          "t": 441.128
+        },
+        {
+          "v": -1.9120570633186709,
+          "t": 441.128
+        }
+      ],
+      "downstream": [
+        "GainNode"
+      ],
+      "meters": [
+        {
+          "point": "source",
+          "frame": 21174144,
+          "rate": 48000,
+          "peaks": [
+            0.002141690580174327,
+            0.002094374969601631
+          ],
+          "received": {
+            "time": "2026-12-21T16:26:31.085Z",
+            "ms": 461358.19999999925
+          }
+        },
+        {
+          "point": "postHRTF",
+          "frame": 21174400,
+          "rate": 48000,
+          "peaks": [
+            0.00028951483545824885,
+            0.00019759905990213156
+          ],
+          "received": {
+            "time": "2026-12-21T16:26:31.102Z",
+            "ms": 461374.69999999925
+          }
+        }
+      ],
+      "time": "2026-12-21T16:26:27.641Z",
+      "ms": 457914.19999999925,
+      "observing": true,
+      "nativeReturned": true,
+      "worldTick": 2897,
+      "ended": {
+        "time": "2026-12-21T16:26:31.085Z",
+        "ms": 461358.19999999925,
+        "contextTime": 444.576
+      }
+    }
+  ],
+  "faults": [],
+  "totalStarts": 20
+}
