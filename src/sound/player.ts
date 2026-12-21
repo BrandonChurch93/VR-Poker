@@ -1389,7 +1389,11 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       clockOpened = false;
       reach.leave();
       jackets.clear();
-      ramp(master.gain, 0, TUNING.stopFadeSeconds);
+      // A suspended clock cannot spend a fade before the next seat resumes
+      // it. Close now and disconnect this seat's sources while already silent.
+      const frozen = audio.state === "suspended";
+      const fade = frozen ? 0 : TUNING.stopFadeSeconds;
+      ramp(master.gain, 0, fade);
       // Freeze the file position before silence clears the voices. Use the actual audio
       // clock, not time away or wall time. A stopped, completed or superseded row stays
       // closed. A scheduled voice that never began has lost none of its first sample.
@@ -1399,10 +1403,11 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         if (v.startedAt > now) spoken.delete(v.row);
         else spoken.set(v.row, v.into + (now - v.startedAt) * v.row.rate);
       }
-      silence(TUNING.stopFadeSeconds);
+      silence(fade);
       events = null;
       cursor = 0;
-      if (ducked) {
+      // The flag clears when the release starts, not when both ramps finish.
+      if (ducked || frozen) {
         turnTable(1, 0);
         turnFurther(false, 0);
       }
