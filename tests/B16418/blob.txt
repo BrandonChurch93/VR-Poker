@@ -1,0 +1,32 @@
+Mon Dec 21 13:27:06 UTC 2026
+3085939fdc43b740e6475b36aefbd091c9442687
+eabd3f1313887092621673d43748a9044e250153
+52cfee69ec9ae9fd7a29951c972dccd6995f1fd0
+ba9a78a33797337d62175bcffbbbfc0dc25495a09c045db895f18e54afdc665d  tests/B16418/fixture.js
+e96e0269e4e2194e8553894fa3a20cd0dd800f22a4158a7ed98d311fc4825931  tests/B16418/meter.js
+9f0fa85f0c5653cd139555d2816d3832aeb33b1bfa81682c867de833cb7665c5  tests/B16418/run.mjs
+Mon Dec 21 13:27:06 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12403904512 13723897856  48% /
+input {"base":"52cfee69ec9ae9fd7a29951c972dccd6995f1fd0","head":"3085939fdc43b740e6475b36aefbd091c9442687","receipt":{"audio/manifest.json":{"blob":"c6816c8153126ecab13ea1157950b1a9bbeb37aa","bytes":3722437,"sha256":"82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f"},"audio/opus/decode-test.ogg":{"blob":"1bececccbf295106cf475e6ed03b19eef58258fc","bytes":4214,"sha256":"dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83"},"audio/opus/sfx/money.jacket.1.ogg":{"blob":"5868090ce5ebbc10db0110bef56f2f67b4ede388","bytes":29438,"sha256":"9b569edb1cf011c3b4b12d44521ae99dddaa6fc080b6750e2214b081e99df62b"},"audio/opus/sfx/money.jacket.2.ogg":{"blob":"52e9472aa2ac7abb30ff3131912fba68e2023e69","bytes":28654,"sha256":"bc67e7352b973e45abbb67cc371eebb9a483e15933d8f0bb84783531c325537d"},"assets/men/donnie-body.rough.glb":{"blob":"1d932e15f53e7a9dcc0123b4de949c7e467d1a6e","bytes":1644264,"sha256":"7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c"},"assets/men/donnie-head.rough.glb":{"blob":"0a1c47861cb4d56e9bd6a4e7e2b7c7525614795f","bytes":3406476,"sha256":"58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1"}}}
+browser 159.0.8154.6 bundle-sha256 e0cce81f1604908811115f1e6f4e1c46bfc710d48d8548212fe1f565a5be8de0
+worklet-sha256 e96e0269e4e2194e8553894fa3a20cd0dd800f22a4158a7ed98d311fc4825931
+proof: {"state":"ready","set":"first","reason":"the first set is loaded (ogg)","probes":[{"set":"first","url":"audio/opus/decode-test.ogg","result":"decoded"}]}
+proof: {"ready":"suspended","rate":48000}
+proof: {"events":[{"kind":"man_tops_up","man":"Donnie","dollars":200,"firstTonight":true,"tick":58,"hand":1},{"kind":"ante_paid","seat":"Donnie","stacks":1,"dollars":10,"allIn":false,"tick":58,"hand":1}],"rows":[{"tick":81,"action":"play","id":"money.jacket","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"seat:Donnie","gain":0.381336,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atDraw":88}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: dirty action
+    at check (https://b16418.invalid/fixture.js:202148:18)
+    at joint (https://b16418.invalid/fixture.js:202194:3)
+    at https://b16418.invalid/fixture.js:202384:61
+    at async <anonymous>:381:23
+    at /home/user/workspace/voice/tests/B16418/run.mjs:51:29 {
+  log: []
+}
+
+Node.js v20.20.2
+Mon Dec 21 13:27:12 UTC 2026
+native_exit=1

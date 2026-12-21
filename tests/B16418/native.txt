@@ -1,0 +1,21 @@
+Mon Dec 21 13:26:42 UTC 2026
+eabd3f1313887092621673d43748a9044e250153
+52cfee69ec9ae9fd7a29951c972dccd6995f1fd0
+Mon Dec 21 13:26:42 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11853049856 14274752512  46% /
+input {"base":"52cfee69ec9ae9fd7a29951c972dccd6995f1fd0","head":"eabd3f1313887092621673d43748a9044e250153","receipt":{"audio/manifest.json":{"blob":"c6816c8153126ecab13ea1157950b1a9bbeb37aa","bytes":3722437,"sha256":"82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f"},"audio/opus/decode-test.ogg":{"blob":"1bececccbf295106cf475e6ed03b19eef58258fc","bytes":4214,"sha256":"dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83"},"audio/opus/sfx/money.jacket.1.ogg":{"blob":"5868090ce5ebbc10db0110bef56f2f67b4ede388","bytes":29438,"sha256":"9b569edb1cf011c3b4b12d44521ae99dddaa6fc080b6750e2214b081e99df62b"},"audio/opus/sfx/money.jacket.2.ogg":{"blob":"52e9472aa2ac7abb30ff3131912fba68e2023e69","bytes":28654,"sha256":"bc67e7352b973e45abbb67cc371eebb9a483e15933d8f0bb84783531c325537d"},"assets/men/donnie-body.rough.glb":{"blob":"1d932e15f53e7a9dcc0123b4de949c7e467d1a6e","bytes":1644264,"sha256":"7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c"},"assets/men/donnie-head.rough.glb":{"blob":"0a1c47861cb4d56e9bd6a4e7e2b7c7525614795f","bytes":3406476,"sha256":"58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1"}}}
+browser 159.0.8154.6 bundle-sha256 3266be8ebe76fdf86ccb7ee9b15b547e01b8417034b6bbdce4daafbb5de5d77e
+proof: {"state":"ready","set":"first","reason":"the first set is loaded (ogg)","probes":[{"set":"first","url":"audio/opus/decode-test.ogg","result":"decoded"}]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: AbortError: Failed to load worklet module script: https://b16418.invalid/meter.js (Network error)
+    at /home/user/workspace/voice/tests/B16418/run.mjs:48:14 {
+  log: []
+}
+
+Node.js v20.20.2
+Mon Dec 21 13:26:46 UTC 2026
+native_exit=1
