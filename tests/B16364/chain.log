@@ -1,0 +1,465 @@
+Mon Dec 21 05:41:05 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13830410240 12297392128  53% /
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16361 -> FETCH_HEAD
+eceb7df972c9a4cd24ce2df2eaf4ec9d8dd18f08
+07aba5fbd2abd60ad7f968896f7072b4e811f6b8
+e5d02889d07fc7ae0066fb58d4330317eacdce5d
+040000 tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798	approved
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+43	6	src/hands/sources/mouse.ts
+5	5	src/sound/PLAYED-SHOP-MUSIC.md
+39	39	src/sound/PLAYED.md
+105	0	src/sound/jacket.ts
+3	1	src/sound/system.ts
+53	0	tests/B16349/stereo.ts
+274	0	tests/B16349/transition.test.ts
+129	0	tests/B16355/watch-withdraw.test.ts
+Preparing worktree (new branch 'agent/b16364-stage')
+## agent/b16364-stage
+/*.*
+/kit/
+/config/
+/src/
+/public/
+/audio/FORMAT.json
+/audio/records/
+/audio/LEDGER.csv
+/tools/
+/scripts/
+/script/
+/sound/
+/parts/
+/tests/B16364/
+/audio/music/source/
+/pipeline/blender/sal/body.json
+/pipeline/blender/sal/sal.json
+/pipeline/blender/donnie/body.json
+/pipeline/blender/vince/body.json
+/pipeline/heads/vince/presets.json
+52c2ca7e1468807d1468c8da4fbdc947368fc2a3
+32db6a0b515180eb46200ead3eaf40f857f2bd29
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+6591b93e64bea48df5628f01f330eccb2d6e19e491106e4e7d727ab32c2f806c  vite.config.ts
+45e795ed1ad35c15ce362ed8548267fb4220c263e028a8ac2ff449a7be0c8dd4  index.html
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+46885ae2637ab1ed52509558daf7966048c7e10784399511eff2e6b7432c1f82  kit/notes/third_reader/backed22.ts
+{
+  "commit": "04558ed03a54a82bb3687d14c869b74be0e0c641",
+  "clean": "8eca32acfb633d758a59eaa427054325de28dd13735730dc4d67b8932a7f542f",
+  "rollback": "5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f",
+  "retained": "45ed0282d05b188daafc8c14ea44c61c7e49fe48d886b0cdbc5826b66a015b08",
+  "added": 38,
+  "js": 35,
+  "packs": [
+    "packs/audio-12.59ccbcad.bin",
+    "packs/audio-3.0e723ac1.bin",
+    "packs/audio-index.9d6773ca.json"
+  ],
+  "changed": [
+    "audio/manifest.json",
+    "index.html",
+    "lobby-still.json",
+    "packs/manifest.json",
+    "sw.js"
+  ],
+  "siteHash": "ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512",
+  "manifest": "739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df",
+  "files": 166,
+  "bytes": 161271145,
+  "index": "96892964398a023c387f110bb3a0e48109491d4213d9cbd5a22ed4c3edb291b8"
+}
+X.part00: OK
+X.part01: OK
+X.part02: OK
+stage.part00: OK
+stage.part01: OK
+stage.part02: OK
+AI.tsv: OK
+X.tsv: OK
+stage.tsv: OK
+B16204-X.tar.gz: OK
+B16204-stage.tar.gz: OK
+8eca32acfb633d758a59eaa427054325de28dd13735730dc4d67b8932a7f542f  AI.tsv
+5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f  X.tsv
+739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df  stage.tsv
+b7b130e87ca5f811332b5bbc7c05d60cfec91f95cf19df6bd0a2779e06a7b012  B16204-X.tar.gz
+068ef2c1f318e3c2f750bdb69081ab881c9ea1614b31ffbea378fefdc829ed4c  B16204-stage.tar.gz
+Mon Dec 21 05:41:12 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14256844800 11870957568  55% /
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 6s
+Mon Dec 21 05:41:18 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14623285248 11504517120  56% /
+
+> vr-poker@0.0.0 build:play
+> node tools/build.mjs --play
+
+Config: valid with what is on disk.
+Player sound: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+Embedded: 3820 checked members. Kept the face index and both direct decoder probes.
+Packs: 657 faces + 76 sidecars -> packs/faces.caf5b18c.json; 946 Opus, 946 MP3 and 1270 timing files -> 21 packs; sw cache vr-poker-eceb7df.
+Player: retained the live tier and both sound sets; omitted 35 recording-only files.
+Lobby still: out/work/play/site/lobby-still.png (1604.5 KB, commit eceb7df).
+Site: out/work/play/site/, 130 files, 143.93 MB of 400 MB.
+Largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of 10 MB.
+The page and the code it asks for at once: 7.51 MB of 25 MB (what the game then loads is measured by hostcheck).
+    8.28 MB  packs/audio-12.bb8873c3.bin
+    8.15 MB  packs/audio-18.700acfad.bin
+    7.60 MB  packs/audio-6.97409e0f.bin
+    7.29 MB  packs/audio-2.58815cdf.bin
+    6.79 MB  packs/audio-16.f45a11ff.bin
+    6.65 MB  packs/audio-11.0c8c2b44.bin
+Stamp: dist.stamp.json, commit eceb7df972c9, nothing uncommitted.
+Build done in 22.1 s.
+{
+  "lobbyStill": true,
+  "made": "Dec 21, 2026, 5:41 AM MT",
+  "commit": "eceb7df972c9a4cd24ce2df2eaf4ec9d8dd18f08",
+  "changes": "",
+  "index": "5dcd7dc6cf5cca0bc42b75d128d03035d70e6223e31584193ab9af674aa6dc4f",
+  "embedded": true
+}
+Mon Dec 21 05:41:41 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14775574528 11352227840  57% /
+PASS  the site has files: 130 files, index.html among them
+PASS  the whole site: 143.93 MB of budgets.site.totalMb 400 MB
+PASS  the largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of budgets.site.largestFileMb 10 MB
+PASS  the two limits on one file are the same number: budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10
+PASS  no shipped file over the hosted limit: none over repo.hostedFileMaxMb 10 MB
+PASS  the first load: 31 files, 7.51 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.6 s)
+NOTE  asked for until the game said it was ready: 103 files, 70584431 bytes (70.58 MB), 9.1 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.
+PASS  index.html asks only for relative paths: every src and href is relative
+PASS  no outside call and no missing file: 103 files asked for, all from the site itself
+PASS  the headset permission xr-spatial-tracking, where the build is served as its own page: allowed; the game is the top page; navigator.xr present; secure context true
+PASS  embedded pack integrity: 3817 pack-only members, with the face index and both decoder probes also checked on disk
+PASS  the sound that ships: the manifest, two sets, the start's decode file in each: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site
+PASS  the music's credit lines are in the build: 10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address
+PASS  no file of the build says "supplied by Brandon Church": 67 text files read, none holds the words
+PASS  the deploy settings leave the headset permission alone: vercel.json sets no Permissions-Policy header
+NOTE  the headset permission xr-spatial-tracking at the live address: not asked in this run (give --live); tools/signedout.mjs asks it after every publish
+Hostcheck: PASS, 14 of 14 lines. Record: /home/user/workspace/B16364/pristine-host.json
+Mon Dec 21 05:41:59 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14775586816 11352215552  57% /
+Audio 3162 21 93489495
+{
+  pristine: {
+    files: 130,
+    bytes: 143934270,
+    siteSha256: 'ee7951edd350443a01e5db313d91cdecdbbe199c04e73ca265d2697fbe49df66',
+    inventorySha256: 'f97d3d5d88ad2c0f4fbaf4bacb03b76cba247838626227c273aabf5ddb1071db'
+  },
+  site: {
+    files: 203,
+    bytes: 163910088,
+    siteSha256: 'b9f397b6ae9d9eb24db90013e88132900295db1a051e1ebc2dad1238577a28b8',
+    inventorySha256: '9e314513b1b9b027eabcc17f26049a5e83573eb4862cfbd5d3b8f7d7b488bc77'
+  },
+  rollback: {
+    files: 166,
+    bytes: 161271145,
+    siteSha256: 'ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512',
+    inventorySha256: '739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df'
+  },
+  X: {
+    files: 128,
+    bytes: 143885373,
+    siteSha256: '0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d',
+    inventorySha256: '5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f'
+  }
+}
+812378c7f070efec8bf4701ed10b7d1604c599b9b2726762ad62c7914c66220b  members.tsv
+dc39a884b24651228b6959ce0911863f0fedf3eb6e4ef1d457b0ab8013133f44  retained.tsv
+dc39a884b24651228b6959ce0911863f0fedf3eb6e4ef1d457b0ab8013133f44  ../B16357/retained.tsv
+pristine.tsv
+--- ../B16357/pristine.tsv	2026-12-21 05:27:09.787624837 -0700
++++ pristine.tsv	2026-12-21 05:42:06.187624837 -0700
+@@ -3 +3 @@
+-assets/back-BG1jFsfy.js	45926	e60e2367f13e80e8b23e5bb8883f590c4f6924ca4018401f0b960f47aa743267
++assets/back-D7o97u5P.js	45923	b2fcaaee928eb28e597883cf75eb246d8531523de302f7da28fc3b6a4197d8a2
+@@ -5 +5 @@
+-assets/ballback-BoBIchnv.js	14678	dd0af81df013cd754f74639563ce24a18a9a8658d10e42c67727f6702ba4955c
++assets/ballback-BqXQNEnN.js	14678	66501271ec0d7e1a767699508db066b462835ebd36f0a2c4b27fe4786adbf435
+@@ -8,2 +8,2 @@
+-assets/built-C-PDatU0.js	2541	d8731f9527ccdd3cfbea9508e96cdee30ce3cefb5070354823dcd7b5433bfe0c
+-assets/built-DMyBS7PM.js	4542	c1ad3ab6ba9a39683d146e300d4cbf4bea66d1f2c2f1555f7e4a56e3f427d859
++assets/built-ftgrJgn_.js	2541	5cc2f849ca8e71b13df3b453f5328354a72d02d034010e23b27daab57775a3f2
++assets/built-zgrWa38R.js	4542	ce0e6749c8ce47ff6e3894d894831c98718afcb43b52a9d7552c399b4207b567
+@@ -12 +12 @@
+-assets/draw-Cr2mwXLw.js	3988	f88456f44c9752859c0a28f4f253f1c6f3806ee1433fdaf1d412e3146bcae261
++assets/draw-CtxMxY3D.js	64780	e7e28f8ec0951e981ee23180b8b9ffe7d91eabe93d2dd6077527f24a7e680706
+@@ -14,2 +14,2 @@
+-assets/draw-Vv9GFvJ4.js	64780	b91890bef57e753fdcfcf90adfda1a5abd521da84a24405f058bd159bff3ca24
+-assets/draw3d-BknI-Da6.js	107759	109b2843d8e60179d50ff8b20d848cbd83a4576f6395cbacf4cc50531983f6e0
++assets/draw-syIRPPrg.js	3988	680c99d93c2225a5fad992fda354ecc4eae3e07e3ea15fc8c7241ae567167601
++assets/draw3d-DPlGxmTd.js	107759	56e1c610ae66e2439d53b303b22cae65cb38f488272934d2cd6d9b011726eb49
+@@ -20,7 +20,7 @@
+-assets/glasshold-DQGSCX1t.js	441935	ff343bcfd87f4e20a87188522432ca57f6fc45d063db9b8dcb9d3c9edeb60af0
+-assets/hair-DtqsKTPn.js	12237	d32b7cff9e9ae13a8ef1e5085900113b5c8e12cb10c9cc8b8e26a4ee263cf59a
+-assets/handsteps-BTV_Lv2i.js	9314	7568f304893d3024f5f554783cc1ca0efc015b8f1123e688cb14773cb385af17
+-assets/head-CweeJF-i.js	6721	81c5c6cfb8d61541107e38077802935945ccb755db0ac600644541f7790f7288
+-assets/index-DaclLiPT.js	1063841	bfc16bec4388e183fb8991831f37f77c44f38c3c12e9d6dadca8992373626264
+-assets/key-payment-B6JsgdH7.js	8301	c9c6b63012b6acce275f198343f8d3d42085680e204ac5fe96844cdfbde1548b
+-assets/laughover-Bncqaobx.js	2610	9943cbad1b080a1ff405eb17f6451c972ea09fdf08bf2571cb1f5db90149b6f5
++assets/glasshold-9hxfY6cY.js	441953	72082473cf98b18a0de33058c6f3f02af0b331930968d022715daaebeaca1501
++assets/hair-C8YMX_Rg.js	12237	b503dc4f3942459effcfe55a57c41d7e4187445aa37b112a7939b1b6eac96869
++assets/handsteps-DddavphS.js	9314	a44f2f68bfee7223d4fa5ed568d4069029596c720bb5d9c23f44cb80f60ccd3a
++assets/head-ay65Sc2k.js	6721	fb486d7ddc8bebfeda7d4b1b174f329484ca2d4af81be214a8d5bcebd10e9e87
++assets/index-CLgbYTp-.js	1068412	a2af2bad835b17771efb0bef56b9101df59f7aae84ea6c770153c56997f69398
++assets/key-payment-CnWssXal.js	8301	42856e82f958e0a5042af1ea479e2177595b3118452667229c75d408930f5e30
++assets/laughover-CzRV0qb0.js	2610	5b5078504949a69d638c30685abb55690394eff7af3e2ade51e9b97e5a8c55e2
+@@ -29,6 +29,6 @@
+-assets/load-BWQmswo0.js	2377	356b38aa42ad276a60fd6d9557a7b5fdf0ef3249f09624d2c08d3b3ce365bbfd
+-assets/load-Ds7zWKag.js	2619	7f58ed09d42c0c3566334d0ce08b075b3e30193c1ab1845af2797158e87a5b5b
+-assets/load-IJ6-qUNu.js	1106	8e8166164e4b051662acb0a79d995079c91d82d4a4cec81d775c96e62ab52252
+-assets/man-3Sy4v_VW.js	71473	53e0c053fe244ff0b41c0dad5d34c7da536ab96825bd81909a4e3ee174440e54
+-assets/man-Cr6ERGZC.js	19182	5604887159fe4f2d6845622ec124e2b053aabbf398b08e2bb45bb5d705244ee0
+-assets/man-nW5Y3w8H.js	19284	deba1062ae7f72d5d80b6955a2739d95c43df98c7a8644434a7fe94d8e8d2aae
++assets/load-DMkq87qr.js	1106	3142e8e51da17303039e0c22822abd8f8e93462165f15795da632401cfa5380b
++assets/load-DghR2wip.js	2377	be904771e97731cf8e3617a63a9cf69120b835ef04ce93973b97910583ec0ecc
++assets/load-t0b5J5Hj.js	2619	98aa213db8ce2a6d147d8d603c2bf98b4ffd664b1a1a9a77633f85efe245c452
++assets/man-C6S8uNyw.js	19278	e36e1122867b1b0c6c18fe7f9bd0b51974c0461e0014a78af5f3e0b4f21961d0
++assets/man-CyuLhX4J.js	71477	0499770e042232d126fd9775f1e719363de477fdecfba96f894dc69d059bcd04
++assets/man-aOpa-IeW.js	19170	2e6f3a32e62a0bb82960c8e557ce823149bda663036d2a8860ee9a99695d1216
+@@ -44,2 +44,2 @@
+-assets/pose-IzTKdXva.js	31445	ee27315be1597ebf80ed50630ecf0892d304f413f803853a108459c8175bc015
+-assets/poses-E0z1nK_P.js	117848	5ec4f57f687f0ae4d978aba320f61a857dde167529a6932205937647331768ad
++assets/pose-ndXF2St5.js	31595	6bdb9b26afe47d6bdc79ebdf1d2d85c48b2afcd2192ff43fa552b74dec3a57ec
++assets/poses-kCMOI30Y.js	117928	063f6ae91b26a088386d5926aeead98157803e7d329a95bdda2e64c923311553
+@@ -47,2 +47,2 @@
+-assets/reach-BzfS6Oya.js	91652	5b32b3a0756ea63bd0da9efe9fb3829afa7c9c0d7eaa902aa7b2bbe29a0198d1
+-assets/return-hand-BerWf9Md.js	1486	8196d08e667ef8f8fbcf3e0c917dc4743e2302feb629469be06ed1e69de1f6ce
++assets/reach-Bxwq64pu.js	91660	e6aa4588d8746b8cd05ae3038de85f3605a9046b3be8205a3146243231e53107
++assets/return-hand-CTW48zU3.js	1486	1c895336be5a4c763ea742b25701e58623052898649b3b46c07b3bf96ac82601
+@@ -53 +53 @@
+-assets/shapes-BHArV3Zf.js	205702	60ef38196996f8093cac64bbe15c9e2d3f1f752243b44b4168017b501a0bfaf3
++assets/shapes-CL550Sv8.js	205702	3ff16bedeca1bae1ae29e6a51a54ce7f2e944b984375f28cd53f23034fd2bfa0
+@@ -56 +56 @@
+-assets/tableguard-BLkjkYRr.js	10155	109ae7c613a93c929e4524f6135b5f6cec9e1b169073d90fcdb38ad6039d07de
++assets/tableguard-DH8z8dMQ.js	10155	175b8d8a136d4dc08ee9c185148e5b87e08a421e86a316467d359dab3d8c2b09
+@@ -63 +63 @@
+-assets/viewer-JS3W0Euz.js	8952	76637b47b8c07886754b6800be7ac0202a5d3bcb20f28a5275bf80ddb3aa4c9a
++assets/viewer-Ci6bb2pX.js	8952	48061cd1a7a38368c903b2d9a10a3dbfad908c8153b9ff75f7c388db6dca7546
+@@ -65 +65 @@
+-assets/words3d-B7drSD95.js	26600	c33a52b8ce0cc21dc894a1e396d5d66455403f045e0b8b3487edbcf2983addab
++assets/words3d-C0qnydMh.js	26600	ce31e22e10daaab5881965a234d484b2fa32f530ba900219cae17421573d2444
+@@ -93,2 +93,2 @@
+-index.html	9878	e7205ae265d4df9b735a60bcd22661665357dd4b4c7a2535d108c5d8199c186f
+-lobby-still.json	246	37b2d3129f6e6cecd4ec72c313ee02edc02b365653de3c0d3cce71a27babd4cb
++index.html	9878	5dcd7dc6cf5cca0bc42b75d128d03035d70e6223e31584193ab9af674aa6dc4f
++lobby-still.json	246	fb9d4ed7de45aff56c885defe2e0233d422c5e4dec0cc95dd9c61cedbedc4913
+@@ -129,2 +129,2 @@
+-packs/manifest.json	2035	c2fb58659055871afe07a9cc3b70c51b53c48da8b9e1cbab41c043aa22227121
+-sw.js	5235	a564b32f6a3f17fd1e3730d8b41f35c1d298af72fc5acef74486df24148d7804
++packs/manifest.json	2035	91fac4ec345f8b89c992a3259bf0782103abaee701e89a09c16bbe6207984182
++sw.js	5235	4ac4650e23ccba27581f21926f1ddf38cb97978a639d35195190f6ebb80a305d
+site.tsv
+--- ../B16357/site.tsv	2026-12-21 05:27:09.787624837 -0700
++++ site.tsv	2026-12-21 05:42:06.187624837 -0700
+@@ -3 +2,0 @@
+-assets/back-BG1jFsfy.js	45926	e60e2367f13e80e8b23e5bb8883f590c4f6924ca4018401f0b960f47aa743267
+@@ -4,0 +4 @@
++assets/back-D7o97u5P.js	45923	b2fcaaee928eb28e597883cf75eb246d8531523de302f7da28fc3b6a4197d8a2
+@@ -7 +7 @@
+-assets/ballback-BoBIchnv.js	14678	dd0af81df013cd754f74639563ce24a18a9a8658d10e42c67727f6702ba4955c
++assets/ballback-BqXQNEnN.js	14678	66501271ec0d7e1a767699508db066b462835ebd36f0a2c4b27fe4786adbf435
+@@ -15,2 +14,0 @@
+-assets/built-C-PDatU0.js	2541	d8731f9527ccdd3cfbea9508e96cdee30ce3cefb5070354823dcd7b5433bfe0c
+-assets/built-DMyBS7PM.js	4542	c1ad3ab6ba9a39683d146e300d4cbf4bea66d1f2c2f1555f7e4a56e3f427d859
+@@ -19,0 +18,2 @@
++assets/built-ftgrJgn_.js	2541	5cc2f849ca8e71b13df3b453f5328354a72d02d034010e23b27daab57775a3f2
++assets/built-zgrWa38R.js	4542	ce0e6749c8ce47ff6e3894d894831c98718afcb43b52a9d7552c399b4207b567
+@@ -26 +26 @@
+-assets/draw-Cr2mwXLw.js	3988	f88456f44c9752859c0a28f4f253f1c6f3806ee1433fdaf1d412e3146bcae261
++assets/draw-CtxMxY3D.js	64780	e7e28f8ec0951e981ee23180b8b9ffe7d91eabe93d2dd6077527f24a7e680706
+@@ -29 +29 @@
+-assets/draw-Vv9GFvJ4.js	64780	b91890bef57e753fdcfcf90adfda1a5abd521da84a24405f058bd159bff3ca24
++assets/draw-syIRPPrg.js	3988	680c99d93c2225a5fad992fda354ecc4eae3e07e3ea15fc8c7241ae567167601
+@@ -31 +31 @@
+-assets/draw3d-BknI-Da6.js	107759	109b2843d8e60179d50ff8b20d848cbd83a4576f6395cbacf4cc50531983f6e0
++assets/draw3d-DPlGxmTd.js	107759	56e1c610ae66e2439d53b303b22cae65cb38f488272934d2cd6d9b011726eb49
+@@ -41,0 +42 @@
++assets/glasshold-9hxfY6cY.js	441953	72082473cf98b18a0de33058c6f3f02af0b331930968d022715daaebeaca1501
+@@ -44 +45 @@
+-assets/glasshold-DQGSCX1t.js	441935	ff343bcfd87f4e20a87188522432ca57f6fc45d063db9b8dcb9d3c9edeb60af0
++assets/hair-C8YMX_Rg.js	12237	b503dc4f3942459effcfe55a57c41d7e4187445aa37b112a7939b1b6eac96869
+@@ -46 +46,0 @@
+-assets/hair-DtqsKTPn.js	12237	d32b7cff9e9ae13a8ef1e5085900113b5c8e12cb10c9cc8b8e26a4ee263cf59a
+@@ -49 +48,0 @@
+-assets/handsteps-BTV_Lv2i.js	9314	7568f304893d3024f5f554783cc1ca0efc015b8f1123e688cb14773cb385af17
+@@ -50,0 +50 @@
++assets/handsteps-DddavphS.js	9314	a44f2f68bfee7223d4fa5ed568d4069029596c720bb5d9c23f44cb80f60ccd3a
+@@ -52 +52 @@
+-assets/head-CweeJF-i.js	6721	81c5c6cfb8d61541107e38077802935945ccb755db0ac600644541f7790f7288
++assets/head-ay65Sc2k.js	6721	fb486d7ddc8bebfeda7d4b1b174f329484ca2d4af81be214a8d5bcebd10e9e87
+@@ -53,0 +54 @@
++assets/index-CLgbYTp-.js	1068412	a2af2bad835b17771efb0bef56b9101df59f7aae84ea6c770153c56997f69398
+@@ -55 +55,0 @@
+-assets/index-DaclLiPT.js	1063841	bfc16bec4388e183fb8991831f37f77c44f38c3c12e9d6dadca8992373626264
+@@ -57 +57 @@
+-assets/key-payment-B6JsgdH7.js	8301	c9c6b63012b6acce275f198343f8d3d42085680e204ac5fe96844cdfbde1548b
++assets/key-payment-CnWssXal.js	8301	42856e82f958e0a5042af1ea479e2177595b3118452667229c75d408930f5e30
+@@ -59 +58,0 @@
+-assets/laughover-Bncqaobx.js	2610	9943cbad1b080a1ff405eb17f6451c972ea09fdf08bf2571cb1f5db90149b6f5
+@@ -60,0 +60 @@
++assets/laughover-CzRV0qb0.js	2610	5b5078504949a69d638c30685abb55690394eff7af3e2ade51e9b97e5a8c55e2
+@@ -64 +63,0 @@
+-assets/load-BWQmswo0.js	2377	356b38aa42ad276a60fd6d9557a7b5fdf0ef3249f09624d2c08d3b3ce365bbfd
+@@ -66,0 +66 @@
++assets/load-DMkq87qr.js	1106	3142e8e51da17303039e0c22822abd8f8e93462165f15795da632401cfa5380b
+@@ -68 +68 @@
+-assets/load-Ds7zWKag.js	2619	7f58ed09d42c0c3566334d0ce08b075b3e30193c1ab1845af2797158e87a5b5b
++assets/load-DghR2wip.js	2377	be904771e97731cf8e3617a63a9cf69120b835ef04ce93973b97910583ec0ecc
+@@ -70 +69,0 @@
+-assets/load-IJ6-qUNu.js	1106	8e8166164e4b051662acb0a79d995079c91d82d4a4cec81d775c96e62ab52252
+@@ -71,0 +71 @@
++assets/load-t0b5J5Hj.js	2619	98aa213db8ce2a6d147d8d603c2bf98b4ffd664b1a1a9a77633f85efe245c452
+@@ -74 +73,0 @@
+-assets/man-3Sy4v_VW.js	71473	53e0c053fe244ff0b41c0dad5d34c7da536ab96825bd81909a4e3ee174440e54
+@@ -76,0 +76 @@
++assets/man-C6S8uNyw.js	19278	e36e1122867b1b0c6c18fe7f9bd0b51974c0461e0014a78af5f3e0b4f21961d0
+@@ -78 +78 @@
+-assets/man-Cr6ERGZC.js	19182	5604887159fe4f2d6845622ec124e2b053aabbf398b08e2bb45bb5d705244ee0
++assets/man-CyuLhX4J.js	71477	0499770e042232d126fd9775f1e719363de477fdecfba96f894dc69d059bcd04
+@@ -82 +82 @@
+-assets/man-nW5Y3w8H.js	19284	deba1062ae7f72d5d80b6955a2739d95c43df98c7a8644434a7fe94d8e8d2aae
++assets/man-aOpa-IeW.js	19170	2e6f3a32e62a0bb82960c8e557ce823149bda663036d2a8860ee9a99695d1216
+@@ -93 +92,0 @@
+-assets/pose-IzTKdXva.js	31445	ee27315be1597ebf80ed50630ecf0892d304f413f803853a108459c8175bc015
+@@ -94,0 +94 @@
++assets/pose-ndXF2St5.js	31595	6bdb9b26afe47d6bdc79ebdf1d2d85c48b2afcd2192ff43fa552b74dec3a57ec
+@@ -96 +95,0 @@
+-assets/poses-E0z1nK_P.js	117848	5ec4f57f687f0ae4d978aba320f61a857dde167529a6932205937647331768ad
+@@ -97,0 +97 @@
++assets/poses-kCMOI30Y.js	117928	063f6ae91b26a088386d5926aeead98157803e7d329a95bdda2e64c923311553
+@@ -99 +99 @@
+-assets/reach-BzfS6Oya.js	91652	5b32b3a0756ea63bd0da9efe9fb3829afa7c9c0d7eaa902aa7b2bbe29a0198d1
++assets/reach-Bxwq64pu.js	91660	e6aa4588d8746b8cd05ae3038de85f3605a9046b3be8205a3146243231e53107
+@@ -102 +101,0 @@
+-assets/return-hand-BerWf9Md.js	1486	8196d08e667ef8f8fbcf3e0c917dc4743e2302feb629469be06ed1e69de1f6ce
+@@ -103,0 +103 @@
++assets/return-hand-CTW48zU3.js	1486	1c895336be5a4c763ea742b25701e58623052898649b3b46c07b3bf96ac82601
+@@ -109 +108,0 @@
+-assets/shapes-BHArV3Zf.js	205702	60ef38196996f8093cac64bbe15c9e2d3f1f752243b44b4168017b501a0bfaf3
+@@ -111,0 +111 @@
++assets/shapes-CL550Sv8.js	205702	3ff16bedeca1bae1ae29e6a51a54ce7f2e944b984375f28cd53f23034fd2bfa0
+@@ -116 +115,0 @@
+-assets/tableguard-BLkjkYRr.js	10155	109ae7c613a93c929e4524f6135b5f6cec9e1b169073d90fcdb38ad6039d07de
+@@ -117,0 +117 @@
++assets/tableguard-DH8z8dMQ.js	10155	175b8d8a136d4dc08ee9c185148e5b87e08a421e86a316467d359dab3d8c2b09
+@@ -130 +130 @@
+-assets/viewer-JS3W0Euz.js	8952	76637b47b8c07886754b6800be7ac0202a5d3bcb20f28a5275bf80ddb3aa4c9a
++assets/viewer-Ci6bb2pX.js	8952	48061cd1a7a38368c903b2d9a10a3dbfad908c8153b9ff75f7c388db6dca7546
+@@ -133 +133 @@
+-assets/words3d-B7drSD95.js	26600	c33a52b8ce0cc21dc894a1e396d5d66455403f045e0b8b3487edbcf2983addab
++assets/words3d-C0qnydMh.js	26600	ce31e22e10daaab5881965a234d484b2fa32f530ba900219cae17421573d2444
+@@ -163,2 +163,2 @@
+-index.html	9878	e7205ae265d4df9b735a60bcd22661665357dd4b4c7a2535d108c5d8199c186f
+-lobby-still.json	246	37b2d3129f6e6cecd4ec72c313ee02edc02b365653de3c0d3cce71a27babd4cb
++index.html	9878	5dcd7dc6cf5cca0bc42b75d128d03035d70e6223e31584193ab9af674aa6dc4f
++lobby-still.json	246	fb9d4ed7de45aff56c885defe2e0233d422c5e4dec0cc95dd9c61cedbedc4913
+@@ -202,2 +202,2 @@
+-packs/manifest.json	2035	c2fb58659055871afe07a9cc3b70c51b53c48da8b9e1cbab41c043aa22227121
+-sw.js	5235	a564b32f6a3f17fd1e3730d8b41f35c1d298af72fc5acef74486df24148d7804
++packs/manifest.json	2035	91fac4ec345f8b89c992a3259bf0782103abaee701e89a09c16bbe6207984182
++sw.js	5235	4ac4650e23ccba27581f21926f1ddf38cb97978a639d35195190f6ebb80a305d
+Mon Dec 21 05:42:06 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15246417920 10881384448  59% /
+PASS  the site has files: 203 files, index.html among them
+PASS  the whole site: 163.91 MB of budgets.site.totalMb 400 MB
+PASS  the largest file: packs/audio-12.59ccbcad.bin, 8.28 MB of budgets.site.largestFileMb 10 MB
+PASS  the two limits on one file are the same number: budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10
+PASS  no shipped file over the hosted limit: none over repo.hostedFileMaxMb 10 MB
+PASS  the first load: 31 files, 7.51 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.5 s)
+NOTE  asked for until the game said it was ready: 103 files, 70584431 bytes (70.58 MB), 9.1 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.
+PASS  index.html asks only for relative paths: every src and href is relative
+PASS  no outside call and no missing file: 103 files asked for, all from the site itself
+PASS  the headset permission xr-spatial-tracking, where the build is served as its own page: allowed; the game is the top page; navigator.xr present; secure context true
+PASS  embedded pack integrity: 3817 pack-only members, with the face index and both decoder probes also checked on disk
+PASS  the sound that ships: the manifest, two sets, the start's decode file in each: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site
+PASS  the music's credit lines are in the build: 10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address
+PASS  no file of the build says "supplied by Brandon Church": 138 text files read, none holds the words
+PASS  the deploy settings leave the headset permission alone: vercel.json sets no Permissions-Policy header
+NOTE  the headset permission xr-spatial-tracking at the live address: not asked in this run (give --live); tools/signedout.mjs asks it after every publish
+Hostcheck: PASS, 14 of 14 lines. Record: /home/user/workspace/B16364/stage-host.json
+Mon Dec 21 05:42:23 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15246446592 10881355776  59% /
+B16364-pristine.tar.gz 121008018
+B16364-stage.tar.gz 137240463
+3edac8f1dba39cf13e66ae84c36078f3d9a2d31436ab6f3ab3ec4d0a61205cc1  B16364-pristine.tar.gz
+4531bc60ed72a23f6bb8881515916e8e22de4b17158be3ce172cc4c0d44440cc  B16364-stage.tar.gz
+Mon Dec 21 05:42:33 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15504695296 10623107072  60% /
+{
+  pristine: {
+    files: 130,
+    bytes: 143934270,
+    siteSha256: 'ee7951edd350443a01e5db313d91cdecdbbe199c04e73ca265d2697fbe49df66',
+    inventorySha256: 'f97d3d5d88ad2c0f4fbaf4bacb03b76cba247838626227c273aabf5ddb1071db'
+  },
+  site: {
+    files: 203,
+    bytes: 163910088,
+    siteSha256: 'b9f397b6ae9d9eb24db90013e88132900295db1a051e1ebc2dad1238577a28b8',
+    inventorySha256: '9e314513b1b9b027eabcc17f26049a5e83573eb4862cfbd5d3b8f7d7b488bc77'
+  },
+  rollback: {
+    files: 166,
+    bytes: 161271145,
+    siteSha256: 'ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512',
+    inventorySha256: '739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df'
+  },
+  X: {
+    files: 128,
+    bytes: 143885373,
+    siteSha256: '0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d',
+    inventorySha256: '5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f'
+  }
+}
+B16364-pristine.tar.gz: OK
+B16364-stage.tar.gz: OK
+X.part00: OK
+X.part01: OK
+X.part02: OK
+stage.part00: OK
+stage.part01: OK
+stage.part02: OK
+AI.tsv: OK
+X.tsv: OK
+stage.tsv: OK
+B16204-X.tar.gz: OK
+B16204-stage.tar.gz: OK
+Mon Dec 21 05:42:37 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15504695296 10623107072  60% /
+## agent/b16364-stage
