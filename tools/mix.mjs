@@ -60,6 +60,7 @@ import * as ownLevels from "./lib/levels.mjs";
 import { decode, bedIdsOf as ownBedIdsOf } from "./lib/loader.mjs";
 import { fromSrc } from "./lib/src.mjs";
 import { emberReader } from "./lib/ember.mjs";
+import { gesturePlan, publicSound } from "./lib/gesture-plan.mjs";
 
 export { decode };
 
@@ -915,13 +916,21 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   const manifest = readManifest(base);
   const cache = new Map();
   const decoded = new Map();
+  const rows = soundLogOf(take), events = rows.filter(row => publicSound(row, manifest));
+  // Only a complete, uncontaminated capture may supply private offers.
+  // They never enter the event log or the ordinary key/stop map.
+  const gestures = rows.length === events.length ? gesturePlan({
+    take, cfg, events, list: manifest, base, shipped, history: lineHistory, drawnHead,
+    inputOf: row => mixerInputOf(row, cfg, { base, manifest, shipped, decoded }),
+  }) : [];
+  const privateInputs = new Map(gestures.map(v => [v.row, v.input]));
   const used = {};
   const missing = {};
   const listedOf = new Map();
   const load = (row) => {
     const key = `${row.kind}|${row.id}|${row.take}`;
     if (!cache.has(key)) {
-      const input = mixerInputOf(row, cfg, { sounds, base, manifest, shipped, decoded });
+      const input = privateInputs.get(row) ?? mixerInputOf(row, cfg, { sounds, base, manifest, shipped, decoded });
       const c = input?.c ?? null;
       const source = input?.source ?? null;
       const road = input?.road ?? null;
@@ -936,7 +945,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg, true), trackOf: sourceTrackOf(take, cfg), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck, tape ? cfg.music?.tape?.id : null), ...leastFadeArgs() });
+  const all = renderMix({ events, gestures, ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg, true), trackOf: sourceTrackOf(take, cfg), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck, tape ? cfg.music?.tape?.id : null), ...leastFadeArgs() });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {
