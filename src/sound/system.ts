@@ -29,7 +29,8 @@ import { takeKeyOrigin } from "../core/key-payment";
 import { addSound, type Ctx, type Inputs, type SoundEvent, type System, type Vec3, type World } from "../core/world";
 import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
-import { hasGiver } from "../scenes/table/handsteps";
+import { hasGiver, isRefundAction } from "../scenes/table/handsteps";
+import { drawnOnMove, stepsOnMove } from "../scenes/table/onmove";
 import { handOf } from "../scenes/table/cards";
 import { beatOfFileMark, performanceAt, TELL_ACTION, TELL_PERFORMANCE, VARIANT_PERFORMANCES } from "../scenes/sal/built/played";
 import puffSteps from "../scenes/sal/built/puff.json";
@@ -768,6 +769,8 @@ export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[
     if (!marks.length) continue;
     for (const row of table) {
       if (row.mark === undefined || (row.man && row.man !== man) || (row.unlessOwedKept && kept) || (row.variant !== undefined && row.variant !== now.variant)) continue;
+      // A refund borrows the break gesture, but there is no roll at its grab.
+      if (man === "Sal" && row.mark === "grab" && row.id === "money.handle" && isRefundAction(now)) continue;
       // The n-th mark of this name in the action takes the n-th level of the list.
       const same = marks.filter((m) => m.action === row.action && m.mark === row.mark);
       same.forEach((m, n) => {
@@ -895,6 +898,31 @@ export const stepAnteRap = (world: World, ctx: Ctx): SoundEvent[] => {
   return out;
 };
 
+// One receipt for the whole column. The simulation can already have the stacks on their
+// way when his drawn hand first has them; use the table's actual ride, not their raw p.
+const heardRefunds = new WeakSet<NonNullable<World["things"]["owedBack"]>>();
+const stepRefund = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
+  const back = world.things.owedBack;
+  if (!back || back.hand !== "Sal" || back.to !== "You" || heardRefunds.has(back)) return;
+  const sal = world.men.Sal;
+  if (!isRefundAction(sal) || !table.some(r => r.action === sal.action && r.mark === "grab" &&
+      r.id === "money.handle" && (!r.man || r.man === "Sal") && (r.variant === undefined || r.variant === sal.variant))) return;
+  const { tick } = world;
+  for (const id of back.things) {
+    const t = world.things.list.find(piece => piece.id === id);
+    if (!t || t.kind !== "stack" || t.owner !== "You" || t.data.owedBack !== back.tick ||
+        t.data.mvKind !== "refund" || t.data.mvSeat !== back.hand || t.data.mvSince !== sal.actionSince) continue;
+    const ride = stepsOnMove(world.things.list, t);
+    if (!ride || ride.alone || ride.move.action !== sal.action || ride.move.args?.[0] !== "refund" ||
+        ride.steps.touch !== tick || (ride.move.cutAt !== null && ride.move.cutAt <= tick)) continue;
+    const held = drawnOnMove(world, t, tick);
+    if (!held || held.hidden || held.part !== "rides" || !held.p.every(Number.isFinite)) continue;
+    sounding(world, ctx, { id: "money.handle", at: [...held.p] });
+    heardRefunds.add(back);
+    return;
+  }
+};
+
 const stepMarks = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
   // The glass set down is the drawn glass's where there is one (stepGlassDown, above): his mark's row is not written too.
   const drawn = table.some((row) => row.id === GLASS_DOWN && row.action === "sip");
@@ -907,6 +935,7 @@ const stepMarks = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
   }
   if (drawn) stepGlassDown(world, ctx);
   if (ante) stepAnteRap(world, ctx);
+  stepRefund(world, ctx, table);
 };
 
 export interface SoundSystemOptions {
