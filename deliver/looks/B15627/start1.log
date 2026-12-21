@@ -1,0 +1,54 @@
+Mon Dec 21 05:21:29 UTC 2026
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 15527908   9987524  61% /
+2b7b0250642e922c40c8abd2e813836adc216de15784c38fc93763a04a7f4e59  tests/hands.canvas-wheel.test.ts
+Verified external copy
+
+> vr-poker@0.0.0 test
+> vitest run tests/hands.canvas-wheel.test.ts --maxWorkers=1 --no-cache --retry=0 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15595/AS-cash[39m
+
+ [31m×[39m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures[33m 317[2mms[22m[39m
+[31m   → expected [ 'wheel' ] to deeply equal [ 'move', 'wheel' ][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: expected [ 'wheel' ] to deeply equal [ 'move', 'wheel' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "move",[39m
+[2m    "wheel",[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m98:46[22m[39m
+    [90m 96|[39m       [35mconst[39m result [33m=[39m [34msend[39m([34m0[39m[33m,[39m dy)[33m;[39m
+    [90m 97|[39m       [34mexpect[39m(result[33m.[39mblocked)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m 98|[39m       expect(result.events.map(e => e.type)).toEqual(["move", "wheel"]…
+    [90m   |[39m                                              [31m^[39m
+    [90m 99|[39m       expect(result.events[1]).toEqual({ type: "wheel", dy, shift: fal…
+    [90m100|[39m       [34mrun[39m([34m36[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 05:21:32
+[2m   Duration [22m 3.42s[2m (transform 2.43s, setup 0ms, import 2.94s, tests 318ms, environment 0ms)[22m
+
+
+real	0m5.910s
+user	0m6.116s
+sys	0m1.209s
+VITEST_EXIT=1
+Mon Dec 21 05:21:35 UTC 2026
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 15527872   9987560  61% /
+2b7b0250642e922c40c8abd2e813836adc216de15784c38fc93763a04a7f4e59  tests/hands.canvas-wheel.test.ts
+Verified external copy

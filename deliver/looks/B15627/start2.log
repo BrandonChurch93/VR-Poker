@@ -1,0 +1,448 @@
+Mon Dec 21 05:22:37 UTC 2026
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 15527948   9987484  61% /
+45e3579ad86c6c93ef5c501d69a93c42c737e4198ef59d9041a482e484fa45f6  tests/hands.canvas-wheel.test.ts
+Verified external copy
+
+> vr-poker@0.0.0 test
+> vitest run tests/hands.canvas-wheel.test.ts --maxWorkers=1 --no-cache --retry=0 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15595/AS-cash[39m
+
+[90mstdout[2m | tests/hands.canvas-wheel.test.ts[2m > [22m[2mrespects desktop wheel direction, cash height and browser-owned gestures
+[22m[39mCASH [33m-300[39m left [33m0.1196874[39m [ [33m0[39m, [33m0.12[39m ]
+CASH [33m300[39m left [33m-0.0002790000000000292[39m [ [33m0[39m, [33m0[39m ]
+TURNS vertical mixed horizontal [ [33m1[39m, [33m0[39m, [33m1[39m, [33m0[39m, [33m1[39m, [33m2[39m ]
+IGNORE ctrl [33mtrue[39m [33m1[39m [ [33m2[39m, [33m0[39m ] [ [33m2[39m, [33m0.04[39m ]
+IGNORE meta [33mtrue[39m [33m1[39m [ [33m2[39m, [33m0.04[39m ] [ [33m3[39m, [33m0.04[39m ]
+IGNORE plain horizontal [33mtrue[39m [33m1[39m [ [33m3[39m, [33m0.04[39m ] [ [33m3[39m, [33m0.04[39m ]
+IGNORE zero [33mtrue[39m [33m1[39m [ [33m3[39m, [33m0.04[39m ] [ [33m3[39m, [33m0.04[39m ]
+IGNORE Shift zero [33mtrue[39m [33m1[39m [ [33m3[39m, [33m0.04[39m ] [ [33m0[39m, [33m0.04[39m ]
+IGNORE bad Y [33mtrue[39m [33m1[39m [ [33m0[39m, [33m0.04[39m ] [ [33m0[39m, [33m0.04[39m ]
+IGNORE bad X [33mtrue[39m [33m1[39m [ [33m0[39m, [33m0.04[39m ] [ [33m1[39m, [33m0.04[39m ]
+IGNORE plain infinity [33mtrue[39m [33m1[39m [ [33m1[39m, [33m0.04[39m ] [ [33m1[39m, [33m0.04[39m ]
+
+ [31m×[39m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures[33m 390[2mms[22m[39m
+[31m   → Shift axes -100,0: expected { type: 'wheel', dy: +0, shift: true } to deeply equal { Object (type, dy, ...) }[39m
+[31m   → Shift axes 100,0: expected { type: 'wheel', dy: +0, shift: true } to deeply equal { type: 'wheel', dy: 100, shift: true }[39m
+[31m   → cash turn 100,0: expected [ 2, +0 ] to deeply equal [ +0, +0 ][39m
+[31m   → ctrl: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+[31m   → ctrl unchanged hand: expected [ 2, 0.04 ] to deeply equal [ 2, +0 ][39m
+[31m   → meta: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+[31m   → meta unchanged hand: expected [ 3, 0.04 ] to deeply equal [ 2, 0.04 ][39m
+[31m   → plain horizontal: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+[31m   → zero: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+[31m   → Shift zero: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+[31m   → Shift zero unchanged hand: expected [ +0, 0.04 ] to deeply equal [ 3, 0.04 ][39m
+[31m   → bad Y: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+[31m   → bad X: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+[31m   → bad X unchanged hand: expected [ 1, 0.04 ] to deeply equal [ +0, 0.04 ][39m
+[31m   → plain infinity: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: Shift axes -100,0: expected { type: 'wheel', dy: +0, shift: true } to deeply equal { Object (type, dy, ...) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "dy": -100,[39m
+[31m+   "dy": 0,[39m
+[2m    "shift": true,[22m
+[2m    "type": "wheel",[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m115:63[22m[39m
+    [90m113|[39m       expect[33m.[39m[34msoft[39m(result[33m.[39mblocked)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m114|[39m       expect[33m.[39m[34msoft[39m(result[33m.[39mevents[33m.[39m[34mmap[39m(e [33m=>[39m e[33m.[39mtype))[33m.[39m[34mtoEqual[39m([[32m"wheel"[39m])[33m;[39m
+    [90m115|[39m       expect.soft(result.events[0], "Shift axes " + [dx, dy]).toEqual(…
+    [90m   |[39m                                                               [31m^[39m
+    [90m116|[39m       expect.soft(pose(), "cash turn " + [dx, dy]).toEqual([wanted, 0]…
+    [90m117|[39m       [34mexpect[39m(world[33m.[39mhands[side][33m.[39mholds)[33m.[39m[34mtoBe[39m(id)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: Shift axes 100,0: expected { type: 'wheel', dy: +0, shift: true } to deeply equal { type: 'wheel', dy: 100, shift: true }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "dy": 100,[39m
+[31m+   "dy": 0,[39m
+[2m    "shift": true,[22m
+[2m    "type": "wheel",[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m115:63[22m[39m
+    [90m113|[39m       expect[33m.[39m[34msoft[39m(result[33m.[39mblocked)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m114|[39m       expect[33m.[39m[34msoft[39m(result[33m.[39mevents[33m.[39m[34mmap[39m(e [33m=>[39m e[33m.[39mtype))[33m.[39m[34mtoEqual[39m([[32m"wheel"[39m])[33m;[39m
+    [90m115|[39m       expect.soft(result.events[0], "Shift axes " + [dx, dy]).toEqual(…
+    [90m   |[39m                                                               [31m^[39m
+    [90m116|[39m       expect.soft(pose(), "cash turn " + [dx, dy]).toEqual([wanted, 0]…
+    [90m117|[39m       [34mexpect[39m(world[33m.[39mhands[side][33m.[39mholds)[33m.[39m[34mtoBe[39m(id)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: cash turn 100,0: expected [ 2, +0 ] to deeply equal [ +0, +0 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0,[39m
+[31m+   2,[39m
+[2m    0,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m116:52[22m[39m
+    [90m114|[39m       expect[33m.[39m[34msoft[39m(result[33m.[39mevents[33m.[39m[34mmap[39m(e [33m=>[39m e[33m.[39mtype))[33m.[39m[34mtoEqual[39m([[32m"wheel"[39m])[33m;[39m
+    [90m115|[39m       expect.soft(result.events[0], "Shift axes " + [dx, dy]).toEqual(…
+    [90m116|[39m       expect.soft(pose(), "cash turn " + [dx, dy]).toEqual([wanted, 0]…
+    [90m   |[39m                                                    [31m^[39m
+    [90m117|[39m       [34mexpect[39m(world[33m.[39mhands[side][33m.[39mholds)[33m.[39m[34mtoBe[39m(id)[33m;[39m
+    [90m118|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: ctrl: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "blocked": false,[39m
+[32m-   "events": [],[39m
+[31m+   "blocked": true,[39m
+[31m+   "events": [[39m
+[31m+     {[39m
+[31m+       "dy": -100,[39m
+[31m+       "shift": false,[39m
+[31m+       "type": "wheel",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m130:33[22m[39m
+    [90m128|[39m       [34mrun[39m([34m1[39m)[33m;[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m132|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: ctrl unchanged hand: expected [ 2, 0.04 ] to deeply equal [ 2, +0 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    2,[22m
+[32m-   0,[39m
+[31m+   0.04,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m131:53[22m[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m   |[39m                                                     [31m^[39m
+    [90m132|[39m     }
+    [90m133|[39m     [34mexpect[39m(world[33m.[39mhands[side][33m.[39mholds)[33m.[39m[34mtoBe[39m(id)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: meta: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "blocked": false,[39m
+[32m-   "events": [],[39m
+[31m+   "blocked": true,[39m
+[31m+   "events": [[39m
+[31m+     {[39m
+[31m+       "dy": -100,[39m
+[31m+       "shift": true,[39m
+[31m+       "type": "wheel",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m130:33[22m[39m
+    [90m128|[39m       [34mrun[39m([34m1[39m)[33m;[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m132|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: meta unchanged hand: expected [ 3, 0.04 ] to deeply equal [ 2, 0.04 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   2,[39m
+[31m+   3,[39m
+[2m    0.04,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m131:53[22m[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m   |[39m                                                     [31m^[39m
+    [90m132|[39m     }
+    [90m133|[39m     [34mexpect[39m(world[33m.[39mhands[side][33m.[39mholds)[33m.[39m[34mtoBe[39m(id)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: plain horizontal: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "blocked": false,[39m
+[32m-   "events": [],[39m
+[31m+   "blocked": true,[39m
+[31m+   "events": [[39m
+[31m+     {[39m
+[31m+       "dy": 0,[39m
+[31m+       "shift": false,[39m
+[31m+       "type": "wheel",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m130:33[22m[39m
+    [90m128|[39m       [34mrun[39m([34m1[39m)[33m;[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m132|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: zero: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "blocked": false,[39m
+[32m-   "events": [],[39m
+[31m+   "blocked": true,[39m
+[31m+   "events": [[39m
+[31m+     {[39m
+[31m+       "dy": 0,[39m
+[31m+       "shift": false,[39m
+[31m+       "type": "wheel",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m130:33[22m[39m
+    [90m128|[39m       [34mrun[39m([34m1[39m)[33m;[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m132|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: Shift zero: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "blocked": false,[39m
+[32m-   "events": [],[39m
+[31m+   "blocked": true,[39m
+[31m+   "events": [[39m
+[31m+     {[39m
+[31m+       "dy": 0,[39m
+[31m+       "shift": true,[39m
+[31m+       "type": "wheel",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m130:33[22m[39m
+    [90m128|[39m       [34mrun[39m([34m1[39m)[33m;[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m132|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: Shift zero unchanged hand: expected [ +0, 0.04 ] to deeply equal [ 3, 0.04 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   3,[39m
+[31m+   0,[39m
+[2m    0.04,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m131:53[22m[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m   |[39m                                                     [31m^[39m
+    [90m132|[39m     }
+    [90m133|[39m     [34mexpect[39m(world[33m.[39mhands[side][33m.[39mholds)[33m.[39m[34mtoBe[39m(id)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: bad Y: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "blocked": false,[39m
+[32m-   "events": [],[39m
+[31m+   "blocked": true,[39m
+[31m+   "events": [[39m
+[31m+     {[39m
+[31m+       "dy": NaN,[39m
+[31m+       "shift": true,[39m
+[31m+       "type": "wheel",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m130:33[22m[39m
+    [90m128|[39m       [34mrun[39m([34m1[39m)[33m;[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m132|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: bad X: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "blocked": false,[39m
+[32m-   "events": [],[39m
+[31m+   "blocked": true,[39m
+[31m+   "events": [[39m
+[31m+     {[39m
+[31m+       "dy": 0,[39m
+[31m+       "shift": true,[39m
+[31m+       "type": "wheel",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m130:33[22m[39m
+    [90m128|[39m       [34mrun[39m([34m1[39m)[33m;[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m132|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: bad X unchanged hand: expected [ 1, 0.04 ] to deeply equal [ +0, 0.04 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   0,[39m
+[31m+   1,[39m
+[2m    0.04,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m131:53[22m[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m   |[39m                                                     [31m^[39m
+    [90m132|[39m     }
+    [90m133|[39m     [34mexpect[39m(world[33m.[39mhands[side][33m.[39mholds)[33m.[39m[34mtoBe[39m(id)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.canvas-wheel.test.ts[2m > [22mrespects desktop wheel direction, cash height and browser-owned gestures
+[31m[1mAssertionError[22m: plain infinity: expected { blocked: true, events: [ { …(3) } ] } to deeply equal { blocked: false, events: [] }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "blocked": false,[39m
+[32m-   "events": [],[39m
+[31m+   "blocked": true,[39m
+[31m+   "events": [[39m
+[31m+     {[39m
+[31m+       "dy": Infinity,[39m
+[31m+       "shift": false,[39m
+[31m+       "type": "wheel",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/hands.canvas-wheel.test.ts:[2m130:33[22m[39m
+    [90m128|[39m       [34mrun[39m([34m1[39m)[33m;[39m
+    [90m129|[39m       console.log("IGNORE", name, result.blocked, result.events.length…
+    [90m130|[39m       expect[33m.[39m[34msoft[39m(result[33m,[39m name)[33m.[39m[34mtoEqual[39m(ignored)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m131|[39m       expect[33m.[39m[34msoft[39m([34mpose[39m()[33m,[39m name [33m+[39m [32m" unchanged hand"[39m)[33m.[39m[34mtoEqual[39m(before)[33m;[39m
+    [90m132|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 05:22:40
+[2m   Duration [22m 3.44s[2m (transform 2.40s, setup 0ms, import 2.87s, tests 391ms, environment 0ms)[22m
+
+
+real	0m5.910s
+user	0m6.480s
+sys	0m0.943s
+VITEST_EXIT=1
+Mon Dec 21 05:22:44 UTC 2026
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 15527972   9987460  61% /
+45e3579ad86c6c93ef5c501d69a93c42c737e4198ef59d9041a482e484fa45f6  tests/hands.canvas-wheel.test.ts
+Verified external copy
