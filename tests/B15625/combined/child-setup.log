@@ -1,0 +1,22 @@
+2026-12-20T22:25:22,798912054-07:00
+b2ffe2daee8edf2909ce008d22749c5d1e6253e5
+bb46a346cf1709ab61edbb39a0a45ffe6862458c
+diff --git a/tests/capture.open-note-fence.test.ts b/tests/capture.open-note-fence.test.ts
+index d1f080e..943e898 100644
+--- a/tests/capture.open-note-fence.test.ts
++++ b/tests/capture.open-note-fence.test.ts
+@@ -178,7 +178,7 @@ it("keeps the open desktop note current on followed, unsignalled frames without
+     // Inspect its physical object, never cardsStillDealt or the note formatter.
+     let deck = 0, path = 0, moving = 0, landed = 0, stale = 0, early = 0, replacement = -1;
+     let origin: number[] | undefined;
+-    const cards = () => content.match(/\b(?:10|[2-9JQKA])[cdhs]\b/g) ?? [];
++    const cards = (): string[] => content.match(/\b(?:10|[2-9JQKA])[cdhs]\b/g) ?? [];
+     for (let n = 0; n < 1800 && !landed; n++) {
+       tick();
+       const fresh = hand().map(indexOf).filter(i => !old.includes(i));
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+Available bytes: 16676454400
+Installed dependencies verified by checksum, excluding root .vite* caches
+14 keys, 15 hashes, 16 blobs verified
+2026-12-20T22:25:26,314887625-07:00

@@ -1,0 +1,15 @@
+2026-12-20T22:27:01,918036016-07:00
+b2ffe2daee8edf2909ce008d22749c5d1e6253e5
+bb46a346cf1709ab61edbb39a0a45ffe6862458c
+14 keys, 15 hashes, 16 blobs verified
+      Avail
+16297750528
+B15625 typecheck #2 B15634 annotation only; estimate 60s hard 120s
+2026-12-20T22:27:02,496984863-07:00
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+exit=0
+2026-12-20T22:27:11,438036623-07:00
+Clean after
