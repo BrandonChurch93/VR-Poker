@@ -1,0 +1,33 @@
+Mon Dec 21 04:25:24 UTC 2026
+ef4a52abe056a6f9cf28ca7075f4608a816ebd39 45ee4398012fbe3cb6983cfedacf18369892acc8
+Clean
+No active Node or TS jobs
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13001506816 13126295552  50% /
+refs=15
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+c4482413b9bfca7e31f9107c618759ab7be7310ae34fb23d8dc59d401d3f6a57  tests/B15483/knock-draw.test.ts
+8f29e23da31187326da415cd1b246c61ed8636cbde6d5cf0ca2accaf56ceab3f  src/core/world.ts
+630da7a02f034e99c1dd26a4c86da981bc21856d57dde43e262f6c56372132a5  src/hands/moves.ts
+eefadd2fec078d28cfe804af5e6f5bba91a459bb1cf2a5c45ec501cd31fc44c4  src/hands/state.ts
+d997fd6522734fcbd6681be4d02d338c04540747a7c9e7a99e2187c24bafe3ac  src/hands/system.ts
+edc482570fd06fc6fad956345223a7ce629890d13a7a2304bf4e9e3c3a1c5b9f  src/hands/sources/mouse.ts
+{
+  "installed": 123,
+  "mismatch": []
+}
+v20.20.2
+typescript 7.0.2
+vitest 4.1.12
+super-three 0.185.0
+vite 8.4.1
+@types/node 20.19.43
+Mon Dec 21 04:25:25 UTC 2026
+
+real	0m2.105s
+user	0m5.326s
+sys	0m0.789s
+exit=0
+Mon Dec 21 04:25:27 UTC 2026
+## HEAD (no branch)
