@@ -1,5 +1,6 @@
 import type { ShowcaseConfig } from "../core/config";
-import type { Before, ManState, Vec3, World } from "../core/world";
+import type { Before, ManState, SoundEvent, Vec3, World } from "../core/world";
+import { placeOf } from "./places";
 import type { ManName } from "../game/events";
 import { add, lerp3, qAxis, rot } from "../hands/math";
 import { HEAD_SUM as D } from "../scenes/donnie/built/headdrawn";
@@ -51,6 +52,10 @@ function settledEntry(s: ManState, t: number, c: ShowcaseConfig, k: number, name
 
 /** Current grabbing hand, not garment contact. Never read a future stack position. */
 export function jacketGrabAt(w: Readonly<World>, source: string, c: ShowcaseConfig, k: number): Vec3 | null {
+  return grab(w, source, c, k, false);
+}
+
+function grab(w: Readonly<World>, source: string, c: ShowcaseConfig, k: number, paid: boolean): Vec3 | null {
   const man = MEN.find(m => source === "seat:" + m), t = w.tick;
   if (!man || !Number.isSafeInteger(t) || !c?.clock || k !== 4 || c.clock.tickHz !== 60 ||
       c.clock.puppetStepHz !== 15 || !Array.isArray(w.things?.list) || !Array.isArray(w.talk?.speaking)) return null;
@@ -67,12 +72,13 @@ export function jacketGrabAt(w: Readonly<World>, source: string, c: ShowcaseConf
     } else if (s.before && s.before.action !== "idle" && s.before.since + (s.before.span ?? 0) > s.actionSince) {
       return null; // A live prior action with its cut metadata stripped.
     }
+    if (paid && !reserved(w, man, s.actionSince)) return null;
     const seen = new Set<number>();
     for (const item of w.things.list) {
       const d = item.data;
       if (d.mvSeat !== man || d.mvKind !== "top_up" || d.mvSince !== s.actionSince) continue;
       const i = d.mvNth;
-      if (item.kind !== "stack" || item.owner !== man || item.where === "away" || d.mvAction !== s.action ||
+      if (item.kind !== "stack" || (!paid && item.owner !== man) || item.where === "away" || d.mvAction !== s.action ||
           d.mvUntil !== s.actionUntil || d.mvKnown !== s.actionSince || d.mvFirst !== s.actionSince - 1 ||
           d.mvCut !== null || d.mvVariant !== s.variant || d.mvArgs !== "[]" || d.mvFromHand !== true ||
           d.mvAlone || d.mvOf !== 20 || typeof i !== "number" || !Number.isInteger(i) || i < 0 || i >= 20 || seen.has(i)) return null;
@@ -102,4 +108,63 @@ export function jacketGrabAt(w: Readonly<World>, source: string, c: ShowcaseConf
   } catch {
     return null; // Missing pose history in a partial world: retain the seat.
   }
+}
+
+// pushToPot has assigned the last stacks to the pot, but stepPotWaits
+// has not sent them yet. Never accept a partial group or a later award.
+function reserved(w: Readonly<World>, man: ManName, since: number): boolean {
+  const ids = new Set<string>();
+  let count = 0, size = 0, kind = "";
+  for (const t of w.things.list) {
+    const d = t.data;
+    if (d.mvKind !== "top_up" || d.mvSeat !== man || d.mvSince !== since) {
+      if (d.potSeat === man && d.potWait !== undefined) return false;
+      continue;
+    }
+    if (!t.id || ids.has(t.id) || t.heldBy !== null || (t.where !== "man" && t.where !== "air" && t.where !== "table") ||
+        d.potThen !== undefined || d.potFrom !== undefined || d.potHeld !== undefined || d.potLand !== undefined) return false;
+    ids.add(t.id);
+    if (t.owner === man) {
+      if (d.spot !== "pile" || d.potSeat !== undefined || d.potWait !== undefined || d.potOf !== undefined || d.potNth !== undefined) return false;
+      continue;
+    }
+    const n = d.potNth, total = d.potOf, reason = d.potWait;
+    if (t.owner !== null || d.spot !== "pot" || d.pile !== -1 || d.potSeat !== man ||
+        (reason !== "ante" && reason !== "bet" && reason !== "call" && reason !== "raise") ||
+        typeof total !== "number" || !Number.isInteger(total) || total < 1 || total > 20 ||
+        typeof n !== "number" || !Number.isInteger(n) || n < 0 || n >= total || d.mvNth !== 19 - n ||
+        (count && (size !== total || kind !== reason))) return false;
+    count++;
+    size = total;
+    kind = reason;
+  }
+  // The caller also checks mvNth is unique and complete across all twenty.
+  return count > 0 && count === size && ids.size === 20 &&
+    w.things.list.filter(t => ids.has(t.id)).length === 20;
+}
+
+// The pose is available on the mark, not necessarily on the next draw.
+// Remember only the point for that exact row, never a World or a live hand.
+export function liveJackets(c: ShowcaseConfig) {
+  let points = new WeakMap<SoundEvent, { log: SoundEvent[]; index: number; at: Vec3 }>();
+  return {
+    clear() { points = new WeakMap(); },
+    mark(w: Readonly<World>, index: number) {
+      const log = w.sound.events, row = log[index];
+      if (w.mode !== "live" || w.game.over || w.game.view?.nightOver || row?.id !== "money.jacket" ||
+          row.kind !== "sound" || row.action !== "play" || row.loop || row.key !== null ||
+          row.tick !== w.tick || !row.source || !row.at) return;
+      const seat = placeOf(row.source, w, c);
+      if (!seat || !seat.every((x,i) => x === row.at![i])) return;
+      const at = grab(w, row.source, c, 4, true);
+      if (at) points.set(row, { log, index, at });
+    },
+    origin(row: SoundEvent, w: Readonly<World>) {
+      const point = points.get(row);
+      if (!point) return null;
+      points.delete(row);
+      return w.mode === "live" && !w.game.over && !w.game.view?.nightOver && w.tick > row.tick &&
+        w.sound.events === point.log && point.log[point.index] === row ? point.at : null;
+    },
+  };
 }

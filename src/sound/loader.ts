@@ -45,6 +45,7 @@ import { config as theConfig, type ShowcaseConfig } from "../core/config";
 import { LINE } from "../talk/data";
 import type { BufferLike } from "./audio-types";
 import { SOUND } from "./book";
+import { allowedGestures, matches, type Acceptance } from "./gesture-approval";
 import { lineSecondsFrom, lineTimingFrom, readManifest, SET_NAMES, urlOfFile, urlOfProbe, type Manifest, type Piece, type SetName } from "./manifest";
 import { TUNING } from "./tuning";
 
@@ -101,6 +102,8 @@ export interface LoaderOptions {
   /** What a second of a line takes decoded, in bytes (rate x channels x 4), to count a line before it is
    *  decoded. Not given: a line is counted only once it is decoded. */
   decodedLineBytesPerSecond?: number;
+  /** Optional isolated list, as for liveGestures. The page always uses the shared register. */
+  gestureCuts?: readonly Acceptance[];
 }
 
 /**
@@ -464,6 +467,23 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   let expected = 0;
   const sizeOf = (b: BufferLike) => b.length * b.numberOfChannels * 4;
 
+  // One speculative attempt per accepted cut per loader. These lines
+  // borrow unused capacity only and must yield before ordinary admission.
+  let prospects: Acceptance[] = [];
+  const borrowed = new Set<string>();
+  const yieldSpace = (bytes: number) => {
+    for (const key of borrowed) {
+      if (decodedLineBytes + bytes <= lineBudget) break;
+      borrowed.delete(key);
+      if (wantedAt.has(key)) continue; // now ordinary, with its normal hold
+      decodedLineBytes -= decodedLines.get(key)!;
+      decodedLines.delete(key);
+      buffers.delete(key);
+      played.delete(key);
+      state.set(key, "fetched");
+    }
+  };
+
   /**
    * Lets decoded lines go until they fit the budget again: first the lines that have been played, the
    * one played longest ago first (a line is seldom said twice in a night); then the lines not played
@@ -502,7 +522,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     if (ended && decodedLineBytes > lineBudget) trim(keep);
   };
   /** Decodes a fetched line. Asked twice while it runs, it is one decode. */
-  const decodeLine = (key: string, id: string, url: string, makeRoom: boolean): Promise<void> => {
+  const decodeLine = (key: string, id: string, url: string, makeRoom: boolean, prospect?: Acceptance): Promise<void> => {
     if (deps.letGo?.() === true) return Promise.resolve();
     const running = decoding.get(key);
     if (running) return running;
@@ -515,13 +535,23 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         // B11716: a decoder can finish after page shutdown or after its pack has been replaced.
         if (deps.letGo?.() === true) return;
         if (!(buffer.length > 0)) throw new Error("empty");
+        if (prospect && !wantedAt.has(key)) {
+          // A real demand can arrive while the speculative decoder runs.
+          // Never displace its bytes; recheck the actual channels and frames.
+          const bytes = sizeOf(buffer);
+          if (!Number.isSafeInteger(bytes) || bytes <= 0 || !matches(manifest, prospect) ||
+              decodedLineBytes + expected + bytes > lineBudget || decoding.size !== 1 ||
+              demanding || inFlight.size || queue.length) return;
+          borrowed.add(key);
+        } else if (borrowed.size) yieldSpace(sizeOf(buffer));
         buffers.set(key, buffer);
         state.set(key, "loaded");
         decodedLines.set(key, sizeOf(buffer));
         decodedLineBytes += sizeOf(buffer);
-        if (makeRoom) trim(key);
+        if (makeRoom || (prospect && wantedAt.has(key))) trim(key);
       } catch {
         if (deps.letGo?.() === true) return;
+        if (prospect && !wantedAt.has(key)) return;
         raw.delete(key);
         state.set(key, "undecodable");
         log(`${url} does not decode: the game goes on without ${id}`);
@@ -669,6 +699,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
 
   /** Lays out the whole order once the set is known. */
   const plan = (set: SetName) => {
+    prospects = allowedGestures(manifest, options.gestureCuts);
     const packedOpening = options.packedOpening?.(set) === true;
     const jobs: (Job & { n: number; place: number })[] = [];
     let n = 0;
@@ -1100,6 +1131,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       // Decoded now while the decoded lines fit their budget; after that, when the talk comes to it.
       // Loading never lets a decoded line go: the lines loaded first are the ones the night needs first.
       const size = (manifest.items[job.id].pieces[job.piece]?.seconds ?? 0) * (options.decodedLineBytesPerSecond ?? 0);
+      if (borrowed.size) yieldSpace(expected + size);
       if (decodedLineBytes + expected + size <= lineBudget && decodedLineBytes + expected < lineBudget) {
         expected += size;
         // A line counts toward the button's share when its file is fetched; its decode goes on behind it (the
@@ -1150,6 +1182,24 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   };
 
   const fileState = (id: string, piece = 0): FileState => state.get(keyOf(id, piece)) ?? "absent";
+
+  // Only the live, post-sync idle gap. No fetch, want, hold, timer or
+  // continuation. A later draw may try the next cut, never this one again.
+  const readSlack = () => {
+    const rate = options.decodedLineBytesPerSecond;
+    if (!begun || !result?.set || !rate || !Number.isFinite(rate) || rate <= 0 || !Number.isFinite(lineBudget) ||
+        buttonLeft || queue.length || running || demanding || inFlight.size || decoding.size ||
+        again.length || askingAgain !== null || recovering || readingResident || deps.letGo?.()) return;
+    for (const a of prospects) {
+      const key = keyOf(a.id, 0);
+      if (state.get(key) !== "fetched" || wantedAt.has(key) || !matches(manifest, a)) continue;
+      const piece = manifest.items[a.id].pieces[0];
+      if (decodedLineBytes + expected + Math.ceil(piece.seconds * rate) > lineBudget) continue;
+      prospects.splice(prospects.indexOf(a), 1);
+      void decodeLine(key, a.id, urlOfFile(manifest, result.set, piece.file, manifestUrl)!, false, a);
+      return;
+    }
+  };
 
   // One resident slice beside the four background loads, shared with purchases.
   // Take its original job so demand joins the same inFlight promise. A new
@@ -1234,6 +1284,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     // order, including promotions; don't pass an incomplete pack to cherry-pick
     // later options. No want/hold or makeRoom: overflow remains fetched only.
     readBlockedPrefix(live: boolean) {
+      if (live && prospects.length) readSlack();
       if (!live || !begun || buttonLeft || !prefixLeft || !result?.set || !options.packedReady ||
           effectWaits !== TUNING.loaderParallel || running !== effectWaits || deps.letGo?.()) {
         blockedSince = null;

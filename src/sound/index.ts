@@ -95,7 +95,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   // A desktop hide can span zero draws. End the speculative wait on the
   // seat signal itself, not on a later frame or native suspend completion.
   const visibility = soundVisibility(() => (sat && player && !pageShutDown() ? audio : null),
-    () => { gestures?.pause(); loader?.readBlockedPrefix(false); });
+    () => { gestures?.pause(); player?.pauseJackets(); loader?.readBlockedPrefix(false); });
   let list: Manifest | null = null;
   let listing: Promise<Manifest | null> | null = null;
   let extraLineReady: ((lineId: string) => boolean) | null = null;
@@ -278,8 +278,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     held.readBlockedPrefix(live && !visibility.isHidden());
   };
 
-  const system: System = {
-    ...createSoundSystem({
+  const logged = createSoundSystem({
       observeReach(world) {
         if (sat && world.mode !== "capture") player?.observeReach(world);
         if (gestures && sat && !visibility.isHidden()) gestures.step(world);
@@ -292,7 +291,17 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         // stats line says "sound: not started".
         if (preparing && mustFail(start)) throw new NoSoundError(start ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered yet", probes: [] });
       },
-    }),
+    });
+  const system: System = {
+    ...logged,
+    step(world, inputs, tick, ctx) {
+      const rows = world.sound.events, first = rows.length;
+      logged.step(world, inputs, tick, ctx);
+      if (sat && player && world.mode === "live" && !visibility.isHidden()) {
+        for (let i = first; i < rows.length; i++)
+          if (rows[i].id === "money.jacket") player.observeJacket(world, i);
+      }
+    },
     draw,
   };
 

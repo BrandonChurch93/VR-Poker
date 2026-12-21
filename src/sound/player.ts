@@ -41,6 +41,7 @@ import { MOMENT } from "../talk/data";
 import { limiterCeilingDb, TUNING } from "./tuning";
 import { liveReach } from "./under";
 import type { LiveGestures } from "./wordless";
+import { liveJackets } from "./jacket";
 
 const db = gainOfDb;
 type Bus = "voice" | "effects" | "beds" | "radio";
@@ -585,6 +586,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   let clockOpened = false;
   let visit = 0;
   const reach = liveReach();
+  const jackets = liveJackets(config);
   // Started here, once everything it reads is made. It never rejects.
   const limiterReady: Promise<void> = loadLimiter();
   let events: readonly SoundEvent[] | null = null;
@@ -902,6 +904,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       panner.rolloffFactor = fallsWithDistance(answer.class) || answer.missing === "lufs" ? TUNING.pannerRolloff : 0;
       const sleeve = brushPlace(row);
       if (sleeve) place(panner, sleeve);
+      else if (row.id === "money.jacket" && audio.state === "running") place(panner, jackets.origin(row, world) ?? row.at);
       else place(panner, lineMouth(row, world) ?? row.at);
       out.connect(panner);
       out = panner;
@@ -1385,6 +1388,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       running = false;
       clockOpened = false;
       reach.leave();
+      jackets.clear();
       ramp(master.gain, 0, TUNING.stopFadeSeconds);
       // Freeze the file position before silence clears the voices. Use the actual audio
       // clock, not time away or wall time. A stopped, completed or superseded row stays
@@ -1406,6 +1410,10 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       ducked = false;
     },
     observeReach: reach.step,
+    observeJacket(world: Readonly<World>, index: number) {
+      if (running && clockOpened && audio.state === "running") jackets.mark(world, index);
+    },
+    pauseJackets: jackets.clear,
     /**
      * Once for each drawn frame of a live night: plays the rows the log has gained, moves the
      * listener with the player's head and the sources that are carried, and lets go of what has ended.
