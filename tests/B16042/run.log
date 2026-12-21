@@ -1,0 +1,28 @@
+Mon Dec 21 09:17:27 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9628274688 16499527680  37% /
+beedc26544d537f3dcb0e8beace479c19870def6179e18681b3f7f5fc503dd13  ../evidenceR/tests/B16042/sensitivity.mjs
+PGID=24296
+event count 38 R gain -1.21 heads [ -0.000004, 1.199996, 0.899996 ] [ -0.000004, 1.199996, 0.899996 ]
+{"label":"control","n":35,"added":[],"impact":[-3.99,-4.454],"rawLR":[-3.119,-1.934],"atRgainLR":[-4.329,-3.144],"normalLR":[-5.329,-4.144],"before":{"lufs":-15.79,"truePeakDb":-1.93},"gain":-2.21,"held":false,"after":[-18,-4.14],"line":11.14,"plain":12.13,"blocks":24,"total":34,"low":{"db":-12.8,"fromSeconds":5.1}}
+additional sound|coins.break|0 /public/audio/opus/sfx/coins.break.ogg 896691dc3484c835e61a9b6c28085d8f771af24bf344428700ea8edbf15c3c1a
+additional sound|coins.scatter|0 /public/audio/opus/sfx/coins.scatter.1.ogg 8b8bbd761d26886fab1406fbb997c07b9b024f2bd33a8f1f4cc19205bf76abc1
+{"label":"pair:0:old","n":37,"added":[["coins.break",1.011,1,0,true],["coins.scatter",1.011,1,0,true]],"impact":[-4.023,-4.477],"rawLR":[-3.156,-1.934],"atRgainLR":[-4.366,-3.144],"normalLR":[-5.373,-4.151],"before":{"lufs":-15.78,"truePeakDb":-1.93},"gain":-2.22,"held":false,"after":[-18,-4.15],"line":10.83,"plain":11.75,"blocks":24,"total":34,"low":{"db":-13.13,"fromSeconds":5.1}}
+{"label":"pair:0:point","n":37,"added":[["coins.break",0.598,1,0,true],["coins.scatter",0.598,1,0,true]],"impact":[-4.014,-4.484],"rawLR":[-3.143,-1.934],"atRgainLR":[-4.353,-3.144],"normalLR":[-5.36,-4.151],"before":{"lufs":-15.78,"truePeakDb":-1.93},"gain":-2.22,"held":false,"after":[-18,-4.15],"line":10.83,"plain":11.74,"blocks":24,"total":34,"low":{"db":-13.14,"fromSeconds":5.1}}
+{"label":"pair:0:bound","n":37,"added":[["coins.break",0.5,1,0,true],["coins.scatter",0.5,1,0,true]],"impact":[-4.001,-4.487],"rawLR":[-3.125,-1.934],"atRgainLR":[-4.335,-3.144],"normalLR":[-5.342,-4.151],"before":{"lufs":-15.78,"truePeakDb":-1.93},"gain":-2.22,"held":false,"after":[-18,-4.15],"line":10.83,"plain":11.74,"blocks":24,"total":34,"low":{"db":-13.13,"fromSeconds":5.1}}
+{"label":"pair:5:old","n":37,"added":[["coins.break",1.011,1,0,true],["coins.scatter",1.011,1,0,true]],"impact":[-3.992,-4.424],"rawLR":[-3.111,-1.934],"atRgainLR":[-4.321,-3.144],"normalLR":[-5.328,-4.151],"before":{"lufs":-15.78,"truePeakDb":-1.93},"gain":-2.22,"held":false,"after":[-18,-4.15],"line":10.84,"plain":11.75,"blocks":24,"total":34,"low":{"db":-13.09,"fromSeconds":5.1}}
+{"label":"pair:5:point","n":37,"added":[["coins.break",0.598,1,0,true],["coins.scatter",0.598,1,0,true]],"impact":[-3.997,-4.42],"rawLR":[-3.114,-1.934],"atRgainLR":[-4.324,-3.144],"normalLR":[-5.331,-4.151],"before":{"lufs":-15.78,"truePeakDb":-1.93},"gain":-2.22,"held":false,"after":[-18,-4.15],"line":10.83,"plain":11.75,"blocks":24,"total":34,"low":{"db":-13.1,"fromSeconds":5.1}}
+{"label":"pair:5:bound","n":37,"added":[["coins.break",0.5,1,0,true],["coins.scatter",0.5,1,0,true]],"impact":[-4.003,-4.413],"rawLR":[-3.119,-1.934],"atRgainLR":[-4.329,-3.144],"normalLR":[-5.336,-4.151],"before":{"lufs":-15.78,"truePeakDb":-1.93},"gain":-2.22,"held":false,"after":[-18,-4.15],"line":10.83,"plain":11.75,"blocks":24,"total":34,"low":{"db":-13.1,"fromSeconds":5.1}}
+additional sound|hit.slap|0 /public/audio/opus/sfx/hit.slap.1.ogg 320b8fa762116ecd15b4bf4d3fa54b87a41caa709b8e292ed6d56a8db1ddd493
+{"label":"slap:0:old","n":36,"added":[["hit.slap",1.087,1,0,true]],"impact":[-3.99,-4.454],"rawLR":[-3.119,-1.934],"atRgainLR":[-4.329,-3.144],"normalLR":[-5.33,-4.145],"before":{"lufs":-15.79,"truePeakDb":-1.93},"gain":-2.21,"held":false,"after":[-18,-4.14],"line":11.1,"plain":12.09,"blocks":24,"total":34,"low":{"db":-12.8,"fromSeconds":5.1}}
+{"label":"slap:0:point","n":36,"added":[["hit.slap",1.121,1,0,true]],"impact":[-3.99,-4.454],"rawLR":[-3.119,-1.934],"atRgainLR":[-4.329,-3.144],"normalLR":[-5.33,-4.145],"before":{"lufs":-15.79,"truePeakDb":-1.93},"gain":-2.21,"held":false,"after":[-18,-4.14],"line":11.1,"plain":12.09,"blocks":24,"total":34,"low":{"db":-12.8,"fromSeconds":5.1}}
+{"label":"slap:0:bound","n":36,"added":[["hit.slap",0.5,1,0,true]],"impact":[-3.99,-4.454],"rawLR":[-3.119,-1.934],"atRgainLR":[-4.329,-3.144],"normalLR":[-5.33,-4.145],"before":{"lufs":-15.79,"truePeakDb":-1.93},"gain":-2.21,"held":false,"after":[-18,-4.14],"line":11.1,"plain":12.08,"blocks":24,"total":34,"low":{"db":-12.8,"fromSeconds":5.1}}
+{"label":"slap:5:old","n":36,"added":[["hit.slap",1.087,1,0,true]],"impact":[-3.99,-4.453],"rawLR":[-3.119,-1.934],"atRgainLR":[-4.329,-3.144],"normalLR":[-5.33,-4.145],"before":{"lufs":-15.79,"truePeakDb":-1.93},"gain":-2.21,"held":false,"after":[-18,-4.14],"line":11.1,"plain":12.09,"blocks":24,"total":34,"low":{"db":-12.8,"fromSeconds":5.1}}
+{"label":"slap:5:point","n":36,"added":[["hit.slap",1.121,1,0,true]],"impact":[-3.99,-4.453],"rawLR":[-3.119,-1.934],"atRgainLR":[-4.329,-3.144],"normalLR":[-5.33,-4.145],"before":{"lufs":-15.79,"truePeakDb":-1.93},"gain":-2.21,"held":false,"after":[-18,-4.14],"line":11.11,"plain":12.09,"blocks":24,"total":34,"low":{"db":-12.8,"fromSeconds":5.1}}
+{"label":"slap:5:bound","n":36,"added":[["hit.slap",0.5,1,0,true]],"impact":[-3.99,-4.453],"rawLR":[-3.119,-1.934],"atRgainLR":[-4.329,-3.144],"normalLR":[-5.33,-4.145],"before":{"lufs":-15.79,"truePeakDb":-1.93},"gain":-2.21,"held":false,"after":[-18,-4.14],"line":11.1,"plain":12.08,"blocks":24,"total":34,"low":{"db":-12.8,"fromSeconds":5.1}}
+shipped inputs 23 peakRSSKiB 1114588
+status=0 elapsed=19
+Mon Dec 21 09:17:46 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9628270592 16499531776  37% /
+undefined
