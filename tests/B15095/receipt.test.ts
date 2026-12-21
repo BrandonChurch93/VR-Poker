@@ -45,7 +45,7 @@ for (const tier of ["rough", "film"] as const) it.each([
   } });
   const pose = (cue?: number) => {
     const s = w.men.Sal;
-    const copy = { ...s, replies: { seen: cue === undefined ? {} : { [head]: cue }, waiting: [] } };
+    const copy: typeof s = { ...s, replies: { seen: cue === undefined ? {} : { [head]: cue }, waiting: [] } };
     const frame = cue === undefined ? w : { ...w, men: { ...w.men, Sal: copy } };
     const shown = man.drawAt(frame, w.tick);
     man.root.updateMatrixWorld(true);
