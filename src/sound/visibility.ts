@@ -8,6 +8,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
   let hidden = false;
   let ours = false;
   let starting: Promise<boolean> | null = null;
+  let canNudge = false;
   let moving: Promise<boolean> | null = null;
   let denied: (() => Promise<void>) | null = null;
 
@@ -67,6 +68,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
         return true;
       }
       starting = null;
+      canNudge = false;
       if (!ok) {
         denied = retry;
         return false;
@@ -75,21 +77,48 @@ export const soundVisibility = (active: () => AudioLike | null) => {
     };
     const mine: Promise<boolean> = resume.then(() => finish(true), () => finish(false));
     starting = mine;
+    // The gesture that launched the player must not immediately request permission twice.
+    canNudge = false;
+    if (retry) queueMicrotask(() => {
+      if (starting === mine) canNudge = true;
+    });
     return mine;
   };
 
   const leave = () => {
     moving = starting = denied = null;
-    hidden = ours = false;
+    hidden = ours = canNudge = false;
   };
   const visibility = (hide: boolean) => {
     if (!active()) return done;
     hidden = hide;
     return sync();
   };
+  // A late suspend from a former visit can leave an owned pause without a
+  // refusal reaching the current watcher. Never claim an outside suspension.
+  const needsGesture = () => !hidden && !moving && active()?.state === "suspended"
+    && (starting ? canNudge : ours);
   // Only the seat's trusted press handler calls this, still inside the gesture.
   const retryStart = () => {
-    if (!active() || hidden) return done;
+    const audio = active();
+    if (!audio || hidden) return done;
+    if (starting && needsGesture()) {
+      // WebAudio drains pending resumes when the context starts. Leave the
+      // original player promise in charge of opening the master exactly once.
+      const mine = starting;
+      canNudge = false;
+      const refused = () => {
+        if (starting === mine) canNudge = true;
+      };
+      try {
+        void audio.resume().then(() => {
+          if (starting !== mine) stale(audio, false);
+        }, refused);
+      } catch {
+        refused();
+      }
+      return mine;
+    }
     return denied ? begin(denied(), denied) : sync();
   };
   return {
@@ -98,6 +127,6 @@ export const soundVisibility = (active: () => AudioLike | null) => {
       void begin(resume, retry);
     },
     leave,
-    visibility: Object.assign(visibility, { retryStart }),
+    visibility: Object.assign(visibility, { retryStart, needsGesture }),
   };
 };
