@@ -2,7 +2,8 @@
 
 A night of five-card draw in a back room, against three clay men, Sal, Vince and Donnie, who talk, bluff and answer back. Played in a desktop browser with mouse hands, or in a headset. Built by Brandon Church with Perplexity Computer.
 
-- [Play it in a desktop browser](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). Open **How to play** for the controls, then choose **Sit down**.
+- [Play it in a desktop browser](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) with a mouse and keyboard. Open **How to play** before you sit down. Wait for **Sit down** to become available.
+- If you see only the room and a desktop/headset message, widen the game pane to at least 821 CSS pixels. A touch-only browser with a coarse pointer and no hover also hides the controls.
 - For immersive play, serve the standalone build as a top-level HTTPS page that allows `xr-spatial-tracking`. The shared desktop page did not grant that permission in the signed-out test. A physical Quest 3 is still unverified.
 - Where the build stands: `kit/PROGRESS.md`. The plan: `AGENTS.md` and `kit/`.
 - For the plan that films it: `FILMING.md`.
@@ -26,7 +27,7 @@ The page opens on the first view and waits for "Sit down". The mouse hands play 
 
 ## Play
 
-Open How to play for the controls, then press Sit down to start. The game keys work once you are seated.
+The game keys work once you are seated. The public preview (F) and the local build use the same controls for staking your keys and shopping on the felt. The local How to play guide adds instructions for both.
 
 The moves, by your two hands:
 
@@ -36,11 +37,15 @@ The moves, by your two hands:
 | Look | Pick up your five cards. They come up as a fan. |
 | Check | Knock on the table. |
 | Bet, call or raise | Push stacks past the line. To call, match what you owe. Short? Add more. To raise, add one more bet before the call settles. |
-| Fold | On your betting turn, leaving even one card face down past the line folds your whole hand. Cards thrown at a man come back. |
+| Fold | On your betting turn, even one card left past the line folds your whole hand, face up or down. To toss cards instead, keep the mouse button down, aim at an opponent and press `Shift+T`. Cards dropped on the floor return free. |
 | Draw | Slide the cards you do not want, face down, toward Sal. To keep all five, knock. |
 | Show | On your turn, lay your cards face up or turn the fan to the men. Too early? Turn them back toward you and show again. |
+| Last hand | When Sal offers, drag your car keys past the line and release to play. They must rest there for 1.2 seconds before the offer ends. Prefer to pass? Wait 20 seconds to keep them and end the night. |
+| Shop | With one free hand, quickly click a printed tile on the house card lying on the felt to open it. Click a category, an item, then Buy. Keep the pointer still until each tap lands. |
 
-At a desktop, the mouse hands:
+**Buy it again** replaces supplies, not your cards or car keys. In the local build a dealt card dropped on the floor returns free. Leaving a card past the line during betting or the draw is a poker move instead.
+
+The mouse controls below describe the local build. In F, mouse-hand letters use US key positions, so a different layout can switch hands instead of paying the ante. Move a stack with the mouse if that happens. The local build uses the letters A to Z as typed and adds `Shift+Tab` to leave the game controls, then `Tab` to return. In both builds, type the actual digits `1` to `5` to mark cards.
 
 <!-- keys:begin (made by node tools/lib/keys-table.mjs --write from src/hands/mouse-keys.json; do not edit by hand) -->
 | Mouse or key | What it does |
@@ -82,8 +87,8 @@ At a desktop, the mouse hands:
 1. **Ante.** Hold the mouse button on a stack, carry it past the stitched line and let go. If the lower edge of the table is out of view, drag on empty space to look down.
 2. **Look.** Hold your five cards and press `F` once to see the fan. Press `Tab` or `Q`, then release the mouse button to keep the fan in one hand and use the other.
 3. **Bet.** If you owe nothing, knock with `Space` to check or push a bet past the line. A bet is one $10 stack before the draw and two after.
-4. **Call or raise.** Against an opening bet after the draw, carry two stacks past the line to call. If you put down just one, it stays there. Add the second. To raise instead, put four across in all, before the call settles. The game counts the stacks after 1.2 seconds at rest. Instead of dragging, use `A` to call or `B` to raise. To fold, press `X` or lay your cards face down past the line. Leaving even one there folds the whole hand. At the draw, the same move trades that card instead.
-5. **Draw.** With the free hand, drag up to three unwanted cards out of the fan, one at a time, past the line toward Sal. Knock to keep all five. Switch back to the fan, press and release over your side of the felt to put it down.
+4. **Call or raise.** Against an opening bet after the draw, carry two stacks past the line to call. If you put down just one, it stays there. Add the second. To raise instead, put four across in all, before the call settles. The game counts the stacks after 1.2 seconds at rest. Instead of dragging, use `A` to call or `B` to raise. To fold, press `X` or leave a card past the line, either face up or face down. At the draw, the same move trades that card instead.
+5. **Draw.** With the free hand, drag up to three unwanted cards out of the fan, one at a time, past the line toward Sal. Move your free hand away from the fan when you're done. Knock to keep all five. Switch back to the fan, press and release over your side of the felt to put it down.
 6. **Show.** Wait for your turn at showdown. Press `S`, or pick up the fan and press `F` twice to face the men. If you turned it too early, face the cards toward yourself again before showing. Holding the original pose does not count as another try.
 
 To read your hand, start with both hands empty. Raise the watch with `W`, then press `H` or click the watch face to open Help. Take the fan in your right hand and turn the cards toward you. The name of your hand appears below them. Lower the watch with `W` to free your left hand for a check.
@@ -92,13 +97,17 @@ To reset your seat or leave, set everything down and release the mouse button. I
 
 Switching browser tabs is different from pressing the game's `Tab` key. If you return still holding something, press and hold again to move it. Release slowly on your own side of the felt to set it down.
 
-Desktop keys on your turn: `A` pays the ante or calls a bet you owe. Use `Space` to check. `B` bets or raises (calls at the raise limit). `X` folds during betting, even with the cards in your hands. If you already pushed some cash across, let it settle first: the key adds only what is missing. At the draw, `1` to `5` toggle marks on this hand, then `D` draws the marked cards or keeps all five if none are marked. `S` lays out your cards at showdown. If everyone folds to you, showing is optional: press `S` before Sal collects the cards. `Y` stakes the keys when offered. A physical move takes priority over a simultaneous shortcut. The backquote key shows and hides the note under the picture. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has the focus, is the page's and not the game's.
+Desktop keys on your turn: `A` pays the ante or calls a bet you owe. Use `Space` to check. `B` bets or raises (calls at the raise limit). `X` folds during betting, even with the cards in your hands. If you already pushed some cash across, let it settle first: the key adds only what is missing. At the draw, use `1` to `5` to mark up to three cards. Press a number again to unmark it. Press `D` to draw the marked cards or keep all five if none are marked. `S` lays out your cards at showdown. If everyone folds to you, showing is optional: press `S` before Sal collects the cards.
 
-Help at the table: in a headset, touch the watch on your left wrist. On desktop, press `H` or click the raised watch face again with your right hand free to close Help. The worn card on your side of the table lists the hands from best to worst.
+When Sal offers a last hand, press `Y` to stake your keys from your hand or the table. If they're away, press `Y` again when they return, while the offer is still open. A physical move takes priority over a simultaneous shortcut. The physical backquote key (left of `1` on a US keyboard) shows and hides the note under the picture. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has the focus, is the page's and not the game's.
+
+On desktop, press `H` or click the raised watch face again with your right hand free to close Help. The worn card on your side of the table lists the hands from best to worst.
 
 ### In a headset
 
-Open the game in the headset browser and press Sit down. The game uses tracked hands or controllers when available. A physical Quest 3 has not been verified.
+For Quest, open a standalone HTTPS game page that allows `xr-spatial-tracking`, not the shared desktop frame. Sit in your playing position and press **Sit down**. The game requests tracked hands or controllers when available. No physical Quest 3 session has been verified.
+
+For Help, turn the back of your left wrist toward your eyes and bring it within 60 cm. Tap the watch face with your right index finger, lift it clear and wait for Help to unfold. Keep the watch facing you and hold your fingertip on **Set my seat again** or **Leave the table** for one second. Lift early to cancel.
 
 To use the lighter or camera, **hold the grip button and leave the trigger up**. Once the item settles in your hand, keep holding the grip and pull the trigger to light the flame or take the picture. Pulling the trigger to pick something up does not also use it. With tracked hands, hold with your last three fingers and pinch your thumb and index finger to use the item.
 
@@ -184,7 +193,7 @@ Every flag, the camera interface and every event the game can be told to play: `
 
 ## The review parameters
 
-Added to the address after `?`, joined by `&`. They are never shown on the page. A value the game does not have is repaired to the nearest it has, with a note in the console (`src/core/address.ts`).
+Use the full standalone build for these examples. Add parameters to the game's own address after `?`, joined by `&`, not to the shared preview's wrapper. They are never shown on the page. A value the game does not have is repaired to the nearest it has, with a note in the console (`src/core/address.ts`).
 
 | Parameter | What it does | One example |
 | --- | --- | --- |
@@ -198,7 +207,7 @@ Added to the address after `?`, joined by `&`. They are never shown on the page.
 | `stats` | `1` shows what a frame costs under the picture | `?stats=1` |
 | `view` | A diagnostic view: `none`, `standins`, `normals`, `linear` | `?view=standins` |
 
-The page opens in `live` mode. Use `?mode=autopilot` to watch a scripted player or `?mode=capture` to step through frames. Set a fixed view with `?camera=room.v1` and the picture size with `?w=1920&h=1080`.
+The page opens in `live` mode. Use `?mode=autopilot` to watch a scripted player or `?mode=capture&preset=hand.whole` to step through a poker hand. Without a preset, capture opens a test scene. Set a fixed view with `?camera=room.v1` and the picture size with `?w=1920&h=1080`.
 
 For a frame-time report, open `?mode=probe`, choose **Sit down** and keep the tab in front. When it finishes, choose **Copy the text**. For the face viewer, try `?mode=face&man=Sal&line=D1.79&stepped=1`. Change `stepped` to `0` for smooth motion.
 
