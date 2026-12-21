@@ -1,7 +1,8 @@
 // B15650. Mechanical mixed carry test. Two purchases; controller and
 // accounting helpers adapted from B15638, no forced flight or contact.
 import { BALL_CATCH, heldBallsOf, type BallBack } from "../../src/shop/ballback";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+import * as table from "../../src/scenes/table/bought";
 import { seatMen } from "../men.reach.helpers";
 import { CATCH, dartsHeldOf, stuckDartsOf } from "../../src/shop/stuck";
 import { gestureFree } from "../../src/scenes/men/gesture";
@@ -37,7 +38,7 @@ const stride = hz / config.clock.puppetStepHz;
 it("Vince cannot catch a paid dart with R while rolling back a ball; R is available again after release", async () => {
   await readTheList();
   const seated = await seatMen("rough");
-  try { trial(); } finally { seated.leave(); }
+  try { trial(); } finally { vi.restoreAllMocks(); seated.leave(); }
 }, 65_000);
 
 function trial() {
@@ -79,6 +80,29 @@ function trial() {
   const returns: { tick:number; id:string; how?:string; where:string }[] = [];
   let activeR = false, ballAtRest = false, returnedAt = -1;
   const trace = (label:string, data:unknown) => console.log("B15650",label,JSON.stringify(data));
+  // Table sets AIR in stepBought, before stepFreeThings can touch the felt.
+  // Keep the exact +1 AIR deadline there, then independently read the
+  // completed tick and require a real post-step AIR observation as well.
+  const realBought = table.stepBought;
+  let postAt = -1, postAir = -1;
+  const backState = () => {
+    const t = w.things.list.find(t=>t.id==="bought.2")!;
+    return { id:t.id, order:t.data.bought, owner:t.owner, heldBy:t.heldBy,
+      where:t.where, p:[...t.p], v:[...t.v], asleep:t.asleep,
+      playerGrip:[w.hands.left.holds,w.hands.right.holds].includes(t.id) };
+  };
+  vi.spyOn(table,"stepBought").mockImplementation((world,tick,clock)=>{
+    const back = (world.shop as {back?:BallBack[]}).back?.find(b=>b.id==="bought.2");
+    const was = back ? backState() : null;
+    realBought(world,tick,clock);
+    if (!back) return;
+    const now = backState();
+    trace("beforePhysics",{tick,back,was,now});
+    expect.soft(was?.where).toBe("away");
+    expect.soft(now).toMatchObject({id:back.id,order:back.id,owner:"You",heldBy:null,
+      playerGrip:false,asleep:false,where:"air",p:back.p,v:back.v});
+    if (now.where==="air") returnedAt=tick;
+  });
   let peakStep = 0, peakHead = 0, extent = 0, overlap = 0;
   const step = (n:number) => {
     for (let i=0;i<n;i++) {
@@ -98,7 +122,20 @@ function trial() {
         if (back.id===flights[0].id) returns.push({ tick, id:back.id, how:ball?.back?.how,
           where:w.things.list.find(t=>t.id===back.id)!.where });
       }
-      if (returns.length && returnedAt<0 && !ball && w.things.list.find(t=>t.id===flights[0].id)?.where==="air") returnedAt=tick;
+      if (returns.length && tick===returns[0].tick+1) {
+        const now = backState();
+        postAt=tick;
+        trace("afterPhysics",{tick,now,ball});
+        expect.soft(ball).toBeUndefined();
+        expect.soft(now).toMatchObject({id:flights[0].id,order:flights[0].id,owner:"You",heldBy:null,
+          playerGrip:false,asleep:false});
+        expect.soft(now.where).not.toBe("away");
+        expect.soft(Math.hypot(...now.v)).toBeGreaterThan(0);
+      }
+      if (returns.length && postAir<0 && !ball && backState().where==="air") {
+        postAir=tick;
+        trace("postAir",{tick,now:backState()});
+      }
       const board = stuckDartsOf(w).filter(d=>d.by===man);
       const pose = tick%stride===0 ? linePoseAt(w,man,tick,stride) : null;
       const contact = w.things.happened.filter(h=>flights.some(f=>f.id===h.id) &&
@@ -270,6 +307,9 @@ function trial() {
   expect.soft(one.poses.length).toBeGreaterThan(0);
   expect.soft(returns).toEqual([{tick:one.hit+1+ballHold,id:one.id,how:"roll",where:"away"}]);
   expect.soft(returnedAt).toBe(one.hit+2+ballHold);
+  expect.soft(postAt).toBe(returnedAt);
+  expect.soft(postAir).toBeGreaterThanOrEqual(returnedAt);
+  expect.soft(postAir).toBeLessThan(three.launch);
   expect.soft(three.launch).toBeGreaterThan(returnedAt);
   expect.soft(shop.dispatchedEvents().filter(e=>e.event==="use.ball.catch.vince")).toHaveLength(1);
   expect.soft(one.held).toContain(two.hit);
