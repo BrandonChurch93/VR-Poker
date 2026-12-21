@@ -1,0 +1,76 @@
+Mon Dec 21 18:08:00 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15727591424 10400210944  61% /
+e40ebd1a9ffbebf9a6ccb2cc55e7d8915880a6a5
+d85e940a67f73d370e777b93ba7628597076d55e
+15
+c28499a5af67aa232cc0afaa60c89fb4d7df37dd165f81b7e272dc3e906d9805  tests/B16840/competition.test.ts
+70247f9fea5a3a9c44cd3e6bac63b51cce2fc661ca61d2b2414863a23e141eaa  ../candidate.tar.gz
+c2eab3e5644434166ac7346bd642b056eed5b4895cebbccc4d058d51497f8362  src/sound/wordless.ts
+81cc0e346713ce4a8706f521040bb5ff06737c76cdfb7c9f31048da66ffb42b8  src/sound/player.ts
+894b321e8a0dc3befadc21e81afe49bb130dc48f060f3bb1cb421fbfce56e274  src/talk/system.ts
+Mon Dec 21 18:08:00 UTC 2026
++ node_modules/.bin/vitest run --config ../../../vite.config.ts --project unit tests/B16840/competition.test.ts --no-color --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace/hand40/out/work/study
+
+stdout | tests/B16840/competition.test.ts > fixed first-hand keys: time private stop against the ordinary voice bus
+PCM {"key":"F1.43","file":"voice/F1.43.a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74","sha":"ee1dc7b6bd8ad1272b2bde6fc087b5c91bbd5844ba56420517be9fae4ab08af9","samples":30240}
+
+stdout | tests/B16840/competition.test.ts > fixed first-hand keys: time private stop against the ordinary voice bus
+BASE {"list":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.","alias":"F1.43.a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74","hz":60,"cutBurst":[[0.03,0.43]]}
+
+stdout | tests/B16840/competition.test.ts > fixed first-hand keys: time private stop against the ordinary voice bus
+PCM {"key":"E3.07","file":"voice/E3.07","sha":"2cb4d39c3661675fa81918e8c9345448e5c67249cbd23bc1e9339dff18be5915","samples":101280}
+PCM {"key":"A1.02","file":"voice/A1.02","sha":"5da4b878255f5d8b74035be6738c5df403701719a9b920e0097143ca1ed0ca89","samples":65280}
+PCM {"key":"A2.01","file":"voice/A2.01","sha":"14066d24fc3da514bf8729a9c35b8e139247f77644a9e482111a230f8a6ff54e","samples":113280}
+PCM {"key":"A6.08","file":"voice/A6.08","sha":"385d7eaa99e41c87154f59c3b0bddf5bbd00a57af525c465d31e6f8ff3da12dc","samples":32160}
+PCM {"key":"A3.02","file":"voice/A3.02","sha":"8d2e15b28b4eec4f8e649aa1090e60e8c397f06dca53e1d4346832e31d1470bd","samples":67680}
+TALK {"seed":268,"tick":1409,"relative":-1,"action":"idle","speaking":[],"started":[],"coming":[],"voiceRows":[]}
+TALK {"seed":268,"tick":1410,"relative":0,"action":"idle","witness":{"id":"F1.43","since":1410},"speaking":[],"started":[],"coming":[],"voiceRows":[]}
+START {"seed":268,"tick":1410,"start":{"when":23.48333333333328,"offset":0},"mouth":[0.7719465618519679,1.1884284920607744,0.0885155609057269],"pan":[0.7719465618519679,1.1884284920607744,0.0885155609057269]}
+TALK {"seed":268,"tick":1411,"relative":1,"action":"idle","witness":{"id":"F1.43","since":1410},"speaking":[],"started":[],"coming":[],"voiceRows":[]}
+TALK {"seed":268,"tick":1421,"relative":11,"action":"idle","witness":{"id":"F1.43","since":1410},"speaking":[],"started":[],"coming":[],"voiceRows":[]}
+TALK {"seed":268,"tick":1422,"relative":12,"action":"idle","witness":{"id":"F1.43","since":1410},"speaking":[{"lineId":"B1.13","speaker":"Sal","what":"line","startTick":1421,"setOffTick":1409,"endTick":1485,"cutTick":null,"momentId":"B1.m05"}],"started":[{"lineId":"B1.13","speaker":"Sal","what":"line","startTick":1421,"setOffTick":1409,"endTick":1485,"cutTick":null,"momentId":"B1.m05"}],"coming":[],"voiceRows":[{"tick":1421,"action":"play","id":"B1.13","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}]}
+PCM {"key":"B1.13","file":"voice/B1.13","sha":"0db18c682a9f6a5282a75de703f0b6bbba6de75c2db77d87fefb9ed2f007306e","samples":51360}
+STOP {"seed":268,"tick":1422,"since":1410,"age":12,"stopped":23.68333333333327,"connected":false,"speaking":["B1.13"],"started":["B1.13"],"activeWitness":{"id":"F1.43","since":1410},"seconds":0.19999999999998863,"count":9600,"total":30240,"energyBefore":0.8103685492878105,"energyLost":0.18963145071217088,"burstPlayedSeconds":0.16999999999998863,"audioClock":23.68333333333327,"candidateStart":{"when":23.48333333333328,"offset":0},"beforeLast":0.06866807490587234,"nextRaw":0.06755540519952774,"tailPeak":0.19791090488433838}
+TALK {"seed":268,"tick":1486,"relative":76,"action":"drum the rail","speaking":[{"lineId":"B4.07","speaker":"Sal","what":"line","startTick":1485,"setOffTick":1409,"endTick":1775,"cutTick":null,"momentId":"B4.m03"}],"started":[{"lineId":"B4.07","speaker":"Sal","what":"line","startTick":1485,"setOffTick":1409,"endTick":1775,"cutTick":null,"momentId":"B4.m03"}],"coming":[],"voiceRows":[{"tick":1485,"action":"play","id":"B4.07","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}]}
+PCM {"key":"B4.07","file":"voice/B4.07","sha":"e1a078f947acdf362237300f2519407f3249ccc272da1e40d6620bfc6d8e1932","samples":232320}
+RUN {"path":{"seed":268,"ante":355,"move":1409,"key":"x","reply":"B1.13"},"commands":[{"t":355,"button":"a","press":"shortcut:268:4:1:5:ante:a","stage":"ante","due":0,"action":"idle"},{"t":1409,"button":"x","press":"shortcut:268:4:1:11:turn:x","stage":"before_draw","due":0,"action":"idle"}],"moves":[[1221,"Donnie","check",0,null,false],[1409,"You","fold",0,null,true]],"trigger":1409,"since":1410,"ended":1422,"peakEye":0.30196078431372547,"starts":[{"tick":46,"name":"E3.07","when":0.7500000000000007,"connected":true},{"tick":173,"name":"A1.02","when":2.8666666666666614,"connected":true},{"tick":416,"name":"A2.01","when":6.916666666666647,"connected":true},{"tick":1234,"name":"A6.08","when":20.550000000000114,"connected":true},{"tick":1324,"name":"A3.02","when":22.05000000000003,"connected":true},{"tick":1410,"name":"F1.43","when":23.48333333333328,"connected":true},{"tick":1422,"name":"B1.13","when":23.68333333333327,"connected":true},{"tick":1486,"name":"B4.07","when":24.749999999999876,"connected":true}],"publicF143":0}
+
+stdout | tests/B16840/competition.test.ts > fixed first-hand keys: time private stop against the ordinary voice bus
+PCM {"key":"E3.04","file":"voice/E3.04","sha":"d8c90f662fc66c6aa5480995d48f073aeb24c171d4f624ab0eafd802c6a18427","samples":94080}
+PCM {"key":"A1.01","file":"voice/A1.01","sha":"f6381b7037b4cdf3f005abc596a8d0a1048335159b0dfafceb2d2c085d159e3c","samples":47040}
+PCM {"key":"D1.08","file":"voice/D1.08","sha":"6a306ca1664d049b8e3b1381fe1903aed94a7cb2f4ec60b8017f807c682ae513","samples":116880}
+PCM {"key":"D1.09","file":"voice/D1.09","sha":"e92adb62273ab60cbf7413b7d635059161bb21357df7a063d4991b16f30784b0","samples":48000}
+PCM {"key":"D1.10","file":"voice/D1.10","sha":"dd196153fcd3b0cc53efbb4105b2509dd69b174e27d67a99c3db06d90e8c43ac","samples":72000}
+PCM {"key":"A6.23","file":"voice/A6.23","sha":"718e57673f4be372223acd33198a6e1944133fca20ccf10273346bebba74dc38","samples":38400}
+PCM {"key":"A3.07","file":"voice/A3.07","sha":"faf9df074908831f22f19427a1f467b3f119f7101bd9d9994a3f1de3e51e742f","samples":47520}
+TALK {"seed":3,"tick":1312,"relative":-1,"action":"idle","speaking":[],"started":[],"coming":[],"voiceRows":[]}
+TALK {"seed":3,"tick":1313,"relative":0,"action":"idle","witness":{"id":"F1.43","since":1313},"speaking":[],"started":[],"coming":[],"voiceRows":[]}
+START {"seed":3,"tick":1313,"start":{"when":21.866666666666706,"offset":0},"mouth":[0.7369977552713218,1.2041357527954069,-0.01575108715937749],"pan":[0.7369977552713218,1.2041357527954069,-0.01575108715937749]}
+TALK {"seed":3,"tick":1314,"relative":1,"action":"idle","witness":{"id":"F1.43","since":1313},"speaking":[],"started":[],"coming":[],"voiceRows":[]}
+TALK {"seed":3,"tick":1324,"relative":11,"action":"idle","witness":{"id":"F1.43","since":1313},"speaking":[],"started":[],"coming":[],"voiceRows":[]}
+TALK {"seed":3,"tick":1325,"relative":12,"action":"idle","witness":{"id":"F1.43","since":1313},"speaking":[{"lineId":"B1.11","speaker":"Sal","what":"line","startTick":1324,"setOffTick":1312,"endTick":1459,"cutTick":null,"momentId":"B1.m04"}],"started":[{"lineId":"B1.11","speaker":"Sal","what":"line","startTick":1324,"setOffTick":1312,"endTick":1459,"cutTick":null,"momentId":"B1.m04"}],"coming":[],"voiceRows":[{"tick":1324,"action":"play","id":"B1.11","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}]}
+PCM {"key":"B1.11","file":"voice/B1.11","sha":"6a868629ed353c6a109db515b8a9f792b3da0501dcf05889e20fd451f65f49e5","samples":108000}
+STOP {"seed":3,"tick":1325,"since":1313,"age":12,"stopped":22.066666666666695,"connected":false,"speaking":["B1.11"],"started":["B1.11"],"activeWitness":{"id":"F1.43","since":1313},"seconds":0.19999999999998863,"count":9600,"total":30240,"energyBefore":0.8103685492878105,"energyLost":0.18963145071217088,"burstPlayedSeconds":0.16999999999998863,"audioClock":22.066666666666695,"candidateStart":{"when":21.866666666666706,"offset":0},"beforeLast":0.06866807490587234,"nextRaw":0.06755540519952774,"tailPeak":0.19791090488433838}
+RUN {"path":{"seed":3,"ante":290,"move":1312,"key":"b","reply":"B1.11"},"commands":[{"t":290,"button":"a","press":"shortcut:3:4:1:5:ante:a","stage":"ante","due":0,"action":"idle"},{"t":1312,"button":"b","press":"shortcut:3:4:1:11:turn:b","stage":"before_draw","due":1,"action":"idle"}],"moves":[[1074,"Donnie","bet",1,null,false],[1312,"You","raise",2,"Donnie",false]],"trigger":1312,"since":1313,"ended":1325,"peakEye":0.30196078431372547,"starts":[{"tick":13,"name":"E3.04","when":0.19999999999999998,"connected":true},{"tick":131,"name":"A1.01","when":2.166666666666664,"connected":true},{"tick":221,"name":"E3.07","when":3.6666666666666585,"connected":true},{"tick":352,"name":"D1.08","when":5.8499999999999845,"connected":true},{"tick":510,"name":"D1.09","when":8.483333333333334,"connected":true},{"tick":615,"name":"D1.10","when":10.233333333333421,"connected":true},{"tick":1087,"name":"A6.23","when":18.100000000000254,"connected":true},{"tick":1177,"name":"A3.07","when":19.60000000000017,"connected":true},{"tick":1313,"name":"F1.43","when":21.866666666666706,"connected":true},{"tick":1325,"name":"B1.11","when":22.066666666666695,"connected":true}],"publicF143":0}
+
+stdout | tests/B16840/competition.test.ts > fixed first-hand keys: time private stop against the ordinary voice bus
+TALK {"seed":268,"tick":1225,"relative":-1,"action":"knock","speaking":[],"started":[],"coming":[],"voiceRows":[]}
+TALK {"seed":268,"tick":1226,"relative":0,"action":"knock","speaking":[],"started":[],"coming":[],"voiceRows":[]}
+TALK {"seed":268,"tick":1227,"relative":1,"action":"knock","speaking":[],"started":[],"coming":[],"voiceRows":[]}
+TALK {"seed":268,"tick":1234,"relative":8,"action":"knock","speaking":[{"lineId":"A6.08","speaker":"Donnie","what":"line","startTick":1233,"setOffTick":1221,"endTick":1273,"cutTick":null,"momentId":"A6.m01"}],"started":[{"lineId":"A6.08","speaker":"Donnie","what":"line","startTick":1233,"setOffTick":1221,"endTick":1273,"cutTick":null,"momentId":"A6.m01"}],"coming":[],"voiceRows":[{"tick":1233,"action":"play","id":"A6.08","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0}]}
+TALK {"seed":268,"tick":1237,"relative":11,"action":"knock","speaking":[{"lineId":"A6.08","speaker":"Donnie","what":"line","startTick":1233,"setOffTick":1221,"endTick":1273,"cutTick":null,"momentId":"A6.m01"}],"started":[],"coming":[],"voiceRows":[]}
+TALK {"seed":268,"tick":1238,"relative":12,"action":"knock","speaking":[{"lineId":"A6.08","speaker":"Donnie","what":"line","startTick":1233,"setOffTick":1221,"endTick":1273,"cutTick":null,"momentId":"A6.m01"}],"started":[],"coming":[],"voiceRows":[]}
+RUN {"path":{"seed":268,"ante":355,"move":1225,"key":"x","reply":"early control"},"commands":[{"t":355,"button":"a","press":"shortcut:268:4:1:5:ante:a","stage":"ante","due":0,"action":"idle"},{"t":1225,"button":"x","press":"shortcut:268:4:1:11:turn:x","stage":"before_draw","due":0,"action":"knock"}],"moves":[[1221,"Donnie","check",0,null,false],[1225,"You","fold",0,null,true]],"trigger":1225,"since":-1,"ended":-1,"peakEye":0,"starts":[{"tick":46,"name":"E3.07","when":0.7500000000000007,"connected":true},{"tick":173,"name":"A1.02","when":2.8666666666666614,"connected":true},{"tick":416,"name":"A2.01","when":6.916666666666647,"connected":true},{"tick":1234,"name":"A6.08","when":20.550000000000114,"connected":true}],"publicF143":0}
+
+ ✓ |unit| tests/B16840/competition.test.ts > fixed first-hand keys: time private stop against the ordinary voice bus 7934ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  18:08:02
+   Duration  13.06s (transform 3.98s, setup 0ms, import 4.96s, tests 7.94s, environment 0ms)
+
++ date -u
+Mon Dec 21 18:08:15 UTC 2026

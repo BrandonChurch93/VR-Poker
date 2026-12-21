@@ -1,0 +1,161 @@
+// Copy to the scratch composite's tests/B16840/observe.test.ts. No page, network, approval,
+// injected game events, hand edits or renderer. The engine's mode "live" enables desktop keys.
+import { it, vi } from "vitest";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { startNight } from "../../src/capture/worldtake";
+import { clockNumbers, config } from "../../src/core/config";
+import { pokerKeys } from "../../src/hands/shortcuts";
+import { scriptedHands } from "../../src/hands/sources/scripted";
+import { tablePort } from "../../src/hands/table-port";
+import { faceAt } from "../../src/faces/face";
+import { giveActFile } from "../../src/faces/acts";
+import { gesturesAt } from "../../src/faces/gesture-cue";
+import { gestureMouth, installGesturePairs, gesturePairReady } from "../../src/faces/gesture-pulse";
+import { readPerformance } from "../../src/faces/performance";
+import { createPlayer } from "../../src/sound/player";
+import { readManifest } from "../../src/sound/manifest";
+import { liveGestures } from "../../src/sound/wordless";
+import { readTheList } from "../../src/sound/testing/listread";
+import { FakeAudio, FakeBuffer, FakePanner } from "../../src/sound/testing/fake-audio";
+
+// Only the scratch visual alias; retain real gate logic, no default audio approval.
+vi.mock("../../src/sound/gesture-approval", async importOriginal => {
+  const real = await importOriginal<typeof import("../../src/sound/gesture-approval")>();
+  const fs = await import("node:fs");
+  const a = JSON.parse(fs.readFileSync("../candidate/receipt.json", "utf8")).proposal;
+  return { ...real, gestureAliases: (rows?: Parameters<typeof real.gestureAliases>[0]) =>
+    real.gestureAliases(rows ?? [a]) };
+});
+
+const log = (what:string, fields:unknown) => console.log(what, JSON.stringify(fields));
+const json = (f:string) => JSON.parse(readFileSync(f,"utf8"));
+const sha = (f:string) => createHash("sha256").update(readFileSync(f)).digest("hex");
+const root = "../candidate/";
+const r = json(root+"receipt.json"), a = r.proposal, id = "F1.43";
+const man = "Donnie" as const;
+const hz = config.clock.tickHz;
+
+it("ordinary first decisions: real player move, witness clock, face, separate candidate reader", async () => {
+  assert.equal(a.id,id);
+  assert.equal(r.pulse,id+"."+a.cut);
+  assert.equal(sha("public/audio/manifest.json"),r.inputs.manifest);
+  assert.equal(sha("public/faces/index.json"),r.inputs.index);
+  for (const [f,digest] of Object.entries(r.output)) assert.equal(sha(root+f),digest,f);
+  const {manifest,problems} = readManifest(json(root+"public/audio/manifest.json"));
+  assert.deepEqual(problems,[]);
+  assert.equal(liveGestures(manifest,config,()=>true),undefined);
+  const silent = readPerformance(json("public/faces/"+id+".json"));
+  const pulse = readPerformance(json(root+"public/faces/"+r.pulse+".json"));
+  assert(silent?.silent && pulse && !pulse.silent);
+  const files = new Map([[id,silent],[r.pulse,pulse]]);
+  giveActFile(silent);
+  installGesturePairs(files);
+  assert(gesturePairReady(id));
+  const ogg = root+"public/audio/opus/voice/"+r.pulse+".ogg";
+  const pcm = execFileSync("ffmpeg",["-v","error","-i",ogg,"-ac","1","-ar","48000","-f","f32le","pipe:1"]);
+  const samples = new Float32Array(pcm.buffer,pcm.byteOffset,pcm.length/4);
+  const buffer = new FakeBuffer(1,samples.length,48000,"opus");
+  buffer.getChannelData(0).set(samples);
+  log("STAGE",{a,hz,seconds:pulse.seconds,frames:pulse.frames,pcm:samples.length,
+    peak:samples.reduce((x,y)=>Math.max(x,Math.abs(y)),0),ogg:sha(ogg),list:(await readTheList()).said});
+  assert(samples.some(x=>Math.abs(x)>.001));
+  const results = [];
+  for(const seed of [268,3]){
+    const n = startNight({preset:"night.later",seed,byHands:true,autoplay:false,mode:"live"});
+    const e=n.engine,w=e.world, keys=pokerKeys();
+    const hands=scriptedHands(config,tablePort,e.ctx.random,[],{fingersOnly:true});
+    let press:string|null=null;
+    n.setSource({name:"scripted",at(t,world){
+      const input=hands.at(t,world);
+      if(press){ input.presses.push(press); press=null; }
+      return input;
+    }});
+    const audio=new FakeAudio();
+    const ready=(key:string)=>key===id && gesturePairReady(key);
+    const g=liveGestures(manifest,config,ready,[a])!;
+    const probe=liveGestures(manifest,config,ready,[a])!;
+    assert(g && probe);
+    // Candidate-only loader, not a full table mix. Other speakers and world sound log intact.
+    const player=createPlayer({audio,config,clock:clockNumbers(config),canResumeBed:()=>true,
+      loader:{buffer:key=>key===id?buffer:undefined,pieces:key=>manifest.items[key]?.pieces??[],
+        want:()=>{},release:()=>{},fileState:key=>key===id?"loaded":"absent"}});
+    await player.resume();
+    const moves:unknown[]=[], commands:unknown[]=[], starts:unknown[]=[], frames:unknown[]=[];
+    let issued=0,waiting=-1,trigger=-1,done=-1,seen=-1,eye=0,jaw=0,rough=0,firstJaw=-1,lastJaw=-1;
+    let offers=0;
+    while(w.tick<6500 && !w.game.over && (done<0 || w.tick<=done)){
+      const t=w.tick, s=w.men.Donnie, p=w.game.pending, v=w.game.view;
+      if(p?.actor==="You" && issued<2 && p.what===(issued===0?"ante":"turn")){
+        if(waiting<0) waiting=t;
+        const free=v?.toCallStacks===0;
+        // The player waits for the man to sit still before responding, up to eight seconds.
+        if(!issued?t-waiting>=40:t-waiting>=480 || (t-waiting>=120 && s.action==="idle" &&
+          !s.lineId && !s.faceLineId && !s.witness && !s.queue.length && !s.awaits.length &&
+          !w.talk.speaking.length && !w.talk.started.length)){
+          const key=!issued?"a":free?"x":"b";
+          press=keys.press(w,key);
+          assert(press);
+          commands.push({t,key,press,stage:v?.stage,due:v?.toCallStacks,action:s.action,wait:t-waiting});
+          if(issued)done=t+180;
+          issued++;waiting=-1;
+        }
+      }
+      e.step(1);
+      assert(!w.hands.autoplay);
+      const d=w.men.Donnie,tick=w.tick;
+      for(const ev of w.game.happenings){
+        if(ev.kind==="move"){
+          moves.push({seat:ev.seat,move:ev.move,tick:ev.tick,round:ev.round,stacks:ev.stacks,
+            free:ev.foldedWhenCheckWasFree,over:ev.raisedWhose});
+          if(ev.seat==="You" && (ev.foldedWhenCheckWasFree || ev.raisedWhose===man)){
+            trigger=ev.tick;done=tick+74;
+            log("MOVE",{seed,tick,commands,moves,screen:w.ui.screen,stage:w.game.view?.stage,
+              action:d.action,witness:d.witness,tells:d.tells,queue:d.queue.length,awaits:d.awaits.length,
+              line:d.lineId,faceLine:d.faceLineId,head:d.headDrawn?.mouth,clocks:gesturesAt(w,man,config),
+              speaking:w.talk.speaking.map(l=>l.lineId),started:w.talk.started.map(l=>l.lineId)});
+          }
+        }
+      }
+      if(issued===2 || waiting>=0 && issued===1){
+        const offered=probe.read(w,true);
+        if(offered){offers++;log("OFFER",{seed,tick,offered});}
+        const count=audio.starts.length;
+        player.sync(w,g);
+        if(audio.starts.length>count){
+          for(const node of audio.starts.slice(count)){
+            if(node.buffer!==buffer)continue;
+            const pan=audio.made.find(x=>x instanceof FakePanner && node.reaches(x)) as FakePanner;
+            starts.push({tick,start:node.started,connected:node.reaches(audio.destination),pan:pan?.at,mouth:d.headDrawn?.mouth});
+          }
+        }
+        audio.advance(1/hz);
+      }
+      if(trigger<0) continue;
+      const age=tick-trigger-1;
+      if(d.witness?.id===id && d.witness.since===tick)seen=tick;
+      const input={world:w,man,tick,config,stepped:false};
+      const base=faceAt(input);
+      // Read-only counterfactual at the same tick; the engine never sees this stripped snapshot.
+      const off=faceAt({...input,world:{...w,men:{...w.men,Donnie:{...d,witness:undefined}}}});
+      const up=base.shapes.eyeSquintLeft-off.shapes.eyeSquintLeft;
+      const withPulse=gestureMouth(w,tick,base,config,files,false);
+      const delta=withPulse.shapes.jawOpen-base.shapes.jawOpen;
+      const stepped=faceAt({...input,stepped:true});
+      const low=gestureMouth(w,tick,stepped,config,files,true).shapes.jawOpen-stepped.shapes.jawOpen;
+      assert.equal(base.shapes.jawOpen,off.shapes.jawOpen);
+      assert.equal(base.shapes.eyeSquintLeft,withPulse.shapes.eyeSquintLeft);
+      if(delta>0){if(firstJaw<0)firstJaw=tick;lastJaw=tick;}
+      eye=Math.max(eye,up);jaw=Math.max(jaw,delta);rough=Math.max(rough,low);
+      frames.push([age,base.act?.id??null,d.witness?.cut??null,up,delta,low,w.talk.speaking.map(x=>x.lineId)]);
+    }
+    const summary={seed,commands,moves,trigger,seen,eye,jaw,rough,firstJaw,lastJaw,offers,starts,
+      publicEvents:w.sound.events.filter(row=>row.id===id).length};
+    log("RESULT",summary);log("AGE_ACT_CUT_EYE_JAW_JAW15_SPEECH",{seed,frames});results.push(summary);
+    assert.equal(summary.publicEvents,0);
+    assert(starts.length<=1);
+  }
+  assert(results.some(x=>x.trigger>=0 && x.seen===x.trigger+1 && x.eye>0 && x.jaw>0 && x.rough>0));
+},220000);

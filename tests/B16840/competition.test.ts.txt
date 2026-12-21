@@ -1,0 +1,143 @@
+// Independent fixed-key reproduction with the real voice competition. Engine and world
+// unmodified; the only audio exception is a private reader given the staged proposal.
+import { it } from "vitest";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { startNight } from "../../src/capture/worldtake";
+import { clockNumbers, config } from "../../src/core/config";
+import { pokerKeys } from "../../src/hands/shortcuts";
+import { scriptedHands } from "../../src/hands/sources/scripted";
+import { tablePort } from "../../src/hands/table-port";
+import { giveActFile } from "../../src/faces/acts";
+import { readPerformance } from "../../src/faces/performance";
+import { faceAt } from "../../src/faces/face";
+import { createPlayer } from "../../src/sound/player";
+import { readManifest, lineTimingFrom } from "../../src/sound/manifest";
+import { liveGestures } from "../../src/sound/wordless";
+import { readTheList } from "../../src/sound/testing/listread";
+import { FakeAudio, FakeBuffer, FakePanner, type FakeSource } from "../../src/sound/testing/fake-audio";
+
+const log=(tag:string,data:unknown)=>console.log(tag,JSON.stringify(data));
+const json=(path:string)=>JSON.parse(readFileSync(path,"utf8"));
+const sha=(f:string)=>createHash("sha256").update(readFileSync(f)).digest("hex");
+const folder="../candidate/",r=json(folder+"receipt.json"),a=r.proposal,id="F1.43";
+const {manifest,problems}=readManifest(json(folder+"public/audio/manifest.json"));
+const buffers=new Map<string,FakeBuffer>(), names=new Map<unknown,string>();
+function buffer(key:string,take=0){
+  const item=manifest.items[key];
+  if(item?.kind!=="line")return;
+  const file=item.pieces[take]?.file;
+  if(!file)return;
+  const prior=buffers.get(file);
+  if(prior)return prior;
+  const path=(key===id?folder:"")+"public/audio/opus/"+file+".ogg";
+  const bytes=execFileSync("ffmpeg",["-v","error","-i",path,"-ac","1","-ar","48000","-f","f32le","pipe:1"],
+    {maxBuffer:32*1024*1024});
+  const result=new FakeBuffer(1,bytes.length/4,48000,"opus");
+  result.getChannelData(0).set(new Float32Array(bytes.buffer,bytes.byteOffset,bytes.length/4));
+  buffers.set(file,result);names.set(result,key);
+  log("PCM",{key,file,sha:sha(path),samples:result.length});
+  return result;
+}
+const hz=config.clock.tickHz;
+const paths=[
+  {seed:268,ante:355,move:1409,key:"x",reply:"B1.13"},
+  {seed:3,ante:290,move:1312,key:"b",reply:"B1.11"},
+  {seed:268,ante:355,move:1225,key:"x",reply:"early control"}
+];
+it("fixed first-hand keys: time private stop against the ordinary voice bus",async()=>{
+  assert.deepEqual(problems,[]);
+  assert.equal(sha("public/audio/manifest.json"),r.inputs.manifest);
+  for (const [f,digest] of Object.entries(r.output)) assert.equal(sha(folder+f),digest,f);
+  const silent=readPerformance(json("public/faces/"+id+".json"));
+  const pulse=readPerformance(json(folder+"public/faces/"+r.pulse+".json"));
+  assert(silent?.silent && pulse?.timing.from==="pulses" && pulse.id===id+"."+a.cut);
+  giveActFile(silent);
+  const candidate=buffer(id)!;
+  assert.equal(liveGestures(manifest,config,()=>true),undefined);
+  log("BASE",{list:(await readTheList()).said,alias:r.pulse,hz,cutBurst:json(folder+"audio/voice/cuts/F1.43.json").bursts});
+  const rows=[];
+  for(const path of paths){
+    const {seed,ante,move,key,reply}=path;
+    const n=startNight({preset:"night.later",seed,byHands:true,autoplay:false,mode:"live"});
+    const e=n.engine,w=e.world,keys=pokerKeys(),hands=scriptedHands(config,tablePort,e.ctx.random,[],{fingersOnly:true});
+    const commands:unknown[]=[],moves:unknown[]=[],starts:{tick:number;name:string|undefined;when?:number;connected:boolean}[]=[];
+    const g=liveGestures(manifest,config,k=>k===id && candidate.length>0,[a])!;
+    assert(g);
+    const audio=new FakeAudio();
+    const player=createPlayer({audio,config,clock:clockNumbers(config),canResumeBed:()=>true,
+      loader:{buffer,pieces:k=>manifest.items[k]?.pieces??[],lineTiming:lineTimingFrom(manifest),
+        want:()=>{},release:()=>{},fileState:k=>manifest.items[k]?.kind==="line"?"loaded":"absent"}});
+    await player.resume();
+    n.setSource({name:"scripted",at(t,w){
+      const input=hands.at(t,w),button=t===ante?"a":t===move?key:null;
+      if(button){
+        const press=keys.press(w,button);
+        commands.push({t,button,press,stage:w.game.view?.stage,due:w.game.view?.toCallStacks,action:w.men.Donnie.action});
+        if(press)input.presses.push(press);
+      }
+      return input;
+    }});
+    let node:FakeSource|undefined,since=-1,ended=-1,peakEye=0,trigger=-1;
+    const dialogue:unknown[]=[];
+    while(w.tick<=move+85){
+      e.step(1);
+      assert(!w.hands.autoplay);
+      const tick=w.tick,d=w.men.Donnie,before=audio.starts.length;
+      for(const ev of w.game.happenings)if(ev.kind==="move"){
+        moves.push([ev.tick,ev.seat,ev.move,ev.stacks,ev.raisedWhose,ev.foldedWhenCheckWasFree]);
+        if(ev.seat==="You" && (ev.raisedWhose==="Donnie" || ev.foldedWhenCheckWasFree))trigger=ev.tick;
+      }
+      if(d.witness?.id===id && d.witness.since===tick)since=tick;
+      if(tick>=move && (tick<=move+2 || w.talk.started.length || tick===move+12 || tick===move+13)){
+        const snapshot=structuredClone({seed,tick,relative:tick-(move+1),action:d.action,witness:d.witness,
+          speaking:w.talk.speaking,started:w.talk.started,coming:w.talk.coming,
+          voiceRows:w.sound.events.filter(ev=>ev.kind==="line" && ev.tick===tick-1)});
+        dialogue.push(snapshot);
+        log("TALK",snapshot);
+      }
+      if(tick>=move && tick<=move+74){
+        const face=faceAt({world:w,man:"Donnie",tick,config,stepped:false});
+        if(face.act?.id===id)peakEye=Math.max(peakEye,face.shapes.eyeSquintLeft);
+      }
+      player.sync(w,g);
+      for(const current of audio.starts.slice(before)){
+        starts.push({tick,name:names.get(current.buffer),when:current.started?.when,connected:current.reaches(audio.destination)});
+        if(current.buffer===candidate){
+          node=current;
+          const pan=audio.made.find(x=>x instanceof FakePanner && current.reaches(x)) as FakePanner;
+          log("START",{seed,tick,start:current.started,mouth:d.headDrawn?.mouth,pan:pan.at});
+          assert.deepEqual(pan.at,d.headDrawn?.mouth);
+        }
+      }
+      if(node && ended<0 && (node.stopped!==null || !node.reaches(audio.destination))){
+        ended=tick;
+        const seconds=(node.stopped??audio.currentTime)-node.started!.when;
+        const count=Math.round(seconds*candidate.sampleRate);
+        const samples=candidate.getChannelData(0);
+        const power=(x:Float32Array)=>x.reduce((sum,f)=>sum+f*f,0);
+        const lead=samples.subarray(0,count),tail=samples.subarray(count);
+        log("STOP",{seed,tick,since,age:tick-since,stopped:node.stopped,connected:node.reaches(audio.destination),
+          speaking:w.talk.speaking.map(l=>l.lineId),started:w.talk.started.map(l=>l.lineId),
+          activeWitness:d.witness,seconds,count,total:samples.length,energyBefore:power(lead)/power(samples),
+          energyLost:power(tail)/power(samples),burstPlayedSeconds:Math.max(0,Math.min(seconds,.43)-.03),
+          audioClock:audio.currentTime,candidateStart:node.started,
+          beforeLast:lead.at(-1),nextRaw:tail[0],tailPeak:tail.reduce((peak,x)=>Math.max(peak,Math.abs(x)),0)});
+      }
+      audio.advance(1/hz);
+    }
+    const row={path,commands,moves,trigger,since,ended,peakEye,starts,publicF143:w.sound.events.filter(ev=>ev.id===id).length};
+    log("RUN",row);rows.push(row);
+  }
+  for(const row of rows.slice(0,2)){
+    assert.equal(row.trigger,row.path.move);
+    assert.equal(row.since,row.trigger+1);
+    assert(row.peakEye>0);
+    assert.equal(row.publicF143,0);
+    assert.deepEqual(row.starts.filter(s=>s.name===id && s.connected).map(s=>s.tick),[row.since]);
+    assert(row.ended>row.since && row.ended-row.since<.43*hz);
+    assert(row.starts.some(s=>s.name===row.path.reply && s.connected && s.tick===row.ended));
+  }
+},245000);
