@@ -204,7 +204,8 @@ export const movesSystem = (port: TablePort): System => {
         const peer = side === "left" ? "right" : "left";
         if (!hand.tracked || !world.hands[peer].tracked) release.interrupted = true;
         else if (release.interrupted && !atFan && hand.holds === null && isBodied(inputs.hands[side]) &&
-                 isBodied(inputs.hands[peer]) && isOpen(inputs.hands[side]) && !more[side].recoveryStep) {
+                 isBodied(inputs.hands[peer]) && isOpen(inputs.hands[side]) && !more[side].recoveryStep &&
+                 !more[peer].recoveryStep && cards.some(c => c.heldBy === peer && c.inFan)) {
           release.interrupted = false;
           r.cardsSince = tick; // the full ordinary count starts at confirmation
         }
