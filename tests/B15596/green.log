@@ -1,0 +1,36 @@
+2026-12-21T05:06:56Z
+4de4823ae8349fe6d432b7ec07d9b8c2ec5ea9f2 9beabd5d997791aa31e0905dddddecc1b3a4583c 731b1bf4c916e672b81d4a23f642d8a68d5c5d1a B15596 Reserve Vince’s mandatory first look only through a fully covered dart return
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+
+## agent/reserve-green-b15596
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+cf9490ccdad79e293ec69e92795023088fac9ce6
+e11153e56a2f28d999b4ee724a8eddb1d969bcbf
+cd044d2ac62196ea3a95464610e4d618790411c324c5a9a98906f18d9efcbed8  src/shop/system.ts
+ab4d57faa4cf7b18b103b5c891416de7eb88cbb9fc63fd051ca48c85600921fd  tests/B15596/reservation.test.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+v20.20.2
+  "version": "4.1.12",
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14406492160 11721310208  56% /
+15 15
+start 2026-12-21T05:06:56.914088819Z
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15596/reservation.test.ts > reserves Vince's complete wait for the initial cards, not a stage or the cards in L
+B15596 {"seed":1987,"presses":[251],"hz":60,"stride":4,"span":24,"cards":[{"id":"card.42","slot":0,"dealt":556,"leave":610,"rest":640,"displacement":0.372988293776802,"first":[-0.0799018423601044,0.9502655175534884,-0.31637119984888984],"landed":640},{"id":"card.7","slot":1,"dealt":556,"leave":660,"rest":690,"displacement":0.3485226947851844,"first":[-0.08388141705261018,0.9403137043329163,-0.313040411543887],"landed":690},{"id":"card.1","slot":2,"dealt":556,"leave":711,"rest":741,"displacement":0.3243887432533773,"first":[-0.08054574621665843,0.9134412576014849,-0.3181707004800463],"landed":741},{"id":"card.32","slot":3,"dealt":556,"leave":762,"rest":792,"displacement":0.3343454531424506,"first":[-0.07858717259395562,0.9483644294931849,-0.321800225660142],"landed":792},{"id":"card.50","slot":4,"dealt":556,"leave":812,"rest":842,"displacement":0.3116034224332153,"first":[-0.08343203566760678,0.9397284908048353,-0.3173489723502889],"landed":842}],"start":{"t":551,"T":552,"through":576,"reserved":false,"stage":"deal","action":"idle","busy":null,"start":true,"done":false,"inbox":false,"pending":false,"own":[],"other":0,"cards":"none","left":true,"right":true,"free":true},"done":{"t":552,"T":553,"through":577,"reserved":true,"stage":"before_draw","action":"idle","busy":null,"start":false,"done":true,"inbox":true,"pending":false,"own":[],"other":0,"cards":"none","left":true,"right":true,"free":true},"pending":{"t":553,"T":554,"through":578,"reserved":true,"stage":"before_draw","action":"idle","busy":null,"start":false,"done":false,"inbox":true,"pending":true,"own":[],"other":0,"cards":"none","left":true,"right":true,"free":true},"wait":{"t":555,"T":556,"through":580,"reserved":true,"stage":"before_draw","action":"idle","busy":560,"start":false,"done":false,"inbox":false,"wait":556,"pending":true,"own":[],"other":0,"cards":"none","left":true,"right":true,"free":false},"moving":{"t":611,"T":612,"through":636,"reserved":true,"stage":"before_draw","action":"idle","busy":616,"start":false,"done":false,"inbox":false,"wait":556,"pending":false,"own":["card.42"],"other":2,"cards":"none","left":true,"right":true,"free":false},"last":{"t":816,"T":817,"through":841,"reserved":true,"stage":"before_draw","action":"idle","busy":820,"start":false,"done":false,"inbox":false,"wait":556,"pending":false,"own":["card.50"],"other":2,"cards":"none","left":true,"right":true,"free":false},"boundary":{"t":817,"T":818,"through":842,"reserved":false,"stage":"before_draw","action":"idle","busy":820,"start":false,"done":false,"inbox":false,"wait":556,"pending":false,"own":["card.50"],"other":1,"cards":"none","left":true,"right":true,"free":false},"look":{"t":843,"T":844,"through":868,"reserved":false,"stage":"before_draw","action":"look at his cards","busy":924,"start":false,"done":false,"inbox":false,"pending":false,"own":[],"other":1,"cards":"held","left":false,"right":true,"free":false},"leftOnly":{"t":923,"T":924,"through":948,"reserved":false,"stage":"before_draw","action":"idle","busy":null,"start":false,"done":false,"inbox":false,"pending":false,"own":[],"other":0,"cards":"held","left":false,"right":true,"free":true},"end":{"t":947,"T":948,"through":972,"reserved":false,"stage":"before_draw","action":"idle","busy":null,"start":false,"done":false,"inbox":false,"pending":false,"own":[],"other":0,"cards":"held","left":false,"right":true,"free":true},"freeRun":25,"samples":72,"freeSamples":[],"expected":265,"misses":0,"falsePositives":0}
+
+ ✓ |unit| tests/B15596/reservation.test.ts > reserves Vince's complete wait for the initial cards, not a stage or the cards in L 2176ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  05:06:58
+   Duration  6.56s (transform 3.33s, setup 0ms, import 4.17s, tests 2.18s, environment 0ms)
+
+exit 0 2026-12-21T05:07:05.638138637Z elapsed_ns=8725524707
+## agent/reserve-green-b15596
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14406467584 11721334784  56% /
+15 15
