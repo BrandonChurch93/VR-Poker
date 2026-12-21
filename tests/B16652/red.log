@@ -1,0 +1,93 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8210051072 17917751296  32% /
+fc110fb83072a5558cde5481986a4b334735e54f
+++ NO_COLOR=1
+++ timeout -k 2s 178s node --input-type=module -e 'import {startVitest} from "vitest/node";const v=await startVitest("test",["tests/B16652/fold.test.ts"],{config:false,watch:false,run:true,maxWorkers:2,silent:false,reporters:["verbose"],testTimeout:120000});await v.close()'
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16652/fold.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16652/fold.test.ts > each opponent's one fold sounds from the common discard pile, still on the move tick
+hand Vince [
+  [ 'card.29', 0, 'man', 'Vince', null, 'fan', false ],
+  [ 'card.22', 1, 'man', 'Vince', null, 'fan', false ],
+  [ 'card.26', 2, 'man', 'Vince', null, 'fan', false ],
+  [ 'card.43', 3, 'man', 'Vince', null, 'fan', false ],
+  [ 'card.32', 4, 'man', 'Vince', null, 'fan', false ]
+]
+hand Sal [
+  [ 'card.36', 0, 'man', 'Sal', null, 'fan', false ],
+  [ 'card.44', 1, 'man', 'Sal', null, 'fan', false ],
+  [ 'card.20', 2, 'man', 'Sal', null, 'fan', false ],
+  [ 'card.7', 3, 'man', 'Sal', null, 'fan', false ],
+  [ 'card.30', 4, 'man', 'Sal', null, 'fan', false ]
+]
+hand Donnie [
+  [ 'card.9', 0, 'man', 'Donnie', null, 'fan', false ],
+  [ 'card.33', 1, 'man', 'Donnie', null, 'fan', false ],
+  [ 'card.0', 2, 'man', 'Donnie', null, 'fan', false ],
+  [ 'card.49', 3, 'man', 'Donnie', null, 'fan', false ],
+  [ 'card.46', 4, 'man', 'Donnie', null, 'fan', false ]
+]
+{"pile":[0.141,0.74,-0.217],"folds":[{"seat":"Vince","tick":1704,"ids":["card.29","card.22","card.26","card.43","card.32"],"landed":[{"id":"card.29","at":[0.12,0.74015,-0.225],"delta":31,"metres":0.022472705667097585},{"id":"card.22","at":[0.165,0.74015,-0.24],"delta":35,"metres":0.03324187870743771},{"id":"card.26","at":[0.145,0.7407499999999999,-0.2],"delta":39,"metres":0.017480346106413327},{"id":"card.43","at":[0.12,0.7410499999999999,-0.225],"delta":43,"metres":0.02249672198343571},{"id":"card.32","at":[0.165,0.7410499999999999,-0.24],"delta":59,"metres":0.033258119309425786}]},{"seat":"Sal","tick":1844,"ids":["card.36","card.44","card.20","card.7","card.30"],"landed":[{"id":"card.36","at":[0.145,0.7416499999999998,-0.2],"delta":31,"metres":0.017542020978211118},{"id":"card.44","at":[0.12,0.7419499999999998,-0.225],"delta":35,"metres":0.022556650903890828},{"id":"card.30","at":[0.12,0.7422499999999997,-0.225],"delta":36,"metres":0.02258456331213864},{"id":"card.20","at":[0.165,0.7419499999999998,-0.24],"delta":39,"metres":0.03329868616026764},{"id":"card.7","at":[0.145,0.7428499999999997,-0.2],"delta":43,"metres":0.017695267728971998}]},{"seat":"Donnie","tick":1994,"ids":["card.9","card.33","card.0","card.49","card.46"],"landed":[{"id":"card.9","at":[0.165,0.7431499999999996,-0.24],"delta":31,"metres":0.033390455223012434},{"id":"card.33","at":[0.145,0.7431499999999996,-0.2],"delta":35,"metres":0.017746055899832993},{"id":"card.46","at":[0.145,0.7434499999999996,-0.2],"delta":35,"metres":0.017801755531407486},{"id":"card.0","at":[0.12,0.7437499999999996,-0.225],"delta":39,"metres":0.02278294318124848},{"id":"card.49","at":[0.165,0.7437499999999996,-0.24],"delta":43,"metres":0.03345239154380442}]}],"plays":[{"tick":1704,"action":"play","id":"cards.toss","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"seat:Vince","gain":0.304962,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1844,"action":"play","id":"cards.toss","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"seat:Sal","gain":0.328646,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1994,"action":"play","id":"cards.toss","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"seat:Donnie","gain":0.384274,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ × tests/B16652/fold.test.ts > each opponent's one fold sounds from the common discard pile, still on the move tick 4815ms
+   → expected [ …(3) ] to deeply equal [ [ 0.141, 0.74, -0.217 ], …(2) ]
+ ✓ tests/B16652/fold.test.ts > an abstract fold preserves the original fallback: Vince 1ms
+ ✓ tests/B16652/fold.test.ts > an abstract fold preserves the original fallback: You 1ms
+ ✓ tests/B16652/fold.test.ts > an abstract fold preserves the original fallback: disabled 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16652/fold.test.ts > each opponent's one fold sounds from the common discard pile, still on the move tick
+AssertionError: expected [ …(3) ] to deeply equal [ [ 0.141, 0.74, -0.217 ], …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     0.141,
++     -0.39999999999999997,
+      0.74,
+-     -0.217,
++     0,
+    ],
+    [
+-     0.141,
++     0,
+      0.74,
+-     -0.217,
++     -0.39999999999999997,
+    ],
+    [
+-     0.141,
++     0.39999999999999997,
+      0.74,
+-     -0.217,
++     0,
+    ],
+  ]
+
+ ❯ tests/B16652/fold.test.ts:82:32
+     80|     expect(plays[i]).toMatchObject({ action: "play", tick: f.tick, sou…
+     81|   }
+     82|   expect(plays.map(r => r.at)).toEqual([pile, pile, pile]);
+       |                                ^
+     83| }, 90000);
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  15:45:31
+   Duration  9.42s (transform 3.50s, setup 0ms, import 4.37s, tests 4.86s, environment 0ms)
+
+
+real	0m9.926s
+user	0m15.149s
+sys	0m1.198s
