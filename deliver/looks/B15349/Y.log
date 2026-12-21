@@ -1,0 +1,53 @@
+002c1c618a2938d7a835dbedce59ed511c4816b4
+e14557ded20998e3c24419723ab7501f2b44746c
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+M	ASSETS.md
+M	src/scenes/sal/built/recoil.ts
+M	src/scenes/table/hidden-cash.ts
+M	src/scenes/table/queries.ts
+A	tests/B15332/README.md
+A	tests/B15332/eyes.test.ts
+A	tests/B15337/probe.ts
+A	tests/B15337/proxy.ts
+A	tests/B15337/quarter.test.ts
+A	tests/B15337/stroke.ts
+A	tests/B15339/README.md
+A	tests/B15339/bridge.test.ts
+100644 4af22251da0de1ec9d68f61da4e1d9c47acb21be 0	ASSETS.md
+100644 be6247d266aaddd23b1f1ac2a351aab12fd0aa70 0	tests/B15332/eyes.test.ts
+100644 e502ae6169e89fe11fa18bbdffa2471838497322 0	tests/B15339/bridge.test.ts
+Sun Dec 20 20:28:46 MST 2026
+## HEAD (no branch)
+free=15871614976
+/home/user/workspace/referee199/out/verified
+npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit 0
+Sun Dec 20 20:28:56 MST 2026
+## HEAD (no branch)
+free=15871627264
+/home/user/workspace/referee199/out/verified
+node_modules/.bin/vitest run --project unit tests/B15332/eyes.test.ts tests/B15339/bridge.test.ts --maxWorkers=1 --no-color
+
+ RUN  v4.1.12 /home/user/workspace/referee199/X15324
+
+ ✓ |unit| tests/B15332/eyes.test.ts (70 tests) 57ms
+stdout | tests/B15339/bridge.test.ts > waits without touching any item if the overhang would lift the unseen guide
+bridge {"back":[],"where":"floor","p":[0.22,0.0004,1.8714555],"low":[0,0.743,0.071],"high":[0,0.749,0.101]}
+
+stdout | tests/B15339/bridge.test.ts > clearing just the overhang permits one exact felt landing beside the same support
+clear {"back":["ranking_card"],"where":"table","p":[0,0.7404,0.161],"low":[0,0.743,0.071],"high":[0.3,0.743,0.14]}
+
+ ✓ |unit| tests/B15339/bridge.test.ts (2 tests) 12ms
+
+ Test Files  2 passed (2)
+      Tests  72 passed (72)
+   Start at  20:28:59
+   Duration  3.00s (transform 1.72s, setup 0ms, import 2.61s, tests 69ms, environment 0ms)
+
+vitest exit 0
+Sun Dec 20 20:29:02 MST 2026
+## HEAD (no branch)
