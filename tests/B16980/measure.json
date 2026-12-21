@@ -1,0 +1,126 @@
+{
+  "delta": "f94c3fd5646ce0f701ebe0c74c44849c4ccd01c9b6349f1fa8fd87bea7d3313a",
+  "manifest": "96e3019a4378c286784977cfd239eb9a424205b84a8696e1180ca180daeb1816",
+  "index": "2ee29855ddb2db4d92769def6313decf90689e70dd8becad679114eeb537e51d",
+  "files": 32,
+  "stockVoice": 635,
+  "stagedVoice": 640,
+  "approved": 0,
+  "readback": [
+    {
+      "id": "F1.10",
+      "cut": "0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e",
+      "frames": 47,
+      "active": 18,
+      "marks": 2,
+      "timing": "b320416158464c752d90e2e25e47937fed9151ff9ee0036de0f772508951a5ad",
+      "mouth": "acd8d7a526f7fb9c1fb76c970fa2ed8381a2fd5abbab831ff222e4dd3054d054",
+      "codecs": [
+        {
+          "codec": "opus",
+          "sha256": "e6cdccab1faa4abbf8115596713c4d7e37a937e8657789f8d0fea3ea22febb29",
+          "samples": 36960,
+          "peakDbFS": -1.76175
+        },
+        {
+          "codec": "mp3",
+          "sha256": "3cdcdb1b2b05851a6720c9354d05a4479dd0bb67897d583ef75cd1c55534e836",
+          "samples": 36960,
+          "peakDbFS": -2.21897
+        }
+      ]
+    },
+    {
+      "id": "F1.11",
+      "cut": "687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002",
+      "frames": 53,
+      "active": 18,
+      "marks": 2,
+      "timing": "d137a8632e7e35bdec15e787dc73f98858867d5d38b231b15502f7a05a01dae2",
+      "mouth": "12477db382d4faba2aebc91d37b41925efd88c909252e9e057ef394ed4e5833d",
+      "codecs": [
+        {
+          "codec": "opus",
+          "sha256": "a472aa3da8f1b0353c629d79e12e55f1150eac1d709f4ae83a96a4794f35fd52",
+          "samples": 41280,
+          "peakDbFS": -2.06303
+        },
+        {
+          "codec": "mp3",
+          "sha256": "599fbda8cdbc0f5d4039b2776fcc00ca1a05c453e2635eb3bb991c550281415b",
+          "samples": 41280,
+          "peakDbFS": -2.87847
+        }
+      ]
+    },
+    {
+      "id": "F1.12",
+      "cut": "5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3",
+      "frames": 80,
+      "active": 17,
+      "marks": 2,
+      "timing": "21654fe26c481a685153e079c9316d7825b185dcd9e9e7fc4b6ea207415c91be",
+      "mouth": "ef09898cc72054e7b0c57fd30686ef99dc9ff7b6093fcb30f5a9719dda7926f4",
+      "codecs": [
+        {
+          "codec": "opus",
+          "sha256": "90bba7c659ab3a010b2c2e6bc87fc278cfa050b1e791f52993b6293f70e103f0",
+          "samples": 62880,
+          "peakDbFS": -7.20073
+        },
+        {
+          "codec": "mp3",
+          "sha256": "a6a9054cfe05e3a8cf74c320c46e0d467162c05b5605f8d40ecbae9824f24bd3",
+          "samples": 62880,
+          "peakDbFS": -7.66856
+        }
+      ]
+    },
+    {
+      "id": "F1.14",
+      "cut": "80a0c96e8025f6c64797e49f66929972c426d75bec13c188b49fe9afd43fcb83",
+      "frames": 74,
+      "active": 9,
+      "marks": 1,
+      "timing": "1590427cf568fb48242a81c9215b979952502b1bd4efec34e7d2d58fdc8d5d4f",
+      "mouth": "30b2741a2694373bc26d17026f3d40ef689496ffe3a3b0b342a3549faed477c6",
+      "codecs": [
+        {
+          "codec": "opus",
+          "sha256": "b68a31ee22096132ec099520f8b476ce54c43d7689eb9f850011fe49b003e595",
+          "samples": 58560,
+          "peakDbFS": -4.03022
+        },
+        {
+          "codec": "mp3",
+          "sha256": "b7cad24d7b8b9f598301700c132bd174ebf15d164ca0516d812eec6bac7d537d",
+          "samples": 58560,
+          "peakDbFS": -4.42551
+        }
+      ]
+    },
+    {
+      "id": "F1.43",
+      "cut": "a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74",
+      "frames": 39,
+      "active": 9,
+      "marks": 1,
+      "timing": "1ca90ffecaf2afd19c1e3fb932f46bd9f754eb412d94e7135bdabc7c7b37f1c0",
+      "mouth": "f2b8c24906b51ffc60e6cd6328444424ee9da0ea46760fb6f5cf2b2ab4ebae41",
+      "codecs": [
+        {
+          "codec": "opus",
+          "sha256": "ee1dc7b6bd8ad1272b2bde6fc087b5c91bbd5844ba56420517be9fae4ab08af9",
+          "samples": 30240,
+          "peakDbFS": -7.75212
+        },
+        {
+          "codec": "mp3",
+          "sha256": "d8d9227d3bb5a8efadd6a25f16af483e1fbf5854b9843d15bb34e7f14709d071",
+          "samples": 30240,
+          "peakDbFS": -9.32874
+        }
+      ]
+    }
+  ]
+}
