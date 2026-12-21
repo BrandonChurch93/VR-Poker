@@ -154,6 +154,7 @@ export interface PlayerStats {
 
 export interface PlayerDeps {
   audio: AudioLike;
+  ownsPause?: () => boolean;
   loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState"> & Partial<Pick<Loader, "demand" | "lineTiming">>;
   config: ShowcaseConfig;
   clock: ClockNumbers;
@@ -351,7 +352,7 @@ export const restOfWord = (timing: { passed: boolean; words: readonly { start: n
   return 0;
 };
 
-export const createPlayer = ({ audio, loader, config, clock, guard = true, tableAtLoad = true }: PlayerDeps) => {
+export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = true, tableAtLoad = true }: PlayerDeps) => {
   const mix = config.mix;
   // THE TABLE OF HEAD SHAPES, ASKED FOR AT LOAD (the lead, 2 December 2026). A browser may load the
   // table a placed sound needs only when the first panner asks for it, and may give nothing at the
@@ -1188,9 +1189,10 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
      * listener with the player's head and the sources that are carried, and lets go of what has ended.
      */
     sync(world: Readonly<World>) {
-      // Keep the log unread until the first clock start. Then the existing late
-      // rules seek or skip each row. A later suspension is not another Sit.
-      if (!running || !clockOpened) return;
+      // Leave new rows unread until first start or recovery of our own pause.
+      // A refused wake can leave game ticks advancing on a frozen audio clock.
+      // On return, normal late rules seek or skip; existing voices stay intact.
+      if (!running || !clockOpened || (audio.state === "suspended" && ownsPause?.())) return;
       watchGuard();
       if (world.sound.events !== events || cursor > world.sound.events.length) {
         silence();
