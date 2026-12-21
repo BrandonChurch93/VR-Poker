@@ -29,7 +29,7 @@ export const copy = {
     close: "Close",
     standInNote: "Stand-in picture, not a frame of the game yet.",
     /** Phone or tablet: the picture and this one sentence, and nothing that looks playable. */
-    phone: "VR Poker is played in a VR headset or at a desktop computer with a mouse and keyboard.",
+    phone: "VR Poker is played in a VR headset or at a desktop computer with a mouse and keyboard; on desktop, try widening the game pane.",
     /** No WebGL2, or the game did not start: the picture and one sentence. */
     noWebgl: "This browser cannot draw the game, so try a current Chrome or Edge at a desktop, or the browser of a Meta Quest headset.",
     failedStart: "The game did not start here, so try a current Chrome or Edge at a desktop, or the browser of a Meta Quest headset.",
@@ -55,7 +55,7 @@ export const copy = {
     pokerTitle: "At a desktop: poker keys",
     pokerIntro: "Use these on your turn instead of moving the cards or cash. The backquote key (`) shows your cards, the pot and your marks below the table. Press it again to hide them.",
     pokerKeys: [
-      ["A", "Pay the ante or call. If you already pushed some cash across, let it settle first."],
+      ["A", "Pay the ante or call. Put down held cash on your side and let any partial payment settle first. Missing cash? Look away from it and your pile. If it returns, retry A only on your turn."],
       ["Space", "Check with a free hand when you owe nothing."],
       ["B", "Bet or raise. At the raise limit you call instead."],
       ["X", "Fold during betting, even if you are holding your cards."],
