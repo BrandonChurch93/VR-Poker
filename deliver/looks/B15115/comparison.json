@@ -1,0 +1,385 @@
+{
+  "identicalFields": [
+    "home",
+    "released",
+    "r",
+    "impact",
+    "hit",
+    "kick",
+    "margins",
+    "firstSleep",
+    "displaced",
+    "atEnd",
+    "beforeLook",
+    "stages",
+    "lines",
+    "pot",
+    "deals",
+    "dollars",
+    "redeal",
+    "checked",
+    "nextMoney",
+    "ledger",
+    "paidOut",
+    "launch"
+  ],
+  "summary": [
+    {
+      "run": "up",
+      "releaseTick": 1046,
+      "homeTick": 1231,
+      "home": {
+        "id": "dice.1",
+        "owner": "You",
+        "p": [
+          0.9102373500866104,
+          0.008,
+          -1.0579450314123933
+        ],
+        "q": [
+          0.694901848131348,
+          0,
+          0.7191045970257992,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "face": 1,
+        "asleep": true,
+        "where": "floor",
+        "held": null
+      },
+      "impact": 1781,
+      "wake": [
+        1782
+      ],
+      "peakY": 0.025475000000000005,
+      "firstSleep": 1820,
+      "displaced": {
+        "id": "dice.1",
+        "owner": "You",
+        "p": [
+          1.212925292684983,
+          0.008,
+          -1.4526285681288773
+        ],
+        "q": [
+          0.6949018481313481,
+          0,
+          0.7191045970257991,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "face": 1,
+        "asleep": true,
+        "where": "floor",
+        "held": null
+      },
+      "distance": 0.4973882635823526,
+      "pushed": 6576,
+      "end": 6716,
+      "blocked": 120,
+      "restored": [],
+      "beforeDeal": {
+        "tick": 7040,
+        "returns": [
+          {
+            "id": "dice.1",
+            "kind": "die",
+            "owner": "You",
+            "order": null,
+            "where": "floor",
+            "p": [
+              0.9102373500866104,
+              0.008,
+              -1.0579450314123933
+            ],
+            "q": [
+              0.694901848131348,
+              0,
+              0.7191045970257992,
+              0
+            ]
+          }
+        ],
+        "pending": [],
+        "rocket": "away",
+        "free": [
+          null,
+          null
+        ],
+        "lit": false
+      },
+      "deals": [
+        [
+          "deal_started",
+          2364
+        ],
+        [
+          "deal_done",
+          2365
+        ],
+        [
+          "deal_started",
+          7558
+        ],
+        [
+          "deal_done",
+          7559
+        ]
+      ],
+      "atNext": {
+        "id": "dice.1",
+        "owner": "You",
+        "p": [
+          1.212925292684983,
+          0.008,
+          -1.4526285681288773
+        ],
+        "q": [
+          0.6949018481313481,
+          0,
+          0.7191045970257991,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "face": 1,
+        "asleep": true,
+        "where": "floor",
+        "held": null
+      },
+      "next": 8074,
+      "checked": 8074,
+      "ledger": true,
+      "paidOut": true,
+      "nextMoney": true,
+      "allClearTransitions": []
+    },
+    {
+      "run": "side",
+      "releaseTick": 1046,
+      "homeTick": 1231,
+      "home": {
+        "id": "dice.1",
+        "owner": "You",
+        "p": [
+          0.9102373500866104,
+          0.008,
+          -1.0579450314123933
+        ],
+        "q": [
+          0.694901848131348,
+          0,
+          0.7191045970257992,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "face": 1,
+        "asleep": true,
+        "where": "floor",
+        "held": null
+      },
+      "impact": 1781,
+      "wake": [
+        1782
+      ],
+      "peakY": 0.025475000000000005,
+      "firstSleep": 1820,
+      "displaced": {
+        "id": "dice.1",
+        "owner": "You",
+        "p": [
+          1.212925292684983,
+          0.008,
+          -1.4526285681288773
+        ],
+        "q": [
+          0.6949018481313481,
+          0,
+          0.7191045970257991,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "face": 1,
+        "asleep": true,
+        "where": "floor",
+        "held": null
+      },
+      "distance": 0.4973882635823526,
+      "pushed": 6576,
+      "end": 6716,
+      "blocked": 47,
+      "restored": [
+        6764
+      ],
+      "beforeDeal": {
+        "tick": 7040,
+        "returns": [],
+        "pending": [],
+        "rocket": "away",
+        "free": [
+          null,
+          null
+        ],
+        "lit": false
+      },
+      "deals": [
+        [
+          "deal_started",
+          2364
+        ],
+        [
+          "deal_done",
+          2365
+        ],
+        [
+          "deal_started",
+          7558
+        ],
+        [
+          "deal_done",
+          7559
+        ]
+      ],
+      "atNext": {
+        "id": "dice.1",
+        "owner": "You",
+        "p": [
+          0.9102373500866104,
+          0.008,
+          -1.0579450314123933
+        ],
+        "q": [
+          0.694901848131348,
+          0,
+          0.7191045970257992,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "face": 1,
+        "asleep": true,
+        "where": "floor",
+        "held": null
+      },
+      "next": 8074,
+      "checked": 8074,
+      "ledger": true,
+      "paidOut": true,
+      "nextMoney": true,
+      "allClearTransitions": [
+        {
+          "tick": 6764,
+          "stage": "none",
+          "was": {
+            "id": "dice.1",
+            "owner": "You",
+            "p": [
+              1.212925292684983,
+              0.008,
+              -1.4526285681288773
+            ],
+            "q": [
+              0.6949018481313481,
+              0,
+              0.7191045970257991,
+              0
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "face": 1,
+            "asleep": true,
+            "where": "floor",
+            "held": null
+          },
+          "after": {
+            "id": "dice.1",
+            "owner": "You",
+            "p": [
+              0.9102373500866104,
+              0.008,
+              -1.0579450314123933
+            ],
+            "q": [
+              0.694901848131348,
+              0,
+              0.7191045970257992,
+              0
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "face": 1,
+            "asleep": true,
+            "where": "floor",
+            "held": null
+          },
+          "pending": false,
+          "eyes": [
+            {
+              "head": {
+                "p": [
+                  0,
+                  1.2,
+                  0.8999999999999999
+                ],
+                "q": [
+                  0,
+                  0.5620833778521306,
+                  0,
+                  0.8270805742745619
+                ]
+              },
+              "home": true,
+              "moved": true
+            },
+            {
+              "head": {
+                "p": [
+                  0,
+                  1.2,
+                  0.9
+                ],
+                "q": [
+                  0,
+                  0.5620834,
+                  0,
+                  0.8270806
+                ]
+              },
+              "home": true,
+              "moved": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
