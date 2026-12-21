@@ -1,0 +1,64 @@
+{
+  "tree": "52c2ca7e1468807d1468c8da4fbdc947368fc2a3",
+  "members": 3162,
+  "packs": 21,
+  "packedBytes": 93489495,
+  "inventory": "356de1b8b4d1ac1274677a51fa1c119e98d6068eb43ffdff76f94e0537bb4fce",
+  "selected": [
+    {
+      "path": "audio/opus/sfx/ext.blast.ogg",
+      "pack": "packs/audio-3.f3a21145.bin",
+      "offset": 2551481,
+      "bytes": 132682,
+      "sha256": "21a7d065645128fa3408309804e61e265d0f07ab24095318436dde7d088e4441",
+      "gitBlob": "97d5859d94984f4aa2dcb84f86a984895f111c8b"
+    },
+    {
+      "path": "audio/opus/sfx/rocket.launch.1.ogg",
+      "pack": "packs/audio-3.f3a21145.bin",
+      "offset": 5068165,
+      "bytes": 39561,
+      "sha256": "17b724f2cc72986e2e3d2911def06c35269ef2910dcc6339d985c54a4ef76380",
+      "gitBlob": "f301471fdf8bf664c69e180d02892e98b6572439"
+    },
+    {
+      "path": "audio/opus/sfx/rocket.skitter.ogg",
+      "pack": "packs/audio-3.f3a21145.bin",
+      "offset": 5107726,
+      "bytes": 44725,
+      "sha256": "1d4ca76ef2004b2d525df447dd2e6c9d2bf0ac59501aff2b0a0e97413f7d5078",
+      "gitBlob": "1e3057695c03c3ecd09b6cac91fab2b48feb0077"
+    },
+    {
+      "path": "audio/mp3/sfx/ext.blast.mp3",
+      "pack": "packs/audio-12.bb8873c3.bin",
+      "offset": 3858384,
+      "bytes": 217172,
+      "sha256": "5e417ab3dc5cdc08ae1b3b431cfe8ed52c2b8a9194ccb24aa2ed21a3af37e9c7",
+      "gitBlob": "4cdf04c514db0c03ddb392c405d3e1e137f6e57f"
+    },
+    {
+      "path": "audio/mp3/sfx/rocket.launch.1.mp3",
+      "pack": "packs/audio-12.bb8873c3.bin",
+      "offset": 7648104,
+      "bytes": 73172,
+      "sha256": "07eb0f151c07bdf386085c817c96ebf556cbf9fdcff3529b25fa0946d9271df6",
+      "gitBlob": "3e817980efbb786996085f01faa919ae3be567df"
+    },
+    {
+      "path": "audio/mp3/sfx/rocket.skitter.mp3",
+      "pack": "packs/audio-12.bb8873c3.bin",
+      "offset": 7721276,
+      "bytes": 73172,
+      "sha256": "f3f59ccbd5d3e4cd6ac4f17be264c2282639193b7cab654a531b8b76c6c1c1d7",
+      "gitBlob": "b1820cb124bb0b41e562d22ab3a1488d96bd833c"
+    }
+  ],
+  "sourceManifest": "82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f",
+  "playerManifest": "a3f956b757f518b5709b19b86012c87a32dc8f4775312d209b027da8f14cfe75",
+  "changedPacks": [
+    "packs/audio-3.f3a21145.bin",
+    "packs/audio-12.bb8873c3.bin"
+  ],
+  "audioIndex": "packs/audio-index.1ed9ac90.json"
+}

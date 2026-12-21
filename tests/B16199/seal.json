@@ -1,0 +1,16 @@
+[
+  {
+    "file": "B16199-full.tar.gz",
+    "count": 128,
+    "size": 143906960,
+    "archiveBytes": 119922758,
+    "sha256": "19f04028f2adbc7e1a8acec7226b5718ec64d5c406185c8af67f5e550cee59df"
+  },
+  {
+    "file": "B16199-from-X.tar.gz",
+    "count": 43,
+    "size": 17813743,
+    "archiveBytes": 15224907,
+    "sha256": "d568c557e2ab9153cdef8092b89737e29764da089d0c95d5290153638d0a22be"
+  }
+]
