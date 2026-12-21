@@ -1,6 +1,9 @@
 // Desktop only. Use actual camera coordinates, browser-order inputs and the
 // real pose reader, never named presses, assigned grips or synthetic timers.
 import { beforeAll, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import { handsBench } from "../../src/hands/bench";
 import { config } from "../../src/core/config";
 import { stillSource } from "../../src/core/engine";
 import type { Vec3 } from "../../src/core/world";
@@ -193,6 +196,97 @@ it("an ordinary drag starting outside cannot slide onto Leave; no stale pad afte
   d.down(at); step(160); d.send({ type:"cancel" }); step(90);
   expect(d.presses.map(([p]) => p)).toEqual(["watch.seat","watch.help"]);
   expect(w.game.view!.nightOver).toBe(false);
+}, 90_000);
+
+// B15872: run the production point mapper + pointermove listener, not a
+// reimplementation. As in B15668, substitute the stage, here without Chromium.
+async function capturedMove(send: (event: MouseEvent) => void) {
+  const main = readFileSync("src/main.ts", "utf8");
+  const start = main.indexOf("const point = (e: PointerEvent");
+  const end = main.indexOf('canvas.addEventListener("pointerdown"', start);
+  if (start < 0 || end <= start) throw Error("Check canvas listener boundaries");
+  const { transformWithOxc } = await import("vite");
+  const { code } = await transformWithOxc(main.slice(start, end), "B15872-listener.ts");
+  const box = { left: 33, top: 17, width: 1280, height: 720 };
+  const canvas = Object.assign(new EventTarget(), { getBoundingClientRect: () => box });
+  const unused = () => { throw Error("Unexpected pointer cancellation"); };
+  const events: MouseEvent[] = [];
+  runInNewContext(code, {
+    canvas, window: new EventTarget(), pointer: { id: 9, box },
+    cancelIfShifted: unused, letGoAll: unused, cancelPointer: unused,
+    api: { seated: () => true, mouse: (e: MouseEvent) => { events.push(e); send(e); return true; } },
+  });
+  const pixel = ([x,y]: XY) => ({ clientX: box.left + (x+1)*640, clientY: box.top + (1-y)*360 });
+  return (at: XY, path?: XY[]) => {
+    events.length = 0;
+    canvas.dispatchEvent(Object.assign(new Event("pointermove"), pixel(at), {
+      pointerId: 9, buttons: 1, ...(path && { getCoalescedEvents: () => path.map(pixel) }),
+    }));
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ type: "move", x: expect.closeTo(at[0], 10), y: expect.closeTo(at[1], 10) });
+  };
+}
+
+for (const p of ["leave", "seat"] as const) it("B15872 coalesced off-and-back cancels " + p + " until a fresh press", async () => {
+  const d = desk(), { w, step } = d;
+  const move = await capturedMove(d.send);
+  const at = d.pad(p), away = d.project(helpSheetAt(w, config)!.p);
+  const touch = () => {
+    d.down(at);
+    for (let i = 0; i < 140 && !w.ui.hold; i++) step();
+    expect(w.ui.hold?.item).toBe(p);
+    const first = moreOf(w).watch.touchingSince;
+    move(at); step();
+    move(at, []); step();
+    move(at, [[at[0] + 0.00001, at[1]], at]); step();
+    expect(w.ui.hold?.item).toBe(p);
+    step(first + second - w.tick);
+    expect(w.tick - first).toBe(second);
+    expect(d.presses).toEqual([]);
+    return first;
+  };
+  touch();
+  move(at, [at, away, at]); // parent event ends on the original pad
+  step();
+  expect(d.presses).toEqual([]);
+  expect(w.ui.hold).toBeNull();
+  move(at, [at]); step(160);
+  d.up(at); step(60);
+  expect(d.presses).toEqual([]);
+  d.unchanged();
+  const retry = touch();
+  step(20); d.up(at); step(80);
+  expect(d.presses).toEqual([["watch." + p, retry + second]]);
+  expect(d.moves.filter(m => m === "leave")).toHaveLength(p === "leave" ? 1 : 0);
+}, 90_000);
+
+it("B15872 coalesced samples do not steer an ordinary cash drag", async () => {
+  const drag = async (path?: XY[]) => {
+    const bench = handsBench({ seed: 5 }), { world, table } = bench;
+    table.setMoney(world, 8);
+    const mouse = mouseHands(config, table.port);
+    bench.engine.setSource(mouse);
+    const send = (e: MouseEvent) => mouse.push(world.tick, e);
+    const move = await capturedMove(send);
+    const id = "stack.You.1", stack = () => table.port.shape(world, id)!;
+    // Same physical pickup as hands.canvas-wheel.test.ts.
+    for (let i = 1; i <= 24; i++) {
+      const aim = mouse.screenOf(stack().p)!;
+      const u = i / 24, t = u * u * (3 - 2 * u);
+      send({ type: "move", x: aim[0] * t, y: -0.2 + (aim[1] + 0.2) * t });
+      bench.tick();
+    }
+    for (let i = 0; i < 15; i++) bench.tick();
+    send({ type: "down" });
+    for (let i = 0; i < 240 && world.hands[mouse.active()].holds !== id; i++) bench.tick();
+    for (let i = 0; i < 60; i++) bench.tick();
+    expect(world.hands[mouse.active()].holds).toBe(id);
+    move([0.1, -0.2], path);
+    for (let i = 0; i < 30; i++) bench.tick();
+    expect(world.hands[mouse.active()].holds).toBe(id);
+    return { position: stack().p, hand: world.hands[mouse.active()].wrist, mouse: mouse.save() };
+  };
+  expect(await drag([[-0.8, 0.8], [0.1, -0.2]])).toEqual(await drag());
 }, 90_000);
 
 it("outside-pad dial, H and ordinary house-card pickup remain available; occupied hand cannot leave", () => {
