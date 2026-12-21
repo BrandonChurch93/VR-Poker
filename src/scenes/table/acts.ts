@@ -165,6 +165,9 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
     // and while in view; a missing eye sample never means it is safe to tidy.
     if (t?.kind === "dart" && t.where === "floor" && t.asleep && t.heldBy === null &&
         typeof t.data?.bought === "string" && Number.isFinite(t.data.takenTick) && !t.data.path &&
+        world.hands.left.holds !== t.id && world.hands.right.holds !== t.id &&
+        handsInput?.left.holds !== t.id && handsInput?.right.holds !== t.id &&
+        handsInput?.left.pendingPickup !== t.id && handsInput?.right.pendingPickup !== t.id &&
         unseenOnFloor(world, t, head, desktopFovY)) takeAway(t);
     if (!t || !t.data) continue;
     if (t.kind === "die" && t.where === "floor" && t.asleep && t.heldBy === null &&
