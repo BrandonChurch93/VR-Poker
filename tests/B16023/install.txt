@@ -1,0 +1,9 @@
+  PID  PGID   SID COMMAND
+ 2342  2342  2288 timeout
+ 2344  2342  2288 bash
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 6s

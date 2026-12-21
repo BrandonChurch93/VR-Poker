@@ -1,0 +1,6 @@
+  PID  PGID   SID COMMAND
+ 2865  2865  2785 timeout
+ 2867  2865  2785 bash
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
