@@ -1,0 +1,43 @@
+3b019415c5284aa799a15e670c8e1b92620ef874
+5934408c1ea6272daf5deae3c6563a14d4bcdbdc
+d1063e81cdf680b580aa8c8d4aced4f9c2d46016bf14a95d47754adc6c2a9568  tests/B16512/obstruction.test.ts
+Mon Dec 21 14:54:25 UTC 2026 free=17309282304 projection=268435456
+
+ RUN  v4.1.12 /home/user/workspace/intercept
+
+stdout | tests/B16512/obstruction.test.ts > opens both grips: guide on the row while five thrown cards are returning
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"start":2061,"pick":2123,"launch":2190,"drop":2236,"blocked":[],"clear":-1,"packet":[{"id":"card.22","slot":0,"flight":2190,"path":2212,"rest":2246,"home":2246,"errorMm":0},{"id":"card.10","slot":1,"flight":2190,"path":2211,"rest":2244,"home":2244,"errorMm":0},{"id":"card.3","slot":2,"flight":2190,"path":2211,"rest":2249,"home":2249,"errorMm":0},{"id":"card.6","slot":3,"flight":2190,"path":2211,"rest":2247,"home":2247,"errorMm":0},{"id":"card.14","slot":4,"flight":2190,"path":2210,"rest":2251,"home":2251,"errorMm":0}],"limit":180,"lifted":-1,"ledger":[1,16,800,40,4,190,19,190,19,190,19,190,19],"final":[1,16,800,40,4,190,19,190,19,190,19,190,19],"tick":2371,"holds":[null,null],"contacts":[[2212,"card.22","hit","wall"]],"trace":[[2190,"hand","right",0.0315367,0.8580788,0.4172995,false,false,[1,2,3],[0,1,2,3,4]],[2230,"hand","right",0.12,0.783,0.418,false,false,[3,4],[0,1,2,3,4]],[2231,"hand","right",0.12,0.783,0.418,false,false,[3,4],[0,1,2,3,4]],[2232,"hand","right",0.12,0.783,0.418,false,false,[3,4],[0,1,2,3,4]],[2233,"hand","right",0.12,0.783,0.418,false,false,[3,4],[0,1,2,3,4]],[2234,"hand","right",0.12,0.783,0.418,false,false,[3,4],[0,1,2,3,4]],[2235,"hand","right",0.12,0.783,0.418,false,false,[3,4],[0,1,2,3,4]],[2236,"air",null,0.12,0.7881054514232843,0.418,false,true,[3,4],[0,1,2,3,4]],[2237,"air",null,0.12,0.8026363516280162,0.418,false,true,[3,4],[0,1,2,3,4]],[2238,"air",null,0.12,0.8254145195165148,0.418,false,true,[3,4],[0,1,2,3,4]],[2239,"air",null,0.12,0.8552617739910993,0.418,false,true,[3,4],[0,1,2,3,4]],[2240,"air",null,0.11282499625860806,0.8696755262041991,0.40263353365385224,false,true,[3,4],[0,1,2,3,4]],[2241,"air",null,0.09921452463451297,0.8696755262041991,0.37348444025891525,false,true,[3,4],[0,1,2,3,4]],[2242,"air",null,0.08441478849957457,0.8696755262041991,0.34178833870325553,false,true,[3,4],[0,1,2,3,4]],[2243,"air",null,0.06882220935740736,0.8696755262041991,0.3083942317071141,false,true,[],[0,1,2,3,4]],[2244,"air",null,0.05283320871162572,0.8696755262041991,0.27415112199073177,false,true,[],[0,2,3,4]],[2245,"air",null,0.03684420806584407,0.8696755262041991,0.23990801227434935,false,true,[],[0,2,3,4]],[2246,"air",null,0.021251628923676852,0.8696755262041991,0.2065139052782079,false,true,[],[2,3,4]],[2247,"air",null,0.00645189278873852,0.8696755262041991,0.1748178037225483,false,true,[],[2,4]],[2248,"air",null,0,0.8483999339540884,0.161,false,true,[],[2,4]],[2249,"air",null,0,0.8126617739910992,0.161,false,true,[],[4]],[2250,"air",null,0,0.7828145195165146,0.161,false,true,[],[4]],[2251,"air",null,0,0.7600363516280161,0.161,false,true,[],[]],[2252,"air",null,0,0.7455054514232841,0.161,false,true,[],[]],[2253,"table",null,0,0.7404,0.161,true,false,[],[]],[2254,"table",null,0,0.7404,0.161,true,false,[],[]],[2255,"table",null,0,0.7404,0.161,true,false,[],[]],[2256,"table",null,0,0.7404,0.161,true,false,[],[]],[2257,"table",null,0,0.7404,0.161,true,false,[],[]],[2258,"table",null,0,0.7404,0.161,true,false,[],[]],[2259,"table",null,0,0.7404,0.161,true,false,[],[]],[2260,"table",null,0,0.7404,0.161,true,false,[],[]],[2261,"table",null,0,0.7404,0.161,true,false,[],[]],[2262,"table",null,0,0.7404,0.161,true,false,[],[]],[2263,"table",null,0,0.7404,0.161,true,false,[],[]],[2264,"table",null,0,0.7404,0.161,true,false,[],[]],[2265,"table",null,0,0.7404,0.161,true,false,[],[]]]}
+
+ ❯ |unit| tests/B16512/obstruction.test.ts (1 test | 1 failed) 6067ms
+   × opens both grips: guide on the row while five thrown cards are returning 6065ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16512/obstruction.test.ts > opens both grips: guide on the row while five thrown cards are returning
+AssertionError: no physical guide contact with a returning slot on felt
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ tests/B16512/obstruction.test.ts:178:5
+    176|     until(()=>sweep>=31+limit+1,limit+40);
+    177|     assert(launch>pick && drop>launch && drop<Math.min(...packet.map(r…
+    178|     assert(blocked.length>0,"no physical guide contact with a returnin…
+       |     ^
+    179|     assert(clear>blocked[0] && !guide.heldBy && guide.asleep && !guide…
+    180|     assert(!w.things.cardThrows?.length && !w.hands.left.holds && !w.h…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:54:27
+   Duration  10.13s (transform 3.13s, setup 0ms, import 3.90s, tests 6.07s, environment 0ms)
+
+rc=1
+Mon Dec 21 14:54:38 UTC 2026

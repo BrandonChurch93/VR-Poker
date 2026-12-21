@@ -1,0 +1,12 @@
+# B16512 — release above a returning row
+
+**Diagnostic red, not a reproduced product failure.** The guide passed over the row but never occupied it on the felt as required by the probe. Do not merge this as a green test. Parent 3b019415c5284aa799a15e670c8e1b92620ef874, tree 5934408c1ea6272daf5deae3c6563a14d4bcdbdc. Only the [probe](obstruction.test.ts) was added to run it (03405121cc7ec89db538e8f501b33d17cd899afa); [raw result](result.log) retained.
+
+Simulation ticks below are pre-step ticks, 60 Hz. Live night.later 1987, page list, emulated headset controller poses and grip axes. Adapted the inbound guide pinch and lateral sweep from [B15962](https://github.com/BrandonChurch93/VR-Poker/blob/fcac3a29aa1f2b79ad790baf88c605ddceba7b88/tests/B15962/guide-fan.test.ts), which kept the guide in hand throughout. No named grip or target entered the engine.
+
+1. Draw 2061, right picked up ranking_card 2123. Left launched all five 2190. Slot 4 began its way back 2210; slots 1, 2, 3 at 2211; slot 0 at 2212 with a wall hit.
+2. Right released 2236 above slots 3 and 4. The guide immediately had an airborne path. Its projected footprint overlapped the row through 2242, cleared at 2243, then settled at [0, 0.7404, 0.161] at 2253. The trace columns are tick, location, holder, x/y/z, asleep, path, overlapping row slots, slots not yet settled. The clear field is conditional on a prior felt obstruction; neither occurred.
+3. First settled face down, free, at zero measured error: card.10 at 2244, card.22 at 2246, card.6 at 2247, card.3 at 2249, card.14 at 2251. Longest 61 ticks versus 180 allowed. Through tick 2370 the per-step identity checks held for all 52, and the five, draw prompt, step and accounts were unchanged; both hands ended empty.
+4. At world tick 2371 the release-order assertion passed, then the occupancy assertion failed. No claimed pass for the subsequent guide-clearance, final-path, deadline, re-lift or shop-dispatch assertions. This does not establish behavior with a genuine obstruction on the felt.
+
+Two earlier B15962 starts counted. One remaining start, 150 s estimate / 300 s hard cutoff, 256 MiB projection, 17,309,282,304 B free at launch. Existing worktree, verified ignored copies (manifest blob 2711c8ef8df9cac46f3d4573daa3ab9b33e768d0 and 15 hashes), no provisioning. Command: node_modules/.bin/vitest run --project unit tests/B16512/obstruction.test.ts --maxWorkers=1 --retry=0 --no-color. Exit 1 after 10.13 s reported by Vitest. No retry, threshold or product changes.
