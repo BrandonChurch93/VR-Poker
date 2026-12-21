@@ -1,0 +1,15 @@
+{
+  "commit": "3951dcf5c745f6f0b6b1adb306f50587f3d40ad5",
+  "tree": "05926c2dff0c5d802e1ed667d6e69dd44a8af192",
+  "files": 128,
+  "bytes": 143864091,
+  "index": "3421d0c163aa3cde045159ed288a26dc00badb92838b32fdc57b5a5f9f2f32b1",
+  "siteHash": "502c3ed4a46650452db43455cbb0b832e4811257d7407da7a9f4814c9d91b716",
+  "manifest": "dbcce277c486531dd5d3161cc09ae7a1c3a51d87971d82b06485e740be3e6664",
+  "bundle": "assets/index-BSig4LHh.js",
+  "bundleSha256": "e3407cadec69c3918fa9cabdc44b729aaed3b024e08a8c388087e67dfcf6d576",
+  "moments": "57e8009b6d0696c6d1f1a55929f30cabf53a048ebfa7d1a70cd657167581dd96",
+  "audioManifest": "2741c7de44c7778bd7511287ccfcb4993fe2c24199e5fd1dddd22fd9fdd025fc",
+  "packsManifest": "d928102984ded3e11c7734414cc2d3cf31536f2bfd541ea165dda57bab92cb65",
+  "lobby": "2a49ac3b43c06898a90ed1991a9e4e429263ebd7b50d0d196438b59d3a602394"
+}

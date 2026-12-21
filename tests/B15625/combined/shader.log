@@ -1,0 +1,56 @@
+2026-12-20T22:19:42,628732702-07:00
+B15625 AS shader start 1; historical starts 0 per lead and fresh isolated log; estimate 300s hard 600s
+3951dcf5c745f6f0b6b1adb306f50587f3d40ad5
+05926c2dff0c5d802e1ed667d6e69dd44a8af192
+tree 05926c2dff0c5d802e1ed667d6e69dd44a8af192
+parent c6e03ffa0d1ad399bfaf73f7bd17194cf9dc9d1e
+parent 1e8bde585f847fae8bcdf76b2762aeb9afac57b2
+parent 6dd1a9394f27749b7fed75c23720ab014bd4eaaf
+v20.20.2
+10.8.2
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50  config/look.json
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+9df4684646b4cb2652cf5f05cb81416f3ed32f508b4039fcac9f74052c274db2  kit/addenda/015-proofs-from-the-commit-that-ships.md
+98da3b231303f3d736d0d6aabe3653f9b6ff7143d396883bb279ced29a001b74  kit/addenda/016-no-builder-waits-on-a-ruling.md
+57e8009b6d0696c6d1f1a55929f30cabf53a048ebfa7d1a70cd657167581dd96  script/moments.json
+60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a  public/audio/manifest.json
+Reference copy verified: 14 configured keys, 15 hashes, 16 blobs.
+Clean before; no prior play output or dist
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8795172864 17332629504  34% /
+2026-12-20T22:19:43,391274526-07:00
+npm test -- tests/room.shaders.test.ts
+
+> vr-poker@0.0.0 test
+> vitest run tests/room.shaders.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/joined[39m
+
+[90mstdout[2m | tests/room.shaders.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+[90mstdout[2m | tests/room.shaders.test.ts[2m > [22m[2mroom WebGL2 shader compile and link check (M178)[2m > [22m[2mcompiles and links every rough room program with walls and a developed photo drawn
+[22m[39m[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+[90mstdout[2m | tests/room.shaders.test.ts[2m > [22m[2mroom WebGL2 shader compile and link check (M178)[2m > [22m[2mcompiles and links every film room program with walls and a developed photo drawn
+[22m[39m[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/room.shaders.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 207418[2mms[22m[39m
+     [33m[2m✓[22m[39m compiles and links every rough room program with walls and a developed photo drawn [33m 29717[2mms[22m[39m
+     [33m[2m✓[22m[39m compiles and links every film room program with walls and a developed photo drawn [33m 177698[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 22:19:45
+[2m   Duration [22m 213.79s[2m (transform 2.95s, setup 0ms, import 6.21s, tests 207.42s, environment 0ms)[22m
+
+exit=0 elapsed=216s
+2026-12-20T22:23:19,492564175-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8802381824 17325420544  34% /
+Clean after

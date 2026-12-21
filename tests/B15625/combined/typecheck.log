@@ -1,0 +1,35 @@
+2026-12-20T22:23:22,326617285-07:00
+B15625 AS typecheck start 1; historical starts 0 per lead and fresh isolated log; estimate 60s hard 120s
+3951dcf5c745f6f0b6b1adb306f50587f3d40ad5
+05926c2dff0c5d802e1ed667d6e69dd44a8af192
+tree 05926c2dff0c5d802e1ed667d6e69dd44a8af192
+parent c6e03ffa0d1ad399bfaf73f7bd17194cf9dc9d1e
+parent 1e8bde585f847fae8bcdf76b2762aeb9afac57b2
+parent 6dd1a9394f27749b7fed75c23720ab014bd4eaaf
+v20.20.2
+10.8.2
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50  config/look.json
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+9df4684646b4cb2652cf5f05cb81416f3ed32f508b4039fcac9f74052c274db2  kit/addenda/015-proofs-from-the-commit-that-ships.md
+98da3b231303f3d736d0d6aabe3653f9b6ff7143d396883bb279ced29a001b74  kit/addenda/016-no-builder-waits-on-a-ruling.md
+57e8009b6d0696c6d1f1a55929f30cabf53a048ebfa7d1a70cd657167581dd96  script/moments.json
+60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a  public/audio/manifest.json
+Reference copy verified: 14 configured keys, 15 hashes, 16 blobs.
+Clean before; no prior play output or dist
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8802390016 17325412352  34% /
+2026-12-20T22:23:23,074494865-07:00
+npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/capture.open-note-fence.test.ts(200,30): error TS2345: Argument of type 'string' is not assignable to parameter of type 'never'.
+exit=1 elapsed=8s
+2026-12-20T22:23:31,789156352-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8802394112 17325408256  34% /
+Clean after
