@@ -166,7 +166,7 @@ it("overflows a full glass beside Donnie without using up the same grip's direct
     expect(afterTop).toBeCloseTo(full, 8);
     expect(topLoss).toBeGreaterThan(.005);
     expect(topWet).toBeCloseTo(topLoss, 8);
-    expect(cues).toEqual(["pour.own","pour.overfill","pour.overfill"]);
+    expect(cues).toEqual(["bottle.pickup","pour.own","pour.overfill","pour.overfill"]);
     expect(overflow.length, "fresh spill into full glass within 400 mm of Donnie").toBeGreaterThan(0);
     expect(invalid).toEqual([]);
     expect(direct.length).toBeGreaterThan(0);
