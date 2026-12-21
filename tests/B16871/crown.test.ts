@@ -6,8 +6,12 @@ import { config } from "../../src/core/config";
 import { emptyWorld, stillInputs, type Vec3, type Quat, type Pose } from "../../src/core/world";
 import { headOf } from "../../src/faces/head";
 import masks from "../../src/faces/hair.regions.json";
-import { applyHair } from "../../src/faces/hair";
-import { add, sub, rot, qMul, qAxis, scale, cross, norm, dist } from "../../src/hands/math";
+import { applyHair, hairShown, HAIR } from "../../src/faces/hair";
+import { add, sub, rot, qMul, qAxis, qConj, scale, cross, norm, dist } from "../../src/hands/math";
+import { fistOn } from "../../src/hands/grips";
+import { bodied } from "../../src/hands/reach";
+import { jointsOf } from "../../src/hands/skeleton";
+import { tablePort } from "../../src/hands/table-port";
 import { eyesOf } from "../../src/scenes/table/layout";
 import { makeThing } from "../../src/scenes/table/things";
 import { joinFromDisk, parseGlb, repoPath } from "../../src/scenes/sal/built/testing";
@@ -91,20 +95,28 @@ function find(m:Man,pts:Point[]){
   return found;
 }
 
-function stroke(m:Man,poses:Pose[],on=true,turn=.72){
+function stroke(m:Man,poses:Pose[],on=true,turn=.72,mode="held"){
   const w=emptyWorld(config,16871),mem=newWorkMemory(),rec=createRecoveryState();
   const h=halfOf(m),p=eyesOf(m),q=qAxis([0,1,0],turn);
   w.men[m].head=p;w.men[m].headDrawn={p,q,halfM:h,radiusM:h[0]};
   const tool=makeThing(w.things,"clippers",[0,.9,.4],{owner:"You",where:"hand"});
   tool.heldBy="left";
-  Object.assign(w.hands.left,{holds:tool.id,gripBlend:1,tracked:true});
+  const grip=fistOn("left",tablePort.shape(w,tool.id)!,qAxis([1,0,0],-.15));
+  Object.assign(w.hands.left,{holds:tool.id,gripBlend:1,tracked:true,curl:grip.curl});
+  if(mode!=="legacy")w.hands.more.left.thingInHand=grip.thingInHand;
   const events:string[]=[],zones:string[]=[];
   const step=(a?:Pose,pinch=0)=>{
     if(a){tool.p=add(p,rot(q,a.p));tool.q=qMul(q,a.q);}
     const hand=w.hands.more.left;
-    hand.thing={p:tool.p,q:tool.q};hand.real.p=[...tool.p];
+    const wristQ=qMul(tool.q,qConj(grip.thingInHand.q));
+    const wrist={p:sub(tool.p,rot(wristQ,grip.thingInHand.p)),q:wristQ};
+    w.hands.left.wrist=wrist;
+    hand.thing={p:tool.p,q:tool.q};hand.real=wrist;
+    if(a && mode==="translated")tool.p=add(tool.p,[0,1,0]);
+    if(a && mode==="closing")w.hands.left.gripBlend=.5;
     const inputs=stillInputs(w.tick,config);
-    Object.assign(inputs.hands.left,{tracked:true,pinch});
+    Object.assign(inputs.hands.left,{tracked:true,pinch,holds:tool.id,wrist,joints:jointsOf("left",wrist,pinch,grip.curl)});
+    if(mode==="xr")bodied(inputs.hands.left);
     for(const act of worksHeard(w,inputs,mem,config)){
       if(act.item==="clippers" && act.kind==="cut")zones.push(act.zone);
       const result=applyItemUseAction(rec,act,w.tick);
@@ -118,6 +130,17 @@ function stroke(m:Man,poses:Pose[],on=true,turn=.72){
   const tonic=applyItemUseAction(rec,{item:"tonic",kind:"shake_on_man",man:m},w.tick);
   return {events,zones,hair,restored:{...rec.hair},tonic:tonic.events.map(e=>e.event)};
 }
+
+it("Donnie: hanging hair outside the scalp uses the unexpanded mullet box",()=>{
+  const t:Pose={p:[0,-.133,-.209],q:[0,0,0,1]};
+  const away:Pose={...t,q:qAxis([0,1,0],Math.PI)};
+  const touch=stroke("Donnie",[t,t]),miss=stroke("Donnie",[away]);
+  const bounds=scan("Donnie",t);
+  console.log("BOX "+JSON.stringify({bounds,touch,miss}));
+  expect(bounds.minR).toBeGreaterThan(1);
+  expect(touch.events).toEqual(["use.clippers.mullet.donnie"]);
+  expect(miss.events).toEqual([]);
+});
 
 for(const m of ["Sal","Donnie"] as const)for(const tier of ["rough","film"] as const)
 it(m+" "+tier+" actual adjacent points",async()=>{
@@ -143,12 +166,17 @@ it(m+" "+tier+" actual adjacent points",async()=>{
         const p=new Vector3().fromBufferAttribute(pos,i);
         if(p.y<(mesh.userData.skirtBelowY??-Infinity))continue;
         head.root.worldToLocal(mesh.localToWorld(p));
-        points.push({i,a:sub(xyz(p),don.middleOwn as Vec3),paint:mesh.name==="hair"});
+        const part=mesh.geometry.getAttribute("_part");
+        const marked=mesh.name==="hair" || (tier==="rough" && !!part && Math.round(part.getX(i))===HAIR.part.hair);
+        points.push({i,a:sub(xyz(p),don.middleOwn as Vec3),paint:marked});
       }
     });
     const found=find(m,points);
     console.log({m,tier,points:points.length,fixtures:[...found.keys()]});
-    expect(found.size).toBeGreaterThan(0);
+    expect([...found.keys()].sort()).toEqual(["mixed","one"]);
+    const mesh=man?man.head.skins[0].mesh:head.root.getObjectByName(tier==="film"?"hair":"head") as Mesh;
+    const position=mesh.geometry.getAttribute("position");
+    const rest=Array.from(position.array);
     for(const [key,{v,t,near,other}] of found){
       const s=scan(m,t);
       const flipped={...t,q:qMul(t.q,qAxis([0,1,0],Math.PI))};
@@ -156,17 +184,46 @@ it(m+" "+tier+" actual adjacent points",async()=>{
       const under={...t,p:sub(t.p,[0,.075,0])};
       const cut=stroke(m,[t,t,t]),air=stroke(m,[flipped]),off=stroke(m,[t],false),below=stroke(m,[under]);
       const otherTurn=stroke(m,[t],true,-1.17);
-      const report={m,tier,key,v,near,other,t,s,cut,air,airFace:scan(m,flipped),off,below,underFace:scan(m,under),otherTurn};
+      const outward=new Quaternion().setFromUnitVectors(new Vector3(0,0,1),new Vector3(...norm(v.a))).toArray() as Quat;
+      const center={p:scale(v.a,1.15/ratio(v.a,halfOf(m))),q:outward};
+      const centerOnly=stroke(m,[center]),centerFace=scan(m,center);
+      const buried=stroke(m,[{...t,p:scale(t.p,.62)}]);
+      const controls=Object.fromEntries(["legacy","xr","closing","translated"].map(k=>[k,stroke(m,[t],true,.72,k).events]));
+      const report={m,tier,key,v,near,other,t,s,cut,air,airFace:scan(m,flipped),off,below,underFace:scan(m,under),otherTurn,
+        controls,centerOnly,centerFace,buried};
       console.log("CROWN "+JSON.stringify(report));
+      expect(centerFace.centerHair && centerFace.gateR<1 && centerFace.minR>1).toBe(true);
+      expect(centerOnly.events).toEqual([]);
+      expect(buried.events).toEqual([]);
+      expect(controls.translated).toEqual([]);
+      for(const k of ["legacy","xr","closing"])expect(controls[k]).toEqual(["use.clippers.skin."+m.toLowerCase()]);
       expect(Math.min(...s.hits.map(x=>dist(x,v.a)))).toBeLessThan(1e-9);
       expect(s.tipHair || s.centerHair).toBe(false);
       expect(s.skin).toBeGreaterThan(0);
       expect(off.events).toEqual([]);
       expect(stroke(m,[far]).events).toEqual([]);
       expect(otherTurn.events).toEqual(cut.events);
-      expect(cut.events).toEqual(["use.clippers.skin."+m.toLowerCase()]);
+      expect(cut.events).toEqual([m==="Sal"?"use.clippers.sides.sal":"use.clippers.mullet.donnie"]);
+      expect(cut.tonic).toEqual(["use.tonic.grow."+m.toLowerCase()]);
+      expect(cut.restored.salSidesCut || cut.restored.donnieMulletCut || cut.restored.salBald && m==="Sal").toBe(false);
+      expect(air.events).toEqual([]);
+      expect(scan(m,flipped).minR).toBeGreaterThan(1);
+      expect(scan(m,under).hair).toBe(0);
+      expect(below.events.every(e=>e.includes("skin"))).toBe(true);
       applyHair(head,cut.hair);
+      const changed=()=>Array.from(position.array).filter((a,i)=>a!==rest[i]).length;
+      const affected=changed();
+      const vertexMoved=[0,1,2].some(j=>position.array[3*v.i+j]!==rest[3*v.i+j]);
+      expect(hairShown(head).unlaid).toEqual([]);
+      expect(affected).toBeGreaterThan(0);
+      if(m==="Sal")expect(vertexMoved).toBe(true);
       applyHair(head,cut.restored);
+      const restored=changed();
+      console.log("MESH "+JSON.stringify({m,tier,key,affected,vertexMoved,restored,draw:hairShown(head).key}));
+      expect(restored).toBe(0);
+      expect(hairShown(head).unlaid).toEqual([]);
+      expect(hairShown(head).key).toBe(m==="Sal"?"sal.grown":"");
+      applyHair(head,createRecoveryState().hair);
     }
   }finally{man?.dispose();}
 },45000);
