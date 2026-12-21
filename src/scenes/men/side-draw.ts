@@ -1,6 +1,8 @@
 import { Object3D, Quaternion, SkinnedMesh, Vector3 } from "three";
 import type { World } from "../../core/world";
 import { sidePose } from "../table/side-reach";
+import { fanCardPose } from "../table/cards";
+import { fanHoldOf } from "./holds";
 import { solveArm } from "./reach";
 
 // Read the actual posed distal skin, not the origin of the last phalanx.
@@ -21,7 +23,7 @@ function fingertips(root: Object3D) {
   return pads;
 }
 
-export function makeSideDraw(root: Object3D) {
+export function makeSideDraw(root: Object3D, hold: Object3D) {
   const trunk = root.getObjectByName("spine_1");
   const limb = (side: string) => ({
     upper: root.getObjectByName("upper_arm_" + side),
@@ -47,7 +49,8 @@ export function makeSideDraw(root: Object3D) {
 
     // Bring the fingers outside the rail before descending. Tip-down puts
     // even the lowest vertex on the paper rather than under the boards.
-    const u = p.share, across = u * (2 - u);
+    const u = p.knock ? 1 : p.share, across = u * (2 - u);
+    const home = p.knock && right.clone(), turnHome = p.knock && rq.clone();
     right.x += (p.at[0] - right.x) * across;
     right.z += (p.at[2] - right.z) * across;
     right.y += (p.at[1] + tip.length() - right.y) * u * u;
@@ -60,6 +63,21 @@ export function makeSideDraw(root: Object3D) {
     trunk.position.copy(trunk.parent.worldToLocal(v.fromArray(pivot)));
     trunk.updateMatrixWorld(true);
     solveArm(l.upper, l.fore, l.hand, left, lq);
+    if (p.knock && home && turnHome) {
+      // Keep the ask's left hand, face and body performance. Once the ten
+      // leaves, tap the near card of the actual posed fan with the same tip.
+      const fan = fanHoldOf("Vince", {
+        p: hold.getWorldPosition(v).toArray(), q: hold.getWorldQuaternion(new Quaternion()).toArray(),
+      });
+      const shoulder = r.upper.getWorldPosition(v);
+      const ends = [0, 4].map(i => new Vector3(...fanCardPose(fan, i, 5).p));
+      const card = ends[0].distanceTo(shoulder) < ends[1].distanceTo(shoulder) ? ends[0] : ends[1];
+      const aim = card.clone().sub(shoulder).normalize();
+      const touch = card.addScaledVector(aim, -(right.y - p.at[1]));
+      right.lerp(touch, p.knock.out).lerp(home, p.knock.back);
+      const tap = new Quaternion().setFromUnitVectors(down, aim).multiply(rq);
+      rq.slerp(tap, p.knock.out).slerp(turnHome, p.knock.back);
+    }
     solveArm(r.upper, r.fore, r.hand, right, rq);
     return true;
   };

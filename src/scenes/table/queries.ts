@@ -1466,8 +1466,8 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
       } else clearStackExit(t);
       const canReach = t.where === "floor" && isFree(t) && alwaysComesBack(t) &&
         t.owner === "You" && moneySpotOf(t) === "pile" && !cashNotForAHand(things, t) &&
-        !!sideFree(vince, tick + 1);
-      checkSide(t, tick, canReach);
+        sideFree(vince, tick + 1, t.data.sideSince != null);
+      checkSide(t, tick, canReach, vince);
       if (canReach && t.asleep) {
         const left = Number(t.data.stackExit) + Math.round(config.shop.returnSeconds * clock.tickHz) - tick;
         const phase = reserveSide(things.list, t, tick, left);
