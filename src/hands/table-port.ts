@@ -852,6 +852,11 @@ export const realTablePort = (): TablePort => {
     },
     clearClippers: (world, shape, at) =>
       table.keepOut(at, shape.halfHeight, shape.radius, table.headsOf(world.men)),
+    clearTonic: (world, shape, at) => {
+      const { size } = kindOf(shape.kind);
+      // carry() uses this half-height even when the bottle is on its side.
+      return table.keepOut(at, Math.max(size[0], size[1]) / 2, shape.radius, table.headsOf(world.men));
+    },
     clearThrowArc: (world, shape, from, velocity, dt, substeps) =>
       table.clearThrowArc(table.headsOf(world.men), from, velocity, kindOf(shape.kind), shape.halfHeight, shape.radius, dt, substeps),
     headEggOf: (world, man) => {

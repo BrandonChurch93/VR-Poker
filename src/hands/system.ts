@@ -1213,11 +1213,13 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const opening = liveGlass && letGo && was.holds !== null && port.shape(world, was.holds)?.kind === "glass";
     const cutBack = recovering && toward !== m.real.p && dist(kept.p, curWristP) > most - CATCH_UP_ROOM_M;
     kept = shorten(kept, offsets, (liveGlass && glass) || opening || following);
-    // The table carries the clippers as a broad upright solid. Its correction
-    // used to move just the casing through the curled fingers. Solve for the
-    // clay wrist before publishing the grip; never move the measured source.
-    if (desktop && heldShape?.kind === "clippers" && port.clearClippers && m.thingInHand &&
-        st.holds === heldShape.id && input.holds === st.holds && st.gripBlend === 1 &&
+    // The table's upright tool solid may be taller than the turned bottle
+    // in the fingers. Solve for the clay wrist, not an offset to the bottle.
+    // During tonic pickup, use the actual interpolated grip as it closes.
+    const preview = desktop && heldShape?.kind === "tonic" ? port.clearTonic
+      : desktop && heldShape?.kind === "clippers" && st.gripBlend === 1 ? port.clearClippers : undefined;
+    if (preview && heldShape && m.thingInHand &&
+        st.holds === heldShape.id && input.holds === st.holds &&
         !recovering && !m.recoveryStep && !m.awaitingOpen && !m.shown) {
       const lever = rot(tidyQ(m.real.q), m.thingInHand.p);
       const home: Vec3 = [0, ctx.config.seat.eyeHeightM, ctx.config.seat.tableDiameterM / 2 + 0.3];
@@ -1230,11 +1232,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // A clearance move may itself meet a finger stop or the arm limit.
       // Accept only a joint solution. The table still owns the final carry,
       // including its round-the-head path if no such solution is available.
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 16; i++) {
         const center = tidy3(add(tidy3(p), lever));
-        const clear = port.clearClippers(world, heldShape, center);
+        const clear = preview.call(port, world, heldShape, center);
         if (dist(center, clear) <= CATCH_UP_ROOM_M) {
-          if (!i && !m.blocked) break; // No table obstruction or previous collision lag.
           if (dist(p, shoulder) <= arm && dist(p, curWristP) <= step) {
             if (i) kept = { ...kept, p, moved: true };
             break;

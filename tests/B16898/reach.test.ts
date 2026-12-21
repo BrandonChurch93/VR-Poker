@@ -11,12 +11,12 @@ import { handsSystem } from "../../src/hands/system";
 import { shoulderOf, SLEEVE } from "../../src/hands/sleeve";
 import { depthInHeld } from "../../src/hands/grips";
 import { shownCurls } from "../../src/hands/skeleton";
-import { dist,add,sub,rot,qConj,qMul } from "../../src/hands/math";
+import { dist,add,sub,rot,qConj,qMul,qNorm,qAngle } from "../../src/hands/math";
 import { tableSystem, makeThing, keepOut, headsOf, kindOf, radiusOf } from "../../src/scenes/table";
 
 const arm=SLEEVE.upperArmM+SLEEVE.forearmM, hz=config.clock.tickHz;
-const empty=()=>({raw:0,clay:0,step:0,freeRaw:0,freeClay:0,lean:0,leanStep:0,depth:0,shift:0,local:0,table:0,held:0,unsafe:0});
-const route=(kind:"clippers"|"tonic"|"keys",name:string)=>{
+const empty=()=>({raw:0,clay:0,step:0,freeRaw:0,freeClay:0,lean:0,leanStep:0,depth:0,shift:0,local:0,table:0,held:0,unsafe:0,rotation:0,sourceStep:0});
+const route=(kind:"clippers"|"tonic",name:string)=>{
   const ctx={clock:clockNumbers(),config,random:createRandom(898)};
   const w=emptyWorld(config,898,"live");
   const hands=handsSystem(tablePort),table=tableSystem();
@@ -33,7 +33,7 @@ const route=(kind:"clippers"|"tonic"|"keys",name:string)=>{
   const actor:HandSide=clip?"left":"right",free=clip?"right":"left";
   const rows:Record<string,ReturnType<typeof empty>>={},first:Record<string,unknown>={};
   let stage="idle",x=0,y=-.2,prev=false,takes=0,releases=0,firstRelease=-1,atUp=-1;
-  let closest=10,grip:number[]|null=null;
+  let closest=10,grip:number[]|null=null,prior:Vec3|null=null;
   const log=(phase:string,data:object)=>console.log("BOUND "+JSON.stringify({name,kind,phase,t:w.tick,stage,...data}));
   const phase=(label:string)=>{stage=label;log("phase",{x,y,actor,eye:w.hands.head.p,p:tool.p,holds:w.hands[actor].holds});};
   const step=(n=1)=>{
@@ -52,7 +52,10 @@ const route=(kind:"clippers"|"tonic"|"keys",name:string)=>{
       const shoulder=add(shoulderOf(actor),lean),other=add(shoulderOf(free),lean);
       const data={raw:dist(shoulder,raw.wrist.p),clay:dist(shoulder,h.wrist.p),step:dist(was,h.wrist.p),
         freeRaw:dist(other,input.hands[free].wrist.p),freeClay:dist(other,w.hands[free].wrist.p),
-        lean:Math.hypot(...lean),leanStep:dist(head,w.hands.head.p),depth:0,shift:0,local:0,table:0};
+        lean:Math.hypot(...lean),leanStep:dist(head,w.hands.head.p),depth:0,shift:0,local:0,table:0,
+        rotation:0,sourceStep:prior?dist(prior,raw.wrist.p):0};
+      prior=raw.wrist.p;
+      if(firstRelease>=0&&firstRelease+1===t)log("firstFree",{...data,wrist:h.wrist,tool:tool.p});
       if(holding&&h.gripBlend===1&&a.thing&&a.thingInHand){
         r.held++;
         const {p,q}=h.wrist,inv=qConj(q);
@@ -60,6 +63,7 @@ const route=(kind:"clippers"|"tonic"|"keys",name:string)=>{
         data.depth=depthInHeld(actor,shownCurls(h.pinch,h.curl),local,tablePort.shape(w,tool.id)!,false,a.around??0);
         data.shift=dist(tool.p,a.thing.p);
         data.local=dist(tool.p,add(p,rot(q,a.thingInHand.p)));
+        data.rotation=qAngle(qNorm(local.q),qNorm(a.thingInHand.q));
         const dims=kindOf(kind);
         const half=(dims.tips?Math.max(dims.size[0],dims.size[1]):dims.size[1])/2;
         data.table=dist(tool.p,keepOut(tool.p,half,radiusOf(tool),headsOf(w.men)));
@@ -70,7 +74,7 @@ const route=(kind:"clippers"|"tonic"|"keys",name:string)=>{
       if(stage!=="idle" && (Math.max(data.raw,data.clay,data.freeRaw,data.freeClay)>arm+.000003||
           data.depth>.004||data.shift>1e-5||data.table>1e-5||data.step>2.2/hz+.000003)){
         r.unsafe++;
-        first[stage]??={t,...data,p:tool.p,wrist:h.wrist,requested:raw.wrist,other:w.hands[free].wrist,head:w.hands.head.p,grip:a.thing,local:a.thingInHand};
+        first[stage]??={t,...data,p:tool.p,wrist:h.wrist,requested:raw.wrist,other:w.hands[free].wrist,head:w.hands.head.p,grip:a.thing,inHand:a.thingInHand};
       }
       w.tick++;
     }
@@ -98,8 +102,28 @@ const route=(kind:"clippers"|"tonic"|"keys",name:string)=>{
       point([name==="left"?.035:.05,config.seat.tableHeightM,.344],40);
       send({type:"wheel",shift:true,dy:100});step(75);
     }else{
+      if(name==="beside"){
+        phase("focus");
+        send({type:"key",code:"KeyE",down:true,focused:true});step(20);
+        assert(dist(w.hands.head.p,home)<.000003);key("KeyE",false,2);
+        phase("arrows");
+        const base=tool.p[1];
+        key("ArrowUp",true,1);key("ArrowUp",false,60);
+        const lifted=tool.p[1];
+        key("ArrowDown",true,1);key("ArrowDown",false,60);
+        log("keys",{base,lifted,lowered:tool.p[1]});
+        assert(lifted>base+.01&&lifted>tool.p[1]+.01);
+      }
       phase("open");key("KeyT",true,8);key("KeyT",false,18);
       move(.47,-.51,24);swap();button("up",9);
+      if(name==="beside"){
+        phase("beside");
+        const parked=tool.p;
+        point([.04,.76,.36],30);step(45);
+        log("parked",{delta:dist(parked,tool.p),other:w.hands[free].wrist,tool:tool.p});
+        assert.equal(m.active(),free);assert.equal(w.hands[free].holds,null);
+        assert.equal(w.hands[actor].holds,tool.id);
+      }
       move(-.96,.45,20);button("down",2);move(-.72,.95,20);button("up",8);
       swap();button("down",4);
       phase("aim");move(.54,.57,30);
@@ -119,15 +143,19 @@ const route=(kind:"clippers"|"tonic"|"keys",name:string)=>{
     assert.equal(tool.where,"table");
     assert(dist(w.hands.head.p,home)<.000003);
     assert(firstRelease>=atUp);
+    assert.equal(firstRelease-atUp,15);
     if(!clip)assert(closest<.4);
+    if(!clip&&name!=="short")assert(closest<.25&&rows.lean.lean>.42);
     for(const [label,r] of Object.entries(rows)){
       if(label==="idle")continue;
       assert(r.lean<=MOUSE_LEAN.mostM+.000003&&r.leanStep<=MOUSE_LEAN.mPerSecond/hz+.000003);
       assert(r.depth<=.004&&r.shift<=1e-5&&r.local<=1e-5&&r.table<=1e-5,label+" grip");
       assert(Math.max(r.clay,r.raw,r.freeClay,r.freeRaw)<=arm+.000003,label+" reach");
       assert(r.step<=2.2/hz+.000003,label+" step");
+      assert(r.sourceStep<=2.2/hz+.000003,label+" source step");
+      assert(r.rotation<.00001,label+" rotation");
     }
   }finally{log("summary",{takes,releases,firstRelease,atUp,closest,grip,rows,first,p:tool.p,q:tool.q,where:tool.where});}
 };
 for(const name of ["left","offset"])it("turned clipper placement "+name,()=>route("clippers",name),30000);
-for(const name of ["short","long","keyboard"])it("tonic hold "+name,()=>route("tonic",name),30000);
+for(const name of ["short","long","keyboard","beside"])it("tonic hold "+name,()=>route("tonic",name),30000);
