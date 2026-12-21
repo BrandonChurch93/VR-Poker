@@ -1,0 +1,14 @@
+{"event":"address Enter","start":1797846157089}
+{"event":"How to play","ref":"ref_68","start":1797846174362}
+{"event":"scroll to Help and headset","dy":1250,"end":1797846181682}
+{"event":"guideW.jpg","start":1797846184405,"end":1797846184482}
+{"event":"Close","ref":"ref_78"}
+{"event":"Sit down","ref":"ref_66","start":1797846190417,"end":1797846194944}
+{"event":"seatW.jpg","start":1797846209439,"end":1797846209513}
+{"event":"w","start":1797846212262,"end":1797846212283}
+{"event":"watchW.jpg","start":1797846225635,"end":1797846225717}
+{"event":"click dial once","screenshotX":889,"screenshotY":548,"start":1797846240348,"end":1797846253090}
+{"event":"post click sample","start":1797846266206,"end":1797846266347}
+{"event":"later sample","start":1797846271738,"end":1797846271814}
+{"event":"finalW.jpg","start":1797846281447,"end":1797846281534}
+{"event":"Ctrl+W private tab","start":1797846284222,"end":1797846284239,"windowAbsentAfter":true}
