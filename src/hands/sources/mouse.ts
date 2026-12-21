@@ -62,6 +62,8 @@ export const mouseTakesKey = (world: Readonly<World>, code: string, focused: boo
 interface Phase {
   to?: HandPose;
   ticks: number;
+  /** Carried by the final phase so replacing the gesture drops its stamp. */
+  keyboardKnockStep?: number;
   holds?: string | null;
   quarterFist?: string;
   intoFan?: string;
@@ -6077,7 +6079,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       ...way,
       { ticks: ticks(0.05) },
       { to: into, ticks: ticks(0.08), ease: "in" },
-      { to: over, ticks: ticks(0.16), ease: "out", lift: 0.004 },
+      { to: over, ticks: ticks(0.16), ease: "out", lift: 0.004,
+        ...(world.mode === "live" ? { keyboardKnockStep: world.game.stepNumber } : {}) },
     ]);
   };
   /** The watch is up before him and the right hand is free to press it. */
@@ -8024,12 +8027,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // of a reach, a laying or a stroke. A latched grip (Tab or blur) is NOT a release.
     const releasing = h.holds !== null && (h.upWaiting || h.sendTo !== null || h.stroke !== null || h.line.some(p => p.holds === null));
     const quarterFist = h.line[0]?.quarterFist;
+    const keyboardKnockStep = h.line.at(-1)?.keyboardKnockStep;
     const liftStack = h.stackPress && h.tookTurn !== null && h.mode === "reach" ? h.holds : null;
     // Read the actual queued grip, not the pointer. Up, cancel and a lost target clear this line.
     const pendingPickup = s.button && s.buttonHand === side && h.holds === null && h.mode === "reach" &&
       h.line[h.line.length - 1]?.then === "carry" ? h.line.find(p => typeof p.holds === "string")?.holds : null;
     return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl),
       ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(pendingPickup ? { pendingPickup } : {}),
+      ...(keyboardKnockStep !== undefined ? { keyboardKnockStep } : {}),
       ...(h.lowKeys && h.lowKeys === h.holds ? { keyContact: s.ringArm === side ? "ring" as const : "hold" as const } :
         h.lowKeys && h.holds === null && h.line[0]?.holds === null && h.lineTick === 1 ? { keyContact: "open" as const } : {}),
       ...(liftStack ? { liftStack } : {}), ...(quarterFist && quarterFist === h.holds ? { quarterFist } : {}), ...(releasing ? { releasing: true } : {}), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}), ...(h.intoFan ? { intoFan: h.intoFan } : {}) };

@@ -106,7 +106,18 @@ export const movesSystem = (port: TablePort): System => {
 
     // A knock commits on the tick the hand comes up again from a strike on bare felt or rail (system.ts tells
     // which strikes are the player's knock): a hand that stays down, closes, takes a thing or touches a card sent none.
-    if (more.knockMoves.length > 0) out.push({ do: "knock" });
+    if (more.knockMoves.length > 0) {
+      // A keyboard knock can travel across a decision boundary. Keep the physical
+      // strike and lift, but don't check or keep all five for a later prompt.
+      const { pending, view, stepNumber } = world.game;
+      const canDecide = pending?.actor === "You" &&
+        (pending.what === "draw" || (pending.what === "turn" && view?.toCallStacks === 0));
+      if (!canDecide || more.knockMoves.some(({ side, struckAt }) => {
+        const strike = more[side].strike;
+        const from = strike?.tick === struckAt ? strike.keyboardKnockStep : undefined;
+        return from === undefined || from === stepNumber;
+      })) out.push({ do: "knock" });
+    }
 
     const past = port.pastTheLine(world);
     const cards = port.playerCards(world);

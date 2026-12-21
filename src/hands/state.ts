@@ -105,6 +105,8 @@ export interface HandMore {
    */
   strike: {
     tick: number;
+    /** Preserve the originating keyboard decision until the hand lifts. */
+    keyboardKnockStep?: number;
     fist: boolean;
     surfaceY: number;
     on: string | null;
