@@ -153,9 +153,21 @@ it("paid tape play " + phase, () => {
   play=false;
   const start=w.tick;
   reach();
+  let hover: {from:number; until:number; gapM:number; stage?:string} | undefined;
   const down = (key:BoomKey) => {
     expect(keyUnder(w,side)).toBeNull();
-    move(keyPose(key,0),8);
+    if (phase==="deal" && key==="play") {
+      // The purchase exchange can outlast the nominal shuffle. Keep the
+      // last of the same eight downward samples for the actual deal.
+      const gapM=.075/8;
+      move(keyPose(key,gapM),7);
+      const from=w.tick;
+      wait(()=>w.game.view?.stage==="deal");
+      hover={from,until:w.tick,gapM,stage:w.game.view?.stage};
+      expect(touches).toEqual([]);
+      expect(keyUnder(w,side)).toBeNull();
+      move(keyPose(key,0),1);
+    } else move(keyPose(key,0),8);
     expect(keyUnder(w,side)).toEqual({key,thing:uid});
     step(5);
     move(keyPose(key,.075),8);
@@ -188,7 +200,7 @@ it("paid tape play " + phase, () => {
   const told=events.filter(e=>e.kind==="thing_done" && e.name.startsWith("use.boombox."));
   const sounds=w.sound.events.filter(e=>e.id.startsWith("tape.")).map(e=>({tick:e.tick,id:e.id,action:e.action,source:e.source}));
   const door=doorShareOf(w);
-  console.log("B15088",JSON.stringify({phase,uid,served,start,touches,heard,sent,told,changes,sounds,lines,atEnd,
+  console.log("B15088",JSON.stringify({phase,uid,served,start,hover,touches,heard,sent,told,changes,sounds,lines,atEnd,
     finish,door,live,checked,violations,paid,ledger,money,presses,pot,pushed:push.tick,end:end.tick,dollars:end.dollarsAfter}));
   expect(touches.map(t=>t.key)).toEqual(finish?["play",finish]:["play"]);
   expect(touches[0].stage).toBe(phase);
