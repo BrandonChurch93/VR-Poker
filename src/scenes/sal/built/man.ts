@@ -14,6 +14,7 @@ import { USES_LOOK } from "../../../shop/uses";
 import { cigarRootOf, cigarTipOf } from "./measure";
 import { carryCigar } from "./cigarcarry";
 import { deckCut } from "../../table/packet";
+import { kindOf } from "../../table/kinds";
 import dealRecord from "./record.seated.film.json";
 import { makeLinePlay } from "../../men/lineplay";
 import { makeCashReach } from "./cashreach";
@@ -2146,6 +2147,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // those targets. Carry the wrist in room space through a cut as well.
       const homeFromSip = Number.isFinite(homingCutAt) ? cutSipEase : null;
       const straight = !!base.stroke || !!homeFromSip;
+      // B16451: the one-card packet for Donnie (first idle step) and
+      // himself (first two) still leaves the hand across the tumbler from
+      // the first sip's approach. The straight segment clips the wall;
+      // waiting for contact means up to 45 mm of clearance in one step.
+      // Bow the empty reach on Sal's side of the segment in the horizontal
+      // plane only. Keep the same along-path share, height and keyed ends.
+      const idleAge = s.before?.action === "idle" ? (s.actionSince - s.before.since) / k : 0;
+      const packet = base.stroke?.route;
+      const aroundGlass = packet?.count === 1 && blendChain.length === 2 &&
+        (packet.seat === "Donnie" ? idleAge === 1 : packet.seat === "Sal" && (idleAge === 1 || idleAge === 2)) &&
+        !cutSipEase && !carryingCutSip && !s.cut && s.action === "sip" && now.name === "sal.action.sip.1" &&
+        now.step < SIP_GLASS_WINDOWS[now.name]!.grab && o.sipGuardByShare !== false &&
+        safeWorld.things?.list?.some(t => t.id === "glass.Sal" && t.where === "table" && t.data.on === "felt");
       // Each pose of a plain mix is kept out of the standing glass before it is mixed, as it is when it is
       // drawn alone: the mix then runs between poses that are clear of the glass, and the guard after the mix
       // has only what the way between them crosses. A sip's own poses reach for the glass and are left.
@@ -2282,7 +2296,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           const w = newest !== null && bi === 0 ? newest : seg.weight;
           if (straight) {
             root.updateMatrixWorld(true);
-            for (const arm of reachArms) if (arm.hand) arm.at.lerp(arm.hand.getWorldPosition(_v), w);
+            for (const arm of reachArms) if (arm.hand) {
+              arm.hand.getWorldPosition(_v);
+              if (aroundGlass && bi === 0 && arm === reachArms[0]) {
+                const dx = _v.x - arm.at.x, dz = _v.z - arm.at.z;
+                arm.at.lerp(_v, w);
+                // One half-diagonal of the glass footprint at mid-reach.
+                // The eased share has zero slope at both ends.
+                const bow = kindOf("glass").size[0] * Math.SQRT1_2 * 4 * w * (1 - w);
+                const scale = bow / (Math.hypot(dx, dz) || 1);
+                arm.at.x += dz * scale;
+                arm.at.z -= dx * scale;
+              } else arm.at.lerp(_v, w);
+            }
           }
           for (let i = 0; i < bones.length; i++) {
             const o = bones[i]!;
