@@ -1943,7 +1943,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const inHand = rear ? rear.p : rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p));
     if (!(len(inHand) > 1e-6)) return null;
     // (a bottle keeps the turn it is carried or tipped with: BROUGHT_STANDING)
-    const q = BROUGHT_STANDING.includes(shape.kind) ? base.q : tidyQ(qMul(qArc(norm(rot(base.q, inHand)), u), base.q));
+    // A rear grip's centre is not on its cutting axis. Point local +Z
+    // along the player's cursor, not the wrist-to-centre offset. Keep the
+    // same requested centre, shoulder limit, clearance and wrist easing.
+    const q = rear && now.gripBlend === 1
+      ? tidyQ(qMul(qArc(rot(qMul(base.q, rear.q), [0, 0, 1]), ray()), base.q))
+      : BROUGHT_STANDING.includes(shape.kind) ? base.q : tidyQ(qMul(qArc(norm(rot(base.q, inHand)), u), base.q));
     return { ...base, q, p: tidy3(onArm(side, sub(middle, rot(q, inHand)))) };
   };
   /**

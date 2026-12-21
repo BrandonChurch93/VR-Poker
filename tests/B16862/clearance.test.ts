@@ -20,7 +20,7 @@ import { add, rot, dist, sub, qConj, dot, norm, qMul, qAxis } from "../../src/ha
 import donnieHead from "../../src/scenes/donnie/built/head.json";
 import { SLEEVE, shoulderOf } from "../../src/hands/sleeve";
 import { MOUSE_LEAN } from "../../src/hands/sources/mouse";
-import { CLIPPERS_BLADE_M, CLIPPERS_FACE_M, CLIPPERS_HALF_EDGE_M, CLIPPERS_HALF_THICKNESS_M,
+import { newWorkMemory, worksHeard, CLIPPERS_BLADE_M, CLIPPERS_FACE_M, CLIPPERS_HALF_EDGE_M, CLIPPERS_HALF_THICKNESS_M,
   DONNIE_HEAD_NODE_Z_M, DONNIE_MULLET_BOX_M } from "../../src/shop/hears";
 import { hairAt } from "../../src/shop/clipzone";
 import { mouseHands, type MouseEvent } from "../../src/hands/sources/mouse";
@@ -74,7 +74,7 @@ for(const route of ["right","left"] as const)it.runIf(process.env.B16862_RECORD=
   }
   let sound=0,skin=0,minForward=1,minOut=1,maxPoseError=0,settled=0,clipStarted=false;
   let maxTransform=0,translated=0,free=0,maxFree=0,maxFinalDepth=0,tonicTicks=0;
-  let checked=false,falseEvents=0,centerOnly=0, maxStep=0;
+  let checked=false,falseEvents=0,centerOnly=0, maxStep=0,negative=0;
   let worstShift:object={},worstDepth:object={};
   const contacts:string[]=[];
   const step=(count=1)=>{
@@ -157,6 +157,21 @@ for(const route of ["right","left"] as const)it.runIf(process.env.B16862_RECORD=
           };
           const read=stats(solid);
           if(e.event.includes(".mullet.")?!(read.paint || read.box):!read.inside)falseEvents++;
+          // Unit-level counterfactual on a copy of a genuine contact tick.
+          // Preserve the centre held by hands but move the table row away.
+          // The marker must veto what the legacy centre test alone accepts.
+          const copy=structuredClone(w);
+          const moved=copy.things.list.find(t=>t.id===solid.id)!;
+          moved.p=add(moved.p,[0,1,0]);
+          const hears=()=>{
+            const mem=newWorkMemory();mem.on.add(solid.id);
+            return worksHeard(copy,undefined,mem,config).some(a=>a.item==="clippers" && a.kind==="cut");
+          };
+          const guarded=hears();
+          delete copy.hands.more[h].thingFrom!.clipperHandle;
+          const legacy=hears();
+          log("negative",{guarded,legacy});
+          assert(!guarded && legacy);negative++;
           contacts.push(e.event);
           log("contact",{e,shift,delta,p,wristEdge,depth,finalDepth,grip:stats(grip),drawn:stats(solid),hair:w.shop.hair});
         }
@@ -354,7 +369,7 @@ for(const route of ["right","left"] as const)it.runIf(process.env.B16862_RECORD=
       swap();button("up",10);
       move(-.96,.45,20);button("down",2);move(-.72,.95,20);button("up",8);
       swap();button("down",3);run(c,"","Donnie");
-      assert(w.shop.hair.donnieMulletCut && centerOnly>0 && falseEvents===0);
+      assert(w.shop.hair.donnieMulletCut && negative>0 && falseEvents===0);
       drop(c);
       const bottle=ready(1);grip(bottle);
       keyDown("KeyT",true,12);keyDown("KeyT",false,50);
@@ -363,9 +378,10 @@ for(const route of ["right","left"] as const)it.runIf(process.env.B16862_RECORD=
       assert(tonicTicks>100 && contacts.includes("use.clippers.mullet.donnie") && !w.shop.hair.donnieMulletCut);
     }
     assert(minForward>.94 && minOut>.4 && maxTransform<.00001);
+    assert(negative>0 && !falseEvents && maxPoseError<.00001 && maxStep<.05);
     assert(free>100 && maxFree<.00001);
     assert(skin<=config.hands.checks.skinDeepMm/1000);
     assert(maxFinalDepth<=config.hands.checks.skinDeepMm/1000);
-  }finally{log("end",{maxStep,checked,falseEvents,centerOnly,spent,settled,minForward,minOut,maxPoseError,skin,maxTransform,translated,free,maxFree,
+  }finally{log("end",{negative,maxStep,checked,falseEvents,centerOnly,spent,settled,minForward,minOut,maxPoseError,skin,maxTransform,translated,free,maxFree,
     maxFinalDepth,worstShift,worstDepth,contacts,tonicTicks,limit:config.hands.checks.skinDeepMm,...reading(),events:events()});}
 },125000);
