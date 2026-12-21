@@ -1610,9 +1610,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       clockOpened = false;
       reach.leave();
       jackets.clear();
-      // A suspended clock cannot spend a fade before the next seat resumes
-      // it. Close now and disconnect this seat's sources while already silent.
-      const frozen = audio.state === "suspended";
+      // Neither suspension nor external interruption can spend a fade before
+      // the next seat resumes. Close the old graph while already silent.
+      const frozen = audio.state === "suspended" || audio.state === "interrupted";
       const fade = frozen ? 0 : TUNING.stopFadeSeconds;
       ramp(master.gain, 0, fade);
       // Freeze the file position before silence clears the voices. Use the actual audio
