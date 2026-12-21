@@ -1,0 +1,65 @@
+0400f69da12acf40f970f99134dcc52422129481
+28bc8fad31072b95219619fdf1d7b2ce1660be57
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 17294636   8220796  68% /
+Mon Dec 21 00:49:51 UTC 2026
+
+ RUN  v4.1.12 /home/user/workspace/grips-b15030
+
+stdout | tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > a flare after a camera: the made-up player's hand on its side takes it inside the arm and the lean (the hand across is printed)
+a flare after a camera by the made-up right hand (bound and lean on): it lay at (0.352, 0.019, 0.860) (floor); held 323 of 400 ticks; wrist at most 0.558 m from the leaned shoulder (arm 0.56 m); eyes at most 0.350 m from the seat (lean at the most 0.35 m)
+  across: a flare after a camera by the made-up left hand (bound and lean on): it lay at (0.352, 0.019, 0.860) (floor); held 0 of 400 ticks; wrist at most 0.000 m from the leaned shoulder (arm 0.56 m); eyes at most 0.350 m from the seat (lean at the most 0.35 m)
+named {
+  first: [33m78[39m,
+  full: [33m317[39m,
+  pickup: [33m0.03393535307919457[39m,
+  skin: [33m0.001462730988373526[39m,
+  thumb: [33m0.0015463070542681354[39m,
+  bottom: [33m0[39m,
+  tips: [33m0.020774153707700534[39m,
+  wrist: [33m0.55802013756335[39m,
+  rise: [33m0.9756399[39m,
+  where: [32m'floor'[39m,
+  grip: [32m'pinch'[39m
+}
+fingers alone {
+  first: [33m80[39m,
+  full: [33m315[39m,
+  pickup: [33m0.03393535307919457[39m,
+  skin: [33m0.001462730988373526[39m,
+  thumb: [33m0.0015463070542681354[39m,
+  bottom: [33m0[39m,
+  tips: [33m0.02061803022204465[39m,
+  wrist: [33m0.55802013756335[39m,
+  rise: [33m0.9756399[39m,
+  where: [32m'floor'[39m,
+  grip: [32m'pinch'[39m
+}
+
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > the two floor places beside the chair are the middles of their strips, to the mm, and a boombox laid along either stands 10 mm clear of both sides
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > the first boombox: the mouse player's hand on its side takes it, the wrist on the arm (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > the first boombox: the made-up player's hand on its side takes it inside the arm and the lean (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > the second boombox: the mouse player's hand on its side takes it, the wrist on the arm (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > the second boombox: the made-up player's hand on its side takes it inside the arm and the lean (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > the third boombox: the mouse player's hand on its side takes it, the wrist on the arm (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > the third boombox: the made-up player's hand on its side takes it inside the arm and the lean (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > a flare after a camera: the mouse player's hand on its side takes it, the wrist on the arm (the hand across is printed)
+ ✓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > a flare after a camera: the made-up player's hand on its side takes it inside the arm and the lean (the hand across is printed) 8969ms
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > a camera after a camera: the mouse player's hand on its side takes it, the wrist on the arm (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > a camera after a camera: the made-up player's hand on its side takes it inside the arm and the lean (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > the third camera: the mouse player's hand on its side takes it, the wrist on the arm (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > the third camera: the made-up player's hand on its side takes it inside the arm and the lean (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > a lighter after a camera: the mouse player's hand on its side takes it, the wrist on the arm (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > a lighter after a camera: the made-up player's hand on its side takes it inside the arm and the lean (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > the first camera: the mouse player's hand on its side takes it, the wrist on the arm (the hand across is printed)
+ ↓ |unit| tests/shop.servedreach.test.ts > what Sal serves can be taken from the seat, the first thing and the ones after it (B9564, B9572) > the first camera: the made-up player's hand on its side takes it inside the arm and the lean (the hand across is printed)
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 16 skipped (17)
+   Start at  00:49:54
+   Duration  14.41s (transform 4.30s, setup 0ms, import 5.26s, tests 8.97s, environment 0ms)
+
+
+real	0m17.158s
+user	0m19.248s
+sys	0m1.347s
