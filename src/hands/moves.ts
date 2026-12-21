@@ -287,8 +287,11 @@ export const movesSystem = (port: TablePort): System => {
         r.upByHand = r.cardsHeldTick >= 0 && tick - r.cardsHeldTick <= commitTicks;
       }
       const laid = r.upByHand === true && cards.every((c) => c.onFelt && c.faceUp && c.atRest && c.heldBy === null);
-      // every card of his hand is up in his hands (a card lying on its own on his side, taken back from past the line, is not of the fan)
-      const turned = showing && held.length > 0 && cards.every((c) => c.heldBy !== null || !c.inFan) && turnedToAnyone;
+      // A single card taken back onto the player's side may stay put while he
+      // turns the rest. A flying card also left the fan, but hasn't settled.
+      const turned = showing && held.length > 0 && turnedToAnyone && cards.length === 5 && cards.every(c =>
+        c.heldBy === "left" || c.heldBy === "right" ||
+        (c.heldBy === null && c.inFan === false && c.onFelt === true && c.atRest === true && c.pastLine === false));
       // The game answers after the reader runs. An early turn of the wrist
       // consumes just that gesture: don't submit it every tick or when the
       // turn changes. A fresh show after withdrawal gets a full commit wait.
