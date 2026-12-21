@@ -121,7 +121,7 @@ export interface HandMore {
    */
   cardsTap: { tick: number; surfaceY: number; cards: { id: string; x: number; z: number }[] } | null;
   /** What the last whole step of this hand was given (the wrist is `real`): and whether that step left the hand exactly as it found it (`settled`). A tick that gives a settled, empty hand the same again changes nothing and is skipped. */
-  seen?: { pinch: number; curl: FiveFingers; holds?: string | null; solids: number; settled: boolean };
+  seen?: { pinch: number; curl: FiveFingers; holds?: string | null; solids: number; settled: boolean; cardByJoints?: boolean };
   /**
    * THE LAMP'S CHAIN IN THIS HAND (system.ts): the pull it has (TablePort.pulls, by id), the hand's turn as it holds
    * the handle upright in the grip, the real wrist's height and the handle's as it took it, the tick it took it and
