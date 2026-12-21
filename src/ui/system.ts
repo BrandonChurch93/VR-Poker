@@ -1464,6 +1464,18 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     cache.refusalUntilTick = -1;
   }
   const refusalTicks = Math.max(1, Math.round(3 * ctx.clock.tickHz));
+  const blocked = world.hands.more?.reader?.blockedPayment;
+  if (blocked && !turnPassed && !world.game.happenings.some(h => h.kind === "move_refused")) {
+    // Share the existing two-try threshold, but never cover or extend a
+    // live rules explanation (e.g. a short call needing another stack).
+    const tips = copy.world.blockedPayment;
+    cache.refusalCount += 1;
+    if (cache.refusalCount >= 2 &&
+        (tick >= cache.refusalUntilTick || cache.refusalText === tips.held || cache.refusalText === tips.moving)) {
+      cache.refusalText = tips[blocked];
+      cache.refusalUntilTick = tick + refusalTicks;
+    }
+  }
   for (const h of world.game.happenings) {
     if (h.kind !== "move_refused") continue;
     cache.refusalCount += 1;

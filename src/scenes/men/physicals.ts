@@ -4,6 +4,13 @@ import type { ManState, ShopSlice } from "../../core/world";
 import type { ManName, ThingDone } from "../../game/events";
 import { contactIds } from "./contactbeats";
 
+declare module "../../core/world" {
+  interface ManState {
+    /** Passive receipt, not a hand reservation. Saved for seeks. */
+    clipperCue?: { event: string; id: "G5.03" | "G5.07"; cue: number; hand: number; end?: number };
+  }
+}
+
 const physical: Readonly<Record<string, string>> = {
   ...contactIds,
   "use.camera.shot.vince": "G3.15",
@@ -85,6 +92,11 @@ export function notePeanut(s: ManState, e: ThingDone, hit: ShopSlice["peanutHit"
 
 export function notePhysical(s: ManState, man: ManName, e: ThingDone, tick: number, k: number, returning = false) {
   if (e.man !== man) return;
+  if (s.clipperCue && (e.name !== s.clipperCue.event || e.happenedTick !== s.clipperCue.cue)) delete s.clipperCue;
+  const cut = man === "Donnie" && e.name === "use.clippers.mullet.donnie" ? "G5.03" :
+    man === "Sal" && e.name === "use.clippers.sides.sal" ? "G5.07" : null;
+  if (cut && !returning && e.hand > 0 && e.happenedTick != null && e.tick === e.happenedTick + 1 && !s.clipperCue)
+    s.clipperCue = { event: e.name, id: cut, cue: e.happenedTick, hand: e.hand };
   if (s.replies?.late && (s.replies.late.event !== e.name || s.replies.late.cue !== e.happenedTick)) delete s.replies.late;
   if (man === "Sal") {
     // The answer is drawn by Sal's normal action path. His words can come
