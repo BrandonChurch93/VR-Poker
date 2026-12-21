@@ -1,0 +1,19 @@
+Mon Dec 21 14:18:46 UTC 2026
+9211359232
+
+ RUN  v4.1.12 <checkout>
+
+stdout | tests/B16459/intake.test.ts > measures only the existing F1.01 control against the stock face fields, no eligibility
+F1.01 control only {"seconds":1.22,"from":0.03,"to":1.1,"bursts":1,"pulses":3,"levels":37,"opus":{"samples":58560,"lag":0,"pad":0,"correlation":0.9964736639303287,"deltaDb":-0.0056536210242043965},"mp3":{"samples":58799,"lag":0,"pad":239,"correlation":0.9970110810047123,"deltaDb":-0.4424826829790873}}
+
+ ✓ |unit| tests/B16459/intake.test.ts (15 tests) 1584ms
+   ✓ measures only the existing F1.01 control against the stock face fields, no eligibility  494ms
+   ✓ rejects pulse, envelope, sound bound, codec and lossless inconsistencies  1033ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  14:18:48
+   Duration  2.36s (transform 484ms, setup 0ms, import 599ms, tests 1.58s, environment 0ms)
+
+exit=0
+Mon Dec 21 14:18:50 UTC 2026
