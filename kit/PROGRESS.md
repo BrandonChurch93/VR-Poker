@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1181, Dec 21, 9:59 PM MT. Decision needed: None. Four new pictures and a private video show all five cards returning for free after the throw at Sal, then a knock to check. The pot stayed at $40, the player kept $190, and the throw did not cost a turn. The whole-hand preview is older. The [public table](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) is not this private build. 19 sound entries are open. Listening and physical Quest 3 UNKNOWN. ElevenLabs 25,538/26,400, no new debit. Dec 28 to Jan 4 is a conditional review window, not a release date. Later work is recorded separately.
+
 Status 1180, Dec 21, 8:54 PM MT. Decision needed: None. All five cards came back after a throw at Sal. The turn and $40 pot stayed put and the next knock checked for $0. Four new private pictures and two earlier clips attached. [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) is the earlier public build. Listening and physical Quest 3 UNKNOWN. ElevenLabs 25,538/26,400, no new charge. Dec 28 to Jan 4 is a conditional review window, not a release promise. Results after delivery follow separately.
 
 Status 1179, Dec 21, 7:54 PM MT. Decision needed: None. Cancel before contact kept $200, one pink ball cost $10, and the next $10 was the ante. Both dart replays passed privately. 767 of 786 sound entries in place; the first F1.38 window conflicts with A7.10. Listening and physical Quest 3 UNKNOWN. [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) is the earlier public build. ElevenLabs 25,538/26,400, no new charge. Dec 28 to Jan 4 is conditional for review only.
@@ -98,6 +100,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1181: VR Poker - Working Look 3562 - Reaching for the cards, 3563 - The throw at Sal, 3564 - All five back before the knock, 3565 - Sal calls the check. SHA256 prefixes a6c3e56ace29, 3f85b70723c4, c9040e41c09a, c019f863bd86. VR Poker - Table Test 51 - Five cards at Sal and a knock to check - 1280x720 (10.667 s, 320 frames, AAC stereo at 48 kHz); VR Poker - Preview 01 - One Whole Hand - 1280x720 (earlier). Next look 3566. Keep upstream and delivery digests distinct.
+
 - 1180: VR Poker - Working Look 3558 - Aiming at Sal, 3559 - Cards in flight, 3560 - Five back on the felt, 3561 - Sal answers the throw. SHA256 prefixes 2ca348ad3c49, 9a1280d0d71f, 41dfa4fd3775, 72fc46062114. Also attached VR Poker - Cassette sounds off and on and VR Poker - Preview 01 - One Whole Hand. Both older. B17484/status1180; next Look 3562.
 
 - 1179: attached VR Poker - Working Look 3554 - House card in hand, 3555 - Canceling before contact, 3556 - Sal delivers the pink ball, 3557 - Donnie asks for the ball. Four private 960x540 stills, SHA256 prefixes 9f40fb248a2b, 22388102a2e4, c704c33c674d and 974f0e8cf163. Also attached the earlier VR Poker - Cassette sounds off and on and VR Poker - Preview 01 - One Whole Hand. Not a public update.
@@ -140,13 +144,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 9:35 PM MT
+- Tick: Dec 21, 2026, 10:08 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 369 h 06 min (open); phase 4 369 h 06 min (open); phase 5 369 h 06 min (open); phase 6 144 h 21 min (open); phase 7 144 h 21 min (open).
-- Last status: Dec 21, 2026, 8:54 PM MT, 41 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 369 h 39 min (open); phase 4 369 h 39 min (open); phase 5 369 h 39 min (open); phase 6 144 h 54 min (open); phase 7 144 h 54 min (open).
+- Last status: Dec 21, 2026, 9:59 PM MT, 9 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -237,6 +241,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 21 after 1181. Private B17607 ends the old extinguisher hiss on transfer, keeps only the current gesture URL active during recovery and leaves the protected speech window in place. Do not count the direct signal test as final mix or listening approval. The shipped script projection now omits the cap approval wording. Recheck actual output. 767/786 sound entries, 19 open per B17427: four review, five timing, four missing, three rejected, two dependent and one waiting. Zero ready to install from that review. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): 861 closed, 515 eleven_v4 and 346 effects, 25,538/26,400. No row 862. B17311 stays shut, no automatic paid work, no retry or claim use.
 
 - Dec 21, after 1180. B17560 J1 seed 3: Donnie's D2.31 began at tick 35324 while his "Anyway" (D3.01) still ran to 35333. The overlap was nine 60 Hz ticks. J2: 244 simulated hands, 7,967 starts, no same-speaker overlap, missing line, bump or rules fault. 69 different-speaker cuts, 70 omitted nudges, two other interruptions. No new voice take. B17568 and B17574: 240 scheduled plus four keys hands, 565 distinct spoken lines, 70 repeated inside 150 s on 1,943 occasions, all level 1. Not 240 total. No listening inference.
 - B17575 frozen recovery receipt SHA256 25d514e7a444fe7548458982d4071bca588bb1a7bfe08e356290a49579a54f84. Reported 11 tests passed on three unchanged files after restoring the exact missing inputs. Seed 8, F1.45 read and started at 4695 without offset. The sip is still absent. No paid operations, open rows 19, 767/786 in place. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv) unchanged. B17311 closed. Do not retry, reuse a claim or create row 862.
@@ -478,6 +484,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- B17602 to B17612. Separate the ordinary payment motion marks from Vince's split 4+2 six-stack raise. Preserve the outcomes, identities, old marks and contact requirements. The difference in motion timing is not evidence that the hand clears the rail. Keep the six-stack failure and the earlier 61188 report separate from new observations. Check distinct carry, rail and draw changes together before promoting anything. No visual quality round or change to Tripo assets.
+
 - B17546, B17547, B17548, B17553, B17556, B17557, B17560 and B17568: keep live turn, contact, debit, refusal and arms-free checks. Use the moving fingertips for a knock and protect the same voice at a cut-in. Preserve the failing seeded same-tick test. Do not admit B17558, B17566 or B17569: through the glass, lost card contact or excessive rotation. Keep B17555 and B17565 separate from frozen evidence pending combined checks. B17579 independent regression only. No Sal change to main, public switch, approval or spend.
 
 - Dec 21 8:35 PM MT. B17528 J1: at 3946 the unmodified release ray misses both rectangles at mid-plane. Miss to the house edge 1.71 mm, to rankings 8.11 mm; this does NOT imply a nearest-centre rule. Replay identifies the house grip without moving, ranking on explicit aim, original stack on a paid-side regrip. First two leave one wager on tick 4019 and $190, last no wager and $200. Assert three exact outcomes, keep earlier checks. B17533 isolate the pre-Vince dry catalogue in the test only, keep a strict live-order refusal control. B17534 regenerate both sound action indexes and compare the changed references against source. No change to payment, order, ledger, models or game rules.
@@ -604,6 +612,9 @@ His words, with the date and where they came from: this chat, or the manager quo
 - Dec 15, 2026, 9:12 PM MT, Brandon in this chat: "I’m not sure why you stopped, I’ve switched you to Astra. If you were still working on quality, let’s pause that for just a moment. Let’s build the rest of the game. Once everything’s built, we’ll come back for a quality round. Go ahead and start now and don’t stop until you’re finished" This resumes the build. No cosmetic pass now.
 
 ## Probe results
+
+- 1181 private replay: five caption IDs (D1.105, D1.106, D1.107, C10.07, B1.03), 39 sources, three card contacts. Cards 3, 6, 10, 22, 14 returned at 2027, 2029, 2030, 2031, 2032. Player check at 2183 for $0. Sal, Vince, Donnie built, no fallback recorded. Two lobby still misses and 19 open parts remain. Attached movie SHA256 a67743a3d262a91603e3e2518153baa4bc64bc057f4dd8fed36e50908cb17410 is NOT upstream mux e3f0d113eabeb24c4398fac12741ccf0ac8d102727611971df0bb73e51b2ba7b. The 0.999813 decoded similarity in the returning receipt applies to that upstream measurement, not a new verification of the attached copy.
+- B17594 closed. J1: 96 passed, five failed, six skipped in 837.89 s. B3389 worker disposal EPIPE, missing extinguisher input and payment motion mismatches. J2: two failures at missing hand model fetch, not a shader verdict. J3 scoped strict TypeScript exit 0. Restored 18 exact public model files (54,271,385 bytes), not replacements for any of the men's heads. Retired 2,375 inactive, verified Vite SSR cache files; retained their hash list. Project capture space gate still applies.
 
 - Dec 21 after 1180: B17546 1/1, B17547 J3 4/4, B17548 2/2, B17553 1/1, B17556 10/10, B17557 4/4, B17560 J3 26/27, B17568 J1 24/24, J2 timeout, J3 scoped tsc exit 0. B17563: two identical text runs per seed, 1987 left with $840 (23 hands, 113766 ticks), 2 kept his keys (13, 66703), 3 lost his keys (18, 96096). Original six reports preserved. The sparse checkout HEAD printed in the record is not the private build identity.
 
@@ -1058,6 +1069,10 @@ none
 
 ## Running jobs
 
+- Dec 21, 10:08 PM MT. B17594 closed. B17612, private b06081c4: J1 room.shaders rough/film est 5/10 min; J2 focused sound recovery, extinguisher pair/interruptions and loss ownership est 8/16 min; J3 pinned integration type and input check est 6/12 min. Keep large memory users apart. These are scoped join checks, not a second start of the B17470 roster.
+
+- Dec 21 9:49 PM MT. B17552 J3 ended at 9:39:30, exit 1, 14 passed of 16 then unexpected worker exit. No fourth start, neither of the last two tests proved. B17580 J1 3/3, J2 14/14, J3 TS5112, stopped. B17581, B17582 closed. B17594 private integration from 0cb80279de81: J1 single-worker new recovery/bindings/deal/payment and Donnie loss checks est 12/24 minutes; J2 room.shaders est 5/10 min; J3 scoped tsc incl. new tests with explicit config est 5/10 min. Keep memory-heavy runs apart. No duplicate roster starts.
+
 - Dec 21 9:35 PM MT. Lead B17552 J3 command 25629 started 9:27:19 PM, stop by 9:51:55, seed 3 reached end 101100 ticks. B17563, B17564, B17568 and B17574 closed with evidence as noted. Next B17580 drum join check J1 3/6 minutes, J2 targeted playback 5/10 minutes, J3 scoped types and idle return 5/10 minutes. B17581 verified build labels J1 2/4 min evidence and guard, J2 3/6 min replay, J3 3/6 min independent negative. B17582 320-frame sound join after B17538 with B17541 only, J1 1/2 min compare traces, J2 1/2 min package, J3 2/4 min decode. No fourth starts.
 
 - Dec 21, 8:49 PM MT. B17544 J2 finished 37.58 s. B17546 J1 started 8:48:56, command 45915, serial slot until 8:56:56 max. B17548 distinct 4764 seat fallback, J1 exact drawn and bare swap layers 2/4 min; J2 implementation and moving-pose contacts 4/8 min, J3 controls 5/10 min if needed. B17547 after J1, then B17544 J3 paired lean/rail. B17549 exact portrait-file identity J1 1/2 min; J2 unchanged join check with 3 actual portrait files 2/4 min. No automatic retries.
@@ -1209,6 +1224,10 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 21, 10:08 PM MT, nine plus lead. B17600 build_suite_operator through 11:55 PM, frozen nights then residual unit rows; B17601 voice_hearing_engineer gestures 1 to 20; B17589 face_handoff_engineer browser 21 to 34 through 11:25; B17606 gesture_pulse_engineer gestures 21 to 40 through 11:55; B17605 guide_recovery_engineer packed projection and visitor PCM through 11:53; B17608 joint_runtime_verifier Sal deck pickup through midnight; B17609 fan_integration_verifier stereo extinguisher replay through 11:40; B17610 audio_join_verifier Vince 4+2 split through 12:01 AM; B17611 voice_package_engineer ordinary reserve checks through 12:02 AM. Frozen unit 45 and 46 held. No paid calls, no duplicate roster starts. 20 min heartbeat, 120 min per assignment, three jobs at most, hard limit twice estimate.
+
+- Dec 21, 9:49 PM MT. Nine agents plus lead. B17532 036 to 050 through 10:08; B17527 025 to 035 stops work by 9:51:29 then B17576 through 11:19; B17539 gestures through 10:27; B17545 browser 1 to 20 through 10:12:30; B17589 browser 21 to 34 through 11:25; B17585 through 11:08, B17588 through 11:14, B17591 through 11:09. B17592 delivered. B17593 F1.41 runtime identity and fail-closed check 5/10, 10/20, 12/24 min, ends by 11:25. Heartbeat every 20 minutes, all MT. Private only, no sends, buys or deployments.
 
 - Dec 21 9:35 PM MT, nine workers plus lead. Frozen B17470 only for roster. B17532 operator 036 to 050 only through 10:08; 020–023 done and 024 all started, last boombox interrupted, not assigned again. B17527 operator 025–035 through 10:10 and B17576 near-rail through 11:19. B17536 followup B17575 closed, B17577 exclusive 051–052 J2 20/40 min from 9:35, no duplicates. B17539 gestures to 10:27. B17545 browser hearing to 10:12:30. B17538 picture through 9:54:47. B17578 Donnie lean J1 to 9:57. B17571 Donnie/Sal interference through 11:08. B17579 glass-distance regression through 10:58. Heartbeats every 20 minutes, individual job limits apply first. No jobs with buying or publishing permission.
 
@@ -1405,6 +1424,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 21, 10:08 PM MT. Journal parent [4ec57b42](https://github.com/BrandonChurch93/VR-Poker/commit/4ec57b42561128f039d71ddd47db17fc7063e31e) confirmed. Private b06081c4d16582a5baa5ac0037156fc1d86d30d3, tree 5d8a9b111ef1adf845dbedb28e1024a23f551f6b from 0cb80279de816f961194b336638b49fcc8bfec5f; incremental bundle verified, SHA256 4568ff0acd9e67804967d5c3e64c080a880190aa9d2d40d3823bd6ba590a17c0. Use B17607-from17470 for workers on e5eb3d0c, not the parent-only delta. No game or Sal join to main, no redeploy.
+
 - Dec 21 9:35 PM MT. Confirmed [main d6a4bb9f](https://github.com/BrandonChurch93/VR-Poker/commit/d6a4bb9fb15102ab86bb173402e377e020cace2c) before journal 1180. Private chain from a5ee03bb: 0d1b4be9, e633a584, db476abe, 3e185b43, ee11e3bda2013467d1b1036d70138ab2eabdcd81, d21d5a83, ea591464, 2f1bf4905726532e2e0643375024482785b8556a. Private index tree c110f50d7670a701e3b5e4cf17836ccd57e117d4; 736 checked source, manifest, config and tool paths match the index. No game release.
 
 - Dec 21, 8:47 PM MT. B17530 private a5ee03bb7f159a4197d34f008913d1763862efa3 after d7742764, tree ebbd963795ed2820fde320221ca2efd0fcb2a4d4, one test file, bundle SHA256 8a0ed332d1700b332cb697820fbf5e130dec052598e9bf8f75e158cc5e45c855 verified. No remote update.
@@ -1482,6 +1503,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- Dec 21, 1181 delivered once at 9:59:35 PM MT, six attachments. No extra notification in quiet hours. Next due 10:59:35 PM MT. Detached manifest 862a7e15, 14 configured keys and 15 file checks passed, lead clock read again at 10:08. W B16821-safe journal, C B16993 sparse private integration, D B17484 receipts under /run/vrp-B14590-2000/out. Source D/lead.sh from C for private index only. No recovery writes to the damaged checkout, no original reference in a tool. Preserve archived proofs and differing 37, 39, 41.
 
 - Dec 21: 1180 delivered at 8:54:40 PM MT, six attachments. No notification needed in quiet hours. On resumption 14 configured keys, 15 hashes on detached 862a7e15 and clock checked, 0/36 quality. W=B16821-safe for journal and clock, C=B16993 for private game, D=B17484 for logs, under /run/vrp-B14590-2000/out. Source D/lead.sh only from C for the private index. Next scheduled 1181 9:54:40 PM MT. Preserve Table Tests 37,39,41 and the archived proofs, never move an approved original into a tool.
 
