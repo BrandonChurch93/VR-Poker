@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1192, Dec 22, 9:08 AM MT. Decision needed: None. Delivered Working Looks 3603 and 3604, Table Test 52 and Preview 01. B18576: opening the house card while the men were talking did not place an order. B18586 found that a late audio update could start Sal's words after he had been interrupted. The private fix passed the focused checks, not yet a joined browser pass. The other hand can press Play and Eject on the held boombox; Stop missed. 1,821 of 1,840 parts, 767 of 786 sounds. Nineteen remain on hold. Corrected unused count for the private bank: 129 charged rows, 4,233 credits. No new spend. Quality work still deferred. The Dec 28 to Jan 4 window is conditional for a playable review, not a release.
+
 Status 1191, Dec 22, 8:02 AM MT. Decision needed: None. Delivered Working Looks 3600 to 3602 and both finished previews. MEASURED: a private Chromium run with two eject/play cycles on the bought boombox, six fresh attacks and no repeats after switching tabs. The player's sleeve overlaps the door. Separate physics checks: each man caught a $50 roll, a miss returned intact, the $800 total held and play continued. Eleven recorded-mix assertions failed and are still open. The public build is earlier. No new charge, 767 of 786 sound entries built. STATED conditional playable review Dec 28 to Jan 4, not a release. Physical Quest and listening UNKNOWN. Next report due 9:02:46 AM MT.
 
 Status 1190, Dec 22, 7:02 AM MT. Decision needed: None. Four new working looks, Table Test 52 and Preview 01. MEASURED on private Chromium rehearsal 2b24932b: Sal continued the same line after a real tab switch; Donnie's kings beat the player's fives and hand two accepted the ante and call. Separate leave and sit loop returned to silence between visits. No public update, no paid call. Still open: sound holds, gameplay integration and physical Quest 3 checks. STATED conditional playable review Dec 28 to Jan 4, not a release date. Next scheduled report 8:02:13 AM MT.
@@ -120,6 +122,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1192: VR Poker - Working Look 3603 - House rules at the table and 3604 - The reply. Private B18576, 475a8cde, JPEG SHA256 prefixes 64894a89 and ce676889. Also attached VR Poker - Table Test 52 - Clippers and hair tonic - 1280x720 and VR Poker - Preview 01 - One Whole Hand - 1280x720. Both earlier videos, not recordings of the new audio correction. Next number 3605.
+
 - 1191: VR Poker - Working Look 3600 - Choosing the boombox, 3601 - After pressing Eject, 3602 - Playing the tape again. Private B18518 on dd43e5f3, 1280x720 PNGs, SHA256 prefixes bff7cd621630, 8a6c3c90afd6, 503c4ecdb5ec. Earlier VR Poker - Table Test 52 - Clippers and hair tonic - 1280x720 and VR Poker - Preview 01 - One Whole Hand - 1280x720. Next look 3603.
 
 - 1190: VR Poker - Working Look 3596 - Back at the draw, 3597 - Donnie wins with kings (B18466), 3598 - Leaving from the watch and 3599 - Sitting back down (B18459). Both visits on 2b24932b, not the newest private tip. VR Poker - Table Test 52 - Clippers and hair tonic - 1280x720 and VR Poker - Preview 01 - One Whole Hand - 1280x720 are earlier previews. Next look 3600.
@@ -184,13 +188,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 22, 2026, 8:04 AM MT
+- Tick: Dec 22, 2026, 9:09 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 379 h 34 min (open); phase 4 379 h 34 min (open); phase 5 379 h 34 min (open); phase 6 154 h 50 min (open); phase 7 154 h 50 min (open).
-- Last status: Dec 22, 2026, 8:02 AM MT, 1 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 380 h 39 min (open); phase 4 380 h 39 min (open); phase 5 380 h 39 min (open); phase 6 155 h 55 min (open); phase 7 155 h 55 min (open).
+- Last status: Dec 22, 2026, 9:08 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -297,6 +301,9 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- 1192: The paid ledger is unchanged: 861 closed calls, 860 charged; 515 V4 voice rows (16,995), 346 effect rows (8,543). Total 25,538 of 26,400, leaving 862 including 400 protected. The lower guard still applies. The earlier count 136/4,293 does not describe the private manifest. F1.10, .14, .42 and .43 account for 27. The cassette load contains all three takes 857 to 859 at 11 each, not just a master with a different name. Counting the actual contributing calls once gives 129/4,233 unused. No ledger edit. B17311 remains a stopped claim, no paid continuation, replay, reset or row 862.
+- B18584: 777 items checked, 68 mutations blocked, all 19 holds retained. J2 passed 13/13, including 21,600 ticks; restoring one file did not change the mouth. B18586: delayed D4.02 could start at tick 3681, after the cut at 3648 and release at 3653. Focused worker checks 18/18 and strict type check; wider 78/86 with seven timeouts and one fixture mismatch, not a full pass. B18592 current demand fixture passed the two selected checks on both versions. B18590 distinguishes historical buying status from actual use. No new voice or effect admitted. Listening and a physical Quest run remain unverified.
 
 - 1191: Recomputed all 861 running totals from [the ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv). 860 charged, 515 eleven_v4 rows 16,995 credits and 346 effects 8,543, total 25,538 of 26,400. Prior not-kept count 136 charges, 4,293. Remaining 862 including 400 protected. No calls or retries. The 19 still open are inventory entries, not 19 payable calls. B18518 matched 309 native starts including 33 spoken starts, no replay on return. B18540 live tests 92/92, type clean, B18205 pass; B18012 red, 11 differences. Not a listening judgment.
 
@@ -893,6 +900,8 @@ none
 
 ## Open items
 
+- Dec 22, 9:09 AM MT. Prove the late-line fix in Chromium on current sources and rerun the timed-out neighbors in isolation. Verify the offline music/hiss returns against actual live release times, not just old frame expectations. B18587: straight lifts into Stop intersect the gripping hand. Test a safe angled approach or move the grip; no extended reach or through-hand activation. B18584 final source check outstanding. Preserve unproven voice holds and the unconfirmed BN T4 stop. No local browser, build or render on the full root volume. Do not merge Sal before Look lock. Addendum 015 and the room shader test still apply to a join.
+
 - Dec 22, 8:03 AM MT. B18540 J3: six unexpected gap values, two radio returns and three age-zero seeks. Candidate not committed. B18541 J2 against that candidate gave felt hits at 249, 256, both codecs 1,440 frames to onset and no false hit on slow placement or off table. J3 archive could not read 46957f78 before execution; do not infer a successful committed-mixer test. Both jobs closed at three starts. B18542 candidate for reactions to interrupted lines passed focused checks but one original film assertion still failed, immediate stop 24169, seen 24170. B18518 supplemental check 18/19, tape.load.md not in the sparse projection. Do not declare the full suite or release clean.
 
 - Dec 22, 5:59 AM MT. B18413 motion harness omitted the listener seat. Both turn counts zero, so the test is not a pass even though 37 speech starts and four animated silent roles were counted. B18414 supplied J3 log starts with missing src/capture/desktopshutter.ts while verifying, not a pass on the refused-wake test. Distinguish an audio clock that keeps running from a suspended clock. B18416: recover all six historical byte reads before treating the mouth test as evidence. No relaxing a check or going back to retired heads.
@@ -1303,6 +1312,20 @@ none
 
 ## Running jobs
 
+- Dec 22, 9:10 AM MT. B18591 J2 metadata 4/4, Vitest banner then 124; J3 stopped at 124 before a full type result. No fourth start. B18587 J2 timed out; J3 bounded contact search 6/12m. B18584 J3 private hold check and snapshot 4/8m. B18594 staging and saving only the tested player and attribution files from private base 1158e888, 3/6m, followed by clean isolated playback. B18554 J2 absolute PCM comparison 8/16m; B18572 J3 neighbors still due. B18595 journal check and publication 2/4m. No new paid calls or GPU jobs.
+
+- Dec 22, 8:56 AM MT. B18591 lead integration from 1158e888. J1 verified B18586 fca11f17, B18590 fc44c6a3, preimages and application, 3/6m. J2 live recovery and offline attribution with negative fixtures 6/12m, J3 strict type and private delta 6/12m. B18587 J1 reported no clean press under the holding fist using normal lift. Compare on-key and lifted positions separately on J2. All 15 detached hashes and 14 file names verified. B18588 reported four purchase orders complete, B18590 returned. No media change, purchase, public update or GPU launch.
+
+- Dec 22, 8:55 AM MT. B18575 closed: J1 hover not settled, J2 settled reference, Play and idle/playing Eject each pressed once but Stop missed, J3 hover and 3 off-key positions cold, pose saved. B18587 lead: J1 detached pose geometry, clearance and ray check from J3 4/8m; J2 implement least necessary contact change, retest four physical inputs and misses 7/14m; J3 verify boundaries or diagnose 6/12m. Not another B18575 baseline. B18572 J3 neighbor and type gates still to run. B18554 J3 felt T249/256 both formats 1440 frames to onset, J2 independent speaker proof still pending; B18584 J1 777 items/68 negative cases, J2 13/13 including full 21600 ticks, J3 after review. No new payment, asset replacement, lead rendering, public implementation, or fourth attempt.
+
+- Dec 22, 8:45 AM MT. B18572 J2 ended red: Play and idle Eject contacted once (T3060/2786), Stop did not; no carrier motion. Existing shop contract: Eject opens the door and only dispatches use.boombox.stop if playing; no use.boombox.eject line exists. Keep the original red log. B18575 diagnostics J1 check actual free wrist, ray and candidate clearances, including Eject from playing, 5/10m, J2 implement safe return and clear contact 7/14m, J3 independent interaction negatives 7/14m. B18572 J3 neighboring inputs/strict compile after the change. B18554 J2+J3 as scheduled. B18573 ended after J2 catalog checks; B18574 includes both under private 1158e888f0609d7a36fc08de0ae414004348195a on 475a8cde, tree e5e026a78bbe7bbed568a39284e599283c41de38, bundle SHA256 83697f0b63722437b104435eb2b30116cd25875801b0fce46d63574c906d7a0c. No local browser, build, media export or provider work.
+
+- Dec 22, 8:40 AM MT. B18554 J2/3 as planned. B18572 lead (not a fourth baseline): implement held-deck mouse press on the free index. J1 geometry/interaction 5/10m, J2 contact, state, sound, bounds, holder and reversal 8/16m, J3 adjacent controls, type and pin 8/16m. B18573 lead integration of B18552/61 archived descriptions: J1 checked 7 returned files, archive 8f707ac8 and all 291 hashes, 89/89 exact Git source entries of 345 and 48/48 record-directory entries vs 475a8cde. J2 two suites 4/8m and J3 private receipt 3/6m. Metadata only, not a WAV check, change to approval, or call. B18574 lead two-print CLI integration with mixer 2a8686c3: J1 overlapped releases and J2 simultaneous, 6/12m each, J3 pin or investigate 5/10m. Lead disk below 5 GiB: no local build, browser or render.
+
+- Dec 22, 8:30 AM MT. B18555 J2 and J3 ended at their 14m cutoffs; J3 produced only hash header, no compile or suite result. No fourth start. B18556 J1 reviewed camera and deck source contracts and confirmed aim blob 50288fcd. J2 full camera with spatial asserts and real turns 7/14m, J3 neighboring checks 7/14m. B18560 lead application is integration, not a rerun of builder work. B18566 lead combined state pin and compatibility review 4/8m, J2 independent combined build in isolation 10/20m, J3 focused acceptance 8/16m. B18554 PCM comparison and B18552/61 description work remain; no generation, deploy or clean-checkout claims.
+
+- Dec 22, 8:09 AM MT. B18555 J2 typecheck flagged only the optional fire comparator (unshipped before copies and untyped JS). Keep the paired mode strict, type its callback and request only the unit project on J3. B18554 J2 independent decoded-length / PCM evidence and J3 cash integration, 8/16m each. B18556 camera sound origin J1 real UID snapshot through exposure 5/10m, J2 full hands and followups 7/14m, J3 adjacent tests and pin 7/14m. B18557 to B18561 use isolated machines only, J1 input and path 3/6m, J2 implementation and checks 8/16m, J3 verification 8/16m with the shorter hard deadline controlling. No lead render, browser, new media, spend or publication.
+
 - Dec 22, 8:03 AM MT. B18540 and B18541 ended. B18554 lead, J1 compare live and recorded position and source length from the existing traces 4/8m, J2 write independent sample-by-sample and handoff checks 8/16m, J3 check neighboring cases and proof including throw playback on the selected mixer 8/16m. B18555 lead integrate interruption with acting and recorded state; J1 boundary review 4/8m, J2 compile and exercise scheduled and immediate stops 7/14m, J3 adjacent tests, pin and send to isolated build 7/14m. B18528 and B18514 continue. Three starts maximum, no automatic spending, no local render or public update.
 
 - Dec 22, 7:53 AM MT. B18488 J3 verified 960 files, 50,599,149 bytes against preserved e053f38b; only redundant B17436-check cleared. B18524 J3 exit 0, 17 files, 227/227, 766 inputs matched before and after on dd43e5f3. B18530 J1 8/8, pin 45ed3954e5aa0949b658d6bdaa67256529701b7a, bundle SHA256 3214678b5348a6ce286a2541e40d59366d740ff4372257e7a90bd59d25f75a39. B18540 lead, J1 compare source reads and starting frames on the two-deck transition based on B18533 handoff 4/8m, J2 align clocks and check overlap 7/14m, J3 type, adjacent regressions and seal 8/16m. B18541 independent dry cash-on-felt proof from retained contacts, J1 map logged contacts 4/8m, J2 pinned mix onset control 6/12m, J3 seal 4/8m. B18514 and B18528 as previously logged. No new asks, audio generation, public page, GPU job or lead render.
@@ -1674,6 +1697,18 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 22, 9:10 AM MT. B18586, B18588 to B18590, B18592 and B18593 returned. B18588 saw the first-only G4.15 event in all four orderings, not yet audio proof. B18589 reported 123 in-memory checks, not a CLI suite. B18593 found 4,731 matching runtime paths and an isolated build volume. New private assignments: audio_join_verifier B18596 delayed playback 3/8/7m, wordless_catalog_engineer B18598 four listening candidates 4/7/5m, joint_runtime_verifier B18599 final hand and exit 4/8/7m, build_suite_operator B18600 G4.15 source starts 3/7/7m. Heartbeats by 9:29 MT, three starts each, twice each estimate cutoff, return by 9:46, 9:43, 9:48 and 9:44 respectively. No provider, cloud or GitHub writes by helpers.
+
+- Dec 22, 8:55 AM MT. B18576-83 returned. B18582 isolated event runner 18/18 orders, Vitest stopped at banner, no stock result. B18581 single mixed case with clippers stopped and flare still moving 90 ticks, simulated audio only. B18580 private metadata shows a distinction between whole assemblies and input takes (not a spend change). B18583 reproducible late sync after word cut, being fixed in B18586 audio_join_verifier 7/14m then 6/12m twice. B18588 build_suite_operator first-only G4.15 in both orders 3/6m, 6/12m twice; B18589 joint_runtime_verifier grips and comebacks 3/6m, 7/14m twice; B18590 clean_checkout_operator proposed offline tape.load attribution 4/8m, 7/14m, 5/10m. Four running, heartbeat 9:08 or 9:10, hard return 9:30 MT, three starts only. Keep detached copies, no paid/public/GPU actions. Reconfirmed 15 hashes, 14 configured picture names; clock 8:54 MT.
+
+- Dec 22, 8:45 AM MT. B18567 J3 returned; verified all five JPEG sizes and hashes against receipt 15578b05bc331d32ee1d669c0021aa4b8c94a8b699b928a31d6643ec4ff6ca56. Receipt: 108 requests, no recorded errors, 355 running native starts matched and 63 paired voice starts in private 475a8cde. No scheduled cut in that night, no listening or headset claim. New isolated tasks B18576 through B18579: J1 review 4/8m, J2 implementation or trace 8/16m, J3 check 8/16m, max three starts and 20m heartbeat, hard return 9:25 or earlier. No paid call, public action, source media change or original pictures.
+
+- Dec 22, 8:40 AM MT. B18562, 63, 64, 65, 66, 68, 69, 70 and 71 returned or inactive. B18567 clean_checkout_operator alone running (8:53 heartbeat, hard limit 9:08 MT). J2 STATED clean build and shaders for 475a8cde. J3 live visit in progress. B18569 release_visitor_engineer J3 ended red, three distinct initial conditions, zero click contacts/uses/sounds. Do not restart baseline. B18570 joint_runtime_verifier used an isolated loader; recheck CLI here. B18571 seven proposed historic notes only.
+
+- Dec 22, 8:30 AM MT. B18553, B18557-61 have returned. B18562 desktop held deck controls (clean_checkout_operator, 8:40 heartbeat, 9:00 limit), B18563 Sal puff action (wordless_catalog_engineer, 8:39, 8:58). B18564 build_suite_operator has returned a fake-audio tape/hiss motion check, B18565 joint_runtime_verifier returned a simultaneous draw pass but a staggered oracle failure, not a proved game issue. No agent retries requested. J1 review 3/6m, J2 and J3 8/16m each (desktop 9/18m), isolated, private, no provider calls.
+
+- Dec 22, 8:09 AM MT. B18543/46/48/50/51/52 closed. B18553 J3 real visit running, heartbeat by 8:21, stop 8:42. B18557 clean_checkout_operator desktop inspection pose and door visibility, B18558 build_suite_operator boombox physical controls to next deal from its real floor landing, B18559 joint_runtime_verifier concurrent cash and card return after loss of tracking, B18560 wordless_catalog_engineer held silent actions through the actual performance path, B18561 audio_join_verifier verified sound evidence input binding. Heartbeats by 8:27 AM MT, stop 8:43 or earlier. Three bounded starts a job, private only, send compact patches or test evidence, no public or paid actions.
 
 - Dec 22, 8:03 AM MT. B18543 clean_checkout_operator left-lean visibility, heartbeat 8:13 stop 8:35. B18546 face_handoff_engineer recorded interruption sampling and scheduling; B18548 wordless_catalog_engineer held timing on real play, heartbeat 8:17 stops 8:36/8:35. B18544 and B18547 joint_runtime_verifier closed. Rechecked B18547 trace: a 27-tick overlap of two grasps did not take back Vince's $50, one response B9.07; 90/90 scheduled, not listened. B18545 audio_join_verifier returned component evidence. B18549 build_suite_operator returned a static map, not a pass. Follow-ups B18550 fingertip purchase through deal, B18551 cash ownership regression, B18552 component resolver and B18553 release_visitor_engineer retained historical visit comparator. Heartbeats by 8:21, stops 8:40/8:38/8:38/8:42 MT or earlier as briefed. Private only.
 
@@ -2084,6 +2119,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- 1192: Checked main [ac99125b](https://github.com/BrandonChurch93/VR-Poker/commit/ac99125bf158d5a08425215d4e989d9dbb552fcd). Journal and clock only. Private build changes are not on the public page.
+
 - 1191: Checked main [fe86e6c8](https://github.com/BrandonChurch93/VR-Poker/commit/fe86e6c8494db9e40fedee82a243c851644db56f). Publish only the journal and clock. Leave the public page and implementation unchanged.
 
 - 1190: main parent [553905d1](https://github.com/BrandonChurch93/VR-Poker/commit/553905d1a2e348f083d1e62d77dcd9cd90221d27) checked Dec 22 7:03 MT. Journal and clock only; game implementation stays on the private chain.
@@ -2201,6 +2238,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- Dec 22, 9:10 AM MT. Status 1192 delivered once, recorded at 9:08:54.951 AM MT, then ordinary tick. Detached manifest 862a7e15, 15 hashes and all 14 configured names checked. Private B18574 1158e888f0609d7a36fc08de0ae414004348195a, parent 475a8cde, bundle 83697f0b. Keep the detached reference copy, private index, pinned trees and recordings. Next status due 10:08:55 AM MT. Continue the interrupted speech, cassette control and recording work without waiting for the status.
 
 - Dec 22, 8:03 AM MT. Status 1191 delivered once, then recorded at 8:02:46.700 AM MT. Checked detached 862a7e15, every hash and 14 names, read the standing rules and journal. Private chain since 1190: B18490 ea52eae3 print grip, B18521 2e30fbac deck handoff, B18529 dd43e5f3 player regressions, B18530 45ed3954 sound records, B18541 a3abea22ad390b01290b2e63935bb00e40cb28ec cash tests only. Latest private tree 5b692ed4176ea2c6c232538cfd2c6a1ca0dfbdc0; verified 75,370-byte bundle SHA256 a06a04126579bc0df6ffa05488765fc10cc69d087ebf4e78a4cf30621d7d6beb. Working mixer 2a8686c3 not part of that commit. No Look lock, main join, new deployment or paid action.
 
