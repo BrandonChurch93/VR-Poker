@@ -152,13 +152,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 22, 2026, 12:12 AM MT
+- Tick: Dec 22, 2026, 12:51 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 371 h 43 min (open); phase 4 371 h 43 min (open); phase 5 371 h 43 min (open); phase 6 146 h 58 min (open); phase 7 146 h 58 min (open).
-- Last status: Dec 21, 2026, 11:59 PM MT, 12 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 372 h 22 min (open); phase 4 372 h 22 min (open); phase 5 372 h 22 min (open); phase 6 147 h 37 min (open); phase 7 147 h 37 min (open).
+- Last status: Dec 21, 2026, 11:59 PM MT, 52 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -249,6 +249,16 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 22, 12:51 AM MT. B17825/28/32 private only. Keep undelivered deals and shuffles off a stopped audio device, age them once the live draw returns (inclusive 15 ticks, strictly before sample end), cancel a begun sound that has expired during an observed interruption, and cover a late file arriving during suspension. Scoped type checks exit 0. B17832-J3 rechecked four targeted scripts; no pending starts frozen or before the first fresh sync, no stale double-play. No B17811 stack, no media/manifest/ledger changes. No new listening approval. No paid work. 767/786 sound entries still in place.
+
+- B17833 archive f74048a35c3329e2c87d50dbdeb5f39703f01e1ba42617b9eba95aed22166072. MEASURED by reading matrix.json, trusted 44.1 kHz, 494 observations across 24 cases. All nine age-16 events stayed silent and late once; all nine age-15 cases started once at tick 506 from 0.05 s, same buffer. Six decodes during suspension. Begun deal, riffle and overhand stopped at 36, 158, 119 ticks. Fifteen compound assertions failed: the synchronous rate getter at start read 1 rather than scheduled 1.5. The three previously begun stops read 1.5; early test cleanup prevents a natural-end verdict on the fresh starts. Not a native pass. No replay. B17839 is an independent live-play check.
+
+- B17840 supplied the original peanut hit receipt and six verified private-tree copies. The cuts have SHA256 prefixes 7ff19600dea09704 (013 §3.3 remake) and e82670ce9c128097. Both Opus/MP3 pairs match their tree objects. This does not establish sound by ear or a collision in play.
+
+- Dec 22 12:29 AM MT. B17764 closed after three starts. Received ac3d752defa499f88fe3c27807059fffa0b705516ffc36c83d959dbfeb5bc48b. The fresh natural search gave 38 nominees out of 5,000; 37 complete, one partial not repeated. No intact guarded F1.38 window observed; not an impossibility proof. B17797 read 3e278bd1ef1eebc0d32657b98942a77feb44462cc1a9e65ef756756b41c86b57 found no wrong aliases or accidental playback of four missing files. Holds unchanged. B17795 received adcf006c3d5c5df8859e7c6f38b336d8515ace7fee9de7a4dfe0f2c16e6c7355: the 85 ms watch cue can fall between 100 ms samples. This does not prove a native start for the old visit. B17796 will independently observe actual starts. B17789 interim: one keep-all knock at 5111 in the live desktop visitor (step 16 draw), offset 0, duration 0.55 s, not the earlier step 10 claim. No new media or paid action.
+
+- Dec 22, 12:23 AM MT. Re-read B17788 opening.json.gz, real trusted desktop on d05ea3f5 before the change, seed 718891, rough 640 by 360. One E1.01 decode 15, 3.990 seconds, offset 0 rate 1, starts audio 0.210667 tick 8; ends 4.210667. Caption samples first tick 8 at 2.437333, changed tick 74 at 18.480, absent tick 240 at 57.261333: observed span 54.824 s, removal 53.051 s after source end. These are observations of state in software graphics, not proof that each frame appeared on screen. Do not alter the take. New real comparison and watch.button read assigned separately. No buying or ledger change.
 
 - Dec 22, 12:12 AM MT. B17778 J3 on private 3fe5b1e4, real desktop, not stepped: E1.01 had a 3.99 s buffer, rate 1 and offset 0. Observed at tick 12 and absent by 25 with the caption still active through at least 238. No evidence the recording was truncated: the audio device clock had passed the scheduled end by 25. Master 0 and no sources at lobby 1027; four new room loops, radio and Donnie on return. Observed 41 of 42 play identities; watch.button at 93 is not identified by that observation. Do not call this a missed or heard click. B17790 J3 measured simulated starts, not native duration. Do not change takes or grace thresholds on that basis.
 - B17786 holds optional pack/loose retries while a voice is active. No word changes or paid activity. B17427 still has 19 open addresses (4 review, 5 fit, 4 missing, 3 rejected, 2 dependent, 1 waiting), none ready to install from that audit. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): 861 closed, 860 charged, 515 eleven_v4 and 346 effects. 25,538 of 26,400 includes 4,293 for 136 charged non-kept calls. 862 remain, 400 protected. B17311 stopped before the provider. No row 862, retry, fourth start, claim reuse, marker deletion or automatic paid continuation.
@@ -509,6 +519,10 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- B17831: keep the normal four-sample desktop setting. The one-sample trial reduced warm waits but increased the first voice-to-canvas gap and did not reliably improve control latency. B17835 remains an isolated CPU trial: do not change the baked portrait path, upload deadline or recording to compensate for software rendering. Keep B17829/30 and the toothpick trial off the joined line while physical misses and interruptions are open.
+
+- B17798/99. Instead of retrying the spent deck-lift or pinch approaches, isolate the source of the **relative** card slip and the earlier jacket contact respectively. Preserve the held branches. Require real source input and correct rigid transforms, not widened catches or waived numerical limits. B17800 retire only fully recoverable output copies after independent byte reconstruction. Keep the finished hand preview on persistent workspace storage.
+
 - B17755/56/68/75/82/86/87. Keep the flare's terminal contact in the room; retain both codecs and only runtime timing in the player. Reserve room for the ranking card and rising fan in both eyes. Carry late lighter and moving voice regressions. Gate optional retry at transfer, not just when queued. Honor the single new X press across the old K release. B17761/67 grip trial is a side branch, not part of the player.
 - B17791. A line and its caption are both present but elapsed time on a severely slow desktop diverges. Address presentation scheduling on the private live path. Real-time callbacks must keep the bounded fixed-step engine and one monotonic timeline. No jump over simulation ticks, no audio-derived game or picture timing, no change to playback pitch or rate, capture, manual steps or immersive input. Compare a real seated browser against the existing live visit, separately from deterministic tests.
 
@@ -649,6 +663,12 @@ His words, with the date and where they came from: this chat, or the manager quo
 
 ## Probe results
 
+- Dec 22 12:51 AM MT. Private snapshot b7d77747f72170675f45f1ab7653fcc043894add (tree 4ef2e6fb30c1a1d345324069af14f462f05120ad), after 99dbf7b4185ac2ece069d7e3048e70f72fd3ceaa and 1a5062186540f29b6605e7cee35691f7fe51bca7. B17832-J2 745 pins and J3 744 pins intact both ends, both exit 0. Full incremental transport 6c1e4fd6c9552b0583fa6e602fc418730632a05912f8271902e32026d893955f; from B17792 14245ecebf7f7deab93ce10a912feb542f5680f2 use 4a8f15f05bc986bbf85ef663691472cfd127468ca23cf7f3dfb64632edf41b8c. Source list 738 pins e4c45dcaa4f2dcd78605a42f72fe764263c8f78c68fb3cf9f766b78fcbe0721a. B17834 J1 produced 134 files/143.60 MB, site manifest 97fca862a950aeb20e14bcf3f2c542f418c0a64eb22686a1ba5ffda7fe62d8e4. Check the shader and visitor results separately.
+
+- Private, not adopted: B17829 patch 836d408b6481a9215096ca7a2a485b52bc3328510e66be72906cdd7377b9fb45; final 11/14, nine normal pours of 34.563–45.467 mL conserved, early Vince lift left a 764.411 mm reach, two sip fixtures inconclusive. B17830 b0aec2adaac8ea54e1fadf6ec4c37026c1be3e818998f181ef2b47d05d7dcf04 controlled glass route with 3.176 mm film reserve, nominal home and cancellation paths. Not wired in play. B17831 5df3307575ff051a6979e4ae85ab6bffeeb56940f57d43df3fcee5ccd180b7d0 got 7/8 vs 8/8 submitted segments through E1.06 but first voice to canvas went from 2.490 to 6.333 s. B17835 f813433bc2afbba41aab0e75d67aa7673e68b9fa95183bf201a8437b6a985806 Node-only prewarm, NOT a browser result. No production change from those tests.
+
+- Dec 22, 12:23 AM MT. B17791 83ce9a6df0631b521029584906af90abacbf1c0d (API 85d2f756); J1 scoped strict passed; J2 19/22. B17792 14245ecebf7f7deab93ce10a912feb542f5680f2 tree 68339ec2c6a4efc33855a132bfe2f32002e2d822 only restores the missing document base and real desktop listener helper in two fixtures. B17791 J3 same 4 files, 22/22 in 14.85 s, 746 pre/post pins, exit 0. One simulated 3.990 s start at zero, rate 1, caption at 198 and 1320 ms, gone 4074 ms (span 3876 ms). Not native evidence. All three starts consumed. Combined incremental bundle B17792-from17787.bundle SHA256 6c3e12d18b5bc3c2bf99cbe7a130f38bc894cfa84e90667a0ab8dee64d511d86 verified against d05ea3f5. Only the API changed in 738 source/build pins.
+
 - B17755 18/18, B17756 preserved 639 runtime timing members per codec and all four negative controls passed; B17768 2/2, B17775 4/4, B17782 5/5, B17786 23/23, B17787 4/4. These are focused checks on successive private snapshots, not a full suite. B17788 J1 and B17789 J2 clean detached stock builds on d05ea3f5, 24.5 and 27.1 s. B17789 verified 4,696 selected blobs and empty porcelain. Both stamps show SHA256 9fdc82341854e6766ed700f8852148e39e225d2563251935eab0ab741c2cf89b for index.html; 134 files, 953 Opus and 953 MP3 plus 1,278 timing files in 21 audio packs. A clean build does not certify playback, shaders or deployment.
 - B17778 J3 actual leave/return: archive 4b5cf9b4ca2a3bc891d5692e2c504f2991e192981720a39ac1e9578ba602e489. J2 emulator setup not a shader verdict. B17790 J2 lacked desktopListenerHead; J3 fake drawing and buffers with actual engine, loader path and player: 657 callbacks, up to 32 ticks between pictures, at most 4 per callback. 24/24 short starts at offset zero, 22 behind the fence, maximum age three. Resident pickup boundaries started once at 0/3/15, skipped once at 16/18/24/28. Archive 2d80fd30d6ed771e40afc10389242ff729050acfcc07431d7ee608083af2c568. B17682 batches explicitly disabled follow; they are not the live loop.
 
@@ -727,6 +747,8 @@ His words, with the date and where they came from: this chat, or the manager quo
 none
 
 ## Open items
+
+- B17836 check physical controller/tracked tip vs wrist-only award, including deliberate open-then-close and an actual shaft miss. B17837 miss or rising glass must not give excess arm reach, phantom liquid or sound. B17838 verify real free time before service, including reminder, ante and bottle occlusion; a solo trajectory is not proof. B17839 natural device ends after ordinary player input. B17840 peanut, room/siren and tonic triggers, without ordering anything. No frozen test replay.
 
 - B17778: voice ends well before the virtual caption ends on slow software graphics. Inspect real frame and device timestamps and the unobserved watch click. B17761/67 deck carry drift failed; B17776 toothpick reach still intercepted by the jacket and B17785 elbow discontinuity remain held. No further starts on those runs. Prior frozen roster results stay recorded, not replayed. Physical Quest 3 and listening are unverified.
 
@@ -1116,6 +1138,18 @@ none
 
 ## Running jobs
 
+- Dec 22 12:51 AM MT. B17825/28/32 private player snapshots (2/4 min review, 3/6 strict, 3/6 focused checks where run). B17829/30/31 and B17833 closed, including setup. B17824 preview capture in progress at last report. B17834 clean site, room.shaders then desktop ante and tab switch. B17835 diagnostics finished 3/3. B17836 J3 grip checks; B17837 J1 setup, J2 stopped before tip input, J3 raised glasses 12/24 min; B17838 J2 live obstruction, J3 off-axis service 12/24 min. New B17839 independent game-play audio and B17840 impact/room/gag checks, each bounded to three starts with 2× overrun, 20 min check-ins and the worker deadlines below. No broad lead build, render or browser.
+
+- Dec 22, 12:41 AM MT. B17810 closed at 3/3. Private B17805 review and snapshot 2/4 min, focused strict tsc 3/6 then two new unit sources 4/8. B17817 review and snapshot 2/4, strict 3/6 then new Node cut matrix 3/6. No old roster. B17818, B17819, B17820 were separately bounded diagnostics (up to 8/16, 12/24, 10/20 minutes incl setup); closed 3/3 each. B17822 isolated stale card audio 6/12, 9/18, 8/16; B17823 desktop missing-segment guard 7/14, 14/28, 10/20; B17824 preview recipe/preflight 8/16, short capture 25/50, mux/validation 12/24. B17824 can retire only independently verified duplicate generated scratch from that worker while keeping an intact copy. No lead render or broad build.
+
+- Dec 22 12:37 AM MT. B17810 J1 includes setup: snapshot stopped on missing sparse base blob 094fb0eb. Restored only that blob from sha256 104697f0 copy and finished the four-path change from the already written index tree, no staging repeat. J2 scoped strict tsc 3 min cap 6. J3 two new pinned Node scripts for the hidden visitor and ownership 3 min cap 6. No older rows. B17811 J1 inspection 5/10, J2 explicit cuts 8/16, J3 narrow trial 6/12, closed. B17812 J1 live pour 7/14 observer shape failed; J2 E+T 10/20. B17813 J1 recorder 6/12; B17814 J1 6/12 J2 8/16 J3 local inverse diagnostic 7/14. B17815 economic and live keys paths. B17816 interrupted draw gaps. Remaining isolated new work up to 8/16 min setup, 12/24 fixture, 10/20 diagnosed variation; each job maximum three starts including setup; no previous roster rows.
+
+- Dec 22 12:29 AM MT. B17764/95/97 closed. B17788 and B17789 last visits running; B17793/94 after close as logged. B17796 J1 independent build (8/16 min) reported pass, exact B17792 738 pins; J2 watch visitor (12/24 min), J3 diagnosed variation only (8/16 min). B17798 new relative pose tests on deck, B17799 early jacket arbitration, B17801 reload contract, B17802 clippers transfer audio: each J1 isolated diagnosis & setup 8 min cap 16, J2 targeted regression and candidate 12 cap 24, J3 corrected proof only 10 cap 20. Setup failures count. No frozen roster replay. B17800 local output storage: J1 exact reconstruction/verification 1/2 min; J2 independently compare and retire only verified reversible exports 1/2 min. No browser or builds on this lead disk.
+
+- Dec 22, 12:24 AM MT. B17791 final exit 0, closed. After the last starts on B17788/89 close, B17793 J1 independent clean build 5 min cap 10, J2 same unstepped software opening and draw 22 min cap 44, J3 only if needed for one diagnosed variation up to 15 min cap 30. B17794 J1 separate clean build 5 min cap 10, J2 stock room shaders 8 min cap 16, J3 stock game-client smoke 8 min cap 16. Both on private 14245ece, no previous fixture or frozen roster replay. B17795 separate watch click identity check on retained leave and return evidence, then only new tests if warranted, 5/10, 8/16, 10/20 min. Minimum 5 GiB before rendering; no local browser.
+
+- Dec 22, 12:23 AM MT. B17791 J1 strict passed (741 paths), J2 19/22 with 746 paths matched both sides. The two XR exits need the gamescene mock to retain desktopListenerHead. Capture lacks document.baseURI. B17792 only repairs the two fixtures, not the assertions or the game. B17791 J3 explicitly resolves private/b17792 for the same four non-roster files, 4 min estimate, cap 8 min. Third and final start. No local rendering, deployment, spending or GPU work. B17764 J3 final untouched #36,37 and offline control, 3 min estimate, cap 6 min, not 30. B17788/89 completing last native desktop jobs.
+
 - Dec 22, 12:12 AM MT. B17789 J2 clean stock build passed; J3 is the last start, real visitor keyboard check and fold 18 min cap 36, no forced clock. B17790 closed 3/3. B17788 shader and live visitor plus B17764 still with their owners. Journal 1183 check and publish each 30 s cap 60. Lead B17791 private live scheduling integration: J1 scoped strict 1 min cap 2, J2 deterministic combined checks 4 min cap 8, J3 only on diagnosed failure. Real visitor proof on separate clean scratch after the combined change. No lead browser, build or render under the 5 GiB floor.
 
 - Dec 22, 12:09 AM MT. B17778 closed 3/3. B17789 J1 used by setup only (267 MiB, no import, no build). Relocated to the released B17778 machine with 8,493,670,400 B reported free. Only two starts remain: J2 local detached d05ea3f5 and stock build with all inputs pinned 18 min, cap 36; J3 after inspecting J2, actual trusted live keyboard route and sound observation 18 min, cap 36. No forced clock, no deletion or references in place. B17788 J1 stock build good, J2 separate. B17790 J2 missing mock export, J3 last start on real helper within original bounds. B17764 continues.
@@ -1327,6 +1361,16 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 22 12:51 AM MT. B17813/22/23/29/30/31/33/35 closed. voice_hearing_engineer B17824 to 2:32 AM. mouse_catch_examiner B17834 and guide_recovery_engineer B17839 to 2:48 AM. face_handoff_engineer B17836 and joint_runtime_verifier B17838 to 2:15 AM. build_suite_operator B17837 to 2:01 AM, gesture_pulse_engineer B17840 to 2:32 AM. audio_join_verifier B17835 returned a diagnostic-only proposal. Isolated branches, no paid calls, GPU changes, release, reference access or model changes.
+
+- Dec 22, 12:41 AM MT. B17793, B17803, B17812, B17817, B17818, B17819 and B17820 closed. B17794 mouse_catch_examiner and B17813 face_handoff_engineer continue to 2:07 and 2:15 AM. B17822 gesture_pulse_engineer, B17823 guide_recovery_engineer and B17824 voice_hearing_engineer until 2:32 AM. Heartbeat 20 min, up to three starts incl setup per new job; return available evidence at deadline. No changes to models, paid or GPU activity, public play or approved inputs.
+
+- Dec 22 12:37 AM MT. B17788 and B17789 closed, now voice_hearing_engineer B17793 replacement real-time visitor, mouse_catch_examiner B17794 stock package/shaders/client. B17796 closed, guide_recovery_engineer B17803 canvas and native clock, all by 2:07 AM. audio_join_verifier B17804, B17809, B17811 closed, B17816 new interruption gaps due 1:51 AM. build_suite_operator B17805 closed, B17812 pours by hand due 2:01 AM. face_handoff_engineer B17799 to B17813 record and playback of a moving toothpick; joint_runtime_verifier B17798 to B17814 deck anchor; gesture_pulse_engineer B17801/06 to B17815 key stake sounds by 2:15 AM or earlier allocation. Eight plus lead. No external or paid actions, model, GPU, head or public changes; 20 minute heartbeats.
+
+- Dec 22, 12:29 AM MT. B17788→93 voice_hearing_engineer, B17789→94 mouse_catch_examiner, B17796 guide_recovery_engineer through 2:07 AM. Next isolated Node-only B17798 joint_runtime_verifier (differential deck pose), B17799 face_handoff_engineer (competing contact), B17801 gesture_pulse_engineer (reload parts), B17802 audio_join_verifier (clipper handoff). Deadline 2:15 AM or their existing earlier allocation, 20 min heartbeats. Three starts each including setup. Eight with lead. No external calls, model changes, renders on low disk, spend, GPU actions, publication, staging or further delegation.
+
+- Dec 22, 12:24 AM MT. B17764 remains allocated to audio_join_verifier until 1:51 AM, B17788/89 until 2:07 AM. After their final starts and receipts only, voice_hearing_engineer takes B17793 (unstepped visitor), mouse_catch_examiner B17794 (stock shaders and client). B17795 guide_recovery_engineer (watch.button), separate from closed B17790. 20 min heartbeats, all work due by 2:07 AM, at most 3 new starts including setup per distinct assignment. No credential or paid operations, GPU changes, external publication, art or reference work, model changes or additional delegation.
 
 - Dec 22, 12:12 AM MT. Checked live list: B17764 audio_join_verifier through 1:51 AM; B17788 voice_hearing_engineer and B17789 mouse_catch_examiner through 2:07 AM. B17790 guide_recovery_engineer done. Three alongside lead. 20 min heartbeat; no paid, model, GPU or public game changes.
 
@@ -1583,6 +1627,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 22 after 1183: journal only against [ed54fd1c](https://github.com/BrandonChurch93/VR-Poker/commit/ed54fd1ce99aaee25b74d1b0ea0a5478d1e5020b). B17832 remains private. Not a new status, join or deployment.
+
 - 1183 journal against [9c101f85](https://github.com/BrandonChurch93/VR-Poker/commit/9c101f85615e8fa05fc1e73c71549b5fd91ede00) only. B17787 private d05ea3f5f0445931ac33a10b4ef5b06be2c84e5d, tree 8f61d9838aa4900687335909e08398dde7e06959, source 60483df9f0b506d3c2347f7c9ffaf72bddfebc28. B17787-from17690.bundle SHA256 1955fed82b53384588a02310c6e68703e9cc25954cfddf424e0a4e939d528075. No public source join or game release.
 
 - Private B17709 12c424b721d1438d98ae6125410a1e8eb5fa3ea1 then B17722 dbd88f907a0c6113c3b6d9a435d3d8545f8f282c; latter tree 8d19bdaa03a41d9e21810ad6b83f4801c1878748 bundle ee8ba2c31486112789d0cc66e4d122bb0c67cc661c31df3ff3b08ad27e374d38; not public.
@@ -1680,6 +1726,10 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- Dec 22 12:51 AM MT. Verified all 15 detached images, 14 configured names and unchanged 862a7e15 manifest. Read the current log, project rules, shared instructions, addenda and active jobs, ran npm run clock and checked eight worker paths. Quiet hours: next chat report 1184 due 12:59:54 AM MT. Root 38 MiB, /run 478 MiB, shm 91 MiB. Keep the private index and every non-reproducible input. No render on this machine.
+
+- Dec 22 12:36 AM MT. Detached manifest 862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83 and all 15 copied hashes, 14 keys match. After compaction read current PROGRESS, AGENTS, all shared and addenda, npm run clock, inspected active agents and receipts. Status 1183 delivered once Dec 21 at 11:59:53.950 PM MT. Next due 12:59:54 AM MT, in chat only during quiet hours. Root below 5 GiB. No builds, browsers or renders on the lead machine.
 
 - Dec 22, 12:12 AM MT. Resumed on 1183 already delivered at Dec 21 11:59:53.950 PM MT. Detached manifest 862a7e15 verified all 15 hashes and all 14 configured pictures. Read the current journal, kit, addenda, shared rules and live list; ran clock, not another status. Continued from clean private B17787 and the native B17778 visit. Quality still deferred. Next status no earlier than 12:59:54 AM MT, in chat even during quiet hours.
 
