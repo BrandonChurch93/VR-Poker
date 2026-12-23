@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1209, Dec 23, 2:39 AM MT. Decision needed: None. MEASURED: In the private desktop game Eject did nothing upside down, worked upright and stopped the music and hiss. Donnie's cassette restarted from the beginning. One $50 charge, $800 accounted for, next check accepted. STATED: Dec 28 to Jan 4 for a playable review if the open work clears, not a release date. UNKNOWN: final sound by ear, Quest 3. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg).
+
 Status 1208, Dec 23, 1:39 AM MT. Decision needed: None. MEASURED: On the same hand, all 41 full lines cleared the 10 dB margin after the extinguisher adjustment, up from 40. The stereo emulator recovered the same five cards after the left controller dropped. One trade and a $20 call followed. Private work, not a change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). STATED: Dec 28 to Jan 4 is a conditional playable review window. UNKNOWN: physical Quest 3, final listening, scores and release date. ElevenLabs 25,538/26,400. FOR THE MANAGER: None.
 
 Status 1207, Dec 23, 12:39 AM MT. Decision needed: None. MEASURED: The desktop player ordered a road flare before the draw. One $20 charge took the stack from $190 to $170; the pot stayed at $40. Sal delivered one flare, the player checked and drew next. This was a private game, not a change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). STATED: Dec 28 to Jan 4 is a conditional playable review window. UNKNOWN: physical Quest 3, final listening and release date. ElevenLabs 25,538/26,400. FOR THE MANAGER: None.
@@ -154,6 +156,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1209: VR Poker - Working Looks 3660 Turning the boombox upside down, 3661 Cassette door open, 3662 Donnie's tape back in. Tripo desktop. Preview 01 - One Whole Hand is an earlier recording.
 - 1208: VR Poker - Working Looks 3657 Two of spades in the left hand, 3658 Returned for free at the rail, 3659 All five back together. Tripo, stereo emulator. Sal and the extinguisher - Stereo mix check is the new audio. Preview 01 - One Whole Hand - 1280x720 is an earlier recording.
 - 1207: VR Poker - Working Looks 3654 Choosing the road flare, 3655 Delivery beside the bottle, 3656 Back to the draw. B19502b visitor test, Tripo. Preview 01 - One Whole Hand - 1280x720 is the earlier finished hand.
 - 1206: VR Poker - Working Looks 3651 First seat before the ante, 3652 Sal starts hand two, 3653 Opening the wrist guide. Local Tripo desktop visitor run, 36668f11b. Preview 01 - One Whole Hand - 1280x720 is the earlier finished preview, not a fresh movie.
@@ -247,16 +250,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 23, 2026, 1:39 AM MT
+- Tick: Dec 23, 2026, 2:39 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 397 h 10 min (open); phase 4 397 h 10 min (open); phase 5 397 h 10 min (open); phase 6 172 h 25 min (open); phase 7 172 h 25 min (open).
-- Last status: Dec 23, 2026, 1:39 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 398 h 10 min (open); phase 4 398 h 10 min (open); phase 5 398 h 10 min (open); phase 6 173 h 25 min (open); phase 7 173 h 25 min (open).
+- Last status: Dec 23, 2026, 2:39 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
+- 1209: 0 to 2 complete. 3 Tripo polish deferred. 4 hands, table and room, 5 sound, 6 shop and 7 full nights in progress. 8 pending. Quality 0/36 h, 18 h reserved. Score and lowest scene not yet judged.
 - 1208: 0 to 2 complete. Tripo polish in 3 deferred. 4 hands, table and room, 5 sound, 6 shop and 7 full nights in progress. 8 pending. Quality clock 0/36 h, 18 h reserved. No score.
 - 1207: 0 to 2 complete. 3 Tripo polish deferred. 4 hands and room, 5 audio, 6 shop and 7 full nights in progress. 8 release checks pending. Quality clock 0/36 h with 18 h reserved; no new score.
 - 1206: 0 to 2 complete; 3 Tripo polish deferred. 4 hands and room, 5 audio, 6 shop and 7 whole nights active. 8 release checks pending. Quality clock 0/36 h, 18 h reserved, no scores.
@@ -390,6 +394,7 @@ Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 
 
 ## Sound
 
+- 1209: B19603 logged Play 7656, Eject 9378, reload 9590, Stop 10705. Music restarted from zero; the hiss used its half-second loop point. Not a listening test. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): V4 16,995 plus effects 8,543, 25,538/26,400. No new spending. 862 remain including 400 reserved. Paid calls closed.
 - 1208: B19595, same take, 308 plays, zero skips. C6.02 from 8.41 to 11.32 dB above the rest over the line; not a claim about every syllable. Program -19.14 LUFS, peak -1.01 dBTP. 31 focused checks passed. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): V4 voice 16,995, effects 8,543, total 25,538. No new spend, 862 left of 26,400 including 400 protected. Paid calls closed.
 - 1207: B19503 covers separate lighters and the hiss before ignition. B19524 checks that a delayed shot is not replayed on return. These are playback checks, not acceptance of new recordings. [ElevenLabs ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv) 16,995 V4 voice + 8,543 effects = 25,538. Of 862 left, 400 stay protected. Paid calls closed.
 - 1206: MEASURED B19486 browser sound 29/29. B19492 table events 5/5, B19494 fixed nine references and passed 30/30 playback-map tests (91/91 game and 49/49 shop and music routes, not recording approvals). No new calls. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv) 16,995 V4 voices + 8,543 effects = 25,538. Remaining 862 including 400 reserved. Paid calls stay closed.
@@ -759,6 +764,7 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- 1209: Require a fresh press after the keys have landed for a button wager. Test opening deals and uninterrupted replacement cards separately from the laugh cut. Preserve order deadlines, poker turns and V4.
 - 1208: Keep V4 and the original blast outside speech. Count order time from the purchase, not just time at the front. No waiver on wrist motion, reordering turns or combining charges.
 - 1207: Keep a real charge and physical delivery per item. Reject queue shortcuts that change which cards are dealt, discard a line or skip a payment. Keep timing and placement failures visible.
 - 1206: Preserve separate shop payments, physical collection, uninterrupted dealing and the 90-second test. Grouping payments failed 27 of 40 no-money checks; shortening collection and skipping idle moves with a backlog did not fix the delays. No shortcut landed.
@@ -1050,6 +1056,7 @@ none
 
 ## Open items
 
+- 1209: 21/125 orders late under heavy load. Test normal successive house-card orders before choosing a change. Card releases, moving cash, return grips and whole nights remain open. Sound: 17 reactions, two Vince effects and the alternate beer cap and rocket. Final listening, combined checks and headset work not certified.
 - 1208: 21/125 stress orders over 5,400 ticks, 12 already late before reaching the front. Longest 9,301 ticks. Also checking the last tick of a key return and hand contacts. Seventeen reactions and two Vince effects still out; beer cap and rocket alternatives short. Final listening and headset checks remain.
 - 1207: Still resolving the longest shop waits, the crowded table and whole-night checks. Keep the 17 held reactions and two missing Vince effects out; alternate cap and rocket takes remain short. No shortcut to final listening or hardware verification.
 - 1206: Isolate the delay to the first order from time spent behind it. Cash top-up bet order matched but timing differed; check actual events. Keep Vince's click and swallow, 17 voice reactions and two failed alternate effects out of use. No final listening verdict.
@@ -1491,6 +1498,7 @@ none
 
 ## Running jobs
 
+- 1209: B19603, local B19584, pointer and keyboard, seed 1987, storage refused. One purchase across all 28 post-purchase samples, player's cash $190 to $140, pot $40, house $50, $800 conserved. Check accepted at 11410.
 - 1208: Controller 1987, left tracking out 5305 to 5309. Same five recovered at 5687, one card traded at 5942, $20 call at 7348. $170 left, pot $80. No deck or total violation. Not a headset result.
 - 1207: B19502b trace: pre-order 4733, paid by 5409, one bought flare at 5836, check by 5977, player's draw 6656. Pot $40 and total $800 at all eight samples. Later checks: B19531 passed 143/143 focused tests, B19544 private replay 6/6 reported by the isolated operator. Not an all-tests result.
 - 1206: B19477 private mouse visit: show tick 8163, second ante 9573, Help 9755, lobby 10517, visit two in the same tab. Host 14/14 and determinism 6/6. B19486 input 69/69. B19480 ten-night baseline 125 ordered, 105 served, 20 not served by the end, zero dropped by the guard. B19495 trial rejected.
@@ -2006,6 +2014,7 @@ none
 
 ## Running agents
 
+- 1209: The key return, Sal's opening deal and draw, Vince's bowl, table clearance, cash, orders, audio suspension, full nights and the separate build check continue in parallel.
 - 1208: Parallel private checks of the two-stack call, the cassette player, full nights, cards, cash and shop timing continue. No public build change.
 - 1207: Private lanes continue desktop and stereo draws, visitor audio, crowded camera delivery, whole nights, tabletop, room, saves, browser and clean-checkout checks. No public deployment.
 - 1206: Parallel private checks cover game rules, hands, shop, room, actors, tabletop, nights, browser, controls and audio. Individual checks are not a full-suite result. Keep Tripo lighting findings for the later polish pass.
@@ -2538,6 +2547,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- 1209: Journal and clock only over [287abeff](https://github.com/BrandonChurch93/VR-Poker/commit/287abeffedadb72e34afedc7a2fb188bc2b6b4df). Private checkpoints B19598 db1edd381765 and B19601 3ce7ef9062e4. No deployment.
 - 1208: Journal and clock only over [5467fba6](https://github.com/BrandonChurch93/VR-Poker/commit/5467fba600c7195dda41cf7141233b259f336984). Private audio build checkpoint B19595 is 450825cf5aae.
 - 1207: Journal and clock only over [6d8a5643](https://github.com/BrandonChurch93/VR-Poker/commit/6d8a5643c2b12d2525dfff9fd519c0087c6aef45). The subsequent private build checkpoint B19544 is 4b8e31814190.
 - 1206: Journal and clock only over [83132187](https://github.com/BrandonChurch93/VR-Poker/commit/83132187b916a2b7a37bf5b424d84a8714744ef6). Private checkpoint B19494 b86252c7b3bd; no deployment.
@@ -2685,6 +2695,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Session log
 
+- Dec 23, 2:39 AM MT. Status 1209, three cassette pictures and earlier Preview 01. Continued with the hand transitions and normal purchase tests.
 - Dec 23, 1:39 AM MT. Status 1208, three stereo pictures, the new stereo excerpt and earlier Preview 01. Continued on the queue, the deal and key handling.
 - Dec 23, 12:39 AM MT. Status 1207, three desktop pictures of the flare purchase and return to poker plus the earlier Preview 01. Continued on visit memory, audio, timing and table checks.
 - Dec 22, 11:12 PM MT. Status 1206 with three current desktop screenshots and earlier Preview 01. Continuing in the private build. No paid call or live page change.
