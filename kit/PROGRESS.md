@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1212, Dec 23, 5:40 AM MT. Decision needed: None. MEASURED: Private B19731 completed 56 hands over three simulated nights with every card accounted for. On desktop Vince won the showdown, the table kept its $800 and the player opened Help and left from the watch. Both VR emulator modes finished six hands apiece. B19756 adjusted interruptions. B19762 added payment checks and refreshed the sound reports. STATED: Dec 28 to Jan 4 is a conditional playable review, not a release. UNKNOWN: physical Quest 3, listening approval and final date. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg).
+
 Status 1211, Dec 23, 4:40 AM MT. Decision needed: None. MEASURED: In the private browser a single darts order took $200 to $180 before the ante. Separate repeat-order tests started Donnie’s whole 4.05-second question instead of a short silent caption. Testing his timing in the browser next. STATED: Dec 28 to Jan 4 for playable review if the remaining checks clear, not a release. UNKNOWN: final listening and physical Quest 3. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg).
 
 Status 1210, Dec 23, 3:40 AM MT. Decision needed: None. MEASURED: Four different orders on the house card, four matching charges and deliveries, $140 left after the ante. A desktop guest returned from a tab interruption, folded, lifted the ranking card and turned it. Two independent browser loads played an identical 7,280-tick hand. STATED: Dec 28 to Jan 4 for a playable review if the open work clears, not a release date. UNKNOWN: final sound by ear, physical Quest 3. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg).
@@ -160,6 +162,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1212: Private desktop B19731. Working Looks 3669 Ordering a beer, 3670 Beer beside the glass, 3671 The next ante after Vince wins, 3672 How to play on the watch. Earlier finished Preview 01 - One Whole Hand and Table Test 52 - Clippers and hair tonic attached again.
+
 - 1211: Desktop B19632 with the three Tripo opponents. Working Looks 3666 Opening the house card, 3667 Choosing the darts, 3668 One order and $180 left. Earlier finished Preview 01 - One Whole Hand and Table Test 52 - Clippers and hair tonic attached again.
 - 1210: VR Poker - Working Looks 3663 Before folding, 3664 Picking up the ranking card, 3665 Turning the rankings toward you. Desktop B19584, three Tripo opponents. Preview 01 - One Whole Hand and Table Test 52 - Clippers and hair tonic are earlier recordings.
 - 1209: VR Poker - Working Looks 3660 Turning the boombox upside down, 3661 Cassette door open, 3662 Donnie's tape back in. Tripo desktop. Preview 01 - One Whole Hand is an earlier recording.
@@ -256,15 +260,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 23, 2026, 4:40 AM MT
+- Tick: Dec 23, 2026, 5:40 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 400 h 11 min (open); phase 4 400 h 11 min (open); phase 5 400 h 11 min (open); phase 6 175 h 26 min (open); phase 7 175 h 26 min (open).
-- Last status: Dec 23, 2026, 4:40 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 401 h 11 min (open); phase 4 401 h 11 min (open); phase 5 401 h 11 min (open); phase 6 176 h 26 min (open); phase 7 176 h 26 min (open).
+- Last status: Dec 23, 2026, 5:40 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
+
+- 1212: 0 to 2 complete. 3 Tripo polish deferred. 4 hands, table and room, 5 audio, 6 shop and 7 full nights active. 8 pending. Quality 0 of 36 h used, 18 reserved. Project unscored, no lowest unit.
 
 - 1211: 0 to 2 complete. 3 Tripo polish deferred. 4 hands, table and room, 5 audio, 6 shop, 7 whole nights active. 8 pending. Quality 0/36 h with 18 h reserved, no score or lowest unit.
 - 1210: 0 to 2 complete. 3 Tripo polish deferred. 4 hands, table and room, 5 sound, 6 shop and 7 full nights in progress. 8 pending. Quality 0/36 h, 18 h reserved. No score or lowest scene yet.
@@ -401,6 +407,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- 1212: B19756 limits a voice fading into an omitted word when the browser catches up. Two late starts still fade a kept word early. B19762 refreshed the reports: a playback hook does not prove a file or an audible result. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv) recounted: 515 V4 entries 16,995 plus 346 effects 8,543 = 25,538/26,400. 862 remaining including 400 reserved. No new charge. Paid calls closed.
 
 - 1211: B19686 and B19691 prepare queued speech, the first turn reminder, taps and impacts. D1.124 in the repeat-order transport test: 243 ticks, offset zero, not the 116-tick caption. No listening claim. Recounted [ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): 515 V4 rows 16,995 plus 346 effects 8,543 = 25,538/26,400. 862 left including 400 protected. No new charge. Calls closed.
 - 1210: B19629 and B19632: load the opening reply alongside the card pickup, taps and cash without changing the game clock. 46/46 focused checks, 2/2 Opus and MP3 opening checks. B19584 deal: 27/27 starts with signal before muted output, not listening. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): V4 16,995 plus effects 8,543, 25,538/26,400. No new spending. 862 remain including 400 reserved. Paid calls closed.
@@ -774,6 +782,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- 1212: Rejected the faster cash pickup. Even changing the first choice only moved a $50 debit across the end of a hand and changed a later poker decision. Preserve money, hands, timing and the random draws used by actual sounds.
+
 - 1211: Test for an actual source start and seek, not just a line on screen. Keep old poker timing and hand ownership while inspecting optional deck gestures at the point an order is paid.
 - 1210: Check the printed house card and spoken replies against physical orders, not menu injections. Preserve the time limits and the order of play. Distinguish deck motion in the hand from the initial reach.
 - 1209: Require a fresh press after the keys have landed for a button wager. Test opening deals and uninterrupted replacement cards separately from the laugh cut. Preserve order deadlines, poker turns and V4.
@@ -1067,6 +1077,8 @@ His words, with the date and where they came from: this chat, or the manager quo
 none
 
 ## Open items
+
+- 1212: Earlier stress test: 21/125 orders over 90 seconds. Test cached delivery space against a fresh table reading after a turn or pickup. No causal attribution yet. Still missing 17 reactions and two Vince effects, plus a second cap and rocket take. Final listening, Quest and one combined build remain open.
 
 - 1211: 21/125 stress orders missed 90 seconds in the earlier run. Do not loosen the limit. Check late audio on real files. Missing 17 reactions, Vince’s two effects, and extra cap and rocket takes remain open. Browser, controller, listening and hardware checks are distinct.
 - 1210: Remaining under load: 21/125 orders late. Sal's approach, cash, card releases, full games and combined gates still open. 17 reactions, two Vince effects and alternate cap and rocket takes unresolved. Listening and hardware not certified.
@@ -1511,6 +1523,8 @@ none
 7. Asked Dec 4, 2026, about 2:40 PM MT (Status 106; B349, 4), ANSWERED by Brandon on Dec 4, 2026, 3:55 PM MT, as (c): he makes the models in Tripo himself from nine stand-alone pictures and sends the files back in this chat (Notes from Brandon; B356; Status 110). What follows is the question as it stood. It holds nothing: the trial runs on free open models meanwhile. Which way may the build use his Tripo subscription? (a) He adds Tripo Studio's connector (`https://msapi.tripo3d.ai/mcp`) to Perplexity as a custom connector and signs in; STATED by Tripo: it spends the Studio credits he already pays for, on a personal account. The lead recommends this. (b) He buys API credits (STATED by Tripo: Studio credits cannot be used for the API; about $0.20 to $0.40 a model) and enters the key in the secure form the lead opens, never in chat. (c) He makes the models himself in Tripo Studio from the pictures the lead attached with Status 107 (the files of Working Look 253 in one zip: front and back of each man in the multi-view box) and sends the model files back in this chat. New Dec 4, 2026, 3:18 PM MT (Status 108): the free demos shut after three shape-only meshes of Sal (STATED by the trial builder from the demo's own message: about 24 hours until its allowance returns), and no Tripo or Hugging Face credential is saved for this account and no Tripo connector is connected (MEASURED by the lead, 3:14 PM MT). So trial meshes of Vince and Donnie wait on this choice or on that day; Sal's trial and the hand-built road for all three men carry on. New fact, Dec 4, 2026, 3:46 PM MT (Status 109; B354): the free open model the trial runs on (Tencent's Hunyuan3D-2mv) may not have its output used or shown outside a territory that leaves out the European Union, the United Kingdom and South Korea (its licence, clauses 1(l) and 5(c), read by the lead), so nothing made from it can go on the public page; a generated starting point for a shipped man therefore needs his Tripo answer or another generator whose licence allows it. Tripo's own pages, read by the lead at 3:51 PM MT (STATED by Tripo): paid users hold the rights to use, modify, distribute and commercialise what they generate (https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially), with full commercial use and ownership of the output when the model is set to private (https://www.tripo3d.ai/product-doc/getting-started/pricing-credits); output of the free plan is not cleared for it; output may not be used to build a product that competes with Tripo's.
 
 ## Running jobs
+
+- 1212: B19731 seeds 1987, 1988, 1989: 23, 16, 17 hands and 317,660 ticks. Desktop ante, check, keep five, call, show, next ante, Help and Leave, no page errors. Emulated controllers and hands 6/6 each. Separately, B19756 built cleanly. B19762 passed 32 focused checks including Sal breaking a roll, collecting four stacks then one and making one handling sound per action. No runtime change in B19762.
 
 - 1211: B19691 focused 73/73, guard 23/23 and adjacent 56/56 in separate runs. The repeat darts and cassette orders check a single repeat response. B19632 browser seed 1987: $200 with no order at 4064, darts bought.1 at 4120, $180 at 4124. Receipt is not delivery proof.
 - 1210: B19632: stock strict TypeScript passed, production host 14/14, lobby image present. Replay 6/6, both records 111,516,287 characters, SHA-256 5d63e88e2fdb4f9a07f74bacfe5f2bbdade44826f5f0c1f72f37cad9cc293750. B19633 first physical test: lighter, whiskey bottle, glass and beer paid once each for $10, $20, $10, $10, plus $10 ante and fold.
@@ -2029,6 +2043,8 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- 1212: Independent checks of speech timing, browser fallback, boombox, payment and delivery space, long games, shaders, types and test batches. An older batch found a stale shop playback report. Its failure stays on that build while B19762 is verified independently.
 
 - 1211: Private parallel work on consecutive orders, controller fan and chain, dealer draw and three long games, browser delivery and audio. B19691 now with independent strict, browser and cold-load checks. No public build or headset claim.
 - 1210: Desktop tab return and ranking card, stereo controller rejoin, Sal's deck hold, speech and release checks ran in parallel. B19601 simulated stereo: one fresh trigger trade and a $20 call. Not a headset run.
@@ -2564,6 +2580,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 ```
 
 ## Push log
+
+- 1212: Journal and clock over [fdad7064](https://github.com/BrandonChurch93/VR-Poker/commit/fdad7064b2409a1da5fecb3df10168b3029bb7d0). Private B19731 b4c686bb3, B19756 55396a1a7, B19762 40a434144. No deployment.
 
 - 1211: Journal and clock over [ec6c1fa7](https://github.com/BrandonChurch93/VR-Poker/commit/ec6c1fa76f0f4bdec4b792a7a0372d5d4f77d330). Private B19673 b3cbea16f, B19686 ae3baa13c, B19691 52bb69efb. No deployment.
 - 1210: Journal and clock only over [edbe0182](https://github.com/BrandonChurch93/VR-Poker/commit/edbe018247f4a6d5f289b7287cfbdd8dfaa74dd5). Private checkpoints B19629 b829fb181498, B19631 c775c6cce5ad and B19632 ac7120a84e29. No deployment.
