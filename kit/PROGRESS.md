@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1216, Dec 23, 9:58 AM MT. Decision needed: None. MEASURED: A complete private desktop hand ended with Vince's tens beating nines, fives and seven high. The $800 on the table balanced. Nine V4 reactions reproduced the private listening copy byte for byte. In ten shop stress nights, all 24 waits beyond 90 seconds started with at least three other orders ahead. STATED: Dec 28 to Jan 4 is a conditional playable review, not release. UNKNOWN: physical Quest 3, listening approval and final date. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). FOR THE MANAGER: None.
+
 Status 1215, Dec 23, 8:58 AM MT. Decision needed: None. MEASURED: At $0 after six hands, the desktop player put up the car keys, won them back with $150 and played on. Eight hands settled. The player left on hand nine with $120 and the keys, then sat back down in the same tab. A new $200 stake, one ante and the next deal left $190 and a $40 pot. Private test, not a change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). STATED: Dec 28 to Jan 4 remains a conditional playable review, not release. UNKNOWN: physical Quest 3, listening approval, scores and final date. FOR THE MANAGER: None.
 
 Status 1214, Dec 23, 7:57 AM MT. Decision needed: None. MEASURED: The private desktop player lost the keys to Vince after seven hands, then sat down with $200 and the keys back. Both a return without navigation and a separate reload dealt the first hand of night two: $190 left, $40 in the pot. Four V4 reactions joined the private face and sound banks. STATED: Dec 28 to Jan 4 remains a conditional playable review, not release. UNKNOWN: physical Quest 3, listening approval and release date. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg).
@@ -170,6 +172,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1216: Working Looks 3685 to 3688. B20105 private desktop visitor, 850 by 478, opening screen, seated, after the showdown and Help. SHA-256 prefixes 02e0eca0, c8ffae5b, 7081d0aa, d515786a. Earlier Table Test 52, Clippers and hair tonic (25.67 s) and Preview 01, One Whole Hand (167 s), both 1280 by 720 at 30 fps with sound. Not new renders.
+
 - 1215: Working Looks 3681 Showing for the car keys, 3682 The keys and the $150 pot, 3683 The next hand after winning, 3684 Donnie saved your seat. B20013: private stepped desktop at 640 by 360. SHA-256 prefixes 2c295178, 83a4f8e7, 090de5d0, 14f69253. Earlier videos: Table Test 52, Clippers and hair tonic (25.67 seconds), and Preview 01, One Whole Hand (2:47). No new preview render.
 
 - 1214: Working Looks 3677 Staking the car keys, 3678 Sal reaches for the lost keys, 3679 A fresh $200 on night two, 3680 The first deal of night two. B19989: stepped desktop, 1280 by 720 window with a 320 by 180 canvas. Table Test 52 (Clippers and hair tonic) and Preview 01 (One Whole Hand) are earlier videos. Not new audio, native device or final artwork proofs.
@@ -274,15 +278,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 23, 2026, 8:57 AM MT
+- Tick: Dec 23, 2026, 9:58 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 404 h 28 min (open); phase 4 404 h 28 min (open); phase 5 404 h 28 min (open); phase 6 179 h 43 min (open); phase 7 179 h 43 min (open).
-- Last status: Dec 23, 2026, 8:57 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 405 h 29 min (open); phase 4 405 h 29 min (open); phase 5 405 h 29 min (open); phase 6 180 h 44 min (open); phase 7 180 h 44 min (open).
+- Last status: Dec 23, 2026, 9:58 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
+
+- 1216: 0 to 2 done. 3 Tripo polish deferred. 4 hands, room and table, 5 sound, 6 shop and 7 full nights active. 8 final check and delivery pending. Quality 0 of 36 hours, 18 reserved for the finished game. No score, no lowest unit.
 
 - 1215: 0 to 2 done. 3 Tripo polish deferred. 4 hands, room and table, 5 sound, 6 shop, 7 full nights active. 8 final quality and delivery pending. Quality 0 of 36 hours, 18 reserved for the finished game. Unscored, no lowest unit.
 
@@ -431,6 +437,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- 1216: B20135 private Nine V4 reactions and cue guide delivered. Sal F1.07/.10/.14 start at seconds 1, 3 and 5. Donnie F1.36/.37/.41/.42/.43/.46 start at seconds 8, 10, 12, 14, 16 and 18. Checked the source, both formats and timing, including the whole 49,920-frame F1.41 remake. The 20 s mono WAV at 48 kHz has 960,000 frames including 435,840 performance frames, SHA-256 3ab0c22f2dee26e4a9b6cb7b41450ff44df6bec98ed13f559c1c0e0b035eb4e6. Matching output is not an ear verdict. No promotion. Register 772/786 sound entries, 1,826/1,840 overall. Twelve F1 gaps plus two overlapping Vince details. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): 16,995 V4 credits + 8,543 effects = 25,538 of 26,400. 862 left including 400 reserved. No paid call or re-opening of the withdrawn request.
 
 - 1215: B20007 removed cigar draws when the cigar is out. B20021 stopped a late scoff from playing over Vince’s next line. B20024, B20051 and B20064 separate private reactions from released recordings and reject shared file addresses and stale checks. B20064: 33 failures in the original test, then 65/65, 204/204 across six suites. No new recording or approval. 772 of 786 built; 12 performances and two overlapping effect rows remain. Nine private V4 reactions are not in Play. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): 515 V4 calls cost 16,995, 346 effects calls cost 8,543. Total 25,538 of 26,400, 862 left including 400 reserved. No send or retry.
 
@@ -815,6 +823,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- 1216: B20134 rejected. Speeding up Sal's collection from 300 to 260 ticks left the same 4 and 2 late orders in nights 3 and 6. Each run charged $350 in 16 transactions and made 18 matching physical transfers. The faster movement twice exceeded 60 mm and changed speech. B20136: do not void orders for a forecast shortfall. In the investigator's night 4, the boombox failed but the lighter behind it could still be bought. Do not change prices, bets or the timer.
 
 - 1215: B20029 shows an outstanding order separately from the option to buy another. It distinguishes waiting from paid and serving. Keep the rules, charge and delivery separate. B20013 proves the winning route on desktop, not on Quest. Use a separate machine for the room and combined game after the local graphics tests did not finish. B20073 carries exactly the two B20064 files and their Git metadata, no copy of the asset pack.
 
@@ -1570,6 +1580,14 @@ none
 
 ## Running jobs
 
+- 1216: B20105 visitor and audio passed in private browser; shader guard stopped the separate job (143). Operator reports B20115 delayed third pack: 28 lines scheduled with none missing. Compare ordinary speed before attributing a long gap to loading. B20137 scripted opening can sound from the spare lighter; B20138 a die hitting Donnie can sound at the seat rather than contact. Reproduce and compare event and playback locations before taking either fix.
+
+- Dec 23, 9:49 AM MT. B20112 to B20132, working checkpoint only. B20112, unchanged ten-night shop test with queue timing, log d45f8bb5a5ced7affe5d4eff18acf0318bf5d31b50ae81f5f7a473388b73348b: 235,765 ticks. Of 143 orders, 118 served, 25 not served, 0 guard drops. Of 22 removals named, 19 completed and 3 called off. 24 over the 5,400-tick end-to-end limit, 13 already over before first place. Worst 9,301. 7 failed / 4 passed / 7 filtered. This is not the separate 1,800 eligible-tick guard. Test a shorter motion in isolation, not a shorter wait limit or a charge while Sal is busy. Preserve hand boundaries, money, dialogue, ownership and reach.
+- Private updates: B20114 fdbb3dd2f playback documentation; B20116 0a3d2e40f let the host finish the pack integrity check without advancing poker (6/6 twice reported); B20117 1fd79e814 pinned 644 timed, 47 wordless, 597 spoken, 239 late, no runtime change. B20124 67c4e4c49717bd8a8620177be54a62cc4e8ed521 checks both paid tonics by receipt instead of by generic item. Whole cap test and interruptions plus kept-word cases 119/119. Two $30 purchases left $140, second opened on the right at tick 2,030, first on the left at 2,050. Generic lookup alone would put the second sound 568 mm away. The game already used the correct receipt. This was a test repair. B20105 to B20124 changes two notes and four tests only.
+- Reported in separate test runs: B20118 list timing 5/5, B20119 response 2/2, B20120 3/3 (seed 8 pour, F1.45 started one tick after request, no skipped or missing loaded cue reported). B20121 final word 2/2 including Donnie D3.14 and Sal D1.42. B20122 three sound wiring paths in progress. B20123 checks deliberately failing print calibration; not a new pass. B20115 slow packed download in progress, trusted A at tick 3,570. No headset result. B20132 offline recording inventory found no previously unevaluated eligible original for the twelve open reactions. No new recording, listening clearance, public build, GPU job or paid request.
+
+- Dec 23, 9:30 AM MT, B20111 live checkpoint, not a status. B20105 (09e30e15b5ce7407aa7ad7646073724e0a8262dd) private host reports pass, 13 checks on dist and 14 on out/work/play/site. Report archive 7be156cf96245de0bb3b0887d7121ac826e57b53c22f62f6803363b8e279dc2f, site manifest cc931369c127cce5b17cab1b4440af3d03ce04c6347b18e753bcc8cfb4a88164. Determinism 6/6, single hand seed 1987, two 7,280-step traces each SHA256 5d63e88e2fdb4f9a07f74bacfe5f2bbdade44826f5f0c1f72f37cad9cc293750. Private B20110 test correction ba37abc1e02d9626dde23e1f0e40a646d06d53b2, same src bf78c163113decc7d03c163f6352a952b6695996. Donnie private recording, ownership and adjacent tests 180/180, strict 1,279 files, disposable player export 3/3. Detached loss rerun 109/109, part of 28 suites passing 376 cases; 40 additional suites held or assigned elsewhere. No new recording, permission, public release, hardware or listening verdict. Guarded queue timing reproduction B20112 expected 3 min, use smaller groups on overrun. Do not change the bill, wait limit or poker action to pass it.
+
 - 1215: B20013 completed 37,387 single steps with $800 conserved. B20054: both simulation modes passed seeds 1987, 1988 and 1989, respectively 23, 16 and 17 hands, 52 cards once each, 635,320 total ticks across the two passes. Neither is two independent browser renders. Local rough shader timed out and film lost its browser target. Run those in isolation. B20064 guard run passed all 204 tests. Whole suite not yet green.
 
 - 1214: B19989 and B19996 completed seven settled hands each, seed 1987. The table held $800 through 33,795 single steps each. Lost keys on step 32,773. The new deal finished at 617 on night two after the return. B19978 focused tests: 21 passed, one suite load failed for space, all three tests in that suite passed in isolation. B19835 larger suite in batches, not complete. No builds or browser starts on the lead workspace.
@@ -2098,6 +2116,12 @@ none
 
 ## Running agents
 
+- 1216: B20126 unit tests, B20115 browser, B20122 full night audio, B20127 table, B20128 deal, B20129 shop, B20130 Tripo input replays, B20139 short queues, B20137 lighter identity and B20138 die contact. Separate scratch work. No new cloud job after the access refusal. No personal render.
+
+- Dec 23, 9:49 AM MT. B20126 stock units to 10:37. B20115, B20122, B20127, B20128, B20129 browser, night audio, table, deal and shop separately to 11:13. B20130 detached Tripo shop checks and B20131 service handoff investigation to 11:48; B20132 inventory returned. Time limits MT, checks every 20 minutes, one worker per test seat. No production or external actions delegated. B20130 five tests pinned, B20021 to B20105 source delta sent for verification.
+
+- Dec 23, 9:30 AM MT. B20090 stock unit operator through 10:37 MT: whole-tree typecheck, mouth regression and batches. Through 11:13 MT: B20096 stock browser operator on B20105 production, visitor and shaders; B20097 stock table tester on the table and dice; B20098 stock deal tester on cards, reach and talk; B20099 stock draw tester finished the eligible hold list, B20100 stock night operator on held words and both codecs. Separate sandbox work, progress every 20 minutes, 120 minute maximum per brief. No delegated publication, spending, originals, GPU management, setting changes or scoring. Retain unexpired slots even if idle.
+
 - 1215: Browser operator B20072 shader then B20073 repeatability and production build; unit operator B19835 remaining batches; table B20061 dice and joined hands; deal B20042 and B20052 type partitions; night B20054 simulation; play B20069 controllers; draw B20065 refunds and B20071 camera; shop B20070 thrown cards; audio join B20063 Sal and audio release B20066 Donnie. Local sandbox work only, 120 minute briefs with 20 minute reports. No publication, paid calls, GPU, original reference access or change to settings by helpers.
 
 - 1214: 120 min limit per brief with 20 min progress reports, return partial results at limit. Stock unit operator on B19835; stock play operator on both return visits and B20009 winning route; stock deal on B19918, stock night on B20010, stock table on B20006; stock browser on B19999 spray fixture; stock draw on B20008 delayed start. Audio release on ember and Sal holds, audio join on B20012 codec comparator, shop queue on B19968 dice. Sandbox work only, no purchases, release or scoring delegated.
@@ -2578,6 +2602,8 @@ none
 
 ## QA results
 
+- 1216: Private B20105, visitor.json seed 1987, no page errors, three built heads and no head fallback. Ante, check, keep five, call, show. Vince won 12 stacks. Help at 9,751, left at 10,513 and Sit down returned. B20124 strict check 1,279 files and 119/119 focused tests. B20112 counts on entry including the new order, counting an order as gone on its exit tick: 31, 22 and 25 orders at depths 1 to 3, none over 5,400 ticks. At depths 4 through 8, late counts 1/20, 3/20, 8/13, 10/10, 2/2. That is 15 served late and 9 left unserved late. Longest 9,301 ticks. Not headset measurements.
+
 - Dec 22, 7:10 AM MT. B18490 J1 reached the early pickup case in the purchased-camera flow. Scoped strict passed. The test sampled beyond expiry of the ejection row, which shop.printout.test.ts requires to expire after world.tick == outTick. Correct the extra sample; no change to shutter, recharge, shake timing or physics. A grip must end motion even after a release and the print face must be drawn over the same paper.
 
 - Dec 22, 6:01 AM MT. B18415 Vince, seed 1841641, control, near approach and fist interruption. Returned patch 56e710a939cd and log cc732daecbfd. Fist at 1861, H1.05 at 1872, sip interrupted at 1876, no liquid debit vs 6 mL control. One set-down, no duplicate sound. Simulated controller and FakeAudio, not physical headset or a listening signoff.
@@ -2638,6 +2664,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 ```
 
 ## Push log
+
+- 1216: Journal and clock over [bb3086d6](https://github.com/BrandonChurch93/VR-Poker/commit/bb3086d6eca055bae68561bc783702dcb30f4af1). Private B20135 997866a7726941c01f68b8b5359ceaf1eef3d863 tree e0d4a1667fd0f97da720fa19f6e87c77229ee878. Incremental bundle SHA-256 eccce6b147ae0f0482353d6f66e6d2b37025862948c2ddc9a562170ee67b7f52, only tests/B20135/listen.mjs over B20124. No player deploy.
 
 - 1215: Journal and clock over [7d7a64e1](https://github.com/BrandonChurch93/VR-Poker/commit/7d7a64e1bcc8e231fb8628f502fb1e6020dfc99e). Private B20064 812f6f1e3881ca25342cd34ed07c276729185d94, tree 0c6ebce6b718c2a567a481ed4ac8b980cf9e5770, parent b72341fc5d1e0f169437c51e3a3b72671ddc9a14. Verified private bundle SHA-256 a2ac69737186437bf960e98495d5b8bbeb1b95d2daf9c00da226b6514c49601b. No public game change.
 
@@ -2796,6 +2824,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- Dec 23, 9:58 AM MT: Status 1216. Continue with the two contact sounds, queue delays, the joined checks and release preparation. Keep the Tripo heads. Quality round still deferred.
 
 - Dec 23, 8:58 AM MT: Status 1215. Four desktop stills, Table Test 52 and Preview 01, all six attachments confirmed. Continue the combined game and public build checks without waiting for a reply.
 
