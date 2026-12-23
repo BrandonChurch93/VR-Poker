@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1211, Dec 23, 4:40 AM MT. Decision needed: None. MEASURED: In the private browser a single darts order took $200 to $180 before the ante. Separate repeat-order tests started Donnie’s whole 4.05-second question instead of a short silent caption. Testing his timing in the browser next. STATED: Dec 28 to Jan 4 for playable review if the remaining checks clear, not a release. UNKNOWN: final listening and physical Quest 3. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg).
+
 Status 1210, Dec 23, 3:40 AM MT. Decision needed: None. MEASURED: Four different orders on the house card, four matching charges and deliveries, $140 left after the ante. A desktop guest returned from a tab interruption, folded, lifted the ranking card and turned it. Two independent browser loads played an identical 7,280-tick hand. STATED: Dec 28 to Jan 4 for a playable review if the open work clears, not a release date. UNKNOWN: final sound by ear, physical Quest 3. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg).
 
 Status 1209, Dec 23, 2:39 AM MT. Decision needed: None. MEASURED: In the private desktop game Eject did nothing upside down, worked upright and stopped the music and hiss. Donnie's cassette restarted from the beginning. One $50 charge, $800 accounted for, next check accepted. STATED: Dec 28 to Jan 4 for a playable review if the open work clears, not a release date. UNKNOWN: final sound by ear, Quest 3. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg).
@@ -158,6 +160,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1211: Desktop B19632 with the three Tripo opponents. Working Looks 3666 Opening the house card, 3667 Choosing the darts, 3668 One order and $180 left. Earlier finished Preview 01 - One Whole Hand and Table Test 52 - Clippers and hair tonic attached again.
 - 1210: VR Poker - Working Looks 3663 Before folding, 3664 Picking up the ranking card, 3665 Turning the rankings toward you. Desktop B19584, three Tripo opponents. Preview 01 - One Whole Hand and Table Test 52 - Clippers and hair tonic are earlier recordings.
 - 1209: VR Poker - Working Looks 3660 Turning the boombox upside down, 3661 Cassette door open, 3662 Donnie's tape back in. Tripo desktop. Preview 01 - One Whole Hand is an earlier recording.
 - 1208: VR Poker - Working Looks 3657 Two of spades in the left hand, 3658 Returned for free at the rail, 3659 All five back together. Tripo, stereo emulator. Sal and the extinguisher - Stereo mix check is the new audio. Preview 01 - One Whole Hand - 1280x720 is an earlier recording.
@@ -253,16 +256,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 23, 2026, 3:40 AM MT
+- Tick: Dec 23, 2026, 4:40 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 399 h 10 min (open); phase 4 399 h 10 min (open); phase 5 399 h 10 min (open); phase 6 174 h 26 min (open); phase 7 174 h 26 min (open).
-- Last status: Dec 23, 2026, 3:40 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 400 h 11 min (open); phase 4 400 h 11 min (open); phase 5 400 h 11 min (open); phase 6 175 h 26 min (open); phase 7 175 h 26 min (open).
+- Last status: Dec 23, 2026, 4:40 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
+- 1211: 0 to 2 complete. 3 Tripo polish deferred. 4 hands, table and room, 5 audio, 6 shop, 7 whole nights active. 8 pending. Quality 0/36 h with 18 h reserved, no score or lowest unit.
 - 1210: 0 to 2 complete. 3 Tripo polish deferred. 4 hands, table and room, 5 sound, 6 shop and 7 full nights in progress. 8 pending. Quality 0/36 h, 18 h reserved. No score or lowest scene yet.
 - 1209: 0 to 2 complete. 3 Tripo polish deferred. 4 hands, table and room, 5 sound, 6 shop and 7 full nights in progress. 8 pending. Quality 0/36 h, 18 h reserved. Score and lowest scene not yet judged.
 - 1208: 0 to 2 complete. Tripo polish in 3 deferred. 4 hands, table and room, 5 sound, 6 shop and 7 full nights in progress. 8 pending. Quality clock 0/36 h, 18 h reserved. No score.
@@ -398,6 +402,7 @@ Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 
 
 ## Sound
 
+- 1211: B19686 and B19691 prepare queued speech, the first turn reminder, taps and impacts. D1.124 in the repeat-order transport test: 243 ticks, offset zero, not the 116-tick caption. No listening claim. Recounted [ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): 515 V4 rows 16,995 plus 346 effects 8,543 = 25,538/26,400. 862 left including 400 protected. No new charge. Calls closed.
 - 1210: B19629 and B19632: load the opening reply alongside the card pickup, taps and cash without changing the game clock. 46/46 focused checks, 2/2 Opus and MP3 opening checks. B19584 deal: 27/27 starts with signal before muted output, not listening. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): V4 16,995 plus effects 8,543, 25,538/26,400. No new spending. 862 remain including 400 reserved. Paid calls closed.
 - 1209: B19603 logged Play 7656, Eject 9378, reload 9590, Stop 10705. Music restarted from zero; the hiss used its half-second loop point. Not a listening test. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): V4 16,995 plus effects 8,543, 25,538/26,400. No new spending. 862 remain including 400 reserved. Paid calls closed.
 - 1208: B19595, same take, 308 plays, zero skips. C6.02 from 8.41 to 11.32 dB above the rest over the line; not a claim about every syllable. Program -19.14 LUFS, peak -1.01 dBTP. 31 focused checks passed. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): V4 voice 16,995, effects 8,543, total 25,538. No new spend, 862 left of 26,400 including 400 protected. Paid calls closed.
@@ -769,6 +774,7 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- 1211: Test for an actual source start and seek, not just a line on screen. Keep old poker timing and hand ownership while inspecting optional deck gestures at the point an order is paid.
 - 1210: Check the printed house card and spoken replies against physical orders, not menu injections. Preserve the time limits and the order of play. Distinguish deck motion in the hand from the initial reach.
 - 1209: Require a fresh press after the keys have landed for a button wager. Test opening deals and uninterrupted replacement cards separately from the laugh cut. Preserve order deadlines, poker turns and V4.
 - 1208: Keep V4 and the original blast outside speech. Count order time from the purchase, not just time at the front. No waiver on wrist motion, reordering turns or combining charges.
@@ -1062,6 +1068,7 @@ none
 
 ## Open items
 
+- 1211: 21/125 stress orders missed 90 seconds in the earlier run. Do not loosen the limit. Check late audio on real files. Missing 17 reactions, Vince’s two effects, and extra cap and rocket takes remain open. Browser, controller, listening and hardware checks are distinct.
 - 1210: Remaining under load: 21/125 orders late. Sal's approach, cash, card releases, full games and combined gates still open. 17 reactions, two Vince effects and alternate cap and rocket takes unresolved. Listening and hardware not certified.
 - 1209: 21/125 orders late under heavy load. Test normal successive house-card orders before choosing a change. Card releases, moving cash, return grips and whole nights remain open. Sound: 17 reactions, two Vince effects and the alternate beer cap and rocket. Final listening, combined checks and headset work not certified.
 - 1208: 21/125 stress orders over 5,400 ticks, 12 already late before reaching the front. Longest 9,301 ticks. Also checking the last tick of a key return and hand contacts. Seventeen reactions and two Vince effects still out; beer cap and rocket alternatives short. Final listening and headset checks remain.
@@ -1505,6 +1512,7 @@ none
 
 ## Running jobs
 
+- 1211: B19691 focused 73/73, guard 23/23 and adjacent 56/56 in separate runs. The repeat darts and cassette orders check a single repeat response. B19632 browser seed 1987: $200 with no order at 4064, darts bought.1 at 4120, $180 at 4124. Receipt is not delivery proof.
 - 1210: B19632: stock strict TypeScript passed, production host 14/14, lobby image present. Replay 6/6, both records 111,516,287 characters, SHA-256 5d63e88e2fdb4f9a07f74bacfe5f2bbdade44826f5f0c1f72f37cad9cc293750. B19633 first physical test: lighter, whiskey bottle, glass and beer paid once each for $10, $20, $10, $10, plus $10 ante and fold.
 - 1209: B19603, local B19584, pointer and keyboard, seed 1987, storage refused. One purchase across all 28 post-purchase samples, player's cash $190 to $140, pot $40, house $50, $800 conserved. Check accepted at 11410.
 - 1208: Controller 1987, left tracking out 5305 to 5309. Same five recovered at 5687, one card traded at 5942, $20 call at 7348. $170 left, pot $80. No deck or total violation. Not a headset result.
@@ -2022,6 +2030,7 @@ none
 
 ## Running agents
 
+- 1211: Private parallel work on consecutive orders, controller fan and chain, dealer draw and three long games, browser delivery and audio. B19691 now with independent strict, browser and cold-load checks. No public build or headset claim.
 - 1210: Desktop tab return and ranking card, stereo controller rejoin, Sal's deck hold, speech and release checks ran in parallel. B19601 simulated stereo: one fresh trigger trade and a $20 call. Not a headset run.
 - 1209: The key return, Sal's opening deal and draw, Vince's bowl, table clearance, cash, orders, audio suspension, full nights and the separate build check continue in parallel.
 - 1208: Parallel private checks of the two-stack call, the cassette player, full nights, cards, cash and shop timing continue. No public build change.
@@ -2556,6 +2565,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- 1211: Journal and clock over [ec6c1fa7](https://github.com/BrandonChurch93/VR-Poker/commit/ec6c1fa76f0f4bdec4b792a7a0372d5d4f77d330). Private B19673 b3cbea16f, B19686 ae3baa13c, B19691 52bb69efb. No deployment.
 - 1210: Journal and clock only over [edbe0182](https://github.com/BrandonChurch93/VR-Poker/commit/edbe018247f4a6d5f289b7287cfbdd8dfaa74dd5). Private checkpoints B19629 b829fb181498, B19631 c775c6cce5ad and B19632 ac7120a84e29. No deployment.
 - 1209: Journal and clock only over [287abeff](https://github.com/BrandonChurch93/VR-Poker/commit/287abeffedadb72e34afedc7a2fb188bc2b6b4df). Private checkpoints B19598 db1edd381765 and B19601 3ce7ef9062e4. No deployment.
 - 1208: Journal and clock only over [5467fba6](https://github.com/BrandonChurch93/VR-Poker/commit/5467fba600c7195dda41cf7141233b259f336984). Private audio build checkpoint B19595 is 450825cf5aae.
