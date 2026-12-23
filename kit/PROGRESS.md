@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1219, Dec 23, 1:00 PM MT. Decision needed: None. MEASURED: The quarters and hairspray now have a moving sound source for all 17 ticks of Sal's push, up from 16 and 12 respectively. The same 18 orders and two dialogue histories replayed unchanged. With packed Opus and MP3 recordings the simulation passed 84/108 cases. All 24 failures checked short control sounds after they ended; connection at the start of those controls is still unverified. STATED: Dec 28 to Jan 4 remains conditional for a playable review, not release. UNKNOWN: headset sound, current signed-out build and release date. [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) is unchanged. Continuing the mid-deal return test. FOR THE MANAGER: None.
+
 Status 1218, Dec 23, 12:00 PM MT. Decision needed: None. MEASURED: On a slow MP3 replay all 20 card impacts moved from 1.984 to 4.900 seconds early to 50 milliseconds after the first visible landing of each card. The private build completed 23 hands with all 52 cards intact. STATED: Dec 28 to Jan 4 is conditional for a playable review, not release. UNKNOWN: native browser result, listening, physical Quest 3 and release date. [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) has not been updated with this work. FOR THE MANAGER: None.
 
 Status 1217, Dec 23, 11:00 AM MT. Decision needed: None. MEASURED: Six private replays finished with 106 hands settled. Two more hands ended when the player kept the keys. A browser test found a timing problem on the first deal: downloading the card sounds before sitting did not make them ready to play. Testing a fix during the opening shuffle. STATED: Dec 28 to Jan 4 remains a conditional playable review, not release. UNKNOWN: listening verdict, physical Quest 3 and release date. [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) is still the earlier build. FOR THE MANAGER: None.
@@ -176,6 +178,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1219: Working Looks 3695 Paying for darts, 3696 Sal brings the darts, 3697 Three darts and the ante. Earlier private desktop test B20051, Tripo, 960 by 540. Ticks 4176, 4757, 5400; $180, $180, $170. SHA-256 prefixes 09786978, a8e86928, a9c608e4. [One Whole Hand](https://www.perplexity.ai/computer/a/bbdee7c3-e057-4cf0-a3a0-0a12eecc1f11) and [Table Test 52](https://www.perplexity.ai/computer/a/e048a50d-1a0f-4a66-a4f3-967055b431c6) are existing videos, not the new audio timing.
+
 - 1218: Working Looks 3692 Joining the table, 3693 Before the ante and 3694 The cards are dealt. Private B20115 Tripo browser stills, 896 by 504, held download, JPEG SHA-256 prefixes b9d65396, c170a8da, 7fd86616. Earlier [Table Test 52](https://www.perplexity.ai/computer/a/e048a50d-1a0f-4a66-a4f3-967055b431c6) and [One Whole Hand](https://www.perplexity.ai/computer/a/bbdee7c3-e057-4cf0-a3a0-0a12eecc1f11) do not demonstrate the new sound timing.
 - 1217: Working Looks 3689 Sal draws three, 3690 Seven high in hand, 3691 Vince wins the $120 pot. B20173, private B20165 desktop visitor, seed 1987, 1280 by 720. JPEG SHA-256 prefixes d986b1db, fb1d71b2, 92769486. Earlier finished Preview 01 One Whole Hand and Table Test 52 Clippers and hair tonic are not captures of this change.
 - 1216: Working Looks 3685 to 3688. B20105 private desktop visitor, 850 by 478, opening screen, seated, after the showdown and Help. SHA-256 prefixes 02e0eca0, c8ffae5b, 7081d0aa, d515786a. Earlier Table Test 52, Clippers and hair tonic (25.67 s) and Preview 01, One Whole Hand (167 s), both 1280 by 720 at 30 fps with sound. Not new renders.
@@ -284,15 +288,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 23, 2026, 12:00 PM MT
+- Tick: Dec 23, 2026, 1:01 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 407 h 31 min (open); phase 4 407 h 31 min (open); phase 5 407 h 31 min (open); phase 6 182 h 47 min (open); phase 7 182 h 47 min (open).
-- Last status: Dec 23, 2026, 12:00 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 408 h 31 min (open); phase 4 408 h 31 min (open); phase 5 408 h 31 min (open); phase 6 183 h 47 min (open); phase 7 183 h 47 min (open).
+- Last status: Dec 23, 2026, 1:01 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
+
+- 1219: Phases 0 to 2 done. 3 Tripo polish deferred. 4 hands, room and table, 5 sound, 6 shop and 7 full nights active. 8 final checks and delivery pending. Quality unscored, 0 of 36 hours used, 18 reserved. No new render, personal or cloud. GPU access stop remains in effect.
 
 - 1218: 0 to 2 done. 3 Tripo polish deferred. 4 hands, room and table, 5 audio, 6 shop and 7 full nights active. 8 final checks and delivery pending. No score or lowest unit. Quality 0 of 36 hours used, 18 reserved.
 - 1217: 0 to 2 done, 3 Tripo polish deferred. 4 hands, room and table, 5 sound, 6 shop, 7 full nights active. 8 final checks and delivery pending. No freeze, score or lowest unit. Quality clock 0 of 36 hours used, 18 held for the finished game.
@@ -445,6 +451,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- 1219: B20278 delays only the corresponding live delivery slide by 37 ticks and follows the item. On-time packed cuts 1 to 3 in both formats have 50.25 to 52.06 percent of raw energy in the push window. No sample, dialogue, purchase or capture log edited. Earlier B20254 slow Opus deal passed the selected test. This is timing, not a listening verdict. Sound 772/786, twelve performances still open; nine private V4 candidates are not approved substitutions. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): 515 V4 calls, 16995 credits; 346 effects, 8543. Total 25538/26400, 862 left including 400 protected. No further purchases or closed requests reopened.
 
 - 1218: MEASURED B20226: MP3 fallback, seed 16363, matching the card ID, take and landing coordinates rather than list order. Old range -4900 to -1984 ms; all 20 replay offsets +50 ms. Separate slow Opus and MP3 simulations also +50. This is scheduling, not a listening verdict. B20196 parts 1826/1840, sound 772/786, 12 performances open. Nine V4 candidates remain private. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv) 515 V4 calls 16995 credits and 346 effects 8543, total 25538/26400. No new spend. Keep 400 of the remaining 862 protected.
 - 1217: B20180, MEASURED from the private inventory report f474ad71: 3,168 files, 949 matching Opus and MP3 pairs, 1,898 decodes, 597 spoken lines, 3,488 timed words, 13 loop bounds checked. Twelve sound marks at the end of the file need classification. The nine private V4 reactions do not ship. Of 786 sound rows, 772 are built and 14 open, covering 12 distinct missing performances. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv) re-added: 515 V4 calls for 16,995 and 346 effects for 8,543. Total 25,538 of 26,400. 862 left, including 400 held. No new charge or reuse of the withdrawn send.
@@ -1142,6 +1150,8 @@ none
 
 ## Open items
 
+- 1219: Test a headset exit before a built card lands, then resume the same game. Compare completed impacts, actual Leave and two exits. Check immediate slide controls while connected. B20288 outbound refunded physical money during final dark is a hypothesis, not a live repro or a balance loss. Long shop waits, Sal's reach transition, complete suite, determinism, final sound, physical headset and signed-out deployment remain open.
+
 - 1218: Verify native Opus impacts and pack endings, long shop waits, combined tests, room shaders, repeatability, host and signed-out play. Do not count the private file-only join as a stamped release, substitute reactions or buy recordings under a closed authorization.
 
 - 1215: Check the full combined build, both room shaders, browser repeatability, host, export and signed-out player before replacing the public game. Keep the controller and tracked-hand checks distinct from hardware. Resolve slow service without cutting off dialogue. Twelve sound performances still missing; two of these also have Vince effect rows. Keep the nine private reactions out of Play until reviewed. No new paid request, claim replay or GPU duplicate.
@@ -1595,6 +1605,14 @@ none
 7. Asked Dec 4, 2026, about 2:40 PM MT (Status 106; B349, 4), ANSWERED by Brandon on Dec 4, 2026, 3:55 PM MT, as (c): he makes the models in Tripo himself from nine stand-alone pictures and sends the files back in this chat (Notes from Brandon; B356; Status 110). What follows is the question as it stood. It holds nothing: the trial runs on free open models meanwhile. Which way may the build use his Tripo subscription? (a) He adds Tripo Studio's connector (`https://msapi.tripo3d.ai/mcp`) to Perplexity as a custom connector and signs in; STATED by Tripo: it spends the Studio credits he already pays for, on a personal account. The lead recommends this. (b) He buys API credits (STATED by Tripo: Studio credits cannot be used for the API; about $0.20 to $0.40 a model) and enters the key in the secure form the lead opens, never in chat. (c) He makes the models himself in Tripo Studio from the pictures the lead attached with Status 107 (the files of Working Look 253 in one zip: front and back of each man in the multi-view box) and sends the model files back in this chat. New Dec 4, 2026, 3:18 PM MT (Status 108): the free demos shut after three shape-only meshes of Sal (STATED by the trial builder from the demo's own message: about 24 hours until its allowance returns), and no Tripo or Hugging Face credential is saved for this account and no Tripo connector is connected (MEASURED by the lead, 3:14 PM MT). So trial meshes of Vince and Donnie wait on this choice or on that day; Sal's trial and the hand-built road for all three men carry on. New fact, Dec 4, 2026, 3:46 PM MT (Status 109; B354): the free open model the trial runs on (Tencent's Hunyuan3D-2mv) may not have its output used or shown outside a territory that leaves out the European Union, the United Kingdom and South Korea (its licence, clauses 1(l) and 5(c), read by the lead), so nothing made from it can go on the public page; a generated starting point for a shipped man therefore needs his Tripo answer or another generator whose licence allows it. Tripo's own pages, read by the lead at 3:51 PM MT (STATED by Tripo): paid users hold the rights to use, modify, distribute and commercialise what they generate (https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially), with full commercial use and ownership of the output when the model is set to private (https://www.tripo3d.ai/product-doc/getting-started/pricing-credits); output of the free plan is not cleared for it; output may not be used to build a product that competes with Tripo's.
 
 ## Running jobs
+
+- 1219: Private lead B20286 in progress. B20278 complete; B20282 exited 1, preserved the failed sample, no automatic retry. B20269 private site checked, no deployment. No resubmission of stopped jobs or paid calls.
+
+- Dec 23, 12:57 PM MT. B20278 private bdd74f0106b90f9be1eade9c386eb4fee7c5a974. B20286 lead: reproduce a missing card impact on resuming the same unfinished deal, fix only if red, compare completed impacts, different nights, and a true exit. Single cloud job per question. 45/90 s short, 90/180 s with the joined engine. No fresh recordings, captures or personal rendering.
+
+- Dec 23, 12:51 PM MT. B20274 returned and restored exactly to B20268, scratch patch SHA-256 06012fe778203b873227449c4fd448d24df5c190064867f7aba19edb3c0ba1f7. B20278 lead: live slide scheduling on the measured cuts, regression, strict subset, compare paid paths. One process per question, 45/90 s short and 90/180 s with real engine. No modification to orders, capture, sample files or price.
+
+- Dec 23, 12:48 PM MT. B20270 inspection (24.31 s) saw Sal's serve hand travel 265 and 303 mm in a single tick in two real nights. B20274 lead, one process: test the already released arm easing under a hand read, measure both sides of the cut and compare the sound clocks with the original output (45/90 s per run). Keep all game ticks and the eight-tick push. No new paid or GPU action.
 
 - 1218: B20226 passed 45 focused checks, strict subset 1290 files. B20227 7350-file join digest 01da5e7212a9ee2dd388605f9336c7684927803cd69745f52eed1d4aa0808a54. TypeScript exit 0, 17 grips passed. B20229 shop comparison and B20222 native Opus check separate. No new GPU job after the access refusal. No personal render.
 - 1217: Private B20186, two failures on the parent, then six focused checks green. Strict subset 1,285 files. A longer run passed 191 cases in 11 files through builtdeal and then was killed (137), not a full pass. B20189 private site and B20190 joined TypeScript and batch checks in separate cloud scratch. Paced browser comparisons in progress. No personal render or repeat GPU submission after the earlier access refusal.
@@ -2134,6 +2152,18 @@ none
 
 ## Running agents
 
+- Dec 23, 1:00 PM MT. B20290 stock_night_operator: separate test of a collected price in outbound flight on final dark, not a rerun of held tests. B20291 stock_deal_tester: locate interruption on a saved twenty-card deal. B20292 stock_site_builder: inspect first-tick evidence for immediate control cues, no fresh run. B20293 stock_unit_operator: separate performance holds from implementation in the sound parts report. Private cloud scratch, 120 minutes per assignment, report every 20 minutes or sooner. No personal renders, paid actions, GPU resubmissions, publication or restarts of stopped work.
+
+- 1219: B20282 and B20287 to B20289 returned. The frame of the interrupted deal matters on XR exit, not just a watch Leave. Tonic expectations already identify the bought bottle. Investigate outbound money separately without assuming ledger loss.
+
+- Dec 23, 12:57 PM MT. B20283 to B20285 returned. B20282 stock_site_builder: two packed encodings of the three existing slide recordings on private B20278 through simulated Web Audio. B20287 stock_deal_tester: compare existing leave semantics and the proof needed for double stand. B20288 stock_night_operator: trace the current full-night and ending gaps in saved reports. B20289 stock_unit_operator: reconstruct the tonic failure and its cause from the saved evidence. Cloud scratch only. At most 120 min per job, report every 20 minutes or sooner and return what is available at the limit. No retry, changed guards, independent publication, payment, GPU submission or personal rendering.
+
+- Dec 23, 12:54 PM MT. B20279 through B20281 returned. B20283 stock_deal_tester: check the offline shop delivery path and independent timing contract without generating or mixing sound. B20284 stock_unit_operator: use existing receipts to separate coverage from genuinely outstanding work. B20285 stock_draw_tester: inspect the early draw listener for missed or repeated actions on leave and re-entry. Cloud scratch only, maximum 120 min apiece, report every 20 minutes or earlier and return what is available at limit. No previous stops reopened, tests restarted, new site visits, publication, GPU work, provider contacts or personal renders.
+
+- Dec 23, 12:51 PM MT. Cloud scratch: B20275 packed slide measurements returned, B20276 static Sal hand transition review returned, B20277 live playback contract review returned. B20234 closed on earlier B20105 with 65/65 files and 549/549 cases in that slice. B20279 remaining file coverage triage, B20280 independent analysis of nonverbal gaps and B20281 paired-encoding Web Audio test planning. Each up to 120 minutes, return what is available at limit and report every 20 minutes or sooner. No guard replay, provider action, site visit, publication, GPU resubmission or personal rendering.
+
+- Dec 23, 12:48 PM MT. B20271 private pack waveform analysis, B20272 Vince shoulder reading and B20273 previous failure triage in separate cloud scratch, up to 120 minutes each, reports at most twenty minutes apart. Prior stops remain. No new desktop visit, provider, publication or GPU job. No personal rendering.
+
 - 1218: Cloud scratch: B20227 joined receipts returned; B20230 identified which checks require a Git-backed checkout and browser, no pass claimed. B20222 native browser, B20126 units and B20208 deal split. No provider calls or independent publication.
 - 1217: B20190 site and joined checks, B20168/B20183 browser audio, B20126 units and B20128 deal in separate scratch. B20127 table stopped at its resource guard; B20129 draw and B20187 shop returned. B20180 audio inventory, B20181 replay and B20173 desktop receipts checked by the lead. No independent publish or provider call.
 - 1216: B20126 unit tests, B20115 browser, B20122 full night audio, B20127 table, B20128 deal, B20129 shop, B20130 Tripo input replays, B20139 short queues, B20137 lighter identity and B20138 die contact. Separate scratch work. No new cloud job after the access refusal. No personal render.
@@ -2622,6 +2652,8 @@ none
 
 ## QA results
 
+- 1219: MEASURED B20278: 41 focused and 132 neighboring tests passed, two selected shop replays passed (18 skipped); identical QUEUE, FLOW and WINDOW rows against B20270. Sound source at item through all 17 moving ticks for both. B20282 evidence SHA-256 fe45683495c396b001fadf2ca51bb78d6ad7db6289610be0b67e24491eba7ad6. Simulated loader/player with six decoded cuts, 84 clean, 24 control failures (Vince, null, unbound Sal, floor) sampled at +80, after natural end. Not green. Earlier B20269 private host: 10.29 MB to first screen, 111 local files through readiness, no outside or missing requests. Not proof of the public page.
+
 - 1218: MEASURED B20227 private seed 1987 capture replay: 120976 ticks, 23 hands, $840 on leaving, 1728 happenings, longest quiet 779 ticks, all 52 cards accounted for on every tick. 644 lines, no forbidden repeats, 597 caption entries kept. Not a headset or public test. Receipt SHA-256 8fc3311121d402d3dd31ea6c8d461c73041c35036ac5f2c19c0b18bce07fa6a7.
 - 1217: B20173 private desktop PLAY, mouse and keys, 113 distinct successful requests. Ante, check, keep five, call and show. Vince's tens beat nines, fives and seven high. Stacks $290, $170, $170, $170, still $800. Next ante called. Help and leave worked. Three built heads with no fallback, no page errors. Not a test of the public page or Quest hardware.
 - B20181 private replay receipt d08cea24: capture and autopilot, seeds 2, 3 and 1987. Compare the corrected capture for 2. The modes matched per seed apart from mode and world hash: kept keys at $0, lost the keys hand at $0, left with $840. Six takes, 586,820 ticks, 108 hands started, 106 completed and two kept-key exits. 3,114 spoken lines and 3,172 starts in simulation, zero reported violations, missing lengths or unloaded rows. Not proof of browser sound starts or listening approval.
@@ -2638,6 +2670,8 @@ none
 none
 
 ## Failed QA items
+
+- 1219: B20286 red before changes. Six of six interrupted replacement flights (9, 10 and 11 ticks at both 44.1 and 48 kHz) had no connected path covering the impact on resuming the same live log. The completed-flight control passed. Simulation of the player, not audio heard on a headset. B20282 remains unverified at the start of 24 controls.
 
 - Dec 21. B17601 receipt-20: #07 reload 3, #10 Vince eye white 1, #12 flare wall 6, #14 Vince toothpick crossing 2, #17 Sal laugh arch 1. No incomplete paths. B17669 #34 elbow exceeds 60 mm, see Open items. #42 tests/table.noticed-push.test.ts:103, lighter pressed 10571. At 10688, money_spent 1, player 18 table vs 17 game. Expected notice then push [2, 1, 33] was null. Original test blob f7c8fb8d6490c99a642bfb0a3684ac4d55ce7ef0. This does not by itself prove a payment was lost. Do not repeat any started frozen roster row. B17681 9/9 engine checks after five red did not certify browser or strict TS: TS5112. B17684 third start failed collection. B17682 J2 incomplete start coverage. Keep earlier empty entry as history.
 
@@ -2687,6 +2721,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 ```
 
 ## Push log
+
+- 1219: Journal and clock over [2c7c2c38](https://github.com/BrandonChurch93/VR-Poker/commit/2c7c2c38a98af42a6f37c2b37b25e03d83460b0a) only. Private B20278 bdd74f0106b90f9be1eade9c386eb4fee7c5a974, bundle SHA-256 3c04c64b6e1a511a6a64dfd9f62ecf9bfc9dad0bf426e25678ba094f3dae3ca1. No site change.
 
 - 1218: Journal and clock over [925abf47](https://github.com/BrandonChurch93/VR-Poker/commit/925abf47ebbc24a4e60e03496f1c55f21264eae9). Private B20226 c4c92ac9e883e2585f4e3954f255e2c20fa3dbe5, tree 440a009ea99fb7d9b2454e9a2ef52c76c016d0a5. Incremental bundle SHA-256 3f6c4e3e221045387c23b8c29529fed0bd4a44cbc886e77aa1395d4e5b15725b. No player publish.
 - 1217: Journal and clock over [eb08d376](https://github.com/BrandonChurch93/VR-Poker/commit/eb08d37638a2d91038ea3edf4e1d0026bc4ee3b4). Private B20138, B20144 and B20145 locate the lighter, die, caught ball and exchanged hand sounds. B20152 separates the public projection, B20155 guards regrips, B20165 72751bce and B20186 76e8d6e698f08cfe6ee2fd3a2bb844e6778e3363 cover the first deal. Last incremental bundle SHA-256 42dd51ce9b0fb4a0c7cbfa346012178033f24af0db2c40e4bf051ea25f5ce6f1. No player publish.
@@ -2849,6 +2885,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- Dec 23, 1:00 PM MT. 1219. Continue the private gameplay and audio build from B20278. Reproduce the missed impact before patching, then verify the controls, shop and game endings. Keep the visual quality round deferred.
 
 - Dec 23, noon MT. 1218. Continue from the private sound and keys fixes, not the pile trial. Check completed nights and outstanding browser receipts. Quality paused at user request; gameplay work continues.
 
