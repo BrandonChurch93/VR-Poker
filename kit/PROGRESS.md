@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1204, Dec 22, 9:11 PM MT. Decision needed: None. MEASURED: Sal's full V4 drink reaction finished 174.7 ms before the glass sound in the private browser test. On an interrupted sip the sound cleared the next line by 178.7 ms. All 54 cue map checks passed. Two Vince effects, two missing variants and the held reactions remain open. [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) is the earlier public build. STATED: Dec 28 to Jan 4 conditional playable review. UNKNOWN: final mix, physical Quest 3 and release date. ElevenLabs 25,538/26,400. FOR THE MANAGER: None.
+
 Status 1203, Dec 22, 8:11 PM MT. Decision needed: None. MEASURED: rapid desktop re-entry retired 29/29 old sources before the next visit began making sound. The final four room loops ended 1,408 samples before new playback at 48 kHz. Private clipper and hairspray fixes, no new voices. Strict host check 13/13, one of 179 focused checks failed, and 19 sound parts are still stand-ins. [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) is the earlier public build. STATED: Dec 28 to Jan 4 conditional playable review, not release. UNKNOWN: listening approval, physical Quest 3, release date. ElevenLabs 25,538/26,400. FOR THE MANAGER: None.
 
 Status 1202, Dec 22, 7:11 PM MT. Decision needed: None. MEASURED: the private browser player lowered the radio by 6 dB during speech and brought it back over 80 ms. 157/157 tests in an isolated audio rerun, not the full suite. 131 of 135 required effects rows have all variants. Attached Working Looks 3639 to 3642, new stereo comparison and the earlier whole hand. [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) is the earlier public build. STATED: Dec 28 to Jan 4 conditional playable review, not release. UNKNOWN: listening approval, physical Quest 3, release date. ElevenLabs 25,538/26,400. FOR THE MANAGER: None.
@@ -144,6 +146,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1204: Two new private player-eye shots at 1280x720, Tripo only: VR Poker - Working Look 3646 - Sal takes a drink, 3647 - The glass goes down. VR Poker - Preview 01 - One Whole Hand - 1280x720 is the earlier completed video.
 - 1203: Three new 896x504 Tripo table views: VR Poker - Working Look 3643 - Reaching for the cards, 3644 - Reading the hand, 3645 - Reaching for the pot. VR Poker - Preview 01 - One Whole Hand - 1280x720 is the existing 167-second preview, not a new render.
 
 - 1202: B19316 private desktop, 896x504. VR Poker - Working Look 3639 - Donnie introduces you; 3640 - Checking the watch; 3641 - How to play at the table; 3642 - Holding Leave. VR Poker - Radio under the conversation - Stereo comparison (new listening comparison, 15.47 s, two passes); VR Poker - Preview 01 - One Whole Hand - 1280x720 (earlier 167 s preview, not this test). Next 3643.
@@ -232,16 +235,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 22, 2026, 8:11 PM MT
+- Tick: Dec 22, 2026, 9:12 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 391 h 42 min (open); phase 4 391 h 42 min (open); phase 5 391 h 42 min (open); phase 6 166 h 57 min (open); phase 7 166 h 57 min (open).
-- Last status: Dec 22, 2026, 8:11 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 392 h 42 min (open); phase 4 392 h 42 min (open); phase 5 392 h 42 min (open); phase 6 167 h 58 min (open); phase 7 167 h 58 min (open).
+- Last status: Dec 22, 2026, 9:12 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
+- 1204: 0 through 2 done. 3 Tripo polish deferred. 4 hands and room, 5 audio, 6 shop and 7 complete nights in progress. 8 release pending. Overlapping clocks. No score or lowest unit yet. Quality 0/36 h used, 18 h reserved.
 - 1203: 0 through 2 done. 3 Tripo polish deferred. 4 hands and room, 5 sound, 6 shop and 7 whole nights active. 8 release pending. Clock overlaps. Quality unscored, 0/36 h with 18 h reserved.
 
 - 1202: 0 through 2 done. 3 Tripo polish deferred. 4 hands/room, 5 audio, 6 shop, 7 whole nights active. 8 release work pending. Overlapping clocks at 7:11 PM MT: 390 h 42 min per phase 3 to 5, 165 h 57 min per phase 6 to 7. Quality unstarted, 0/36 h, 18 reserved. No score yet.
@@ -370,6 +374,7 @@ Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 
 
 ## Sound
 
+- 1204: B19398 browser trace through tick 67568, 56640 frames at 48 kHz of Sal F1.14 before glass.down_felt, source gap 174.667 ms. Interrupted case cleared A5.28 by 178.667 ms. Two stepped shot states matched. B19386 8/8, B19400 54/54. Not listening approval. No paid call. V4 speech 16,995, effects 8,543. Balance 862 incl 400 protected.
 - 1203: B19332 real Chrome rapid re-entry: the four beds crossed the second Sit but ended by sample 39,720,064, new sources from 39,721,472. Two lobby still 404s. Source times are not listening approval or Quest evidence. Private B19345 canceled spray on wake, B19355 clipper exit fade, B19365 overlapping clippers (80 passes in nine files). B19374 only sound failing the register: 767/786, 17 voice and two effects stand-ins. Above-stop effects 131/135 complete, a first usable variant for two more. V4 16,995 and effects 8,543; 862 remain including 400 protected. No paid calls or GPU starts this interval.
 
 - 1202: B19313 in Chrome 156 using the actual player, decoded production audio and Sal A7.08 measured gain 1 to 0.501187 to 1; 3840 samples at 48 kHz each way. Focused player case, not a full night or final listen. B19310 A/B listening copy shared. B19315 independent retargeted audio rerun 157 passes across 18 distinct files, not a replacement for the frozen run. B19294 phase audit at 6:38 PM: 76/76 dialogue review rows, 133/135 above-stop effects rows with a file, 131 complete. Vince toothpick and sip missing, beer cap and rocket launch one of two each. 19 held in the wider inventory. Ledger: 861 rows, 860 positive charges, 25,538/26,400, 862 difference including 400 held back. V4 only for voices. No new calls or provider retries.
@@ -734,6 +739,7 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- 1204: Separate motion with a lifted deck from slip against its cards. Keep the 60 mm travel, stationary and clearance limits. Do not replace the siren fixtures without evidence.
 - 1203: Only accept Eject approaches within the physical arm envelope. Preserve the two V4 Donnie reactions and keep equality checks on the entire head table. Do not count an isolated passing Sal hand test as proof of the full game.
 
 - 1201: Keep airborne change with its carrying hand until the actual roll changes hands. For Eject reject a route that cannot clear the carrying hand, consider shorter approaches only where the normal one is out of reach, and keep direct pointing separate from a request to bring the boombox into view. No change to clearance limits. Check canceled presses against observed contact, not a guessed frame. Preserve real poker, payout and dialogue times, compare every tick rather than restoring obsolete reminder times. Phase 0 test heads are synthetic load-test fixtures only, never game models.
@@ -1020,6 +1026,7 @@ none
 
 ## Open items
 
+- 1204: Resolve Sal's pre-lift reach, thumb clearance, nine siren cases and the timed-out keys check. Keep two missing Vince effects, beer cap and rocket alternates and 17 held reactions separate. No paid retry.
 - 1203: Reproduce the seed 2 sip test with the actual action, check the full Sal payment jump, retest the served Eject approaches, two missing Vince effects, two missing effect variants, 17 short reactions, listening review, full stock and release tests, signed-out deployment and physical headset.
 
 - 1202: Keep testing B19307 word boundaries, B19308 mandatory fine versus a queued order, B19292 stack carry on deck interruption, the served boombox reach and the separate seed 26 draw contact. Earlier 1,821/1,840 parts inventory, not a new run. Whole suite, current build, player listening, Quest hardware, filming and signed-out delivery checks still open. No replacement for a held recording without proper clearance.
@@ -1456,6 +1463,7 @@ none
 
 ## Running jobs
 
+- 1204: B19414 moving deck trial 7/7 in both tiers. B19408 checks the stationary comparison in whole nights. B19415 rechecks the held-object performance candidate against the matching shop file.
 - 1203: B19370 original served Eject 17 pass 13 fail, rail-contact 2/2. B19286 isolated reach snapshot 95a454ab7. B19369 original simplified run missed four imports, rerunning all 18 files with the real facts plugin. B19354 exact 1e440e4c1 served-box candidate awaiting replay, serial.
 
 - 1202: Heavy test serial here, B19304 served-hand suite still red. B19315 outcomes independently totaled at 18 files, 157 pass, 0 failed or skipped. Live browser audio and desktop smoke checks distinct from the two complete nights and hardware checks still needed. No new cloud GPU request. Require prior shutdown confirmation before any repeat.
@@ -1966,6 +1974,7 @@ none
 
 ## Running agents
 
+- 1204: B19398 browser sound trace and two player-eye views rechecked. Parallel checks continue for cassette reach, road flare, ambient sirens, whole nights, shop and desktop visits.
 - 1203: B19374 isolated joined build 47cb93c4443c: strict host 13/13, inventory 19/19, focused 178/179 with B17068 still red. B19358 rough and film measurements, browser retests, engine check, first-frame recovery and alternate hand routes continuing separately. No release authorization inferred from subsets.
 
 - 1202: Isolated stock nonvoice and browser runs continue. B19322 retests the three word-timing changes against the retargeted dependencies; B19323 overlays four private payment and test files. B19321 checks the separate draw port fault. B19311 checks held recordings without trimming. B19316 private desktop visit. Contact, camera, dispenser and grip candidates stay isolated until controls agree. No paid provider use, original edits, GPU or publishing by workers.
@@ -2493,6 +2502,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- 1204: Journal and clock only over [72d0cc22](https://github.com/BrandonChurch93/VR-Poker/commit/72d0cc22094c5ee38e7645e29c80a8e2491319a9). Private game snapshot B19411 a36762497f87. No public build change.
 - 1203: Journal and clock only over [88c7bc69](https://github.com/BrandonChurch93/VR-Poker/commit/88c7bc699c39a729770ca8ae19de279a27819673). Private test builds have not replaced the public game.
 
 - 1202: Clock and journal only over [4dea85f9](https://github.com/BrandonChurch93/VR-Poker/commit/4dea85f960dbcdbe2b2980b5a0858e6f6f1ce7d5). Private B19294 57f07ed9cd54f90268346620f775f62e848ae387, tree 310282f60eda57b08f0ebeacc2c75ea7ee57da8a, bundle 3bfe3003ad5844d6dc29806e9456e8a503316ae63c76a612de4ed68dcad587b9. Pending changes are not in the public game.
