@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1245, Dec 24, 3:02 PM MT. Decision needed: May the full credit log and raw recordings stay private, with just totals and file checksums published before each new order? MEASURED: The revised mouth timing for Sal's full 1.31-second V4 exhale now keeps both pulses on all four possible face-step alignments. STATED: A simulated trigger pinch next to the ashtray raised the card alone and a squeeze from the same pose raised the tray alone. UNKNOWN: how the new reaction sounds at the table and how the controller change feels on Quest. Neither change is on the public page from this update.
+
 Status 1244, Dec 24, 2:02 PM MT. Decision needed: May the full credit log and raw recordings stay private, with just totals and file checksums published before each new order? MEASURED: The installed Opus and MP3 startup sounds each match the intended fan tick. A private controller change distinguishes picking up a single card from gripping the ashtray. STATED: Two focused simulated tests passed. The full tracking-loss case previously failed. UNKNOWN: in-headset behavior, guest access to this revision and final listening approval.
 
 Status 1243, Dec 24, 1:02 PM MT. Decision needed: May I keep the full spending log and raw takes private and publish only totals and file checksums before each new recording order? MEASURED: The private game includes a fresh check for intervening speech and a rule that a breath must fit its entire visible action. The four-hand test is in the same build. STATED: The prior simulation reported four showdowns, then the loss of the keys, without autoplay. The original run output has not been recovered. Dec 28 to Jan 4 is a conditional playable review window, not a release date. UNKNOWN: final sound, guest access to the current game and Quest performance.
@@ -230,6 +232,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1245: Existing TRIPO views: Working Looks 3711 (wrist guide), 3712 (second night), 3722 (dealer wins) and 3723 (Vince at showdown). Preview 01 is the earlier gameplay hand and the captioned stereo hand is for listening. They predate these changes.
 - 1244: Existing TRIPO views: Working Looks 3711 (wrist guide), 3712 (return visit), 3722 (dealer wins) and 3723 (Vince at showdown). Preview 01 is the earlier gameplay hand. The captioned stereo hand is a listening copy. Neither shows this controller change.
 - 1243: Working Looks 3711 and 3712 show the wrist guide and a second night. Looks 3722 and 3723 show the dealer win and Vince at showdown. These are existing TRIPO images. Preview 01 shows an earlier hand. The captioned stereo hand is for listening. No new capture of the four-hand test.
 - 1242: Retained TRIPO Working Looks 3711 (the wrist guide), 3712 (returning for night two), 3722 (dealer wins) and 3723 (Vince at showdown). Preview 01 is the earlier whole-hand gameplay video. The captioned stereo hand is a listening copy. None shows the new all-in simulation.
@@ -380,16 +383,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 24, 2026, 2:02 PM MT
+- Tick: Dec 24, 2026, 3:02 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 433 h 32 min (open); phase 4 433 h 32 min (open); phase 5 433 h 32 min (open); phase 6 208 h 48 min (open); phase 7 208 h 48 min (open).
-- Last status: Dec 24, 2026, 2:02 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 434 h 33 min (open); phase 4 434 h 33 min (open); phase 5 434 h 33 min (open); phase 6 209 h 48 min (open); phase 7 209 h 48 min (open).
+- Last status: Dec 24, 2026, 3:02 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
+- 1245: Phases 0, 1 and 2 done. 3 TRIPO polish deferred. 4 hands, 5 sound, 6 purchases and 7 integration active. 8 final checks and delivery still ahead. No project score or lowest unit. Quality time 0 used, 36 hours left, 18 reserved.
 - 1244: Phases 0 to 2 done. 3 TRIPO polish deferred. 4 hands, 5 audio, 6 purchases and 7 the whole game in progress. 8 final tests and delivery still to come. Unscored, no lowest unit. Quality time 0 used, 36 hours left, 18 reserved.
 - 1243: 0 to 2 done. 3 visual work on the TRIPO models deferred. 4 hand controls, 5 sound, 6 purchases and 7 full nights active. 8 final tests and delivery pending. No score or lowest unit. Quality time 0 of 36 hours, 18 reserved.
 - 1242: 0 to 2 complete. 3 TRIPO polish remains deferred. 4 physical cards, 5 speech and effects, 6 shop and 7 full nights remain active. 8 final tests and delivery pending. Unscored, no lowest unit. Quality: 0 of 36 hours used, 18 reserved for the completed game.
@@ -582,6 +586,7 @@ Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 
 
 ## Sound
 
+- 1245: MEASURED: 862 calls, 862 matching running totals. 515 V4 voice calls cost 16,995 credits and 347 effects calls cost 8,576. Total 25,571 of 26,400, leaving 829 including 400 protected. No new order. The last register lists 772 of 786 rows built, 14 open for 12 performances. Nine private reactions still need listening.
 - 1244: MEASURED: 862 ledger entries, all running totals matched. 515 V4 entries cost 16,995 and 347 effects cost 8,576. Total 25,571 of 26,400, leaving 829 including 400 protected. No order. The 14 outstanding rows represent 12 performances. Nine private reactions still await listening.
 - 1243: MEASURED: 862 ledger entries, 515 V4 charges for 16,995 credits and 347 effects for 8,576. Total 25,571 of 26,400. 829 remain, including 400 protected. No order. Sal's 1.31-second breath cannot fit a 1.20-second action. Do not trim it or mark it approved.
 - 1242: MEASURED: 515 V4 charges total 16,995 credits. 347 effects charges total 8,576. Total 25,571 of 26,400. Of 829 left, 400 remain protected. No new order. B23875 found two uninterrupted windows for Sal's 41,280-frame cough at ticks 4396 and 19584. A late load or a second read did not produce a second start. Timing is not listening approval.
@@ -1031,6 +1036,7 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- 1245: Keep the original recording, both pulses and the quieter release. Do not turn the second beat into a second loud breath. Leave the silent 72-tick gesture alone. Only a checked private take could use the longer 79-tick interval. Dialogue comes first.
 - 1244: A fresh trigger pinch can favor the player's own resting card directly under the fingertips over a whole-hand ashtray grip when the other hand holds the fan. Do not extend reach or change the squeeze, desktop or tracked-hand rules. Reject an unexpected loose recording in the player package.
 - 1243: A cough offered before a man speaks must yield if his line begins before the audio player accepts it. Check the live seat, action, speech and file again at that point. Reject a breath even one sample longer than the remaining action. Preserve the words, performances and stakes.
 - 1242: Let the player inspect a completed draw while others draw or show. Wait for every replacement to settle and require actual grips. A plan to pinch a card is not a held card. The script gathers the four remaining cards before showing both hands together. No change to the five-card requirement or the bet rules.
@@ -1372,6 +1378,7 @@ none
 
 ## Open items
 
+- 1245: Test the full take at the table, including a missed start, a late audio clock and interruption by speech. Follow a beer order and a watch dismissal through the next poker turn. Still required: listening, whole-game staging, all grips, full-night capture, guest access and Quest. Earlier GPU shutdown remains unconfirmed. Dec 28 to Jan 4 is a conditional review window, not a release date.
 - 1244: Keep the original failed tracking case open. Check complete Vince exports in isolation, test the private mouth timing against dialogue, finish listening, then verify the combined game, all grips, the full night, public access and Quest. No new GPU launch until the earlier job's shutdown is confirmed. Dec 28 to Jan 4 remains a conditional review window, not a release date.
 - 1243: Verify a purchase leaving one ante, and a delayed cassette arriving during a volume change. A second input path, replay checks, grip coverage, listening, release space, guest verification, full-night capture, the comparison stills, freeze and hardware tests remain. No new cloud render while shutdown of the earlier job remains unconfirmed.
 - 1242: Distinguish speech already playing, scheduled speech, a missing face cue and an interrupted cue in the two showdown reactions. A separate full-night stall, stacked wagers, release verification, mix, freeze, guest access and Quest trials remain open. Do not resubmit the earlier cloud job without shutdown confirmation.
@@ -1865,6 +1872,7 @@ none
 
 ## Running jobs
 
+- 1245: B24052 private game and player pair contains the two card regressions and the hand change. B24046 checked the sound inventory. B24056 checked the cassette master against three parents. B24057 corrected the mouth timing in isolation. No new recording, render or deployment.
 - 1244: B23961 and B23976 private pairs closed. B23977 controller replay recorded. B24021 focused selection checks closed separately from the failed tracking sequence. B24017 startup clip checks run. B24018 batch isolation and B24016 timing work continue. No new render or deployment.
 - 1243: B23910 joined the room retry changes. B23916 and B23919 covered late reactions. B23934 and B23935 checked the breath cutoff. B23940 closed, B23946 joined privately. B23947 released only verified scratch copies. B23957 reads the new pair. No deployment or render.
 - 1242: B23818 closed at its last time limit. B23879 and B23885 closed after the repair. B23881 returned success but no detailed result was recovered. B23886 first run failed a cue assumption. No deployment, render or paid recording started.
@@ -2489,6 +2497,7 @@ none
 
 ## Running agents
 
+- 1245: Timing and replay reviews covered a one-sample overrun, four possible starts on the stepped face clock and a watch button held into a betting turn. Those are proposed checks, not test results. No model changes.
 - 1244: Controller, audio integration, staging and player-package reviews returned. The lead checked the proposed changes against the actual export paths and recordings inventory. No model changes.
 - 1243: Separate reviews covered purchase timing, tape fades, replay inputs and safe scratch recovery. The prior reviewers returned. The lead verifies the integrated files directly. No model changes.
 - 1242: Read-only reviews covered grip state, speech timing, the final mix, space and the release environment. The staging owners confirmed four duplicates with retained copies. No game transfer. No change to the models.
@@ -3071,6 +3080,7 @@ none
 
 ## QA results
 
+- 1245: MEASURED: The first mouth calculation picked two peaks in one long wave and missed the quieter release entirely. With the two recorded windows, the dominant and quiet jaw values were 27 and 2 on a 255 scale at frames 29 and 60. The 62,880 samples at 48 kHz leave 320 samples before the end of tick 79. STATED in the worker receipts: 1,914 encoded files matched the inventory and the cassette reconstruction passed 54 checks. Neither result establishes audible quality.
 - 1244: MEASURED: The installed 4,214-byte Opus and 5,780-byte MP3 startup files each equal their same-format fan tick, byte for byte. The new loose-file check accepted the earlier 127-file player's inventory, with paths and sizes checked on disk. STATED in the test log: all 32 focused packaging cases passed with the Node test runner. The B23977 log reports a controller replay through three trades, one payout to Sal and the next ante. That is not evidence of headset tracking or audible quality.
 - 1243: STATED in the retained run record, B23940, seed 813503: 31,287 simulated joint inputs, 21 plans, four shows, trades of 3, 1, 3 and 1. One keys stake matched by all three men. Final pot empty, $800 total. 145 voice starts were reported, not heard. The stored test requires four completed hands, one keys loss, the last $150 to Sal and zero refused plans. No repeat of that run or claim about physical tracking.
 - 1242: B23879, seed 2, tracked joints. Grip at 2498, four down at 3112, retaken at 3155, five facing the table from 3287 to 3359, one payout at 3839, hand ended at 3959. No skipped plan or refused move. B23885 offered no loose replacement during 12 partial ticks. B23818 reached eight paid hands and four player shows by tick 49664, not the old late stall. These are separate simulations.
@@ -3164,6 +3174,7 @@ none
 
 ## Failed QA items
 
+- 1245: The focused card-and-tray simulation is not a clean rerun of the earlier failed tracking-loss sequence. Keep that distinction in the test record. Do not count a sound request as a playback start or a private mouth test as a released performance.
 - 1244: The original controller-loss sequence ended red after three attempts. The last case selected the ashtray beside a returned card. Do not count two independent left and right selection checks as a pass of the complete failed sequence.
 - 1243: The first timing test allowed 57,601 and 62,880 samples to start in a 57,600-sample window. The replacement check rejects both. A separate selector stopped counting at four hands before seeing the subsequent end-of-night event. Do not infer a missing ending from its empty result.
 - 1242: B23879 had no left grip before the fix. B23885 exposed a gap after the replacements settled and another before the show prompt. B23886 looked for a witness at 18358 but A9.32 was playing and no matching witness was present. No readiness poll in 65 checks does not prove that a posed reaction was blocked. Donnie's case was not reached in that run.
@@ -3260,6 +3271,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- 1245: Journal and clock only after [c3dc4a8c](https://github.com/BrandonChurch93/VR-Poker/commit/c3dc4a8c1f480d36aa5c31ed7b01f1e205484d02). No held audio, new voice registration or private game package in this update.
 - 1244: Journal and clock only after [0e7b255c](https://github.com/BrandonChurch93/VR-Poker/commit/0e7b255c1260416603b7eaf6843f722a223ddf02). The game and any held audio stay separate.
 - 1243: Journal and clock only, following [6f94f779](https://github.com/BrandonChurch93/VR-Poker/commit/6f94f779e635e0ed8fa13bff3c7e89019976c8ab). No change to the hosted game.
 - 1242: Journal and clock only, on [176d6e4b](https://github.com/BrandonChurch93/VR-Poker/commit/176d6e4b39f1633a1cc6fbf63740122b236d93bf). The hosted game did not change.
@@ -3458,6 +3470,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Session log
 
+- 1245: MEASURED: Rechecked the private B24052 receipt 118310a8, pack 44a363c0 (141,255 bytes), runtime a16da575, game cc6e3499 and player 625f880a. B24057 recipe 8bee848d produced performance digest 52247246. The private test index is not a pass count. B24059 reconstructs the previous full journal before adding the new entries and clock.
 - 1244: MEASURED: Rechecked B23976 metadata df5aed50, pack 0ef4a424, private game 22b2a192 and play 136862a8. B24021 change 11a83e7e and test d85e8610 are newer, not part of that pair. The register of tests is not a pass count. B24022 preserves the previous journal and reconstructs the complete record from the new entries and clock.
 - 1243: MEASURED: B23946 private game b344fb39, play 44938c88, receipt f8a4c107, runtime 3bf5d14b, 691 runtime paths. The registered tests include the four-hand replay. Registration is not a passing run. The public assets tree remains a135ab1c. B23953 updates status separately.
 - 1242: Private B23869 game 9ae347ca, play 0bfbfd9c, receipt be16ddb8, runtime 1764fa3a. This pair contains the pause and dialogue fixes. Its 2,762 test entries are not passes. B23880 is the separate all-in repair. B23894 is the isolated status update.
