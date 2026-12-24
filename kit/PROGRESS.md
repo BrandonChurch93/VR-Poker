@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1224, Dec 23, 6:01 PM MT. Decision needed: None. MEASURED: In the private desktop build, hiding the tab held both the table and browser audio during Donnie's greeting. The same line continued on return, with one play event. Two groups passed 411/411 gameplay and audio tests. The newer speech-clock change still fails a last-caption check after the farewell cases and is withheld. STATED: Dec 28 to Jan 4 remains a conditional playable review window. UNKNOWN: physical Quest 3, listening approval, current guest build and release date. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). FOR THE MANAGER: None.
+
 Status 1223, Dec 23, 5:01 PM MT. Decision needed: None. MEASURED: The private sound player clears the previous visit's room echo on a quick return. Four of six new checks failed before the fix. All six and 22 related checks now pass. The earlier build passed four night tests. A separate trial moved Sal’s palm clear of the hairspray can at the measured interruption; his quarters delivery still crosses the felt. STATED: Dec 28 to Jan 4 is a conditional playable review window, not a release date. UNKNOWN: physical Quest 3, audible result, full-project compile, current guest revision and release date. No update to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). FOR THE MANAGER: None.
 
 Status 1222, Dec 23, 4:01 PM MT. Decision needed: None. MEASURED: Leaving during the payout of a won $160 pot settled $680 to $840. The private build keeps the four farewell lines together. Both packed formats preserved signal at all 29 marked words when played alone. Headset hiding, replacement pickup and short drops now have separate protections. STATED: A playable review Dec 28 to Jan 4 depends on the combined checks, listening and hosting; it is not a release date. UNKNOWN: results on a physical Quest 3, full mix on exit, live revision and release. [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) has not received this build. Continuing full-night, real-time sound and handoff checks. FOR THE MANAGER: None.
@@ -186,6 +188,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1224: [3703 First seat](https://www.perplexity.ai/computer/a/183f338c-1530-44e7-8868-5258e452eb46) and [3704 Back at the table](https://www.perplexity.ai/computer/a/e75188ed-cf01-4e9e-82de-0dc1f5acf3e9), 1280×720 JPG, 137,250 and 136,873 bytes. B20736 desktop Tripo seat, tab visible in both. [The deal under the conversation](https://www.perplexity.ai/computer/a/bf9fd590-1538-460c-a40f-fc246bc44005), existing captioned stereo excerpt, 19 s, 1280×720, 925,264 bytes. Neither is the separate B20743 tab measurement.
+
 - 1223: Latest available Tripo captures [3700 At the rail](https://www.perplexity.ai/computer/a/b1417a2a-0cf5-4366-a798-485e91d28ca5), [3701 Opening deal](https://www.perplexity.ai/computer/a/b63d4898-6232-4f7b-99d7-c0ebfa1287fc), [3702 Wrist guide](https://www.perplexity.ai/computer/a/6e51e7ab-50df-441c-ae75-658c92dcdab2) and [captioned stereo deal](https://www.perplexity.ai/computer/a/bf9fd590-1538-460c-a40f-fc246bc44005). File hashes f08b85ee, c170a8da, d515786a, 30bfb6de. Earlier captures, not new renders of the patch.
 
 - 1222: Reattached the latest Tripo browser images: [3700 At the rail](https://www.perplexity.ai/computer/a/b1417a2a-0cf5-4366-a798-485e91d28ca5), [3701 Opening deal](https://www.perplexity.ai/computer/a/b63d4898-6232-4f7b-99d7-c0ebfa1287fc), [3702 Wrist guide](https://www.perplexity.ai/computer/a/6e51e7ab-50df-441c-ae75-658c92dcdab2). Same hashes as 1221. Latest completed [captioned deal](https://www.perplexity.ai/computer/a/bf9fd590-1538-460c-a40f-fc246bc44005), 19 s H.264 / stereo AAC at 1280 by 720, SHA-256 30bfb6de1fe6b6e9b3e49da785446e1b7ef07f1c1e0f864cee63584960157615. Earlier work, not a movie of the new tests.
@@ -304,15 +308,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 23, 2026, 5:01 PM MT
+- Tick: Dec 23, 2026, 6:00 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 412 h 32 min (open); phase 4 412 h 32 min (open); phase 5 412 h 32 min (open); phase 6 187 h 47 min (open); phase 7 187 h 47 min (open).
-- Last status: Dec 23, 2026, 5:01 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 413 h 31 min (open); phase 4 413 h 31 min (open); phase 5 413 h 31 min (open); phase 6 188 h 46 min (open); phase 7 188 h 46 min (open).
+- Last status: Dec 23, 2026, 6:00 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
+
+- 1224: 0 to 2 complete; 3 Tripo finish deferred; 4 table and hands, 5 sound, 6 shop and 7 full nights active. 8 release review pending. Score and lowest unit unassigned. Quality 0 of 36 hours, 18 reserved.
 
 - 1223: 0 to 2 done, 3 Tripo visual finish deferred, 4 table and hands, 5 sound, 6 store and 7 nights active. 8 review and release pending. Score and lowest unit not judged; 0 of 36 quality hours used, 18 held for the complete game. No new GPU or personal render.
 
@@ -475,6 +481,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- 1224: B20743 Chromium 159, two hidden observations both tick 4 and audio suspended at 0.704 s. Audio resumed, then the game advanced. Donnie E1.01 recorded once. No physical headset or listening claim. Still 772/786 sound rows, 14 open for 12 performances. [Nine V4 reactions](https://www.perplexity.ai/computer/a/fb8bcdee-9f9e-4dde-9923-e699c682219f) private, not approved. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): 16,995 voice plus 8,543 effects, 25,538 of 26,400. 4,233 discarded across 129 rows. 862 remaining including 400 protected. No provider calls.
 
 - 1223: B20596 addresses suspended playback. B20619 also drops the prior visit’s active reverb history without replacing the limiter or changing the room response. B20638: checked both 401-input bundles against source and ledgers, only src/sound/player.ts differs. This is not an audible comparison. 772/786 sound and 1,826/1,840 overall built. 14 unresolved sound rows cover 12 performances. [Nine V4 candidates](https://www.perplexity.ai/computer/a/fb8bcdee-9f9e-4dde-9923-e699c682219f) remain private and unapproved. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): 16,995 voice + 8,543 effects = 25,538 of 26,400, including 4,233 not used across 129 rows. 862 remaining including 400 protected. Paid calls closed, no new charges.
 
@@ -877,6 +885,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- 1224: Require the verified lobby picture and a visible button, not a button alone. Keep the speech clock uncommitted until a mixed run demonstrates the actual words players see, the end boundary and the mouth position. Keep private runs separate from guest and Quest evidence.
+
 - 1223: Compare running and frozen browser audio separately. Measure the actual room return instead of insisting two convolvers agree bit for bit. Do not count segmented TypeScript diagnostics as the single required check or treat the shop simulation result as a collision pass.
 
 - 1222: B20535 distinguishes 15 hands begun from 14 completed when leaving during payout on hand 15. Do not change the win, number of completed hands or greeting. B20542 is a test of the existing bounded wait, not new fade policy. B20549's 12 temporary paths are not accepted motion. Preserve the ordinary grip, guard, motion and earlier contact checks before accepting a change.
@@ -1189,6 +1199,8 @@ His words, with the date and where they came from: this chat, or the manager quo
 none
 
 ## Open items
+
+- 1224: Resolve the ordered caption failure. Finish the private hand, grip, whole-night and hosting checks, keep real sound gaps open. No paid or denied job restart. The earlier quarters trial is not a grip fix.
 
 - 1223: Finish private native audio and listening checks, close the 12 outstanding performances without substitutions, resolve quarters grip and table penetration before joining the trial, finish integrated build, deterministic replay, headset controls, hosting and Review 3. No approval, new deployment or release claimed.
 
@@ -2240,6 +2252,8 @@ none
 
 ## Running agents
 
+- 1224: Isolated cloud test and desktop visitor work, B20742 and B20748 pending at the cutoff. No new GPU job or personal machine.
+
 - 1223: Private cloud workers on Tripo shop contact, type-check partitions and audio inputs. Native audio observer revised after an inconclusive control. No contact with a former manager.
 
 - 1222: Private cloud test worker on game rules and cash; sound operator delivered a draft observer for normal-time native Web Audio, not run yet. The contact engineer received the reduced sweep for the Tripo arm. B20541 declined for insufficient space.
@@ -2778,6 +2792,8 @@ none
 
 ## QA results
 
+- 1224: B20705 d23065ae. B20733 and B20739 passed 137/137 and 274/274 across 10 and 19 files with zero skipped. B20744: 36/36 FILMING addresses and 26,647 simulated ticks, not a visual or release pass. B20743 real tab switch separate from B20736.
+
 - 1223: B20596 independent audio 83/83, B20603 night-capture 4/4. B20619 dedicated and related graph checks 28/28. B20638 inputs and paired bundle receipts verified. B20640 detached hairspray, seed 8, one selected test passed; at tick 6981 the right palm moved from 0.425 mm inside to 0.100 mm clear with the nearest measured finger 0.161 mm clear. Peak post-cut sampled skin step 39.403 mm vs 154.753 mm in B20624. Not joined.
 
 - 1222: B20463 hidden-session run 79/79. B20473 35/35 and separate 6/6; B20478 49 passed, one skipped; B20482 pickup and lookup 118/118; B20484 81/81. B20501 gentle card return guards 128/128 plus separate 15/15. B20524 pack checks 34/34. B20535 and B20542 exit checks 22/22 in four files. B20539 night cases SHA-256 863b3b4a6d7dda8ab4234dff52281c0c8818d9a343e05d1f5da5de1689549aa5. These are different selections and snapshots, not an aggregate pass.
@@ -2822,6 +2838,8 @@ none
 none
 
 ## Failed QA items
+
+- 1224: B20750 all 12 interruption clocks wrong before change; B20751 isolated cases pass. B20752 wider process stopped. B20755 single file: six farewell cases pass, then 12 fail on the optional words field at 3989 ms, not the elapsed time assertion. No B20754 commit.
 
 - 1223: B20619 pre-fix 4/6 failed. B20628 full type check stopped before a verdict; B20630 old native comparison inconclusive, fixed side not run. B20633 left fingers still step 124.620 mm at 6273 on the quarters reach. B20639 extends the trace to the earlier carry. No issue closed on a subset.
 
@@ -2885,6 +2903,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 ```
 
 ## Push log
+
+- 1224: Clock and journal only over [b29805fb](https://github.com/BrandonChurch93/VR-Poker/commit/b29805fbfed44f300b73ddd3a3fafe6de5c4e69c). B20753 c85583a121ddb36d4fb464fd6d800ce697ab8f88 private. No deployment.
 
 - 1223: Journal and clock only over [bdec9789](https://github.com/BrandonChurch93/VR-Poker/commit/bdec9789128b2083395895367680d30e46297ba1). Private B20619 904f5bbc801c8009525ba5bc6dfe99859d25e56b tree b69c66c9ddfaa569fd6d0ec50007c95e938429c8 parent aec4b1753b73ea4420fb103f0d42b8ddcd434394. No game files in this report.
 
@@ -3057,6 +3077,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- Dec 23, 6:01 PM MT. 1224. Continue with ordered speech tests, gameplay and release checks. Keep the earlier 5:12 PM clock entry; the prior published status was at 5:01 PM.
 
 - Dec 23, 5:01 PM MT. 1223. Continue without a pause: real-time browser return, earlier Tripo grip, full-night and hosting proof. Preserve cloud-only render policy, V4 and the closed paid-call switch.
 
