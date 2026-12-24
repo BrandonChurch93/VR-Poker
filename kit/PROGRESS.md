@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1226, Dec 23, 8:01 PM MT. Decision needed: None. MEASURED: Fixed a late cassette latch in the private player. All 79 checks passed, including closures on a slow first load. A separate trial cleared the glass and the table with the hairspray. The roll of quarters still needs work after Sal looks at his cards. STATED: Dec 28 to Jan 4 is a conditional playable review window. UNKNOWN: final listening, physical Quest 3, current signed-out revision and release date. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). FOR THE MANAGER: None.
+
 Status 1225, Dec 23, 7:01 PM MT. Decision needed: None. MEASURED: 56 hands in three private capture nights. A browser interruption held Donnie's greeting 5.5 seconds, continued without a second start and cleared the caption. Both formats decoded. 17 of 17 grip tests passed. Sal can deliver quarters; the hairspray reach still crosses the glass. STATED: Dec 28 to Jan 4 remains a conditional playable review window. UNKNOWN: physical Quest 3, listening approval, current guest build and release date. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). FOR THE MANAGER: None.
 
 Status 1224, Dec 23, 6:01 PM MT. Decision needed: None. MEASURED: In the private desktop build, hiding the tab held both the table and browser audio during Donnie's greeting. The same line continued on return, with one play event. Two groups passed 411/411 gameplay and audio tests. The newer speech-clock change still fails a last-caption check after the farewell cases and is withheld. STATED: Dec 28 to Jan 4 remains a conditional playable review window. UNKNOWN: physical Quest 3, listening approval, current guest build and release date. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). FOR THE MANAGER: None.
@@ -190,6 +192,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1226: Working Look 3707, Cards at the rail (36aae633), 3708, Sal calls the next ante (bf4e4957), and 3709, Help between hands (846a5332). Three 1024×576 desktop stills, 138,904 / 139,081 / 147,001 bytes. The deal under the conversation, existing 19 s captioned stereo preview, 1280×720, 925,264 bytes, 30bfb6de. These are private Tripo gameplay captures, not new renders of the sound fix.
+
 - 1225: Working Look 3705, Donnie welcomes you, and Working Look 3706, After the greeting, 768×432, 69,188 and 69,546 bytes. B20830 game canvas frames only; that recording missed the middle of the line. The deal under the conversation, existing 19 s stereo excerpt, 1280×720, 925,264 bytes. Delivered privately. Separate B20836 caught the interruption and made no screenshot claim.
 
 - 1224: [3703 First seat](https://www.perplexity.ai/computer/a/183f338c-1530-44e7-8868-5258e452eb46) and [3704 Back at the table](https://www.perplexity.ai/computer/a/e75188ed-cf01-4e9e-82de-0dc1f5acf3e9), 1280×720 JPG, 137,250 and 136,873 bytes. B20736 desktop Tripo seat, tab visible in both. [The deal under the conversation](https://www.perplexity.ai/computer/a/bf9fd590-1538-460c-a40f-fc246bc44005), existing captioned stereo excerpt, 19 s, 1280×720, 925,264 bytes. Neither is the separate B20743 tab measurement.
@@ -312,15 +316,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 23, 2026, 7:01 PM MT
+- Tick: Dec 23, 2026, 8:01 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 414 h 31 min (open); phase 4 414 h 31 min (open); phase 5 414 h 31 min (open); phase 6 189 h 47 min (open); phase 7 189 h 47 min (open).
-- Last status: Dec 23, 2026, 7:01 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 415 h 31 min (open); phase 4 415 h 31 min (open); phase 5 415 h 31 min (open); phase 6 190 h 47 min (open); phase 7 190 h 47 min (open).
+- Last status: Dec 23, 2026, 8:01 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
+
+- 1226: 0 to 2 complete. 3 Tripo finish deferred. 4 table and hands, 5 audio, 6 shop and 7 nights in progress; 8 release review pending. No score or lowest unit yet. Quality time 0 of 36 hours; 18 reserved.
 
 - 1225: 0 to 2 complete; 3 final character and room look deferred; 4 table and hands, 5 sound, 6 shop, 7 full nights active. 8 release and review pending. Not judged; no project score or lowest unit. Quality 0/36 hours, 18 reserved.
 
@@ -487,6 +493,14 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- 1226: B20970 afbc39af: pending station changes cancel the old radio aside and stale gap retry. Taking Vince's glass cancels the unreal sip, clink and loss of drink. B20966 station 47/47, B20967 glass 13/13. B20986 four missing latch checks before the fix. B20989 47f71bfe: restrict the already decoded latch to the delivered, playing deck as the hinge closes, up to the last matching draw. Don't resurrect an expired close. B20991 79/79 in five files, including twelve cold-door cases. Scheduling, not listening.
+
+- 1226: 772 of 786 sound rows, 14 slots for 12 unrecorded or unusable performances. Nine private V4 candidates, no listening approval. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv) 515 V4 rows, 16,995 credits; 346 effects rows, 8,543 credits. Total 25,538 of 26,400. 862 left including 400 protected; previous discard tally 4,233 on 129 rows. No new spend, substitute, retry or promotion.
+
+- Dec 23, 7:20 PM MT. B20914 STATED from the isolated e9ee505d bench: four complete Sal tells in nine starts in 39,000 ticks (seed 2, hands). Breath peaks would need ticks 16/44/72, not a single mouth event. The cigar draws themselves play over this interval. A free onset did not guarantee the whole action. No new take or promotion. B20916 stopped before Vitest, not a failed sound check. Credit count unchanged, 25,538/26,400.
+
+- Dec 23, 7:15 PM MT. B20910 7d50b58039377ff6c8aac5cb1b3c010aa331edd9, private bundle a2a2b3e05cabe43bd667b6746d82dd1c136b73a1949d3f114f34eb8a4b0ade86. Canceled a pending late strike only on extinction of the immediately paired purchased flare. Red on extinction, two controls green; then 61/61 in seven suites, 11.77 s. This is live scheduling, not a recording or listening verdict. No provider use or promotion.
 
 - 1225: B20754 and B20820 carry the pause and same-frame caption fixes. B20836 on e9ee505d: Chromium hid the tab 368 ms into Donnie E1.01 for 5,531 ms. One start, hold, resume, one projected caption and clearance, not a listening test. B20856: 1,898 Opus + MP3 decodes, 3,041.569125 s per format, 26 loop checks; raw metadata flags are not evidence of runtime mistiming. B20864 on e44d8f2a: 1,826/1,840 parts. All 14 gaps are sound (772/786; 12 performances). Nine V4 reactions remain private. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): 16,995 V4 voice and 8,543 effects, 25,538/26,400 including 4,233 discards on 129 rows. 862 left, 400 protected. No debit, no restart.
 
@@ -893,6 +907,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- 1226: Keep the cassette scheduling fix apart from the arm experiment. Measure both arms from the start of the reach instead of the first push. Do not move the props, change prices, cut the card read or retime the delivery sounds. Keep review-only audio out of the release.
+
 - 1225: Reject B20880 on its own. Predicting Sal's hand is not enough if the glass, can and rail intersect his wrist en route. Keep transactions and sound timing stable. Keep all private listening material out of the guest export.
 
 - 1224: Require the verified lobby picture and a visible button, not a button alone. Keep the speech clock uncommitted until a mixed run demonstrates the actual words players see, the end boundary and the mouth position. Keep private runs separate from guest and Quest evidence.
@@ -1209,6 +1225,8 @@ His words, with the date and where they came from: this chat, or the manager quo
 none
 
 ## Open items
+
+- 1226: Finish the interrupted reach, verify the cassette under native browser audio, then verify the current joined build, complete nights, desktop and controller play. Current guest revision, physical hardware, listening and release checks remain open. No change to prior authorization or stop conditions.
 
 - 1225: Verify the can and both arms over the complete reach, the independent autopilot run, strict current lobby transfer and clean build, current desktop and emulator. No physical Quest claim. The release and recording holds have not changed.
 
@@ -1677,6 +1695,22 @@ none
 7. Asked Dec 4, 2026, about 2:40 PM MT (Status 106; B349, 4), ANSWERED by Brandon on Dec 4, 2026, 3:55 PM MT, as (c): he makes the models in Tripo himself from nine stand-alone pictures and sends the files back in this chat (Notes from Brandon; B356; Status 110). What follows is the question as it stood. It holds nothing: the trial runs on free open models meanwhile. Which way may the build use his Tripo subscription? (a) He adds Tripo Studio's connector (`https://msapi.tripo3d.ai/mcp`) to Perplexity as a custom connector and signs in; STATED by Tripo: it spends the Studio credits he already pays for, on a personal account. The lead recommends this. (b) He buys API credits (STATED by Tripo: Studio credits cannot be used for the API; about $0.20 to $0.40 a model) and enters the key in the secure form the lead opens, never in chat. (c) He makes the models himself in Tripo Studio from the pictures the lead attached with Status 107 (the files of Working Look 253 in one zip: front and back of each man in the multi-view box) and sends the model files back in this chat. New Dec 4, 2026, 3:18 PM MT (Status 108): the free demos shut after three shape-only meshes of Sal (STATED by the trial builder from the demo's own message: about 24 hours until its allowance returns), and no Tripo or Hugging Face credential is saved for this account and no Tripo connector is connected (MEASURED by the lead, 3:14 PM MT). So trial meshes of Vince and Donnie wait on this choice or on that day; Sal's trial and the hand-built road for all three men carry on. New fact, Dec 4, 2026, 3:46 PM MT (Status 109; B354): the free open model the trial runs on (Tencent's Hunyuan3D-2mv) may not have its output used or shown outside a territory that leaves out the European Union, the United Kingdom and South Korea (its licence, clauses 1(l) and 5(c), read by the lead), so nothing made from it can go on the public page; a generated starting point for a shipped man therefore needs his Tripo answer or another generator whose licence allows it. Tripo's own pages, read by the lead at 3:51 PM MT (STATED by Tripo): paid users hold the rights to use, modify, distribute and commercialise what they generate (https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially), with full commercial use and ownership of the output when the model is set to private (https://www.tripo3d.ai/product-doc/getting-started/pricing-credits); output of the free plan is not cleared for it; output may not be used to build a product that competes with Tripo's.
 
 ## Running jobs
+
+- 1226: B20998 bounded offline browser audio check assigned. No full build, production change, render, new GPU job or personal machine. B20997 stopped before compilation for lack of memory margin. B20995 unrun harness delivered. No retry.
+
+- Dec 23, 7:20 PM MT. B20912 first trial stopped, 76 overlaps and two travel failures on the can. B20917 independent lead test of the actual gaze timer and both cancellation orders against the verified private sip. B20918 instrumented approach to the cylinder with separate glass, rail, finger and pile measurements. Existing joined rig only, one local test worker total, 60 s expected / 120 s hard per step. No render, release, purchase or retry of an agent command.
+
+- Dec 23, 7:17 PM MT. B20909 exited, receipts read. B20912 single-worker can trial on the existing joined test rig (60 s expected, 120 s hard per step); natural night B20914 and isolated stare B20916 on separate offline hosts (one file apiece, 300 s test, 600 s hard). No cloud render or generation in these three diagnostics. B20913 stopped before Node on outer memory preflight. No second start.
+
+- Dec 23, 7:15 PM MT. B20907 and B20908 one build and one conditional visitor each, 600/900 s limits, B20909 whole hand twice in one repeatability command with its own build, 1195 s ceiling. Staging sealed and launches granted about 7:13 on private ab87180e, separate cloud hosts, loopback only. No retry. B20907 and B20908 report guard build exits 0, visits running; verification outstanding. B20912 isolated lead can trial, per command 60/120 s serial.
+
+- Dec 23, 7:12 PM MT. B20897 isolated quarters passed; new can case failed at first carry, arm travel 231.442 mm against 60. B20907 to B20909 staging only on three clean cloud hosts. No launch until seals, guards and room rechecked. B20910 lead ignition control and fix, B20911 independent payout regression, each serial expected 60 s, hard 120 s.
+
+- Dec 23, 7:09 PM MT. B20889 strict PLAY proof 16/16, 10,308,848 bytes through Sit down. B20888 native strict 16/16, wrapper failed on generated Vite cache; B20901 independent verification matched the input seal. B20893 strict b49266a2 exit 0. B20896 lighter 36/36, private ab87180e. B20897 joined delivery lead, 60/120 s per attempt, serial. B20900: two timing probes completed inside 90/180 s each. B20902 through B20904 feasibility only; B20905 manifest clock test expected 90/180 s, B20906 offline delayed-sound study 60/120 s. No release, listening approval, paid request or GPU retry.
+
+- Dec 23, 7:06 PM MT. B20892 saved privately at b49266a2 after 49/49. B20888 and B20889 preflight met: independent cloud single attempts authorized 7:05 PM on 60dff12e, native strict and PLAY then strict, hard 600 s build and 900 s overall each. B20893 compiler once, B20894 sim-only two hand captures (300/600 s), B20895 single pending-wheel reproduction returned red. B20896 lead red/green lighter tests 60/120 s per job. B20897 private arm route bench 60/120 s per job. No public change or new paid work.
+
+- Dec 23, 7:03 PM MT. B20882 private 60dff12e, renamed-file guard passed its focused test. B20888 / B20889 intake only: independent native and PLAY builds on separate cloud machines, staged proof and explicit launch decisions required. One job each if cleared, expected 450 s hard 900 s each, build hard 600 s. B20892 clip switch red, green and adjacent controls on the lead, one worker, expected 60 s hard 120 s per job. No new purchase, GPU submission, personal render or deployment.
 
 - Dec 23, 3:59 PM MT. B20539 sealed B20524: night-capture-gate 4/4 verified by receipt, 268.641 s process. Separate rules run in progress; cash cases follow on success. B20549 selected seed 8 observed 267 ticks, 1 pass and 19 skipped. No full suite, GPU resubmission or deployment.
 
@@ -2264,6 +2298,22 @@ none
 
 ## Running agents
 
+- 1226: The compile and replay operators independently checked the latest three-file change and 3,251 TypeScript inputs. B20994 verified the 25,014-path tree in memory. Not a fresh release build. The replay operator is checking the cassette loader and six encoded pieces in isolation.
+
+- Dec 23, 7:20 PM MT. B20914 returned a test patch, SHA256 6e4cd586745cbbcc36fa4f39ec7b9c6b59ad9330b1fb31c3ae21c9d9fc1b8728. Matches production source, not a proof on the current commit. B20916 stopped at the Node provisioning shim before collection, supplied an unrun experiment (30f805c5). Leave that launch stopped. B20907 and B20908 still separate; no repeat authorization.
+
+- Dec 23, 7:17 PM MT. B20913 b20733_gameplay_verifier returned the unrun seed 2 Vince test, outer margin 3184.29 MiB < 3200. B20914 b20776_repeatability_operator checking Sal's three puff stamps. B20915 b20773_compiler_verifier reported Donnie's whistle can have at most 72 steps shortened by radio; no audio or approval inferred. B20916 same operator, separate one-shot C11 stare timer against Sal sip check. Separate private benches, 20 min heartbeat / 40 min return. B20907 and B20908 visitors in progress. No new provider call.
+
+- Dec 23, 7:15 PM MT. B20907 / B20908 / B20909 intake confirmations b1d50025, 3f096cfb, f6d20a3f respectively; one authorization each. The redundant runner was not imported. Software browser QA on cloud machines, not personal computers or a GPU performance result. B20905 and B20906 returned. B20910 and B20911 are not part of the visitor inputs.
+
+- Dec 23, 7:12 PM MT. B20902 to B20904: named native, player and repeatability handoffs to B20907 native_tester, B20908 player_tester and B20909 repeatability_tester respectively. Private B20896 inputs, separate offline staging first. All three reported initial room. Resolve eight sparse support paths in third intake before launch. 20 min check-in, 40 min return. B20905 test and B20906 patch received and checked against their transfer hashes. No paid or publishing action.
+
+- Dec 23, 7:09 PM MT. B20900 gameplay_verifier found 87 voiced ticks between hand end and preset cut. B20901 native_verifier returned matching inputs. B20902 native_verifier B20896 visitor intake, B20903 player_verifier private packaged visitor preflight only, B20904 release_operator matching whole-hand repeatability setup assessment; no launch authority. B20905 gameplay_verifier isolated timing regression, B20906 repeatability_operator delayed physical cues. Separate cloud machines, each reports in 20 minutes and returns work in 40 minutes. Earlier stops stand.
+
+- Dec 23, 7:06 PM MT. B20888 native_verifier and B20889 player_verifier sealed identical 25,003 paths, separate cloud hosts. Staged disk 17.75 GB each, over 4,700 MiB free by cgroup and MemAvailable; each separately cleared. B20893 compiler_verifier strict b49266a2 and B20894 gameplay_verifier dual text capture e44d8f2a within 40 minutes. B20895 repeatability_operator returned two late strikes on one handoff with a proposed change only. Heartbeats by 20 minutes. No personal render, paid calls, publishing or GPU resubmission.
+
+- Dec 23, 7:03 PM MT. Release operator transferring the private intake by verified copy to B20888 native_verifier and B20889 player_verifier, initial memory and disk preflights received. Staging only. B20885 repeatability_operator returned an offline clip-switch regression and proposed patch. B20890 gameplay_verifier checking determinism coverage, return within 45 min. B20891 player_operator tracing first-load sources read-only within 40 min. All check in at 20 min; two fresh workers return by 9:02 PM MT. All earlier holds stand.
+
 - 1225: Cloud gameplay operator running autopilot at cutoff. Separate operators checked the release pack, build feasibility, repeatability and compiler. B20881 needs fresh clean machines for hosting. B20882 guard proposed, B20884 suspected late clipper click, not yet confirmed. No new GPU submission or personal machine.
 
 - 1224: Isolated cloud test and desktop visitor work, B20742 and B20748 pending at the cutoff. No new GPU job or personal machine.
@@ -2806,6 +2856,12 @@ none
 
 ## QA results
 
+- 1226: B20973 strict TypeScript 7.0.2 passed and B20976 six replay checks passed on afbc39af, before the cassette change. Two fresh Chromium 1255 software runs of seed 1987 at 640×360: 7,280 ticks and 111,517,045 bytes apiece, matching SHA256 ed95b46b349c6c699420ac4883178bd23df4fcff72aca12774c45edb5cd2192d. This is repeatability, not a hardware performance result.
+
+- Dec 23, 7:17 PM MT. B20909 MEASURED on private B20896 ab87180e only: stock hand.whole 6/6, two clean launches, seed 1987, rough 640x360 software WebGL. Each 7280 ticks, 111517045 bytes, SHA256 ed95b46b349c6c699420ac4883178bd23df4fcff72aca12774c45edb5cd2192d. Frame 33 e186670199b2 matched fresh/after 20, alone/end of run and twice in place, distinct from 20. Report SHA256 0ac7b9b2c1102a3be3d8800ab32653e8022a83595afa83aed3c7a181e1f76805, log 720ca3bce492ccedf6a24572816303c0411b3d23d3bb6c31814117587079c232. Not a check of newer private saves, every picture or public service.
+
+- Dec 23, 7:15 PM MT. B20911 40215753bb0d31fb9b2f20660153a73c6b87b63b, private bundle 5748d84eca0d9d146dc00cb57f9b83a6d471826e1377aaa63b0796ec54c8b0ab. Whole-hand payout with manifest timing passed 1/1 (21.24 s). The first hand pays Sal and money.rake ends by the start of the last picture. Keep the duration. No claim of a finished movie, guest verification or deployment.
+
 - 1225: B20863 capture on e44d8f2a seeds 1987, 1988, 1989: 23, 16 and 17 hands, 317,660 ticks; all ended, no stuck, wrong cards or prohibited repeats reported. Not human play or a release. B20869 17 of 17 grip tests, deepest 3.89/4 mm. B20872 typecheck on 00a92696: 3,241 roots and zero diagnostics. B20873 quarters integration passed with delivery sounds once. B20842 mixed shop test: 80 dollars for four items, free card return, two pots, all cards and cash accounted for.
 
 - 1224: B20705 d23065ae. B20733 and B20739 passed 137/137 and 274/274 across 10 and 19 files with zero skipped. B20744: 36/36 FILMING addresses and 26,647 simulated ticks, not a visual or release pass. B20743 real tab switch separate from B20736.
@@ -2854,6 +2910,10 @@ none
 none
 
 ## Failed QA items
+
+- 1226: B20987 hairspray passed in the expanded reach experiment. Quarters missed 59 motion checks in that experiment and also in the unmodified B20992 comparison. Worst step 303.517 mm. B20996 changes the under-table path and eases the resumed grip: 28 right arm overlaps and two travel misses remain, worst step 88.038 mm. Not promoted.
+
+- Dec 23, 7:20 PM MT. B20912 end-pose trial, seed 8: 76 consecutive arm overlaps from 6906 to 6981, largest 38.237 mm at 6932. Peaks at the switch to read, 314.385 and 303.673 mm of one-tick travel at 6980/81. Fingertip contact alone is insufficient. No trial pose in production.
 
 - 1225: B20830 hid too late, so only counted after line end. B20836 covered the actual interruption. B20857/B20880 seed 8: the isolated side prediction stopped a change of hand but not jumps or glass penetration. No landing of that trial. A passed file-decode check does not close the sound gaps.
 
@@ -2921,6 +2981,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 ```
 
 ## Push log
+
+- 1226: Journal and clock only over [635b6d88](https://github.com/BrandonChurch93/VR-Poker/commit/635b6d8860c9c8c768d011b7f03cd5378279eacc). Private B20989 47f71bfe71e4a1cca689144b2370532085cc4c88, bundle SHA256 4cb6229813d7db8fdd5c6fe76e9390e64411180048735b264d661f13bb4e6b70. No deployment.
 
 - 1225: Clock and progress only over [55064abc](https://github.com/BrandonChurch93/VR-Poker/commit/55064abc71741ceafad5d694b551d7b641033828). Private B20875 59c65df520b6b22b2d8eb8b7e96f317e7293d212, bundle SHA256 fff2ef7e28f80e05aa4cfec963dfd873d95f44920723f6465cf7faa4da0a404d. No deployment.
 
@@ -3097,6 +3159,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- Dec 23, 8:01 PM MT. 1226. Continue private integration. No approval requested or inferred. Quiet notifications from 9 PM to 7 AM MT; build work continues.
 
 - Dec 23, 6:01 PM MT. 1224. Continue with ordered speech tests, gameplay and release checks. Keep the earlier 5:12 PM clock entry; the prior published status was at 5:01 PM.
 
