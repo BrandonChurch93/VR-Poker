@@ -10,11 +10,13 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1233, Dec 24, 3:01 AM MT. Decision needed: May the full recording ledger and raw takes stay private, with totals and file checksums published instead? MEASURED: In a separate 23-hand simulation all 665 voice requests matched: 654 dialogue-system starts and 11 wordless reactions. The player left with $840. A 2:44 stereo listening copy of a different hand has 52 timed captions. All 94 caption changes and seven chapter changes matched the frame plan. Not footage or a listening sign-off. The cloud team reports 16 hosting checks and 10 focused tests passed on a private build with the watch and betting fixes. STATED: Dec 28 to Jan 4 remains conditional for playable review, not release. UNKNOWN: current guest build of [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg), physical Quest 3 and final listening approval. No game deployment. ElevenLabs 25,571 / 26,400. FOR THE MANAGER: May the full recording ledger and raw takes stay private, with totals and file checksums published instead?
+
 Status 1232, Dec 24, 2:01 AM MT. Decision needed: May the full recording ledger and raw takes stay private, with totals and file checksums published instead? MEASURED: One simulated night ended after 21 hands with $260 for the player. All cards and $1,800 balanced. All 652 spoken lines had captions and playback requests. The check still failed: 11 more requests had no matching dialogue start. The game records wordless reactions separately, but this report did not save the 11 names. No missing recording established. STATED: The cloud build passed 17 grip checks; in a separate reach test the hand picked up the shop card instead of the rankings. Dec 28 to Jan 4 is conditional for playable review. UNKNOWN: current signed-out version of [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg), physical Quest 3, listening approval and release date. No public game change. ElevenLabs 25,571 / 26,400. FOR THE MANAGER: May the full recording ledger and raw takes stay private, with totals and file checksums published instead?
 
 Status 1231, Dec 24, 1:01 AM MT. Decision needed: None. MEASURED: Switching tabs during the beer exchange used to cut off Donnie. With the private fix, the short-pause captures in both formats kept all 2,272 remaining samples of his word, then Sal spoke. Neither expired reply came back. Both browser runs still have one failed check each. These were tests of the audio player, not the public game. The earlier full page loaded its matching lobby and passed 16 hosting checks. STATED: Dec 28 to Jan 4 remains a conditional window for a playable review, not a release date. UNKNOWN: guest version now at [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg), hardware Quest 3 behavior, listening approval and release date. No deployment, no new purchase. ElevenLabs 25,571 / 26,400. FOR THE MANAGER: None.
 
-- Held notifications: Dec 23 to 24, 9 PM to 7 AM MT. 1227 to 1232, desktop hand and return, cassette replay, cash-gift replies, cough timing, interrupted return, failed sip and reported charge, private checkout, ledger correction, Donnie/Sal pause checks, showdown, spray, controller and sound log findings. Chat only. Roll up in the first morning notice and then clear this line.
+- Held notifications: Dec 23 to 24, 9 PM to 7 AM MT. 1227 to 1233, desktop hand and return, cassette replay, cash-gift replies, cough timing, interrupted return, failed sip and reported charge, private checkout, ledger correction, Donnie/Sal pause checks, showdown, spray, controller and sound log findings, 23 hands, stereo listening copy, watch and opening bet. Chat only. Roll up in the first morning notice and then clear this line.
 
 Status 1230, Dec 24, 12:01 AM MT. Decision needed: None. MEASURED: The private build keeps Vince’s unusable sip out of play. The sound check called for two complete sounds and found eight fragments. The private ledger counts the full reported 33 credits, despite a balance discrepancy. No repeat order. STATED: During a simulated $50 gift, all three replies started on time in six loading tests. In both return tests the pending reply stayed out of the new game. The cloud builder reports a clean candidate checkout with 24,988 files. No game code joined main, no update to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). Dec 28 to Jan 4 is conditional for playable review, not a completion date. UNKNOWN: current signed-out version, physical Quest 3 performance, final audio and release date. 25,571 / 26,400 ElevenLabs credits counted. FOR THE MANAGER: None.
 
@@ -206,6 +208,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1233: Working Looks 3716, Sal explains the house card (c8a0fe34), 3717, Donnie checks (d340f1ed), and 3718, Sal answers the check (757fd9a8), each 1280 by 720. These are frames from One whole hand, captioned stereo, a listening copy. Preview 01, One Whole Hand, remains the latest full gameplay preview.
 - 1232: Working Looks 3713, Before taking a seat (6276dfb7), 3714, Opening How to play (ac17584e), and 3715, The last controls in the guide (5083c3c7), each 1280 by 720. B22170 private keyboard test on the earlier build, not a capture of the 21-hand run. The deal under the conversation, captioned stereo, is an earlier excerpt. Preview 01, One Whole Hand, is the last finished full preview.
 
 - 1231: Working Looks 3710, The next ante (9b17f993), 3711, The wrist guide between hands (ea195ace), and 3712, A second night in the same tab (9196869a). Earlier private TRIPO test, not the new sound run. The deal under the conversation, captioned stereo (30bfb6de), is an earlier listening excerpt. Preview 01, One Whole Hand, remains the last full preview. Neither is a fresh capture of this change.
@@ -342,16 +345,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 24, 2026, 2:01 AM MT
+- Tick: Dec 24, 2026, 3:01 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 421 h 32 min (open); phase 4 421 h 32 min (open); phase 5 421 h 32 min (open); phase 6 196 h 47 min (open); phase 7 196 h 47 min (open).
-- Last status: Dec 24, 2026, 2:01 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 422 h 32 min (open); phase 4 422 h 32 min (open); phase 5 422 h 32 min (open); phase 6 197 h 47 min (open); phase 7 197 h 47 min (open).
+- Last status: Dec 24, 2026, 3:01 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
+- 1233: Phases 0 to 2 done. 3 TRIPO finish deferred until gameplay is complete. 4 room, table and hands, 5 audio, 6 shop and 7 complete nights active. 8 final verification and handoff pending. No phase advanced. No score or lowest scene, 0 of 36 quality hours used, 18 reserved.
 - 1232: 0 to 2 done. 3 TRIPO finish deferred. 4 room, table and hands, 5 audio, 6 shop and 7 complete nights in progress. 8 release and handoff pending. Unscored, no lowest scene yet. Quality 0 of 36 hours used, 18 reserved.
 
 - 1231: 0 to 2 done; 3 TRIPO polish deferred; 4 room, table and hands, 5 sound, 6 shop and 7 complete nights in progress; 8 release and handoff pending. No new phase gate or score. No lowest scene yet. 0 of 36 quality hours used; 18 reserved.
@@ -530,6 +534,7 @@ Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 
 
 ## Sound
 
+- 1233: B22383 / B22389 / B22393 / B22402: 9,840 ticks at 60 Hz, 43 voice cues, 52 caption intervals in a separate hand, 344 plays across 116 shipped paths, zero skipped. The source mix measured -19.02 LUFS, -1.01 dBTP; every voice cue cleared the rest by at least 10 dB. Delivery: 4,920 frames, 30 fps, stereo 48 kHz, 164 s. No human audition claimed. 14 register rows still open for 12 performances. No new charges.
 - 1232: B22148 cancels an interrupted or replaced spray sound across a pause. B22179: 5,264 sound commands including four initial beds; append audit and full log SHA-256 both 3de5ba123a1085f827b7cb04233a11285dd63e60c5d8f0f3f7ff83a0b256fcf9. A playback command does not prove audible output.
 - 1232: Counted the ledger again with quoted fields intact. 862 rows, 861 charged, no running-total discrepancies. 515 eleven_v4 voice rows / 16,995 credits, 347 effects / 8,576. No new purchase. 829 left of 26,400 including 400 protected, 428 to the separate 25,999 guard. In the earlier private manifest 125 charged calls / 4,237 did not contribute, not all discards. Still 772/786 built rows, 14 open for 12 performances, nine other V4 candidates out of PLAY pending a listen. No substitution.
 
@@ -962,6 +967,7 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- 1233: Keep Sal’s one-stack lesson for a free opening turn before the draw, never the two-stack round. Do not play a delayed watch tap after its clip has expired. Aiming at one of two stacked tens is not proof of a bad pickup. Check exposed top, tracked hand contact and the object actually carried before changing selection.
 - 1232: Keep exposure warnings for showing a private hand early. Do not count an ordinary public reveal or the payout as exposing it to a neighbor. Keep the separate 60-tick exposure and 72-tick reveal timings. Do not change hand reach or watch hitboxes to make a tester pass.
 
 - 1230: B21783 joins the failed take only as private audit material, with evidence, inventory and sampler checks. B21860 and B21861 package that private input separately from the journal and approved originals. Do not deploy a rehearsal or release private recordings. No game merge, live write or physical headset claim. Preserve the script, V4 model, price rules, quality hold and spending stop.
@@ -1289,6 +1295,7 @@ none
 
 ## Open items
 
+- 1233: No further paid call. Private ledger rule and prior charge discrepancy still unresolved. Nine private reactions stay out of PLAY. The spending cap stands, including the reserve. No rollback or GPU resubmission. The earlier GPU stop remains unconfirmed; no hardware speed claim. Preserve the build and recovery copies.
 - 1232: Section 5 of the sound plan calls for a push before another paid order. The project is public. Keep private evidence out of it; ask about publishing only totals and checksums. No further generation, replay or recut of the failed sip. Continue mechanics and sound integration.
 - 1232: Open: guide selection during physical reaches, watch exit, sound event attribution, browser pause timing, joined regression and repeatability, private desktop hand, release checks, guest play, real headset and asset rights. No new hardware GPU work while the earlier stop is unconfirmed. Cloud software graphics are not headset or GPU measurements.
 
@@ -1768,6 +1775,7 @@ none
 
 ## Running jobs
 
+- 1233: B22405 private package. B22407 reported PASS for build:play, 16/16 strict host checks and verify-play. 139 files, 142,515,975 bytes, 66 exclusions. B22408 strict TypeScript check on two changed sources, two tests and their dependencies passed, not a project-wide type check. B22412 reported 10/10 across four test files. B22409 stopped without tests for missing checkout. No lead build or render below the disk floor.
 - 1232: Cloud package B22149, desktop hand and the next repeatability checks. Host staging is private, not a guest test. Keep the sealed files unchanged. The lead workspace remains below the build and render disk floor.
 
 - 1231: B21949, STATED by the cloud operator on 406fadda: 139 files / 142,513,259 bytes, 17 focused checks and 16 hosting checks. B21966 reported 1,898 codec files and 1,270 timing projections. B21967 desktop exercise on cloud software graphics. B21998 adds the pause fix after that version. No headset, release or hardware GPU claim.
@@ -2378,6 +2386,7 @@ none
 
 ## Running agents
 
+- 1233: B22070 prepared the listening copy and checks lesson timing. B21811 verified PLAY and checks repeatability. B21525 checked types and four suites. B21810 verified input hashes only. B21453 traced pickup through the tracked wrist and table, now testing motion with B21525. B21920, earlier desktop hand, Leave and return, preparing new browser check. B22411 to B22416 report by 3:14 AM MT. No buyer active.
 - 1232: B21811 packages the private game. B21810 checked the full night and quarters. B21017 investigated the wrong guide pickup. B21453 checked the wrist controls. B22162 separated browser timestamps from sample content. B22070 checked the lobby. No recording buyer active.
 
 - 1231: B21811 handles the cloud game package and desktop checks. B21453 prepares the separate controller and tracked-hand exercises. B21832 returned both browser audio captures. B21851 stopped short of the clean shader run at the disk guard. No buyer active.
@@ -2946,6 +2955,7 @@ none
 
 ## QA results
 
+- 1233: B22288 A, seed 1987, 120,976 ticks, 23 hands, 92 antes, 1,728 events, no stall or card or cash mismatch. $800 + $1,000 in top-ups = $840 player + $80 Vince + $290 Sal + $590 Donnie. Empty pot. 644 spoken, three cues, seven sounds and 11 wordless = 665. Caption visibility 55,127 of 55,127 expected checks. This is a simulation, not audible browser playback. B22402: matched the timing receipt to all frames of the hand’s caption plan and checked the file hash and both streams.
 - 1232: B22179 report ea1e3f5d, seed 22179. Cards and cash checked on all 120,739 ticks; no mismatch, no stall. $800 + $1,000 in top-ups = $260 player + $600 Vince + $760 Sal + $170 Donnie + $10 house. Empty pot. One lighter charged at tick 535 and delivered at 1125 before first deal at 4721. B22171, separate test: quarters delivered at 851 and passed between hands, separate stack paid the ante at 1419, $180 left.
 - 1232: Cloud reports for c0ddc6da: focused tests 63/63, type check and build, 16/16 host checks on 139 files / 142,514,958 bytes. The host check was not itself a clean build. Grip checks 17/17 include 15 bench grips, a scripted fan and a mouse lamp chain. Not 17 human grasps.
 
@@ -3022,6 +3032,7 @@ none
 
 ## Failed QA items
 
+- 1233: Keep B22179 failed. Different seed, new observer, no way to name those earlier surplus rows. B22397 had four late caption changes; superseded by B22402, not sent as a finished video. B22385 aimed at stack 14 and held 12 in the same pile. B22404 stopped on dependency admission before compile, zero cases. No selection fix or headset pass inferred.
 - 1232: B22179 FAIL: 670 line plays vs 659 dialogue-system starts (652 speech, 3 sounds, 4 cues). Every start paired; 11 surplus plays, none muted. All spoken lines captioned. The observer kept only a count of the unmatched rows and did not pair against wordlessOf. Their identities cannot be recovered from that report. Keep B22161 A failed too, no repeat.
 - 1232: B22180 stopped at tick 1573 holding the house card, not rankings. No ranking toss or return measured. B22183 found overlapping reach and a 10 mm gap between sheets; the test did not record the pinch in either sheet's frame. B22182C simulated controller opened Help once, stopped before Leave on the test's 65 mm grip-spacing guard (63.379 mm). Neither run establishes a fault in the game.
 - 1232: B22170 keyboard opened the guide, reached the last control and restored focus, but the audio context changed state before Sit. Not proof of sound. B22178, isolated browser clock: all three 65,536-sample signals intact, one 640-frame timestamp stride instead of 128 during startup silence. Clock check failed. No repeat.
@@ -3101,6 +3112,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- 1233: Journal and clock only over [2343ae4e](https://github.com/BrandonChurch93/VR-Poker/commit/2343ae4e47fc7023b52371a29e15304f6e960985). Private game 0bb8281379c1955e8178078072c4d0ece7b5d9f0, private check package 7b3350157c499de11a4c5e83755cf68b7df52016, runtime inventory 6100a0b51648e8b08383cc3bbb055dbde4ec57ece435045b2bb43ac8a11d489f. No game deployment.
 - 1232: Journal and clock only over [bb24d2f3](https://github.com/BrandonChurch93/VR-Poker/commit/bb24d2f32eed60523980bdd357d5a12fc0d69d46). Private game fc24e615659a63b67b4c08a06f254faf11885290, verification package c0ddc6da22703f2667ee8d792f599f74a629e346, runtime inventory e118d0664decf55e453f6026b6499aea4ccbe69785d52adca88b1ff0b9932d9b. No game deployment.
 
 - 1231: Only the clock and journal over [560d7d06](https://github.com/BrandonChurch93/VR-Poker/commit/560d7d060dfb628cdb8176d3b5a3c3f277219d4b). Private B21998 game 8c1efbf6e0b6f3d1527e92857df82e85f66c6c84, separate verification package 9d82d00857cfb216b0ce681e4afa7a43fc68ec6d, pack SHA256 05031efae61a9d106d01627acc66586cd9672b1158a9afe9845a256e13cd6d73. No public game change.
@@ -3285,6 +3297,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Session log
 
+- 1233: Checked the 23-hand receipt and the corrected listening copy. Joined the watch and lesson changes with their tests, preserving the earlier package. Next: prove the combined game and the moving pickup on clean copies. Do not count partial tests as a release or substitute the caption cards for table footage.
 - 1232: Preserved the private showdown and spray fixes. Checked the 21-hand receipt against the observer and the independent reaction writer. Keep failed results and separate game controls from harness constraints. Next: account for every source of a mouth sound, test the built page and keep the public release separate from this private candidate.
 
 - Dec 24, 1:01 AM MT. 1231. All 16 detached reference files rechecked, 78,065,154 bytes. Keep paid evidence and test builds private. Continue gameplay and game audio first. No new review, spend or quality-clock decision.
