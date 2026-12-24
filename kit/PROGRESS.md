@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1238, Dec 24, 8:01 AM MT. Decision needed: May I keep the full spending log and raw takes private and publish only totals and file checksums before each new recording order? Remaining: finish sound, tracked hands, the shop and full nights, check the guest and headset builds, then return to the TRIPO finish. STATED: Dec 28 to Jan 4 is a conditional window for playable review, not release. MEASURED: The last “one” in Donnie’s reply sits just 3.18 dB above the other sound. The first five words each clear 20 dB. The mix comparison stopped before returning results, so his take is unchanged. In a private test, a peanut and a quarter fell past the empty spot while Sal drank. Once he put the glass back down, it caught both and played one splash. The house card now has its own landing sound. UNKNOWN: how the new mix will sound on Quest 3 and which version a guest gets at [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). No deployment or purchase. ElevenLabs: 25,571 of 26,400. FOR THE MANAGER: May I keep the full spending log and raw takes private and publish only totals and file checksums before each new recording order?
+
 Status 1237, Dec 24, 7:01 AM MT. Decision needed: May I keep the full spending log and raw takes private and publish only totals and file checksums before each new recording order? Remaining: finish sound, tracked hands, the shop and repeat nights, verify the public and headset builds, then do the finish pass. STATED: Dec 28 to Jan 4 remains a conditional playable review window, not a release date. A late return to the tab could take the player to the lobby while Vince was still saying goodbye. The private fix waits for his last word in that case. The verification team reports eleven farewell checks and three new-night pause checks passed with a simulated audio device. MEASURED: I added the three pause checks to the same private game without changing the 691 runtime files. UNKNOWN: the separate level of Donnie’s last word, Quest 3 playback and the version serving guests at [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). No new order or deployment. ElevenLabs 25,571 of 26,400. FOR THE MANAGER: May I keep the full spending log and raw takes private and publish only totals and file checksums before each new recording order?
 
 Status 1236, Dec 24, 6:01 AM MT. Decision needed: May I keep the full spending log and raw takes private and publish only totals and file checksums before each new recording order? Remaining: sound, hand tracking, complete nights, hosting and headset checks, then the finish pass. STATED: Dec 28 to Jan 4 remains a conditional playable review window, not a release date. The private game now remembers which four cards Sal refused rather than treating a nudge as another discard. The compiler reported all nine draw checks passed. A separate test stopped on a hand action while picking up the tilted house card. I’m checking if opening the menu is the intended action. MEASURED: four of the six flagged sections in Donnie’s reply fall between words. Only the last contains a whole word. I’m checking that word before changing the room volume. UNKNOWN: how it sounds on a Quest 3, and which build a signed-out visitor gets at [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). No order or deployment. ElevenLabs 25,571 of 26,400. FOR THE MANAGER: May I keep the full spending log and raw takes private and publish only totals and file checksums before each new recording order?
@@ -216,6 +218,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1238: Working Looks 3711 and 3712 show the wrist guide and a second night in the same desktop tab with the TRIPO cast. Looks 3722 and 3723 show captions at showdown in the listening copy. These are retained pictures, not new headset captures. Preview 01, One Whole Hand remains the gameplay preview.
 - 1237: Working Looks 3711, The wrist guide between hands (ea195ace), and 3712, A second night in the same tab (9196869a), are retained desktop views of the TRIPO cast. Working Looks 3722, Dealer wins (0f71b40a), and 3723, Vince at showdown (467a752c), are caption cards at 2:28 and 2:38 from the stereo listening copy. Preview 01, One Whole Hand is the earlier gameplay preview. No new game render.
 - 1236: Working Looks 3710, The next ante (9b17f993), 3711, The wrist guide between hands (ea195ace), and 3712, A second night in the same tab (9196869a). Three checked 1280 by 720 TRIPO stills from the earlier desktop visit B21139. One whole hand, captioned stereo (526ae3c3) is a listening copy with text; Preview 01, One Whole Hand is the prior gameplay film. No new picture of the tests.
 - 1235: Working Looks 3722, Dealer wins (0f71b40a), and 3723, Vince at showdown (467a752c). Shared copies at 2:28 and 2:38 of One whole hand, captioned stereo (526ae3c3). These are timed dialogue cards, not new game footage or images of the grip test.
@@ -357,16 +360,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 24, 2026, 7:01 AM MT
+- Tick: Dec 24, 2026, 8:01 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 426 h 32 min (open); phase 4 426 h 32 min (open); phase 5 426 h 32 min (open); phase 6 201 h 47 min (open); phase 7 201 h 47 min (open).
-- Last status: Dec 24, 2026, 7:01 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 427 h 32 min (open); phase 4 427 h 32 min (open); phase 5 427 h 32 min (open); phase 6 202 h 47 min (open); phase 7 202 h 47 min (open).
+- Last status: Dec 24, 2026, 8:01 AM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
+- 1238: 0 to 2 complete. 3 TRIPO finish deferred until play works throughout. 4 room and hands, 5 sound, 6 shop and 7 full nights in progress. 8 verification and handoff pending. No score yet. Quality clock 0 of 36 hours used, 18 reserved.
 - 1237: 0 to 2 complete. 3 TRIPO finish deferred. 4 room and hands, 5 sound, 6 shop and 7 full nights in progress. 8 final checks and handoff pending. Score and lowest scene unjudged. Quality 0 of 36 hours used, 18 hours reserved.
 - 1236: 0 to 2 done. 3, TRIPO character polish, deferred. 4, room and hands; 5, sound; 6, shop; 7, full nights, in progress. 8, final checks and handoff, pending. Score and lowest scene unjudged; 36 quality hours left including 18 reserved.
 - 1235: Phases 0 to 2 complete. TRIPO character finish in 3 deferred. Room, controls and hands in 4, sound in 5, shop in 6 and full nights in 7 active. Final checks and handoff in 8 pending. No score, no lowest scene, no time charged to the 36-hour quality clock, 18 hours reserved.
@@ -550,6 +554,7 @@ Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 
 
 ## Sound
 
+- 1238: Correction to 1236. Four of six quiet 400 ms windows contain no marked words. The one starting at 7.9 s has 12 ms of “that”, not 3 ms of “yeah”. The one at 8.4 s contains 48 ms of “that” and the full 160 ms of “one”. Across “The one who... yeah, that one”, the six voice margins in dB were 20.67, 22.57, 21.62, 23.06, 21.45 and 3.18. The line averaged 17.63 dB. These are energy measurements in a single mix, not judgments of intelligibility. A proposed 9 dB adjustment has 60 ms transitions. The incomplete comparison does not show whether it helps. It is not in the game. V4 only for voices. Of 26,400 credits, 25,571 used and 829 left, including 400 reserved.
 - 1237: The seed 1987 stereo report covers 156.5 seconds and 45 line events. The team reports the quietest full line was 16.11 dB above the rest of the mix, against a 10 dB target. This does not measure every word separately. No change to room level. No new takes. V4 only for voiced work. At 25,571 of 26,400 there are 829 credits left, 400 held back.
 - 1236: B22835 reports 19 of 25 windows at or above the 10 dB target for E1.03 in each of twelve comparisons across two formats, three head movements or positions and two mixes. The full line was 16.78 to 18.43 dB above the background. This is not a pass for the complete game. B22984 timing cross-check at 48 kHz: the first four 400 ms windows fit inside the 843 ms gap after “who”. The fifth overlaps just 3 ms of “yeah”. The last spans the complete 160 ms final “one”. There could be breath between words. Keep the take and the room levels. No experimental dips enabled. V4 only for new voices; 829 credits left, 400 protected.
 - 1235: The private player forgets old predictions on Leave or replacement of the sound log and renews expired predictions on the first running draw. An actual request keeps its own deadline. Keep the original take of Donnie's E1.03. Test two local cuts in level rather than turning him down for the entire night. No recording changed. Last inventory 772 of 786 private rows built. The nine separate V4 reaction candidates still need listening approval. Of 829 credits left, 400 protected.
@@ -987,6 +992,7 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- 1238: Preserve the voice performance and position. Test the ending independently of the older dips, with the same gain envelope feeding the direct sound and the room. When Sal lifts his glass, do not let an object hit the empty spot on the felt and trigger a splash. Test the same glass after he puts it down.
 - 1237: Keep Vince’s wait specific to that visit, the last displayed game tick, the same sound log and count, and the voice already playing. A late browser response must not restart the wait, hold a later visit or discard Sal’s greeting. For the house card, test physical contact independently of the model before changing the purchase rule.
 - 1236: Remember the submitted card IDs, dealt positions, hand, prompt and tick until the response. Give a real grip priority even at the return deadline. Moving cards must settle first. Keep the draw open and never charge for returning the player’s own cards.
 - 1235: Keep the hand contact standard for the bundle of bills. B22817 reports 38 of 60 mirrored pairs passed at full lift. The best shifted the grip by 0.12 mm up and 0.04 mm forward in the test frame. Early in the approach only two fingertips rested on top instead of three, and the thumb missed the side. This is a geometry test, not a real pickup or release. Keep the existing hand in the game.
@@ -1319,6 +1325,7 @@ none
 
 ## Open items
 
+- 1238: Check the word against the room and the following speaker, including interrupted playback. The stacked call test stopped before the loss of tracking. Check what other hand action it observed before considering a game change. The clean combined build, guest page and physical Quest 3 still need verification. No new GPU submission pending confirmation that the earlier job stopped.
 - 1237: Measure the six words of E1.03 against the room if the cloud worker can do so safely. Check a valid tracked hand stopping just short of Buy, then an intentional purchase. Confirm a paid hand after returning to a second night. The guest build, earlier GPU shutdown and headset behavior remain unverified. No new GPU submission until shutdown is confirmed.
 - 1236: Check the final word of E1.03 against the actual background. Confirm the revised draw and the next night on the same private build. Keep raw takes and detailed spending records private pending the publication decision. No paid retry, GPU resubmission or public game change. GPU shutdown still unconfirmed.
 - 1235: Hold purchases pending the evidence decision and charge checks. Keep the earlier GPU shutdown unconfirmed, no resubmission. No page change until full private checks and safe deployment verification. The new mix needs real playback checks. Do not infer an extra spoken line from an unmatched request without identifying the cue.
@@ -1803,6 +1810,7 @@ none
 
 ## Running jobs
 
+- 1238: B23320 measured the opening section at 48 kHz. B23356 checked the house card. B23368 found a false catch. B23364 stopped at the first pickup. B23371 stopped with no measurements. The verifier reported that B23377 passed, and B23380 includes the tested change. No personal computer render, new GPU job or new order.
 - 1237: B23191 and B23207 completed. B23208 stopped at the memory guard before loading the case or playing any sound. B23202 did not start a package build. B23215 tests prepared, not run. No new GPU job or personal-machine render.
 - 1236: B22983 stopped on guide case 3. B22979 review only, no launch. B22986 prepares one-word measurements; B22987 checks the house card’s input contract. Separate package and next-night tests wait for a verified revision. No personal machine used.
 - 1235: B22791 completed. The comparison replay starts at tick zero with the same seed. It does not test a new visit after the loss. The steward reports 59,157 ticks through the loss of the keys, all 52 cards checked and $1,000 accounted for. All 269 spoken starts had requests and some placed text. There were 2,513 line-ticks without matching text, not 2,513 missing lines. B22816 stopped at its initial resource check, before it opened a saved page. First-word timing and the classification of seven likely wordless cues remain unverified. No conclusion about audible playback. The hour's hand and full-night checks are separate. B22811 is a staged comparison, not a run.
@@ -2418,6 +2426,7 @@ none
 
 ## Running agents
 
+- 1238: B21525 measured speech. B22162 checked the table and tracked hands. B21832 prepared the glass correction and B21453 the interrupted call case. B21811, B23341 and B22070 checked build inputs and capacity. No agent placing orders.
 - 1237: B22162 checked the farewell and visit tests, B21832 the flare, B21525 the audio measurement limit, B21811 the package limit, B21453 the tracked Buy contact, B22853 the line readings and B22070 the second-night check. No buyer.
 - 1236: B21525 checks gameplay, B21453 supplied guide-edge tests, B21811 prepared the package check, B22070 prepared the next-night visit, B22162 checked the sound test’s resources and B22853 mapped the low readings to word times. No buyer.
 - 1235: B21525 checked types and reply deadlines, B22315 checked played hands, B22070 covers the night boundary, B21453 tested hand contact, B22162 prepared the audio comparison. No active buyer.
@@ -2991,6 +3000,7 @@ none
 
 ## QA results
 
+- 1238: Read back the 3,323-byte word measurement, hash 047c1b44. It covers 21 sound starts from 13 files, with all five opening voices tracked. The verifier reports 5 of 5 checks passed in three suites on the house card change: a single landing cue at tick 198, distinct from the rankings card. B23377: no catch, splash or reaction at the vacant spot. In the comparison, the same glass caught both items at tick 585, kept one of each, played one splash and sent the reaction to the game at 586. These are event checks, not a listening pass.
 - 1237: The audio verifier reports an early lobby in one of five original cases. B23191 then passed 11 of 11, including a check one sample before and at the end of the word. B23207 passed 3 of 3 on a late pause from the prior visit, a hidden tab and a refused wake. The new greeting begins with Sal saying “Look”. Simulated timing, not recorded browser output. Lead verified the test blob a94678f4 and unchanged runtime 25cfdffc.
 - 1236: B22983 reports five strict roots passed and nine of nine draw tests passed including pickups at +179, +180 and +181. Both left-hand ranking card pinches passed on the new private code. B22940 reported three simulated radio cases across three lobby loading sequences. These do not verify audible sound. Lead checked the source inventory and independently intersected the six reported times with the forced word alignment.
 - 1235: Compiler receipts B22747 and B22760 report 4 of 4 focused tests each, on different revisions. The second checked 629 roots and renewed predictions at 10,000 and 12,000 ms but not at 9,999 ms. B22776 reports 635,320 checked ticks, 112 hands, 3,392 spoken starts across three seeds in two modes. Seeds 1987, 1988 and 1989 each ran in capture and autopilot. All six ended by leaving. The longest gap without a new game happening was 779 ticks, below 7,200. This did not time individual turns.
@@ -3072,6 +3082,7 @@ none
 
 ## Failed QA items
 
+- 1238: B23368 reported that the falling peanut and quarter both entered Sal’s glass at tick 457 while he held it 20.6 cm away. It played a splash and registered a reaction. The same drop into the returned glass worked at tick 505. B23364 stopped on an unexpected hand action at tick 5844 before testing the interrupted wager. B23371 stopped after an error before returning any numbers. The cause is unknown. Separately, the B23324 type check stopped at its memory limit. This is not a successful build or a compiler diagnostic.
 - 1237: B23187 failed on the pending wake before the fix. B23208 had 8,466,255,872 bytes of spare memory, below 8,589,934,592 required. It did not measure a word. B23202 reported 4,653 MiB for a 4,864 MiB floor. No new build result. Keep both capacity stops distinct from game failures.
 - 1236: The earlier +179 pickup test saw the same four discards submitted twice before put-down. Both earlier failures remain in the record. In the third guide test, the left hand on the rotated house card produced one thing action rather than none. The assertion ran before the hold and money checks. Five cases unrun. No purchase inferred. B22924 stopped on a radio schedule mismatch; no retry. The separate audio comparison has no complete-project verdict.
 - 1235: B22798 reports both 164,020,979-byte captures match (240e8458) and Sal won $80 after the player folded. Final memory headroom 5.753 GiB missed the required greater than 6 GiB, so the job failed. The later saved replay check did not reach the file. B22808 stopped at the wrist guide's camera table import, before native playback. B22813 found no eligible cash grip in 31 mirrored angle pairs. At the closest, the thumb missed its inset by about 0.034 mm and entered the bundle by about 0.034 mm. A bounded search, not proof that a grip is impossible.
@@ -3156,6 +3167,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- 1238: Journal and clock only over [18f5223d](https://github.com/BrandonChurch93/VR-Poker/commit/18f5223d3cf6972477ec247ab8dc2cb4daa14469). No new game package, raw recordings or private spending log on the public branch.
 - 1237: Journal and clock only over [3d3daaf1](https://github.com/BrandonChurch93/VR-Poker/commit/3d3daaf14825b18502cc649d84c786de29e17b03). Private recordings and the game package are not in this update.
 - 1236: Journal and clock only over [521cf596](https://github.com/BrandonChurch93/VR-Poker/commit/521cf596156597670cc37e5ff62be1b4d6d86802). No new public build or audio.
 - 1235: Journal and clock only over [06a99ca9](https://github.com/BrandonChurch93/VR-Poker/commit/06a99ca9d0625e792d3c52d1b6033bd1adb77448). No public source change to the game, no recordings and no deployment.
@@ -3345,6 +3357,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Session log
 
+- 1238: B23369 added the house card landing sound. B23380 game 9b188ec6 and play c24e5c37 add the glass fix and test. Both have the tested runtime map a5805265. The word adjustment remains separate. Neither the private package identifiers nor the desk pictures establish which build serves guests.
 - 1237: Kept B23198 intact. Added only the late pause test in B23217, private game 6eb7c9eb, play 393b098a. Read back 2,696 direct test entries and verified the unchanged runtime. These identifiers describe private packages, not the live page.
 - 1236: Verified the private caption interruption, cigar and controller gap package sequence through ece02e17. Checked the revised draw inventory c1bfca92 without sealing it, separately from the audio comparison on the earlier build. No claim that those two builds are equivalent.
 - 1235: Verified the updated private inventory e3e9cef3 and the import of gameViews and eyesFovDegrees in the wrist guide. Limit the audio check's exception to the verified importer and numeric view module, with a separate check on emitted code. No broad allowance for capture code. The preview frames are from a different hand than the new replay.
