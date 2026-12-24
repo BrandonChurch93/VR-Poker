@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1228, Dec 23, 10:01 PM MT. Decision needed: None. MEASURED: In two private cold starts, the cassette played on the first press and on replay. All 56 effects played in each run. Vince caught both mouse gifts, $10 and $50, with the money accounted for. In a separate early MP3 gift test, two replies and two effects did not play for Vince. Sal’s test passed. In a later simulation, MP3 scheduled all seven sounds for Vince’s gift. Opus missed Donnie’s reply and Vince’s comeback even though both had downloaded. In the wrist emulator, both controllers and tracked hands opened Help, canceled a short Leave press and confirmed a fresh one-second hold. These were cloud CPU, Web Audio and determinism checks, not a personal render. Phases 3 to 7 remain open. Phase 8 has not begun. Unscored; quality clock not started. STATED: Dec 28 to Jan 4 remains conditional for playable review, not a finish promise. UNKNOWN: physical Quest 3, listening approval, current signed-out revision and release date. No deployment or change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). No extra spend. Total: 25,538 / 26,400 credits (V4 voices 16,995 and effects 8,543). Of the 862 unused, 400 are protected. FOR THE MANAGER: None.
+
 Status 1227, Dec 23, 9:01 PM MT. Decision needed: None. MEASURED: A private desktop player finished a hand and sat down for a second night. In the tracked-hand emulator, the player finished the hand, opened Help and held Leave for one second. All $800 accounted for. The controller version finished the hand but missed the dial. Sal now delivers the quarters and hairspray through an interruption. His line started once while the cassette file was delayed. STATED: Dec 28 to Jan 4 remains conditional for playable review. UNKNOWN: physical Quest 3, current signed-out revision, listening approval and release date. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). FOR THE MANAGER: None.
 
 Status 1226, Dec 23, 8:01 PM MT. Decision needed: None. MEASURED: Fixed a late cassette latch in the private player. All 79 checks passed, including closures on a slow first load. A separate trial cleared the glass and the table with the hairspray. The roll of quarters still needs work after Sal looks at his cards. STATED: Dec 28 to Jan 4 is a conditional playable review window. UNKNOWN: final listening, physical Quest 3, current signed-out revision and release date. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). FOR THE MANAGER: None.
@@ -194,6 +196,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1228: No new image. Earlier private TRIPO desktop Working Looks from B21139 (30f8dcb8): 3710, The next ante (9b17f993); 3711, The wrist guide between hands (ea195ace); 3712, A second night in the same tab (9196869a). Preview 01, The deal under the conversation (30bfb6de), is the existing 19 s captioned stereo excerpt. None shows this hour’s audio changes or a physical headset.
+
 - 1227: Working Look 3710, The next ante (9b17f993), 3711, The wrist guide between hands (ea195ace), and 3712, A second night in the same tab (9196869a). B21139 private Tripo desktop hand at 30f8dcb8, not an XR capture or a guest page. Existing 19 s captioned stereo excerpt, The deal under the conversation (30bfb6de). Delivered privately.
 
 - 1226: Working Look 3707, Cards at the rail (36aae633), 3708, Sal calls the next ante (bf4e4957), and 3709, Help between hands (846a5332). Three 1024×576 desktop stills, 138,904 / 139,081 / 147,001 bytes. The deal under the conversation, existing 19 s captioned stereo preview, 1280×720, 925,264 bytes, 30bfb6de. These are private Tripo gameplay captures, not new renders of the sound fix.
@@ -320,13 +324,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 23, 2026, 9:01 PM MT
+- Tick: Dec 23, 2026, 10:01 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 416 h 31 min (open); phase 4 416 h 31 min (open); phase 5 416 h 31 min (open); phase 6 191 h 47 min (open); phase 7 191 h 47 min (open).
-- Last status: Dec 23, 2026, 9:01 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 417 h 31 min (open); phase 4 417 h 31 min (open); phase 5 417 h 31 min (open); phase 6 192 h 47 min (open); phase 7 192 h 47 min (open).
+- Last status: Dec 23, 2026, 10:01 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -501,6 +505,10 @@ Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 
 ## Sound
 
 - 1227: B21127 expires stale mechanical sounds and fades reversals. B21166 prepares the loose cassette in quiet time after delivery without taking priority over speech. Loose checks 20/20, related tests 173/173. B21180 offline Chromium: with T1 still unavailable, Sal D2.02 requested at tick 1226, one MP3 start at tick 1227, 17.415 ms of audio-clock time, original speed and zero offset. 136,269 matching frames in the isolated path, no listening judgment. B21184 did not trigger the intended shortfall reply. Do not count it as a speech failure or a pass.
+
+- 1228: B21350, two private cold Chromium Web Audio runs at 10 Mbps and 50 ms, 3,000 ticks each. Earlier first tape Play was silent and 53/56 effects played. With B21343 and B21344, both Opus and MP3 had signal at offset zero on Play (tick 1126 to 1127) and replay (1330 to 1331), with 56/56 effects. Not a listening signoff. B21369 used a custom projection. In B21375’s real cold MP3 test of an early gift to Vince, the catch and Vince .05 played, but Donnie .06, Vince .06a, leather .4 and chair .3 missed playback entirely. Investigating earlier loading; not solved. In the real Sal MP3 case, Sal caught the gift and C10.01 started at offset zero. No late or skipped requests.
+
+- 1228: Still 772/786 sound rows, 14 outstanding for 12 performances. Nine private V4 candidates remain outside player audio. Prior [ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv): 861 closed, 860 charged, none open. 515 V4 rows cost 16,995 credits and 346 effects rows cost 8,543. Total 25,538/26,400. Of 862 left, 400 protected; separate 25,999 guard leaves 461 to that limit. Prior unused counts within that spend: 136 charged rows / 4,293 credits outside stock; 129 / 4,233 outside the B17231 private bank. No new spend, provider call, approval, substitute, retry, fourth start, claim reset or reuse. B17311 remains stopped; no marker deletion or row 862.
 
 - 1227: Counted 772 built of 786 sound rows, 14 outstanding for 12 distinct performances. Nine private V4 candidates remain outside player audio. All 861 [ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b3f90c297696a327ad47186bcc2ebcfef7e7919c/audio/LEDGER.csv) sums checked: 515 V4 calls, 16,995 credits; 346 effects, 8,543. Total 25,538/26,400; 862 left, including 400 protected. Previous discard assessment 4,233 on 129 paid rows. No spend, substitute, approval, claim reset or fourth start.
 
@@ -2873,6 +2881,10 @@ none
 none
 
 ## QA results
+
+- 1228: B21361, two real mouse gifts to Vince ($10 and $50), money conserved, one conversation scheduled. B21371 used the private native pack writer (B21362): 3,826 rows, 3,168 slices, 90,612,378 bytes. None of 66 excluded fingerprints found. Not a host check, production build or guest result.
+
+- 1228: Wrist correction, IWER 2.9.2, seed 2 at 60 Hz. B21374 on B21272 controllers: Help 5337, short press 5429, cancel 5452, fresh press 5526, confirmed 5586, end 5826. B21340 tracked hands: Help 5338, short press 5432, cancel 5454, fresh press 5533, confirmed 5593, end 5833. Both left the player $180, with 80 units ($800) across all balances including pot and house. No redeal; hand two’s ante was unpaid. B21188’s curled grip missed at 75.614 mm against 22 mm. Only test waypoints changed; no game control was relaxed. B21190 was a single hold. No physical Quest 3 test.
 
 - 1227: B21032 quarters and hairspray 2/2 including the handoff sounds. B21175 independent per-tick money checks 45/45 focused, not whole-project verification. B21139 sparse private desktop rehearsal: 137 files, 142,506,451 bytes, 66 excluded fingerprints. Ante, check, keep five, call, show, Vince wins. $800 before and after. Help, Leave, night two, reload to night one with zero writes and zero page errors. Visit passed before browser teardown SIGKILL. Not the latest private source.
 
